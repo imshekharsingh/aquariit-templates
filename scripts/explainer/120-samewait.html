@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=540, initial-scale=1">
+<title>Same wait. Why does this one feel shorter?</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Inter:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* @webin20sec main web reel Nº 91 (Sat 2 Jan 2027): "Same wait. Why does this one feel shorter?" in the November look (design/nov-look.md, house
+   web-nov-classic; type from 106-headshake.html, its own scene).
+   Not a fault but a feel: two loading bars start and finish together; on one the stripes run against the fill and slow down near the end. In a small
+   study (Harrison, Yeo, Hudson, CHI 2010) a striped bar of 5.61 s felt as long as a plain one of 5 s, about ten percent. Every frame a pure function
+   of t, and both bars read the same number, so they really do finish together. */
+:root{--ink:#121110;--paper:#f2efe8;--dim:#8d877c;--surface:#1c1a1f;--rule:#34303c;--row:#24222a;--acc:#ffb547;--red:#ff5a4a;--f:'Bricolage Grotesque',system-ui,sans-serif;--m:'JetBrains Mono',ui-monospace,monospace;--u:'Inter',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:var(--paper);font-family:var(--f);-webkit-font-smoothing:antialiased}
+.a{position:absolute}
+#lbl{left:36px;top:130px;font:700 18px/1 var(--m);letter-spacing:.14em;color:var(--dim);white-space:nowrap}
+#hud{right:62px;top:130px;font:700 18px/1 var(--m);letter-spacing:.06em;white-space:nowrap;color:var(--dim);text-align:right}
+#hud b{font-weight:700;color:var(--paper)}#hud .r{color:var(--red)}#hud .y{color:var(--acc)}
+#hook{left:35px;top:146px;font-weight:800;font-size:46px;line-height:1.04;letter-spacing:-.03em;font-variation-settings:'wdth' 95,'opsz' 96}
+#hook .ln{display:block;white-space:nowrap}
+#hook .ln > span{display:inline-block;transform-origin:0 80%}
+#hook .acc{color:var(--acc)}
+/* two bars: plain on top, striped below */
+.lane{position:absolute;border-radius:28px}
+.lane .tr{position:absolute;left:0;right:0;bottom:0;background:var(--row);overflow:hidden}
+.lane .fl{position:absolute;left:0;top:0;bottom:0;overflow:hidden}
+.lane .st{position:absolute;left:0;top:0;bottom:0;width:560px}
+.lane .n,.lane .p{position:absolute;top:0;font-family:var(--u);line-height:1;white-space:nowrap;font-weight:600}
+.lane .p{right:4px;font-weight:700;font-variant-numeric:tabular-nums}.lane .n{left:4px}
+#aL .fl{background:#a39b8c}
+#aS .fl{background:var(--acc)}
+#ar{position:absolute;overflow:visible}
+/* the deck: the scroll line and where you are -> the rule -> once, and it stays -> where it applies */
+#deck{left:36px;width:468px;border-radius:20px;background:var(--surface);overflow:hidden;box-shadow:inset 0 0 0 1px var(--rule)}
+#deck > .lay{position:absolute;left:0;top:0;right:0;bottom:0}
+#sp .n1{position:absolute;top:22px;font:700 58px/1 var(--u);letter-spacing:-.03em;white-space:nowrap;font-variant-numeric:tabular-nums}
+#sp .n2{position:absolute;top:92px;font:600 20px/1 var(--u);color:var(--dim);white-space:nowrap}
+#cd{padding:22px 24px;font:500 20px/1.3 var(--m);white-space:pre;color:var(--paper)}
+#cd b{font-weight:500;color:var(--acc)}#cd .dim{color:var(--dim)}
+#rule{display:flex;align-items:center;padding:0 24px;font:700 32px/1 var(--u);letter-spacing:-.02em;color:var(--acc);opacity:0;white-space:nowrap}
+#uses{display:flex;gap:12px;align-items:center;padding:0 22px}
+#uses span{height:40px;padding:0 16px;border-radius:20px;background:rgba(255,181,71,.12);color:var(--acc);font:600 18px/40px var(--u);white-space:nowrap}
+#deckL{left:36px;font:700 18px/1 var(--m);letter-spacing:.12em;white-space:nowrap}
+#cap{left:36px;right:60px;top:712px;font:700 34px/1.05 var(--f);font-variation-settings:'opsz' 36;letter-spacing:-.015em}
+#cap span{display:inline-block;margin-right:.24em}
+</style>
+</head>
+<body>
+<div id="lbl" class="a">LOADING</div>
+<div id="hud" class="a"></div>
+
+<div id="hook" class="a" data-hook><span class="ln"><span>Same</span> <span>wait.</span> <span>Why</span> <span>does</span></span><span class="ln"><span>this</span> <span>one</span> <span>feel</span> <span class="acc">shorter?</span></span></div>
+<div id="bars" class="a" data-subject data-ui style="left:0;top:0;width:540px;height:960px"><div class="lane" id="aL"><span class="n">Plain</span><span class="p"></span><div class="tr"><div class="fl"></div></div></div><div class="lane" id="aS"><span class="n">Striped</span><span class="p"></span><div class="tr"><div class="fl"><div class="st"></div></div></div></div><svg id="ar" width="540" height="60" viewBox="0 0 540 60"></svg></div>
+<div id="deck" class="a">
+  <div id="sp" class="lay"><div class="n1" id="nA" style="left:26px"></div><div class="n2" id="lA" style="left:30px"></div><div class="n1" id="nB" style="left:236px"></div><div class="n2" id="lB" style="left:240px"></div></div>
+  <div id="cd" class="lay"></div>
+  <div id="rule" class="lay">same wait, feels shorter</div>
+  <div id="uses" class="lay"><span>Uploads</span><span>Downloads</span><span>Checkouts</span></div>
+</div>
+<div id="deckL" class="a"></div>
+<div id="cap" class="a" data-subs data-band></div>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var cl = function(v){ return v < 0 ? 0 : v > 1 ? 1 : v; }, P = function(t, a, b){ return cl((t - a) / (b - a)); }, mix = function(a, b, k){ return a + (b - a) * k; };
+  var out = function(k){ return 1 - Math.pow(1 - k, 3); }, io = function(k){ return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; };
+  var win = function(t, a, b, f){ return Math.min(P(t, a - f, a), 1 - P(t, b - f, b)); };
+  var TEXT = "Same wait, why does this one feel shorter? Both bars finish together. Here, the stripes run backwards, and slow down at the end. In one small study, that felt about ten percent shorter. Here's the trick: slide the stripes back, and let them ease out. Nothing loads faster, it only feels that way. Works on uploads, downloads and checkouts.";
+  var WORDS = [], DUR = 22, LEAD = .15, HOOK_N = 8;
+  (function(){ var t = .2; TEXT.split(/\s+/).forEach(function(w){ var d = .14 + w.length * .03; WORDS.push({ w: w, s: t, e: t + d }); t += d + (/[.?:,;]$/.test(w) ? .32 : .06); }); })();
+  var norm = function(w){ return w.toLowerCase().replace(/[^a-z0-9]/g, ''); };
+  function at(word, nth){ var n = nth || 1; for (var i = 0; i < WORDS.length; i++) if (norm(WORDS[i].w) === word && --n === 0) return WORDS[i].s - LEAD; return 99; }
+  function align(){ var T = TEXT.split(/\s+/), j = 0;
+    WORDS.forEach(function(w){ w.d = w.w; for (var k = j; k < Math.min(T.length, j + 4); k++) if (norm(T[k]) === norm(w.w)) { w.d = T[k]; j = k + 1; break; } }); }
+  var A = {}, SW = [], PH = [], HIT = [];
+  function anchors(){
+    align();
+    A = { both: at('both'), finish: at('finish'), together: at('together'), here: at('here'), stripes: at('stripes'), run: at('run'), back: at('backwards'), slow: at('slow'), down: at('down'), end: at('end'), in_: at('in'), study: at('study'), ten: at('ten'), shorter2: at('shorter', 2),
+      fix: at('trick') - .3, slide: at('slide'), let_: at('let'), ease: at('ease'), out: at('out'), now: at('nothing'), faster: at('faster'), only: at('only'), way: at('way'),
+      works: at('works'), up: at('uploads'), dn: at('downloads'), ck: at('checkouts') };
+    A.hookIn = (WORDS[HOOK_N - 1] ? WORDS[HOOK_N - 1].s - LEAD : 2) + .3; A.leave = Math.max(A.both - .5, A.hookIn + .2);
+    A.codeEnd = A.out + .1;
+    var lastW = WORDS[WORDS.length - 1]; DUR = Math.min(24.9, Math.max(20, lastW.e + 1.9)); window.DURATION = DUR;
+    window.COVER = +(A.hookIn + .1).toFixed(2);
+    window.HOLDS = [[DUR - 1.7, DUR, 'keep frame: both bars keep finishing together']];
+    PH = []; var cur = [];
+    WORDS.forEach(function(w, i){ cur.push(i); if (/[.?!]$/.test(w.d) || i === WORDS.length - 1) {
+      // long lines break at every comma, so a caption is never more than two rows
+      if (cur.length > 8) { var part = []; cur.forEach(function(j, kk){ part.push(j); if (/[,;]$/.test(WORDS[j].d) && part.length > 2 && kk < cur.length - 2) { PH.push(part); part = []; } }); PH.push(part); }
+      else PH.push(cur);
+      cur = []; } });
+    // the runs: [start, end]; both bars fill evenly from 0 to 100 in each, hold for a moment, and start again
+    SW = [[-.45, A.leave - .25], [A.leave + .35, A.together + .35], [A.here, A.end + .25], [A.in_ + .1, A.shorter2 + .3], [A.fix + .3, A.out + .5], [A.now + .1, A.way + .3]];
+    for (var t2 = A.works; t2 < DUR + 1; t2 += 2.9) SW.push([t2, t2 + 2.3]);
+    window.CALM = { dur: DUR, beats: [[0, A.here - .1, 'both bars finish together'], [A.here - .1, A.fix - .2, 'the stripes run back and slow down'], [A.fix - .2, DUR, 'the trick, and where it works']],
+      steps: [[0, A.here - .1], [A.here - .1, A.fix - .3], [A.fix - .3, DUR, 'loop']],
+      moves: [[A.leave, A.leave + .55, 'the bars move into place'], [A.here, A.end + .25, 'the stripes slow down'], [A.ten, A.ten + .6, 'the number lands'], [A.slide, A.out + .4, 'the rule types']] };
+    buildCues();
+  }
+  // how full both bars are (0..1), and how long ago this run finished
+  function runAt(t){ var r = SW[0]; for (var i = 0; i < SW.length; i++) if (SW[i][0] <= t) r = SW[i]; return { p: P(t, r[0], r[1]), done: t - r[1], t0: r[0] }; }
+  function show(el, o, y, s){ el.style.opacity = o; el.style.transform = 'translateY(' + (y || 0) + 'px) scale(' + (s === undefined ? 1 : s) + ')'; }
+  var CODE = '<span class="dim">.bar {</span>\n  animation:\n    <b>stripes 5s ease-out;</b>\n<span class="dim">}</span>';
+  var CODE_TXT = CODE.replace(/<[^>]+>/g, '');
+  function typed(src, n){ var o = '', k = 0, open = [];
+    for (var i = 0; i < src.length; i++) { if (src[i] === '<') { var e = src.indexOf('>', i), tag = src.slice(i, e + 1); o += tag; if (tag[1] === '/') open.pop(); else open.push(tag.match(/<(\w+)/)[1]); i = e; continue; }
+      if (k >= n) break; o += src[i]; k++; }
+    while (open.length) o += '</' + open.pop() + '>'; return o; }
+  function seek(t){
+    t = Math.max(0, t);
+    // ---- the question: holds until it is complete, then leaves ----
+    var gone = io(P(t, A.leave, A.leave + .35));
+    [].forEach.call($('hook').querySelectorAll('.ln > span'), function(sp, i){
+      var s = WORDS[i] ? WORDS[i].s - LEAD : 0, k = out(P(t, s, s + .26));
+      sp.style.opacity = (.62 + .38 * cl((t - s) * 9)) * (1 - gone); sp.style.transform = 'translateY(' + (-(k * (1 - k)) * 24 - gone * 24) + 'px)'; });   // the whole question stands at frame 0, each word lights as it is said
+    // ---- the card: small under the question, full width from the tap on ----
+    var rise = io(P(t, A.leave + .05, A.leave + .5)), R = runAt(t), p = R.p, pop = R.done >= 0 ? (1 - out(P(R.done, 0, .28))) : 0;
+    // both lanes read the same p; the plain one steps back while the stripes are explained
+    var foc = win(t, A.here + .1, A.in_ - .05, .35) + win(t, A.fix, A.now - .1, .35), bh = mix(150, 78, rise), lw = 468;
+    [['aL', mix(278, 206, rise), 1 - .62 * foc], ['aS', mix(500, 356, rise), 1]].forEach(function(q, k){ var el = $(q[0]), tr = el.querySelector('.tr'), h = bh + (k ? 22 * foc : -8 * foc), fs = 24;
+      el.style.cssText = 'left:36px;width:' + lw + 'px;top:' + (q[1] - (k ? 14 * foc : 0)).toFixed(1) + 'px;height:' + (h + 38).toFixed(1) + 'px;opacity:' + q[2].toFixed(2);
+      el.children[0].style.fontSize = el.children[1].style.fontSize = fs + 'px'; el.children[1].textContent = Math.round(p * 100) + '%'; el.children[1].style.color = p >= 1 ? 'var(--paper)' : 'var(--dim)';
+      tr.style.height = h.toFixed(1) + 'px'; tr.style.borderRadius = '24px'; tr.style.transform = 'scale(' + (1 + .02 * pop).toFixed(4) + ')';
+      var fl = tr.firstChild; fl.style.width = (p * 100).toFixed(2) + '%'; fl.style.borderRadius = '24px'; fl.style.filter = pop > .01 ? 'brightness(' + (1 + .18 * pop).toFixed(3) + ')' : 'none'; });
+    // the stripes: against the fill, quick at first, slower and slower towards the end (ease-out)
+    var off = -230 * (1 - (1 - p) * (1 - p)), st = $('aS').querySelector('.st');
+    st.style.background = 'repeating-linear-gradient(115deg,#c97a17 0 22px,transparent 22px 52px)'; st.style.backgroundSize = '100% 100%';
+    st.style.left = '-60px'; st.style.width = '900px'; st.style.transform = 'translateX(' + off.toFixed(2) + 'px)';
+    // arrows under the striped bar: they point back, and get shorter as the stripes slow down
+    var ao = win(t, A.stripes - .1, A.in_ - .1, .2), ln = 26 + 74 * (1 - p), ah = '';
+    for (var i3 = 0; i3 < 3; i3++) { var x = 150 + i3 * 135 - (off * .5 % 1); ah += '<path d="M' + x + ' 22h' + (-ln).toFixed(1) + 'm13-12l-13 12 13 12" fill="none" stroke="#ffb547" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'; }
+    $('ar').innerHTML = ah; $('ar').style.cssText = 'left:0;top:492px;opacity:' + ao.toFixed(2);
+    // ---- the deck: the line and where you are, the rule, once, uses ----
+    var dIn = out(P(t, A.leave + .35, A.leave + .7)), m1 = io(P(t, A.fix - .35, A.fix + .15)), m2 = io(P(t, A.now - .4, A.now - .05)), codeK = m1 * (1 - m2);
+    var m4 = io(P(t, A.works - .35, A.works - .05));
+    var dTop = 560, dH = 128 + 10 * codeK - 38 * m4, dk2 = $('deck');
+    dk2.style.top = dTop + 'px'; dk2.style.height = dH + 'px'; dk2.style.opacity = dIn * rise; dk2.style.transform = 'translateY(' + ((1 - dIn) * 30) + 'px)';
+    $('sp').style.opacity = Math.max(win(t, A.leave + .3, A.fix - .12, .12), win(t, A.now - .1, A.works - .34, .12));
+    var k0 = P(t, A.finish - .05, A.finish + .2), k1 = P(t, A.ten - .1, A.ten + .15), ph = t >= A.fix;
+    $('nA').textContent = 'Same'; $('nB').textContent = '\u221210%'; $('lA').textContent = 'Real wait'; $('lB').textContent = 'Felt, in one study';
+    $('nA').style.opacity = $('lA').style.opacity = (ph ? 1 : k0).toFixed(2); $('nB').style.opacity = $('lB').style.opacity = (ph ? 1 : k1).toFixed(2);
+    $('nA').style.color = 'var(--paper)'; $('nB').style.color = 'var(--acc)';
+    $('cd').style.opacity = win(t, A.fix, A.now - .2, .12);
+    $('cd').innerHTML = typed(CODE, 8 + Math.floor((CODE_TXT.length - 8) * P(t, A.fix + .15, A.codeEnd)));
+    $('uses').style.opacity = (P(t, A.works - .3, A.works - .15) * (1 - P(t, A.ck + .8 - .15, A.ck + .8))).toFixed(2); var rk = out(P(t, A.ck + .8 + .05, A.ck + .8 + .4)); $('rule').style.opacity = rk.toFixed(2); $('rule').style.transform = 'translateY(' + ((1 - rk) * 14).toFixed(1) + 'px)';
+    [A.up, A.dn, A.ck].forEach(function(a, i){ var s = $('uses').children[i], k = out(P(t, a - .05, a + .25)); s.style.opacity = k; s.style.transform = 'translateY(' + (1 - k) * 10 + 'px)'; });
+    var dl2 = $('deckL'); dl2.style.top = (dTop + dH + 14) + 'px';
+    dl2.textContent = 'SEND TO WHOEVER MADE YOU WAIT'; dl2.style.color = '#f2efe8'; dl2.style.opacity = P(t, A.ck + .8 + .05, A.ck + .8 + .4);   // one label under the deck, and only at the end
+    // ---- the readout top right ----
+    var H;
+    if (t < A.fix - .2) H = t < A.here - .1 ? 'FINISH <b>TOGETHER</b>' : t < A.in_ ? 'STRIPES <b class="y">BACKWARDS</b>' : 'STUDY <b>2010</b>';
+    else if (t >= A.now - .2) H = 'SPEED <b>THE SAME</b>';
+    else H = 'CSS <b>1 LINE</b>';
+    $('hud').innerHTML = H; $('hud').style.opacity = $('lbl').style.opacity = P(t, A.leave + .4, A.leave + .6);   // the side labels wait for the title to go
+    // ---- captions (from line 2), then the send line in the deck label ----
+    var ph0 = null;
+    for (var i = 0; i < PH.length; i++) { if (t >= WORDS[PH[i][0]].s - LEAD - .05 && (i === PH.length - 1 || t < WORDS[PH[i + 1][0]].s - LEAD - .05)) ph0 = PH[i]; }
+    var html = '';
+    if (ph0 && ph0[0] >= HOOK_N && t >= A.leave + .5)
+      ph0.forEach(function(j){ var w = WORDS[j], on = t >= w.s - LEAD, k = out(P(t, w.s - LEAD, w.s - LEAD + .2));
+        var col = /^(backwards|shorter|feels|ease|out)/i.test(w.d) ? 'var(--acc)' : 'var(--paper)';
+        html += '<span style="opacity:' + (on ? 1 : 0) + ';transform:translateY(' + (1 - k) * 12 + 'px);color:' + col + '">' + w.d.replace(/</g, '') + '</span>'; });
+    $('cap').innerHTML = html;
+  }
+  window.setVoice = function(v){ if (v && v.words && v.words.length) { WORDS = v.words; anchors(); } };
+  // sound: paper sliding while the bars fill, one soft lid as both finish; keys while the rule types
+  function buildCues(){
+    var Q = [{ t: A.leave, k: 'swish', d: .4, g: .3 }], c;
+    SW.forEach(function(q, i){ if (q[0] > DUR - .8) return; Q.push({ t: Math.max(.05, q[0]), k: 'swish', take: i % 2 ? 'paper_slide2' : 'paper_slide1', d: .9, g: .22 }); if (q[1] < DUR - .4) Q.push({ t: q[1], k: 'tap', take: 'lid', g: .34, p: i % 2 }); });
+    var t1; for (c = 0, t1 = A.fix + .3; t1 + c * .09 < A.codeEnd; c++) Q.push({ t: t1 + c * .09, k: 'tick', take: c % 2 ? 'key2' : 'key1', g: .1, p: (c * 5) % 7 });
+    Q.push({ t: A.ten, k: 'tap', take: 'glass_clink', g: .3 });
+    [A.up, A.dn, A.ck].forEach(function(a, i){ Q.push({ t: a, k: 'tap', g: .28, p: 3 + i * 2 }); });
+    Q.sort(function(a, b){ return a.t - b.t; });
+    window.CUES = { dur: DUR, cues: Q, mix: { fx_db: -10 }, bed: { bpm: 240 / (DUR / 8), origin: 0, gain: .3, chords: [[45, 57, 64, 67, 71], [41, 57, 60, 64, 69], [43, 55, 62, 67, 71], [40, 55, 59, 64, 67]] } };
+  }
+  window.seek = seek; window.render = seek; window.DURATION = DUR;
+  document.fonts.load("800 72px 'Bricolage Grotesque'").then(function(){ return document.fonts.load("500 22px 'JetBrains Mono'"); }).then(function(){ return document.fonts.load("600 20px Inter"); }).then(function(){ return document.fonts.ready; })
+    .then(function(){ window.ELEMENT_SOUND = true; [].forEach.call(document.body.children, function(c){ if (!/^(SCRIPT|STYLE)$/.test(c.tagName)) c.setAttribute('data-sfx', 'tree'); });
+      anchors(); seek(+(new URLSearchParams(location.search).get('t') || 0)); document.documentElement.dataset.ready = 1; });
+})();
+</script>
+</body>
+</html>

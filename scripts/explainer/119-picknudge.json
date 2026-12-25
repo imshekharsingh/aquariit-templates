@@ -8,15 +8,15 @@
  "vignette": true,
  "cover": 1.7,
  "voice": {
-  "text": "Why do your cards jump when you pick one? Picking adds a border, and a border takes up space. So the card gets taller, and pushes the ones below. Here's the fix: use an outline instead. It's drawn around the card, and takes no space at all. Now pick any one, and the rest stay put. Works on sizes, plans and photos.",
+  "text": "Why do your cards jump; when you pick one? Picking adds a border, and a border takes up space. So the card gets taller, and pushes the ones below. Here's the fix: use an outline instead. It's drawn around the card, and takes no space at all. Now pick any one, and the rest stay put. Works on sizes, plans and photos.",
   "voice": "af_heart",
-  "speed": 0.86,
+  "speed": 0.85,
   "gap": [
-   0.3,
-   0.5,
-   0.5,
    0.4,
+   0.55,
+   0.55,
    0.5,
+   0.55,
    0.6
   ]
  },
