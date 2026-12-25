@@ -111,11 +111,13 @@ for w,x in(('Air fryer',1.22),('Oven',3.03)): o=lib.rbox('lc',1.66,.07,.66,.05,C
 BK=d_()
 PT=group('plant'); lathe('pot',[(0,0),(.62,0),(.80,1.15),(.86,1.15),(.86,1.32),(.74,1.32),(.70,1.05),(0,1.05)],m=OR); LEAF=sm('leaf',(.03,.30,.10),.45,.3)
 for i in range(9): a=2*math.pi*i/9+.3; h=1.5+.5*(i%3); o=sculpt('lf',cushion((0,0,.62),(.24,.05,.62),.045),(-.4,-.2,-.2),(.4,.2,1.5),.03,LEAF); o.rotation_mode='XYZ'; o.rotation_euler=(.35+.28*(i%3),0,a); o.location=(0,0,1.0)
-PT=PT(); ALL=(AF,CUT,OV,PN,RK,BK,PT,KIT,CAV)
+OVL=bpy.data.objects['ovlamp']; OVE=OVL.data.energy; PT=PT(); ALL=(AF,CUT,OV,PN,RK,BK,PT,KIT,CAV)
 SHOTS=(0,3.3,9.4,13.2,18.4,24.2,28.6)
 def frame(t):
     i=min(sum(t>=x-1e-6 for x in SHOTS)-1,len(SHOTS)-2); tl=t-SHOTS[i]; L=SHOTS[i+1]-SHOTS[i]; q=e(tl,-.3,L); [show(o,False) for o in ALL]; air(t,False); AF.location=(0,0,0); AF.scale=OV.scale=(1,1,1); OV.location=(0,0,0); RK.scale=(1,1,1); RK.location=(0,0,0); DR.location=(0,0,0)
-    if i==0: show(AF,True); DR.location=(0,-2.1*e(tl,.35,1.35),0); far(mix((0,-.9,2.55),(.05,-1.1,2.5),q),mix(-26,-20,q),mix(25,28,q),mix(5.0,5.4,q),fs=1.0)
+    OVL.data.energy=OVE
+    if i==0:                                             # the choice itself: the air fryer opens on the counter, then the oven under it lights up
+        show(AF,True); show(OV,True); show(KIT,True); on=e(tl,1.75,2.45); OVL.data.energy=OVE*(.02+.98*on); AF.scale=(.98,)*3; AF.location=(-.15,1.35,6.04); DR.location=(0,-2.1*e(tl,.35,1.35),0); far(mix((0,-.2,6.95),(0,-.2,5.80),e(tl,1.3,2.9)),mix(-17,-12,q),mix(25,22,e(tl,1.3,2.9)),mix(7.4,8.0,e(tl,1.3,2.9)),fs=1.5)
     elif i==1: show(CUT,True); air(tl,tl>2.8,e(tl,2.8,3.6)); FAN.rotation_euler=(.42,0,-14*max(tl-.9,0)); far((0,0,3.05),mix(-9,-4,q),mix(13,10,q),mix(5.7,5.3,q),fs=1.2)
     elif i==2: show(PN,True); k=e(tl,1.3,2.2); KN.rotation_euler=(0,math.radians(60*k),0); g=e(tl,2.1,2.5); FE.default_value=1.4*g; FC.default_value=(.05+.9*g,.06+.05*g,.07-.06*g,1); far((0,0,4.65),mix(-10,-5,q),mix(9,7,q),mix(5.4,4.9,q),fs=1.0)
     elif i==3: show(RK,True); show(CAV,True); k=e(tl,.9,2.3); RK.location=(0,-2.4+4.0*k,.22); FN2.rotation_euler=(math.pi/2,-13*tl,0); far(mix((0,-.8,3.0),(0,-.6,3.0),q),mix(-9,-4,q),mix(19,16,q),mix(7.6,7.2,q),fs=1.2)
