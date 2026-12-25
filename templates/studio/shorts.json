@@ -8,9 +8,9 @@
       "showreel-19-numbers",
       "showreel-18-overscroll",
       "showreel-23-sideways",
+      "showreel-36-tabs",
       "showreel-15-transform",
       "showreel-16-balance",
-      "showreel-36-tabs",
       "showreel-29-flash"
     ]
   },
@@ -90,6 +90,7 @@
       "title": "Make your tab underline slide, not jump, with one line and transform #Shorts",
       "description": "You tap a tab and the underline blinks to its new place. It feels cheap because nothing moves.\n\nEach tab draws its own border, so one switches off as another switches on.\n\nUse one line for the whole bar and move it:\ntransform: translateX(the tab's left) scaleX(the tab's width);\ntransition: transform .3s;\n\nWith a line 1px wide and transform-origin: left, it slides to the new tab and stretches to fit.\n\nJump or slide, which do you like more? One word in the comments.\n\nSubscribe for a one-line web fix every day.\n\n#css #uidesign #webdev #Shorts"
     },
+    "showreel-46-tabwiggle": {"key": "trial:2026-12-31-r", "title": "Why your tabs wiggle when you tap them, and the CSS fix #Shorts", "description": "You tap a tab, it turns bold, and every tab beside it jumps sideways.\n\nBold letters are wider than regular ones, so the bold tab needs more room and shoves its neighbours along.\n\nHide a bold copy of the label inside every tab, with the same text in a data-text attribute:\n.tab { display: inline-block; }\n.tab::after { content: attr(data-text); font-weight: 800; display: block; height: 0; visibility: hidden; }\n\nUse the weight of your active tab. Every tab is now as wide as its bold self, so nothing moves.\n\nSource: MDN, attr().\n\nHave you seen tabs do this? Yes or never in the comments.\n\nSubscribe for a one-line web fix every day.\n\n#css #webdev #uidesign #Shorts"},
     "showreel-35-list": {
       "key": "trial:2026-12-24-r",
       "title": "Why your list jumps when you delete a row, and how to make it glide #Shorts",

@@ -8,6 +8,10 @@ Format (at most 6 lines):
 
 
 
+## 25 Dec 2026 ~10:50 IST · claude/shorts-tabwiggle · YouTube words for the tab wiggle repost
+- templates/studio/shorts.json: words for showreel-46-tabwiggle (repost trial Thu 31 Dec); no "ok" line on purpose, so only the client's approval in the app releases it.
+- Older-reels queue: 36-tabs moved up to Mon 28 Dec, so two tab topics are not one day apart on the channel; 15-transform Tue 29, 16-balance Wed 30, 29-flash stays Thu 31.
+
 ## 25 Dec 2026 ~12:35 IST · claude/project-thread-o6fq6f · Keyboard and router openings; one-frame flash in Blender films
 - Keyboard: a flat, dark, cheap keyboard lies beside the mechanical one from frame 0; strokes are in the middle of the picture, deeper, and the board hops. Same stroke times, so the sound is unchanged. Router: the pull-back starts at once.
 - FLASH: with use_persistent_data on, the frame in which an object stops moving can be lit wrongly (one brighter frame). Off now in scripts/blender/lib.py and techlook/lib.py; compared on three films (egg_dent, megapixels, story_soup; 3 frames each, 26 samples, half size): 8 of 9 frames identical, one differs by at most 1 level of 255, time per frame the same. Four story scenes set it in their own files (story_soup, story_button, story_pencil, story_key). The finished power bank and refurbished films were scanned: no flash.
