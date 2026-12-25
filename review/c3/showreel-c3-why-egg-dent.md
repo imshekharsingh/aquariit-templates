@@ -1,7 +1,7 @@
 # Review: showreel-c3-why-egg-dent (c3, postOn 2026-12-29 postAt 13:00 IST)
 
 IDEA: Why does a boiled egg have a dent? The shell bursts off and shows the dent. Cut-away: as an egg cools the inside shrinks and air slips in at the wide end; boiling sets the white round that pocket. The payoff: crack the wide end first and the shell lets go. New first line (24 Dec): "Peeling wrecks your egg? Start at this dent."
-STEP: Stills and a moving cut passed by the coordinator (24 Dec). Full-size render not made yet.
+STEP: Stills and a moving cut passed by the coordinator (24 Dec). Full-size render made and finished 25 Dec 07:53 IST; two lines crossed the spoon and the returning shells, so their times moved (egg_dent.captions.json) and the finish runs once more.
 NEXT: blender.yml scene=egg_dent name=c3-why-egg-dent frames=588 (24 fps, 24.5 s), then blender-finish.yml with egg_dent.captions.json, snd_egg_dent.py, voice_run 51567025912. The coordinator sees the finished file before the app; the client approves it in the app.
 FILES: scripts/blender/egg_dent.py, egg_dent.captions.json, snd_egg_dent.py, realsound.py (recordings only), c3_table.py.
 ## CLIENT
