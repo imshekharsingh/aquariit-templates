@@ -12,6 +12,22 @@ Format (at most 6 lines):
 - templates/studio/shorts.json: words for showreel-46-tabwiggle (repost trial Thu 31 Dec); no "ok" line on purpose, so only the client's approval in the app releases it.
 - Older-reels queue: 36-tabs moved up to Mon 28 Dec, so two tab topics are not one day apart on the channel; 15-transform Tue 29, 16-balance Wed 30, 29-flash stays Thu 31.
 
+## 25 Dec 2026 ~12:35 IST · claude/project-thread-o6fq6f · Keyboard and router openings; one-frame flash in Blender films
+- Keyboard: a flat, dark, cheap keyboard lies beside the mechanical one from frame 0; strokes are in the middle of the picture, deeper, and the board hops. Same stroke times, so the sound is unchanged. Router: the pull-back starts at once.
+- FLASH: with use_persistent_data on, the frame in which an object stops moving can be lit wrongly (one brighter frame). Off now in scripts/blender/lib.py and techlook/lib.py; compared on three films (egg_dent, megapixels, story_soup; 3 frames each, 26 samples, half size): 8 of 9 frames identical, one differs by at most 1 level of 255, time per frame the same. Four story scenes set it in their own files (story_soup, story_button, story_pencil, story_key). The finished power bank and refurbished films were scanned: no flash.
+
+## 25 Dec 2026 ~11:30 IST · claude/project-thread-o6fq6f · 200 MP, new drive, router: captions on clear desk
+- Larger stills of every shot, with the real captions (finish.py) on top, before the full renders. Framing only: 200 MP hook, tray close-up and ending; new drive's open disk and Task Manager shot; the router's first frame. Keyboard needed nothing. No change to clock, sound, words or queue files.
+- A caption's `y` is the TOP of its words: two lines at 1470 fill about 1480 to 1610, so keep the picture above about 1440.
+## 25 Dec 2026 ~14:40 IST · claude/project-thread-oy02ej · Keyboard reel back for approval, new reel 121-tenjump
+- Keyboard (92-kbcover, Thu 7 Jan) has its Nº 96 film and asks for the client's OK again.
+- New main web reel for Fri 8 Jan, Nº 97 (121-tenjump): a number still jumps from 9.9 to 10.1 with tabular-nums, because a digit is added. Fix: min-width in ch plus text-align right on an inline-block (Chromium test: 31 px of movement at 48 px type, 0 px after). Hidden; the render queue films it.
+- /bartest/ (behind the sign-in, nothing stored): a phone test for the next web topic; open-items 93.
+
+## 25 Dec 2026 ~07:40 IST · claude/project-thread-rc961b · Teapot and jeans: nothing behind the words
+- teapot.py: from 9.6 s the camera stands further back, so the whole pot stays below the words (before, the lid passed behind them). Not rendered yet; the queue takes it from main.
+- jeans_rivets.captions.json: "the stitches snap / one by one," is two single lines, clear of the phone.
+- Coordinator's look at the test cuts: jeans words sit right of the stitch lines and the phone settles until the last frame; tape shows a quick rip on "you're pulling too fast" and the slow peel starts on "Go slow". c3_titles.py: a "close" entry can move words sideways ([from, to, y, px]).
 ## 25 Dec 2026 ~09:30 IST · claude/project-thread-oy02ej · Web reels 25 Dec to 6 Jan: new order, new openings
 - Client 25 Dec: unposted web reels may be reworked, today's too. Timer (93) asks for today's 14:00 slot; if he approves it, the keyboard reel (92) moves to Thu 7 Jan with a new caption in one push (two approved reels in one slot would both upload).
 - Order: 109 Sat 26, 95 Sun, 96 Mon, 97 Tue (new opening), 106, 107, 108, 120-samewait Sat 2 Jan (new: two loading bars), 110, 119-picknudge Mon 4 (new, replaces 111), 112, 113 Wed 6 (new opening).
@@ -5565,4 +5581,21 @@ showreel-c3-why-escalator-brushes (Blender finish run 51511564870, 26.0 s, 38,63
 - 25 Dec 2026 ~09:10 IST: re.toggle's suggested time is 1:30 PM for every piece not yet approved (client, 08:47 IST). The app's timer starts the older web Shorts at 9:07 AM (src/numbers.js backlogTick).
 - 25 Dec 2026 ~08:30 IST: Library by platform (Instagram / YouTube, never added up), one Sort button (totals or per 1,000, period, type), the first-3-seconds share in /api/perf (skip_pct) (client 25 Dec 07:48, 07:50).
 - 25 Dec 2026 ~09:20 IST: "+ Reference" shows only in the Lab (client, 09:16 IST); airplane mode is a phone toggle now (scripts/toggle/airplane-mode), held until its new film is stored.
+- 25 Dec ~09:30 IST, thread "Reply to comments from the Library": Library comments for Instagram and YouTube with drafted replies, Post reply (5 s Undo), Edit, Skip and Delete (two taps, our own replies only). src/comments.js, read by the 2-minute timer, one channel per tick; workflow comments.yml carries locked drafts only. YouTube works per channel once it is reconnected with the comments permission.
 - 25 Dec 2026 ~09:55 IST: the tree and the door frame (live piano) and re.toggle's new Airplane mode (Mon 4 Jan) are up for the client's OK.
+- 25 Dec 2026 ~12:20 IST: re.toggle's longer Sunday piece One day (showreel-toggle-12-one-day, Sun 3 Jan 13:30) added for the client's OK; film stored by toggle-film.yml.
+- 25 Dec 2026 ~12:35 IST: Tech waterproof phone (Tue 29 Dec 14:00) is up for the client's OK; the spare key and Midnight are hidden until their new openings are filmed.
+- 25 Dec 2026 ~11:40 IST: ig-collect.yml's evening fallback read is skipped until Sat 26 Dec 05:30 IST (database reads near the daily limit); the app's own four reads start Sat 05:45 (src/numbers.js FIRST).
+- 25 Dec 2026 ~11:05 IST: One Last Thing Nº 15 "The gate for two" (Thu 7 Jan 13:00): scene, words, cover, review, render-queue entry; hidden until its film is looked at. Drawn as 135 x 240 game pixels at exactly 8 x 8, a new look for the channel; live piano 383383 (CC0) in scripts/sound/foley.
+- 25 Dec 2026 ~11:10 IST: One Last Thing Nº 16 "Do not touch" (Fri 8 Jan 13:00): scene, words, cover, review with the originality search, render-queue entry; hidden until its film is looked at. Real recorded sounds, no music.
+- 25 Dec 2026 ~12:30 IST: One Last Thing: the spare key (28 Dec) and Midnight at nine (31 Dec) get faster openings and leave the app until the new films are looked at. New in scripts/blender/finish.py: a {"cut": [s, s]} row in a captions file leaves a stretch of the silent master out, so no new 3D render.
+- 25 Dec 2026 ~11:00 IST: Library comments live; a red critical card first on Today for limits and security (src/critical.js: kept in the private store so it loads without the database, told to the phone once per level, hourly check started by the app's timer); Upkeep workflow (limits, locked daily data copy, clear-out of old test versions; client yes 25 Dec); sign-in changes; Tech power bank reel (Sat 26 Dec) up for the client's OK.
+- 25 Dec ~10:35 IST (channel branding thread): scripts/profiles-read.mjs reads every live profile, Instagram (official API) and YouTube (public pages), with no app sign-in or database: ig-collect.yml profiles=true. Turns Out: Instagram name, YouTube handle and seven public music playlists are still open.
+- 25 Dec 2026 ~11:00 IST: re.toggle Focus, the lion (Thu 7 Jan) up for the client's OK as its own piece beside the approved Focus; a Channel details item with `read` newer than a Done tap opens again.
+- 25 Dec 10:46 IST (new-look web trials): showreel-105-menugap (2026-12-30 13:00) is finished, looked at on frames and unhidden, with its trial-plan entry.
+- 25 Dec ~10:45 IST (web trial thread; client 25 Dec: close as much as possible by 1 PM): next week's two winner reposts picked: 46-tabwiggle Thu 31 Dec, 23-sideways Sun 3 Jan, 12:00 IST; spare 15-transform.
+- 25 Dec ~11:00 IST (web trial thread): trial-daily.yml prepare now covers 10 days (was 5) and reads the app's numbers once per run instead of twice; it still posts nothing.
+- 25 Dec 2026 ~11:20 IST: the client's newest reference (glass sidebar, 25 Dec) is studied: design/references.md RS-56-1..3, planned web reel on tab text that vanishes under a sliding highlight.
+- 25 Dec 2026 ~12:30 IST: the client's second reference of the day (two reels in one clip) is studied: RS-57-1..3. It was missed at first because asks.mjs printed pictures and lines on two streams and the clip's line was cut out of the log; asks.mjs now uses one stream.
+- 25 Dec ~11:05 IST (channel branding thread): Turns Out Instagram name is now "Turns Out" (read live); its YouTube handle stays @itturns.out2019 (itturns.out is taken). Left in Channel details: one optional music playlist and the four Meta app items; re.toggle read live 11:40, all in place.
+- 25 Dec 11:20 IST (Turns Out, popcorn and toast): both drawn whole at small size with their words before the full render; the camera now looks higher in the toast, so the table stays under the words, and both last lines moved to the top.

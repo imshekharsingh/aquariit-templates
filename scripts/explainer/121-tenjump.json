@@ -1,0 +1,152 @@
+{
+ "name": "showreel-121-tenjump",
+ "seek": "scripts/explainer/121-tenjump.html",
+ "style": "Main web reel Fri 8 Jan, the November look (design/nov-look.md, house web-nov-classic). A bike computer reads speeds around 10: each time the number gains a digit, the unit beside it jumps; with room kept for the longest number it stays.",
+ "dur": 23.9,
+ "fps": 60,
+ "grain": 4,
+ "vignette": true,
+ "cover": 1.9,
+ "voice": {
+  "text": "Why does your number still jump; at 10? Tabular nums made every digit the same width. But ten has one digit more, so everything beside it moves. Here's the fix: keep room for the longest number, and line it up on the right. Now it crosses ten, and nothing moves. Works on speeds, prices and scores.",
+  "voice": "af_heart",
+  "speed": 0.87,
+  "gap": [
+   0.5,
+   0.55,
+   0.55,
+   0.55,
+   0.55
+  ]
+ },
+ "caption": "Your number still jumps at 10? 🚲 tabular-nums isn't enough: it gives every digit the same width, but 10.1 has one digit more than 9.9. So whatever stands beside it moves.\n\nKeep room for the longest number, and line it up on the right:\n\n.speed {\n  display: inline-block;\n  font-variant-numeric: tabular-nums;\n  min-width: 4ch;\n  text-align: right;\n}\n\n1ch is as wide as a zero, so count the characters: 10.1 is four. Expecting 100.0? Use 5ch.\n\nWorks on speeds, prices and scores.\n\nSource: MDN, min-width and the ch unit.\n\nYou asked for this one under our number wiggle reel. Thank you!\n\nSend this to whoever built your timer.\n\nFollow for a one-line fix every day.\nWhat should we fix next? Tell us what bugs you on your phone 👇",
+ "keywords": [
+  "css min-width",
+  "ch unit css",
+  "tabular-nums",
+  "number layout shift",
+  "text-align right",
+  "web design",
+  "css"
+ ],
+ "hashtags": [
+  "#css",
+  "#webdev",
+  "#uxdesign",
+  "#frontend",
+  "#csstips"
+ ],
+ "sources": [
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/length",
+   "note": "ch: the width of the glyph 0 in the element's font"
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/min-width",
+   "note": "min-width sets the smallest width of an element"
+  }
+ ],
+ "series": {
+  "n": 97
+ },
+ "qa": {
+  "subject": [
+   36,
+   206,
+   504,
+   512
+  ],
+  "palette": {
+   "look": "web-nov-classic",
+   "ground": [
+    "#121110"
+   ],
+   "lead": "#ffb547",
+   "support": [
+    "#1c1a1f",
+    "#24222a",
+    "#34303c"
+   ],
+   "text": "#f2efe8",
+   "hot": "#ff5a4a"
+  },
+  "focus": {
+   "demo": [
+    36,
+    206,
+    504,
+    512
+   ],
+   "subject": [
+    36,
+    206,
+    504,
+    512
+   ],
+   "from": 2.6,
+   "to": 8.6
+  }
+ },
+ "max_len": 25,
+ "sound": "real",
+ "calm": {
+  "dur": 20.94870930232558,
+  "beats": [
+   [
+    0,
+    10.398744186046512,
+    "the ring starts at three"
+   ],
+   [
+    10.398744186046512,
+    13.288732558139532,
+    "the fix: a quarter turn back"
+   ],
+   [
+    13.288732558139532,
+    20.94870930232558,
+    "the ring starts at twelve"
+   ]
+  ],
+  "steps": [
+   [
+    0,
+    6.17603488372093
+   ],
+   [
+    6.17603488372093,
+    10.29874418604651
+   ],
+   [
+    10.29874418604651,
+    20.94870930232558,
+    "loop"
+   ]
+  ],
+  "moves": [
+   [
+    2.3542325581395347,
+    2.904232558139535,
+    "the timer rises"
+   ],
+   [
+    7.2881511627906965,
+    8.088151162790696,
+    "the missing quarter"
+   ],
+   [
+    10.824197674418604,
+    12.461767441860463,
+    "the ring turns back"
+   ],
+   [
+    15.20205813953488,
+    16.60205813953488,
+    "it fills from the top"
+   ]
+  ]
+ },
+ "capture": {
+  "noGpu": true
+ }
+}

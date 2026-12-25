@@ -1,7 +1,7 @@
 {
   "workflow": "blender.yml",
   "posts": "2027-01-04T13:00",
-  "since": "2026-12-24T17:45",
+  "since": "2026-12-25T14:35",
   "inputs": {
     "scene": "story_pencil",
     "name": "story-12-pencil",

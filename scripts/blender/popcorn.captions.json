@@ -20,5 +20,5 @@
   [19.1, 20.6, "often have a leaky shell."],
   [20.8, 22.58, "Send this to whoever eats\nthe ones at the bottom."]
  ],
- "end": [["Not a bad seed.", "Just a small leak."], null, 22.7]
+ "end": [["Not a bad seed.", "Just a small leak."], "top", 22.7]
 }

@@ -144,7 +144,7 @@ def title(path,t):
 # ------------------------------------------------------------------ render
 E_=lambda k,d:type(d)(os.environ.get(k,d))
 S.render.engine='CYCLES'; c=S.cycles; c.device='CPU'; c.use_adaptive_sampling=E_('AD',.0)>0; c.adaptive_threshold=E_('AD',.0) or .01; c.use_denoising=True; c.denoiser='OPENIMAGEDENOISE'; c.denoising_input_passes='RGB_ALBEDO_NORMAL'; c.denoising_prefilter=E_('PF','ACCURATE'); c.max_bounces=E_('MB',4); c.diffuse_bounces=E_('DB',2); c.glossy_bounces=2; c.transmission_bounces=3; c.transparent_max_bounces=8
-c.caustics_reflective=c.caustics_refractive=False; c.sample_clamp_indirect=5; c.blur_glossy=.5; c.use_light_tree=False; S.cycles_curves.shape='RIBBONS'; S.cycles_curves.subdivisions=2; S.render.use_persistent_data=True
+c.caustics_reflective=c.caustics_refractive=False; c.sample_clamp_indirect=5; c.blur_glossy=.5; c.use_light_tree=False; S.cycles_curves.shape='RIBBONS'; S.cycles_curves.subdivisions=2; S.render.use_persistent_data=False
 if os.environ.get('TH'): S.render.threads_mode='FIXED'; S.render.threads=int(os.environ['TH'])
 S.render.resolution_x=int(os.environ.get('BL_W') or 1080); S.render.resolution_y=int(os.environ.get('BL_H') or 1920); S.render.resolution_percentage=int(os.environ.get('BL_PCT','100')); S.view_settings.view_transform='AgX'; S.view_settings.look='AgX - Medium High Contrast'; S.view_settings.exposure=.35; S.render.image_settings.file_format='PNG'
 MOVERS=[CARD,NOTE,TIN,THIM,RED,FLOWER,PETAL]; S.render.motion_blur_shutter=.3

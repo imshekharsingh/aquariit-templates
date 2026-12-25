@@ -4,7 +4,7 @@ import sys,os; HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(
 import powerbank as pb; from powerbank import *
 pb.UI=os.path.join(HERE,'gear','kb')
 SH=dict(hook=(0,3.5),dome=(3.5,7.7),apart=(8.45,13.45),worth=(19.7,24.85),send=(24.85,27.5),types=(100.,106.0)); END=27.5
-T=dict(taps=[(.12,'H'),(.40,'E'),(.64,'L'),(.90,'L'),(1.16,'O'),(1.62,'space'),(3.05,'enter')],capoff=3.85,squash=(6.15,7.05),part=9.3,join=12.6,feel=(101.1,102.3,103.5),
+T=dict(taps=[(.12,'G'),(.40,'N'),(.64,'H'),(.90,'V'),(1.16,'J'),(1.62,'space'),(3.05,'B')],capoff=3.85,squash=(6.15,7.05),part=9.3,join=12.6,feel=(101.1,102.3,103.5),
   run=[19.85,20.05,20.24,20.45,20.62,20.82,21.02,21.2,21.42,21.6,21.8],fall=22.1,quiet=[23.75,24.35],calm=22.5,knock=[24.95,25.15,25.32,25.52,25.72,25.88,26.1,26.32,26.6])
 P_=2.4      # one key pitch; about 1.26 x real size
 def loft(n,loops,mats,ix=None,cap0=True,cap1=True,sharp=32):
@@ -60,18 +60,19 @@ def leaf(x=.62):
     for y,w in((.24,.30),): o=mesh('lf',[(x+dx,y+dy,z) for dx,z in((.10,-.45),(.10,.02),(-.06,.18),(.06,.40)) for dy in(-w/2,w/2)],[(0,1,3,2),(2,3,5,4),(4,5,7,6)],[M['gold']],sharp=60); so=o.modifiers.new('s','SOLIDIFY'); so.thickness=.03; bev(o,.008,2,40); o.parent=R
     return R
 ROWS=(('QWERTYUIOP',0.),('ASDFGHJKL',.25),('ZXCVBNM',.75))
-def keys(only=None):
-    "a compact keyboard; returns root and a dict of moving caps with their rest places"
-    M=pb.M; R=empty('kb'); K={}; cs=capmat('c',CREAM,INKC); sl=capmat('s',SLATE,CREAM); en=capmat('o',ORNG,CREAM)
+def keys(flat=False):
+    "a compact keyboard; returns root and a dict of moving caps with their rest places. flat: the cheap one, dark, low and thin"
+    M=pb.M; R=empty('kb'); K={}; CREAM,INKC,ORNG,x_=(globals()['SLATE'],globals()['CREAM'],globals()['SLATE'],'f') if flat else (globals()['CREAM'],globals()['INKC'],globals()['ORNG'],''); cs=capmat(x_+'c',CREAM,INKC); sl=capmat(x_+'s',SLATE,CREAM); en=capmat(x_+'o',ORNG,CREAM)
     def add(n,x,row,w,side,top,tall=1.): o=keycap(w,side,top,tall); y=(1.5-row)*P_; o.parent=R; K[n]=(o,(x*P_,y,1.02)); o.location=K[n][1]; o.rotation_euler=(0,0,0); return o
     for r,(txt,ox) in enumerate(ROWS):
-        for i,c in enumerate(txt): add(c,-5.25+ox+i+.0,r,1.,cs,capmat('k'+c,CREAM,INKC,'k_'+c))
+        for i,c in enumerate(txt): add(c,-5.25+ox+i+.0,r,1.,cs,capmat(x_+'k'+c,CREAM,INKC,'k_'+c))
     add('bs',5.0,0,1.5,sl,sl); add('enter',4.62,1,2.25,en,en); add('shL',-5.62+.0,2,1.25,sl,sl) ; add('co',2.5,2,1,cs,cs); add('pt',3.5,2,1,cs,cs); add('shR',4.87,2,1.75,sl,sl)
     for n,x,w in(('ct',-5.12,1.25),('op',-3.87,1.25),('cm',-2.62,1.25)): add(n,x,3,w,sl,sl)
     add('space',1.0,3,6.0,cs,cs)
     add('fn',4.62,3,1.25,sl,sl) if 0 else add('fn',4.87,3,1.75,sl,sl)
-    c=tray('case',12.05*P_,4.45*P_,1.30,.55,.40,M['cream'],M['inkm'],.10); c.parent=R; c.location=(-.0,0,.0); p=rbox('plate',11.7*P_,4.1*P_,.10,.3,M['alu'],.01); p.location=(0,0,.62); p.parent=R
+    c=tray('case',12.05*P_,4.45*P_,1.30,.55,.40,M['ink'] if flat else M['cream'],M['inkm'],.10); c.parent=R; c.location=(-.0,0,.0); p=rbox('plate',11.7*P_,4.1*P_,.10,.3,M['alu'],.01); p.location=(0,0,.62); p.parent=R
     R.rotation_euler=(math.radians(4),0,0); R.location=(0,0,.62); f=rbox('foot',26,.8,.9,.2,M['ink'],.1); f.location=(0,4.4,-.55); f.parent=R
+    if flat: R.scale=(1,1,.42); R.location=(0,0,.3)
     return R,K
 def tap(t,a,d=.30,up=.16): return d*(e(t,a-.07,a)-e(t,a+.05,a+.05+up))
 def press(K,taps,t,d_=.30):
@@ -80,12 +81,17 @@ def press(K,taps,t,d_=.30):
         d=sum(tap(t,a,d_) for a,k in taps if k==n)
         if any(k==n for _,k in taps): o.location=(p[0],p[1],p[2]-d); out.append(o)
     return out
+def hop(t,at,h,w):
+    "the board jumps with each stroke; exactly still in between (a hair's width of motion makes Cycles light a frame differently)"
+    q=sum(h*math.exp(-((t-a)/w)**2) for a in at); return q if q>.002 else 0.
 def scene(x=-14,y=33,spot=(1,-1)):
     "desk, lamp, and the lamp's warm pool of light falling across it"
     desk(); l=bpy.data.lights.new('pool','SPOT'); l.energy=26000; l.color=(1.,.74,.46); l.spot_size=math.radians(38); l.spot_blend=.85; l.shadow_soft_size=1.6; o=link(bpy.data.objects.new('pool',l)); o.location=(-20,20,30); o.rotation_mode='QUATERNION'; o.rotation_quaternion=(Vector((*spot,0))-o.location).to_track_quat('-Z','Y')
 def s_hook():
-    scene(); light(k=1.15); R,K=keys(); R.rotation_euler.z=.62; pk=spline([0,1.6,2.8,3.5],[(-2.6,-30,28),(-2.8,-32,30),(-2,-42,38.6),(-1.5,-42.6,39)]); tk=spline([0,1.6,2.8,3.5],[(.6,-2.6,1),(.6,-2.2,1),(0,-.6,1),(0,-.5,1)])
-    def f(t): shoot(pk(t),tk(t),52,(tk(t)[0],0,1.8),.42,-5); return [cam_()]+press(K,T['taps'],t),[]
+    "the two you choose between: every stroke of the mechanical one is seen and shakes it, the cheap flat one lies still"
+    scene(); light(k=1.15); a=.50; F,_=keys(True); F.location=(-5.6,10.2,.3); F.rotation_euler.z=a; R,K=keys(); R.rotation_euler.z=a; pk=spline([0,1.9,3.5],[(-5.6,-31,25),(-4.4,-33,27),(-3.4,-34,28)]); tk=spline([0,1.9,3.5],[(-.6,1.4,1),(-.5,1.9,1),(-.4,2.1,1)])
+    def f(t):
+        h=hop(t,[b for b,_ in T['taps']],.20,.06); R.location=(0,0,.62+h); shoot(pk(t),tk(t),50,(0,-.5,1.8),.40,-4); return [cam_(),R]+press(K,T['taps'],t,.85),[]
     return f
 def cam_(): return pb.cam
 def domeobj():
@@ -141,9 +147,9 @@ def s_send():
     "low along the keys: every stroke is seen going down, the board hops"
     scene(); light(k=1.); R,K=keys(); R.rotation_euler.z=.40; tp=list(zip(T['knock'],('H','G','J','B','N','F','space','M','V')))
     def f(t):
-        h=sum(.12*math.exp(-((t-a)/.05)**2) for a in T['knock']); R.location=(0,0,.62+h); u=e(t,*SH['send']); shoot((-4.6+1.6*u,-23.5,14.5),(.3,-.6,1.6),52,(0,-1,1.8),.36,-4); return [cam_(),R]+press(K,tp,t,.46),[]
+        h=hop(t,T['knock'],.12,.05); R.location=(0,0,.62+h); u=e(t,*SH['send']); shoot((-4.6+1.6*u,-23.5,14.5),(.3,-.6,1.6),52,(0,-1,1.8),.36,-4); return [cam_(),R]+press(K,tp,t,.46),[]
     return f
-pb.UP.update(hook=.05,dome=.09,apart=.10,worth=.12,send=.14,types=.10)
+pb.UP.update(hook=.10,dome=.09,apart=.10,worth=.12,send=.14,types=.10)
 pb.SH=SH; pb.T=T
 for n_ in SH: setattr(pb,'s_'+n_,globals()['s_'+n_])
 if __name__=='__main__':

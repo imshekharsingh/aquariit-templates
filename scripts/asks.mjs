@@ -34,6 +34,7 @@
 //          refs:     studied/used references older than 2 days are hidden by the app (nothing deleted here)
 // Usage: node scripts/asks.mjs
 const SITE = (process.env.SITE_BASE || 'https://templates.aquariit.com').replace(/\/$/, ''), ACTION = process.env.ACTION || 'read';
+console.error = console.log;   // one stream (25 Dec 2026): pictures on stderr cut into stdout's lines in the run's log, and a reference's own line was lost that way
 const die = (m) => { console.error('✗ ' + m); process.exit(1); };
 let items = [];
 if (ACTION !== 'read' && ACTION !== 'list' && ACTION !== 'tidy' && ACTION !== 'feedback' && ACTION !== 'feedback-done' && ACTION !== 'refs' && ACTION !== 'refs-done' && ACTION !== 'refs-study' && ACTION !== 'refs-test') { try { items = JSON.parse(process.env.ASKS || '[]'); } catch (e) { die('ASKS is not valid JSON: ' + e.message); } if (ACTION === 'unmark' && (!Array.isArray(items) || !items.length || !items.every((id) => /^showreel-[a-z0-9-]{1,60}$/.test(id)))) die('unmark: ASKS is ["showreel-..."]');

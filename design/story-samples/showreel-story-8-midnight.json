@@ -1,7 +1,7 @@
 {
  "name": "showreel-story-8-midnight",
  "seek": "design/story-samples/showreel-story-8-midnight.html",
- "dur": 38.0,
+ "dur": 36.3,
  "fps": 30,
  "grain": 0,
  "vignette": false,
@@ -34,7 +34,7 @@
   "edges_ok": [
    {
     "from": 0,
-    "to": 38.0,
+    "to": 36.3,
     "sides": [
      "left",
      "right",
@@ -47,7 +47,7 @@
   "textclear_ok": [
    [
     0,
-    38,
+    36.3,
     "older messages scroll away under the chat's header, as in any phone chat; every message is clear while it is being read"
    ]
   ]

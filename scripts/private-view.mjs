@@ -60,7 +60,7 @@ function openRun(id, dir) {
   if (lost) console.log(`WARNING: ${lost} piece(s) with no name: a picture is missing or cut short, so run it again`);
   if (!Object.keys(f).length) console.log('no locked files in run ' + id); console.log(`${dir}/log.txt  the run's own lines`);
 }
-async function ask(wf, inputs) {
+export async function ask(wf, inputs) {
   const k = newKey(), id = keyId(k.pub); mkdirSync(KEYS, { recursive: true, mode: 0o700 }); writeFileSync(`${KEYS}/${id}.pem`, k.pem, { mode: 0o600 });
   gh('-X', 'POST', `repos/${REPO}/actions/workflows/${wf}/dispatches`, '-f', 'ref=' + (process.env.VIEW_REF || 'main'), ...Object.entries({ ...inputs, key: k.pub }).flatMap(([a, b]) => ['-f', `inputs[${a}]=${b}`]));
   let run = null; for (let t = 0; t < 60; t++) { await wait(8); run = JSON.parse(gh(`repos/${REPO}/actions/workflows/${wf}/runs?per_page=15`)).workflow_runs.find((r) => r.display_title.includes(k.pub)) || run; if (run && run.status === 'completed') break; }

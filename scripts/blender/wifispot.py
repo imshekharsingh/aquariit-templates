@@ -5,7 +5,7 @@ import refurb as rf; from refurb import *
 sys.path.insert(0,os.path.join(HERE,'gear')); from rt_ui import WALLS,HW,HD,SPOT
 pb=rf.pb; pb.UI=os.path.join(HERE,'gear','rt')
 SH=dict(hook=(0,4.),walls=(4.,9.),move=(9.,15.),test=(15.,21.),plan=(21.,26.),send=(26.,30.)); END=30.
-T=dict(up=(9.7,11.0),front=(11.5,13.2),climb=(12.9,14.2),glide=(11.7,13.3),d1=(16.6,17.6),d2=(18.2,18.6),d3=(22.0,22.6),back=(.7,2.6),peek=(27.4,28.4))
+T=dict(up=(9.7,11.0),front=(11.5,13.2),climb=(12.9,14.2),glide=(11.7,13.3),d1=(16.6,17.6),d2=(18.2,18.6),d3=(22.0,22.6),back=(.05,1.9),peek=(27.4,28.4))
 WH=3.4; FZ=.5; SHELF=2.6
 def cloth(n,col,sc=9.):
     m=pb.mat(n,col,.92,sheen=.35); k=N(m); tc=k.n('ShaderNodeTexCoord').outputs['Object']; mp=[k.n('ShaderNodeTexWave',{'Vector':tc,'Scale':sc,'Distortion':.6},bands_direction=x).outputs[1] for x in('X','Y')]; k.bump(k.math('MAXIMUM',*mp),.5,.02); return m
@@ -54,7 +54,7 @@ def small(x,y,z,rz,k=.42,lean_=.35):
 def s_hook():
     dim(); L,C,W,TV,K=house(); R=router(); R.location=CORNER; P=small(7.4,7.4,FZ+2.,-.1)
     def f(t):
-        C.default_value=4.2*t; g=1-e(t,*T['back']); x=2*e(t,*SH['hook']); p=np.array((-7+x,-59,67))*(1-g)+np.array((1.+x,-24,29))*g; q=np.array((.6,-.6,1.))*(1-g)+np.array((6.6,5.2,2.2))*g; shoot(tuple(p),tuple(q),60,tuple(np.array((0,0,2))*(1-g)+np.array((7.4,7.4,4))*g),.6,-3); return [cam_()],[C]
+        C.default_value=4.2*t; g=1-e(t,*T['back']); x=2*e(t,*SH['hook']); p=np.array((-7+x,-59,67))*(1-g)+np.array((1.+x,-24,29))*g; q=np.array((.6,-.6,1.))*(1-g)+np.array((7.7,5.2,2.2))*g; shoot(tuple(p),tuple(q),60,tuple(np.array((0,0,2))*(1-g)+np.array((7.4,7.4,4))*g),.6,-3); return [cam_()],[C]
     return f
 def s_walls():
     "right up to one wall: bright on the router's side, dim behind it"

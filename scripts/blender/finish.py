@@ -2,6 +2,7 @@
     python3 finish.py <silent.mp4> <captions.json> <sound file> <out.mp4>
 captions.json: [{"from": s, "to": s, "lines": ["Earbuds can hush", "a {b:plane's roar.}"]}]; {b:..} is blue, {o:..} orange, the rest white.
 A cue may also have "y" (top of the words), "size", "ink" and "shade"; cues may overlap, so a title can stand above the words. A web reel also has {"from": s, "to": s, "pill": "ONE-LINE FIX"} cues: the small series tag at the top (design/follow-fix.md), {o:..} orange. "y" and "size" on a pill make it a title with the reel's question.
+{"cut": [s, s]} leaves that stretch of the silent master out; every other time in the file, and the sound, is in the finished film.
 Needs ffmpeg, Pillow and the Inter Display font (Ubuntu package fonts-inter)."""
 import json, re, subprocess, sys
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
@@ -61,9 +62,13 @@ def main(video, captions, sound, out):
     w, h = map(int, probe(video, 'v:0', 'stream=width,height').split(','))
     num, den = map(int, probe(video, 'v:0', 'stream=r_frame_rate').split('/'))
     seconds, sound_seconds = float(probe(video, 'v:0', 'stream=duration')), float(probe(sound, 'a:0', 'stream=duration'))
+    rows = json.load(open(captions))
+    cuts = [[round(s * num / den) for s in c['cut']] for c in rows if 'cut' in c] if isinstance(rows, list) else []
+    seconds -= sum(b - a for a, b in cuts) * den / num
     if abs(seconds - sound_seconds) > .1:
         sys.exit(f'picture is {seconds:.2f} s but sound is {sound_seconds:.2f} s')
-    rows = json.load(open(captions))
+    if cuts:
+        rows = [c for c in rows if 'cut' not in c]
     titles = Titles(rows, w, h) if isinstance(rows, dict) and rows.get('series') == 'c3' else None      # the Turns Out series has its own type (c3_titles.py)
     if titles:
         rows = []
@@ -72,8 +77,11 @@ def main(video, captions, sound, out):
     dst = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{w}x{h}', '-r', f'{num}/{den}', '-i', '-', '-i', sound,
                             '-vf', 'scale=out_color_matrix=bt709', '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p',
                             '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', out], stdin=subprocess.PIPE)
-    n = 0
+    n = read = 0
     while len(raw := src.stdout.read(w * h * 3)) == w * h * 3:
+        read += 1
+        if any(a < read <= b for a, b in cuts):
+            continue
         t = n * den / num
         if titles:
             raw = titles.draw(Image.frombytes('RGB', (w, h), raw), t).tobytes()

@@ -92,7 +92,7 @@ class Panel:
         for ins in(.32,.98):      # two rows along the scoop
             nx,nz=-np.sin(TH_)*abs(SZ)**0,0; dx,dz=np.gradient(EX),np.gradient(EZ); l=np.hypot(dx,dz); px,pz=EX+dz/l*ins,EZ-dx/l*ins; k=(pz<.1)&(px<SX-.25); px,pz=px[k],pz[k]; d=np.r_[0,np.cumsum(np.hypot(np.diff(px),np.diff(pz)))]; t=np.arange(.3,d[-1],.40); g=lambda t:np.stack([np.interp(t,d,px),np.interp(t,d,pz)],1); P.append(g(t)); Q.append(g(t+.05)-g(t)); Q[-1][-1]=Q[-1][-2]; K+=[1]*len(t)
         for ins in(.32,.92): z=np.arange(SZ-.35,-40,-.40); P.append(np.stack([0*z+SX-ins,z],1)); Q.append(np.stack([0*z,0*z-.05],1)); K+=[0]*len(z)
-        s.P,s.Q,s.K=np.concatenate(P),np.concatenate(Q),np.array(K); s.n=len(s.P); s.st=stitchmesh('ps',s.n); s.q=np.random.default_rng(3).random((s.n,6)); s.EP={}; s.top=None; s.pk=(1.,1.)
+        s.P,s.Q,s.K=np.concatenate(P),np.concatenate(Q),np.array(K); s.n=len(s.P); s.st=stitchmesh('ps',s.n); s.q=np.random.default_rng(3).random((s.n,6)); s.EP={}; s.top=None; s.pk=(1.,1.); s.lie=1.55      # lie = how far the ripped corner folds over; less leaves it standing off the cloth
     def surf(s,x,z,E,open_,curl,pull=0.,land=False):
         "the cloth in front of the pocket. open_ = how far the mouth gapes, curl = length of the ripped-off corner, pull = load on the corner, pk = how hard each rivet pinches the cloth"
         d,a=E; ro=np.hypot(x-SX,z-SZ); ph=np.arctan2(z-SZ,x-SX); X=x+0.; Z=z+0.
@@ -103,7 +103,7 @@ class Panel:
         if s.top is not None:      # the cloth lies over the thing pushed in
             cx,hw,foot,yf=s.top; wu=np.clip((hw+1.4-np.abs(x-cx))/1.35,0,1); wv=np.clip((z-foot+3.)/2.8,0,1); w=wu*wu*(3-2*wu)*wv*wv*(3-2*wv); y=y+w*np.maximum(0,yf(z)-y)
         if curl>.01 and not land:
-            u,v=x-SX,z-SZ; A=np.array([-.55*curl,.02]); B=np.array([0,-1.2*curl]); t=(B-A)/np.linalg.norm(B-A); n=np.array([-t[1],t[0]]); n=n if n[0]>0 else -n; d=(u-A[0])*n[0]+(v-A[1])*n[1]; R=.26+.05*curl; fm=1.+min(1.55,curl*.42); D=np.maximum(d,0); f=np.minimum(D/R,fm); ex=np.maximum(0,D-R*fm); du=R*np.sin(f)+ex*np.cos(fm); dy=R*(1-np.cos(f))+ex*np.sin(fm); k=d>0; X=np.where(k,X-n[0]*D+n[0]*du,X); Z=np.where(k,Z-n[1]*D+n[1]*du,Z); y=np.where(k,y+dy,y)
+            u,v=x-SX,z-SZ; A=np.array([-.55*curl,.02]); B=np.array([0,-1.2*curl]); t=(B-A)/np.linalg.norm(B-A); n=np.array([-t[1],t[0]]); n=n if n[0]>0 else -n; d=(u-A[0])*n[0]+(v-A[1])*n[1]; R=.26+.05*curl; fm=1.+min(s.lie,curl*.42); D=np.maximum(d,0); f=np.minimum(D/R,fm); ex=np.maximum(0,D-R*fm); du=R*np.sin(f)+ex*np.cos(fm); dy=R*(1-np.cos(f))+ex*np.sin(fm); k=d>0; X=np.where(k,X-n[0]*D+n[0]*du,X); Z=np.where(k,Z-n[1]*D+n[1]*du,Z); y=np.where(k,y+dy,y)
             if k.any(): xk,zk=X[k],Z[k]; yl=s.surf(xk,zk,edge(xk,zk),open_,0.,pull,True)[...,1]; y[k]=np.maximum(y[k],yl+.16*np.minimum(1.,D[k]/R)+.10*np.clip(f[k]-1.4,0,1))      # the flap lies on the cloth, never through it
         return np.stack([X,y,Z],-1)
     def at(s,p,*a): x,z=np.array([p[0],p[0]+.3,p[0]]),np.array([p[1],p[1],p[1]+.3]); q=s.surf(x,z,edge(x,z),*a); n=-np.cross(q[1]-q[0],q[2]-q[0]); return q[0],n/np.linalg.norm(n)
@@ -120,6 +120,15 @@ class Panel:
             u,v=s.P[:,0],s.P[:,1]-SZ; m=(s.K==0)&(v>-6.2); a=np.clip(t-np.where(m,snap(-v)+.03*s.q[:,5],1e9),0,9); go=a>0; sp=(s.q[:,:3]-[.35,0.,.25])*[7.,9.,9.]; C0=np.stack([u,field(u,s.P[:,1])+.35,s.P[:,1]],-1); C=np.where(go[:,None],C0+sp*a[:,None]-np.array([0,0,17.])*(a**2)[:,None],C); w=(6+9*s.q[:,3])*a; T=np.where(go[:,None],np.stack([np.cos(w)*np.cos(s.q[:,4]*6),np.sin(w),np.cos(w)*np.sin(s.q[:,4]*6)],-1),T); Nn=np.where(go[:,None],np.cross(T,[.3,.5,.81]),Nn); Nn/=np.linalg.norm(Nn,axis=1)[:,None]; sc=np.where(go,np.clip(1.5-a*1.6,0,1),1.)
         laystitch(s.st,C,T,Nn,sc=sc)
 PR=Panel()
+class Fray:
+    "loose threads along a torn edge: one row on the flap, one on the cloth it tore from"
+    def __init__(s,n=150,k=6):
+        r=np.random.default_rng(8); s.n,s.k=n,k; s.q=np.sort(r.uniform(.05,7.2,n)); s.L=np.where(r.random(n)<.12,r.uniform(.7,1.25,n),r.uniform(.16,.50,n)); s.b=r.normal(0,.55,n); s.c=r.normal(0,.5,n); s.up=r.uniform(.02,.22,n); s.r=r.uniform(.013,.024,n)
+        f=[(i*k*4+j*4+a,i*k*4+j*4+(a+1)%4,i*k*4+(j+1)*4+(a+1)%4,i*k*4+(j+1)*4+a) for i in range(n) for j in range(k-1) for a in range(4)]; s.o=mesh('fray',[(0,0,0)]*(n*k*4),f,[FRAY,FRAYB],sharp=180); pick=np.repeat(r.random(n)<.38,(k-1)*4); s.o.data.polygons.foreach_set('material_index',pick.astype('i'))
+    def set(s,open_,curl,pull):
+        g=np.clip((1.2*curl-s.q-.1)/.6,0,1); t=np.linspace(0,1,s.k)[None]; l=(s.L*g)[:,None]; x=SX-.06+l*t; z=SZ-s.q[:,None]+l*(s.b[:,None]*t+s.c[:,None]*t*t); P=PR.surf(x,z,edge(x,z),open_,curl,pull); P[...,1]+=.07+(s.up*g)[:,None]*t*t
+        a=np.arange(4)*math.pi/2; w=(s.r*np.where(g>0,1,0))[:,None]*(1-.55*t); O=np.stack([np.cos(a)*.3,np.sin(a),np.cos(a)],-1); setco(s.o,P[:,:,None]+w[:,:,None,None]*O[None,None])
+FRAY=mat('fray',(.74,.79,.84),.85,sheen=.3); FRAYB=mat('frayb',(.10,.20,.40),.85,sheen=.3); FR=Fray(); FR.o.hide_render=True
 # the coin pocket on the cloth behind, with its own two rivets
 CXZ=(10.1,15.3,-2.75); X=np.repeat(np.linspace(CXZ[0],CXZ[1],70)[None],60,0); Z=np.repeat(np.linspace(CXZ[2],-9.5,60)[:,None],70,1); q=np.minimum(np.minimum(X-CXZ[0],CXZ[1]-X),CXZ[2]-Z); strip('coin',X,Z,.12+.05*np.clip(q/.2,0,1),DEN,wear=.16+.75*np.exp(-(q/.10)**2),th=.10)
 for a,b in(((10.3,-3.0),(15.1,-3.0)),((10.3,-3.5),(15.1,-3.5)),((10.4,-3.9),(10.4,-5.4)),((15.0,-3.9),(15.0,-7.2))): seamline('cs',a,b,.24,gap=.40)
@@ -156,14 +165,14 @@ def haze():
     r=N_.new('ShaderNodeValToRGB'); l(mr.outputs[0],r.inputs[0]); el=r.color_ramp.elements; el[0].position=.0; el[0].color=(.10,.09,.08,1); el[1].position=1.; el[1].color=(.5,.52,.5,1)
     for p,c in((.40,.10),(.46,.95),(.53,1.),(.57,.16),(.66,.12),(.72,1.8),(.82,1.8),(.87,.3)): q=el.new(p); q.color=(c,c*.97,c*.92,1)
     g=back((1,1,1),1.5); l(r.outputs[0],g.inputs[0]); l(mix(lp.outputs['Is Camera Ray'],mix(lp.outputs['Is Glossy Ray'],old,g.outputs[0]),back((.30,.43,.30)).outputs[0]),out.inputs[0])
-CUTS=[0,7.0,16.9,22.6,END]
+CUTS=[0,7.0,16.9,22.6,30.,33.]      # the last one is the film's first shot
 FULL=9.6   # how deep the phone sits
 def push(t,t0,deep=FULL,d0=-9.,T=.62):
     "a drop into the pocket with a small bounce"
     x=(t-t0)/T
     return d0+(deep-d0)*min(1,max(0,x))**2 if x<1 else deep-1.1*math.exp(-5*(t-t0-T))*abs(math.sin(11*(t-t0-T)))
 def state(t):
-    PR.top=None; n=max(i for i in range(4) if t>=CUTS[i]); vis=lambda o,k:[setattr(x,'hide_render',not k) for x in[o]+list(o.children_recursive)]
+    PR.top=None; PR.lie=1.55; FR.o.hide_render=True; n=max(i for i in range(5) if t>=CUTS[i]); vis=lambda o,k:[setattr(x,'hide_render',not k) for x in[o]+list(o.children_recursive)]
     vis(CO,False); POST.hide_render=True; PR.pk=(1.,1.); hitf=lambda q,k=9.,w=30.: math.exp(-k*(t-q))*math.cos(w*(t-q)) if t>q else 0; sw=lambda q: math.exp(-4.5*(t-q))*abs(math.cos(13*(t-q))) if t>q else 0
     op=lambda d,b=.10: b+.75*e(d,-4,0)*(1-.55*e(d,2,9))
     if n==0:
@@ -178,12 +187,17 @@ def state(t):
         for k in RV: rput(k,show=False)
         d=push(t,7.15,FULL,-15.); d=d if t<9.6 else FULL-1.7*e(t,9.6,10.2)+1.7*e(t,10.25,10.7); d=d if t<11.3 else FULL-1.9*e(t,11.3,11.9)+2.5*e(t,12.0,12.35)
         cur=2.6*e(t,13.1,14.9)+3.4*e(t,15.05,15.5)+(.10*math.sin((t-15.)*5)*math.exp(-1.2*(t-15.)) if t>15 else 0); pull=.35*e(d,0,8)+sum(sw(y) for y in(7.77,10.7,12.35))*.9
-        drop(PH,d,.07*e(cur,1,4)); PR.set(t,op(d),cur,pull*(1-.7*e(cur,0,3)),snap=lambda q:13.12+.33*q-.05*np.maximum(0,q-5.3)*3); vis(PH,True)
+        drop(PH,d,.07*e(cur,1,4)); PR.set(t,op(d),cur,pull*(1-.7*e(cur,0,3)),snap=lambda q:13.12+.33*q-.05*np.maximum(0,q-5.3)*3); FR.set(op(d),cur,pull*(1-.7*e(cur,0,3))); FR.o.hide_render=cur<.1; vis(PH,True)
     if n==2:
         # the post comes through, the cap goes on; then the same hard push
         tp,tc=17.35,18.45; heal=1-e(t,16.9,17.25); h=max(0,hitf(tc,8,28)); d=push(t,19.6,FULL,-15.,.6); d=d if t<21.2 else FULL-1.8*e(t,21.2,21.7)+2.2*e(t,21.75,22.05); pull=.3*e(d,0,8)+(sw(20.2)+sw(22.05))*.9; drop(PH,d); PR.pk=(e(t,tc-.02,tc+.05),1.)
         rput('a',9.*(1-e(t,17.7,tc)) if t<tc else 0,1-.45*h,(tc-t)*7*(t<tc),True,pull,op(d)); rput('b',0,1,0,True,pull,op(d)); PR.set(t,op(d),1.9*heal,pull-.5*h)
         c,_=PR.at(RA,.1,0.,0.); POST.location=(c[0],c[1]-1.0+1.0*e(t,tp,tp+.3),c[2]); POST.hide_render=not(tp<t<tc); vis(PH,d>-14.9)
+    if n==4:
+        # the film opens here: your phone goes in, and a pocket held by thread alone rips at the corner
+        u=t-30.; PR.pk=(0.,0.); PR.lie=1.05; [rput(k,show=False) for k in RV]; d=push(u,.15,FULL,-9.5)
+        cur=2.8*e(u,.86,1.12)+3.2*e(u,1.14,1.5)+(.12*math.sin((u-1.5)*6)*math.exp(-1.4*(u-1.5)) if u>1.5 else 0); pull=.35*e(d,0,8)+.9*sw(30.77)
+        drop(PH,d,.07*e(cur,1,4)); PR.set(t,op(d),cur,pull*(1-.7*e(cur,0,3)),snap=lambda q:30.78+.05*q); FR.set(op(d),cur,pull*(1-.7*e(cur,0,3))); FR.o.hide_render=cur<.1; vis(PH,d>-14.9)
     if n==3:
         # the phone goes in, and two hard tugs that the corner shrugs off
         tk=23.0; f=min(1,max(0,(t-tk)/.55)); z=8.-9.6*f*f; CO.scale=(1,.55,1); CO.location=(12.7,float(field(12.7,-3))+1.3-1.27*e(f,.80,1.),z if f<1 else -1.6-2.7*e(t,tk+.55,tk+.85)); CO.rotation_euler=(9*(1-f),0,.6*(1-f)); vis(CO,False)      # no coin: one thing at a time (24 Dec)
@@ -191,21 +205,23 @@ def state(t):
         for i in range(2):
             q=25.3+.8*i
             if q<t<q+.5: d-=1.5*math.sin((t-q)/.5*math.pi)
-        pl=.3*e(d,0,8)+.8*sw(23.47)+.6*sum(sw(25.8+.8*i) for i in range(2)); drop(PH,d); [rput(k,0,1,0,True,pl,op(d)) for k in RV]; PR.set(t,op(d),0,pl); vis(PH,d>-16.9)
+        d-=1.2*e(t,26.95,27.25)-.8*e(t,27.25,27.5)-.4*e(t,27.5,END+.3)      # a last small tug, then it sinks back until the film ends
+        pl=.3*e(d,0,8)+.8*sw(23.47)+.6*sum(sw(25.8+.8*i) for i in range(2))+.3*sw(27.5); drop(PH,d); [rput(k,0,1,0,True,pl,op(d)) for k in RV]; PR.set(t,op(d),0,pl); vis(PH,d>-16.9)
     return n
 # camera: position, aim, lens, focus, softness, roll
 CK={0:[(0,(15.5,32,-2.5),(11.4,0,-5.4),46,(12,.8,-6.),.34,-3),(1.6,(12.5,32.5,-2.8),(11.4,0,-6.0),46,(12,.8,-7.),.34,-1),(2.35,(12.,31.,-3.2),(11.8,0,-6.5),46,(12,.8,-7.),.34,0),(3.25,(17.2,14.,-8.1),(14.0,0,-9.5),48,(16.,.2,-8.4),.28,-2),(5.7,(17.8,12.8,-8.),(14.2,0,-9.6),49,(16.,.2,-8.4),.24,-4)],
  1:[(7.0,(5.,34,-1.),(11.2,0,-6.2),45,(11,.8,-7.),.4,2),(8.4,(9.,31,-2.),(11.9,0,-6.0),46,(12,.8,-7.),.4,1),(10.5,(16.,25,-3.5),(13.4,0,-4.7),48,(15,.8,-7.6),.32,0),(14.6,(18.5,22,-4.),(14.2,0,-6.0),50,(16,1.,-8.4),.32,-1),(16.9,(17.,25,-4.),(13.6,0,-6.4),48,(15,1.3,-8.6),.34,-1)],
  2:[(16.9,(20.,12.5,-7.4),(15.6,0,-9.),52,(16.,.3,-8.4),.24,-3),(18.7,(19.5,13.,-7.6),(15.2,0,-9.),51,(16.,.3,-8.4),.24,-2),(20.2,(17.,25,-4.),(13.4,0,-5.6),48,(15,.8,-8.),.32,-1),(22.6,(13.,31,-3.),(11.8,0,-6.0),46,(14,.8,-8.),.34,0)],
- 3:[(22.6,(16.,33,1.),(11.8,0,-1.2),46,(12.6,.4,-4.),.36,-1),(24.4,(12.,36,.5),(10.6,0,-1.6),45,(12.6,.8,-6.),.4,0),(END,(5.,37,-.5),(9.6,0,-1.8),45,(13,.8,-7.),.45,1)]}
+ 3:[(22.6,(16.,33,1.),(11.8,0,-1.2),46,(12.6,.4,-4.),.36,-1),(24.4,(12.,36,.5),(10.6,0,-1.6),45,(12.6,.8,-6.),.4,0),(END,(5.,37,-.5),(9.6,0,-1.8),45,(13,.8,-7.),.45,1)],
+ 4:[(30.,(16.,31.,-5.),(12.0,0,-8.2),46,(14,.8,-7.5),.34,-2),(33.,(15.,28.5,-5.4),(12.4,0,-8.6),46,(15,1.,-8.4),.34,-1)]}
 KS={n:[spline([k[0] for k in K],[np.ravel(k[i]) for k in K]) for i in range(1,7)] for n,K in CK.items()}
 def camera_(t,n): p,g,l,f,a,r=[k(t) for k in KS[n]]; view(p,g,float(l[0]),f,float(a[0]),float(r[0]))
 MOV=[PH,CO,POST,CAM]+list(RV.values())
-FILM=[(0, 0), (5.6, 7.0)]      # (second of the film, second of the scene's own clock): the film leaves out what the story doesn't need; 653 frames, 27.2 s
+FILM=[(0, 30.), (2.9, 2.9), (5.6, 7.0)]      # (second of the film, second of the scene's own clock): the film leaves out what the story doesn't need; 653 frames, 27.2 s
 def clock(f): u=f/FPS_; a,b=[x for x in FILM if u>=x[0]-1e-6][-1]; return b+u-a
 def frame(f,pct,spp,path_):
     for o in MOV+[cd]: o.animation_data_clear()
-    S.frame_set(f); T=clock(f); n=max(i for i in range(4) if T>=CUTS[i]-1e-6)
+    S.frame_set(f); T=clock(f); n=max(i for i in range(5) if T>=CUTS[i]-1e-6)
     for d in(-1,1):
         g=f+d*.25; t=max(CUTS[n],min(CUTS[n+1]-1e-3,T+d*.25/FPS_)); state(t); camera_(t,n)
         for o in MOV: key(o,g,'location'); key(o,g,'rotation_quaternion' if o.rotation_mode=='QUATERNION' else 'rotation_euler')

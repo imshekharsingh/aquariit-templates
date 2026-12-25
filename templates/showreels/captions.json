@@ -7640,10 +7640,10 @@
    "wordsPerS": 2.4
   },
   "looked": {
-   "ok": false,
-   "line": "Getting its new number, Nº 96, for Thu 7 Jan.",
-   "by": "coordinator 24 Dec 17:52 IST (frames)",
-   "at": "2026-12-24T12:22:00Z"
+   "ok": true,
+   "line": "Same film you approved; only the number changed, from 83 to 96, for its new day, Thu 7 Jan.",
+   "by": "coordinator 25 Dec 10:52 IST (frames)",
+   "at": "2026-12-25T05:22:52Z"
   },
   "changed": "Moved from 25 Dec to Thu 7 Jan, because you approved the timer reel for 25 Dec. The number in the top tag and the last lines of the caption changed; picture, words and sound are the same. It needs your yes for the new day."
  },
@@ -7654,8 +7654,7 @@
   "note": "24 Dec 2026, thread 'Build the power bank Tech reel': remade in Blender (scripts/blender/powerbank.py, artwork in gear/, words in powerbank.captions.json). The old version said a third of the charge turns to heat and promised five charges; both were wrong and are gone. Uploads only on the client's approval in the app.",
   "postOn": "2026-12-26",
   "postAt": "17:30",
-  "hidden": true,
-  "status": "finishing",
+  "hidden": false,
   "aiLabel": false,
   "caption": "Is a 20,000 mAh power bank worth it? 🔋\n\nIt looks like four full charges for a 5,000 mAh phone. In real life, count on about three. The power has to change voltage on its way to your phone, and about a quarter of it is lost, mostly as heat.\n\nComparing two? Find \"rated capacity\" in the small print, on the bank, its box or the product page. A 20,000 mAh one often says about 13,000. That figure is measured at 5 volts and a phone battery works at just under 4, so 13,000 there still means about three charges, not two and a half.\n\nExample: Xiaomi's own 20,000 mAh bank gave its 5,110 mAh Redmi Note 14 Pro 5G 2.9 charges in the maker's own test. A phone with a smaller battery gets more.\n\nWorth it: long days out with no plug, or two people sharing.\nSkip it: one top-up a day. A 10,000 mAh one is lighter and does the job.\n\nFlying? Keep it in your cabin bag, never in checked luggage.\n\nSources: Xiaomi product and test pages, Anker support, FAA PackSafe. Not sponsored. The power bank and phones in the video are our own models.\n\nSend this to whoever just got one for Christmas.\n\nFollow for a gadget question before you buy it.\nHow many charges does yours give? 👇",
   "about": "Why a 20,000 mAh power bank gives a 5,000 mAh phone about three full charges, not four: about a quarter of the energy is lost on the way, mostly as heat. Worth it for long days away from a plug; a 10,000 mAh one is enough for one top-up a day. Comparing two? Go by the rated capacity in the small print.",
@@ -7705,7 +7704,16 @@
    "hero": "a cream 20,000 mAh power bank that opens to show four cells",
    "firstSecondTension": "yes",
    "payoff": "verdict"
-  }
+  },
+  "format": "xray",
+  "device": "phone",
+  "looked": {
+   "ok": true,
+   "line": "The melting butter and the fourth phone left dark explain it without a word, and the day passing on the clock is much cleaner without the props.",
+   "by": "coordinator (frames, not sound)",
+   "at": "2026-12-25T04:50:00Z"
+  },
+  "askNote": "Play it with sound: the studio can check levels and words, but can't hear it."
  },
  "showreel-tech-fast-charge": {
   "channel": "tech",
@@ -9534,7 +9542,7 @@
   "engine": "blender",
   "postOn": "2026-12-30",
   "postAt": "13:00",
-  "hidden": true,
+  "hidden": false,
   "caption": "Why does the menu close before you get there? 🫖 You point at the button, move down to the list, and it is gone.\n\nThere is a small gap between the button and the menu. For a moment the mouse is over neither, so the menu thinks you left. An invisible strip above the menu, as tall as the gap, keeps the mouse inside all the way down.\n\n.menu { position: absolute; }\n.menu::before { content: \"\"; position: absolute; inset: -16px 0 100%; }\n\nMake the -16px match your own gap.\n\nSend this to whoever built the menu that runs away.\n\nFollow for a one-line fix every day.\nMenus that open on hover: keep or ban? 👇",
   "aiLabel": false,
   "about": "New-look trial (bending paper, dark desk): the mouse falls into the gap between a button and its menu and the menu closes; an invisible bridge across the gap keeps it open.",
@@ -9579,7 +9587,14 @@
    "shotChanges": 0,
    "source": "plan",
    "wordsPerS": 2.7
-  }
+  },
+  "looked": {
+   "ok": true,
+   "line": "Film and new cover passed on frames",
+   "by": "coordinator 25 Dec 10:46 IST",
+   "at": "2026-12-25T05:16:00Z"
+  },
+  "askNote": "Play it with sound at least once. The studio checked the sound only on meters; nobody has heard it yet."
  },
  "showreel-106-photoburst": {
   "channel": "web",
@@ -10303,7 +10318,7 @@
   "note": "24 Dec 2026: made by thread 'Launch a storytelling channel', which sends the video, cover and words. Uploads only on the client's approval in the app.",
   "postOn": "2026-12-28",
   "postAt": "13:00",
-  "hidden": false,
+  "hidden": true,
   "aiLabel": false,
   "caption": "One key. One hook. Every time she came home, something new hung on it.\n\nSend this to someone who never has to knock.\n\nFollow for more stories like this one.\nWhose story should we tell next? Tell us in the comments.",
   "concept": "One Last Thing Nº 5: a house key leaves its hook and comes back with more of her life on it each time, until one wet night she stands at the door with a bag, and the key has a note on it.",
@@ -10326,8 +10341,8 @@
    "image": "scripts/cover/art/showreel-story-5-key.jpg"
   },
   "looked": {
-   "ok": true,
-   "line": "The same picture, now with a soft real piano",
+   "ok": false,
+   "line": "A new opening is being made; waits for a look at the new film",
    "by": "coordinator 25 Dec 9:25 AM IST",
    "at": "2026-12-25T03:55:00Z"
   },
@@ -10411,7 +10426,7 @@
   "note": "24 Dec 2026: made by thread 'Launch a storytelling channel', which sends the video, cover and words. Uploads only on the client's approval in the app.",
   "postOn": "2026-12-31",
   "postAt": "13:00",
-  "hidden": false,
+  "hidden": true,
   "aiLabel": false,
   "caption": "Grandpa can't stay up till midnight, so every year we move the clock.\nHe never noticed.\n\nSend this to the family group.\n\nFollow for more stories like this one.\nWill you make it to midnight?",
   "concept": "One Last Thing Nº 8: every New Year's Eve the family moves the clock so Grandpa can have his midnight at nine. At the real midnight, he writes in the group.",
@@ -10434,8 +10449,8 @@
    "image": "scripts/cover/art/showreel-story-8-midnight.jpg"
   },
   "looked": {
-   "ok": true,
-   "line": "Frames of the stored final passed; judged on frames, not on sound",
+   "ok": false,
+   "line": "A new opening is being made; waits for a look at the new film",
    "by": "coordinator",
    "at": "2026-12-25T01:12:00Z"
   },
@@ -11473,8 +11488,7 @@
   "note": "24 Dec 2026, thread 'Rethink the Tech channel': made in Blender. Uploads only on the client's approval in the app.",
   "postOn": "2026-12-29",
   "postAt": "14:00",
-  "hidden": true,
-  "status": "finishing",
+  "hidden": false,
   "aiLabel": false,
   "caption": "Is your phone really waterproof? 🌧️\nIt survived one swim. That doesn't mean it survives the next one.\n\nPhones keep water out with thin rubber seals. Drops, heat and age wear them down, and nothing on the screen tells you when that happens. So most warranties don't cover water damage.\n\nCheck yours:\n1. Turn the screen off and hold it under a bright light.\n2. Look along the edge, all the way round.\n3. See a gap, or a screen that's lifting? Keep it away from water, switch it off and have it checked. A lifting screen can also mean a swollen battery.\n\nNo gap doesn't prove it's still water resistant. It only means you didn't find a problem.\n\nBuying used? Treat it like it isn't waterproof, whatever the listing says.\n\nNot sponsored. The phone is our own model.\nSources: Apple, Samsung and iFixit support pages, read 24 Dec 2026.\n\nSend this to someone who films underwater.\n\nFollow for a gadget question before you buy it.\nRaincoat or submarine? Comment one word.",
   "about": "Why a water resistant phone stops being one, and a check for a lifting screen you can do at home.",
@@ -11521,7 +11535,14 @@
    "payoff": "check"
   },
   "format": "xray",
-  "device": "phone"
+  "device": "phone",
+  "looked": {
+   "ok": true,
+   "line": "The seal, the wear and the light test are clear without the sound",
+   "by": "coordinator (frames of the stored film, not sound)",
+   "at": "2026-12-25T06:59:00Z"
+  },
+  "askNote": "Please play it with the sound on. The studio could only measure the sound, not hear it."
  },
  "showreel-tech-4k-couch": {
   "channel": "tech",
@@ -11864,6 +11885,66 @@
    "at": "2026-12-25T03:24:00Z"
   },
   "askNote": "Please play this one with sound. All its sounds are real recordings, and the studio could only check them on meters."
+ },
+ "showreel-story-15-gate": {
+  "channel": "story",
+  "title": "The gate for two",
+  "note": "25 Dec 2026: made by thread 'Run One Last Thing (ongoing)', which sends the video, cover and words. Uploads only on the client's approval in the app.",
+  "postOn": "2027-01-07",
+  "postAt": "13:00",
+  "hidden": true,
+  "aiLabel": false,
+  "caption": "Some gates need two.\nSo they kept their friend's place.\n\nSend this to the friend you used to play with.\n\nFollow for more stories like this one.\nWho would you wait eleven years for? Tell us in the comments.",
+  "concept": "One Last Thing Nº 15: in a small game the gates open only for two players. One friend drops out in front of a gate and stands there asleep, and the other looks after them for eleven years: a scarf, a roof, a lantern. Then Player 2 joins again.",
+  "hashtags": [
+   "#shortstory",
+   "#friends",
+   "#pixelart",
+   "#gaming",
+   "#storytelling"
+  ],
+  "keywords": [
+   "animated short",
+   "pixel art",
+   "old friends",
+   "online friends",
+   "gaming friends",
+   "waiting for a friend"
+  ],
+  "cover": {
+   "image": "scripts/cover/art/showreel-story-15-gate.jpg"
+  },
+  "askNote": "Please play this one with sound. It has a soft live piano under real recorded sounds, and nobody at the studio has listened to it: we could only check it on meters."
+ },
+ "showreel-story-16-fridge": {
+  "channel": "story",
+  "title": "Do not touch",
+  "note": "25 Dec 2026: made by thread 'Run One Last Thing (ongoing)', which sends the video, cover and words. Uploads only on the client's approval in the app.",
+  "postOn": "2027-01-08",
+  "postAt": "13:00",
+  "hidden": true,
+  "aiLabel": false,
+  "caption": "Somebody keeps eating Sam's lunch.\nAnd leaving reviews.\n\nSend this to the person who eats yours.\n\nFollow for more stories like this one.\nWhat is the best note you ever saw on a work fridge? Tell us in the comments.",
+  "concept": "One Last Thing Nº 16: somebody eats Sam's lunch from the office fridge every day and leaves a note about the taste, and Sam cannot help improving it. On Friday there is a pie with the same words in the thief's handwriting.",
+  "hashtags": [
+   "#shortstory",
+   "#officelife",
+   "#funny",
+   "#lunch",
+   "#animation"
+  ],
+  "keywords": [
+   "animated short",
+   "office humour",
+   "office fridge",
+   "lunch thief",
+   "sticky notes",
+   "work friends"
+  ],
+  "cover": {
+   "image": "scripts/cover/art/showreel-story-16-fridge.jpg"
+  },
+  "askNote": "Please play this one with sound. All its sounds are real recordings, and nobody at the studio has listened to them: we could only check them on meters."
  },
  "showreel-toggle-11-airplane-mode": {
   "channel": "toggle",
@@ -12317,5 +12398,132 @@
    "at": "2026-12-25T03:25:00Z"
   },
   "askNote": "New reel. Please play it with sound. The studio checked the picture and the cover, but nobody has listened to the sound."
+ },
+ "showreel-toggle-13-lion": {
+  "channel": "toggle",
+  "title": "Focus, the lion",
+  "note": "25 Dec 2026: made by thread 'Start a clean design channel'; the client likes both Focus films and wants them on different days (25 Dec 10:27 IST). Film made by toggle-film.yml. Uploads only on the client's approval in the app.",
+  "postOn": "2027-01-07",
+  "postAt": "13:30",
+  "hidden": false,
+  "aiLabel": false,
+  "caption": "It was watching you long before you tapped.\n\nWhat should be hiding in the next one?\n\nSound on. Follow for more everyday controls, made beautiful.",
+  "concept": "re.toggle No 13: Something pale and blurred in the dark. One tap on a glass square and two amber eyes come sharp; then the sharpness runs out to the edges and it's a lion.",
+  "about": "Something pale and blurred in the dark. One tap on a glass square and two amber eyes come sharp; then the sharpness runs out to the edges and it's a lion.",
+  "hashtags": [
+   "#uidesign",
+   "#satisfying",
+   "#motiondesign",
+   "#lion",
+   "#wildlife"
+  ],
+  "keywords": [
+   "lion",
+   "amber eyes",
+   "night",
+   "tap to focus",
+   "ui design",
+   "satisfying"
+  ],
+  "style": {
+   "lengthS": 6.8,
+   "hero": "glass tap-to-focus square with four corner marks",
+   "look": "moonlight blue-grey, amber eyes"
+  },
+  "sources": [],
+  "cover": {
+   "image": "scripts/cover/art/showreel-toggle-13-lion.jpg"
+  },
+  "looked": {
+   "ok": true,
+   "line": "Two amber eyes come sharp first, then the whole lion steps out of the blur",
+   "by": "app thread (frames, not sound); the client liked it 25 Dec",
+   "at": "2026-12-25T05:12:00Z"
+  },
+  "askNote": "Play it with sound. The studio can only measure sound, not hear it."
+ },
+ "showreel-toggle-12-one-day": {
+  "channel": "toggle",
+  "title": "One day",
+  "note": "25 Dec 2026: made by thread 'Run re.toggle (ongoing)', the longer Sunday piece. Film made by toggle-film.yml. Uploads only on the client's approval in the app.",
+  "postOn": "2027-01-03",
+  "postAt": "13:30",
+  "hidden": false,
+  "aiLabel": false,
+  "caption": "One day, one turn of the hand. Wait for the lighthouse.\n\nA day and night dial, with real sea sounds and a ticking clock.\n\nWhich hour would you stop at?\n\nSound on. Follow for more everyday controls, made beautiful.",
+  "concept": "re.toggle No 12: The sun is the handle of a big ring over the sea. Drag it through dusk and it sinks, comes back as the moon, and the lighthouse switches on. One more push brings the morning.",
+  "about": "The sun is the handle of a big ring over the sea. Drag it through dusk and it sinks, comes back as the moon, and the lighthouse switches on. One more push brings the morning.",
+  "hashtags": [
+   "#uianimation",
+   "#satisfying",
+   "#lighthouse",
+   "#uidesign",
+   "#motiondesign"
+  ],
+  "keywords": [
+   "satisfying animation",
+   "ui animation",
+   "day to night",
+   "lighthouse at night",
+   "ocean sounds",
+   "ui design"
+  ],
+  "style": {
+   "lengthS": 13.4,
+   "hero": "glass ring dial with the sun, then the moon, as its handle",
+   "look": "orange and violet dusk, deep blue night, one warm lamp"
+  },
+  "sources": [],
+  "cover": {
+   "image": "scripts/cover/art/showreel-toggle-12-one-day.jpg"
+  },
+  "looked": {
+   "ok": true,
+   "line": "One push of the ring turns dusk into night, and the lighthouse switches on",
+   "by": "app thread (frames, not sound)",
+   "at": "2026-12-25T06:45:00Z"
+  },
+  "askNote": "Play it with sound. The studio can only measure sound, not hear it."
+ },
+ "showreel-121-tenjump": {
+  "channel": "web",
+  "postOn": "2027-01-08",
+  "postAt": "14:00",
+  "hidden": true,
+  "caption": "Your number still jumps at 10? 🚲 tabular-nums isn't enough: it gives every digit the same width, but 10.1 has one digit more than 9.9. So whatever stands beside it moves.\n\nKeep room for the longest number, and line it up on the right:\n\n.speed {\n  display: inline-block;\n  font-variant-numeric: tabular-nums;\n  min-width: 4ch;\n  text-align: right;\n}\n\n1ch is as wide as a zero, so count the characters: 10.1 is four. Expecting 100.0? Use 5ch.\n\nWorks on speeds, prices and scores.\n\nSource: MDN, min-width and the ch unit.\n\nYou asked for this one under our number wiggle reel. Thank you!\n\nSend this to whoever built your timer.\n\nFollow for a one-line fix every day.\nWhat should we fix next? Tell us what bugs you on your phone 👇",
+  "aiLabel": false,
+  "about": "Sequel to the number wiggle: tabular-nums gives digits one width, but 9.9 to 10.1 adds a digit and pushes the unit; min-width in ch plus text-align right keeps it still. Main web reel for Fri 8 Jan.",
+  "concept": "Main web reel Fri 8 Jan, the November look (design/nov-look.md, house web-nov-classic). A bike computer reads speeds around 10: each time the number gains a digit, the unit beside it jumps; with room kept for the longest number it stays.",
+  "hashtags": [
+   "#css",
+   "#webdev",
+   "#uxdesign",
+   "#frontend",
+   "#csstips"
+  ],
+  "keywords": [
+   "css min-width",
+   "ch unit css",
+   "tabular-nums",
+   "number layout shift",
+   "text-align right",
+   "web design",
+   "css"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a bike speed crossing ten; its unit is pushed over a line, then stays",
+   "hookType": "question",
+   "lengthS": 25,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.4
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-121-tenjump.jpg"
+  }
  }
 }

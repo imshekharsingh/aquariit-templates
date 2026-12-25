@@ -43,7 +43,7 @@ SCRIPT: TIMED 24 Dec 47 words, 18.0 s, 2.6 w/s (voice pack a6bd78bf5e61, voice-o
 10. Facts: PASS: developer.chrome.com/blog/viewport-resize-behavior (read 23 Dec 2026): resizes-visual default from Chrome 108 on Android, fixed elements obscured, resizes-content resizes both viewports; iPhone caveat in the caption
 11. Post data: PASS: captions.json showreel-92-kbcover, channel web, postOn 2026-12-25 20:00, hidden true until the finish render
 12. Review file: PASS: this file, reel card at the top
-13. After the render: PASS: finish render v1 run 51481527199 (finish=yes, parts=3, 24 Dec, a561c19d), Output QA PASS, -14.0 LUFS / -2.7 dBTP, N14 PASS +2 ms; 19 of 20 full-size frames opened (t013 cut in the log), all clean; R2 v/showreel-92-kbcover.mp4, v/ver/showreel-92-kbcover-v1.mp4; issue #4837
+13. After the render: PASS: rendered again as Nº 96 (run 51728656445), sound gate -14 LUFS, every word heard; frames compared with a clean capture, no wrong patch; promoted to v/showreel-92-kbcover.mp4 (19.38 s, backup study/showreel-92-kbcover-n1)
 14. Cuts: PASS: AUTO FLOW: cuts 0; one page, still camera with one 3.5 % lean; no cuts
 15. Dead runs: PASS: AUTO FLOW: dead runs none; something on the page acts on every line; keep frame: marching mint page edge, caret, sheen
 16. Continuity: PASS: AUTO FLOW: continuity 85% (median step 1.0, 0 declared transitions); one page card from 0 to the end; the tag card drops over the page and folds into its own address bar

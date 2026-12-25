@@ -91,7 +91,7 @@ def finish(path, t):
 # ------------------------------------------------------------------ render
 E_ = lambda k, d: type(d)(os.environ.get(k, d))
 S.render.engine = 'CYCLES'; c = S.cycles; c.device = 'CPU'; c.use_adaptive_sampling = False; c.use_denoising = True; c.denoiser = 'OPENIMAGEDENOISE'; c.denoising_input_passes = 'RGB_ALBEDO_NORMAL'; c.max_bounces = 6; c.diffuse_bounces = 3; c.glossy_bounces = 3; c.transmission_bounces = 4; c.transparent_max_bounces = 6
-c.caustics_reflective = c.caustics_refractive = False; c.sample_clamp_indirect = 5; c.blur_glossy = .5; c.use_light_tree = False; S.render.use_persistent_data = True
+c.caustics_reflective = c.caustics_refractive = False; c.sample_clamp_indirect = 5; c.blur_glossy = .5; c.use_light_tree = False; S.render.use_persistent_data = False
 if os.environ.get('TH'): S.render.threads_mode = 'FIXED'; S.render.threads = int(os.environ['TH'])
 S.render.resolution_x = int(os.environ.get('BL_W') or 1080); S.render.resolution_y = int(os.environ.get('BL_H') or 1920); S.render.resolution_percentage = int(os.environ.get('BL_PCT', '100')); S.view_settings.view_transform = 'AgX'; S.view_settings.look = 'AgX - Medium High Contrast'; S.view_settings.exposure = E_('EXP', .55); S.render.image_settings.file_format = 'PNG'; S.render.fps = FPS
 MOVERS = [HER, HIM, RING, BOX] + [q.o for q in (HISP, HERP, LETTER, NAPKIN, NOTE)]; S.render.motion_blur_shutter = .3
