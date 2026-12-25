@@ -17,6 +17,7 @@ assert.deepEqual(choose(cfg, w, busy, [it('big', 8, 60, '1'), it('long', 4, 90, 
 assert.equal(guards({ ...cfg, slots: [] }, ['2026-12-24T18:10'], T('17:45')).length, 1, "the app's own times count");
 const e = { workflow: 'blender.yml', inputs: { scene: 'timetable', name: '100-timetable', frames: '418', samples: '32', parts: '16', at_once: '8' }, posts: '2026-12-25T17:30', since: '2026-12-24T17:00' };
 assert.equal(check('x', e), ''); assert.equal(machines(e), 8); assert.ok(minutes(e) > 70 && minutes(e) < 110);
+assert.ok(minutes({ ...e, inputs: { ...e.inputs, name: 'tech-x' } }) > 1.5 * minutes(e), 'Tech frames take longer');
 const run = (t, at = '2026-12-24T12:00:00Z') => ({ display_title: t, created_at: at });
 assert.ok(isRunOf(e, run('Blender render · timetable · 100-timetable (1080x1920)'))); assert.ok(isRunOf(e, run('Blender render · timetable (1080x1920)')));
 assert.ok(!isRunOf(e, run('Blender render · timetable · speed-test (1080x1920)'))); assert.ok(!isRunOf(e, run('Blender render · timetable (1080x1920)', '2026-12-24T06:00:00Z')), 'an older render does not count');
