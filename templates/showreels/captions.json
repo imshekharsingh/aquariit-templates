@@ -10233,8 +10233,7 @@
   "note": "24 Dec 2026: made by thread 'Launch a storytelling channel', which sends the video, cover and words. Uploads only on the client's approval in the app.",
   "postOn": "2026-12-28",
   "postAt": "13:00",
-  "hidden": true,
-  "status": "finishing",
+  "hidden": false,
   "aiLabel": false,
   "caption": "One key. One hook. Every time she came home, something new hung on it.\n\nSend this to someone who never has to knock.",
   "concept": "One Last Thing Nº 5: a house key leaves its hook and comes back with more of her life on it each time, until one wet night she stands at the door with a bag, and the key has a note on it.",
@@ -10255,7 +10254,14 @@
   ],
   "cover": {
    "image": "scripts/cover/art/showreel-story-5-key.jpg"
-  }
+  },
+  "looked": {
+   "ok": true,
+   "line": "Frames of the stored final passed; judged on frames, not on sound",
+   "by": "coordinator",
+   "at": "2026-12-25T01:12:00Z"
+  },
+  "askNote": "Please play this one with sound. All its sounds are real recordings, and the studio could only check them on meters."
  },
  "showreel-story-6-button": {
   "channel": "story",
