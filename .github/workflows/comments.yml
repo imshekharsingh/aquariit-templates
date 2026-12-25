@@ -1,0 +1,27 @@
+name: Comments
+run-name: "Comments ${{ inputs.key }}"
+# Viewers' comments for a studio session (client, 25 Dec 2026): started by scripts/comments.mjs. The repository is public, so the list leaves this run
+# locked to the session that asked, and drafts arrive locked to the app. It posts nothing: only the client's tap in the app does.
+on:
+  workflow_dispatch:
+    inputs:
+      cmd: { description: "todo (comments that need a draft) or draft (save locked drafts)", required: true, type: choice, options: [todo, draft] }
+      key: { description: "the one-time public key that locks the list (scripts/comments.mjs makes it)", required: true, type: string }
+      box: { description: "draft only: the locked drafts", required: false, type: string }
+permissions:
+  contents: read
+jobs:
+  comments:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      BASIC_AUTH_USER: ${{ secrets.BASIC_AUTH_USER }}
+      BASIC_AUTH_PASS: ${{ secrets.BASIC_AUTH_PASS }}
+      VIEW_KEY: ${{ inputs.key }}
+      BOX: ${{ inputs.box }}
+      CMD: ${{ inputs.cmd }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: set -o pipefail; [ "$CMD" = todo ] && c=run-todo || c=run-draft; node scripts/comments.mjs "$c" | node scripts/private-view.mjs lock
