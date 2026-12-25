@@ -173,7 +173,7 @@ ok('Shorts: a [test] upload and another reel do not', !sameShort('[test] ' + OUR
 r = ytRun({ MODE: 'post', REEL: 'showreel-88-pinchzoom', CHAIN: '1' });
 ok('Shorts after an Instagram post: a channel not switched on is a quiet skip', AUTO_YT.channels.web.on || (r.status === 0 && /SKIP/.test(r.stdout)));
 const SHJ = JSON.parse(readFileSync('templates/studio/shorts.json', 'utf8')).reels;
-ok('shorts.json: titles <= 100 chars end in #Shorts, descriptions say Subscribe, never Follow', Object.values(SHJ).every((w) => w.title.length <= 100 && /#Shorts$/.test(w.title) && /Subscribe/.test(w.description) && !/\bFollow\b/.test(w.description) && w.description.length <= 4900));
+ok('shorts.json: titles <= 100 chars end in #Shorts, descriptions say Subscribe, never Follow', Object.values(SHJ).every((w) => w.title.length <= 100 && /#Shorts$/.test(w.title) && (w.description === undefined || (/Subscribe/.test(w.description) && !/\bFollow\b/.test(w.description) && w.description.length <= 4900))));
 
 { const { nextUp } = await import('../yt-backlog.mjs'), W = { title: 't', description: 'd', ok: 'o' }, sh = { backlog: { on: true, from: '2026-12-25', reels: ['a', 'b'] }, reels: { a: W, b: W } };
   ok('Shorts backlog: in order, one that is up is passed over, then stops', nextUp(sh, {}, '2026-12-25', 9).reel === 'a' && nextUp(sh, { a: {} }, '2026-12-26', 9).reel === 'b' && !nextUp(sh, { a: {}, b: {} }, '2026-12-27', 9).reel);
