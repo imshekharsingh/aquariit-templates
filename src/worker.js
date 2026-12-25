@@ -1506,7 +1506,7 @@ async function postWatch(env, now = Date.now()) {
       taken.add(p.id);
       const at = new Date(p.timestamp).toISOString(), link = /^https:\/\/(www\.)?instagram\.com\//.test(p.permalink || '') ? p.permalink : null;
       if (x.trial) {
-        await db.prepare('INSERT INTO ig_trial (day, ch, reel, first_line, kind, why, state, line, error, media_id, permalink, at, started) VALUES (?1, ?2, ?3, ?4, ?5, ?6, \'posted\', \'Posted by hand\', NULL, ?7, ?8, ?9, ?9) ON CONFLICT(day) DO UPDATE SET state = \'posted\', line = \'Posted by hand\', error = NULL, media_id = excluded.media_id, permalink = COALESCE(excluded.permalink, ig_trial.permalink), at = excluded.at')
+        await db.prepare('INSERT INTO ig_trial (day, ch, reel, first_line, kind, why, state, line, error, media_id, permalink, at, started) VALUES (?1, ?2, ?3, ?4, ?5, ?6, \'posted\', \'Posted by hand\', NULL, ?7, ?8, ?9, ?9) ON CONFLICT(day) DO UPDATE SET state = \'posted\', line = CASE WHEN ig_trial.state = \'posted\' THEN ig_trial.line ELSE \'Posted by hand\' END, error = NULL, media_id = excluded.media_id, permalink = COALESCE(excluded.permalink, ig_trial.permalink), at = excluded.at')
           .bind(x.tday, x.ch, x.trial.reel, x.trial.first_line || null, x.trial.kind || null, x.trial.why || null, String(p.id), link, at).run();
         if (x.trial.kind === 'experiment') await db.prepare('INSERT INTO reel_uploaded (id, at) VALUES (?1, ?2) ON CONFLICT(id) DO NOTHING').bind(x.trial.reel, at).run();
       } else await db.prepare('INSERT INTO reel_uploaded (id, at) VALUES (?1, ?2) ON CONFLICT(id) DO NOTHING').bind(x.name, at).run();
@@ -2531,6 +2531,7 @@ async function trialApi(request, env, p) {
     const cover = await env.REELS.head('c/' + cur.reel + '-cover.jpg') ? await link(cur.reel + '-cover.jpg') : null;
     return jres({ video: await link(cur.reel + '.mp4'), cover, exp });
   }
+  // a day the studio already posted keeps its own line: the posted check comes here too, and the card would say "Posted by hand" (24 Dec 2026)
   if (p === '/api/trial/hand') {   // the client posted it himself: "I posted it" (any time; before 19:00 it also cancels that day's automatic post)
     if (!cur) { const reel = clip(b.reel, 80);
       if (!reel || !POST_REEL.test(reel)) return jres({ error: 'not-found' }, 404);
@@ -2544,7 +2545,7 @@ async function trialApi(request, env, p) {
     const permalink = clip(b.permalink, 300), mediaId = typeof b.media_id === 'string' && /^\d{5,30}$/.test(b.media_id) ? b.media_id : null;
     // the posted check (scripts/ig-collect.mjs, client 19 Dec 2026) also sends the post's id and Instagram time, so the trial's views show; a day already posted keeps its time
     const at = typeof b.posted_at === 'string' && !isNaN(Date.parse(b.posted_at)) ? new Date(b.posted_at).toISOString() : now;
-    await db.prepare('UPDATE ig_trial SET state = \'posted\', line = \'Posted by hand\', error = NULL, permalink = COALESCE(?2, permalink), media_id = COALESCE(?4, media_id), at = CASE WHEN state = \'posted\' AND ?4 IS NULL THEN at ELSE ?3 END WHERE day = ?1')
+    await db.prepare('UPDATE ig_trial SET state = \'posted\', line = CASE WHEN state = \'posted\' THEN line ELSE \'Posted by hand\' END, error = NULL, permalink = COALESCE(?2, permalink), media_id = COALESCE(?4, media_id), at = CASE WHEN state = \'posted\' AND ?4 IS NULL THEN at ELSE ?3 END WHERE day = ?1')
       .bind(day, permalink && /^https:\/\/(www\.)?instagram\.com\//.test(permalink) ? permalink : null, at, mediaId).run();
     await trialExpPosted(db, day, at);
     return jres({ ok: true, row: trialRow(await db.prepare('SELECT * FROM ig_trial WHERE day = ?1').bind(day).first()) });
