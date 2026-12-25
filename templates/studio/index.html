@@ -511,7 +511,9 @@ function firstLine(c){ var t = String(c || '').split('\n')[0].replace(/[\u{1F300
 // ---------- data ----------
 var S = { caps: null, reels: {}, ticks: {}, trial: null, prof: {}, perf: {}, cfg: {}, err: {}, review: {}, rstats: {} };
 function get(u){ return fetch(u, { credentials: 'same-origin', cache: /^\/(api|reels)\//.test(u) ? 'no-store' : 'no-cache' }).then(function(r){ if (r.status === 401 || r.redirected && /\/login/.test(r.url)) { location.href = '/login?next=' + encodeURIComponent('/studio/'); throw new Error('signin'); } if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }); }
-function load(){
+// Instagram numbers change four times a day: the quiet 3-minute reload asks for them at most every 15 minutes; opening, coming back and the refresh button always do
+var perfAt = 0, PERF_GAP = 15 * 6e4;
+function load(quiet){ var withPerf = !quiet || Date.now() - perfAt >= PERF_GAP; if (withPerf) perfAt = Date.now();
   var cfgP = get('/studio/studio.json').then(function(j){ S.cfg = j || {}; setChannels(S.cfg.channels); if (S.cfg.defaultAt) DEFAULT_AT = S.cfg.defaultAt; }).catch(function(){}),
     profP = get('/channels/channels.json').then(function(j){ S.prof = j || {}; });
   var jobs = [
@@ -529,8 +531,8 @@ function load(){
     labLoad(),
     get('/studio/profiles.json').then(function(j){ S.pf = j || {}; }, function(){ S.pf = { error: true }; }),
     cfgP, profP,
-    Promise.all([cfgP, profP.catch(function(){})]).then(function(){ return Promise.all(ORDER.map(function(k){ var p = prof(k); if (!p || !p.username) return null;
-      return get('/api/perf?days=90&account=' + encodeURIComponent(p.username.replace(/^@/, ''))).then(function(x){ S.perf[k] = x; }, function(e){ S.err.perf = String(e.message || e); }); })); })
+    !withPerf ? Promise.resolve() : Promise.all([cfgP, profP.catch(function(){})]).then(function(){ return Promise.all(ORDER.map(function(k){ var p = prof(k); if (!p || !p.username) return null;
+      return get('/api/perf?days=90&account=' + encodeURIComponent(p.username.replace(/^@/, ''))).then(function(x){ S.perf[k] = x; }, function(e){ perfAt = 0; S.err.perf = String(e.message || e); }); })); })
   ];
   jobs.forEach(function(p, i){ p.then(function(){ draw(); openWanted(); }, function(e){ S.err[i] = String(e && e.message || e); draw(); }); });
   return Promise.all(jobs.map(function(p){ return p.catch(function(){}); }));
@@ -1475,7 +1477,7 @@ function back(){ if (document.hidden) return; quick(); if (!typing()) { load(); 
 var wide = innerWidth; window.addEventListener('resize', function(){ if (innerWidth !== wide && !typing() && !playing()) { wide = innerWidth; draw(); } });   // turned or resized: the row counts again what fits
 document.addEventListener('visibilitychange', back); window.addEventListener('pageshow', function(e){ if (e.persisted) back(); });
 setInterval(function(){ if (!document.hidden) quick(); }, 6e4);
-setInterval(function(){ if (document.hidden) return; fresh().then(function(going){ if (!going && !busy()) load(); }); }, 18e4);
+setInterval(function(){ if (document.hidden) return; fresh().then(function(going){ if (!going && !busy()) load(true); }); }, 18e4);
 // the refresh button (client 24 Dec 2026): the newest page and the newest data on any tab, then a short "Updated 9:43 AM"
 function updated(){ toast('Updated ' + istTime(new Date().toISOString())); }
 var refreshBtn = document.getElementById('refresh');
