@@ -36,7 +36,7 @@ SCRIPT: Why does your typing effect cut letters in half? The text is uncovered a
 10. Facts: PASS: MDN steps() and ch
 11. Post data: PASS: captions.json showreel-113-typecut, channel web, postOn 2027-01-06 14:00, hidden true until the finish render; series Nº 95
 12. Review file: PASS: this file
-13. After the render: pending
+13. After the render: PASS: rendered with the new opening as a preview (run 51709899956), sound gate -14 LUFS, every word heard; every frame compared with a clean capture, no wrong patch; promoted to v/showreel-113-typecut.mp4
 14. Cuts: PASS: AUTO FLOW: cuts 0
 15. Dead runs: PASS: AUTO FLOW: dead runs none
 16. Continuity: PASS: one card from 0 to the end

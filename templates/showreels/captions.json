@@ -10004,7 +10004,7 @@
   "channel": "web",
   "postOn": "2027-01-06",
   "postAt": "14:00",
-  "hidden": true,
+  "hidden": false,
   "caption": "Typing effect that slices through its letters? ⌨️ The box gets wider at one smooth speed, so its edge cuts every letter on the way.\n\nA typewriter doesn't slide. It jumps, one letter at a time. CSS can too:\n\n.type {\n  font-family: monospace;\n  width: 13ch;\n  overflow: hidden;\n  white-space: nowrap;\n  animation: type 2s steps(13);\n}\n@keyframes type { from { width: 0; } }\n\nsteps(13) is the one that matters: one step for each character, spaces included. Change the text and you change the number. It needs a monospaced font, where every letter is 1ch wide.\n\nWorks on typing, clocks and pixel art.\n\nSource: MDN, steps() and the ch unit.\n\nSend this to whoever animated yours.\n\nFollow for a one-line fix every day.\nWhich bug should we fix next? Tell us in the comments 👇",
   "aiLabel": false,
   "about": "The CSS typing effect uncovers text at a smooth speed, so its edge slices every letter. Fix: steps(13), one step per character. Main web reel for Wed 6 Jan.",
@@ -10039,7 +10039,14 @@
   },
   "cover": {
    "image": "scripts/cover/art/showreel-113-typecut.jpg"
-  }
+  },
+  "looked": {
+   "ok": true,
+   "line": "A giant letter gets sliced by the red line right away, and at the end every letter lands whole.",
+   "by": "coordinator 25 Dec 08:45 IST (frames)",
+   "at": "2026-12-25T03:15:00Z"
+  },
+  "askNote": "New reel. Please play it with sound. The studio checked the picture and the cover, but nobody has listened to the sound."
  },
  "showreel-tech-refurbished": {
   "channel": "tech",
