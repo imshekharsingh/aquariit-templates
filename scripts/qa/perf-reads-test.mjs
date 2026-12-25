@@ -29,4 +29,14 @@ const heavy = Object.keys(count).filter((q) => /ig_(media|metrics|media_runs|aud
 ok(heavy.length >= 6 && [SKIP_SQL, RUNS_SQL, DAILY_SQL].every((q) => heavy.includes(q)), heavy.length + ' heavy queries looked at, none may scan a table');
 ok(/SEARCH m USING .*ig_media_user/.test(plan(DAILY_SQL)) && /SEARCH x USING .*ig_id=\? AND day>/.test(plan(DAILY_SQL)), 'daily: this account\'s posts first, then each post\'s own days');
 ok(/ig_audience_user/.test(plan('SELECT MAX(day) AS d FROM ig_audience WHERE username = ?1')), 'the newest audience day comes from its index');
+// what the open app asks every minute and every few minutes (25 Dec 2026, about 111,000 rows an hour for one open page before this)
+for (let d = 0; d < 60; d++) { for (const u of ['a', 'b', 'c']) sql.prepare('INSERT INTO ig_accounts (day, username, followers) VALUES (?, ?, ?)').run(day(d).slice(0, 10), u, d); }
+count = {}; const names = (await (await go('/api/perf?account=b&days=7', { headers: { Cookie } })).json()), out = await go('/api/out', { headers: { Cookie } });
+ok(names.accounts.join() === 'a,b,c' && names.account.length === 7 && names.account.every((r) => r.username === 'b') && names.account[6].day === day(0).slice(0, 10), 'every account is named once, and one account gives its own newest days');
+ok(out.status === 200, 'the list of what went out still answers');
+const often = Object.keys(count).filter((q) => /(FROM ig_accounts|FROM reel_uploaded WHERE at|FROM ig_media WHERE posted_at|FROM notif_log)/.test(q));
+ok(often.length === 5 && often.every((q) => !/SCAN (ig_accounts|a|reel_uploaded|ig_media|notif_log)\b/.test(plan(q))), often.length + ' questions the open app repeats, none may scan a table');
+ok(/notif_log_at/.test(plan('DELETE FROM notif_log WHERE at < ?1')), 'clearing old notification marks reads only the old ones');
+const page = (await import('node:fs')).readFileSync(new URL('../../templates/studio/index.html', import.meta.url), 'utf8');
+ok(/load\(true\); \}\); \}, 18e4\)/.test(page) && !/quick\(\); if \(!typing\(\)\) \{ load\(true\)/.test(page), 'only the quiet 3-minute reload leaves the numbers out; coming back and refresh read them');
 console.log('PERF READS TEST: ' + (bad.length ? 'FAIL' : 'PASS')); process.exit(bad.length ? 1 : 0);
