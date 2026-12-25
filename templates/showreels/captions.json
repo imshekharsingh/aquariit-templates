@@ -7640,12 +7640,12 @@
    "wordsPerS": 2.4
   },
   "looked": {
-   "ok": true,
-   "line": "The page is big and in the middle from the first moment, and the question reads in one glance.",
+   "ok": false,
+   "line": "Getting its new number, Nº 96, for Thu 7 Jan.",
    "by": "coordinator 24 Dec 17:52 IST (frames)",
    "at": "2026-12-24T12:22:00Z"
   },
-  "changed": "Moved from today to Thu 7 Jan, because you approved the timer reel for today at 2 PM. Only the day and the last lines of the caption changed, so it needs your yes again for the new day."
+  "changed": "Moved from 25 Dec to Thu 7 Jan, because you approved the timer reel for 25 Dec. The number in the top tag and the last lines of the caption changed; picture, words and sound are the same. It needs your yes for the new day."
  },
  "showreel-tech-power-bank": {
   "channel": "tech",
