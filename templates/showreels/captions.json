@@ -11429,7 +11429,8 @@
    "water resistant phone",
    "ip68 meaning",
    "phone water damage warranty",
-   "phone screen lifting"
+   "phone screen lifting",
+   "can i shower with my phone"
   ],
   "hashtags": [
    "#smartphone",
@@ -11464,7 +11465,9 @@
    "look": "dark",
    "hero": "a phone and a bowl of water",
    "payoff": "check"
-  }
+  },
+  "format": "xray",
+  "device": "phone"
  },
  "showreel-tech-4k-couch": {
   "channel": "tech",
@@ -11483,7 +11486,8 @@
    "4k tv distance",
    "tv size for distance",
    "4k vs 1080p",
-   "tv buying guide"
+   "tv buying guide",
+   "how far to sit from tv"
   ],
   "hashtags": [
    "#4KTV",
@@ -11510,7 +11514,9 @@
    "look": "dark",
    "hero": "a TV and a couch",
    "payoff": "check"
-  }
+  },
+  "format": "showdown",
+  "device": "home"
  },
  "showreel-tech-soundbar-walls": {
   "channel": "tech",
@@ -11529,7 +11535,8 @@
    "dolby atmos soundbar",
    "soundbar for open room",
    "soundbar vs surround sound",
-   "soundbar ceiling height"
+   "soundbar ceiling height",
+   "how do soundbars bounce sound"
   ],
   "hashtags": [
    "#Soundbar",
@@ -11552,7 +11559,9 @@
    "look": "dark",
    "hero": "a soundbar in a room",
    "payoff": "check"
-  }
+  },
+  "format": "xray",
+  "device": "audio"
  },
  "showreel-tech-air-fryer": {
   "channel": "tech",
@@ -11571,7 +11580,8 @@
    "air fryer vs oven",
    "oven fan symbol",
    "crispy fries in oven",
-   "air fryer energy use"
+   "air fryer energy use",
+   "do i need an air fryer"
   ],
   "hashtags": [
    "#airfryer",
@@ -11606,7 +11616,9 @@
    "look": "dark",
    "hero": "an air fryer and an oven",
    "payoff": "check"
-  }
+  },
+  "format": "showdown",
+  "device": "home"
  },
  "showreel-tech-robot-vacuum": {
   "channel": "tech",
@@ -11625,7 +11637,8 @@
    "is a robot vacuum worth it",
    "best robot vacuum for carpet",
    "8000 pa vs 20000 pa",
-   "robot vacuum hard floor"
+   "robot vacuum hard floor",
+   "robot vacuum buying guide"
   ],
   "hashtags": [
    "#robotvacuum",
@@ -11656,7 +11669,9 @@
    "look": "dark",
    "hero": "two robot vacuums",
    "payoff": "check"
-  }
+  },
+  "format": "quickmyth",
+  "device": "home"
  },
  "showreel-story-11-red-glove": {
   "channel": "story",
@@ -12134,5 +12149,58 @@
   "cover": {
    "image": "scripts/cover/art/showreel-119-picknudge.jpg"
   }
+ },
+ "showreel-tech-laptop-lid": {
+  "channel": "tech",
+  "engine": "blender",
+  "title": "Shut your laptop down every night, or just close the lid?",
+  "note": "25 Dec 2026, thread 'Rethink the Tech channel': made in Blender. Uploads only on the client's approval in the app.",
+  "postOn": "2027-01-07",
+  "postAt": "14:00",
+  "hidden": true,
+  "status": "finishing",
+  "aiLabel": false,
+  "caption": "Shut your laptop down every night, or just close the lid? 💻\n\nYou don't have to shut it down every night. Closing the lid normally puts it to sleep: it uses much less power, and everything you had open is waiting when you come back.\n\nThe simple version:\n1. Back tomorrow? Close the lid.\n2. Away for days? Shut it down. On Windows, Hibernate works too: it saves your open work and uses less power than sleep.\n3. Update waiting? Restart when it asks.\n\nCheck yours on Windows: open Control Panel, System and Security, Power Options, \"Choose what the power buttons do\", and look at \"When I close the lid\". On a Mac, closing the display puts it to sleep.\n\nRunning low while it sleeps? Windows saves your work and turns the laptop off.\n\nSources: Microsoft and Apple support pages, read 25 Dec 2026. Not sponsored. The laptop in the video is our own model.\n\nSend this to someone with forty open tabs.\n\nFollow for more straight gadget answers.\nShut down or close the lid, which one are you? 👇",
+  "about": "What closing the lid does to a laptop, when to shut it down instead, and the Windows setting to check.",
+  "keywords": [
+   "shut down laptop every night",
+   "sleep vs shut down",
+   "close laptop lid",
+   "does sleep mode use battery",
+   "what closing the lid does windows",
+   "hibernate vs sleep"
+  ],
+  "hashtags": [
+   "#laptop",
+   "#windowstips",
+   "#macbook",
+   "#techtips",
+   "#techin20sec"
+  ],
+  "sources": [
+   {
+    "title": "support.microsoft.com",
+    "url": "https://support.microsoft.com/en-us/windows/experience/power-battery/shut-down-sleep-or-hibernate-your-pc"
+   },
+   {
+    "title": "learn.microsoft.com",
+    "url": "https://learn.microsoft.com/en-us/windows/win32/power/system-power-states"
+   },
+   {
+    "title": "support.apple.com",
+    "url": "https://support.apple.com/guide/mac-help/put-your-mac-to-sleep-or-wake-it-mh10330/mac"
+   }
+  ],
+  "cover": {
+   "image": "scripts/cover/art/showreel-tech-laptop-lid.jpg"
+  },
+  "style": {
+   "hookType": "question",
+   "look": "dark",
+   "hero": "a laptop",
+   "payoff": "check"
+  },
+  "format": "quickmyth",
+  "device": "laptop"
  }
 }

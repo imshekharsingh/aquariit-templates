@@ -71,3 +71,5 @@ All CC0 1.0 (public domain) from Freesound through FSD50K (huggingface.co/datase
 - 46629: "quick lines with marker on paper.wav" by 123jorre456, https://freesound.org/s/46629/
 - 97437: "Video Game Controller.aiff" by spudwaffle, https://freesound.org/s/97437/
 - 269744: "computer fan" by Sevin7, https://freesound.org/s/269744/
+- 320456: "Notebook close" by Kukensius, https://freesound.org/s/320456/
+- 157766: "Keyboard click" by Enok123, https://freesound.org/s/157766/
