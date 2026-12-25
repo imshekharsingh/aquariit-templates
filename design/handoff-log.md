@@ -5532,3 +5532,5 @@ showreel-c3-why-escalator-brushes (Blender finish run 51511564870, 26.0 s, 38,63
 - 25 Dec 2026 ~04:10 IST (new-look web trials): the swipe-away trial (showreel-103-swipeaway, Sun 27 Dec 17:30) is finished, looked at on frames and unhidden, with its trial-plan entry.
 - 25 Dec 07:07 IST (new-look web trials): showreel-104-eggphoto (2026-12-29 13:00) is finished, looked at on frames and unhidden, with its trial-plan entry.
 - 25 Dec 2026 ~07:50 IST: release of the approval changes plus 13 finished reels for 27 Dec to 5 Jan, and closing lines (follow + what next) on 59 reels he had not approved (client 25 Dec 07:31).
+- 25 Dec 2026 ~07:40 IST (new-look web trials): openings checked with the captions covered: the picture alone must show the fault by 1.5 s. The photo reel (106) and the popup reel (116) did not, so both now start from the normal state and break in view, before their full renders.
+- 25 Dec 07:07 IST (new-look web trials): showreel-102-shycard (2026-12-28 13:00) is finished, looked at on frames and unhidden, with its trial-plan entry.

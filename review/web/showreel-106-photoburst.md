@@ -9,7 +9,7 @@ TRIED AND REJECTED: a flat view of the whole page from the start (calm but dull)
 CURRENT DRAFT: #1
 CLIENT NOTES: 0 of 0 hold (draft #1)
 ## LOCKED
-- 1. The opening: the photo swells out from frame 0.
+- 1. The opening: the photo lies neatly in its card, the pointer arrives, and it jumps out by 0.5 s.
 - 2. With the fix it grows behind the edge of a frame.
 
 Lean checks (CLAUDE.md 23 Dec, design/BRIEF.md): what a viewer would call broken or wrong. Checked by the builder on a full-length moving cut and on full-size stills with captions.
