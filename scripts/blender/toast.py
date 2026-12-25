@@ -120,7 +120,7 @@ def second(t):
 def state(t):
     gh = 0.; q = -1; at = LAND; am = 1.; sp = 0
     if t < T_BACK: 
-        tau = min(1, .84 + .16 * t / T_HIT); p, th = fall(tau); q = t - T_HIT
+        tau = min(1, .915 + .085 * t / T_HIT); p, th = fall(tau); q = t - T_HIT
     elif t < T_TIP: u = e(t, T_BACK, T_BACK + .95); tau = 1 - u; p, th = fall(tau); q = (1 - min(1, (t - T_BACK) / .3)) * .6 if t < T_BACK + .3 else -1
     elif t < T_FALL: p, th = tip(((t - T_TIP) / (T_FALL - T_TIP)) ** .85)
     elif t < T_BACK2: tau = min(1, ((t - T_FALL) / (T_HIT2 - T_FALL)) ** .92); p, th = fall(tau); q = (t - T_HIT2) * .8; gh = 1
