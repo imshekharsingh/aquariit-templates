@@ -1,0 +1,166 @@
+[
+ {
+  "from": 0.0,
+  "to": 5.55,
+  "pill": "Shut it down, or just {o:close the lid?}",
+  "y": 112,
+  "size": 46
+ },
+ {
+  "from": 0.0,
+  "to": 0.83,
+  "lines": [
+   "Do you really have to"
+  ],
+  "y": 222
+ },
+ {
+  "from": 0.83,
+  "to": 2.37,
+  "lines": [
+   "{o:shut your laptop down}",
+   "every night?"
+  ],
+  "y": 222
+ },
+ {
+  "from": 2.37,
+  "to": 3.73,
+  "lines": [
+   "{o:No.} Back tomorrow?"
+  ],
+  "y": 222
+ },
+ {
+  "from": 3.73,
+  "to": 5.55,
+  "lines": [
+   "Just {o:close the lid.}"
+  ],
+  "y": 222
+ },
+ {
+  "from": 5.8,
+  "to": 7.01,
+  "lines": [
+   "That puts it to {o:sleep.}"
+  ],
+  "y": 130
+ },
+ {
+  "from": 7.01,
+  "to": 8.01,
+  "lines": [
+   "Most of it goes quiet,"
+  ],
+  "y": 130
+ },
+ {
+  "from": 8.01,
+  "to": 9.05,
+  "lines": [
+   "but the {o:memory stays on,}"
+  ],
+  "y": 130
+ },
+ {
+  "from": 9.05,
+  "to": 11.25,
+  "lines": [
+   "so your work is right",
+   "where you left it."
+  ],
+  "y": 130
+ },
+ {
+  "from": 11.5,
+  "to": 13.71,
+  "lines": [
+   "Sleep still uses",
+   "{o:a little battery,} though."
+  ],
+  "y": 130
+ },
+ {
+  "from": 13.71,
+  "to": 15.31,
+  "lines": [
+   "So if you're away {o:for days,}"
+  ],
+  "y": 130
+ },
+ {
+  "from": 15.31,
+  "to": 17.25,
+  "lines": [
+   "{o:shut it down.}"
+  ],
+  "y": 130
+ },
+ {
+  "from": 17.5,
+  "to": 18.79,
+  "lines": [
+   "Now check yours."
+  ],
+  "y": 130
+ },
+ {
+  "from": 18.79,
+  "to": 20.45,
+  "lines": [
+   "On Windows, someone",
+   "may have changed"
+  ],
+  "y": 130
+ },
+ {
+  "from": 20.45,
+  "to": 21.65,
+  "lines": [
+   "{o:what the lid does.}"
+  ],
+  "y": 130
+ },
+ {
+  "from": 21.65,
+  "to": 22.27,
+  "lines": [
+   "Look for {o:this setting,}"
+  ],
+  "y": 130
+ },
+ {
+  "from": 22.27,
+  "to": 24.3,
+  "lines": [
+   "and make sure it says {o:sleep.}"
+  ],
+  "y": 130
+ },
+ {
+  "from": 24.55,
+  "to": 26.02,
+  "lines": [
+   "And your {o:forty open tabs?}"
+  ],
+  "y": 130
+ },
+ {
+  "from": 26.02,
+  "to": 26.64,
+  "lines": [
+   "Sorry."
+  ],
+  "y": 130
+ },
+ {
+  "from": 26.64,
+  "to": 29.25,
+  "lines": [
+   "They'll still be there",
+   "in the morning."
+  ],
+  "y": 130
+ }
+]

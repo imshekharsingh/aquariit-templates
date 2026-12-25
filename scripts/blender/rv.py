@@ -85,7 +85,7 @@ def frame(t):
     i=min(sum(t>=x-1e-6 for x in SHOTS)-1,len(SHOTS)-2); tl=t-SHOTS[i]; L=SHOTS[i+1]-SHOTS[i]; q=e(tl,-.3,L); [show(o,False) for o in ALL]; [setattr(o,'hide_render',True) for o in GRS]; RG.location=(0,0,0); A.rotation_euler=B.rotation_euler=(0,0,0); A.scale=B.scale=(1,1,1)
     TA.scale=TB.scale=(1,1,1)
     if i==0:
-        show(A,True); show(B,True); show(TA,True); show(TB,True); k=e(tl,-.5,1.1); A.location=(-1.12,2.45,0); B.location=(1.12+2.6*(1-k),-2.35,0); TA.location=(-1.12,-.10,0); TB.location=(1.12,-4.95,0); TA.rotation_euler=(0,0,0); TB.rotation_euler=(math.pi/2*(1-e(tl,3.75,4.2)),0,0); far(mix((0,-.55,.75),(0,-.75,.75),q),mix(-7,-3,q),mix(46,43,q),mix(6.8,6.5,q),fs=1.2)
+        show(A,True); show(B,True); show(TA,True); show(TB,True); k=e(tl,-.5,1.1); A.location=(-1.12,2.45,0); B.location=(1.12+2.6*(1-k),-2.35,0); TA.location=(-1.12,-.10,0); TB.location=(1.12,-4.95,.42*math.sin(math.pi*min(max((tl-3.72)/.46,0),1))); TA.rotation_euler=(0,0,0); TB.rotation_euler=(0,0,0); far(mix((0,-.55,.75),(0,-.75,.75),q),mix(-7,-3,q),mix(46,43,q),mix(6.8,6.5,q),fs=1.2)
     elif i==1:
         [show(o,True) for o in(RG,A,B,JA,JB,TA,TB)]; A.location=(-2.0,2.3,.12); B.location=(2.0,2.3,.12); JA.location=(-1.18,-1.2,.20); JB.location=(1.18,-1.2,.20); TA.scale=TB.scale=(.72,)*3; TA.location=(-1.18,-4.15,.2); TB.location=(1.18,-4.15,.2); TA.rotation_euler=TB.rotation_euler=(-.10,0,0)
         k=e(tl,1.4,3.8); z=e(tl,1.7,3.5); [setattr(o,'scale',(1,1,max(.02,h*2.3*k))) for o,h in((SA,.206),(SB,.456))]; far(mix((0,-1.0,1.75),(0,-1.75,1.55),z),mix(-5,-1,q),mix(24,19,z),mix(6.6,5.0,z),fs=1.2)

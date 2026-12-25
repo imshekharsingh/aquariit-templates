@@ -15,5 +15,6 @@
     "name": "tech-robot-vacuum",
     "captions": "rv.captions.json",
     "sound": "private"
-  }
+  },
+  "ready": false
 }
