@@ -263,7 +263,7 @@ main { position: relative; }
 .chip.sort { margin-left: auto; background: transparent; border: 1px solid var(--line); }
 .wall { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin: 0 -16px; }
 .wall .cover { border-radius: 6px; width: 100%; }
-.wall .cover .badge { font-size: 11px; }
+.wall .cover .badge { font-size: 11px; } .wall.sorted .cover .badge { font-family: inherit; font-size: 17px; font-weight: 650; line-height: 1.15; display: block; text-align: left; } .wall.sorted .cover .badge.none { font-size: 13px; font-weight: 500; opacity: .75; } .wall.sorted .cover .badge small { display: block; font-size: 12.5px; font-weight: 500; opacity: .9; }
 .wall .cover .ph { font-size: 12px; padding: 8px; align-items: center; text-align: left; }
 .tot { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 4px 0 6px; }
 .tot div { background: var(--s1); border-radius: 14px; padding: 12px; }
@@ -1031,6 +1031,8 @@ function libBase(){ return LIB.on === 'yt' ? 'views' : 'reached'; }
 // the number a post is sorted by; null = none yet (or, for a rate, too few people for it to mean anything)
 function libVal(p){ var m = p.m, k = libSort()[0], num = function(v){ return v == null || v === '' ? null : +v; }, v = k === 'new' ? num(m.views) : k === 'watch' ? (m.watch_avg_ms ? +m.watch_avg_ms : null) : k === 'left' ? num(m.skip_pct) : num(m[k]); if (!libRate() || v == null) return v; var b = +(LIB.on === 'yt' ? m.views : m.reach) || 0; return b >= FEW ? v / b * 1000 : null; }
 function libTxt(p){ var v = libVal(p), k = libSort()[0]; return v == null ? (libRate() && p.m[k] != null ? 'too few' : 'no number') : k === 'watch' ? (v / 1000).toFixed(1) + ' s' : k === 'left' ? Math.round(v) + '% left' : libRate() ? (v < 10 ? v.toFixed(1) : String(Math.round(v))) : fmt(v); }
+// the unit under the number (client 25 Dec: "80 likes", never a bare 80)
+function libUnit(p){ var k = libSort()[0]; if (libVal(p) == null) return ''; var w = { likes: 'like', shares: 'share', saves: 'save', views: 'view', comments: 'comment' }[k], one = !libRate() && libVal(p) === 1; return k === 'reach' ? 'reached' : k === 'watch' ? 'watched' : k === 'left' ? 'in the first 3 s' : w ? w + (one ? '' : 's') + (libRate() ? ' per 1,000' : '') : ''; }
 function libList(){ var now = Date.now(), l = (LIB.on === 'yt' ? ytPosts() : allPosts()).filter(function(p){ return (LIB.ch === 'all' || p.ch === LIB.ch) && (!LIB.days || now - Date.parse(p.m.posted_at) < LIB.days * DAY) && (LIB.on === 'yt' || LIB.type === 'all' || p.type === LIB.type); }), k = libSort()[0];
   return l.map(function(p){ return [p, libVal(p)]; }).sort(function(a, b){ var t = a[0].m.posted_at < b[0].m.posted_at ? 1 : -1; if (k === 'new') return t; if (a[1] == null || b[1] == null) return (a[1] == null) - (b[1] == null) || t; return (k === 'left' ? a[1] - b[1] : b[1] - a[1]) || t; }).map(function(x){ return x[0]; }); }
 function libWords(){ return libSort()[0] === 'new' ? 'Newest' : libSort()[0] === 'left' ? 'Fewest left early' : libSort()[1] + (libRate() ? ' per 1,000 ' + libBase() : ''); }
@@ -1048,11 +1050,11 @@ function drawLibrary(box){
   if (yt && !S.ytv) { box.appendChild(el('p', 'err', 'The YouTube numbers could not load right now.')); return; }
   var chips = el('div', 'chips'); [['all', 'All']].concat(ORDER.map(function(k){ return [k, chName(k)]; })).forEach(function(o){ var b = el('button', 'chip', o[1]); b.setAttribute('data-lib', o[0]); b.setAttribute('aria-pressed', String(LIB.ch === o[0])); if (o[0] !== 'all') { var dd = el('span', 'pill'); dd.setAttribute('data-ch', o[0]); dd.style.gap = '0'; b.prepend(dd); }
     b.addEventListener('click', function(){ LIB.ch = o[0]; ENTER = 'enter'; draw(); }); chips.appendChild(b); }); box.appendChild(chips);
-  var posts = libList(), bar = el('div', 'lib-bar'), sb = el('button', 'btn'), extra = (LIB.days ? 1 : 0) + (!yt && LIB.type !== 'all' ? 1 : 0); sb.type = 'button'; sb.id = 'lib-sort'; sb.textContent = 'Sort: ' + libWords(); sb.addEventListener('click', openSort); bar.appendChild(sb);
-  bar.appendChild(el('span', null, posts.length + (posts.length === 1 ? ' post' : ' posts') + (extra ? ', ' + [LIB.days ? 'last ' + LIB.days + ' days' : '', !yt && LIB.type !== 'all' ? TYPES.filter(function(t){ return t[0] === LIB.type; })[0][1].toLowerCase() : ''].filter(Boolean).join(', ') : ''))); box.appendChild(bar);
-  var wall = el('div', 'wall'), k = libSort()[0]; box.appendChild(wall);
+  var posts = libList(), bar = el('div', 'lib-bar'), sb = el('button', 'btn'), extra = (LIB.days ? 1 : 0) + (!yt && LIB.type !== 'all' ? 1 : 0); sb.type = 'button'; sb.id = 'lib-sort'; sb.textContent = [(extra ? '' : 'Sort: ') + libWords(), LIB.days ? LIB.days + ' days' : '', !yt && LIB.type !== 'all' ? TYPES.filter(function(t){ return t[0] === LIB.type; })[0][1] : ''].filter(Boolean).join(' \u00b7 '); sb.addEventListener('click', openSort); bar.appendChild(sb);
+  bar.appendChild(el('span', null, posts.length + (posts.length === 1 ? ' post' : ' posts'))); box.appendChild(bar);
+  var k = libSort()[0], wall = el('div', k === 'new' ? 'wall' : 'wall sorted'); box.appendChild(wall);
   posts.forEach(function(p){ var c = p.name ? cover(p.name, { ch: p.ch }) : cover(null, { ch: p.ch, ph: p.title || firstLine(p.m.caption) || 'Post' }); if (LIB.ch === 'all') c.appendChild(el('div', 'stripe'));
-    badge(c, k === 'new' || k === 'views' ? 'play' : null, k === 'new' && p.m.views == null ? 'new' : libTxt(p)); var b = el('button'); b.type = 'button'; b.setAttribute('data-post', p.name || ''); b.appendChild(c); b.addEventListener('click', function(){ openPostDetail(p); }); wall.appendChild(b); });
+    badge(c, k === 'new' ? 'play' : null, k === 'new' && p.m.views == null ? 'new' : libTxt(p)); if (k !== 'new') { var un = libUnit(p); if (un) c.querySelector('.badge').appendChild(el('small', null, ' ' + un)); else c.querySelector('.badge').classList.add('none'); } var b = el('button'); b.type = 'button'; b.setAttribute('data-post', p.name || ''); b.appendChild(c); b.addEventListener('click', function(){ openPostDetail(p); }); wall.appendChild(b); });
   if (!posts.length) box.appendChild(el('div', 'allset', extra ? 'No posts match this filter.' : 'No posts here yet.'));
   if (libRate()) box.appendChild(el('p', 'asof', 'Too few: under ' + FEW + (yt ? ' views' : ' people reached') + ', so a rate would mislead.'));
   box.appendChild(el('p', 'asof', yt ? 'YouTube numbers' + (S.ytv.readAt ? ' read ' + relDay(istDay(S.ytv.readAt)).toLowerCase().replace(/^(mon|tue|wed|thu|fri|sat|sun) .*/, niceDay(istDay(S.ytv.readAt))) + ' at ' + istTime(S.ytv.readAt) : ' not read yet') + '. Shorts since 23 December.' : readTxt(LIB.ch))); }
