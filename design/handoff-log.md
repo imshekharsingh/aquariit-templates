@@ -12,6 +12,10 @@ Format (at most 6 lines):
 - Client 25 Dec: unposted web reels may be reworked, today's too. Timer (93) asks for today's 14:00 slot; if he approves it, the keyboard reel (92) moves to Thu 7 Jan with a new caption in one push (two approved reels in one slot would both upload).
 - Order: 109 Sat 26, 95 Sun, 96 Mon, 97 Tue (new opening), 106, 107, 108, 120-samewait Sat 2 Jan (new: two loading bars), 110, 119-picknudge Mon 4 (new, replaces 111), 112, 113 Wed 6 (new opening).
 - Live rows: 93, 109, 97, 107, 108, 110, 112, 113, 119, 120. 111 stays hidden, unused.
+## 25 Dec 2026 ~09:15 IST · claude/yt-reconnect-words · YouTube sign-in before the comment-reply reconnects
+- web, Tech, One Last Thing and Turns Out reconnect tonight after the last upload, to add youtube.force-ssl (answer comments). Check each with yt-publish.yml mode=check: five PERMISSIONS.
+- The "no lasting key" page no longer tells the client to remove the app from their Google account: that would end every channel's key in that account.
+
 ## 25 Dec 2026 ~09:00 IST · claude/one-older-reel-a-day, claude/yt-watch-notes · Older web reels on YouTube, watch time
 - scripts/yt-backlog.mjs never uploads two older reels on one day, however the run is started (by hand, the app's timer, GitHub's late schedule). First one (19-numbers) is live.
 - Watch time: Google accepts the request for all five channels; the first numbers are due about 27 Dec (YT_WATCH lines in Instagram collect).
@@ -5547,4 +5551,7 @@ showreel-c3-why-escalator-brushes (Blender finish run 51511564870, 26.0 s, 38,63
 - 25 Dec 2026 ~07:50 IST: release of the approval changes plus 13 finished reels for 27 Dec to 5 Jan, and closing lines (follow + what next) on 59 reels he had not approved (client 25 Dec 07:31).
 - 25 Dec 2026 ~07:40 IST (new-look web trials): openings checked with the captions covered: the picture alone must show the fault by 1.5 s. The photo reel (106) and the popup reel (116) did not, so both now start from the normal state and break in view, before their full renders.
 - 25 Dec 07:07 IST (new-look web trials): showreel-102-shycard (2026-12-28 13:00) is finished, looked at on frames and unhidden, with its trial-plan entry.
+- 25 Dec 08:20 IST (Turns Out, egg and popcorn): when a finished film's words cross something moving, move the caption times (Blender finish alone, 3 min); popcorn.py lost its far kernels (FAR) so the words sit on a clear pan.
+- 25 Dec 2026 ~08:35 IST: re.toggle Record filmed again: a real old piano, every note lights the grooves (scripts/toggle/record; client's Not fit 08:09); Brightness as a glass slider (client's Not fit 08:10); Undo as a glass button (scripts/toggle/undo-button), Focus stays as he approved it.
 - 25 Dec 08:20 IST (Turns Out, egg and popcorn): when a finished film's words cross something moving, move the caption times (Blender finish alone, 3 min); popcorn.py lost its far kernels (FAR) and jumps lower, so nothing white passes behind the words.
+- 25 Dec 2026 ~09:10 IST: soft real piano (public-domain recordings, scripts/sound/foley) for five One Last Thing stories: tree, spare key, wrong button, Mum's soup, door frame (client picked the live piano 08:39).

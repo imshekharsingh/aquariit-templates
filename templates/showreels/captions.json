@@ -11286,10 +11286,10 @@
    "image": "scripts/cover/art/showreel-toggle-10-undo.jpg"
   },
   "looked": {
-   "ok": true,
-   "line": "Film passed on frames",
-   "by": "coordinator 24 Dec 20:11 IST",
-   "at": "2026-12-24T14:41:00Z"
+   "ok": false,
+   "line": "Being made again: it must look and work like a real control",
+   "by": "coordinator 25 Dec",
+   "at": "2026-12-25T03:05:00Z"
   },
   "askNote": "Play it with sound at least once. The studio checked the sound only on meters; nobody has heard it yet."
  },

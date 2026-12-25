@@ -1,3 +1,4 @@
 # Brightness: sources
-- Picture: all drawn by film.c
-- Sounds: Freesound, all CC0: 125394 opening and closing blinds, 182503 birds on a small path, 414763 knock, 207129 quiet room
+- Glass slider, light and window: computed (film.c)
+- Wall texture: stone photo, CC0, Wikimedia Commons, from the PD12M set (id 01d7fdf137e42630197049977db235bb), evened out into stone.raw
+- Sounds: Freesound, all CC0: 378866 sliding glass door, 427389 glass tap, 255650 wine glass, 182503 birds on a small path, 207129 quiet room
