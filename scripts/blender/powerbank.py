@@ -203,7 +203,7 @@ def soda(loc):
     q=slab('tab',.95,1.7,.10,.42,M['alu'],None,.03); q.parent=R; q.location=(0,.1,11.9); R.location=loc; return R
 # ---- shots. each returns fn(t) that places everything for one moment
 KEYS=[]
-UP=dict(hook=.05,cells=.135,heat=.19,fill=.07,day=.05,small=.05,gift=.08,label=.10)      # lifts the picture so the words sit on clear desk
+UP=dict(hook=.05,cells=.135,heat=.19,fill=.07,day=.085,small=.05,gift=.08,label=.10)      # lifts the picture so the words sit on clear desk
 def shoot(pos,tgt,lens=62,foc=None,D=.6,roll=0):
     cam.data.lens=lens; aim(cam,pos,tgt,roll); d=cam.data.dof; d.use_dof=True; d.focus_distance=(Vector(pos)-Vector(foc if foc is not None else tgt)).length; d.aperture_fstop=lens/1000/D
 def row(y=13.6,z=1.1):
@@ -259,8 +259,7 @@ def s_fill():
     return f
 def s_day():
     desk(); sun=light(k=1.,p=3.6); C=bank(False); C['root'].location=(2.0,-2.6,0); C['root'].rotation_euler=(0,0,math.radians(-14)); R,fs=phone(screens=15); H=empty('t'); H.location=(-2.4,6.6,.0); R.parent=H; H.rotation_euler=(math.radians(-14),0,math.radians(8)); sup=rbox('sup',3.4,2.2,3.0,.3,M['wood'],.12); sup.location=(-2.4,8.6,0)
-    w_=math.radians(-14); c,s_=math.cos(w_),math.sin(w_); at=lambda x,y,z: (2.0+x*c-y*s_,-2.6+x*s_+y*c,z); plug(at(-BW/2,1.2,.70),w_-math.pi/2); cable([at(-BW/2-2.2,1.2,.70),at(-BW/2-3.6,1.3,.45),(-7.6,1.6,.2),(-7.0,4.6,.2),(-4.6,5.4,.25),(-2.9,6.0,.4)]); bg(9,30)
-    g=lathe('mug',[(0,0),(2.6,0),(2.9,.3),(2.9,5.8),(2.75,5.9),(2.6,5.8),(2.6,.5),(0,.5)],m=M['off'],seg=96); g.location=(7.6,8.5,0); co=lathe('cof',[(0,4.9),(2.62,4.9),(2.62,4.8),(0,4.8)],m=mat('cof',(.05,.015,.005),.15,coat=1.),seg=64); co.parent=g
+    w_=math.radians(-14); c,s_=math.cos(w_),math.sin(w_); at=lambda x,y,z: (2.0+x*c-y*s_,-2.6+x*s_+y*c,z); plug(at(-BW/2,1.2,.70),w_-math.pi/2); cable([at(-BW/2-2.2,1.2,.70),at(-BW/2-3.6,1.3,.45),(-7.6,1.6,.2),(-7.0,4.6,.2),(-4.6,5.4,.25),(-2.9,6.0,.4)])
     a0,a1=T['sweep']; w=s.world.node_tree.nodes['Background']; col=spline([0,.35,.75,1],[(1.,.80,.60),(1.,.95,.86),(1.,.66,.36),(.60,.72,1.)]); pw=spline([0,.35,.75,1],[2.8,3.4,2.8,1.5]); ar=[(o.data,o.data.energy) for o in bpy.data.objects if o.type=='LIGHT' and o.data.type=='AREA']
     def f(t):
         q=min(1,max(0,(t-a0)/(a1-a0))); q=.7*q+.3*q*q*(3-2*q); az=math.radians(200-220*q); sun.rotation_quaternion=Vector((-math.cos(az)*1.0,.30,-(.34+.75*math.sin(math.pi*q)))).to_track_quat('-Z','Y'); sun.data.color=tuple(col(q)); sun.data.energy=float(pw(q)); w.inputs[1].default_value=.52-.12*e(q,.7,1)
@@ -275,7 +274,7 @@ def smallbank():
     for q in(a,b,c,H,d,r): q.parent=P
     return P
 def s_small():
-    desk(); light(k=1.); C=bank(False); K=C['root']; S_=smallbank(); R,L=phone('s1_lo','s1_hi',1); R.location=(1.2,10.6,0); R.rotation_euler=(math.radians(-11),0,math.radians(-9)); rbox('st',3,2,2.6,.3,M['wood'],.1).location=(1.2,12.8,0); screw(-8.2,-5.2,1.)
+    desk(); light(k=1.); C=bank(False); K=C['root']; S_=smallbank(); R,L=phone('s1_lo','s1_hi',1); R.location=(1.2,10.6,0); R.rotation_euler=(math.radians(-11),0,math.radians(-9)); rbox('st',3,2,2.6,.3,M['wood'],.1).location=(1.2,12.8,0)
     def f(t):
         q=e(t,T['swap']-.55,T['swap']-.02); K.location=(-3.1*q,.0,0); K.rotation_euler=(0,0,math.radians(4*q)); S_.location=(5.0,-.3,drop(t,T['swap'],26,.35,.40)); S_.rotation_euler=(0,0,math.radians(-5)); L.default_value=1.
         shoot((-4.4+1.8*e(t,*SH['small']),-35,23.5),(.35,1.4,3.4),47,(0,-1,3),.5,-4); return [cam,K,S_],[]
