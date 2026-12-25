@@ -15,7 +15,7 @@ VOICE = [(0, 5.4, 0), (6.4, 9.9, 6.2), (10.0, 15.0, 10.03), (15.3, 21.4, 15.48),
 rivet = lambda at, g=1., rate=1.: [dict(clip='metal_tap', at=at, g=.34 * g, rate=rate), dict(clip='wood_knock', at=at, g=.30 * g, rate=.9 * rate)]
 push = lambda at, g=1., n=1, rate=1.: [dict(clip=f'cloth_push{n}', at=at - .10, g=.22 * g, rate=rate), dict(clip='soft_thud', at=at, g=.16 * g, rate=1.2 * rate)]
 HIT = [dict(kind='rec', hit=True, **c) for c in (
-    *push(.77, .5), *push(1.92, .12, 1, 1.1), dict(clip='cloth_push2', at=2.5, g=.05, rate=1.1),                      # your phone drops in, and out
+    *push(.77, .5), dict(clip='snap1', at=.88, g=.05), dict(clip='snap2', at=.99, g=.05, rate=1.1), dict(clip='cloth_rip', at=1.08, g=.07),                      # your phone drops in and the corner rips
     dict(clip='can_tap1', at=4.90, g=.05, rate=1.2), dict(clip='can_tap2', at=5.02, g=.05, rate=1.3),      # the rivets jump off
     *push(6.37, .25, 2), *push(9.30, .22, 1, .95), *push(10.95, .22, 2, .92),                 # pushed in, again, and once too hard
     *[dict(clip=f'snap{1 + i % 3}', at=11.76 + .30 * i, g=.05 + .008 * (i % 2), rate=1. + .06 * (i % 4)) for i in range(6)],      # stitches go one by one

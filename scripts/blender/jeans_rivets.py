@@ -156,14 +156,14 @@ def haze():
     r=N_.new('ShaderNodeValToRGB'); l(mr.outputs[0],r.inputs[0]); el=r.color_ramp.elements; el[0].position=.0; el[0].color=(.10,.09,.08,1); el[1].position=1.; el[1].color=(.5,.52,.5,1)
     for p,c in((.40,.10),(.46,.95),(.53,1.),(.57,.16),(.66,.12),(.72,1.8),(.82,1.8),(.87,.3)): q=el.new(p); q.color=(c,c*.97,c*.92,1)
     g=back((1,1,1),1.5); l(r.outputs[0],g.inputs[0]); l(mix(lp.outputs['Is Camera Ray'],mix(lp.outputs['Is Glossy Ray'],old,g.outputs[0]),back((.30,.43,.30)).outputs[0]),out.inputs[0])
-CUTS=[0,7.0,16.9,22.6,END]
+CUTS=[0,7.0,16.9,22.6,30.,33.]      # the last one is the film's first shot
 FULL=9.6   # how deep the phone sits
 def push(t,t0,deep=FULL,d0=-9.,T=.62):
     "a drop into the pocket with a small bounce"
     x=(t-t0)/T
     return d0+(deep-d0)*min(1,max(0,x))**2 if x<1 else deep-1.1*math.exp(-5*(t-t0-T))*abs(math.sin(11*(t-t0-T)))
 def state(t):
-    PR.top=None; n=max(i for i in range(4) if t>=CUTS[i]); vis=lambda o,k:[setattr(x,'hide_render',not k) for x in[o]+list(o.children_recursive)]
+    PR.top=None; n=max(i for i in range(5) if t>=CUTS[i]); vis=lambda o,k:[setattr(x,'hide_render',not k) for x in[o]+list(o.children_recursive)]
     vis(CO,False); POST.hide_render=True; PR.pk=(1.,1.); hitf=lambda q,k=9.,w=30.: math.exp(-k*(t-q))*math.cos(w*(t-q)) if t>q else 0; sw=lambda q: math.exp(-4.5*(t-q))*abs(math.cos(13*(t-q))) if t>q else 0
     op=lambda d,b=.10: b+.75*e(d,-4,0)*(1-.55*e(d,2,9))
     if n==0:
@@ -184,6 +184,11 @@ def state(t):
         tp,tc=17.35,18.45; heal=1-e(t,16.9,17.25); h=max(0,hitf(tc,8,28)); d=push(t,19.6,FULL,-15.,.6); d=d if t<21.2 else FULL-1.8*e(t,21.2,21.7)+2.2*e(t,21.75,22.05); pull=.3*e(d,0,8)+(sw(20.2)+sw(22.05))*.9; drop(PH,d); PR.pk=(e(t,tc-.02,tc+.05),1.)
         rput('a',9.*(1-e(t,17.7,tc)) if t<tc else 0,1-.45*h,(tc-t)*7*(t<tc),True,pull,op(d)); rput('b',0,1,0,True,pull,op(d)); PR.set(t,op(d),1.9*heal,pull-.5*h)
         c,_=PR.at(RA,.1,0.,0.); POST.location=(c[0],c[1]-1.0+1.0*e(t,tp,tp+.3),c[2]); POST.hide_render=not(tp<t<tc); vis(PH,d>-14.9)
+    if n==4:
+        # the film opens here: your phone goes in, and a pocket held by thread alone rips at the corner
+        u=t-30.; PR.pk=(0.,0.); [rput(k,show=False) for k in RV]; d=push(u,.15,FULL,-9.5)
+        cur=2.8*e(u,.86,1.12)+3.2*e(u,1.14,1.5)+(.12*math.sin((u-1.5)*6)*math.exp(-1.4*(u-1.5)) if u>1.5 else 0); pull=.35*e(d,0,8)+.9*sw(30.77)
+        drop(PH,d,.07*e(cur,1,4)); PR.set(t,op(d),cur,pull*(1-.7*e(cur,0,3)),snap=lambda q:30.78+.05*q); vis(PH,d>-14.9)
     if n==3:
         # the phone goes in, and two hard tugs that the corner shrugs off
         tk=23.0; f=min(1,max(0,(t-tk)/.55)); z=8.-9.6*f*f; CO.scale=(1,.55,1); CO.location=(12.7,float(field(12.7,-3))+1.3-1.27*e(f,.80,1.),z if f<1 else -1.6-2.7*e(t,tk+.55,tk+.85)); CO.rotation_euler=(9*(1-f),0,.6*(1-f)); vis(CO,False)      # no coin: one thing at a time (24 Dec)
@@ -198,15 +203,16 @@ def state(t):
 CK={0:[(0,(15.5,32,-2.5),(11.4,0,-5.4),46,(12,.8,-6.),.34,-3),(1.6,(12.5,32.5,-2.8),(11.4,0,-6.0),46,(12,.8,-7.),.34,-1),(2.35,(12.,31.,-3.2),(11.8,0,-6.5),46,(12,.8,-7.),.34,0),(3.25,(17.2,14.,-8.1),(14.0,0,-9.5),48,(16.,.2,-8.4),.28,-2),(5.7,(17.8,12.8,-8.),(14.2,0,-9.6),49,(16.,.2,-8.4),.24,-4)],
  1:[(7.0,(5.,34,-1.),(11.2,0,-6.2),45,(11,.8,-7.),.4,2),(8.4,(9.,31,-2.),(11.9,0,-6.0),46,(12,.8,-7.),.4,1),(10.5,(16.,25,-3.5),(13.4,0,-4.7),48,(15,.8,-7.6),.32,0),(14.6,(18.5,22,-4.),(14.2,0,-6.0),50,(16,1.,-8.4),.32,-1),(16.9,(17.,25,-4.),(13.6,0,-6.4),48,(15,1.3,-8.6),.34,-1)],
  2:[(16.9,(20.,12.5,-7.4),(15.6,0,-9.),52,(16.,.3,-8.4),.24,-3),(18.7,(19.5,13.,-7.6),(15.2,0,-9.),51,(16.,.3,-8.4),.24,-2),(20.2,(17.,25,-4.),(13.4,0,-5.6),48,(15,.8,-8.),.32,-1),(22.6,(13.,31,-3.),(11.8,0,-6.0),46,(14,.8,-8.),.34,0)],
- 3:[(22.6,(16.,33,1.),(11.8,0,-1.2),46,(12.6,.4,-4.),.36,-1),(24.4,(12.,36,.5),(10.6,0,-1.6),45,(12.6,.8,-6.),.4,0),(END,(5.,37,-.5),(9.6,0,-1.8),45,(13,.8,-7.),.45,1)]}
+ 3:[(22.6,(16.,33,1.),(11.8,0,-1.2),46,(12.6,.4,-4.),.36,-1),(24.4,(12.,36,.5),(10.6,0,-1.6),45,(12.6,.8,-6.),.4,0),(END,(5.,37,-.5),(9.6,0,-1.8),45,(13,.8,-7.),.45,1)],
+ 4:[(30.,(16.,31.,-5.),(12.0,0,-8.2),46,(14,.8,-7.5),.34,-2),(33.,(15.,28.5,-5.4),(12.4,0,-8.6),46,(15,1.,-8.4),.34,-1)]}
 KS={n:[spline([k[0] for k in K],[np.ravel(k[i]) for k in K]) for i in range(1,7)] for n,K in CK.items()}
 def camera_(t,n): p,g,l,f,a,r=[k(t) for k in KS[n]]; view(p,g,float(l[0]),f,float(a[0]),float(r[0]))
 MOV=[PH,CO,POST,CAM]+list(RV.values())
-FILM=[(0, 0), (5.6, 7.0)]      # (second of the film, second of the scene's own clock): the film leaves out what the story doesn't need; 653 frames, 27.2 s
+FILM=[(0, 30.), (2.9, 2.9), (5.6, 7.0)]      # (second of the film, second of the scene's own clock): the film leaves out what the story doesn't need; 653 frames, 27.2 s
 def clock(f): u=f/FPS_; a,b=[x for x in FILM if u>=x[0]-1e-6][-1]; return b+u-a
 def frame(f,pct,spp,path_):
     for o in MOV+[cd]: o.animation_data_clear()
-    S.frame_set(f); T=clock(f); n=max(i for i in range(4) if T>=CUTS[i]-1e-6)
+    S.frame_set(f); T=clock(f); n=max(i for i in range(5) if T>=CUTS[i]-1e-6)
     for d in(-1,1):
         g=f+d*.25; t=max(CUTS[n],min(CUTS[n+1]-1e-3,T+d*.25/FPS_)); state(t); camera_(t,n)
         for o in MOV: key(o,g,'location'); key(o,g,'rotation_quaternion' if o.rotation_mode=='QUATERNION' else 'rotation_euler')
