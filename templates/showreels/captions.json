@@ -9145,8 +9145,7 @@
   "note": "24 Dec 2026: made by thread 'Build the jar pop Turns Out reel' in Blender (scripts/blender/egg_dent.py, words in egg_dent.captions.json, sound by snd_egg_dent.py, real recordings only). Uploads only on the client's approval in the app.",
   "postOn": "2026-12-29",
   "postAt": "13:00",
-  "hidden": true,
-  "status": "finishing",
+  "hidden": false,
   "aiLabel": false,
   "caption": "Peeling wrecks your egg? Start at this dent. 🥚\n\nWhy is there a dent? An egg is laid warm and full. As it cools, the inside shrinks a little, and air slips in through tiny holes in the shell. It gathers at the wide end. When you boil the egg, the white sets around that pocket of air, and that's the dent.\n\nIt's also the best place to start peeling: crack the wide end first.\n\nOlder eggs have a bigger pocket, because more air gets in over time.\n\nSources: USDA Food Safety and Inspection Service and NC State Extension.\n\nFollow for more whys like this one.\nWhich one first: the gaps in bridges, or why water makes an oil fire explode? 👇",
   "keywords": [
@@ -9187,7 +9186,14 @@
   },
   "cover": {
    "image": "scripts/cover/art/showreel-c3-why-egg-dent.jpg"
-  }
+  },
+  "looked": {
+   "ok": true,
+   "line": "The shell flies off in the first second, and the cut-open egg shows exactly why the wide end is the place to start.",
+   "by": "coordinator 25 Dec 8:28 AM IST",
+   "at": "2026-12-25T02:58:00Z"
+  },
+  "askNote": "Play this one with sound. The studio checked the picture and the cover, but nobody has listened to the sound."
  },
  "showreel-c3-why-popcorn-pops": {
   "channel": "c3",
@@ -10998,12 +11004,12 @@
   "title": "Record",
   "note": "24 Dec 2026: made by thread 'Start a clean design channel'; film made by toggle-film.yml. Uploads only on the client's approval in the app.",
   "postOn": "2026-12-28",
-  "postAt": "20:30",
+  "postAt": "13:30",
   "hidden": false,
   "aiLabel": false,
   "caption": "Drop the needle and watch the light play.\n\nNext: an oil lamp, or a sundial?\n\nSound on. Follow for the next one.",
-  "concept": "re.toggle No 5: One press on a glass button lands the needle on a black record, and violet light runs through the grooves.",
-  "about": "One press on a glass button lands the needle on a black record, and violet light runs through the grooves.",
+  "concept": "re.toggle No 5: One press lands the needle on a black record. A short piano phrase plays, and every note runs out through the grooves as a ring of violet light and into the room. A second press slows it all to a stop.",
+  "about": "One press lands the needle on a black record. A short piano phrase plays, and every note runs out through the grooves as a ring of violet light and into the room. A second press slows it all to a stop.",
   "hashtags": [
    "#uidesign",
    "#satisfying",
@@ -11017,11 +11023,11 @@
    "needle drop",
    "ui design",
    "satisfying",
-   "vinyl crackle"
+   "piano"
   ],
   "style": {
-   "lengthS": 8.5,
-   "hero": "glass button in the middle of a vinyl record",
+   "lengthS": 6.8,
+   "hero": "glass play button in the middle of a vinyl record",
    "look": "black vinyl, violet light"
   },
   "sources": [],
@@ -11030,23 +11036,23 @@
   },
   "looked": {
    "ok": true,
-   "line": "Film and cover passed on frames",
-   "by": "coordinator 24 Dec 19:04 IST",
-   "at": "2026-12-24T13:34:00Z"
+   "line": "Press play and a real piano plays; every note lights the grooves and the room",
+   "by": "coordinator 25 Dec 8:24 AM IST",
+   "at": "2026-12-25T02:54:00Z"
   },
-  "askNote": "Play it with sound at least once. The studio checked the sound only on meters; nobody has heard it yet."
+  "askNote": "Play it with sound: please judge the piano by ear. The studio can only measure sound, not hear it."
  },
  "showreel-toggle-6-brightness": {
   "channel": "toggle",
   "title": "Brightness",
   "note": "24 Dec 2026: made by thread 'Start a clean design channel'; film made by toggle-film.yml. Uploads only on the client's approval in the app.",
   "postOn": "2026-12-29",
-  "postAt": "20:30",
+  "postAt": "13:30",
   "hidden": false,
   "aiLabel": false,
-  "caption": "Morning, on a string.\n\nWhat should we turn on or off next? Tell us in the comments.\n\nFollow for more everyday controls, made beautiful.",
-  "concept": "re.toggle No 6: A dim room with thin slivers of light. One pull on a red cord opens the blind, and sunlight and leaf shadows cross the wall; a second pull closes it.",
-  "about": "A dim room with thin slivers of light. One pull on a red cord opens the blind, and sunlight and leaf shadows cross the wall; a second pull closes it.",
+  "caption": "Slide the morning in.\n\nWhat should we turn on or off next? Tell us in the comments.\n\nFollow for more everyday controls, made beautiful.",
+  "concept": "re.toggle No 6: A large glass brightness slider on a dim wall. Push it up and it fills with daylight while a window of sun opens across the wall behind it; slide it down and the room goes dim again.",
+  "about": "A large glass brightness slider on a dim wall. Push it up and it fills with daylight while a window of sun opens across the wall behind it; slide it down and the room goes dim again.",
   "hashtags": [
    "#uidesign",
    "#satisfying",
@@ -11056,16 +11062,16 @@
   ],
   "keywords": [
    "brightness",
-   "window blinds",
+   "slider",
    "sunlight",
    "ui design",
    "satisfying",
    "morning light"
   ],
   "style": {
-   "lengthS": 6.8,
-   "hero": "large red lacquered blind pull on a cotton cord",
-   "look": "light piece: cream plaster, warm sun, leaf shadows"
+   "lengthS": 6.0,
+   "hero": "large glass brightness slider that fills with daylight",
+   "look": "light piece: pale plaster wall, one window of warm sun"
   },
   "sources": [],
   "cover": {
@@ -11073,11 +11079,11 @@
   },
   "looked": {
    "ok": true,
-   "line": "Film passed on frames",
-   "by": "coordinator 24 Dec 19:28 IST",
-   "at": "2026-12-24T13:58:00Z"
+   "line": "Push the glass slider up and real daylight climbs the wall with your thumb",
+   "by": "coordinator 25 Dec 8:32 AM IST",
+   "at": "2026-12-25T03:02:00Z"
   },
-  "askNote": "Play it with sound at least once. The studio checked the sound only on meters; nobody has heard it yet."
+  "askNote": "Play it with sound. The studio can only measure sound, not hear it."
  },
  "showreel-toggle-7-focus": {
   "channel": "toggle",
@@ -11127,7 +11133,7 @@
   "title": "Snooze",
   "note": "24 Dec 2026: made by thread 'Start a clean design channel'; film made by toggle-film.yml. Uploads only on the client's approval in the app.",
   "postOn": "2026-12-31",
-  "postAt": "20:30",
+  "postAt": "13:30",
   "hidden": false,
   "aiLabel": false,
   "caption": "The last alarm of 2026. Go on, five more minutes.\n\nHow many times did you press snooze this morning? Be honest.\n\nFollow for more everyday controls, made beautiful.",
@@ -11170,7 +11176,7 @@
   "title": "Lock",
   "note": "24 Dec 2026: made by thread 'Start a clean design channel'; film made by toggle-film.yml. Uploads only on the client's approval in the app.",
   "postOn": "2027-01-01",
-  "postAt": "20:30",
+  "postAt": "13:30",
   "hidden": false,
   "aiLabel": false,
   "caption": "Whatever last year was, it's outside now.\n\nWhat are you locking out of 2027? One word is enough.\n\nFollow for the next one.",
@@ -11213,12 +11219,12 @@
   "title": "Undo",
   "note": "24 Dec 2026: made by thread 'Start a clean design channel'; film made by toggle-film.yml. Uploads only on the client's approval in the app.",
   "postOn": "2027-01-02",
-  "postAt": "20:30",
+  "postAt": "13:30",
   "hidden": false,
   "aiLabel": false,
-  "caption": "If only everything went back in the bottle.\n\nWhich switch should we make next?\n\nFollow for more everyday controls, made beautiful.",
-  "concept": "re.toggle No 10: A squeeze of a dropper lets crimson ink bloom through dark water. Let go, and the whole cloud folds back into the glass.",
-  "about": "A squeeze of a dropper lets crimson ink bloom through dark water. Let go, and the whole cloud folds back into the glass.",
+  "caption": "If only everything went back this easily.\n\nWhich switch should we make next?\n\nFollow for more everyday controls, made beautiful.",
+  "concept": "re.toggle No 10: Crimson ink is already spilled in dark water. One press on a glass undo button, and the whole cloud runs back down into the glass.",
+  "about": "Crimson ink is already spilled in dark water. One press on a glass undo button, and the whole cloud runs back down into the glass.",
   "hashtags": [
    "#uidesign",
    "#satisfying",
@@ -11232,11 +11238,11 @@
    "satisfying",
    "ui design",
    "reverse",
-   "dropper"
+   "undo button"
   ],
   "style": {
-   "lengthS": 6.6,
-   "hero": "black rubber dropper with a glass tube",
+   "lengthS": 7.0,
+   "hero": "round glass undo button that fills with ink",
    "look": "slate grey water, crimson ink"
   },
   "sources": [],
@@ -11244,12 +11250,12 @@
    "image": "scripts/cover/art/showreel-toggle-10-undo.jpg"
   },
   "looked": {
-   "ok": false,
-   "line": "Being made again: it must look and work like a real control",
-   "by": "coordinator 25 Dec",
-   "at": "2026-12-25T03:05:00Z"
+   "ok": true,
+   "line": "The ink is already spilled, and one press on a round glass button runs it all back in",
+   "by": "coordinator 25 Dec 8:40 AM IST",
+   "at": "2026-12-25T03:10:00Z"
   },
-  "askNote": "Play it with sound at least once. The studio checked the sound only on meters; nobody has heard it yet."
+  "askNote": "Play it with sound. The studio can only measure sound, not hear it."
  },
  "showreel-c3-why-table-wobbles": {
   "channel": "c3",
@@ -11781,8 +11787,7 @@
   "note": "24 Dec 2026: made by thread 'Launch a storytelling channel', which sends the video, cover and words. Uploads only on the client's approval in the app.",
   "postOn": "2027-01-06",
   "postAt": "13:00",
-  "hidden": true,
-  "status": "finishing",
+  "hidden": false,
   "aiLabel": false,
   "caption": "Every evening, the same cat.\nSo he wrote a note.\n\nSend this to someone who should visit more.\n\nFollow for more stories like this one.\nWhat should the next story be about? Tell us in the comments.",
   "concept": "One Last Thing Nº 14: a cat eats at an old man's back door every evening, so he ties a note to its collar. The answers come home the same way, and then the cat brings his family.",
@@ -11803,14 +11808,21 @@
   ],
   "cover": {
    "image": "scripts/cover/art/showreel-story-14-cat.jpg"
-  }
+  },
+  "looked": {
+   "ok": true,
+   "line": "The notes on the collar are funny until 'my only visitor', and the last picture answers it",
+   "by": "coordinator 25 Dec 8:54 AM IST",
+   "at": "2026-12-25T03:24:00Z"
+  },
+  "askNote": "Please play this one with sound. All its sounds are real recordings, and the studio could only check them on meters."
  },
  "showreel-toggle-11-airplane-mode": {
   "channel": "toggle",
   "title": "Airplane mode",
   "note": "24 Dec 2026: made by thread 'Start a clean design channel'; film made by toggle-film.yml. Uploads only on the client's approval in the app.",
   "postOn": "2027-01-03",
-  "postAt": "20:30",
+  "postAt": "13:30",
   "hidden": false,
   "aiLabel": false,
   "caption": "Sunday evening. One switch, and nobody can reach you until Monday.\n\nWhere would you be flying right now?\n\nFollow for the next one.",

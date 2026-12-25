@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24",
+ "updated": "2026-12-25",
  "states": [
   "running",
   "worked",
@@ -217,7 +217,23 @@
    "start": "2026-12-24",
    "answer": "2027-01-05",
    "measure": "New followers for every 1,000 people reached. It was 1.2; it worked if it reaches 2",
-   "note": "The new opening and new look started the same week, so a rise can't be credited to the follow line alone.",
+   "note": "The new opening and new look started the same week, so a rise can't be credited to the follow line alone. From 26 December the captions also ask what people want next.",
+   "state": "running",
+   "result": "",
+   "change": ""
+  },
+  {
+   "id": "ask-what-next",
+   "channel": "all",
+   "question": "Do people comment more when we ask what they want next?",
+   "with": [],
+   "withNote": "About two thirds of the reels from 26 December to 6 January: some offer two topics to pick from, some ask openly",
+   "without": [],
+   "withoutNote": "The other third, which ask about the reel itself",
+   "start": "2026-12-26",
+   "answer": "2027-01-09",
+   "measure": "Comments for every 1,000 people reached, 3 days after each post. It worked if we get at least 1, on a third of those reels or more",
+   "note": "Only a hint: we get almost no comments today. Instagram shows new followers per channel, not per reel, so follows are read for each channel as a whole.",
    "state": "running",
    "result": "",
    "change": ""
