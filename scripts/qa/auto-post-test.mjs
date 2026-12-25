@@ -165,6 +165,7 @@ r = ytRun({ MODE: 'test', REEL: 'showreel-88-pinchzoom', KEY: 'trial:bad' });
 ok('yt-publish refuses a bad app key', r.status === 1 && /not an app key/.test(r.stderr));
 ok('Shorts jobs queue per reel, so three uploads at once never cancel one another', ['ig-publish', 'yt-publish'].every((f) => /group: yt-publish-\$\{\{ inputs\.reel \}\}\n/.test(readFileSync(`.github/workflows/${f}.yml`, 'utf8'))));
 const { ytWords, sameShort } = await import('../yt-words.mjs');
+ok('Shorts title: a long first line keeps its whole sentences, and one endless sentence is still cut to size', ytWords({ caption: 'Where did the station names go? 🚉 You scroll across for the fare and the first column has slid right off the screen.' }).title === 'Where did the station names go? 🚉 #Shorts' && ytWords({ caption: 'Short one? Yes, it is.' }).title === 'Short one? Yes, it is. #Shorts' && ytWords({ caption: 'word '.repeat(40) }).title.length <= 100);
 const OURS = 'Why is there a tiny hole in a plane window? #Shorts';
 ok('Shorts: a hand upload with a longer title counts as the same Short', sameShort("Why is there a tiny hole in a plane window? Turns out, it's there on purpose. ✈️ #Shorts", OURS) && sameShort(OURS, OURS));
 ok('Shorts: a [test] upload and another reel do not', !sameShort('[test] ' + OURS, OURS) && !sameShort('Why are manholes round? #Shorts', OURS) && !sameShort('', OURS));

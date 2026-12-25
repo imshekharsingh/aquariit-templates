@@ -8,6 +8,9 @@ Format (at most 6 lines):
 
 
 
+## 26 Dec 2026 · claude/yt-short-titles · YouTube titles no longer end in "..."
+- scripts/yt-words.mjs: a reel without its own words in templates/studio/shorts.json now keeps the whole sentences of its first caption line that fit (92 letters), instead of a cut one.
+
 ## 25 Dec 2026 ~10:50 IST · claude/shorts-tabwiggle · YouTube words for the tab wiggle repost
 - templates/studio/shorts.json: words for showreel-46-tabwiggle (repost trial Thu 31 Dec); no "ok" line on purpose, so only the client's approval in the app releases it.
 - Older-reels queue: 36-tabs moved up to Mon 28 Dec, so two tab topics are not one day apart on the channel; 15-transform Tue 29, 16-balance Wed 30, 29-flash stays Thu 31.
