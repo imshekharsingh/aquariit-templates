@@ -327,7 +327,7 @@ for (const t of ['today', 'lab', 'calendar', 'library', 'growth']) { await page.
 await page.goto('http://studio.test/studio/#reel=showreel-91-btnwiggle'); await page.waitForTimeout(1500); ok(/Button jumps|btnwiggle/i.test(await page.textContent('#sheet')) && await page.$('#sheet.on'), 'Notification link #reel=<name> opens that reel, to review while it waits');
 // Add reference (24 Dec 2026): one button on every tab; a link, a screenshot and a big clip all reach /api/refs; a failure keeps what was typed
 await page.goto('about:blank'); await page.goto('http://studio.test/studio/'); await page.waitForTimeout(900);
-for (const t of ['lab', 'calendar', 'library', 'growth', 'today']) { await page.click(`.tab[data-s=${t}]`); await page.waitForTimeout(150); ok(await page.isVisible('#ref-add'), 'Add reference button on ' + t); }
+for (const t of ['lab', 'calendar', 'library', 'growth', 'today']) { await page.click(`.tab[data-s=${t}]`); await page.waitForTimeout(150); ok((await page.isVisible('#ref-add')) === (t === 'lab'), 'Add reference button only in the Lab: ' + t); } await page.click('.tab[data-s=lab]');
 await page.waitForTimeout(500); await shot('10-today-ref-button'); await page.click('#ref-add'); await page.waitForTimeout(500); await shot('10-reference');
 { const t = await page.textContent('#sh-body'); ok(/Being studied/.test(t) && /Studied/.test(t) && /The object stays in place/.test(t), 'References: state and what was taken'); }
 await page.click('.ref .btn.go'); ok(/Paste a link or choose a file/.test(await page.textContent('.ref-msg')), 'Reference: empty send says what is missing');

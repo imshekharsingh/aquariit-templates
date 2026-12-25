@@ -640,7 +640,7 @@ var NAMES = { today: 'Today', lab: 'Lab', calendar: 'Calendar', library: 'Librar
 var TABS = ['today', 'lab', 'calendar', 'library', 'growth', 'archive', 'profiles'], ENTER = 'enter';
 function go(s){ if (s === SCREEN) { window.scrollTo({ top: 0, behavior: 'smooth' }); return; } var a = TABS.indexOf(SCREEN), b = TABS.indexOf(s); ENTER = 'enter ' + (b > a ? 'from-r' : 'from-l'); SCREEN = s; try { history.replaceState(null, '', '#' + s); } catch (e) {} window.scrollTo(0, 0); paint(); }
 var drawQ = 0; function draw(){ if (drawQ) return; drawQ = requestAnimationFrame(function(){ drawQ = 0; paint(); }); }
-function paint(){ Array.prototype.forEach.call(document.querySelectorAll('body > .lab-dock'), function(d){ d.remove(); }); MATCH = null; var m = document.getElementById('main'), y = window.scrollY; m.textContent = ''; var box = el('div', 'screen' + (ENTER ? ' ' + ENTER : '')); ENTER = ''; m.appendChild(box);
+function paint(){ var ra = document.getElementById('ref-add'); if (ra) ra.hidden = SCREEN !== 'lab'; Array.prototype.forEach.call(document.querySelectorAll('body > .lab-dock'), function(d){ d.remove(); }); MATCH = null; var m = document.getElementById('main'), y = window.scrollY; m.textContent = ''; var box = el('div', 'screen' + (ENTER ? ' ' + ENTER : '')); ENTER = ''; m.appendChild(box);
   m.setAttribute('data-s', SCREEN); document.getElementById('title').textContent = NAMES[SCREEN];
   document.getElementById('date').textContent = SCREEN === 'profiles' || SCREEN === 'library' ? '' : niceDay(today());
   Array.prototype.forEach.call(document.querySelectorAll('.tab'), function(t){ t.setAttribute('aria-selected', String(t.getAttribute('data-s') === (SCREEN === 'profiles' || SCREEN === 'archive' ? 'growth' : SCREEN))); });

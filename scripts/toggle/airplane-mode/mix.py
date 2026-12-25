@@ -31,10 +31,10 @@ w=wide(load('180328')[int(.2*SR):],.017);w2=wide(load('337692')[int(.9*SR):],.01
 G=np.exp(-((P-.52)/.24)**2);lay['wind']=(loop(w,160,2600)*.8+loop(w2,500,5200)*.45*G)*G*db(-24)
 lay['high']=loop(w2,140,900)*db(-45)*P**2
 lay['cabin']=loop(load('418385')[3*SR:],130,900)*db(-39)*(.25+.75*G)*P**.5
-# the lever: a small creak of the spring, then a heavy double click
-k1=hit('414763',.10,.18,90,6500,.82);k2=hit('34585',.25,.30,55,2200,1.0);k3=hit('125343',2.30,.10,400,8000)
-for t0,g in((.395,0),(4.715,-3)):
-    add('lever',k3*db(-24+g),t0-.10);add('lever',k1*db(-6+g),t0);add('lever',k2*db(-9+g),t0+.004);add('lever',k1[:int(.1*SR)]*db(-20+g),t0+.075)
+# the toggle: a fingertip on glass, then a soft double tap where it stops at the far end
+c=hit('427389',0,.30,150,7000);k=hit('414763',.10,.16,120,5200,.86)
+for t0,g in((.24,0),(4.52,-2)):
+    add('toggle',k*db(-17+g),t0-.03);add('toggle',c*db(-11+g),t0+.31);add('toggle',k*db(-10.5+g),t0+.312)
 m=sum(lay.values());G_=db(float(open('gain').read()));e=maximum_filter1d(abs(m*G_).max(1),int(.006*SR),mode='wrap');k=uniform_filter1d(np.minimum(1,.76/np.maximum(e,1e-9)),int(.006*SR),mode='wrap');m=np.clip(m*G_*k[:,None],-.82,.82)
 assert np.isfinite(m).all();wavfile.write('mix.wav',SR,(m*32767).astype('int16'));print('limiter',round(20*np.log10(k.min()),1),'seam',abs(m[0]-m[-1]).max())
 for n,x in[*lay.items(),('all',m)]:print('%7s'%n,' '.join('%.0f'%(20*np.log10(rms(x[int(a*SR):int((a+.2)*SR)]))) for a in np.arange(0,T,.2)))

@@ -11853,10 +11853,10 @@
    "image": "scripts/cover/art/showreel-toggle-11-airplane-mode.jpg"
   },
   "looked": {
-   "ok": true,
-   "line": "Film passed on frames",
-   "by": "coordinator 24 Dec 20:58 IST",
-   "at": "2026-12-24T15:28:00Z"
+   "ok": false,
+   "line": "Being made again as a phone toggle",
+   "by": "coordinator 25 Dec",
+   "at": "2026-12-25T03:43:00Z"
   },
   "askNote": "Play it with sound at least once. The studio checked the sound only on meters; nobody has heard it yet."
  },
