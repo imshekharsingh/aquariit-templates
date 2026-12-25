@@ -14,6 +14,7 @@
 //   --dry         read from Instagram and print the result, but do not write to the site
 //   --no-refresh  never refresh the token this run;  --refresh  refresh it now (normally: when no stored token exists or it is over 6 days old)
 // Exit code 1 on any problem the owner must know about (bad token, missing permission, site refused); the message says what to do.
+import { reelLengths } from './mp4-seconds.mjs';
 import { appendFileSync, readFileSync } from 'node:fs';
 import { matchPosts, SLOT_CHANNEL, CHANNEL_ACCOUNT, catalogue, istDay, norm } from './reel-match.mjs';
 
@@ -181,12 +182,16 @@ try {
 } catch (e) { say('⚠ Trial plan not read: ' + String(e.message || e).slice(0, 120)); }
 const { byPost, how } = matchPosts(items.filter((m) => m.id !== trialId && m.id !== repostId).map((m) => ({ ig_id: m.id, caption: m.caption, posted_at: m.timestamp })), CHANNEL);
 const templateFor = (m) => byPost[m.id] || null;
+// Reel lengths (25 Dec 2026): Instagram gives no length and the 3D reels have no config with one, so "watched x % of the reel" was blank for them. The length is read
+// from the start of each recent reel's own file (scripts/mp4-seconds.mjs) and stored once per collect; a reel without one keeps its config's length.
+const lengths = POST_CHECK ? {} : await reelLengths(items.filter((m) => m.media_product_type === 'REELS' && Date.now() - Date.parse(m.timestamp) < 14 * 864e5), async (id) => { const r = await ig(`/${id}`, { fields: 'media_url' }); return r.ok ? r.json.media_url : null; });
+if (!POST_CHECK) say(`Reel lengths read: ${Object.keys(lengths).length}`);
 
 const media = [];
 for (const m of POST_CHECK ? items.slice().reverse() : items) {   // post check: probe on the oldest post, a minutes-old reel may not have insights yet
   const x = await insightsFor(m);
   media.push({
-    ig_id: m.id, template_id: templateFor(m), trial: m.id === trialId || undefined, repost: m.id === repostId || undefined, permalink: m.permalink || null, posted_at: m.timestamp || null, caption: m.caption || null, kind: m.media_product_type || m.media_type || null,
+    ig_id: m.id, template_id: templateFor(m), trial: m.id === trialId || undefined, repost: m.id === repostId || undefined, permalink: m.permalink || null, posted_at: m.timestamp || null, caption: m.caption || null, kind: m.media_product_type || m.media_type || null, duration_s: lengths[m.id],
     metrics: { views: x.views ?? null, reach: x.reach ?? null, likes: x.likes ?? m.like_count ?? null, comments: x.comments ?? m.comments_count ?? null, saves: x.saved ?? null, shares: x.shares ?? null,
       watch_avg_ms: x.ig_reels_avg_watch_time ?? null, watch_total_ms: x.ig_reels_video_view_total_time ?? null,
       follows: x.follows ?? null, profile_visits: x.profile_visits ?? null, profile_activity: x.profile_activity ?? null,
