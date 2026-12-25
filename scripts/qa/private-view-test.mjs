@@ -1,5 +1,5 @@
 // scripts/private-view.mjs: what a public log may hold, and that only the asking session can open it
-import { newKey, keyId, guard, openLog, filesOf, goodKey } from '../private-view.mjs';
+import { newKey, keyId, guard, openLog, filesOf, strays, goodKey } from '../private-view.mjs';
 import { randomBytes } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 const bad = [], ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) bad.push(m); };
@@ -8,6 +8,7 @@ const lines = ['FILE: v/x.mp4 12 bytes', 'SHEET v/x.mp4@1.5 ' + jpg.toString('ba
 const log = lines.flatMap((l) => guard(l, me.pub)).map((l) => '2026-12-24T10:00:00.0Z ' + l).join('\n'), pem = (id) => (id === keyId(me.pub) ? me.pem : null);
 ok(goodKey(me.pub) && !goodKey('') && !goodKey('abc'), 'a key is 43 characters'); ok(log.includes('FILE: v/x.mp4') && !log.includes(jpg.toString('base64').slice(100, 200)) && !log.includes('SHEET'), 'text stays, the picture and its name are locked');
 const f = filesOf(openLog(log, pem)); ok(f['v_x.mp4_1.5.jpg'] && f['v_x.mp4_1.5.jpg'].equals(jpg), 'the asker gets the exact picture back'); ok(f['v_x.mp4_video.mp4'] && f['v_x.mp4_video.mp4'].equals(vid), 'a film in parts comes back whole');
+ok(strays(openLog(log, pem)) === 0 && strays([lines[1].slice(0, 5000), lines[1].slice(5000)]) === 1, 'a picture line broken in two is noticed');
 let no = false; try { openLog(log, () => other.pem); } catch { no = true; } ok(no, 'another key cannot open it');
 no = false; try { openLog(log.replace(/(LOCK \S+ \S+\.1\/\d+ .{500})./, (m, p) => p + (m.endsWith('A') ? 'B' : 'A')), pem); } catch { no = true; } ok(no, 'a changed log is refused');
 for (const k of ['', 'nonsense']) { const r = spawnSync('node', ['scripts/private-view.mjs', 'lock'], { input: lines.join('\n'), env: { ...process.env, VIEW_KEY: k }, encoding: 'utf8' }).stdout; ok(/FILE: v\/x/.test(r) && (r.match(/NOT SHOWN/g) || []).length === 3 && !/[A-Za-z0-9+/]{300}/.test(r), `key "${k}": nothing is printed, only a note`); }

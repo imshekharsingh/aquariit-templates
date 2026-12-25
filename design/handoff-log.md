@@ -5525,3 +5525,8 @@ showreel-c3-why-escalator-brushes (Blender finish run 51511564870, 26.0 s, 38,63
 - 24 Dec 2026 ~21:45 IST (Turns Out builder): covers, post texts and hidden entries for golf ball, can, jeans, teapot and tape. The teapot film now opens on the whole pot: the spout alone read as a pipe (coordinator).
 - 24 Dec 2026 ~21:05 IST: the app's 2-minute timer wakes the render queue every 10 minutes (queueTick in src/worker.js), because GitHub's own schedule starts hours late.
 - 24 Dec 2026 ~21:10 IST: re.toggle Airplane mode (Sun 3 Jan, 20:30) is up for the client's approval.
+- 24 Dec 2026 ~21:55 IST: a trial the studio posted keeps its own line when the posted check finds it, so its card no longer says "Posted by hand" (src/worker.js).
+- 24 Dec 2026 ~22:40 IST: Today shows the same row order every day, chips to pick one row, large channel names, and after an answer the sheet names the next reel (templates/studio/index.html rowBar, afterSheet; studio.json lanes gains web-repost). References show their number.
+- 25 Dec 2026 ~04:10 IST (new-look web trials): the swipe-away trial (showreel-103-swipeaway, Sun 27 Dec 17:30) is finished, looked at on frames and unhidden, with its trial-plan entry.
+- 25 Dec 07:07 IST (new-look web trials): showreel-104-eggphoto (2026-12-29 13:00) is finished, looked at on frames and unhidden, with its trial-plan entry.
+- 25 Dec 2026 ~07:50 IST: release of the approval changes plus 13 finished reels for 27 Dec to 5 Jan, and closing lines (follow + what next) on 59 reels he had not approved (client 25 Dec 07:31).

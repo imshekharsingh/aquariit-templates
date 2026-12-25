@@ -1,8 +1,8 @@
 # Review: showreel-104-eggphoto (web new-look trial, postOn 2026-12-29 postAt 13:00 IST)
 
 IDEA: A growing message squeezes the round photo beside it into an egg. Fix: flex-shrink: 0.
-STEP: (final render still to come) Built in Blender in the paper look (scripts/blender/README.md, "Paper look"; the client's bar: the menu sample of 24 Dec). Final render (437 frames, 24 fps, 18.2 s), then Blender finish (egg.captions.json, snd_egg.py, voice_run 51510194112).
-NEXT: the coordinator looks at the finished file, then the client approves it in the app. To change a sound, edit snd_egg.py and run Blender finish again; the picture is kept.
+STEP: FINAL STORED (render run 51689005198, finish run 51695765780: 437 frames, 1080x1920, -14.1 LUFS, peak -2.7 dB). The stored film was looked at on frames by the builder and the coordinator; nobody has listened to it. Built in Blender in the paper look (scripts/blender/README.md, "Paper look"; the client's bar: the menu sample of 24 Dec). Final render (437 frames, 24 fps, 18.2 s), then Blender finish (egg.captions.json, snd_egg.py, voice_run 51510194112).
+NEXT: the client approves it in the app. To change a sound, edit snd_egg.py and run Blender finish again; the picture is kept.
 FILES: scripts/blender/egg.py, paper.py, ui-egg.html, snd_egg.py, snd_paper.py, egg.captions.json, egg.reel.json (voice text), cover_paper.py.
 TRIED AND REJECTED: a flat view of the whole page from the start (calm but dull); props crossing the page; captions over the moving part; synth sounds.
 ## CLIENT

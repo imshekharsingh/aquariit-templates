@@ -75,7 +75,7 @@
       "id": "web",
       "ch": "web",
       "kind": "main",
-      "name": "Web"
+      "name": "Web main"
     },
     {
       "id": "web-trial",
@@ -88,6 +88,12 @@
       "ch": "web",
       "kind": "trial", "look": "new",
       "name": "Web new look"
+    },
+    {
+      "id": "web-repost",
+      "ch": "web",
+      "kind": "trial", "look": "repost",
+      "name": "Web repost"
     },
     {
       "id": "tech",
