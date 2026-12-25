@@ -8,6 +8,11 @@ Format (at most 6 lines):
 
 
 
+## 25 Dec 2026 ~08:10 IST · claude/project-thread-qystso · Laptop reel (Tech, Thu 7 Jan) and stronger Tech openings
+- New: "Shut your laptop down every night, or just close the lid?" scene lap.py, voiced/lap.json + mix_lap.py, lap.captions.json, cover, hidden row, render-queue file (after the robot vacuum). Passed by the coordinator as a small cut.
+- Openings must show the question with the words covered: air fryer now starts with fryer and oven in one picture (af.py), robot vacuum shows both numbers from frame 0 while each robot cleans the same short line of crumbs (rv.py; its private sound must be built again, blender-sound.yml, reel vac).
+- Tech rows need six keywords, a format and a device: filled in for the five waiting reels.
+
 ## 25 Dec 2026 ~07:50 IST · claude/youtube-in-audit · YouTube joins the morning numbers
 - Client: "Are we auditing YouTube?" It was only Instagram. "Instagram collect" now runs scripts/yt-numbers.mjs after the audit numbers (read-only): all five channels, every Short since 23 Dec beside the same reel on Instagram at the same age, faults named. How to read it: runbook-daily step 2.
 - Watch time needs yt-analytics.readonly in the channel's sign-in (only re.toggle so far) and the YouTube Analytics API switched on in Google Cloud.
@@ -5534,3 +5539,4 @@ showreel-c3-why-escalator-brushes (Blender finish run 51511564870, 26.0 s, 38,63
 - 25 Dec 2026 ~07:50 IST: release of the approval changes plus 13 finished reels for 27 Dec to 5 Jan, and closing lines (follow + what next) on 59 reels he had not approved (client 25 Dec 07:31).
 - 25 Dec 2026 ~07:40 IST (new-look web trials): openings checked with the captions covered: the picture alone must show the fault by 1.5 s. The photo reel (106) and the popup reel (116) did not, so both now start from the normal state and break in view, before their full renders.
 - 25 Dec 07:07 IST (new-look web trials): showreel-102-shycard (2026-12-28 13:00) is finished, looked at on frames and unhidden, with its trial-plan entry.
+- 25 Dec 08:20 IST (Turns Out, egg and popcorn): when a finished film's words cross something moving, move the caption times (Blender finish alone, 3 min); popcorn.py lost its far kernels (FAR) so the words sit on a clear pan.
