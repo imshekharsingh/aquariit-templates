@@ -12,6 +12,8 @@ export function nextUp(sh, posted, today, hourIST) {
   if (!b.on) return { reel: null, why: 'the backlog is switched off' };
   if (b.from && today < b.from) return { reel: null, why: `it starts on ${b.from}` };
   if (hourIST >= 12) return { reel: null, why: 'too late today: the new reels can go up from 13:00 IST' };   // GitHub can start a scheduled run hours late
+  const done = (b.reels || []).find((r) => posted[r] && posted[r].at && new Date(Date.parse(posted[r].at) + 5.5 * 3600e3).toISOString().slice(0, 10) === today);
+  if (done) return { reel: null, why: `${done} went up already, one a day` };   // a run by hand or by the app's timer, and GitHub's own late start
   const reel = (b.reels || []).find((r) => !posted[r]);
   if (!reel) return { reel: null, why: 'every reel in the queue is up: add more' };
   const w = (sh.reels || {})[reel];
