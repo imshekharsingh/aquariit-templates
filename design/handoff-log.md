@@ -8,6 +8,11 @@ Format (at most 6 lines):
 
 
 
+## 25 Dec 2026 ~06:50 IST · claude/project-thread-6mgyb9 · Morning audit: how much of a 3D reel people watch
+- "Watched x % of the reel" was blank for every Blender reel (no config holds their length) and the 30 Dec new-look comparison needs it. The full Instagram collect now reads each recent reel's length from the start of its own file (scripts/mp4-seconds.mjs) and stores it in ig_media.duration_s.
+- The audit also prints One Last Thing and re.toggle (no targets, no alarm; AUDIT_CHANNELS keeps the first three).
+- Numbers: design/archive/grade-ledger.md 25 Dec. Opening evidence for Monday: design/archive/core-proposals.md 25 Dec.
+
 ## 25 Dec 2026 ~00:55 IST · claude/project-thread-o6fq6f · Power bank render resumes where it stopped
 - Run 51608270846 lost 6 of 16 parts to the old 2-hour limit per part (it started before the 4-hour limit). The queue read that as "stopped by hand". Its file now keeps the 10 finished parts (`keep_from`) and renders the other 6.
 - The kept parts expire about 21:40 IST on 25 Dec. Posts Sat 26 Dec 17:30 IST.
