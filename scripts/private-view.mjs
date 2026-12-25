@@ -50,11 +50,14 @@ export function filesOf(lines) {
   const out = {}; for (const l of lines) { const m = /^(\S+) (\S+)(?: (\d+))? ([A-Za-z0-9+/=]{300,})\s*$/.exec(l); if (!m) continue; const k = m[2].replace(/[^\w.-]+/g, '_'); (out[k] ||= []).push([+(m[3] || 0), m[4]]); }
   return Object.fromEntries(Object.entries(out).map(([k, v]) => { const b = Buffer.from(v.sort((a, c) => a[0] - c[0]).map((x) => x[1]).join(''), 'base64'); return [/\.(jpg|png|mp4|aac)$/.test(k) && !/\.mp4$/.test(k) ? k : `${k}.${ext(b)}`, b]; }));
 }
+// how many opened lines hold a long piece with no name: a picture line that was broken in two before it was locked, so a picture is missing or cut short
+export const strays = (lines) => lines.filter((l) => /^[A-Za-z0-9+/=]{300,}\s*$/.test(l) || (/[A-Za-z0-9+/=]{300,}/.test(l) && !Object.keys(filesOf([l])).length)).length;
 const gh = (...a) => execFileSync('gh', ['api', ...a], { encoding: 'utf8', maxBuffer: 1 << 30 }), wait = (s) => new Promise((r) => setTimeout(r, s * 1e3));
 function openRun(id, dir) {
   const jobs = JSON.parse(gh(`repos/${REPO}/actions/runs/${id}/jobs`)).jobs.filter((j) => j.conclusion !== 'skipped'), log = jobs.map((j) => gh(`repos/${REPO}/actions/jobs/${j.id}/logs`)).join('\n');
-  const f = filesOf(openLog(log, (k) => (existsSync(`${KEYS}/${k}.pem`) ? readFileSync(`${KEYS}/${k}.pem`, 'utf8') : null))); mkdirSync(dir, { recursive: true });
+  const opened = openLog(log, (k) => (existsSync(`${KEYS}/${k}.pem`) ? readFileSync(`${KEYS}/${k}.pem`, 'utf8') : null)), f = filesOf(opened), lost = strays(opened); mkdirSync(dir, { recursive: true });
   writeFileSync(dir + '/log.txt', log.split('\n').filter((l) => !/LOCK [0-9a-f]{10} /.test(l)).map((l) => l.replace(/^\S+Z /, '')).join('\n')); for (const [n, b] of Object.entries(f)) { writeFileSync(`${dir}/${n}`, b); console.log(`${dir}/${n}  ${b.length} bytes`); }
+  if (lost) console.log(`WARNING: ${lost} piece(s) with no name: a picture is missing or cut short, so run it again`);
   if (!Object.keys(f).length) console.log('no locked files in run ' + id); console.log(`${dir}/log.txt  the run's own lines`);
 }
 async function ask(wf, inputs) {

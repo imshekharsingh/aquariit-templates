@@ -8,6 +8,22 @@ Format (at most 6 lines):
 
 
 
+## 25 Dec 2026 ~07:50 IST · claude/youtube-in-audit · YouTube joins the morning numbers
+- Client: "Are we auditing YouTube?" It was only Instagram. "Instagram collect" now runs scripts/yt-numbers.mjs after the audit numbers (read-only): all five channels, every Short since 23 Dec beside the same reel on Instagram at the same age, faults named. How to read it: runbook-daily step 2.
+- Watch time needs yt-analytics.readonly in the channel's sign-in (only re.toggle so far) and the YouTube Analytics API switched on in Google Cloud.
+- Reconnecting a YouTube channel now saves only when every box was ticked and the new key read the right channel; otherwise the old key stays and uploads carry on.
+
+## 25 Dec 2026 ~07:20 IST · claude/project-thread-o6fq6f · Power bank reel: last props out of two shots
+- The finished film showed a stray screw at the left edge ("Just one top-up a day?") and a mug and lamp in "Out all day with no plug?", with the caption touching the bank. All gone (powerbank.py); the cover lost its bit of lamp arm.
+- The queue redoes only frames 472-593 (`first`), then finishes the film again. Sound, captions and length don't change.
+- Pictures from private-view.mjs look a little greener than the film (their colour matrix); the stored film is right.
+## 25 Dec 2026 ~07:15 IST · claude/project-thread-rc961b · Golf ball film finished (Turns Out, Mon 28 Dec)
+- The caption "the dents keep that swirl small" is now two single lines, because the air lines passed behind it at 14 s. The stored film already has it (finish run 51702688230). Waiting for the coordinator's look, not in the app yet.
+
+## 25 Dec 2026 ~06:50 IST · claude/project-thread-bauu45 · One Last Thing: 3D stories as loud as the others, Shorts words
+- scripts/showreel/foley.py master(): lifts quiet events by level (at most 6 dB), then one gain to -14 LUFS, true peak under -1.8. Spare key -14.1, half pencil -14.1, soup -14.6, button -15.2 (its taps would be squashed at -14).
+- The spare key's Blender finish has to be run again for the new sound. Button, soup and pencil pick it up by themselves.
+- templates/studio/shorts.json: YouTube titles and texts for stories 4 to 14.
 ## 25 Dec 2026 ~06:50 IST · claude/project-thread-6mgyb9 · Morning audit: how much of a 3D reel people watch
 - "Watched x % of the reel" was blank for every Blender reel (no config holds their length) and the 30 Dec new-look comparison needs it. The full Instagram collect now reads each recent reel's length from the start of its own file (scripts/mp4-seconds.mjs) and stores it in ig_media.duration_s.
 - The audit also prints One Last Thing and re.toggle (no targets, no alarm; AUDIT_CHANNELS keeps the first three).
@@ -5510,3 +5526,8 @@ showreel-c3-why-escalator-brushes (Blender finish run 51511564870, 26.0 s, 38,63
 - 24 Dec 2026 ~21:45 IST (Turns Out builder): covers, post texts and hidden entries for golf ball, can, jeans, teapot and tape. The teapot film now opens on the whole pot: the spout alone read as a pipe (coordinator).
 - 24 Dec 2026 ~21:05 IST: the app's 2-minute timer wakes the render queue every 10 minutes (queueTick in src/worker.js), because GitHub's own schedule starts hours late.
 - 24 Dec 2026 ~21:10 IST: re.toggle Airplane mode (Sun 3 Jan, 20:30) is up for the client's approval.
+- 24 Dec 2026 ~21:55 IST: a trial the studio posted keeps its own line when the posted check finds it, so its card no longer says "Posted by hand" (src/worker.js).
+- 24 Dec 2026 ~22:40 IST: Today shows the same row order every day, chips to pick one row, large channel names, and after an answer the sheet names the next reel (templates/studio/index.html rowBar, afterSheet; studio.json lanes gains web-repost). References show their number.
+- 25 Dec 2026 ~04:10 IST (new-look web trials): the swipe-away trial (showreel-103-swipeaway, Sun 27 Dec 17:30) is finished, looked at on frames and unhidden, with its trial-plan entry.
+- 25 Dec 07:07 IST (new-look web trials): showreel-104-eggphoto (2026-12-29 13:00) is finished, looked at on frames and unhidden, with its trial-plan entry.
+- 25 Dec 2026 ~07:50 IST: release of the approval changes plus 13 finished reels for 27 Dec to 5 Jan, and closing lines (follow + what next) on 59 reels he had not approved (client 25 Dec 07:31).

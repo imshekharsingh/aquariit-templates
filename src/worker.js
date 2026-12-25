@@ -1506,7 +1506,7 @@ async function postWatch(env, now = Date.now()) {
       taken.add(p.id);
       const at = new Date(p.timestamp).toISOString(), link = /^https:\/\/(www\.)?instagram\.com\//.test(p.permalink || '') ? p.permalink : null;
       if (x.trial) {
-        await db.prepare('INSERT INTO ig_trial (day, ch, reel, first_line, kind, why, state, line, error, media_id, permalink, at, started) VALUES (?1, ?2, ?3, ?4, ?5, ?6, \'posted\', \'Posted by hand\', NULL, ?7, ?8, ?9, ?9) ON CONFLICT(day) DO UPDATE SET state = \'posted\', line = \'Posted by hand\', error = NULL, media_id = excluded.media_id, permalink = COALESCE(excluded.permalink, ig_trial.permalink), at = excluded.at')
+        await db.prepare('INSERT INTO ig_trial (day, ch, reel, first_line, kind, why, state, line, error, media_id, permalink, at, started) VALUES (?1, ?2, ?3, ?4, ?5, ?6, \'posted\', \'Posted by hand\', NULL, ?7, ?8, ?9, ?9) ON CONFLICT(day) DO UPDATE SET state = \'posted\', line = CASE WHEN ig_trial.state = \'posted\' THEN ig_trial.line ELSE \'Posted by hand\' END, error = NULL, media_id = excluded.media_id, permalink = COALESCE(excluded.permalink, ig_trial.permalink), at = excluded.at')
           .bind(x.tday, x.ch, x.trial.reel, x.trial.first_line || null, x.trial.kind || null, x.trial.why || null, String(p.id), link, at).run();
         if (x.trial.kind === 'experiment') await db.prepare('INSERT INTO reel_uploaded (id, at) VALUES (?1, ?2) ON CONFLICT(id) DO NOTHING').bind(x.trial.reel, at).run();
       } else await db.prepare('INSERT INTO reel_uploaded (id, at) VALUES (?1, ?2) ON CONFLICT(id) DO NOTHING').bind(x.name, at).run();
@@ -1769,10 +1769,10 @@ async function autoApi(request, env) {
 // keeps the refresh token in D1 for that studio channel. A YouTube channel can serve one studio channel only, and Turns Out must match youtube.match.
 // The token is never shown or logged. POST /api/yt/access?ch=<ch> gives a GitHub job (signed in like the collector) a 1-hour access token; GET /api/yt
 // says which channel is connected where. Uploads: scripts/yt-publish.mjs.
-// youtube.force-ssl (read and answer comments) and yt-analytics.readonly (detailed numbers) are asked for from 24 Dec 2026 so a channel is connected only once;
-// uploads work without them, so a missing one is said on the page, not refused.
-const YT_EXTRA = ['youtube.force-ssl', 'yt-analytics.readonly'];
-export const YT_SCOPES = ['youtube.upload', 'youtube.readonly', 'youtube', ...YT_EXTRA].map((s) => 'https://www.googleapis.com/auth/' + s).join(' ');
+// youtube.force-ssl (read and answer comments) and yt-analytics.readonly (detailed numbers) are asked for from 24 Dec 2026 so a channel is connected only once.
+// Every box must be ticked: otherwise nothing is saved and the key already in the app keeps working (reconnecting web, Tech, Turns Out and One Last Thing, 25 Dec).
+export const YT_SCOPES = ['youtube.upload', 'youtube.readonly', 'youtube', 'youtube.force-ssl', 'yt-analytics.readonly'].map((s) => 'https://www.googleapis.com/auth/' + s).join(' ');
+export const ytAllGranted = (granted) => { const g = String(granted || '').split(/\s+/); return YT_SCOPES.split(' ').every((s) => g.includes(s)); };
 const YT_STATE_MS = 15 * 60e3;
 export const YT_CHANNELS = ['web', 'tech', 'c3', 'story', 'toggle'];
 const ytCh = (v) => (YT_CHANNELS.includes(String(v || '')) ? String(v) : null);
@@ -1829,7 +1829,7 @@ async function ytConnect(request, env, p, url) {
   if (!tok || !tok.access_token) return ytPage('Not connected', 'Google would not finish the sign-in (' + String((tok && tok.error) || 'no answer').slice(0, 60) + '). Nothing was saved. Try the link again.');
   if (!tok.refresh_token) return ytPage('Not connected', 'Google gave no lasting key. Remove "Studio uploads" at myaccount.google.com/permissions, then open the connect link again.');
   const granted = String(tok.scope || '');
-  if (!granted.includes('youtube.upload')) return ytPage('Not connected', 'The upload permission was not ticked. Open the link again and allow it.');
+  if (!ytAllGranted(granted)) return ytPage('Not connected', 'Not every box was ticked. Nothing was changed: uploads carry on as before. Open the link again and tick every box.');
   let ch = null;
   try { const r = await fetch('https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true', { headers: { Authorization: 'Bearer ' + tok.access_token } }); const j = await r.json(); ch = j.items && j.items[0] ? { id: j.items[0].id, title: j.items[0].snippet.title, customUrl: j.items[0].snippet.customUrl || '' } : null; } catch { /* below */ }
   if (!ch) return ytPage('Not connected', `That Google sign-in has no YouTube channel. Open the link again and pick the ${YT_NAME[want]} channel.`);
@@ -1839,7 +1839,7 @@ async function ytConnect(request, env, p, url) {
   if (!ok.ok) return ytPage('Not connected', ok.why);
   await db.prepare('INSERT INTO yt_conn (ch, refresh, channel_id, channel_title, channel_url, saved_at) VALUES (?1, ?2, ?3, ?4, ?5, ?6) ON CONFLICT(ch) DO UPDATE SET refresh = excluded.refresh, channel_id = excluded.channel_id, channel_title = excluded.channel_title, channel_url = excluded.channel_url, saved_at = excluded.saved_at')
     .bind(want, tok.refresh_token, ch.id, ch.title, ch.customUrl, new Date().toISOString()).run();
-  const r = ytPage('YouTube connected', `Connected "${ch.title}"${ch.customUrl ? ' (' + ch.customUrl + ')' : ''} as the ${YT_NAME[want]} Shorts channel. ${YT_EXTRA.every((s) => granted.includes(s)) ? 'You can close this page.' : 'Uploads work, but not every box was ticked, so comments or detailed numbers are missing. To add them, open the connect link again and tick every box.'}`);
+  const r = ytPage('YouTube connected', `Connected "${ch.title}"${ch.customUrl ? ' (' + ch.customUrl + ')' : ''} as the ${YT_NAME[want]} Shorts channel. You can close this page.`);
   r.headers.append('Set-Cookie', clear['Set-Cookie']); return r;
 }
 async function ytApi(request, env, p, url) {
@@ -2531,6 +2531,7 @@ async function trialApi(request, env, p) {
     const cover = await env.REELS.head('c/' + cur.reel + '-cover.jpg') ? await link(cur.reel + '-cover.jpg') : null;
     return jres({ video: await link(cur.reel + '.mp4'), cover, exp });
   }
+  // a day the studio already posted keeps its own line: the posted check comes here too, and the card would say "Posted by hand" (24 Dec 2026)
   if (p === '/api/trial/hand') {   // the client posted it himself: "I posted it" (any time; before 19:00 it also cancels that day's automatic post)
     if (!cur) { const reel = clip(b.reel, 80);
       if (!reel || !POST_REEL.test(reel)) return jres({ error: 'not-found' }, 404);
@@ -2544,7 +2545,7 @@ async function trialApi(request, env, p) {
     const permalink = clip(b.permalink, 300), mediaId = typeof b.media_id === 'string' && /^\d{5,30}$/.test(b.media_id) ? b.media_id : null;
     // the posted check (scripts/ig-collect.mjs, client 19 Dec 2026) also sends the post's id and Instagram time, so the trial's views show; a day already posted keeps its time
     const at = typeof b.posted_at === 'string' && !isNaN(Date.parse(b.posted_at)) ? new Date(b.posted_at).toISOString() : now;
-    await db.prepare('UPDATE ig_trial SET state = \'posted\', line = \'Posted by hand\', error = NULL, permalink = COALESCE(?2, permalink), media_id = COALESCE(?4, media_id), at = CASE WHEN state = \'posted\' AND ?4 IS NULL THEN at ELSE ?3 END WHERE day = ?1')
+    await db.prepare('UPDATE ig_trial SET state = \'posted\', line = CASE WHEN state = \'posted\' THEN line ELSE \'Posted by hand\' END, error = NULL, permalink = COALESCE(?2, permalink), media_id = COALESCE(?4, media_id), at = CASE WHEN state = \'posted\' AND ?4 IS NULL THEN at ELSE ?3 END WHERE day = ?1')
       .bind(day, permalink && /^https:\/\/(www\.)?instagram\.com\//.test(permalink) ? permalink : null, at, mediaId).run();
     await trialExpPosted(db, day, at);
     return jres({ ok: true, row: trialRow(await db.prepare('SELECT * FROM ig_trial WHERE day = ?1').bind(day).first()) });

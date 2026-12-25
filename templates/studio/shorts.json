@@ -103,7 +103,7 @@
     "showreel-91-btnwiggle": {
       "key": "trial:2026-12-28-r",
       "title": "Stop buttons jumping when the label changes: one CSS grid trick #Shorts",
-      "description": "You tap Add to cart, it says Adding, and the plus button runs from your thumb.\n\nA button is as wide as its text, so a shorter label makes a narrower button and everything beside it moves.\n\nStack every label in one grid cell:\n.btn { display: grid; }\n.btn span { grid-area: 1 / 1; }\n.btn span:not(.on) { visibility: hidden; }\n\nHidden labels still take up their room, so the widest one sets the width.\n\nSource: MDN, grid-area and visibility.\n\nHas a button ever moved as you tapped it? Yes or never in the comments.\n\nSubscribe for a one-line web fix every day.\n\n#css #uidesign #webdev #Shorts"
+      "description": "You tap Add to cart, it says Adding, and the plus button runs from your thumb.\n\nA button is as wide as its text, so a shorter label makes a narrower button and everything beside it moves.\n\nStack every label in one grid cell:\n.btn { display: grid; }\n.btn span { grid-area: 1 / 1; }\n.btn span:not(.on) { visibility: hidden; }\n\nHidden labels still take up their room, so the widest one sets the width.\n\nSource: MDN, grid-area and visibility.\n\nHas a button ever moved as you tapped it? Yes or never in the comments. Which bug should we fix next? Tell us in the comments\n\nSubscribe for a one-line web fix every day.\n\n#css #uidesign #webdev #Shorts"
     },
     "showreel-99-paytap": {
       "key": "trial:2026-12-24",
@@ -123,27 +123,27 @@
     "showreel-toggle-3-pause": {
       "key": "showreel-toggle-3-pause",
       "title": "Even the rain stops when you press this #Shorts",
-      "description": "Heavy rain, one glass button, and every drop hanging in the air.\n\nThe rain is a real recording, so turn your sound on. What would you pause today? Tell me in the comments.\n\nSubscribe for everyday controls, made beautiful.\n\n#uidesign #rain #Shorts"
+      "description": "Heavy rain, one glass button, and every drop hanging in the air.\n\nThe rain is a real recording, so turn your sound on. Next: a zip, or a radio dial? Tell us in the comments.\n\nSubscribe for everyday controls, made beautiful.\n\n#uidesign #rain #Shorts"
     },
     "showreel-toggle-4-mute": {
       "key": "showreel-toggle-4-mute",
       "title": "Nine harp strings and one volume slider #Shorts",
-      "description": "Each string goes still as the slider reaches it, until there is nothing left to hear.\n\nThe strings are real recordings of one harp, so turn your sound on. Which sound would you mute first? Tell me in the comments.\n\nSubscribe for everyday controls, made beautiful.\n\n#uidesign #satisfying #Shorts"
+      "description": "Each string goes still as the slider reaches it, until there is nothing left to hear.\n\nThe strings are real recordings of one harp, so turn your sound on. Which switch should we make next? Tell us in the comments.\n\nSubscribe for everyday controls, made beautiful.\n\n#uidesign #satisfying #Shorts"
     },
     "showreel-toggle-5-record": {
       "key": "showreel-toggle-5-record",
       "title": "The needle lands and the grooves light up #Shorts",
-      "description": "A black record, one press, and violet light running through the grooves.\n\nThe needle and the crackle are real recordings, so turn your sound on. Which record goes on first? Tell me in the comments.\n\nSubscribe for everyday controls, made beautiful.\n\n#uidesign #vinyl #Shorts"
+      "description": "A black record, one press, and violet light running through the grooves.\n\nThe needle and the crackle are real recordings, so turn your sound on. Next: an oil lamp, or a sundial? Tell us in the comments.\n\nSubscribe for everyday controls, made beautiful.\n\n#uidesign #vinyl #Shorts"
     },
     "showreel-toggle-6-brightness": {
       "key": "showreel-toggle-6-brightness",
       "title": "One pull and the whole room fills with sun #Shorts",
-      "description": "A dim wall, a red cord, and morning waiting on the other side.\n\nThe blind and the garden birds are real recordings, so turn your sound on. Blinds open or closed when you wake up? Tell me in the comments.\n\nSubscribe for everyday controls, made beautiful.\n\n#uidesign #satisfying #Shorts"
+      "description": "A dim wall, a red cord, and morning waiting on the other side.\n\nThe blind and the garden birds are real recordings, so turn your sound on. What should we turn on or off next? Tell us in the comments.\n\nSubscribe for everyday controls, made beautiful.\n\n#uidesign #satisfying #Shorts"
     },
     "showreel-toggle-7-focus": {
       "key": "showreel-toggle-7-focus",
       "title": "A blurry city comes sharp in one turn of a lens #Shorts",
-      "description": "Only lights at first. Turn the ring, and there is a street, the rain, and someone under an umbrella.\n\nThe lens clicks and the rain are real recordings, so turn your sound on. How long before you saw the umbrella? Tell me in the comments.\n\nSubscribe for everyday controls, made beautiful.\n\n#uidesign #photography #Shorts"
+      "description": "Only lights at first. Turn the ring, and there is a street, the rain, and someone under an umbrella.\n\nThe lens clicks and the rain are real recordings, so turn your sound on. Next: a zip, or a sundial? Tell us in the comments.\n\nSubscribe for everyday controls, made beautiful.\n\n#uidesign #photography #Shorts"
     },
     "showreel-toggle-8-snooze": {
       "key": "showreel-toggle-8-snooze",
@@ -158,12 +158,67 @@
     "showreel-toggle-10-undo": {
       "key": "showreel-toggle-10-undo",
       "title": "Watch the ink change its mind #Shorts",
-      "description": "Crimson ink opens like a cloud, then folds itself back into the dropper.\n\nThe water is a real recording, and it runs backwards too, so turn your sound on. What's the last thing you wished you could undo? Tell me in the comments.\n\nSubscribe for everyday controls, made beautiful.\n\n#uidesign #satisfying #Shorts"
+      "description": "Crimson ink opens like a cloud, then folds itself back into the dropper.\n\nThe water is a real recording, and it runs backwards too, so turn your sound on. Which switch should we make next? Tell us in the comments.\n\nSubscribe for everyday controls, made beautiful.\n\n#uidesign #satisfying #Shorts"
     },
     "showreel-toggle-11-airplane-mode": {
       "key": "showreel-toggle-11-airplane-mode",
       "title": "Nobody can reach you up here #Shorts",
       "description": "Flip the lever and the city falls away until it is only you and the clouds.\n\nThe city, the switch and the wind are real recordings, so turn your sound on. Where would you be flying right now?\n\nSubscribe for everyday controls, made beautiful.\n\n#uidesign #satisfying #Shorts"
+    },
+    "showreel-story-4-neighbour": {
+      "key": "showreel-story-4-neighbour",
+      "title": "She played the cello. He banged on the floor. #Shorts",
+      "description": "Every night she played, he banged on the floor.\nThen one night, she stopped.\n\nSend this to someone who should hear \"don't stop\". Which story next: two brothers, or two strangers? Tell us in the comments.\n\nAn original story by One Last Thing.\n\nSubscribe for short stories with an ending you won't see coming.\n\n#shortstory #cello #wordless #Shorts"
+    },
+    "showreel-story-5-key": {
+      "key": "showreel-story-5-key",
+      "title": "The spare key, year after year. Watch till the last visit. #Shorts",
+      "description": "One key. One hook. Every time she came home, something new hung on it.\n\nSend this to someone who never has to knock. Whose story should we tell next? Tell us in the comments.\n\nAn original story by One Last Thing.\n\nSubscribe for short stories with an ending you won't see coming.\n\n#shortstory #family #home #Shorts"
+    },
+    "showreel-story-6-button": {
+      "key": "showreel-story-6-button",
+      "title": "Why he never changed the wrong button. #Shorts",
+      "description": "For years, he wore a coat with the wrong button.\nHe could have changed it any day.\n\nSend this to someone who keeps the small things. What small thing do you keep? Tell me in the comments.\n\nAn original story by One Last Thing.\n\nSubscribe for short stories with an ending you won't see coming.\n\n#shortstory #dad #family #Shorts"
+    },
+    "showreel-story-7-soup": {
+      "key": "showreel-story-7-soup",
+      "title": "Mum's soup never tastes the same. Turn the card over. #Shorts",
+      "description": "Mum's soup recipe, followed to the letter.\nIt never tasted like hers.\n\nSend this to the best cook you know. Which story next: a funny one, or two old friends? Tell us in the comments.\n\nAn original story by One Last Thing.\n\nSubscribe for short stories with an ending you won't see coming.\n\n#shortstory #mum #soup #Shorts"
+    },
+    "showreel-story-8-midnight": {
+      "key": "showreel-story-8-midnight",
+      "title": "We move Grandpa's clock every New Year's Eve. #Shorts",
+      "description": "Grandpa can't stay up till midnight, so every year we move the clock.\nHe never noticed.\n\nSend this to the family group. Will you make it to midnight? Tell me in the comments.\n\nAn original story by One Last Thing.\n\nSubscribe for short stories with an ending you won't see coming.\n\n#newyearseve #grandpa #family #Shorts"
+    },
+    "showreel-story-9-door-frame": {
+      "key": "showreel-story-9-door-frame",
+      "title": "Every New Year's Day, she measured him. #Shorts",
+      "description": "Every New Year's Day, she measured him.\nThen it was his turn to hold the pencil.\n\nSend this to your mum. Did you have a door frame like this? Tell me in the comments.\n\nAn original story by One Last Thing.\n\nSubscribe for short stories with an ending you won't see coming.\n\n#shortstory #mum #newyear #Shorts"
+    },
+    "showreel-story-10-eaten": {
+      "key": "showreel-story-10-eaten",
+      "title": "Every night at eight, Mum sends one word. #Shorts",
+      "description": "Every night at eight, Mum sends one word.\nHis answers keep getting shorter.\n\nSend this to whoever always asks if you've eaten. Who asks you? Tell me in the comments.\n\nAn original story by One Last Thing.\n\nSubscribe for short stories with an ending you won't see coming.\n\n#shortstory #mum #family #Shorts"
+    },
+    "showreel-story-11-red-glove": {
+      "key": "showreel-story-11-red-glove",
+      "title": "Somebody lost a glove in the snow. #Shorts",
+      "description": "Somebody lost a glove in the snow.\nHe looked after it every morning, with bare hands.\n\nSend this to someone who notices. Whose story should we tell next? Tell us in the comments.\n\nAn original story by One Last Thing.\n\nSubscribe for short stories with an ending you won't see coming.\n\n#shortstory #kindness #winter #Shorts"
+    },
+    "showreel-story-12-pencil": {
+      "key": "showreel-story-12-pencil",
+      "title": "He broke his only pencil in half for her. #Shorts",
+      "description": "He broke his only pencil in half.\nShe still has her half.\n\nSend this to the one who shared. When did you guess the ending? Tell me in the comments.\n\nAn original story by One Last Thing.\n\nSubscribe for short stories with an ending you won't see coming.\n\n#shortstory #lovestory #school #Shorts"
+    },
+    "showreel-story-13-first-night": {
+      "key": "showreel-story-13-first-night",
+      "title": "My first night living alone. Mum said she was in bed. #Shorts",
+      "description": "My first night living alone.\nMum said she was in bed.\n\nSend this to whoever checks you got home. Which story next: a funny one, or two brothers? Tell us in the comments.\n\nAn original story by One Last Thing.\n\nSubscribe for short stories with an ending you won't see coming.\n\n#shortstory #firsthome #mum #Shorts"
+    },
+    "showreel-story-14-cat": {
+      "key": "showreel-story-14-cat",
+      "title": "He tied a note to the cat: is this your cat? #Shorts",
+      "description": "Every evening, the same cat.\nSo he wrote a note.\n\nSend this to someone who should visit more. What should the next story be about? Tell us in the comments.\n\nAn original story by One Last Thing.\n\nSubscribe for short stories with an ending you won't see coming.\n\n#shortstory #cat #neighbours #Shorts"
     }
   }
 }
