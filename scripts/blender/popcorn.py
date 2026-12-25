@@ -105,7 +105,7 @@ PAN = mat('pan', (.25, .37, .25), .32, coat=.5, coat_r=.15); bpy.data.objects.re
 _p = [(-300, 0), (52, 0)] + [(52 + 7 * math.sin(a), 7 - 7 * math.cos(a)) for a in np.linspace(.05, 1.25, 16)]; _p += [(_p[-1][0] + 1.5, _p[-1][1] + 5)]; pw = _p[-1]
 _v = [(x, y, z) for y, z in _p for x in (-600, 600)]; mesh('pan', _v, [(2 * i, 2 * i + 1, 2 * i + 3, 2 * i + 2) for i in range(len(_p) - 1)], [PAN], sharp=180).visible_shadow = False
 rbox('rim', 1200, 1.6, 1.0, .45, CREAM, .2).location = (0, pw[0] + .4, pw[1] + .3); mesh('back', [(-900, 160, -200), (900, 160, -200), (900, 160, 700), (-900, 160, 700)], [(0, 1, 2, 3)], [SAGE]).visible_shadow = False
-r = random.Random(12); BED = []; spots = []
+r = random.Random(12); BED = []; spots = []; FAR = 11.
 DUD_AT = Vector((5.2, -3.4, 0))
 for x, y in ((-3.6, 1.0), (3.3, 2.6), (-.2, 3.3), (-4.4, -2.4)): spots.append((x, y))
 tries = 0
@@ -116,6 +116,7 @@ while len(spots) < 120 and tries < 60000:
 for i, (x, y) in enumerate(spots):
     o = link(bpy.data.objects.new('k', WHOLE)); rz = r.uniform(0, 6.28); s = r.uniform(.86, 1.02); o.scale = (s,) * 3; q = Quaternion((0, 0, 1), rz) @ Quaternion((1, 0, 0), math.pi / 2 + r.uniform(-.12, .12)); o.rotation_mode = 'QUATERNION'; o.rotation_quaternion = q; c = q @ Vector((0, 0, H / 2 * s)); o.location = (x - c.x, y - c.y, D * s * 1.02)
     p = link(bpy.data.objects.new('p', VAR[i % 5])); p.rotation_mode = 'QUATERNION'; p.hide_render = True; near = math.hypot(x, y); BED.append(dict(k=o, p=p, x=x, y=y, q=q, z=o.location.z, at=r.random(), s=r.uniform(.82, 1.0), r=r.uniform(0, 6.28), n=near, loc=o.location.copy()))
+for b in [b for b in BED if b['y'] > FAR]: BED.remove(b); [bpy.data.objects.remove(o) for o in (b['k'], b['p'])]      # a handful of kernels, so the pan behind the words stays clear
 # the one that never pops: a fine split in its shell, with lifted lips, lets the steam out
 C0, C1 = 1.10, 2.02          # where the split starts and ends, tip to crown
 def dudmesh():

@@ -2,7 +2,7 @@
  "series": "c3",
  "ep": 7,
  "plain": true,
- "hook": [["Peeling wrecks your egg?", "Start at this dent."], 0, 3.4],
+ "hook": [["Peeling wrecks your egg?", "Start at this dent."], 0, 2.9],
  "title": [["Why does a boiled", "egg have a dent?"], 3.45, 3.46],
  "captions": [
   [3.78, 6.2, "A fresh egg is laid\nwarm, and full."],
@@ -12,8 +12,8 @@
   [10.65, 11.2, "Boil it,"],
   [11.2, 13.4, "and the egg sets\naround that pocket."],
   [13.55, 14.33, "Turns out,"],
-  [14.33, 16.6, "that pocket is\nyour way in."],
-  [16.95, 18.6, "Crack the wide\nend first,"],
+  [14.33, 16.38, "that pocket is\nyour way in."],
+  [17.18, 18.6, "Crack the wide\nend first,"],
   [18.6, 20.5, "and the shell\nlets go."],
   [20.8, 23.18, "Send this to whoever ruins\nevery egg they peel."]
  ],
