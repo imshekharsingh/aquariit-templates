@@ -3,6 +3,7 @@
 // The first slot reads every post and keeps the day's follower snapshot (it is done before the 06:00 morning audit looks); the others refresh the latest 50.
 // One start per slot. A read that has not arrived 15 minutes later (GitHub keeps one waiting run per group, so it can be dropped) is started again, 3 starts at most.
 export const READ_SLOTS = [['05:45', 'full'], ['12:00', 'numbers'], ['18:00', 'numbers'], ['23:00', 'numbers']];
+const FIRST = Date.parse('2026-12-26T05:30:00+05:30');   // the database was near its daily read limit on 25 Dec
 const IST = 5.5 * 36e5, OPEN = 2 * 36e5, AGAIN = 15 * 6e4, STARTS = 3;
 
 // the slot that is open now, or null: { key, kind, start }
@@ -19,6 +20,7 @@ export function readDue(now, slot, row, lastRead) {
   return row.ok ? now - row.at >= AGAIN : true;
 }
 export async function numbersTick(db, token, repo, now = Date.now(), fetchFn = fetch) {
+  if (now < FIRST) return null;
   const slot = readSlot(now); if (!slot || !db || !token) return null;
   await db.batch([db.prepare('CREATE TABLE IF NOT EXISTS num_starts (slot TEXT PRIMARY KEY, at INTEGER NOT NULL, tries INTEGER NOT NULL, ok INTEGER NOT NULL)'), db.prepare(READS_SQL)]);
   const row = await db.prepare('SELECT at, tries, ok FROM num_starts WHERE slot = ?1').bind(slot.key).first();

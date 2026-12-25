@@ -213,6 +213,7 @@ main { position: relative; }
 
 /* morning usage */
 .usage { background: linear-gradient(135deg, #1d1b16, #16161a); border: 1px solid #3a3424; border-radius: var(--r); padding: 16px; margin: 0 0 18px; }
+.usage { position: relative; } .usage-x { position: absolute; top: 4px; right: 4px; width: 44px; height: 44px; border: 0; background: none; color: var(--tx2); font: 400 26px/1 var(--ui); }
 .usage h3 { margin: 0 0 4px; font: 650 17px/1.2 var(--disp); }
 .usage p { margin: 0 0 12px; color: var(--tx2); font-size: 13px; }
 .usage .row { display: flex; gap: 10px; align-items: center; }
@@ -923,7 +924,9 @@ function comingRow(x){ var r = el('div', 'line-card'); r.setAttribute('data-ch',
 // morning usage question (05:00-11:00 IST until answered; same answer store as the old app)
 function usageCard(box){ var now = istNow(), d = now.toISOString().slice(0, 10), h = now.getUTCHours(), saved = null; try { saved = JSON.parse(localStorage.getItem('studio-usage') || 'null'); } catch (e) {}
   if (!(h >= 5 && h < 11) || (saved && saved.day === d)) return;
-  var c = el('div', 'usage'); c.appendChild(el('h3', null, 'Weekly usage this morning?')); c.appendChild(el('p', null, 'Type the % your Claude plan shows. The 11:00 builds plan around it.'));
+  var c = el('div', 'usage'); c.appendChild(el('h3', null, 'Weekly usage this morning?')); c.appendChild(el('p', null, 'Type the % your Claude plan shows. The 11:00 builds plan around it. Close it and everything goes ahead.'));
+  // the cross closes it until tomorrow (client 25 Dec 2026 09:24 IST: "I can just skip it, right?"); no answer = the builds go ahead
+  var no = el('button', 'usage-x', '\u00d7'); no.type = 'button'; no.setAttribute('aria-label', 'Skip it today'); no.addEventListener('click', function(){ try { localStorage.setItem('studio-usage', JSON.stringify({ day: d, skip: true })); } catch (e) {} c.remove(); toast('Skipped for today'); }); c.appendChild(no);
   var row = el('div', 'row'), inp = document.createElement('input'), b = el('button', 'btn', 'Send'); inp.type = 'number'; inp.inputMode = 'numeric'; inp.placeholder = '72'; inp.min = 0; inp.max = 100; inp.setAttribute('aria-label', 'Weekly usage in percent'); b.disabled = true;
   inp.addEventListener('input', function(){ var v = +inp.value; b.disabled = !(inp.value !== '' && v >= 0 && v <= 100); });
   b.addEventListener('click', function(){ var v = Math.round(+inp.value); b.disabled = true;

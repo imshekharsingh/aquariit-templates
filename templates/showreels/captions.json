@@ -10285,11 +10285,11 @@
   },
   "looked": {
    "ok": true,
-   "line": "Frames of the stored final passed; judged on frames, not on sound",
-   "by": "coordinator",
-   "at": "2026-12-25T01:12:00Z"
+   "line": "The same picture, now with a soft real piano",
+   "by": "coordinator 25 Dec 9:25 AM IST",
+   "at": "2026-12-25T03:55:00Z"
   },
-  "askNote": "Please play this one with sound. All its sounds are real recordings, and the studio could only check them on meters."
+  "askNote": "Please play it with sound: it has a soft real piano now, and the studio could only check it on meters."
  },
  "showreel-story-6-button": {
   "channel": "story",
@@ -10297,8 +10297,7 @@
   "note": "24 Dec 2026: made by thread 'Launch a storytelling channel', which sends the video, cover and words. Uploads only on the client's approval in the app.",
   "postOn": "2026-12-29",
   "postAt": "13:00",
-  "hidden": true,
-  "status": "finishing",
+  "hidden": false,
   "aiLabel": false,
   "caption": "For years, he wore a coat with the wrong button.\nHe could have changed it any day.\n\nSend this to someone who keeps the small things.\n\nFollow for short stories about ordinary people.\nWhat small thing do you keep?",
   "concept": "One Last Thing Nº 6: a good dark coat with one bright red toy button. Snow, a wedding, a patch, and a matching button offered for free; then we go back to the evening it was sewn on.",
@@ -10319,7 +10318,14 @@
   ],
   "cover": {
    "image": "scripts/cover/art/showreel-story-6-button.jpg"
-  }
+  },
+  "looked": {
+   "ok": true,
+   "line": "Passed on the picture, with a soft real piano",
+   "by": "coordinator 25 Dec 9:25 AM IST",
+   "at": "2026-12-25T03:55:00Z"
+  },
+  "askNote": "Please play it with sound: it has a soft real piano now, and the studio could only check it on meters."
  },
  "showreel-story-9-door-frame": {
   "channel": "story",

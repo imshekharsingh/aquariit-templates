@@ -346,6 +346,9 @@ await page.goto('http://studio.test/studio/'); await page.waitForTimeout(1500); 
 await page.evaluate(() => { localStorage.removeItem('seen-review'); localStorage.removeItem('seen-auto'); }); await page.goto('about:blank'); await page.goto('http://studio.test/studio/'); await page.waitForTimeout(1500);
 { const t = await readLanes(); ok(/Can.t check right now/.test(t) && !/Needs your OK|You post at/.test(t) && !(await page.$('.lane-go')), 'Store down, never seen: "Can\'t check right now", no OK asked, no Post button'); }
 FAIL_READ = false;
+// the morning usage question can be skipped for the day (client 25 Dec 2026)
+await page.click('.tab[data-s=today]'); await page.evaluate(() => { const D = Date, back = 12 * 36e5; window.Date = class extends D { constructor(...x){ super(...(x.length ? x : [D.now() - back])); } static now(){ return D.now() - back; } }; window.__studio.draw(); }); await page.waitForTimeout(400);
+ok(await page.isVisible('.usage'), 'Usage: asked in the morning'); await shot('usage'); await page.click('.usage-x'); await page.evaluate(() => window.__studio.draw()); await page.waitForTimeout(300); ok(!(await page.$('.usage')), 'Usage: the cross closes it for the day');
 ok(!errors.length, 'page errors: ' + errors.join(' | '));
 await b.close();
 console.log(fails.length ? 'STUDIO APP: FAIL\n- ' + fails.join('\n- ') : 'STUDIO APP: PASS');
