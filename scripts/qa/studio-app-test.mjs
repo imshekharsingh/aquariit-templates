@@ -173,6 +173,14 @@ if (nextBtn) { await nextBtn.click(); await page.waitForTimeout(450); const t2 =
   await page.click('#sh-foot .btn.go'); await page.waitForTimeout(400); ok(calls.some((c) => c.startsWith('POST /api/trial/hand')), 'Trial: I posted it posts /api/trial/hand'); }
 await page.click('#sh-x'); await page.waitForTimeout(400);
 ok(await attr('web', 'data-ig') === 'posted' && await attr('web-trial', 'data-ig') === 'posted', 'Today after both posted: both rows say Posted');
+// Today by upload time (client 25 Dec 2026): every day in time order, the uploaded ones last, kept after a reload; back to the fixed rows with one tap
+{ await page.click('.tab[data-s=today]'); await page.waitForTimeout(300);
+  const rows = () => page.$$eval('.dayv', (s) => s.map((x) => [...x.querySelectorAll('.lane[data-reel], .lane[data-old]')].map((e) => ({ at: (e.querySelector('.lane-at') || {}).textContent || '', up: /Posted/.test(e.textContent), id: e.dataset.lane })))), min = (a) => { const m = /(\d+)(?::(\d+))? (AM|PM)/.exec(a); return m ? (m[1] % 12) * 60 + +(m[2] || 0) + (m[3] === 'PM' ? 720 : 0) : 9999; };
+  const was = await rows(); ok(await page.getAttribute('.sort [data-sort=channel]', 'aria-pressed') === 'true', 'Order: by channel until he picks');
+  await page.click('.sort [data-sort=time]'); await page.waitForTimeout(400); const now = await rows();
+  ok(now.every((d) => { const w = d.filter((x) => !x.up).map((x) => min(x.at)), u = d.findIndex((x) => x.up); return w.every((v, i) => !i || w[i - 1] <= v) && (u < 0 || d.slice(u).every((x) => x.up)); }) && now.map((d) => d.length).join() === was.map((d) => d.length).join(), 'Order: by time on every day, the uploaded ones last, no reel lost'); await shot('5d-by-time');
+  await page.reload(); await page.waitForTimeout(1500); ok(await page.getAttribute('.sort [data-sort=time]', 'aria-pressed') === 'true', 'Order: his pick is kept on this phone');
+  await page.click('.sort [data-sort=channel]'); await page.waitForTimeout(400); ok(JSON.stringify(await rows()) === JSON.stringify(was), 'Order: back to the fixed rows'); }
 // Older web reels on Shorts (client 24 Dec 2026): their own row, one a day; one can be taken out and put back, and nothing asks for his OK
 await page.click('.tab[data-s=today]'); await page.waitForTimeout(300); await page.click('.row-c[data-row=web-old]'); await page.waitForTimeout(400);
 { const old = () => page.$$eval('[data-old]', (x) => x.map((e) => e.dataset.old + ' ' + e.dataset.day)), a = await old(); ok(a.length === 2 && /19-numbers/.test(a[0]) && a[0].slice(-10) < a[1].slice(-10), 'Old Shorts: one a day, in order (' + a.join(', ') + ')');
