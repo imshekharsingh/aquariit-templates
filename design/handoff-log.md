@@ -8,6 +8,10 @@ Format (at most 6 lines):
 
 
 
+## 25 Dec 2026 ~06:50 IST · claude/project-thread-bauu45 · One Last Thing: 3D stories as loud as the others, Shorts words
+- scripts/showreel/foley.py master(): lifts quiet events by level (at most 6 dB), then one gain to -14 LUFS, true peak under -1.8. Spare key -14.1, half pencil -14.1, soup -14.6, button -15.2 (its taps would be squashed at -14).
+- The spare key's Blender finish has to be run again for the new sound. Button, soup and pencil pick it up by themselves.
+- templates/studio/shorts.json: YouTube titles and texts for stories 4 to 14.
 ## 25 Dec 2026 ~06:50 IST · claude/project-thread-6mgyb9 · Morning audit: how much of a 3D reel people watch
 - "Watched x % of the reel" was blank for every Blender reel (no config holds their length) and the 30 Dec new-look comparison needs it. The full Instagram collect now reads each recent reel's length from the start of its own file (scripts/mp4-seconds.mjs) and stores it in ig_media.duration_s.
 - The audit also prints One Last Thing and re.toggle (no targets, no alarm; AUDIT_CHANNELS keeps the first three).

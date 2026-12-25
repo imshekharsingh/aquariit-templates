@@ -48,4 +48,4 @@ CUES = [
     at(23.45, 'spoon_mug', .5, -27, .7, lp=5000, pan=-.3), at(24.7, 'spoon_mug', .5, -28, 1.75, lp=5000, pan=.35, rate=.95),
 ]
 if __name__ == '__main__':
-    foley.main({'dur': DUR, 'foley': CUES}, sys.argv[1]); foley.master(sys.argv[1], sys.argv[1], -18.)
+    foley.main({'dur': DUR, 'foley': CUES}, sys.argv[1]); foley.master(sys.argv[1], sys.argv[1], -14.5)
