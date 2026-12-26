@@ -37,8 +37,13 @@
   ],
   [
    11.4,
+   12.25,
+   "the stitches snap"
+  ],
+  [
+   12.25,
    13.25,
-   "the stitches snap\none by one,"
+   "one by one,"
   ],
   [
    13.25,
@@ -53,12 +58,12 @@
   [
    16.35,
    17.9,
-   "the dot is a rivet."
+   "the dot\nis a rivet."
   ],
   [
    17.95,
    19.65,
-   "It clamps the cloth together,"
+   "It clamps\nthe cloth together,"
   ],
   [
    19.65,
@@ -83,7 +88,9 @@
   ],
   [
    15.6,
-   22.18
+   22.18,
+   1360,
+   84
   ]
  ],
  "end": [
@@ -97,6 +104,6 @@
  "close_y": 1430,
  "size": 1.2,
  "hook_y": 1420,
- "title_x": 270,
+ "title_x": 236,
  "title_y": 1130
 }

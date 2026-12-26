@@ -111,7 +111,7 @@ def s_send():
     def f(t):
         d=e(t,T['on'],T['on']+.3); L.default_value=d; R.scale=(max(.001,1-d),)*3; R.rotation_euler=(0,0,-5.2*t); shoot((3-2*e(t,*SH['send']),-90,43),(1.6,1.5,7.8),60,(0,8,10),.7,3); return [cam_(),R],[L]
     return f
-pb.UP.update({k:.08 for k in SH}); pb.SH=SH; pb.T=T; rf.SH=SH; rf.T=T
+pb.UP.update({k:.08 for k in SH}); pb.UP.update(disk=.115,check=.15); pb.SH=SH; pb.T=T; rf.SH=SH; rf.T=T
 for n_ in SH: setattr(pb,'s_'+n_,globals()['s_'+n_])
 if __name__=='__main__':
     pb.clock_from(os.path.splitext(os.path.abspath(__file__))[0]+'.clock.json'); a=sys.argv[1:]; base=os.environ.get('BL_OUT','/tmp/w7')

@@ -29,11 +29,11 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
 .pn{position:absolute;top:0;width:540px;height:960px}
 .stage{position:absolute;left:30px;top:230px;width:450px;height:190px;border-radius:28px;background:var(--glass);overflow:hidden;box-shadow:var(--edge),var(--lift)}
 .comp{position:absolute;left:0;top:0;width:450px;height:190px;transform-origin:50% 50%}
-.code{position:absolute;left:30px;top:430px;width:450px;height:118px;border-radius:24px;background:var(--glass);overflow:hidden;box-shadow:var(--edge),var(--lift)}
-.cd{position:absolute;left:26px;top:12px;font:500 14px/19px var(--m);white-space:pre;color:var(--paper)}
+.code{position:absolute;left:30px;top:430px;width:450px;height:134px;border-radius:24px;background:var(--glass);overflow:hidden;box-shadow:var(--edge),var(--lift)}
+.cd{position:absolute;left:20px;top:14px;font:500 16px/21px var(--m);white-space:pre;color:var(--paper)}
 .cd b{font-weight:500;color:var(--acc)}.cd .dim{color:var(--dim)}
 .km-caret{display:inline-block;width:2px;height:16px;margin-left:1px;vertical-align:-3px;background:var(--acc)}
-.cg{position:absolute;left:50px;top:556px;overflow:visible}
+.cg{position:absolute;left:50px;top:570px;overflow:visible}
 .cg-axis{stroke:rgba(255,255,255,.2);stroke-width:2}.cg-guide{stroke:rgba(255,255,255,.2);stroke-width:1.5;stroke-dasharray:4 5}
 .cg-ghost{fill:none;stroke:rgba(255,255,255,.14);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
 .cg-line{fill:none;stroke:var(--acc);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 6px var(--glow))}
@@ -63,6 +63,11 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
 #band{left:0;top:668px;width:540px;height:140px;background:var(--ink)}
 #cap{left:30px;top:680px;width:450px;min-height:80px;font:600 30px/1.16 var(--f);letter-spacing:-.025em}
 #cap span{display:inline-block;margin-right:.24em}
+/* the opening's twin (26 Dec 2026): the same component with no transition, on the same taps, above the eased one */
+#twin{left:36px;top:292px;width:468px;height:198px;border-radius:29px;background:var(--glass);overflow:hidden;box-shadow:var(--edge),var(--lift)}
+#twin .comp{transform:scale(1.04);transform-origin:0 0}
+.duo{left:62px;font:700 17px/1 var(--f);letter-spacing:-.01em;white-space:nowrap}
+#duo1{top:268px;color:var(--red)}#duo2{top:514px;color:var(--acc)}
 /* components (KINDS): coordinates inside the 450x190 stage */
 .fg{position:absolute;width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.2);border:2px solid rgba(255,255,255,.75);opacity:0}
 .cp{position:absolute;top:63px;height:64px;border-radius:32px;background:var(--ctl);overflow:hidden}
@@ -125,6 +130,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
 <body>
 <div id="vp" class="a" data-fit="free"><div id="world" class="a" data-fit="free"></div></div>
 <div id="bar" class="a"></div>
+<div id="twin" class="a" aria-hidden="true"></div><div id="duo1" class="a duo">Snaps</div><div id="duo2" class="a duo">Eased</div>
 <div id="hook" class="a" data-hook>__HOOK__</div>
 <div id="blks"></div>
 <div id="fe" class="a" aria-hidden="true"></div>
@@ -609,7 +615,7 @@ var KM = (function(){
   KM.sfx = sfx; KM.sfxRun = sfxRun; KM.mark = mark; KM.enter = enter; KM.leave = leave; KM.VARIANTS = VARIANTS; KM.variant = variant; KM.cascade = cascade; KM.el = el; KM.sizeOf = sizeOf;
 })(KM);
 /*kitsfx:end*/
-  var $ = function(id){ return document.getElementById(id); }, P = KM.P, mix = KM.mix, E = KM.ease, cl = KM.cl, T = KM.theme(window.WEB_THEME || 'glass', window.WEB_PALETTE || '__PALETTE__');
+  var $ = function(id){ return document.getElementById(id); }, P = KM.P, mix = KM.mix, E = KM.ease, cl = KM.cl, T = KM.theme(window.WEB_THEME || '__THEME__', window.WEB_PALETTE || '__PALETTE__');
   var TEXT = __TEXT__, DUR = __DUR__, HOOK_N = __HOOK_N__;
   // calm pacing (owner, 8 Nov 2026: "too much in 20 s, it feels rushed"; rules-web.md rule 13): one beat of BEAT s per detail, every
   // sentence at its own time (config voice.at, the same list): the hook at 0.15, each detail's line 0.3 s into its beat, the recap line 0.3 s into the recap
@@ -718,7 +724,7 @@ var KM = (function(){
         h.style.transform = 'scale(' + s.toFixed(4) + ')'; h.querySelector('path').style.fill = T.red; h.querySelector('path').style.fillOpacity = on.toFixed(3); h.querySelector('path').style.stroke = KM.mixCol(T.paper, T.red, on);
         r.querySelector('.lk-c').textContent = o.k > .25 ? '129' : '128'; tx(r, o.a); finger(r, c, o, 250, 200, 194, 110); } },
     check: { title: ['Ticks', 'that', 'draw'], acc: 2, say: 'the checkmark draws itself in.', token: 'stroke-dashoffset',
-      css: '.tick {\n  stroke-dasharray: 42px;\n  stroke-dashoffset: 42px;\n  transition: stroke-dashoffset .4s\n    cubic-bezier(.65, 0, .35, 1);\n}\n.done .tick { stroke-dashoffset: 0; }',
+      css: '.tick { stroke-dasharray: 42px;\n  stroke-dashoffset: 42px;\n  transition: stroke-dashoffset .4s\n    cubic-bezier(.65, 0, .35, 1); }\n.done .tick { stroke-dashoffset: 0; }',
       curve: { bezier: [.65, 0, .35, 1] }, dur: .4, after: .35, chip: [{ label: 'draws in', v: 400, unit: 'ms' }, { v: 42, unit: 'px of path' }],
       html: '<div class="ck-b"><svg width="64" height="64" viewBox="0 0 64 64"><path d="M18 33 L28 43 L46 23"/></svg></div><span class="ck-l tx">Book the flight</span><span class="ck-s tx">TODAY · 9:40</span><div class="fg"></div>',
       draw: function(r, c, o){ var f = o.f(o.k), on = P(o.k, 0, .25), b = r.querySelector('.ck-b'), pa = b.querySelector('path'), press = KM.win(c, -.08, .1, .06);
@@ -745,19 +751,22 @@ var KM = (function(){
     tl.innerHTML = '<div class="mini" style="transform:scale(' + ms.toFixed(4) + ')"><div class="comp">' + d.html + '</div></div><div class="tl" style="top:' + (14 + 190 * ms).toFixed(0) + 'px"><b>' + ('0' + (i + 1)).slice(-2) + ' ' + esc(d.title.join(' ')) + '</b><small>' + esc(d.token) + '</small></div>';
     grid.appendChild(tl); d.tile = tl; d.mini = tl.querySelector('.comp'); });
   var rb = document.createElement('div'); rb.className = 'blk a'; rb.innerHTML = '<span class="eb">' + esc(RECAP.eyebrow) + '</span><div class="tt">' + RECAP.title.map(function(w, j){ return '<span' + (j === RECAP.acc ? ' class="acc"' : '') + '>' + esc(w) + '</span>'; }).join(' ') + '</div>'; blks.appendChild(rb);
+  $('twin').innerHTML = '<div class="comp">' + D[0].html + '</div>'; var twin = $('twin').firstChild;
   var V, PH, A = {}, CAM, BAR, B = [];
   // the ping-pong loop (the hook and the recap play each detail at full speed, forward then back): x = seconds into the loop, c starts at c0
-  // the hook: the first detail finishing at frame 0 (result first), held done while the hook is said, played back to its start just
-  // before part 1, so part 1 picks up seamlessly
-  var HOLD = .45, hookC = function(d, t){ var c0 = d.clock(A.b[0]), top = d.dur + d.after, r0 = Math.max(A.hookIn + .3, A.b[0] - .8);
-    return t < .4 ? top - .4 + t : t < r0 ? top : mix(top, c0, E.inOut3(P(t, r0, A.b[0] - .1))); };
+  // the hook (26 Dec 2026): the fault is in the picture from frame 0, so it reads with the words covered. Two copies of the first detail answer the same taps:
+  // the upper one (#twin) has no transition and snaps, the lower one eases. They go there and back until just before part 1, where the eased one
+  // returns to its start and rides up into part 1's place.
+  var HOLD = .4, loopAt = function(d, t){ var L = d.top + HOLD, x = (t + .12) % (2 * L); return { on: x < L, c: x < d.top ? x : x < L ? d.top : x < L + d.top ? d.top - (x - L) : 0 }; };
+  var hookC = function(d, t){ var c0 = d.clock(A.b[0]), r0 = Math.max(A.hookIn + .1, A.b[0] - .7);
+    return t < r0 ? loopAt(d, t).c : mix(loopAt(d, r0).c, c0, E.inOut3(P(t, r0, A.b[0] - .1))); };
   var pp = function(d, x, c0){ var L = d.dur + d.after - c0, Q = 2 * L + 2 * HOLD; x = ((x % Q) + Q) % Q; return x < L ? c0 + x : x < L + HOLD ? c0 + L : x < 2 * L + HOLD ? c0 + 2 * L + HOLD - x : c0; };
   function anchors(words){
     V = KM.voice(TEXT, .15, words); PH = V.phrases(6); KM.reset(DUR);
     A.b = []; for (var j = 1; j <= N + 1; j++) A.b.push(AT[j] - .3); A.b.push(DUR);   // A.b[i] = the start of detail i (A.b[N] = the recap)   // A.b[i] = the start of detail i (A.b[N] = the recap)
     A.end = V.end; A.hookIn = (V.words[HOOK_N - 1] ? V.words[HOOK_N - 1].s - V.lead : 1.2) + .25; window.COVER = +Math.min(A.hookIn + .35, A.b[0] - .22).toFixed(2);
     // the camera: close on the first detail under the hook (it is already running: result first), then one declared glide per part
-    CAM = KM.rig({ x: 255, y: 330.6, z: D[0].hookZ || 1.8, drift: 1.3 })   // hookZ: a wide first component (tabs, a menu) is framed less close, inside the safe zone
+    CAM = KM.rig({ x: 240, y: 160, z: 1.04, drift: 1.3 })   // the eased copy sits under the snapping one while the question is said
       .matchMove(A.b[0] - .3, .75, 255, 480, 1);
     for (var p = 1; p <= N; p++) CAM.creep(A.b[p - 1] + .5, Math.max(.2, A.b[p] - A.b[p - 1] - .85), .03).matchMove(A.b[p] - .3, .62, 255 + 560 * p, 480, 1);
     CAM.creep(A.b[N] + .4, DUR - A.b[N] - .4, .02);   // the drift (1.3) and a 3% creep through each part keep it moving; texts sit 26 px inside the safe zone for them
@@ -838,8 +847,14 @@ var KM = (function(){
     var rst = [A.b[N] + .02]; RECAP.title.forEach(function(w, j){ rst.push(A.b[N] + .1 + j * .09); }); KM.rise(rb.querySelectorAll('.eb, .tt > span'), t, rst, 0);
     // ---- the hook: word by word over the first detail, gone as the camera pulls back to the first part ----
     var gone = E.inOut3(P(t, A.b[0] - .5, A.b[0] - .25)), hs = [];
-    for (var h = 0; h < HOOK_N; h++) hs.push(h === 0 ? -.3 : V.words[h].s - V.lead);
-    KM.rise($('hook').querySelectorAll('.ln > span'), t, hs, gone);
+    // the whole question is readable at frame 0 (dim), each word lights up as it is said
+    var hw = $('hook').querySelectorAll('.ln > span');
+    for (var h = 0; h < HOOK_N; h++) { hs.push(-1); }
+    KM.rise(hw, t, hs, gone);
+    if (gone === 0) for (h = 0; h < HOOK_N; h++) hw[h].style.opacity = (.5 + .5 * P(t, V.words[h].s - V.lead, V.words[h].s - V.lead + .15)).toFixed(3);
+    var duo = 1 - E.inOut3(P(t, A.b[0] - .6, A.b[0] - .32)), sn = loopAt(D[0], t).on;
+    if (duo > 0) D[0].draw(twin, sn ? D[0].top : -1, { f: D[0].cg.f, k: sn ? 1 : 0, a: 1, dur: D[0].dur, mini: true });
+    $('twin').style.opacity = $('duo1').style.opacity = $('duo2').style.opacity = duo.toFixed(3); $('twin').style.transform = 'translateY(' + ((1 - duo) * -24).toFixed(2) + 'px)';
     // ---- the subtitle band and the world's fade above it (the fade leads the band in, so nothing shows inside a band that is up) ----
     var bk = E.out3(P(t, A.b[0] - .4, A.b[0] - .05)) * (1 - E.out3(P(t, A.end + 1.1, A.end + 1.6))), fk = E.out3(P(t, A.b[0] - .7, A.b[0] - .25)) * (1 - E.out3(P(t, A.end + 1.3, A.end + 1.8)));
     KM.cutBelow($('vp'), $('fe'), 668, fk);   // an overflow cut under a soft feather (a mask costs ~75 ms a frame)

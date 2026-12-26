@@ -33,7 +33,9 @@ If you watch your reel at phone size and don't feel all three, it isn't done, wh
   - Print objects (CV, menu, business card) and crowded openings get about 130.
 - **Saves and sends come from the ending.**
   - People save a frame that holds the whole fix, and send a reel that names who has the problem.
-  - The send-line test is running. Its review is Sat 26 Dec.
+  - Asking for it does not do it: eight reels said "Send this to ..." (22-25 Dec) and got 2 sends from about 8,500 people (read Sat 26 Dec).
+  - Web's most sent reels are the four "three small motions, slowed down" ones (8-18 Nov: 7.2 sends and 26 saves per 1,000, against 0.8 and 12 in December).
+    `node scripts/starter.mjs web <slug> --slowmo` starts one.
 - **Never re-upload a body we posted in the last few days.** 84-growbox copy: 84 reach. 87-autofill re-post: 47.
 - **Judge us on follows and sends per 1,000 reached, not on grades.** Web's follower growth: +320 a week in early November, +17 a week now.
 
@@ -60,3 +62,5 @@ If you watch your reel at phone size and don't feel all three, it isn't done, wh
 6. **Write one line in the review file:** `WATCHED: OK (<who>, <date>): <what you checked>`. Tech and Turns Out reels need it before they can post themselves. Web never posts itself.
 
 Unchanged: the money caps, safety and copyright (design/safety.md), the post slots and the posting plan (design/posting-plan.md), the follow fix (design/follow-fix.md), the release check (nothing in progress shows in the app), and Hold.
+
+**Caption, search phrases, hashtags and the Shorts title:** design/post-words.md, one page, written when the reel's captions.json entry is made.

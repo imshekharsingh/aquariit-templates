@@ -6,6 +6,10 @@ export const ytWords = (m, w = {}) => {
   const sub = (t) => String(t || '').split('\n').filter((l) => !/^\s*Tomorrow:/i.test(l)).join('\n').replace(/\n{3,}/g, '\n\n').replace(/\bFollow\b/g, 'Subscribe').replace(/\bfollow\b/g, 'subscribe');
   const first = String(m.caption || '').split('\n')[0].replace(/\s+#\S+/g, '').trim();
   let title = w.title || (first ? first + ' #Shorts' : '');
+  if (title.length > 100) {   // keep the whole sentences that fit, never half of one (25 Dec 2026: three web titles went up ending in "...")
+    let keep = ''; for (const x of title.replace(/ #Shorts$/, '').match(/[^.?!]+[.?!]+(?:[\s\p{Extended_Pictographic}\uFE0F\u200D]*(?=\s|$))?/gu) || []) { if ((keep + x).trim().length > 92) break; keep += x; }
+    if (keep.trim()) title = keep.trim() + ' #Shorts';
+  }
   if (title.length > 100) title = title.slice(0, 90).replace(/\s+\S*$/, '') + '\u2026 #Shorts';
   const tags = (m.hashtags || []).filter((x) => /^#\w+$/.test(x) && !/^#shorts$/i.test(x)).slice(0, 3).concat('#Shorts').join(' ');
   return { title: safe(title), description: safe(w.description || [sub(m.caption).trim(), tags].filter(Boolean).join('\n\n')).slice(0, 4900) };

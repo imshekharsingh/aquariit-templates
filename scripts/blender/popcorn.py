@@ -162,7 +162,7 @@ def flyer(b, t, t0):
     "one neighbour: kernel until t0, then it jumps, turns and lands as a flake; low jumps, so nothing white passes behind the words"
     u = t - t0; b['k'].hide_render = u >= 0; b['p'].hide_render = u < 0
     if u < 0: return
-    T = .62; h = 2.4 + 1.6 * b['at'] if t0 > 17.5 else 1.2 + 1.2 * b['at'] if t0 < 3 else .5 if t0 > 16.2 else 3. + 2.2 * b['at']; a = min(1, u / T); z = 4 * h * a * (1 - a) + 1.9 * b['s']
+    T = .62; h = 1. + .8 * b['at'] if t0 > 17.5 else 1.2 + 1.2 * b['at'] if t0 < 3 else .5 if t0 > 16.2 else 3. + 2.2 * b['at']; a = min(1, u / T); z = 4 * h * a * (1 - a) + 1.9 * b['s']
     if u > T: v = (u - T) / .22; z += .9 * max(0, 4 * v * (1 - v)) if v < 1 else 0
     s = b['s'] * (.30 + .70 * min(1, (u / .11)) ** .6); b['p'].scale = (s,) * 3; b['p'].location = (b['x'] + .5 * math.cos(b['r']) * a, b['y'] + .5 * math.sin(b['r']) * a, z); b['p'].rotation_quaternion = Quaternion(Vector((math.cos(b['r']), math.sin(b['r']), .3)).normalized(), (a + .06 * math.sin(min(1, max(0, u - T) / .22) * math.pi)) * 5.2 + b['r']) 
 def grow(u): return u

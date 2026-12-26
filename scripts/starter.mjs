@@ -11,6 +11,10 @@
 //   node scripts/starter.mjs web <slug> --nov [--trial]
 //                                          the November opening (24 Dec 2026, design/nov-look.md): scripts/kit/nov-starter.html -> scripts/explainer/<slug>.html
 //                                          + its config; --trial = no series number. Test: scripts/qa/nov-starter-test.mjs
+//   node scripts/starter.mjs web <slug> --slowmo [--trial] [--world jade|saffron|berry]
+//                                          three small motions, real speed then slowed down with the curve and the CSS (26 Dec 2026): the four reels made this way in
+//                                          November are our most sent and among our most saved. scripts/explainer/starterdetails.html -> scripts/explainer/<slug>.html
+//                                          + its config. Test: scripts/qa/slowmo-starter-test.mjs
 //   node scripts/starter.mjs c3 <slug>     scripts/channel3/design/contrast2.js -> scripts/channel3/design/<slug>.js, scripts/channel3/grey-text.json
 //                                          -> scripts/channel3/<slug>.json (then node scripts/channel3/design/build.mjs <slug>)
 //   [--force] overwrites existing files.
@@ -64,9 +68,9 @@ const inline = (p) => execFileSync('node', [join(root, 'scripts/channel3/kit-inl
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2), force = args.includes('--force');
-const [ch, slug] = args.filter((a) => !a.startsWith('--'));
+const [ch, slug] = args.filter((a, i) => !a.startsWith('--') && args[i - 1] !== '--world');
 if (!['tech', 'tech3d', 'web', 'c3'].includes(ch) || !/^[a-z0-9-]{2,40}$/.test(slug || '')) {
-  console.error('usage: node scripts/starter.mjs tech|tech3d|web|c3 <slug> [--force] [--nov [--trial]: web in the November look] [--gold46: web from the old 25 Nov gold, not the bar reel]'); process.exit(1);
+  console.error('usage: node scripts/starter.mjs tech|tech3d|web|c3 <slug> [--force] [--nov [--trial]: web in the November look] [--slowmo [--trial] [--world jade|saffron|berry]: web, three motions in slow motion] [--gold46: web from the old 25 Nov gold, not the bar reel]'); process.exit(1);
 }
 const rd = (p) => readFileSync(join(root, p), 'utf8');
 const put = (p, s) => {
@@ -165,6 +169,23 @@ if (ch === 'web' && args.includes('--nov')) {
     caption: `${TODO}the question in the viewer's words\n\n<why it happens, the rule, where it applies>\n\nSend this to <who has this problem>.\n\nFollow for a one-line fix every day.\nTomorrow: <next web topic>`,
     keywords: [], hashtags: [], sources: [], series: args.includes('--trial') ? {} : { n: hi + 1 },
     qa: { subject: c.qa.subject, palette: c.qa.palette }, max_len: 24.5 }, null, 1) + '\n');
+} else
+// THREE MOTIONS IN SLOW MOTION (26 Dec 2026, morning audit): 30-alive, 31-menus, 32-waiting and 40-expensive got 7.2 sends and 26 saves per 1,000 reached (median)
+// against 2.2 and 15 for the other November reels and 0.8 and 12 in December, and the format was last made on 18 Nov. Topic parts: DETAILS and KINDS in the scene.
+if (ch === 'web' && args.includes('--slowmo')) {
+  const world = args[args.indexOf('--world') + 1], pal = args.includes('--world') ? world : 'ink';
+  if (!['ink', 'jade', 'saffron', 'berry'].includes(pal)) { console.error('starter: --world is jade, saffron or berry (none = plain dark)'); process.exit(1); }
+  const { write } = await import('./explainer/newdetails.mjs'), P = `scripts/explainer/${slug}.json`;
+  write({ root, here: join(root, 'scripts/explainer'), out: 'scripts/explainer', force, slug, hook: 'Why does your app feel cheap?', sentences: [], n: 3, beat: 5.5, palette: pal, theme: 'dark', speed: 0.85 });
+  const c = JSON.parse(rd(P));
+  let hi = 81; for (const f of readdirSync(join(root, 'scripts/explainer'))) if (f.endsWith('.json')) { const n = JSON.parse(rd('scripts/explainer/' + f)).series?.n; if (n > hi) hi = n; }
+  Object.assign(c, { name: `showreel-NN-${slug}`, _starter: { from: ['scripts/explainer/starterdetails.html'], change: ['name (next Nº)', 'style', "DETAILS in the scene: three kinds that share one theme (KINDS has 11; add this reel's own, with real, tested CSS)",
+      'voice.text + voice.at (= TEXT and AT in the scene)', 'caption, keywords, hashtags, sources, tip', 'design/colour-ledger.json web line'] },
+    style: `${TODO}one line`, shutter: CLEAN.shutter, grain: CLEAN.grain, capture: CAPTURE, sound: 'real', max_len: 26,
+    experiment: { id: 'slowmo-return', change: 'three small motions in slow motion (last made 18 Nov), opening on the snapping and the eased copy side by side', vs: 'median' },
+    caption: `${TODO}the question in the viewer's words\n\n1) <motion>: <its CSS>\n2) <motion>: <its CSS>\n3) <motion>: <its CSS>\n\n<where it works>\n\nSave these three for your next app, or send them to whoever builds it with you.\n\nFollow for a one-line fix every day.`,
+    series: args.includes('--trial') ? {} : { n: hi + 1 } });
+  writeFileSync(join(root, P), JSON.stringify(c, null, 1) + '\n');
 } else
 // WEB STARTS AT THE BAR (21 Dec 2026; client 20 Dec 15:27 IST: "whether I look at it or not, kit should advance to provide that constant
 // experience"; design/bar-reels.json, design/bar-gate.md): a new web reel is a copy of the channel's BAR reel (web-82-signpad: posted 20 Dec, client
@@ -277,7 +298,7 @@ if (ch === 'c3') {
   put(cardPath(ch === 'tech3d' ? 'tech' : ch, name), cardTemplate(ch === 'tech3d' ? 'tech' : ch, name));
   if (ch === 'web') console.log(`  (web: rename ${cardPath(ch, name)} with the reel's Nº once it has one)`); }
 { const name = ch === 'tech' || ch === 'tech3d' ? `showreel-tech-${slug}` : ch === 'c3' ? `showreel-c3-${slug}` : `showreel-NN-${slug}`;
-  if (!args.includes('--nov')) {   // the November page does not use the beats kit, so it takes no turn in the rotation
+  if (!args.includes('--nov') && !args.includes('--slowmo')) {   // these two pages do not use the beats kit, so they take no turn in the rotation
   STY.k.used.push({ reel: name, style: STY.pick, date: new Date().toISOString().slice(0, 10) }); writeFileSync(styleFile, JSON.stringify(STY.k, null, 1) + '\n');
   console.log(`  motion style: ${STY.pick} (least recently used; recorded in design/kit-styles.json)`); } }
-console.log(`starter: ${ch} ${slug} from ${args.includes('--nov') ? 'scripts/kit/nov-starter.html (the November opening)' : ch === 'web' && !args.includes('--gold46') ? 'the bar reel showreel-82-signpad' : 'gold ' + gold.name}. Fill every "CHANGE:" (grep -n CHANGE: on the new files), delete "_starter", then the captions.json entry and review file.`);
+console.log(`starter: ${ch} ${slug} from ${args.includes('--slowmo') ? 'scripts/explainer/starterdetails.html (three motions in slow motion)' : args.includes('--nov') ? 'scripts/kit/nov-starter.html (the November opening)' : ch === 'web' && !args.includes('--gold46') ? 'the bar reel showreel-82-signpad' : 'gold ' + gold.name}. Fill every "CHANGE:" (grep -n CHANGE: on the new files), delete "_starter", then the captions.json entry and review file.`);

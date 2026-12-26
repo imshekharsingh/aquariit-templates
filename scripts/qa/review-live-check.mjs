@@ -9,7 +9,7 @@ if (!U || !P) { console.log('REVIEW LIVE: no sign-in secrets'); process.exit(1);
 const b = await chromium.launch(), ctx = await b.newContext({ ...devices['iPhone 13'] }), page = await ctx.newPage(), fails = [];
 const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fails.push(m); };
 await page.goto(B + '/login?next=/'); await page.fill('input[name=username]', U); await page.fill('input[name=password]', P);
-await Promise.all([page.waitForNavigation(), page.click('button[type=submit], input[type=submit]')]); await page.goto(B + '/'); await page.waitForTimeout(9000);
+await Promise.all([page.waitForNavigation(), page.click('button[type=submit], input[type=submit]')]); await page.waitForTimeout(9000);
 const call = (path, body, hdr = true) => page.evaluate(async ([u, bd, h]) => { const r = await fetch(u, bd ? { method: 'POST', credentials: 'same-origin', headers: Object.assign({ 'Content-Type': 'application/json' }, h ? { 'X-Requested-With': 'reel' } : {}), body: JSON.stringify(bd) } : { credentials: 'same-origin', cache: 'no-store' }); let j = null; try { j = await r.json(); } catch {} return { s: r.status, j }; }, [path, body, hdr]);
 // the server lists decisions in any order: compare key by key, and say what differs (24 Dec 2026: three real approvals failed this check by order alone)
 const same = (x, y) => { const d = [...new Set([...Object.keys(x), ...Object.keys(y)])].filter((k) => { const f = (o) => (o ? JSON.stringify(Object.keys(o).sort().map((q) => [q, o[q]])) : ''); return f(x[k]) !== f(y[k]); }); if (d.length) console.log('DIFFERS: ' + d.map((k) => `${k} ${JSON.stringify(y[k])} -> ${JSON.stringify(x[k])}`).join(' | ')); return !d.length; };

@@ -23,7 +23,7 @@ def put(t0,s,pan=0.):
 room=np.stack([loop('364106',1.25,1.4),loop('364106',1.15,1.5)],1)*.0055
 S=(0,3.45,9.6,15.25,18.3,21.6,26.0)
 def thud(t0,g,p=0,pan=0.): put(t0,.7*g*rec('406277',0,.22,-8+p,.14,50,up=24),pan); put(t0-.10,.25*g*rec('211246',.4,.3,-3+p,.14,300),pan)      # a soft couch lands on four wooden feet
-for j in range(3): thud(1.70+1.35/3*(j+1)-.03,.17,j)
+for j in range(3): thud(.35+1.40/3*(j+1)-.03,.17,j)
 # stepping back from the screen: only a breath of cloth
 put(4.3,.028*rec('403541',.45,1.6,-4,.5,150))
 # the tape measure runs out along the desk and stops with a click

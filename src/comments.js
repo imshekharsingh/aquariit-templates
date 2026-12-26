@@ -2,9 +2,11 @@
 // The worker reads them with the keys it already holds, so no comment ever passes through GitHub's logs (the repository is public).
 // Rules: only the signed-in client's tap posts, and only the words he saw; one reply per comment (a reply he deletes frees it again); the post is read
 // again right before anything is sent, so a comment that is gone, changed or already answered stops it; an unclear answer is looked up, never sent twice;
-// only our own replies can be deleted. Nothing here writes a comment to a log. Reading and masking names: src/comments-read.js. Test: scripts/qa/comments-test.mjs
+// only our own replies can be deleted. Both platforms keep replies one level deep, so an answer inside a conversation starts with that viewer's @name:
+// it is asked for at that moment, sent, and never stored or logged (the app keeps @viewer). Nothing here writes a comment to a log. Reading and masking names: src/comments-read.js. Test: scripts/qa/comments-test.mjs
+import { hideNames } from './comments-read.js';
 const IG = 'https://graph.instagram.com', YT = 'https://www.googleapis.com/youtube/v3';
-export const SITES = ['ig', 'yt'], READ_GAP_MS = 30 * 60e3, STUCK_MS = 3 * 60e3, MAX_REPLY = 1000;
+export const SITES = ['ig', 'yt'], ASK_WAIT_MS = 110e3, READ_GAP_MS = 30 * 60e3, STUCK_MS = 3 * 60e3, MAX_REPLY = 1000;
 const NAME = { ig: 'Instagram', yt: 'YouTube' }, PLATFORM = { ig: 'instagram', yt: 'youtube' };
 const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
 const same = (s) => String(s || '').normalize('NFC').replace(/\s+/g, ' ').trim();
@@ -25,6 +27,8 @@ export async function commentsDb(env) {
     'CREATE INDEX IF NOT EXISTS comment_post_ch ON comment_post (site, ch)', 'CREATE INDEX IF NOT EXISTS comment_post_at ON comment_post (site, at)', 'CREATE INDEX IF NOT EXISTS comment_reply_id ON comment_reply (site, reply_id)',
     'CREATE TABLE IF NOT EXISTS comment_key (id INTEGER PRIMARY KEY CHECK (id = 1), jwk TEXT NOT NULL, pub TEXT NOT NULL)',
   ].map((q) => env.DB.prepare(q)));
+  await env.DB.prepare('ALTER TABLE comment_reply ADD COLUMN note TEXT').run().catch(() => {});   // what the viewer means, in plain words; already there after the first run
+  await env.DB.prepare('ALTER TABLE comment_row ADD COLUMN who INTEGER').run().catch(() => {});   // viewer 1, 2, 3 of one conversation, never a name
   READY.add(env.DB); return env.DB;
 }
 const all = async (st) => (await st.all()).results || [];
@@ -33,9 +37,9 @@ const linksOf = async (db, site, post) => Object.fromEntries((await all(db.prepa
 // one post's rows are replaced only by a complete read (the reader says so); a failed or partial read keeps what we have
 export async function saveRead(db, site, ch, post, r, n, now) {
   if (!r || !r.complete) return false;
-  const put = db.prepare('INSERT INTO comment_row (site, id, ch, post, parent, at, likes, text, ours) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9) ON CONFLICT(site, id) DO UPDATE SET ch = ?3, post = ?4, parent = ?5, at = ?6, likes = ?7, text = ?8, ours = ?9');
+  const put = db.prepare('INSERT INTO comment_row (site, id, ch, post, parent, at, likes, text, ours, who) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10) ON CONFLICT(site, id) DO UPDATE SET ch = ?3, post = ?4, parent = ?5, at = ?6, likes = ?7, text = ?8, ours = ?9, who = ?10');
   await db.batch([db.prepare('DELETE FROM comment_row WHERE site = ?1 AND post = ?2').bind(site, post),
-    ...r.rows.map((x) => put.bind(site, String(x.id), ch, post, x.parentId ? String(x.parentId) : null, new Date(x.at).toISOString(), Number.isFinite(x.likes) ? x.likes : 0, String(x.text || '').slice(0, 4000), x.ours ? 1 : 0)),
+    ...r.rows.map((x) => put.bind(site, String(x.id), ch, post, x.parentId ? String(x.parentId) : null, new Date(x.at).toISOString(), Number.isFinite(x.likes) ? x.likes : 0, String(x.text || '').slice(0, 4000), x.ours ? 1 : 0, Number.isInteger(x.who) ? x.who : null)),
     db.prepare('INSERT INTO comment_post (site, post, ch, n, at) VALUES (?1, ?2, ?3, ?4, ?5) ON CONFLICT(site, post) DO UPDATE SET n = ?4, at = ?5').bind(site, post, ch, n, new Date(now).toISOString())]);
   return true;
 }
@@ -44,15 +48,24 @@ export async function saveRead(db, site, ch, post, r, n, now) {
 const root = (c) => c.parent || c.id;
 export function ourReply(c, rows, links = {}) { return rows.filter((r) => r.ours && r.parent && r.parent === root(c) && r.at >= c.at && (!links[r.id] || links[r.id] === c.id)).sort((a, b) => (a.at < b.at ? -1 : 1))[0] || null; }
 
-// deps = { channels: [ch], key(site, ch) -> { token, account } | null, posts(site, ch, token) -> [{ id, count }] | null, read(args), fetch, now, info({ ig: [post], yt: [post] }) -> { 'ig:<post>': { reel, title, url } } }
+// deps = { channels: [ch], wake() -> true when the studio session was told, key(site, ch) -> { token, account } | null, posts(site, ch, token) -> [{ id, count }] | null, read(args), fetch, now, info({ ig: [post], yt: [post] }) -> { 'ig:<post>': { reel, title, url } } }
 export function comments(env, deps) {
   const now = () => (deps.now ? deps.now() : Date.now()), iso = () => new Date(now()).toISOString(), net = deps.fetch || fetch;
   const readPost = async (site, key, post) => { try { return (await deps.read({ platform: PLATFORM[site], token: key.token, account: key.account, posts: [post], fetch: net }))[0] || null; } catch { return null; } };
 
+  // "Ask Claude to draft": two quiet minutes after the last tap, one wake for all of them, without a word of any comment. The mark lives in the small table the timer reads anyway.
+  async function askWake(db, m) {
+    if (!m || !deps.wake || (m.ok && m.ok >= m.tried) || now() - Date.parse(m.tried) < ASK_WAIT_MS) return;
+    let sent = false; try { sent = !!(await deps.wake()); } catch { /* again in ten minutes */ }
+    if (sent) await db.prepare("UPDATE comment_read SET ok = ?1 WHERE site = 'ask' AND ch = 'all' AND tried = ?2").bind(m.tried, m.tried).run();
+    else await db.prepare("UPDATE comment_read SET tried = ?1 WHERE site = 'ask' AND ch = 'all' AND tried = ?2").bind(new Date(now() + 8 * 60e3).toISOString(), m.tried).run();
+  }
+
   // the timer: one channel of one platform per tick, the one read longest ago. Only posts whose number of comments changed (or not read for a week) are opened.
   async function tick() {
     const db = await commentsDb(env); if (!db) return null;
-    const seen = Object.fromEntries((await all(db.prepare('SELECT site, ch, tried FROM comment_read'))).map((r) => [r.site + ':' + r.ch, Date.parse(r.tried)]));
+    const marks = await all(db.prepare('SELECT site, ch, tried, ok FROM comment_read')); await askWake(db, marks.find((r) => r.site === 'ask'));
+    const seen = Object.fromEntries(marks.map((r) => [r.site + ':' + r.ch, Date.parse(r.tried)]));
     const next = SITES.flatMap((site) => deps.channels.map((ch) => ({ site, ch, t: seen[site + ':' + ch] || 0 }))).filter((x) => now() - x.t >= READ_GAP_MS).sort((a, b) => a.t - b.t)[0];
     if (!next) return null;
     // YouTube's rules (III.E.4): a copy that could not be read again within 30 days goes; the platform still has the comment
@@ -76,25 +89,24 @@ export function comments(env, deps) {
     return { site, ch, posts: posts.length, read: saved, notRead: bad };   // counts only: this goes to the cron log
   }
 
-  // one page: { site, ch, before } = the newest PAGE viewers' comments (the first page also has every drafted reply that waits, however old);
-  // { posts: { ig, yt } } = the comments of one reel. Their answers and the comments they answer are then fetched by key.
+  // one page: { site, ch, before } = the newest PAGE viewers' comments (the first page also has every drafted or asked-for reply that waits, however old);
+  // { posts: { ig, yt } } = the comments of one reel. The rest of each conversation is then fetched by key, so the app can show it whole and in order.
   async function list(o = {}) {
-    const db = await commentsDb(env), J = 'SELECT c.*, r.state AS r_state, r.draft, r.why, r.reply_id, r.at AS r_at FROM ', L = ' LEFT JOIN comment_reply r ON r.site = c.site AND r.id = c.id ', got = new Map(), add = (l) => { for (const x of l) got.set(x.site + ':' + x.id, x); };
+    const db = await commentsDb(env), J = 'SELECT c.*, r.state AS r_state, r.draft, r.note, r.why, r.reply_id, r.at AS r_at FROM ', L = ' LEFT JOIN comment_reply r ON r.site = c.site AND r.id = c.id ', got = new Map(), add = (l) => { for (const x of l) got.set(x.site + ':' + x.id, x); };
     let more = null;
     if (o.posts) { for (const s of SITES) if (o.posts[s]) add(await all(db.prepare(J + 'comment_row c' + L + 'WHERE c.site = ?1 AND c.post = ?2 LIMIT 300').bind(s, o.posts[s]))); }
     else { const s = SITES.includes(o.site) ? o.site : 'ig', to = o.before || '9999', one = o.ch && deps.channels.includes(o.ch) ? o.ch : null;
       const l = await all(one ? db.prepare(J + 'comment_row c' + L + 'WHERE c.site = ?1 AND c.ch = ?2 AND c.ours = 0 AND c.at < ?3 ORDER BY c.at DESC LIMIT ' + PAGE).bind(s, one, to) : db.prepare(J + 'comment_row c' + L + 'WHERE c.site = ?1 AND c.ours = 0 AND c.at < ?2 ORDER BY c.at DESC LIMIT ' + PAGE).bind(s, to));
       add(l); if (l.length === PAGE) more = l[l.length - 1].at;
-      if (!o.before) add((await all(db.prepare("SELECT c.*, r.state AS r_state, r.draft, r.why, r.reply_id, r.at AS r_at FROM comment_reply r JOIN comment_row c ON c.site = r.site AND c.id = r.id WHERE r.site = ?1 AND r.state = 'ready' LIMIT 50").bind(s))).filter((c) => !one || c.ch === one)); }
-    for (const s of SITES) { const mine = [...got.values()].filter((c) => c.site === s && !c.ours), roots = [...new Set(mine.map(root))], up = [...new Set(mine.map((c) => c.parent).filter((q) => q && !got.has(s + ':' + q)))];
-      for (let i = 0; i < roots.length; i += 50) { const q = roots.slice(i, i + 50), marks = q.map((_, k) => '?' + (k + 2)).join(', ');
-        if (!o.posts) add(await all(db.prepare(`SELECT * FROM comment_row WHERE site = ?1 AND parent IN (${marks}) AND ours = 1`).bind(s, ...q)));
-        // which comment an answer of ours belongs to, also when that comment is not on this page
-        for (const c of [...got.values()].filter((x) => x.site === s && x.ours && q.includes(x.parent))) { const k = await db.prepare('SELECT id FROM comment_reply WHERE site = ?1 AND reply_id = ?2').bind(s, c.id).first(); c.to = k ? k.id : null; } }
-      for (const c of mine) { const pa = c.parent && got.get(s + ':' + c.parent); if (pa) c.of = pa.text; }
-      for (let i = 0; i < up.length; i += 50) { const q = up.slice(i, i + 50); for (const pa of await all(db.prepare(`SELECT id, text FROM comment_row WHERE site = ?1 AND id IN (${q.map((_, k) => '?' + (k + 2)).join(', ')})`).bind(s, ...q))) for (const c of mine) if (c.parent === pa.id) c.of = pa.text; } }
+      if (!o.before) add((await all(db.prepare("SELECT c.*, r.state AS r_state, r.draft, r.note, r.why, r.reply_id, r.at AS r_at FROM comment_reply r INDEXED BY comment_reply_state JOIN comment_row c ON c.site = r.site AND c.id = r.id WHERE r.site = ?1 AND r.state IN ('ready', 'asked') LIMIT 50").bind(s))).filter((c) => !one || c.ch === one)); }
+    for (const s of SITES) { const mine = () => [...got.values()].filter((c) => c.site === s), roots = [...new Set(mine().map(root))], marks = (q) => q.map((_, k) => '?' + (k + 2)).join(', '), chunks = (l) => Array.from({ length: Math.ceil(l.length / 50) }, (_, i) => l.slice(i * 50, i * 50 + 50));
+      if (!o.posts) { for (const q of chunks(roots)) add(await all(db.prepare(J + 'comment_row c' + L + `WHERE c.site = ?1 AND c.parent IN (${marks(q)}) LIMIT 500`).bind(s, ...q)));
+        for (const q of chunks(roots.filter((x) => !got.has(s + ':' + x)))) add(await all(db.prepare(J + 'comment_row c' + L + `WHERE c.site = ?1 AND c.id IN (${marks(q)})`).bind(s, ...q))); }
+      // which comment an answer of ours belongs to
+      for (const q of chunks(mine().filter((c) => c.ours && c.parent).map((c) => c.id))) for (const k of await all(db.prepare(`SELECT id, reply_id FROM comment_reply INDEXED BY comment_reply_id WHERE site = ?1 AND reply_id IN (${marks(q)})`).bind(s, ...q))) got.get(s + ':' + k.reply_id).to = k.id;
+      for (const c of mine()) { const pa = c.parent && got.get(s + ':' + c.parent); if (pa) c.of = pa.text; } }
     const rows = [...got.values()].sort((x, y) => (x.at < y.at ? 1 : -1)), rep = {}, links = { ig: {}, yt: {} };
-    for (const r of rows) { if (r.r_state) rep[r.site + ':' + r.id] = { state: r.r_state, draft: r.draft, why: r.why, reply_id: r.reply_id, at: r.r_at }; if (r.ours && r.to) links[r.site][r.id] = r.to; }
+    for (const r of rows) { if (r.r_state) rep[r.site + ':' + r.id] = { state: r.r_state, draft: r.draft, note: r.note, why: r.why, reply_id: r.reply_id, at: r.r_at }; if (r.ours && r.to) links[r.site][r.id] = r.to; }
     const info = deps.info ? await deps.info(Object.fromEntries(SITES.map((s) => [s, [...new Set(rows.filter((r) => r.site === s).map((r) => r.post))]]))) : {}, by = {}; for (const r of rows) (by[r.site + ':' + r.post] ||= []).push(r);
     const items = rows.filter((r) => !r.ours).map((c) => {
       const p = info[c.site + ':' + c.post] || {}, r = rep[c.site + ':' + c.id], mine = ourReply(c, by[c.site + ':' + c.post], links[c.site]);
@@ -102,11 +114,14 @@ export function comments(env, deps) {
       if (state === 'sending' && now() - Date.parse(r.at) > STUCK_MS) state = 'unclear';
       // posted, but the reply is no longer in the last complete read: it was deleted on the platform, so the comment is open again
       if (state === 'posted') { const rd = by[c.site + ':' + c.post]; state = rd.some((x) => x.id === r.reply_id) ? 'replied' : 'deleted'; }
-      return { site: c.site, ch: c.ch, id: c.id, post: c.post, parent: c.parent, of: c.of || null, at: c.at, likes: c.likes, text: c.text, reel: p.reel || null, title: p.title || null, url: p.url || null, state,
-        draft: r && r.draft || '', why: r && ['failed', 'unclear'].includes(state) ? r.why : null, reply: mine ? { id: mine.id, text: mine.text, at: mine.at } : null };
+      return { site: c.site, ch: c.ch, id: c.id, post: c.post, parent: c.parent, root: root(c), who: c.who ?? null, of: c.of || null,
+        back: !mine && !onlyEmoji(c.text) && state !== 'skipped' && by[c.site + ':' + c.post].some((x) => x.ours && root(x) === root(c) && x.at < c.at),   // someone answered us
+        at: c.at, likes: c.likes, text: c.text, reel: p.reel || null, title: p.title || null, url: p.url || null, state,
+        draft: r && r.draft || '', note: r && r.note || null, why: r && ['failed', 'unclear'].includes(state) ? r.why : null, reply: mine ? { id: mine.id, text: mine.text, at: mine.at } : null };
     });
-    const reads = await all(db.prepare('SELECT * FROM comment_read'));
-    return { items, more, reads: reads.map((r) => ({ site: r.site, ch: r.ch, ok: r.ok, why: r.why })) };
+    const roots = new Set(items.map((c) => c.site + ':' + c.root)), ours = rows.filter((r) => r.ours && roots.has(r.site + ':' + root(r))).map((r) => ({ site: r.site, ch: r.ch, post: r.post, id: r.id, root: root(r), at: r.at, text: r.text }));
+    const reads = (await all(db.prepare('SELECT * FROM comment_read'))).filter((r) => SITES.includes(r.site));
+    return { items, ours, more, reads: reads.map((r) => ({ site: r.site, ch: r.ch, ok: r.ok, why: r.why })) };
   }
 
   const get = (db, site, id) => db.prepare('SELECT * FROM comment_row WHERE site = ?1 AND id = ?2').bind(site, id).first();
@@ -142,20 +157,46 @@ export function comments(env, deps) {
     if (same(live.text) !== same(c.text)) { await setState(db, c, 'failed', { why: 'The comment changed.' }); return fail('changed', 'The comment changed. Read it again before you reply.'); }
     const links = await linksOf(db, c.site, c.post), there = ourReply(live, before, links);
     if (there) { await setState(db, c, 'posted', { reply: there.id }); return json({ ok: true, already: true, reply: { id: there.id, text: there.text, at: there.at } }); }
-    let res = null, body = null;
+    let res = null, body = null, words = text;
+    if (c.parent) { const name = await nameOf(c, key); if (!name) { await setState(db, c, 'failed', { draft: text, why: `${S} did not say who this is for.` }); return fail('no-name', `${S} did not say who this is for, so nothing was sent. Try again, or answer in the ${S} app.`, 502); } words = `@${name} ${text}`; }
     try {
-      res = c.site === 'ig' ? await net(`${IG}/${root(c)}/replies`, { method: 'POST', headers: { Authorization: `Bearer ${key.token}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ message: text }), signal: AbortSignal.timeout(20000) })
-        : await net(`${YT}/comments?part=snippet`, { method: 'POST', headers: { Authorization: `Bearer ${key.token}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ snippet: { parentId: root(c), textOriginal: text } }), signal: AbortSignal.timeout(20000) });
+      res = c.site === 'ig' ? await net(`${IG}/${root(c)}/replies`, { method: 'POST', headers: { Authorization: `Bearer ${key.token}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ message: words }), signal: AbortSignal.timeout(20000) })
+        : await net(`${YT}/comments?part=snippet`, { method: 'POST', headers: { Authorization: `Bearer ${key.token}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ snippet: { parentId: root(c), textOriginal: words } }), signal: AbortSignal.timeout(20000) });
       body = await res.json().catch(() => null);
     } catch { /* unclear, looked up below */ }
-    if (res && res.ok && body && body.id) { const id = String(body.id), at = iso();
-      await db.batch([db.prepare('INSERT INTO comment_row (site, id, ch, post, parent, at, likes, text, ours) VALUES (?1, ?2, ?3, ?4, ?5, ?6, 0, ?7, 1) ON CONFLICT(site, id) DO NOTHING').bind(c.site, id, c.ch, c.post, root(c), at, text)]);
-      await setState(db, c, 'posted', { reply: id }); return json({ ok: true, reply: { id, text, at } }); }
+    if (res && res.ok && body && body.id) { const id = String(body.id), at = iso(), kept = c.parent ? '@viewer ' + hideNames(text) : text;
+      await db.batch([db.prepare('INSERT INTO comment_row (site, id, ch, post, parent, at, likes, text, ours) VALUES (?1, ?2, ?3, ?4, ?5, ?6, 0, ?7, 1) ON CONFLICT(site, id) DO NOTHING').bind(c.site, id, c.ch, c.post, root(c), at, kept)]);
+      await setState(db, c, 'posted', { reply: id }); return json({ ok: true, reply: { id, text: kept, at } }); }
     if (res && res.status >= 400 && res.status < 500 && body && body.error) { await setState(db, c, 'failed', { why: `${S} refused the reply.` }); return json({ error: 'refused', why: `${S} refused the reply. Nothing was sent.`, code: Number(body.error.code) || res.status }, 502); }
     const after = await fresh(db, c, key), got = after && ourReply(live, after, links);
     if (got) { await setState(db, c, 'posted', { reply: got.id }); return json({ ok: true, reply: { id: got.id, text: got.text, at: got.at } }); }
     await setState(db, c, 'unclear', { why: `${S} gave no clear answer. Look at the post before you try again.` });
     return fail('unclear', `${S} gave no clear answer. Look at the post before you try again.`, 502);
+  }
+
+  // the @name of the viewer we answer, asked for at that moment: it goes into the reply on the platform and nowhere else
+  async function nameOf(c, key) {
+    try { const r = await net(c.site === 'ig' ? `${IG}/${c.id}?fields=username,from` : `${YT}/comments?part=snippet&id=${encodeURIComponent(c.id)}`, { headers: { Authorization: `Bearer ${key.token}` }, signal: AbortSignal.timeout(10000) }), j = await r.json(); if (!r.ok) return null;
+      const n = String((c.site === 'ig' ? j.username || (j.from && j.from.username) : (((j.items || [])[0] || {}).snippet || {}).authorDisplayName) || '').replace(/^@/, ''); return /^[\p{L}\p{N}\p{M}_.·-]{1,60}$/u.test(n) ? n : null; } catch { return null; }
+  }
+
+  // "Ask Claude to draft" on one comment; a second tap changes nothing. b.undo takes it back
+  async function askDraft(b) {
+    const db = await commentsDb(env), c = await get(db, b.site, b.id); if (!c || c.ours) return fail('gone', 'That comment is no longer there.', 404);
+    if (b.undo) { await db.prepare("UPDATE comment_reply SET state = 'ready', at = ?3 WHERE site = ?1 AND id = ?2 AND state = 'asked'").bind(c.site, c.id, iso()).run(); return json({ ok: true }); }
+    const r = await db.prepare("INSERT INTO comment_reply (site, id, state, at) VALUES (?1, ?2, 'asked', ?3) ON CONFLICT(site, id) DO UPDATE SET state = 'asked', draft = NULL, note = NULL, why = NULL, at = ?3 WHERE state IN ('skipped', 'deleted', 'failed') OR (state = 'ready' AND draft IS NULL)").bind(c.site, c.id, iso()).run();
+    if (!(r.meta && r.meta.changes)) { const cur = await db.prepare('SELECT state FROM comment_reply WHERE site = ?1 AND id = ?2').bind(c.site, c.id).first(); return cur && cur.state === 'asked' ? json({ ok: true, already: true }) : fail('has-one', 'This comment already has a reply. Open Comments again to see it.'); }
+    await db.prepare("INSERT INTO comment_read (site, ch, tried) VALUES ('ask', 'all', ?1) ON CONFLICT(site, ch) DO UPDATE SET tried = ?1").bind(iso()).run();
+    return json({ ok: true });
+  }
+
+  // how many answers to us wait, per channel, for the Comments button: looks only at the conversations of our newest 40 replies on each platform
+  async function news() {
+    const db = await commentsDb(env), n = {};
+    for (const s of SITES) { const seen = new Set();
+      for (const c of await all(db.prepare("SELECT c.id, c.ch, c.text, r.state FROM (SELECT site, COALESCE(parent, id) AS talk, at FROM comment_row WHERE site = ?1 AND ours = 1 ORDER BY at DESC LIMIT 40) o CROSS JOIN comment_row c INDEXED BY comment_row_parent ON c.site = o.site AND c.parent = o.talk AND c.ours = 0 AND c.at > o.at LEFT JOIN comment_reply r ON r.site = c.site AND r.id = c.id WHERE NOT EXISTS (SELECT 1 FROM comment_row x INDEXED BY comment_row_parent WHERE x.site = c.site AND x.parent = c.parent AND x.ours = 1 AND x.at >= c.at) LIMIT 200").bind(s)))
+        if (!seen.has(c.id) && !onlyEmoji(c.text) && !['posted', 'skipped'].includes(c.state)) { seen.add(c.id); n[s + ':' + c.ch] = (n[s + ':' + c.ch] || 0) + 1; } }
+    return { n };
   }
 
   async function remove(b) {   // b.id = our reply's own id
@@ -198,14 +239,17 @@ export function comments(env, deps) {
   }
   async function todo() {   // what still needs a draft, for a studio session
     const pages = [await list({ site: 'ig' }), await list({ site: 'yt' })], items = pages.flatMap((l) => l.items);
-    return { key: await pub(), items: items.filter((c) => c.state === 'open' || (c.state === 'ready' && !c.draft)).map(({ site, ch, id, at, likes, text, reel, title, of }) => ({ site, ch, id, at, likes, text, reel, title, inReplyTo: of })), reads: pages[0].reads };
+    return { key: await pub(), items: items.filter((c) => c.state === 'asked' || c.state === 'open' || (c.state === 'ready' && !c.draft)).sort((a, b) => (b.state === 'asked') - (a.state === 'asked')).map((c) => ({ asked: c.state === 'asked', back: c.back, site: c.site, ch: c.ch, id: c.id, at: c.at, likes: c.likes, text: c.text, reel: c.reel, title: c.title, inReplyTo: c.of,
+        talk: c.parent ? [...items, ...pages.flatMap((l) => l.ours).map((r) => ({ ...r, us: 1 }))].filter((x) => x.site === c.site && x.root === c.root).sort((a, b) => (a.at < b.at ? -1 : 1)).map((x) => (x.us ? 'us: ' : `viewer ${x.who || ''}: `) + x.text) : null })),   // the client asked = first; talk = the whole conversation, oldest first
+      // our replies as the app holds them; one that Instagram / YouTube has been read after (reads.ok later than at) is really there, in these words
+      sent: items.filter((c) => c.state === 'replied').slice(0, 20).map((c) => ({ site: c.site, ch: c.ch, id: c.id, text: c.text, reply: c.reply })), reads: pages[0].reads };
   }
   async function drafts(b) {
     let list = null; try { list = JSON.parse(await unlock(String(b.box || ''))); } catch { return fail('locked', 'The drafts could not be opened.', 400); }
     if (!Array.isArray(list) || list.length > 200) return fail('bad-request', 'Not a list of drafts.', 400);
     const db = await commentsDb(env); let saved = 0, left = 0;
     for (const d of list) { const text = String(d && d.text || '').trim(), c = d && SITES.includes(d.site) && await get(db, d.site, String(d.id)); if (!c || c.ours || !text || text.length > MAX_REPLY) { left++; continue; }
-      const r = await db.prepare("INSERT INTO comment_reply (site, id, draft, state, at) VALUES (?1, ?2, ?3, 'ready', ?4) ON CONFLICT(site, id) DO UPDATE SET draft = ?3, at = ?4 WHERE state = 'ready'").bind(c.site, c.id, text, iso()).run();   // never over his skip, or a reply that went out
+      const r = await db.prepare("INSERT INTO comment_reply (site, id, draft, state, at, note) VALUES (?1, ?2, ?3, 'ready', ?4, ?5) ON CONFLICT(site, id) DO UPDATE SET state = 'ready', draft = ?3, at = ?4, note = ?5 WHERE state IN ('ready', 'asked')").bind(c.site, c.id, text, iso(), String(d.note || '').trim().slice(0, 200) || null).run();   // never over his skip, or a reply that went out
       if (r.meta && r.meta.changes) saved++; else left++; }
     return json({ ok: true, saved, left });
   }
@@ -215,14 +259,14 @@ export function comments(env, deps) {
   // the caller has already checked the sign-in (the client's own account)
   async function api(request, p) {
     try {
-      if (request.method === 'GET') return p === '/api/comments' ? json(await list(ask(request))) : p === '/api/comments/todo' ? json(await todo()) : fail('not-found', 'Not found.', 404);
+      if (request.method === 'GET') return p === '/api/comments' ? json(await list(ask(request))) : p === '/api/comments/todo' ? json(await todo()) : p === '/api/comments/new' ? json(await news()) : fail('not-found', 'Not found.', 404);
       if (request.method !== 'POST' || request.headers.get('X-Requested-With') !== 'reel') return fail('forbidden', 'Not allowed.', 403);
       let b = null; try { b = await request.json(); } catch { /* below */ }
       if (!b || typeof b !== 'object') return fail('bad-request', 'Nothing was sent.', 400);
       if (p === '/api/comments/drafts') return await drafts(b);
       if (!SITES.includes(b.site) || !/^[\w.-]{5,120}$/.test(String(b.id || ''))) return fail('bad-request', 'Which comment?', 400);
       b.id = String(b.id);
-      return p === '/api/comments/reply' ? await reply(b) : p === '/api/comments/delete' ? await remove(b) : p === '/api/comments/skip' ? await skip(b) : fail('not-found', 'Not found.', 404);
+      return p === '/api/comments/reply' ? await reply(b) : p === '/api/comments/delete' ? await remove(b) : p === '/api/comments/skip' ? await skip(b) : p === '/api/comments/ask' ? await askDraft(b) : fail('not-found', 'Not found.', 404);
     } catch { return fail('unavailable', 'The app could not reach its comments. Try again in a minute.', 503); }
   }
   return { tick, list, api };

@@ -153,6 +153,10 @@ ok('YouTube connect: storytelling accepted, unknown studio channel refused', ytP
 const TG = { id: AUTO_YT.channels.toggle.id, title: 're.toggle', customUrl: '@re.toggle' }, IDS = { toggle: TG.id };
 ok('YouTube connect: re.toggle fits only its own exact channel', ytPickOk('toggle', TG, { web: 'UCW' }, undefined, IDS).ok && !ytPickOk('toggle', { id: 'UCX', title: 're.toggle' }, {}, undefined, IDS).ok
   && !ytPickOk('web', TG, {}, undefined, IDS).ok && ytPickOk('web', TW, {}, undefined, IDS).ok);
+{ const Y = AUTO_YT.channels, all = Object.fromEntries(Object.entries(Y).map(([k, c]) => [k, c.id])), own = (k) => ({ id: Y[k].id, title: Y[k].name, customUrl: '' }), ks = Object.keys(Y);
+  ok('YouTube connect: every channel has its own exact id and the name Google lists', ks.length === 5 && ks.every((k) => /^UC[\w-]{22}$/.test(all[k]) && Y[k].name) && new Set(Object.values(all)).size === 5);
+  ok('YouTube connect: an old channel of his is refused for all five, even with the right name, and he is told which one to pick', ks.every((k) => ['My old channel', Y[k].name].every((title) => { const r = ytPickOk(k, { id: 'UCoooooooooooooooooooooo', title }, {}, AUTO_YT.match, all); return !r.ok && r.why.includes(`"${Y[k].name}"`); })));
+  ok('YouTube connect: each channel reconnects as itself and as nothing else', ks.every((k) => ks.every((q) => ytPickOk(k, own(q), all, AUTO_YT.match, all).ok === (k === q)))); }
 ok('YouTube connect asks once for uploads, playlists, comments and numbers', ['youtube.upload', 'youtube.readonly', 'youtube', 'youtube.force-ssl', 'yt-analytics.readonly'].every((s) => YT_SCOPES.split(' ').includes('https://www.googleapis.com/auth/' + s)));
 ok('YouTube reconnect: a box left unticked saves nothing, so the old key stays', ytAllGranted(YT_SCOPES.split(' ').reverse().join(' ')) && !ytAllGranted(YT_SCOPES.replace(/ \S*force-ssl/, '')) && !ytAllGranted(YT_SCOPES.split(' ').slice(1).join(' ')) && !ytAllGranted(''));
 ok('YouTube channels in auto-post.json: web, tech, c3, story, toggle', ['web', 'tech', 'c3', 'story', 'toggle'].every((c) => AUTO_YT.channels && AUTO_YT.channels[c] && typeof AUTO_YT.channels[c].on === 'boolean'));
@@ -165,6 +169,7 @@ r = ytRun({ MODE: 'test', REEL: 'showreel-88-pinchzoom', KEY: 'trial:bad' });
 ok('yt-publish refuses a bad app key', r.status === 1 && /not an app key/.test(r.stderr));
 ok('Shorts jobs queue per reel, so three uploads at once never cancel one another', ['ig-publish', 'yt-publish'].every((f) => /group: yt-publish-\$\{\{ inputs\.reel \}\}\n/.test(readFileSync(`.github/workflows/${f}.yml`, 'utf8'))));
 const { ytWords, sameShort } = await import('../yt-words.mjs');
+ok('Shorts title: a long first line keeps its whole sentences, and one endless sentence is still cut to size', ytWords({ caption: 'Where did the station names go? 🚉 You scroll across for the fare and the first column has slid right off the screen.' }).title === 'Where did the station names go? 🚉 #Shorts' && ytWords({ caption: 'Short one? Yes, it is.' }).title === 'Short one? Yes, it is. #Shorts' && ytWords({ caption: 'word '.repeat(40) }).title.length <= 100);
 const OURS = 'Why is there a tiny hole in a plane window? #Shorts';
 ok('Shorts: a hand upload with a longer title counts as the same Short', sameShort("Why is there a tiny hole in a plane window? Turns out, it's there on purpose. ✈️ #Shorts", OURS) && sameShort(OURS, OURS));
 ok('Shorts: a [test] upload and another reel do not', !sameShort('[test] ' + OURS, OURS) && !sameShort('Why are manholes round? #Shorts', OURS) && !sameShort('', OURS));
@@ -173,7 +178,7 @@ ok('Shorts: a [test] upload and another reel do not', !sameShort('[test] ' + OUR
 r = ytRun({ MODE: 'post', REEL: 'showreel-88-pinchzoom', CHAIN: '1' });
 ok('Shorts after an Instagram post: a channel not switched on is a quiet skip', AUTO_YT.channels.web.on || (r.status === 0 && /SKIP/.test(r.stdout)));
 const SHJ = JSON.parse(readFileSync('templates/studio/shorts.json', 'utf8')).reels;
-ok('shorts.json: titles <= 100 chars end in #Shorts, descriptions say Subscribe, never Follow', Object.values(SHJ).every((w) => w.title.length <= 100 && /#Shorts$/.test(w.title) && /Subscribe/.test(w.description) && !/\bFollow\b/.test(w.description) && w.description.length <= 4900));
+ok('shorts.json: titles <= 100 chars end in #Shorts, descriptions say Subscribe, never Follow', Object.values(SHJ).every((w) => w.title.length <= 100 && /#Shorts$/.test(w.title) && (w.description === undefined || (/Subscribe/.test(w.description) && !/\bFollow\b/.test(w.description) && w.description.length <= 4900))));
 
 { const { nextUp } = await import('../yt-backlog.mjs'), W = { title: 't', description: 'd', ok: 'o' }, sh = { backlog: { on: true, from: '2026-12-25', reels: ['a', 'b'] }, reels: { a: W, b: W } };
   ok('Shorts backlog: in order, one that is up is passed over, then stops', nextUp(sh, {}, '2026-12-25', 9).reel === 'a' && nextUp(sh, { a: {} }, '2026-12-26', 9).reel === 'b' && !nextUp(sh, { a: {}, b: {} }, '2026-12-27', 9).reel);

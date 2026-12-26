@@ -87,7 +87,7 @@ Channel briefs: web design/archive/rules-web.md, tech design/archive/rules-tech.
 
 ## Post text and tips
 - Post text: one block the owner copies whole, no labels: caption, a blank line, the first 6 keywords joined by " · ", a blank line, the
-  5 hashtags. Keywords and hashtags are chosen for reach (what people search for this kind of reel, most specific first, niche tags only).
+  5 hashtags. How to word them, and the Shorts title: design/post-words.md (25 Dec 2026).
 - Reels end on the reel itself: no brand card, sign-off or call to action in the video (owner, 21 Oct). Captions may invite a save or a send.
 - **Comment question, every channel (client, 17 Dec 2026; owner: each nightly builder writes it, the critic checks it):** every caption carries ONE easy question the viewer can answer in a word, tied to the moment in the reel ("Has a page ever jumped right as you tapped?"), as the line just before the send/save line. Never "DM us", "follow for more" or a claimed viewer ask. The end card may show the same question as quiet on-screen text (no voice line, no brand card): the only exception to the 21 Oct no-call-to-action rule, designed into the end card from the storyboard, never patched on after a draft. Client and brand contact lives in the profile bio and contact button, not in reels.
 - Every @webin20sec reel config carries a "tip" block (title, why, code, demo, source, reel link once posted) with its live demo in
@@ -165,6 +165,7 @@ Real parts (K14, 21 Dec 2026): keyboard, status bar, the fault effect and source
 - Full-size look (ground rules 12): put the hero card beside the colour-study proof page (sample B) at the same size before sending.
 
 ### App verdicts reach the builder by themselves (client, 20 Dec 2026: "I already gave Good on this but it's still not captured. Why are we missing these?")
+**Standing inboxes (26 Dec 2026):** a reel marked Not fit is commented on its channel's pull request (`inbox/web`, `tech`, `c3`, `story`, `toggle`) and on `inbox/app`. The thread that makes the channel's reels subscribes to its channel's one; the Studio app thread to `inbox/app` (Not fit, answered asks, red cards). One thread can listen to a pull request, so when a channel moves to another thread, that thread subscribes on its first day. `node scripts/app-inbox.mjs open <name>` prints the number.
 - A Good tapped at 00:24 IST on the Turns Out Sun 20 draft reached its builder only at 08:20, when the client complained. Polling on a timer stops when the builder's session goes quiet, so it is no longer the way answers arrive.
 - **Every answer the client taps in the app (draft Good / Not yet, look pick, clip answer) is commented, within a minute or two, on the reel's INBOX pull request** (branch `inbox/<reel>`, a draft PR that is never merged). The Worker starts `.github/workflows/app-verdict.yml` on each tap; `scripts/app-inbox.mjs` writes the comment.
 - **Builder rule: when you send a look board, clip or draft (`look-board.yml` cmd=board|clip|draft), its job summary prints `INBOX PR #<n>`. Subscribe to that PR at once with `subscribe_pr_activity`, then end your turn.** The comment wakes you; act on it as the client's own answer (a Good on a finish draft posts that file; a Good on a quick draft starts the finish render; a Not yet carries its note). `cmd=status` stays the way to re-read the full state.

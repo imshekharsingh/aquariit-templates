@@ -28,7 +28,7 @@ Each lands in captions.json with "channel": "c3", "engine": "design", "onGo": tr
 | 10 | showreel-c3-line-spacing | a recipe card on a kitchen counter | This recipe is a wall of text. | This recipe is a wall of text. The lines are too tight. Turns out, lines need air. Fix one: more space between lines. Fix two: space between steps. Fix three: number each step. Easy to cook from. | cramped lines; leading opens line by line; steps separate; numbers pop in | Butterick "Line spacing" (practicaltypography.com/line-spacing.html); Butterick "Space between paragraphs" (practicaltypography.com/space-between-paragraphs.html) |
 
 Captions follow the café reel: line 1 = the claim, then the three fixes as a numbered list with one reason each, "Save this for your next
-<thing>." and one question; 6 keywords, 5 hashtags (#designtips #graphicdesign #typography + 2 topic tags); the 2 sources (Copy as comment).
+<thing>." and one question; 6 keywords, 5 hashtags (wording: design/post-words.md, 25 Dec 2026, wins over this line); the 2 sources (Copy as comment).
 Check every source page on the build day (WebFetch) and drop any claim it does not support.
 
 Order: 1, 5, 6, 3, 7, 4, 10, 2, 8, 9 (strongest visual flaw first). Max 2 renders each; a reel that fails twice is reported, not re-rendered.

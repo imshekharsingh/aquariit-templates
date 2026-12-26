@@ -11,7 +11,7 @@ def reset(w=1080,h=1920,spp=8):
     c.use_denoising=True; c.denoiser='OPENIMAGEDENOISE'; c.denoising_input_passes='RGB_ALBEDO_NORMAL'
     c.max_bounces=7; c.transmission_bounces=7; c.transparent_max_bounces=8; c.diffuse_bounces=2; c.glossy_bounces=3
     c.sample_clamp_indirect=6; c.blur_glossy=0.6; c.caustics_reflective=False; c.caustics_refractive=False
-    s.render.fps=FPS; s.render.use_persistent_data=True
+    s.render.fps=FPS; s.render.use_persistent_data=False
     s.view_settings.view_transform='AgX'; s.view_settings.look='AgX - Medium High Contrast'
     s.render.image_settings.file_format='PNG'; s.render.image_settings.compression=15
     w=bpy.data.worlds.new('w'); s.world=w; w.use_nodes=True

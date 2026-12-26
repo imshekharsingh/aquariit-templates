@@ -46,33 +46,33 @@
     "match": "turns ?out|itturns",
     "channels": {
       "web": {
-        "on": true,
+        "on": true, "id": "UC5U8633TtQMlLqXNyIpEi0w", "name": "One-line web fixes",
         "playlist": "webin20sec",
         "why": "connected 23 Dec 23:42 IST (web main + web trials share this one)."
       },
       "tech": {
-        "on": true,
+        "on": true, "id": "UCnwb4Ysapp872-O_2eb8b5A", "name": "Tech in 20 Sec",
         "playlist": "techin20sec",
         "why": "connected 23 Dec 23:42 IST."
       },
       "c3": {
-        "on": true,
+        "on": true, "id": "UCxSqhv7RA5HgpNE9MGta8fw", "name": "Turns Out",
         "playlist": "Turns Out",
         "why": "connected 23 Dec 22:16 IST; the unlisted test upload kept its setting (no private lock)."
       },
       "story": {
-        "on": true,
+        "on": true, "id": "UCVHzkgUD8WMlF7_omwnw7-w", "name": "One Last Thing",
         "playlist": "One Last Thing",
         "why": "connected; the check 24 Dec 00:15 IST named the channel One Last Thing and its public playlist."
       },
       "toggle": {
         "on": true,
-        "id": "UCY9kAGeCvNWaqBQWkYrlAGg",
+        "id": "UCY9kAGeCvNWaqBQWkYrlAGg", "name": "re.toggle",
         "playlist": "re.toggle",
-        "why": "fifth channel (client 24 Dec 18:11 IST). On from 24 Dec: connected 18:46 IST. id = only this YouTube channel can be connected here."
+        "why": "fifth channel (client 24 Dec 18:11 IST). On from 24 Dec: connected 18:46 IST."
       }
     },
-    "why": "Every reel from 23 Dec also goes to its channel's Shorts channel (client 23 Dec 20:36 IST); his approval in the app covers both. Connect: /yt/connect?ch=<web|tech|c3|story|toggle> in the signed-in app. Uploads: .github/workflows/yt-publish.yml (mode test = one unlisted upload that reads back whether Google locks it to private; mode post = public Short). Words: templates/studio/shorts.json. Owner: thread \"Upload every reel to Shorts\"."
+    "why": "Every reel from 23 Dec also goes to its channel's Shorts channel (client 23 Dec 20:36 IST); his approval in the app covers both. id = only that YouTube channel can be connected there; name = what Google's own list calls it (change it when the channel is renamed). Connect: /yt/connect?ch=<web|tech|c3|story|toggle> in the signed-in app. Uploads: .github/workflows/yt-publish.yml (mode test = one unlisted upload that reads back whether Google locks it to private; mode post = public Short). Words: templates/studio/shorts.json. Owner: thread \"Upload every reel to Shorts\"."
   },
   "again": [
     {

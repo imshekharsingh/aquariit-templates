@@ -207,7 +207,8 @@ async function perfDb(env) {
     env.DB.prepare(READS_SQL),
   ]).then(() => env.DB.prepare('ALTER TABLE ig_media ADD COLUMN username TEXT').run().catch(() => {}))   // already there after the first run
     // 25 Dec 2026: the database may read 5 million rows a day, and a scan counts every row it passes. Test: scripts/qa/perf-reads-test.mjs
-    .then(() => env.DB.batch([env.DB.prepare('CREATE INDEX IF NOT EXISTS ig_media_user ON ig_media (username, posted_at)'), env.DB.prepare('CREATE INDEX IF NOT EXISTS ig_audience_user ON ig_audience (username, day)')]));
+    .then(() => env.DB.batch([env.DB.prepare('CREATE INDEX IF NOT EXISTS ig_media_user ON ig_media (username, posted_at)'), env.DB.prepare('CREATE INDEX IF NOT EXISTS ig_audience_user ON ig_audience (username, day)'),
+      env.DB.prepare('CREATE INDEX IF NOT EXISTS ig_media_posted ON ig_media (posted_at)'), env.DB.prepare('CREATE INDEX IF NOT EXISTS ig_accounts_user ON ig_accounts (username, day)')]));
     perfReady = true; }
   return env.DB;
 }
@@ -219,6 +220,8 @@ export const SKIP_SQL = `SELECT m.ig_id, COALESCE((SELECT CASE WHEN extra LIKE '
   (SELECT CASE WHEN extra LIKE '%reels_skip_rate%' THEN extra END FROM ig_media_runs WHERE ig_id = m.ig_id ORDER BY at DESC LIMIT 1 OFFSET 1)) AS extra FROM ig_media m WHERE m.username = ?1`;
 // CROSS JOIN keeps the order: this account's posts first, then each post's own rows by key
 export const RUNS_SQL = 'SELECT r.ig_id, r.at, r.reach, r.views, r.saves, r.shares, r.watch_avg_ms, r.follows, r.profile_visits, r.extra FROM ig_media m CROSS JOIN ig_media_runs r ON r.ig_id = m.ig_id AND r.at >= ?2 WHERE m.username = ?1 ORDER BY r.at';
+// every account's name, one index step each (a plain DISTINCT reads every row of every day)
+export const NAMES_SQL = 'WITH RECURSIVE n(username) AS (SELECT MIN(username) FROM ig_accounts UNION ALL SELECT (SELECT MIN(a.username) FROM ig_accounts a WHERE a.username > n.username) FROM n WHERE n.username IS NOT NULL) SELECT username FROM n WHERE username IS NOT NULL';
 export const DAILY_SQL = 'SELECT x.ig_id, x.day, x.reach FROM ig_media m CROSS JOIN ig_metrics x ON x.ig_id = m.ig_id AND x.day >= ?2 WHERE m.username = ?1 ORDER BY x.day';
 async function perfApi(request, env, p, url) {
   let db;
@@ -265,7 +268,7 @@ async function perfApi(request, env, p, url) {
     const who = nStr(url.searchParams.get('account'), 60);
     const acc = who ? await db.prepare('SELECT day, username, followers, follows, media_count FROM ig_accounts WHERE username = ?2 ORDER BY day DESC LIMIT ?1').bind(days, who).all()
       : await db.prepare('SELECT day, username, followers, follows, media_count FROM ig_account ORDER BY day DESC LIMIT ?1').bind(days).all();
-    const names = await db.prepare('SELECT DISTINCT username FROM ig_accounts').all();
+    const names = await db.prepare(NAMES_SQL).all();
     const media = await db.prepare(`SELECT m.ig_id, m.username, m.template_id, m.permalink, m.posted_at, m.caption, m.kind, m.duration_s, x.day AS metrics_day,
       x.views, x.reach, x.likes, x.comments, x.saves, x.shares, x.watch_avg_ms, x.watch_total_ms
       FROM ig_media m LEFT JOIN ig_metrics x ON x.ig_id = m.ig_id AND x.day = (SELECT MAX(day) FROM ig_metrics WHERE ig_id = m.ig_id)
@@ -343,7 +346,7 @@ const lines = (v, n, len) => (Array.isArray(v) ? v.filter((x) => typeof x === 's
 function cleanCard(b) {
   if (!b || typeof b !== 'object' || !DAY_RE.test(b.day || '')) return null;
   const kind = ['audit', 'spare', 'note'].includes(b.kind) ? b.kind : 'audit', channels = {};
-  for (const k of CHANNELS) { const l = lines(b.channels && b.channels[k], 12, 300); if (l.length) channels[k] = l; }
+  for (const k of YT_CHANNELS) { const l = lines(b.channels && b.channels[k], 12, 300); if (l.length) channels[k] = l; }
   const card = { kind, day: b.day, title: nStr(b.title, 120) || (kind === 'spare' ? 'Spare-usage night' : 'Daily audit'), points: lines(b.points, 12, 300), channels };
   return card.points.length || Object.keys(channels).length ? card : null;
 }
@@ -1187,9 +1190,10 @@ export async function listApprovals(env, caps = null) {
 }
 export function reviewWake(env, reel, text, fetchFn = fetch) {
   const token = wakeToken(env); if (!token) return null;
-  return fetchFn(`https://api.github.com/repos/${POST_REPO}/actions/workflows/app-verdict.yml/dispatches`, { method: 'POST',
+  const once = () => fetchFn(`https://api.github.com/repos/${POST_REPO}/actions/workflows/app-verdict.yml/dispatches`, { method: 'POST',
     headers: { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json', 'User-Agent': 'studio-app', 'X-GitHub-Api-Version': '2022-11-28', 'Content-Type': 'application/json' },
     body: JSON.stringify({ ref: 'main', inputs: { cmd: 'verdict', reel, text: text.slice(0, 900) } }) }).then((r) => r.status, () => 0);
+  return once().then((s) => (s >= 200 && s < 300 ? s : once()));   // a refused start is tried once more (26 Dec 2026)
 }
 // first-time approvals per channel: a reel counts once, by its FIRST decision (approved first = first time)
 export function reviewStats(log, chOf) {
@@ -1293,16 +1297,18 @@ export function outItems({ posts = [], trials = [], ticks = [], media = {}, shor
   const last = (x) => Math.max(Date.parse(x.ig.at) || 0, x.yt && x.yt.st === 'up' ? Date.parse(x.yt.at) || 0 : 0);
   return out.sort((a, b) => last(b) - last(a));
 }
-let outReady = false;
+let outReady = false, outIndexed = false;
 async function outApi(request, env) {
   if (!(await isPrimary(request, env))) return request.method === 'GET' ? jres({ items: [] }) : jres({ error: 'forbidden' }, 403);
   if (!env.DB) return jres({ error: 'no-db' }, 501);
   try {
     if (!outReady) { await env.DB.exec('CREATE TABLE IF NOT EXISTS out_seen (key TEXT PRIMARY KEY, at TEXT NOT NULL)'); outReady = true; }
     await postDbOf(env); await trialDb(env); await ytDb(env); await notifyDb(env);
+    // the open app asks this every minute: only the last 3 days' rows may be read. Never a reason to fail, and nothing the uploader waits for.
+    if (!outIndexed) { await env.DB.batch([env.DB.prepare('CREATE INDEX IF NOT EXISTS reel_uploaded_at ON reel_uploaded (at)'), env.DB.prepare('CREATE INDEX IF NOT EXISTS notif_log_at ON notif_log (at)')]).catch(() => {}); await perfDb(env).catch(() => {}); outIndexed = true; }
     const all = async (q, ...a) => ((await env.DB.prepare(q).bind(...a).all()).results || []), old = new Date(Date.now() - 3 * DAY_MS).toISOString(), opt = (p) => p.catch((e) => { if (/no such table/i.test(String(e && e.message))) return []; throw e; });
     const [posts, trials, ticks, md, sh, once, al, seen, conn, caps] = await Promise.all([all('SELECT * FROM ig_publish WHERE at > ?1', old), all('SELECT * FROM ig_trial WHERE at > ?1', old), opt(all('SELECT id, at FROM reel_uploaded WHERE at > ?1', old)),
-      opt(all('SELECT template_id, permalink FROM ig_media WHERE posted_at > ?1 AND template_id IS NOT NULL', old)), opt(all('SELECT * FROM shorts_post')), opt(all('SELECT channel, reel, state, url, at FROM yt_once')), opt(all("SELECT key FROM notif_log WHERE key LIKE 'short-guard:%' AND at > ?1", old)),
+      opt(all('SELECT template_id, permalink FROM ig_media WHERE posted_at > ?1 AND template_id IS NOT NULL ORDER BY +rowid', old)), opt(all('SELECT * FROM shorts_post')), opt(all('SELECT channel, reel, state, url, at FROM yt_once')), opt(all("SELECT key FROM notif_log WHERE key LIKE 'short-guard:%' AND at > ?1", old)),
       all('SELECT key FROM out_seen'), all('SELECT ch, channel_id FROM yt_conn'), captionsOf(env)]);
     const items = outItems({ posts, trials, ticks, media: Object.fromEntries(md.map((r) => [r.template_id, r.permalink])), shorts: Object.fromEntries(sh.map((r) => [r.key, r])), once, alerts: al.map((r) => r.key), seen: seen.map((r) => r.key),
       conn: Object.fromEntries(conn.map((r) => [r.ch, r.channel_id])), ytOn: Object.fromEntries(Object.entries((AUTO_CONFIG.youtube && AUTO_CONFIG.youtube.channels) || {}).map(([k, v]) => [k, !!v.on])), chOf: (n) => chOfReel(n, caps[n] || {}) });
@@ -1349,13 +1355,17 @@ async function shortsClaim(request, env) {
     return jres({ ok: got.meta.changes === 1, row: await row() });
   } catch { return jres({ error: 'unavailable' }, 503); }
 }
+// About 600 KB, and one timer run asked for it four times, most of that run's processor time (26 Dec 2026). So the read list is kept and shared (callers must not
+// change it), and used again only while the file's own mark (ETag) is the same: a changed caption cancels an approval at once, whatever the Worker still remembers.
+const capsKept = new WeakMap();
 async function captionsOf(env) {
-  const r = await env.ASSETS.fetch(new Request('https://assets.local/showreels/captions.json'));
-  return r.ok ? r.json() : {};
+  const r = await env.ASSETS.fetch(new Request('https://assets.local/showreels/captions.json')); if (!r.ok) return {};
+  const tag = r.headers.get('etag'), had = tag && capsKept.get(env.ASSETS); if (had && had.tag === tag) { if (r.body) await r.body.cancel(); return had.caps; }
+  const caps = await r.json(); if (tag) capsKept.set(env.ASSETS, { tag, caps }); return caps;
 }
 // reels not marked uploaded, due between `from` and `to` (ms), oldest first; sample (6 Nov 2026, temporary): "sample": true entries are never due
-async function dueReels(env, db, from, to) {
-  const caps = await captionsOf(env), up = new Set((await upRows(db)).map((r) => r.id));
+async function dueReels(env, db, from, to) { const now = (from + to) / 2;
+  const caps = await captionsOf(env), up = new Set((await upRows(db, caps, now)).map((r) => r.id));
   return Object.entries(caps).filter(([n, m]) => m && !m.hidden && !m.sample && /^\d{4}-\d{2}-\d{2}$/.test(m.postOn || '') && !up.has(n))
     .map(([n, m]) => ({ name: n, m, due: Date.parse(`${m.postOn}T${postSlot(n, m)}:00+05:30`) }))
     .filter((x) => x.due >= from && x.due <= to).sort((a, b) => a.due - b.due);
@@ -1422,9 +1432,9 @@ async function digestPayload(env, db, caps, day, ready) {
 async function notifyTick(env, now = Date.now()) {
   const db = await notifyDb(env);
   if (!db) return { sent: 0 };
-  const caps = await captionsOf(env), up = new Set((await upRows(db)).map((r) => r.id));
+  const caps = await captionsOf(env), up = new Set((await upRows(db, caps, now)).map((r) => r.id));
   const day = istParts(now).day, tests = SLOT_CONFIG.tests || {}, upAt = {};
-  for (const r of await upRows(db)) upAt[r.id] = Date.parse(r.at);
+  for (const r of await upRows(db, caps, now)) upAt[r.id] = Date.parse(r.at);
   const owned = await autoOwned(env, db, caps);   // the studio posts these itself (design/auto-post.json): no "post now" reminders for them
   const base = Object.entries(caps).filter(([n, m]) => m && !m.hidden && !m.sample && m.postOn === day && !owned.has(n))
     .map(([n, m]) => ({ name: n, m, ch: chOfReel(n, m), day: m.postOn, due: Date.parse(`${m.postOn}T${postSlot(n, m)}:00+05:30`), posted: up.has(n), postedAt: upAt[n] || null }));
@@ -1499,7 +1509,7 @@ async function ytToken(env, ch) {
   return t && t.access_token && String(t.scope || '').includes('youtube.force-ssl') ? { token: t.access_token, account: row.channel_id } : null;   // a channel connected before 24 Dec has no comments permission yet
 }
 function commentsOf(env) {
-  return comments(env, { channels: YT_CHANNELS, read: readComments,
+  return comments(env, { channels: YT_CHANNELS, read: readComments, wake: () => refWake(env, 0, null, null, fetch, 8000, 'COMMENTS draft'),   // no comment, no name, no number of the post: the repo is public
     key: async (site, ch) => {
       if (site === 'yt') return ytToken(env, ch);
       await perfDb(env); const slot = WATCH_SLOT[ch], t = slot === 1 ? await env.DB.prepare('SELECT token FROM ig_token WHERE id = 1').first() : await env.DB.prepare('SELECT token FROM ig_tokens WHERE slot = ?1').bind(slot).first();
@@ -1569,7 +1579,7 @@ async function postWatch(env, now = Date.now()) {
   const db = await postDb(env);
   if (!db) return { checked: false, why: 'no db' };
   const day = istParts(now).day, caps = await captionsOf(env);
-  const up = new Set((await upRows(db)).map((r) => r.id));
+  const up = new Set((await upRows(db, caps, now)).map((r) => r.id));
   const tq = ((TRIAL_PLAN && TRIAL_PLAN.queue) || []).find((q) => q && q.day === day && q.reel && q.first_line);
   const rq = ((TRIAL_PLAN && TRIAL_PLAN.reposts) || []).find((q) => q && q.day === day && q.reel && q.first_line);   // the second trial (<day>-r): a winner repost, or from 24 Dec a new reel in the previous style
   // a NEW reel made for today's trial (kind experiment, client 20 Dec 2026) is watched once, as the trial: its post marks the trial day and the reel
@@ -1746,7 +1756,8 @@ async function autoState(env, db, names, approvals = []) {
   const tries = {}; for (const r of await all('SELECT reel, n FROM auto_try')) tries[r.reel] = r.n;   // a trial's tries are kept under its key (trial:<day>)
   const trials = {}; for (const r of await all('SELECT * FROM ig_trial')) trials[r.day] = r;
   const video = {}; for (const n of names) video[n] = !!(env.REELS && (await env.REELS.head('v/' + n + '.mp4')));
-  return { uploaded: new Set((await all('SELECT id FROM reel_uploaded')).map((r) => r.id)), holds: new Set((await all('SELECT reel FROM auto_hold')).map((r) => r.reel)),
+  // read fresh every time, but only these reels' own marks (25 Dec 2026): the whole list was read three times every 2 minutes
+  return { uploaded: new Set((await marksOf(db, names)).map((r) => r.id)), holds: new Set((await all('SELECT reel FROM auto_hold')).map((r) => r.reel)),
     off: new Set((await all('SELECT ch FROM auto_switch WHERE off = 1')).map((r) => r.ch)), rows, tries, video, approvals, trials };
 }
 // reels the studio will post itself: the app shows them as "the studio posts this" and the post-now reminders leave them out
@@ -1903,17 +1914,19 @@ const ytPage = (title, line) => html(`<!doctype html><html lang="en"><head><meta
 const escHtml = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const YT_NAME = { web: 'web (@webin20sec)', tech: 'Tech (@techin20sec)', c3: 'Turns Out', story: 'storytelling', toggle: 're.toggle' };
 export const ytChannelOk = (ch, match) => !!ch && new RegExp(match || 'turns ?out|itturns', 'i').test(`${ch.title || ''} ${ch.customUrl || ''}`);
+// the channel as Google's own list names it: he picks from that list, and it also holds old channels that are not ours (26 Dec 2026)
+const ytListed = (k) => { const c = ((AUTO_CONFIG.youtube || {}).channels || {})[k] || {}; return c.name ? `the channel called "${c.name}"` : `the ${YT_NAME[k]} channel`; };
 // may this YouTube channel be connected as studio channel `want`? others = { ch: channel_id } of the other connected studio channels;
 // ids = { ch: channel id } where design/auto-post.json youtube.channels.<ch>.id names the exact channel: only that one fits, and it fits nowhere else
 export function ytPickOk(want, ch, others = {}, match, ids = {}) {
   if (!ch || !ytCh(want)) return { ok: false, why: 'no channel' };
   const dup = Object.entries(others).find(([k, id]) => k !== want && id && id === ch.id);
-  if (dup) return { ok: false, why: `"${ch.title}" is already connected as the ${YT_NAME[dup[0]]} Shorts channel. Open the link again and pick the ${YT_NAME[want]} channel.` };
+  if (dup) return { ok: false, why: `"${ch.title}" is already connected as the ${YT_NAME[dup[0]]} Shorts channel. Open the link again and pick ${ytListed(want)}.` };
   const owner = Object.keys(ids).find((k) => ids[k] === ch.id);
-  if ((ids[want] && ids[want] !== ch.id) || (owner && owner !== want)) return { ok: false, why: `You picked "${ch.title}"${owner ? `, which is ${YT_NAME[owner]}` : ''}. Open the link again and pick the ${YT_NAME[want]} channel.` };
+  if ((ids[want] && ids[want] !== ch.id) || (owner && owner !== want)) return { ok: false, why: `You picked "${ch.title}"${owner ? `, which is ${YT_NAME[owner]}` : ''}. Open the link again and pick ${ytListed(want)}.` };
   const isC3 = ytChannelOk(ch, match);
-  if (want === 'c3' && !isC3) return { ok: false, why: `You picked "${ch.title}". Open the link again and pick the Turns Out channel.` };
-  if (want !== 'c3' && isC3) return { ok: false, why: `You picked "${ch.title}", which is Turns Out. Open the link again and pick the ${YT_NAME[want]} channel.` };
+  if (want === 'c3' && !isC3) return { ok: false, why: `You picked "${ch.title}". Open the link again and pick ${ytListed(want)}.` };
+  if (want !== 'c3' && isC3) return { ok: false, why: `You picked "${ch.title}", which is Turns Out. Open the link again and pick ${ytListed(want)}.` };
   return { ok: true };
 }
 async function ytConnect(request, env, p, url) {
@@ -1946,7 +1959,7 @@ async function ytConnect(request, env, p, url) {
   if (!ytAllGranted(granted)) return ytPage('Not connected', 'Not every box was ticked. Nothing was changed: uploads carry on as before. Open the link again and tick every box.');
   let ch = null;
   try { const r = await fetch('https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true', { headers: { Authorization: 'Bearer ' + tok.access_token } }); const j = await r.json(); ch = j.items && j.items[0] ? { id: j.items[0].id, title: j.items[0].snippet.title, customUrl: j.items[0].snippet.customUrl || '' } : null; } catch { /* below */ }
-  if (!ch) return ytPage('Not connected', `That Google sign-in has no YouTube channel. Open the link again and pick the ${YT_NAME[want]} channel.`);
+  if (!ch) return ytPage('Not connected', `That Google sign-in has no YouTube channel. Open the link again and pick ${ytListed(want)}.`);
   const others = {}; for (const r of ((await db.prepare('SELECT ch, channel_id FROM yt_conn').all()).results || [])) others[r.ch] = r.channel_id;
   const ycfg = AUTO_CONFIG.youtube || {}, ids = Object.fromEntries(Object.entries(ycfg.channels || {}).filter(([, c]) => c.id).map(([k, c]) => [k, c.id]));
   const ok = ytPickOk(want, ch, others, ycfg.match, ids);
@@ -2038,10 +2051,18 @@ async function testPayload(env, db) {
 const ID_RE = /^(\d{4}-\d{2}-\d{2}(-\d{4})?|showreel-[a-z0-9-]{1,60})$/;   // old template dates and showreels (the import is also how a Claude run marks reels the owner says are posted)
 const jsonHeaders = { 'Content-Type': 'application/json', ...noStore };
 const jres = (obj, status = 200) => new Response(JSON.stringify(obj), { status, headers: jsonHeaders });
+// the posted marks of these reels only, looked up by key (90 at a time: D1 takes 100 values a question). A read fault throws.
+async function marksOf(db, ids) { const all = [...new Set(ids)], out = [];
+  for (let i = 0; i < all.length; i += 90) { const l = all.slice(i, i + 90);
+    const r = await db.prepare(`SELECT id, at FROM reel_uploaded WHERE id IN (${l.map((_, k) => '?' + (k + 1)).join(',')})`).bind(...l).all();
+    if (!r || !Array.isArray(r.results)) throw new Error('no posted marks'); out.push(...r.results); }
+  return out; }
 // the posted marks for the timer's reminders and post watch: one read serves a whole tick (it was read 5 times every 2 minutes). The uploader's own guards read fresh.
 let upSeen = { at: 0, rows: [], tick: 0 }, tickNo = 0;
-async function upRows(db) { const now = Date.now(); if (tickNo && upSeen.tick === tickNo && now - upSeen.at < 45e3) return upSeen.rows;
-  try { const rows = (await db.prepare('SELECT id, at FROM reel_uploaded').all()).results || []; upSeen = { at: now, rows, tick: tickNo }; return rows; } catch { return []; } }
+async function upRows(db, caps, now) { const t = Date.now(); if (tickNo && upSeen.tick === tickNo && t - upSeen.at < 45e3) return upSeen.rows;
+  // only reels planned within 5 days either side: the reminders and the watch never look further
+  const near = (x) => Math.abs(Date.parse(x + 'T00:00:00Z') - now) < 5 * DAY_MS, ids = Object.entries(caps || {}).filter(([, m]) => m && near(m.postOn || '')).map(([n]) => n);
+  try { const rows = await marksOf(db, ids); upSeen = { at: t, rows, tick: tickNo }; return rows; } catch { return []; } }
 let tableReady = false;
 async function uploadedDb(env) {
   if (!env.DB) return null;

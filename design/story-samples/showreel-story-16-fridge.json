@@ -1,0 +1,55 @@
+{
+ "name": "showreel-story-16-fridge",
+ "seek": "design/story-samples/showreel-story-16-fridge.html",
+ "dur": 30.4,
+ "fps": 30,
+ "grain": 0,
+ "vignette": false,
+ "cover": 4.8,
+ "voice": null,
+ "caption": "Somebody keeps eating Sam's lunch.\nAnd leaving reviews.\n\nSend this to the person who eats yours.",
+ "keywords": [
+  "animated short",
+  "office humour",
+  "office fridge",
+  "lunch thief",
+  "sticky notes",
+  "work friends"
+ ],
+ "hashtags": [
+  "#shortstory",
+  "#officelife",
+  "#funny",
+  "#lunch",
+  "#animation"
+ ],
+ "sources": [
+  {
+   "url": "local",
+   "note": "Original fiction: no real people, places or facts."
+  }
+ ],
+ "max_len": 45,
+ "qa": {
+  "edges_ok": [
+   {
+    "from": 0,
+    "to": 30.4,
+    "sides": [
+     "left",
+     "right",
+     "top",
+     "bottom"
+    ],
+    "why": "the inside of a fridge and its door fill the whole frame"
+   }
+  ],
+  "textclear_ok": [
+   [
+    0,
+    30.4,
+    "all words sit on their own paper notes or on the plain fridge wall; looked at frame by frame at phone size"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,5 @@
+const {chromium}=require('playwright');const fs=require('fs');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1100,height:640}});const F=w=>fs.readFileSync(`/tmp/w/node_modules/@fontsource/inter/files/inter-latin-${w}-normal.woff2`).toString('base64');
+const st=`<style>${[400,500].map(w=>`@font-face{font-family:I;font-weight:${w};src:url(data:font/woff2;base64,${F(w)})}`).join('')}body{margin:0;background:#000;color:#fff;font-family:I}div{position:absolute;text-align:center}</style>`;
+let h='';[...'0123456789:'].forEach((c,i)=>h+=`<div style="left:${i*100}px;top:0;width:100px;height:150px;line-height:150px;font-size:124px;font-weight:500;font-feature-settings:'tnum'">${c}</div>`);
+['Dawn','Morning','Noon','Afternoon','Dusk','Night'].forEach((c,i)=>h+=`<div style="left:0;top:${150+i*60}px;width:400px;height:60px;line-height:60px;font-size:38px;font-weight:500;letter-spacing:-.3px">${c}</div>`);
+await p.setContent(st+h);await p.evaluate(()=>document.fonts.ready);await p.screenshot({path:'tx.png'});await b.close()})()

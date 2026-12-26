@@ -1,0 +1,55 @@
+{
+ "name": "showreel-story-15-gate",
+ "seek": "design/story-samples/showreel-story-15-gate.html",
+ "dur": 33.3,
+ "fps": 30,
+ "grain": 0,
+ "vignette": false,
+ "cover": 16.9,
+ "voice": null,
+ "caption": "Some gates need two.\nSo they kept their friend's place.\n\nSend this to the friend you used to play with.",
+ "keywords": [
+  "animated short",
+  "pixel art",
+  "old friends",
+  "online friends",
+  "gaming friends",
+  "waiting for a friend"
+ ],
+ "hashtags": [
+  "#shortstory",
+  "#friends",
+  "#pixelart",
+  "#gaming",
+  "#storytelling"
+ ],
+ "sources": [
+  {
+   "url": "local",
+   "note": "Original fiction: no real people, places or facts."
+  }
+ ],
+ "max_len": 45,
+ "qa": {
+  "edges_ok": [
+   {
+    "from": 0,
+    "to": 33.3,
+    "sides": [
+     "left",
+     "right",
+     "top",
+     "bottom"
+    ],
+    "why": "a drawn world that runs past the frame on both sides; the camera moves along it"
+   }
+  ],
+  "textclear_ok": [
+   [
+    0,
+    33.3,
+    "all words sit on plain sky or their own dark plate; looked at frame by frame at phone size"
+   ]
+  ]
+ }
+}

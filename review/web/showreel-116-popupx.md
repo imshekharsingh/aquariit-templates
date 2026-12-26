@@ -1,8 +1,8 @@
 # Review: showreel-116-popupx (web new-look trial, postOn 2027-01-04 postAt 13:00 IST)
 
 IDEA: A popup is taller than the phone, so its X hangs above the top. Fix: max-height: 80dvh; overflow: auto.
-STEP: (final render still to come) Built in Blender in the paper look (scripts/blender/README.md, "Paper look"; the client's bar: the menu sample of 24 Dec). Final render (379 frames, 24 fps, 15.8 s), then Blender finish (popupx.captions.json, snd_popupx.py, voice_run 51568604042).
-NEXT: the coordinator looks at the finished file, then the client approves it in the app. To change a sound, edit snd_popupx.py and run Blender finish again; the picture is kept.
+STEP: FINAL STORED (render run 51872372505, finish run 51878983040: 379 frames, 1080x1920, -13.9 LUFS, peak -2.3 dB). The stored film was looked at on frames by the builder and the coordinator; nobody has listened to it. Built in Blender in the paper look (scripts/blender/README.md, "Paper look"; the client's bar: the menu sample of 24 Dec). Final render (379 frames, 24 fps, 15.8 s), then Blender finish (popupx.captions.json, snd_popupx.py, voice_run 51568604042).
+NEXT: the client approves it in the app. To change a sound, edit snd_popupx.py and run Blender finish again; the picture is kept.
 FILES: scripts/blender/popupx.py, paper.py, ui-popupx.html, snd_popupx.py, snd_paper.py, popupx.captions.json, popupx.reel.json (voice text), cover_paper.py.
 TRIED AND REJECTED: a flat view of the whole page from the start (calm but dull); props crossing the page; captions over the moving part; synth sounds.
 ## CLIENT

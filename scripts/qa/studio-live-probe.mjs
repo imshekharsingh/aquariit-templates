@@ -43,7 +43,7 @@ for (const x of tq) { const row = (T.rows || []).find((r) => r.day === x.key), n
 for (const [n, m] of Object.entries(C)) { if (!m || m.postOn !== today || m.sample || trialNames.has(n)) continue; const k = chOf(n); if (!order.includes(k)) continue;
   const posted = !!ticks[n]; if (m.hidden && !posted && !m.heldNote) continue;
   const st = posted ? 'posted' : m.hidden ? 'remake' : hasVid(n) ? 'ready' : 'coming';
-  want.push({ n, kind: 'main', ch: k, at: m.postAt || cfg.defaultAt || '20:00', st, title: st === 'remake' ? m.heldNote : firstLine(m.caption) }); }
+  want.push({ n, kind: 'main', ch: k, at: m.postAt || cfg.defaultAt || '20:00', st, title: st === 'remake' ? m.heldNote : m.title || firstLine(m.caption) }); }   // a reel's own title wins, as in the app (titleOf)
 // a slot being remade shows only while the channel's slots for the day are not already filled by a real reel (perDay; the shortest note first)
 { const per = Object.fromEntries(chans.map((c) => [c.key, c.perDay || 1])), mains = want.filter((w) => w.kind === 'main'), keep = new Set();
   for (const k of new Set(mains.map((w) => w.ch))) { const l = mains.filter((w) => w.ch === k), real = l.filter((w) => w.st !== 'remake'), rm = l.filter((w) => w.st === 'remake').sort((x, y) => x.title.length - y.title.length);

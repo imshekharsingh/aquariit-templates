@@ -6,6 +6,7 @@ import { mkdirSync } from 'node:fs';
 const B = process.env.BASE || 'https://templates.aquariit.com', U = process.env.BASIC_AUTH_USER, P = process.env.BASIC_AUTH_PASS;
 if (!U || !P) { console.log('STUDIO SHOTS: no sign-in secrets'); process.exit(1); }
 mkdirSync('probe-studio', { recursive: true });
+const TIMES = +process.env.TIMES || 0;   // set (3) = also time the opening, the home page switch, a notification link and the classic app: seven openings instead of two
 const b = await chromium.launch(), ctx = await b.newContext({ ...devices['iPhone 13'], deviceScaleFactor: 2 }), page = await ctx.newPage(), errs = [];
 page.on('pageerror', (e) => errs.push(e.message));
 page.on('response', (r) => { if (r.status() >= 400 && new URL(r.url()).origin === B) errs.push(r.status() + ' ' + new URL(r.url()).pathname); });
@@ -14,13 +15,14 @@ await page.fill('input[name=username]', U); await page.fill('input[name=password
 await Promise.all([page.waitForNavigation(), page.click('button[type=submit], input[type=submit]')]);
 if (!/\/studio\//.test(page.url())) await page.goto(B + '/studio/');
 await page.waitForTimeout(9000);
-// how long Today takes to show fresh data (client 24 Dec 2026: "optimal enough to show anything that's latest"): opened, and come back to; medians of 3
+// how long Today takes to show fresh data (client 24 Dec 2026: "optimal enough to show anything that's latest"): opened, and come back to; medians of 3.
+// Only with TIMES=3 (25 Dec 2026: every opening of the live app reads about 4,000 database rows, and this script opened it seven times). The rest uses two: phone and Mac.
 { const med = (l) => l.sort((a, c) => a - c)[l.length >> 1], open = [], back = [], calls = {};
   const isFresh = () => { const w = window.__studio, S = w && w.S; return !!(S && S.caps && S.trial && S.reviewSeen && !S.reviewErr && document.querySelector('.lane')); };
-  for (let k = 0; k < 3; k++) { await page.goto('about:blank'); await page.goto(B + '/studio/', { waitUntil: 'commit' }); await page.waitForFunction(isFresh, null, { polling: 20, timeout: 30000 }); open.push(await page.evaluate(() => Math.round(performance.now()))); await page.waitForTimeout(4000);
+  for (let k = 0; k < TIMES; k++) { await page.goto('about:blank'); await page.goto(B + '/studio/', { waitUntil: 'commit' }); await page.waitForFunction(isFresh, null, { polling: 20, timeout: 30000 }); open.push(await page.evaluate(() => Math.round(performance.now()))); await page.waitForTimeout(4000);
     (await page.evaluate(() => performance.getEntriesByType('resource').filter((r) => /\/api\/|captions\.json|studio\.json/.test(r.name)).map((r) => [new URL(r.name).pathname, Math.round(r.duration), Math.round(r.transferSize / 1024)]))).forEach(([p, d, kb]) => { (calls[p] = calls[p] || { d: [], kb }).d.push(d); });
     back.push(await page.evaluate(async () => { const S = window.__studio.S, old = S.review, t = performance.now(); document.dispatchEvent(new Event('visibilitychange')); while (S.review === old && performance.now() - t < 20000) await new Promise((r) => setTimeout(r, 10)); await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))); return Math.round(performance.now() - t); })); await page.waitForTimeout(3000); }
-  console.log(`FRESH opened ${med(open)} ms, come back to ${med(back)} ms`); console.log('FRESH reads: ' + Object.entries(calls).map(([p, c]) => `${p} ${med(c.d)} ms ${c.kb} KB`).join(' | ')); }
+  if (TIMES) console.log(`FRESH opened ${med(open)} ms, come back to ${med(back)} ms`); if (TIMES) console.log('FRESH reads: ' + Object.entries(calls).map(([p, c]) => `${p} ${med(c.d)} ms ${c.kb} KB`).join(' | ')); }
 const txt = async (sel) => page.$$eval(sel, (l) => l.map((x) => x.textContent.replace(/\s+/g, ' ').trim().slice(0, 140)));
 for (const s of ['today', 'lab', 'calendar', 'library', 'growth']) {
   await page.click(`.tab[data-s=${s}]`); await page.waitForTimeout(2500);
@@ -55,13 +57,16 @@ if (openName) {
 }
 const post = await page.$('.lane .lane-go');
 if (post) { await post.click(); await page.waitForTimeout(1500); await page.screenshot({ path: 'probe-studio/post-sheet.png' }); console.log('SHOT post-sheet ' + (await page.screenshot({ type: 'jpeg', quality: 70 })).toString('base64')); console.log('POST SHEET:', (await txt('#sheet .step b, #sheet .save-row b')).join(' | ')); }
-await page.goto(B + '/studio/#library'); await page.waitForTimeout(6000); const t1 = await page.$('.wall button'); if (t1) { await t1.click(); await page.waitForTimeout(1500); console.log('SHOT post-detail ' + (await page.screenshot({ type: 'jpeg', quality: 70 })).toString('base64')); }
-await page.goto(B + '/studio/#growth'); await page.waitForTimeout(6000); const g1 = await page.$('.gcard'); if (g1) { await g1.click(); await page.waitForTimeout(1500); console.log('SHOT growth-detail ' + (await page.screenshot({ type: 'jpeg', quality: 70 })).toString('base64')); }
+const tab = async (s) => { await page.click('#sh-x', { timeout: 1500 }).catch(() => {}); await page.waitForTimeout(600); await page.click(`.tab[data-s=${s}]`); await page.waitForTimeout(2500); };   // the same open page: no new reads
+await tab('library'); const t1 = await page.$('.wall button'); if (t1) { await t1.click(); await page.waitForTimeout(1500); console.log('SHOT post-detail ' + (await page.screenshot({ type: 'jpeg', quality: 70 })).toString('base64')); }
+// the comments screen, read only: opens it, taps nothing in it. The log gets a count; the words are only in the locked picture
+await tab('library'); const cc = await page.$('.cm-chip'); if (cc) { await cc.click(); await page.waitForTimeout(3500); console.log('COMMENTS shown:', await page.$$eval('.cm', (l) => l.length)); console.log('SHOT comments ' + (await page.screenshot({ type: 'jpeg', quality: 70, fullPage: true })).toString('base64')); } else console.log('COMMENTS: no button');
+await tab('growth'); const g1 = await page.$('.gcard'); if (g1) { await g1.click(); await page.waitForTimeout(1500); console.log('SHOT growth-detail ' + (await page.screenshot({ type: 'jpeg', quality: 70 })).toString('base64')); }
 try { const sv = await page.evaluate(async () => { const S = window.__studio.S, n = Object.keys(S.reels).find((k) => S.reels[k].video && S.reels[k].cover); if (!n) return 'no reel with video';
   const g = async (u) => { const r = await fetch(u, { credentials: 'same-origin' }); const b = await r.blob(); return r.status + ' ' + b.type + ' ' + Math.round(b.size / 1024) + ' KB'; };
   return n + ' | video ' + await g(S.reels[n].video) + ' | cover ' + await g(S.reels[n].cover); }); console.log('SAVE FILES (what Save video / Save cover fetch):', sv); } catch (e) { console.log('SAVE FILES ERROR', e.message); }
 // the switch (studio.json live: true): / is the new app, also after the service worker takes over and on a reload; a notification link opens the Post sheet
-await page.goto(B + '/'); await page.waitForTimeout(6000);
+if (TIMES) { await page.goto(B + '/'); await page.waitForTimeout(6000);
 const isNew = async () => page.evaluate(() => !!document.querySelector('.tab[data-s=lab]') && !document.getElementById('fb-text'));
 console.log('HOME PAGE is the new app:', await isNew(), '| service worker:', await page.evaluate(async () => { try { const r = await navigator.serviceWorker.getRegistration(); return r ? (r.active ? 'active' : 'installing') + (navigator.serviceWorker.controller ? ', controls the page' : '') : 'none'; } catch (e) { return 'error ' + e.message; } }));
 await page.reload(); await page.waitForTimeout(6000); console.log('HOME PAGE after reload (through the service worker):', await isNew(), '| controlled:', await page.evaluate(() => !!navigator.serviceWorker.controller));
@@ -71,7 +76,7 @@ if (want[0]) { await page.goto(B + '/#reel=' + want[0]); await page.waitForTimeo
   console.log('NOTIFICATION LINK /#reel=' + want[0] + ':', (await txt('#sheet.on #sh-head')).join(' | ').slice(0, 200) || 'NO SHEET OPEN');
   console.log('SHOT reel-link ' + (await page.screenshot({ type: 'jpeg', quality: 60 })).toString('base64')); }
 const cl = await page.goto(B + '/classic/'); console.log('CLASSIC APP at /classic/:', cl.status());
-console.log('COVERS LOADED:', await page.$$eval('img', (l) => l.filter((i) => i.complete && i.naturalWidth > 0).length + ' of ' + l.length));
+console.log('COVERS LOADED:', await page.$$eval('img', (l) => l.filter((i) => i.complete && i.naturalWidth > 0).length + ' of ' + l.length)); }
 // Mac size: Today on a laptop screen
 { const mc = await b.newContext({ viewport: { width: 1440, height: 900 }, storageState: await ctx.storageState() }), mp = await mc.newPage(); await mp.goto(B + '/'); await mp.waitForTimeout(9000);
   // covers load as they come into view: scroll through once so the full-page picture has them, then name any that is really missing
