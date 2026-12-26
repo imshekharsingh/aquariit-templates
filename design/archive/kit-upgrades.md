@@ -121,3 +121,10 @@ now writes the scene from scripts/kit/nov-starter.html (question lit word by wor
 `'split'`) so reels in a row need not look the same. Topic parts are marked CHANGE:. Also repaired: design/kit-styles.json held objects in its rotation, so the starter printed
 "[object Object]" as the motion style. Test scripts/qa/nov-starter-test.mjs (npm run check). It is a starting page, not a required look. Before/after: project files
 kit-upgrades/K16-nov-starter/.
+
+## K17 slow-motion starter (26 Dec 2026, morning audit)
+Web's four "three small motions, slowed down" reels (30-alive, 31-menus, 32-waiting, 40-expensive; 8-18 Nov) are its most sent: 7.2 sends and 26 saves per 1,000 reached (median) against 2.2 and 15 for the
+other November reels and 0.8 and 12 in December. The format stopped on 18 Nov. `node scripts/starter.mjs web <slug> --slowmo [--trial] [--world jade|saffron|berry]` writes one again from
+scripts/explainer/starterdetails.html, changed where the old page fell short of what we know now: the whole question is readable at frame 0 (it showed one word); the opening plays the same component twice, one
+snapping and one eased, so the fault is in the picture with the words covered; the code is 16 px instead of 14; a plain dark look, real recorded sounds, the slower voice. Test scripts/qa/slowmo-starter-test.mjs
+(all 11 components; npm run check). A starting page, not a required look. Sample: project files kit-upgrades/K17-slowmo-starter/ (its captions run early: no real voice in it).
