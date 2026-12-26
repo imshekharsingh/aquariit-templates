@@ -83,6 +83,9 @@ async function ref(t) {
   const ask = /^ASK ([a-z0-9-]{1,60})$/.exec(t || '');   // an ask answered in the "Needs you" row (24 Dec 2026): the id only, the answer stays in the app
   if (ask) { const p = await findPr('references') || await open('references'), k = await gh('POST', `/repos/${REPO}/issues/${p.number}/comments`, { body: `**Ask answered: ${ask[1]}** (the client, in the app, ${istNow()})\n\nRead it with the "Owner answers" workflow (asks.yml, action read: ANSWER ${ask[1]}), pass it on to the thread that asked, then clear it (action clear, ["${ask[1]}"]).` });
     if (k.s !== 201) throw new Error('comment: HTTP ' + k.s); console.log(`ASK ${ask[1]} -> inbox PR #${p.number}`); return; }
+  // "Ask Claude to draft" in the Library's comments (client 25 Dec 2026): its own standing pull request, inbox/comments. Never a comment's words, id or writer.
+  if (t === 'COMMENTS draft') { const p = await findPr('comments') || await open('comments'), k = await gh('POST', `/repos/${REPO}/issues/${p.number}/comments`, { body: `**The client asked for drafted replies** (in the app, ${istNow()})\n\nComments thread: run \`node scripts/comments.mjs todo\`, draft the ones marked "asked", and send them back with \`draft\` (scripts/comments.mjs). Never write a comment here: this is public.` });
+    if (k.s !== 201) throw new Error('comment: HTTP ' + k.s); console.log(`COMMENTS -> inbox PR #${p.number}`); return; }
   const m = /^REF (\d{1,9}) (web|tech|c3|app|story|any) (link|screenshot|clip)$/.exec(t || ''); if (!m) throw new Error('ref needs "REF <id> <channel> <link|screenshot|clip>"');
   const pr = await findPr('references') || await open('references');
   const c = await gh('POST', `/repos/${REPO}/issues/${pr.number}/comments`, { body: `**New reference ${m[1]}** (${m[3]}, channel: ${m[2]}; sent by the client in the app, ${istNow()})\n\nRead it with the "Owner answers" workflow (asks.yml, action refs), mark it at once with refs-done {"ids":[${m[1]}],"state":"new","note":"Being studied"}, study it into design/references.md, then refs-done with state studied and one or two plain lines on what we took from it: the app shows that note under the reference.` });
@@ -96,7 +99,7 @@ async function close(r) {
 }
 async function sweep() {
   const l = await gh('GET', `/repos/${REPO}/pulls?state=open&per_page=100`), cut = Date.now() - 4 * 864e5;
-  for (const p of Array.isArray(l.j) ? l.j : []) if (p.head && /^inbox\/(?!references$)/.test(p.head.ref) && Date.parse(p.updated_at) < cut) await close(p.head.ref.slice(6));
+  for (const p of Array.isArray(l.j) ? l.j : []) if (p.head && /^inbox\/(?!(references|comments)$)/.test(p.head.ref) && Date.parse(p.updated_at) < cut) await close(p.head.ref.slice(6));
 }
 if (process.argv[1] && process.argv[1].endsWith('app-inbox.mjs')) {
   try {
@@ -104,7 +107,7 @@ if (process.argv[1] && process.argv[1].endsWith('app-inbox.mjs')) {
     if (cmd === 'usage') { await usage(text || reel); process.exit(0); }
     if (cmd === 'lab') { await lab(text); process.exit(0); }
     if (cmd === 'ref') { await ref(text); process.exit(0); }
-    if (cmd === 'open' && reel === 'references') { await open(reel); process.exit(0); }
+    if (cmd === 'open' && ['references', 'comments'].includes(reel)) { await open(reel); process.exit(0); }
     if (cmd !== 'sweep' && !REEL_RX.test(reel || '')) throw new Error('usage: open|verdict|close <showreel-...> [text] | sweep');
     if (cmd === 'open') await open(reel); else if (cmd === 'verdict') { if (!text) throw new Error('verdict needs the text'); await verdict(reel, text); }
     else if (cmd === 'close') await close(reel); else if (cmd === 'sweep') await sweep(); else throw new Error('unknown command ' + cmd);

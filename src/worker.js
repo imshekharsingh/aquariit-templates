@@ -1504,7 +1504,7 @@ async function ytToken(env, ch) {
   return t && t.access_token && String(t.scope || '').includes('youtube.force-ssl') ? { token: t.access_token, account: row.channel_id } : null;   // a channel connected before 24 Dec has no comments permission yet
 }
 function commentsOf(env) {
-  return comments(env, { channels: YT_CHANNELS, read: readComments,
+  return comments(env, { channels: YT_CHANNELS, read: readComments, wake: () => refWake(env, 0, null, null, fetch, 8000, 'COMMENTS draft'),   // no comment, no name, no number of the post: the repo is public
     key: async (site, ch) => {
       if (site === 'yt') return ytToken(env, ch);
       await perfDb(env); const slot = WATCH_SLOT[ch], t = slot === 1 ? await env.DB.prepare('SELECT token FROM ig_token WHERE id = 1').first() : await env.DB.prepare('SELECT token FROM ig_tokens WHERE slot = ?1').bind(slot).first();

@@ -9,7 +9,8 @@
 //     account   Instagram: our username, without @. YouTube: our channel id (UC...).
 //     posts     [{ id, count }]: media or video ids; count = the platform's own number of comments (leave it out if unknown)
 //     own       more of our @names to keep in the text (YouTube handles)
-//     row       { id, parentId (null for a top-level comment), at (ISO, UTC), likes, text, ours }, oldest first
+//     row       { id, parentId (null for a top-level comment), at (ISO, UTC), likes, text, ours, who }, oldest first
+//               who = 1, 2, 3 ... for the different viewers of one conversation (never a name; null for us, or when the platform did not say)
 //     error     null, or 'token' | 'permission' | 'limit' | 'gone' | 'hidden' | 'network' | 'too-long' | 'other'
 //   'token', 'permission' and 'limit' concern the whole account: the posts after it are returned incomplete with the same code, without being asked for.
 const IG = 'https://graph.instagram.com', YT = 'https://www.googleapis.com/youtube/v3';
@@ -62,9 +63,9 @@ async function igPost(fetcher, token, account, post) {
   const top = await igRest(fetcher, token, path, params, await igGet(fetcher, token, path, params)), seen = new Map(), us = account.toLowerCase();
   // Instagram lists a reply twice, once on its own and once under its comment, and each copy can miss the username: both copies are merged
   const add = (c, parentId) => {
-    const old = seen.get(c.id) || { id: String(c.id), parentId: null, at: null, likes: 0, text: '', ours: false };
+    const old = seen.get(c.id) || { id: String(c.id), parentId: null, at: null, likes: 0, text: '', ours: false, by: '' };
     seen.set(c.id, { ...old, parentId: parentId || old.parentId, at: old.at || iso(c.timestamp), likes: Math.max(old.likes, +c.like_count || 0), text: old.text || String(c.text || ''),
-      ours: old.ours || String(c.username || '').toLowerCase() === us });
+      ours: old.ours || String(c.username || '').toLowerCase() === us, by: old.by || String(c.username || '') });
   };
   for (const c of top) {
     add(c, null);
@@ -95,7 +96,7 @@ async function ytAll(fetcher, token, path, params) {
 }
 async function ytPost(fetcher, token, account, post) {
   const rows = new Map(), add = (c, parentId) => { const s = c.snippet || {};
-    rows.set(c.id, { id: String(c.id), parentId, at: iso(s.publishedAt), likes: +s.likeCount || 0, text: String(s.textDisplay ?? s.textOriginal ?? ''), ours: !!s.authorChannelId && s.authorChannelId.value === account }); };
+    rows.set(c.id, { id: String(c.id), parentId, at: iso(s.publishedAt), likes: +s.likeCount || 0, text: String(s.textDisplay ?? s.textOriginal ?? ''), ours: !!s.authorChannelId && s.authorChannelId.value === account, by: (s.authorChannelId && s.authorChannelId.value) || '' }); };
   for (const t of await ytAll(fetcher, token, '/commentThreads', { part: 'snippet,replies', videoId: post.id, maxResults: '100', textFormat: 'plainText' })) {
     const top = t.snippet && t.snippet.topLevelComment; if (!top) throw new ReadError('other');
     add(top, null);
@@ -105,6 +106,12 @@ async function ytPost(fetcher, token, account, post) {
     for (const r of replies) add(r, String(top.id));
   }
   return [...rows.values()];
+}
+
+// the viewers of one conversation become 1, 2, 3 ...; their names stop here
+function numbered(rows) {
+  const talks = {};
+  return rows.map(({ by, ...r }) => { const t = talks[r.parentId || r.id] ||= []; if (by && !r.ours && !t.includes(by)) t.push(by); return { ...r, who: by && !r.ours ? t.indexOf(by) + 1 : null }; });
 }
 
 export async function readComments({ platform, token, account, posts, own = [], fetch: fetcher = (...a) => fetch(...a) }) {
@@ -119,7 +126,7 @@ export async function readComments({ platform, token, account, posts, own = [], 
       const rows = await read(fetcher, token, us, post);
       if (!rows.length && +post.count > 0) { no('hidden'); continue; } // counted but not shown to us: never a reason to clear what is stored
       rows.sort((a, b) => String(a.at).localeCompare(String(b.at)) || a.id.localeCompare(b.id));
-      out.push({ postId: String(post.id), complete: true, rows: rows.map((r) => ({ ...r, text: hideNames(r.text, [...own, us]) })), error: null });
+      out.push({ postId: String(post.id), complete: true, rows: numbered(rows).map((r) => ({ ...r, text: hideNames(r.text, [...own, us]) })), error: null });
     } catch (e) { const code = e instanceof ReadError ? e.code : 'other'; if (STOP.has(code)) stop = code; no(code); }
   }
   return out;
