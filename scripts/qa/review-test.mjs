@@ -2,6 +2,7 @@
 // /api/review stores his approval (with a day + time) or "not fit" (note optional, keep or move the day), voids an approval when the video, cover or
 // caption changes, keys trial posts by day, wakes the builder, and only the signed-in client can decide. Prints REVIEW TEST: PASS or the failures.
 import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 const fails = []; const ok = (m, c) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fails.push(m); };
 const W = await import('../../src/worker.js'), worker = W.default;
 const caps = { 'showreel-88-pinchzoom': { channel: 'web', postOn: '2026-12-24', postAt: '20:00', caption: 'Button jumps when you tap it?', hashtags: ['#css'] },
@@ -28,6 +29,9 @@ if (DatabaseSync) {
   const post = async (b, c = cookie) => { const r = await worker.fetch(new Request('https://t/api/review', { method: 'POST', headers: { Cookie: c, 'Content-Type': 'application/json', 'X-Requested-With': 'reel' }, body: JSON.stringify(b) }), env, ctx); await Promise.all(waits); return { s: r.status, j: await r.json() }; };
   const one = async (k) => (await worker.fetch(new Request('https://t/api/review/' + encodeURIComponent(k), { headers: { Cookie: cookie } }), env, ctx)).json();
   const all = async () => (await worker.fetch(new Request('https://t/api/review', { headers: { Cookie: cookie } }), env, ctx)).json();
+  { let reads = 0; const f = env.ASSETS.fetch, marked = { fetch: async (r) => { if (!/captions\.json/.test(r.url)) return f(r); const t = JSON.stringify(caps), x = new Response(t, { headers: { ETag: '"' + createHash('md5').update(t).digest('hex') + '"' } }), j = x.json.bind(x); x.json = () => { reads++; return j(); }; return x; } };
+    env.ASSETS = marked; await all(); const n = reads; await all(); await one('showreel-88-pinchzoom'); ok('the list of reels is read once while the file is the same', n >= 1 && reads === n);
+    const was = caps['showreel-88-pinchzoom'].caption; caps['showreel-88-pinchzoom'].caption += ' x'; await one('showreel-88-pinchzoom'); caps['showreel-88-pinchzoom'].caption = was; ok('a changed file is read again at once', reads === n + 1); }   // the marked file stays for the checks below: a changed caption must still void an approval
   ok('a reel nobody reviewed is waiting, not valid', (await one('showreel-88-pinchzoom')).state === 'waiting' && (await one('showreel-88-pinchzoom')).valid === false);
   ok('approve needs a time', (await post({ reel: 'showreel-88-pinchzoom', act: 'approve' })).s === 400);
   ok('approve with his time', (await post({ reel: 'showreel-88-pinchzoom', act: 'approve', day: '2026-12-24', time: '21:30' })).s === 200);

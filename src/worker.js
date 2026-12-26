@@ -1355,9 +1355,13 @@ async function shortsClaim(request, env) {
     return jres({ ok: got.meta.changes === 1, row: await row() });
   } catch { return jres({ error: 'unavailable' }, 503); }
 }
+// About 600 KB, and one timer run asked for it four times, most of that run's processor time (26 Dec 2026). So the read list is kept and shared (callers must not
+// change it), and used again only while the file's own mark (ETag) is the same: a changed caption cancels an approval at once, whatever the Worker still remembers.
+const capsKept = new WeakMap();
 async function captionsOf(env) {
-  const r = await env.ASSETS.fetch(new Request('https://assets.local/showreels/captions.json'));
-  return r.ok ? r.json() : {};
+  const r = await env.ASSETS.fetch(new Request('https://assets.local/showreels/captions.json')); if (!r.ok) return {};
+  const tag = r.headers.get('etag'), had = tag && capsKept.get(env.ASSETS); if (had && had.tag === tag) { if (r.body) await r.body.cancel(); return had.caps; }
+  const caps = await r.json(); if (tag) capsKept.set(env.ASSETS, { tag, caps }); return caps;
 }
 // reels not marked uploaded, due between `from` and `to` (ms), oldest first; sample (6 Nov 2026, temporary): "sample": true entries are never due
 async function dueReels(env, db, from, to) { const now = (from + to) / 2;
