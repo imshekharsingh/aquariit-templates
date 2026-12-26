@@ -21,4 +21,4 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           VIEW_KEY: ${{ inputs.key }}
-        run: set -o pipefail; node scripts/private-view.mjs need; node scripts/cf-usage-probe.mjs | node scripts/private-view.mjs lock
+        run: set -o pipefail; node scripts/private-view.mjs need; node scripts/cf-usage-probe.mjs | node scripts/private-view.mjs lock; echo '== 3 days, seen from 29 Dec'; ADD=3 node scripts/store-cleanup.mjs list; echo '== 1 day, now'; KEEP=1 node scripts/store-cleanup.mjs list

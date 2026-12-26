@@ -6,7 +6,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
-export const KEEP_DAYS = 3;
+export const KEEP_DAYS = +(process.env.KEEP || 3);
 const DAY = 864e5, PICK = /^(v\/ver|v\/study|drafts)\/(showreel-[a-z0-9-]+)\.(mp4|png|flac)$/, PART = /-(blender|sound)$/;
 // the reel a file belongs to: the longest known reel name it starts with
 export function reelOf(name, reels) { for (let n = name; n.includes('-'); n = n.slice(0, n.lastIndexOf('-'))) if (n !== name && reels.has(n)) return n; return null; }
@@ -63,7 +63,7 @@ async function facts(c, files) {
 }
 async function main(cmd, max) {
   if (cmd !== 'list' && cmd !== 'clear') throw new Error('list or clear');
-  const c = await open(), files = await c.list(), rows = choose(files, await facts(c, files), Date.now());
+  const c = await open(), files = await c.list(), rows = choose(files, await facts(c, files), Date.now() + (+process.env.ADD || 0) * DAY);
   console.log(`STORE ${files.length} files, ${sum(files)}`); for (const l of report(rows)) console.log(l);
   if (process.env.NAMES === '1') console.log('NAMES rows.json ' + Buffer.from(JSON.stringify(rows)).toString('base64'));   // piped through private-view.mjs lock: the log is public
   if (cmd === 'list') return;
