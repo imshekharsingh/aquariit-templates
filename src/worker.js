@@ -1360,8 +1360,8 @@ async function captionsOf(env) {
   return r.ok ? r.json() : {};
 }
 // reels not marked uploaded, due between `from` and `to` (ms), oldest first; sample (6 Nov 2026, temporary): "sample": true entries are never due
-async function dueReels(env, db, from, to) {
-  const caps = await captionsOf(env), up = new Set((await upRows(db)).map((r) => r.id));
+async function dueReels(env, db, from, to) { const now = (from + to) / 2;
+  const caps = await captionsOf(env), up = new Set((await upRows(db, caps, now)).map((r) => r.id));
   return Object.entries(caps).filter(([n, m]) => m && !m.hidden && !m.sample && /^\d{4}-\d{2}-\d{2}$/.test(m.postOn || '') && !up.has(n))
     .map(([n, m]) => ({ name: n, m, due: Date.parse(`${m.postOn}T${postSlot(n, m)}:00+05:30`) }))
     .filter((x) => x.due >= from && x.due <= to).sort((a, b) => a.due - b.due);
@@ -1428,9 +1428,9 @@ async function digestPayload(env, db, caps, day, ready) {
 async function notifyTick(env, now = Date.now()) {
   const db = await notifyDb(env);
   if (!db) return { sent: 0 };
-  const caps = await captionsOf(env), up = new Set((await upRows(db)).map((r) => r.id));
+  const caps = await captionsOf(env), up = new Set((await upRows(db, caps, now)).map((r) => r.id));
   const day = istParts(now).day, tests = SLOT_CONFIG.tests || {}, upAt = {};
-  for (const r of await upRows(db)) upAt[r.id] = Date.parse(r.at);
+  for (const r of await upRows(db, caps, now)) upAt[r.id] = Date.parse(r.at);
   const owned = await autoOwned(env, db, caps);   // the studio posts these itself (design/auto-post.json): no "post now" reminders for them
   const base = Object.entries(caps).filter(([n, m]) => m && !m.hidden && !m.sample && m.postOn === day && !owned.has(n))
     .map(([n, m]) => ({ name: n, m, ch: chOfReel(n, m), day: m.postOn, due: Date.parse(`${m.postOn}T${postSlot(n, m)}:00+05:30`), posted: up.has(n), postedAt: upAt[n] || null }));
@@ -1575,7 +1575,7 @@ async function postWatch(env, now = Date.now()) {
   const db = await postDb(env);
   if (!db) return { checked: false, why: 'no db' };
   const day = istParts(now).day, caps = await captionsOf(env);
-  const up = new Set((await upRows(db)).map((r) => r.id));
+  const up = new Set((await upRows(db, caps, now)).map((r) => r.id));
   const tq = ((TRIAL_PLAN && TRIAL_PLAN.queue) || []).find((q) => q && q.day === day && q.reel && q.first_line);
   const rq = ((TRIAL_PLAN && TRIAL_PLAN.reposts) || []).find((q) => q && q.day === day && q.reel && q.first_line);   // the second trial (<day>-r): a winner repost, or from 24 Dec a new reel in the previous style
   // a NEW reel made for today's trial (kind experiment, client 20 Dec 2026) is watched once, as the trial: its post marks the trial day and the reel
@@ -1752,7 +1752,8 @@ async function autoState(env, db, names, approvals = []) {
   const tries = {}; for (const r of await all('SELECT reel, n FROM auto_try')) tries[r.reel] = r.n;   // a trial's tries are kept under its key (trial:<day>)
   const trials = {}; for (const r of await all('SELECT * FROM ig_trial')) trials[r.day] = r;
   const video = {}; for (const n of names) video[n] = !!(env.REELS && (await env.REELS.head('v/' + n + '.mp4')));
-  return { uploaded: new Set((await all('SELECT id FROM reel_uploaded')).map((r) => r.id)), holds: new Set((await all('SELECT reel FROM auto_hold')).map((r) => r.reel)),
+  // read fresh every time, but only these reels' own marks (25 Dec 2026): the whole list was read three times every 2 minutes
+  return { uploaded: new Set((await marksOf(db, names)).map((r) => r.id)), holds: new Set((await all('SELECT reel FROM auto_hold')).map((r) => r.reel)),
     off: new Set((await all('SELECT ch FROM auto_switch WHERE off = 1')).map((r) => r.ch)), rows, tries, video, approvals, trials };
 }
 // reels the studio will post itself: the app shows them as "the studio posts this" and the post-now reminders leave them out
@@ -2046,10 +2047,18 @@ async function testPayload(env, db) {
 const ID_RE = /^(\d{4}-\d{2}-\d{2}(-\d{4})?|showreel-[a-z0-9-]{1,60})$/;   // old template dates and showreels (the import is also how a Claude run marks reels the owner says are posted)
 const jsonHeaders = { 'Content-Type': 'application/json', ...noStore };
 const jres = (obj, status = 200) => new Response(JSON.stringify(obj), { status, headers: jsonHeaders });
+// the posted marks of these reels only, looked up by key (90 at a time: D1 takes 100 values a question). A read fault throws.
+async function marksOf(db, ids) { const all = [...new Set(ids)], out = [];
+  for (let i = 0; i < all.length; i += 90) { const l = all.slice(i, i + 90);
+    const r = await db.prepare(`SELECT id, at FROM reel_uploaded WHERE id IN (${l.map((_, k) => '?' + (k + 1)).join(',')})`).bind(...l).all();
+    if (!r || !Array.isArray(r.results)) throw new Error('no posted marks'); out.push(...r.results); }
+  return out; }
 // the posted marks for the timer's reminders and post watch: one read serves a whole tick (it was read 5 times every 2 minutes). The uploader's own guards read fresh.
 let upSeen = { at: 0, rows: [], tick: 0 }, tickNo = 0;
-async function upRows(db) { const now = Date.now(); if (tickNo && upSeen.tick === tickNo && now - upSeen.at < 45e3) return upSeen.rows;
-  try { const rows = (await db.prepare('SELECT id, at FROM reel_uploaded').all()).results || []; upSeen = { at: now, rows, tick: tickNo }; return rows; } catch { return []; } }
+async function upRows(db, caps, now) { const t = Date.now(); if (tickNo && upSeen.tick === tickNo && t - upSeen.at < 45e3) return upSeen.rows;
+  // only reels planned within 5 days either side: the reminders and the watch never look further
+  const near = (x) => Math.abs(Date.parse(x + 'T00:00:00Z') - now) < 5 * DAY_MS, ids = Object.entries(caps || {}).filter(([, m]) => m && near(m.postOn || '')).map(([n]) => n);
+  try { const rows = await marksOf(db, ids); upSeen = { at: t, rows, tick: tickNo }; return rows; } catch { return []; } }
 let tableReady = false;
 async function uploadedDb(env) {
   if (!env.DB) return null;

@@ -45,4 +45,7 @@ const talk = Object.keys(count).filter((q) => /comment_(row|reply|post)\b/.test(
 ok(nw.n['ig:web'] === 40 && talk.length >= 7 && !slow.length, talk.length + ' comments questions, none may scan a table'); for (const q of slow) console.log(q.slice(0, 160), plan(q));
 const page = (await import('node:fs')).readFileSync(new URL('../../templates/studio/index.html', import.meta.url), 'utf8');
 ok(/load\(true\); \}\); \}, 18e4\)/.test(page) && !/quick\(\); if \(!typing\(\)\) \{ load\(true\)/.test(page), 'only the quiet 3-minute reload leaves the numbers out; coming back and refresh read them');
+// the 2-minute timer looks up only the marks it needs, never the whole list
+const src = (await import('node:fs')).readFileSync(new URL('../../src/worker.js', import.meta.url), 'utf8'), body = (n) => src.slice(src.indexOf('async function ' + n + '('), src.indexOf('\n}', src.indexOf('async function ' + n + '(')));
+ok(['upRows', 'autoState'].every((n) => body(n).length > 200 && !/FROM reel_uploaded'/.test(body(n)) && /marksOf\(db/.test(body(n))) && /SEARCH reel_uploaded/.test(plan('SELECT id, at FROM reel_uploaded WHERE id IN (?1,?2)')), 'the timer and the uploader ask for their own reels\' posted marks by key');
 console.log('PERF READS TEST: ' + (bad.length ? 'FAIL' : 'PASS')); process.exit(bad.length ? 1 : 0);
