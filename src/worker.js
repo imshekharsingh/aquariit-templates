@@ -1190,9 +1190,10 @@ export async function listApprovals(env, caps = null) {
 }
 export function reviewWake(env, reel, text, fetchFn = fetch) {
   const token = wakeToken(env); if (!token) return null;
-  return fetchFn(`https://api.github.com/repos/${POST_REPO}/actions/workflows/app-verdict.yml/dispatches`, { method: 'POST',
+  const once = () => fetchFn(`https://api.github.com/repos/${POST_REPO}/actions/workflows/app-verdict.yml/dispatches`, { method: 'POST',
     headers: { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json', 'User-Agent': 'studio-app', 'X-GitHub-Api-Version': '2022-11-28', 'Content-Type': 'application/json' },
     body: JSON.stringify({ ref: 'main', inputs: { cmd: 'verdict', reel, text: text.slice(0, 900) } }) }).then((r) => r.status, () => 0);
+  return once().then((s) => (s >= 200 && s < 300 ? s : once()));   // a refused start is tried once more (26 Dec 2026)
 }
 // first-time approvals per channel: a reel counts once, by its FIRST decision (approved first = first time)
 export function reviewStats(log, chOf) {
@@ -1504,7 +1505,7 @@ async function ytToken(env, ch) {
   return t && t.access_token && String(t.scope || '').includes('youtube.force-ssl') ? { token: t.access_token, account: row.channel_id } : null;   // a channel connected before 24 Dec has no comments permission yet
 }
 function commentsOf(env) {
-  return comments(env, { channels: YT_CHANNELS, read: readComments,
+  return comments(env, { channels: YT_CHANNELS, read: readComments, wake: () => refWake(env, 0, null, null, fetch, 8000, 'COMMENTS draft'),   // no comment, no name, no number of the post: the repo is public
     key: async (site, ch) => {
       if (site === 'yt') return ytToken(env, ch);
       await perfDb(env); const slot = WATCH_SLOT[ch], t = slot === 1 ? await env.DB.prepare('SELECT token FROM ig_token WHERE id = 1').first() : await env.DB.prepare('SELECT token FROM ig_tokens WHERE slot = ?1').bind(slot).first();

@@ -29,7 +29,7 @@ permissions:
   issues: write
 
 concurrency:
-  group: app-verdict-${{ inputs.cmd == 'lab' && github.run_id || inputs.cmd == 'ref' && github.run_id || inputs.reel || inputs.cmd || 'sweep' }}   # each Lab tap is its own run (a queued one is never dropped)
+  group: app-verdict-${{ inputs.cmd == 'lab' && github.run_id || inputs.cmd == 'ref' && github.run_id || inputs.cmd == 'verdict' && github.run_id || inputs.reel || inputs.cmd || 'sweep' }}   # each tap is its own run (a queued one is never dropped)
   cancel-in-progress: false
 
 jobs:
@@ -49,4 +49,4 @@ jobs:
           CMD: ${{ inputs.cmd || 'sweep' }}
           REEL: ${{ inputs.reel }}
           TEXT: ${{ inputs.text }}
-        run: node scripts/app-inbox.mjs "$CMD" "$REEL" "$TEXT" | tee -a "$GITHUB_STEP_SUMMARY"
+        run: set -o pipefail; node scripts/app-inbox.mjs "$CMD" "$REEL" "$TEXT" | tee -a "$GITHUB_STEP_SUMMARY"

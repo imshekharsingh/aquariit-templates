@@ -183,6 +183,12 @@
         "variable": "look (3D)",
         "test": "the 3D app-screen look of the clip the client picked 24 Dec ('web-app-layers is the best'): a phone screen's layers lift apart to show the fault, then click back into place",
         "when": "from Thu 24 Dec 2026, one a day at 17:30 IST, 13:00 from Mon 28 Dec (first: showreel-99-paytap). Judged Wed 30 Dec against the previous-style trials at 48 h (design/new-look-test.md)"
+      },
+      {
+        "n": 11,
+        "variable": "format",
+        "test": "three small motions, each at real speed and then slowed down with its curve and its CSS (the format of 30-alive, 31-menus, 32-waiting and 40-expensive, last made 18 Nov), now opening on a snapping copy beside an eased one. Start: node scripts/starter.mjs web <slug> --slowmo --trial. Judge at 72 h on sends and saves per 1,000 reached: worked = 3+ sends and 20+ saves; under 100 reach does not count.",
+        "when": "first free previous-style slot: Wed 30 Dec 2026, 12:00 IST"
       }
     ],
     "mix": "Client 20 Dec 11:54 IST (design/posting-plan.md 4): each week = one-variable experiments (this ladder, daily, 20:00 IST after the main reels) + 2 reposts of past winners. Client 22 Dec: the 2 reposts are EXTRA posts on top of the daily experiment, from Thu 24 Dec (see repostRhythm). The 18 Dec numbers-wiggle repost reached 6,012 vs 407 for that day's new reel."

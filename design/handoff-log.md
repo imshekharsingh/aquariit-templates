@@ -11,6 +11,13 @@ Format (at most 6 lines):
 ## 26 Dec 2026 · claude/yt-short-titles · YouTube titles no longer end in "..."
 - scripts/yt-words.mjs: a reel without its own words in templates/studio/shorts.json now keeps the whole sentences of its first caption line that fit (92 letters), instead of a cut one.
 
+## 25 Dec 2026 ~16:30 IST · claude/project-thread-yzztvf · References 58 to 63 studied, one learning plan for the client's review
+- Twelve glass controls in one reel: we take only the button that fills up and then says the result (web trial "Why do people tap Send twice?"). Notes RS-58 to RS-63 in design/references.md.
+- The plan (twelve clips, four lessons to try first, keep or drop numbers) is a Claude Doc for the client; nothing is built from it before the client chooses.
+
+## 25 Dec 2026 ~20:10 IST · claude/upload-log-25-dec · Uploader list shows planned trials, 25 Dec upload log
+- scripts/uploader-list.mjs prints every planned trial of the next two days, decided or not. Read-only: what gets uploaded is unchanged.
+- First day with the early start: all 7 uploads live within 4 s of his time, once each (design/auto-post-log.md).
 ## 25 Dec 2026 ~10:50 IST · claude/shorts-tabwiggle · YouTube words for the tab wiggle repost
 - templates/studio/shorts.json: words for showreel-46-tabwiggle (repost trial Thu 31 Dec); no "ok" line on purpose, so only the client's approval in the app releases it.
 - Older-reels queue: 36-tabs moved up to Mon 28 Dec, so two tab topics are not one day apart on the channel; 15-transform Tue 29, 16-balance Wed 30, 29-flash stays Thu 31.
@@ -22,6 +29,9 @@ Format (at most 6 lines):
 ## 25 Dec 2026 ~11:30 IST · claude/project-thread-o6fq6f · 200 MP, new drive, router: captions on clear desk
 - Larger stills of every shot, with the real captions (finish.py) on top, before the full renders. Framing only: 200 MP hook, tray close-up and ending; new drive's open disk and Task Manager shot; the router's first frame. Keyboard needed nothing. No change to clock, sound, words or queue files.
 - A caption's `y` is the TOP of its words: two lines at 1470 fill about 1480 to 1610, so keep the picture above about 1440.
+## 25 Dec 2026 ~15:25 IST · claude/project-thread-oy02ej · 121-tenjump up for approval
+- Web Nº 97 (Fri 8 Jan): film passed by the coordinator and stored; the caption now says why inline-block matters (min-width does nothing on a plain span).
+
 ## 25 Dec 2026 ~14:40 IST · claude/project-thread-oy02ej · Keyboard reel back for approval, new reel 121-tenjump
 - Keyboard (92-kbcover, Thu 7 Jan) has its Nº 96 film and asks for the client's OK again.
 - New main web reel for Fri 8 Jan, Nº 97 (121-tenjump): a number still jumps from 9.9 to 10.1 with tabular-nums, because a digit is added. Fix: min-width in ch plus text-align right on an inline-block (Chromium test: 31 px of movement at 48 px type, 0 px after). Hidden; the render queue films it.
@@ -31,6 +41,11 @@ Format (at most 6 lines):
 - teapot.py: from 9.6 s the camera stands further back, so the whole pot stays below the words (before, the lid passed behind them). Not rendered yet; the queue takes it from main.
 - jeans_rivets.captions.json: "the stitches snap / one by one," is two single lines, clear of the phone.
 - Coordinator's look at the test cuts: jeans words sit right of the stitch lines and the phone settles until the last frame; tape shows a quick rip on "you're pulling too fast" and the slow peel starts on "Go slow". c3_titles.py: a "close" entry can move words sideways ([from, to, y, px]).
+## 25 Dec 2026 ~13:00 IST · claude/comment-talks · Comments as conversations, and "Ask Claude to draft"
+- Library comments: one card per conversation, oldest first, day and time on every line; the ones waiting for us on top, longest wait first. An answer to our reply says New; the Comments button counts them.
+- An answer inside a conversation starts with that viewer's @name: asked for when it is sent, never stored or logged. No name = nothing is sent.
+- "Ask Claude to draft": after two quiet minutes the timer starts app-verdict.yml (cmd=ref, "COMMENTS draft"), which comments on pull request inbox/comments; the comments thread subscribes to it. Tests: comments-test, comments-view-test, comments-read-test.
+
 ## 25 Dec 2026 ~09:30 IST · claude/project-thread-oy02ej · Web reels 25 Dec to 6 Jan: new order, new openings
 - Client 25 Dec: unposted web reels may be reworked, today's too. Timer (93) asks for today's 14:00 slot; if he approves it, the keyboard reel (92) moves to Thu 7 Jan with a new caption in one push (two approved reels in one slot would both upload).
 - Order: 109 Sat 26, 95 Sun, 96 Mon, 97 Tue (new opening), 106, 107, 108, 120-samewait Sat 2 Jan (new: two loading bars), 110, 119-picknudge Mon 4 (new, replaces 111), 112, 113 Wed 6 (new opening).
@@ -5588,6 +5603,13 @@ showreel-c3-why-escalator-brushes (Blender finish run 51511564870, 26.0 s, 38,63
 - 25 Dec 2026 ~09:55 IST: the tree and the door frame (live piano) and re.toggle's new Airplane mode (Mon 4 Jan) are up for the client's OK.
 - 25 Dec 2026 ~12:20 IST: re.toggle's longer Sunday piece One day (showreel-toggle-12-one-day, Sun 3 Jan 13:30) added for the client's OK; film stored by toggle-film.yml.
 - 25 Dec 2026 ~12:35 IST: Tech waterproof phone (Tue 29 Dec 14:00) is up for the client's OK; the spare key and Midnight are hidden until their new openings are filmed.
+- 25 Dec 2026 ~23:45 IST (live Sat 26 Dec, first release): Today has a Today | Tomorrow switch on the list, beside Channel | Time (client 25 Dec 23:26 IST). The seven days are already loaded, so it reads nothing extra; the picked day is a date, so it turns into today after midnight.
+- 26 Dec 2026 ~07:30 IST: Not fit now wakes the channel's own thread and the app thread through standing inboxes (runbook-reels.md "App verdicts"). Cause: the shared references inbox moved to another thread on Friday, so Brightness's second Not fit (Fri 16:47) reached nobody; it was the only one lost. Also fixed: app-verdict.yml hid its own errors (a red-card wake had failed quietly), re.toggle references were refused, and a second tap could push out a waiting one.
+- 26 Dec 2026 ~06:20 IST (live today): Studio shots opens the live app three times, not nine (TIMES=3 brings the timing, home page, link and classic checks back). Instagram numbers stay at four reads a day: one read measured 101,000 rows, a normal day with all four about 25% of the limit. Before building anything that shows fresher data: estimate its database rows a day against 5 million and raise the cost first (client, 25 Dec 16:00 IST).
+- 25 Dec 2026 ~19:15 IST (live Sat 26 Dec morning): the mechanical keyboard reel (Tech, Wed 30 Dec) is up for approval; pictures passed by the coordinator, sound not heard by anyone.
+- 25 Dec 2026 ~17:50 IST (live Sat 26 Dec morning): Mum's soup, Midnight at nine, the gate and the fridge (One Last Thing, 30 Dec, 31 Dec, 7 and 8 Jan) are up for approval; the coordinator passed the frames, nobody has heard the sound.
+- 25 Dec 2026 ~16:20 IST (live Sat 26 Dec before 12:00): Instagram numbers twice a day, 05:45 and 18:00, instead of four times (client 25 Dec 16:00 IST: cut the reads now; src/numbers.js, nextRead); Studio shots opens the live app three times, not nine (TIMES=3 brings the timing, home page, link and classic checks back). Before building anything that shows fresher data: estimate its database rows a day against 5 million and raise the cost first (client, same message).
+- 25 Dec 2026 ~16:00 IST (live Sat 26 Dec): Library shows followers on both platforms and when the numbers were read (client 25 Dec 15:36 IST); a new reel shows no numbers until its own post is found (matchAll: own first line, or within 30 min of the mark; never a trial's or another reel's); comments show on Both; Growth says 'No fixed days' for a channel that has posted; the app probe reads a reel's own title.
 - 25 Dec 2026 ~12:50 IST: an open app page reads about a quarter of the database rows it did (client 25 Dec 12:45 IST: right away): indexes for what it asks every minute, account names by index, and the quiet 3-minute reload fetches the Instagram numbers at most every 15 minutes (src/worker.js, templates/studio/index.html; test scripts/qa/perf-reads-test.mjs).
 - 25 Dec 2026 ~11:40 IST: ig-collect.yml's evening fallback read is skipped until Sat 26 Dec 05:30 IST (database reads near the daily limit); the app's own four reads start Sat 05:45 (src/numbers.js FIRST).
 - 25 Dec 2026 ~11:05 IST: One Last Thing Nº 15 "The gate for two" (Thu 7 Jan 13:00): scene, words, cover, review, render-queue entry; hidden until its film is looked at. Drawn as 135 x 240 game pixels at exactly 8 x 8, a new look for the channel; live piano 383383 (CC0) in scripts/sound/foley.
@@ -5607,3 +5629,9 @@ showreel-c3-why-escalator-brushes (Blender finish run 51511564870, 26.0 s, 38,63
 - 25 Dec 2026 ~14:35 IST: Library comments live; a red critical card first on Today for limits and security (src/critical.js: kept in the private store so it loads without the database, told to the phone once per level, hourly check started by the app's timer); Upkeep workflow (limits, locked daily data copy, clear-out of old test versions; client yes 25 Dec); sign-in changes; Tech power bank reel (Sat 26 Dec) up for the client's OK.
 - 25 Dec 2026 ~10:45 IST: Library as a profile, version A: All opens with every channel's followers and one tile per reel (Instagram and YouTube views side by side, never added up); a channel opens with picture, followers, posts, bio and one way out. No extra database reads: it uses what the app already loaded.
 - 25 Dec 2026 ~12:00 IST: an opened reel in the Library shows Instagram and YouTube as two blocks, each with its time, link and own numbers, then both sets of comments (platBlock in templates/studio/index.html).
+- 26 Dec 2026 ~06:30 IST (morning audit): `node scripts/starter.mjs web <slug> --slowmo` starts a reel in our most sent web format (three motions slowed down, last made 18 Nov); a trial of it is planned for Wed 30 Dec 12:00. "Send this to ..." judged: 2 sends in eight reels. No new reference.
+
+## 2026-12-25 · claude/tabs-repost-cover · Tabs repost (Thu 31 Dec) is full size, with a sharp cover
+- showreel-46-tabwiggle: only Instagram's 720p copy was left, so it was rendered again (run 51762542615), compared with the November film (same words, layout and timing; panels a slightly warmer grey) and promoted. The 720p copy is v/study/showreel-46-tabwiggle-ig-backup.mp4 (expires in 15 days).
+- promote had set the 1.0 s frame, where a word is still blurred, as the cover: the 1.4 s frame is now pinned as cover.image. Pin the cover before promoting an old reel.
+- 26 Dec 2026 ~06:25 IST (morning audit): one full number read a morning: the 06:00 audit now uses the app's own 05:45 read and starts its own only if that failed or is missing (runbook-daily step 2). Today both ran, 8 minutes apart.
