@@ -12,7 +12,7 @@
   "lines": [
    "Thinking of an {o:air fryer?}"
   ],
-  "y": 222
+  "y": 170
  },
  {
   "from": 1.49,
@@ -20,7 +20,7 @@
   "lines": [
    "Check your {o:oven} first."
   ],
-  "y": 222
+  "y": 170
  },
  {
   "from": 3.55,

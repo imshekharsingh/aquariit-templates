@@ -346,7 +346,7 @@ const lines = (v, n, len) => (Array.isArray(v) ? v.filter((x) => typeof x === 's
 function cleanCard(b) {
   if (!b || typeof b !== 'object' || !DAY_RE.test(b.day || '')) return null;
   const kind = ['audit', 'spare', 'note'].includes(b.kind) ? b.kind : 'audit', channels = {};
-  for (const k of CHANNELS) { const l = lines(b.channels && b.channels[k], 12, 300); if (l.length) channels[k] = l; }
+  for (const k of YT_CHANNELS) { const l = lines(b.channels && b.channels[k], 12, 300); if (l.length) channels[k] = l; }
   const card = { kind, day: b.day, title: nStr(b.title, 120) || (kind === 'spare' ? 'Spare-usage night' : 'Daily audit'), points: lines(b.points, 12, 300), channels };
   return card.points.length || Object.keys(channels).length ? card : null;
 }
@@ -1909,17 +1909,19 @@ const ytPage = (title, line) => html(`<!doctype html><html lang="en"><head><meta
 const escHtml = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const YT_NAME = { web: 'web (@webin20sec)', tech: 'Tech (@techin20sec)', c3: 'Turns Out', story: 'storytelling', toggle: 're.toggle' };
 export const ytChannelOk = (ch, match) => !!ch && new RegExp(match || 'turns ?out|itturns', 'i').test(`${ch.title || ''} ${ch.customUrl || ''}`);
+// the channel as Google's own list names it: he picks from that list, and it also holds old channels that are not ours (26 Dec 2026)
+const ytListed = (k) => { const c = ((AUTO_CONFIG.youtube || {}).channels || {})[k] || {}; return c.name ? `the channel called "${c.name}"` : `the ${YT_NAME[k]} channel`; };
 // may this YouTube channel be connected as studio channel `want`? others = { ch: channel_id } of the other connected studio channels;
 // ids = { ch: channel id } where design/auto-post.json youtube.channels.<ch>.id names the exact channel: only that one fits, and it fits nowhere else
 export function ytPickOk(want, ch, others = {}, match, ids = {}) {
   if (!ch || !ytCh(want)) return { ok: false, why: 'no channel' };
   const dup = Object.entries(others).find(([k, id]) => k !== want && id && id === ch.id);
-  if (dup) return { ok: false, why: `"${ch.title}" is already connected as the ${YT_NAME[dup[0]]} Shorts channel. Open the link again and pick the ${YT_NAME[want]} channel.` };
+  if (dup) return { ok: false, why: `"${ch.title}" is already connected as the ${YT_NAME[dup[0]]} Shorts channel. Open the link again and pick ${ytListed(want)}.` };
   const owner = Object.keys(ids).find((k) => ids[k] === ch.id);
-  if ((ids[want] && ids[want] !== ch.id) || (owner && owner !== want)) return { ok: false, why: `You picked "${ch.title}"${owner ? `, which is ${YT_NAME[owner]}` : ''}. Open the link again and pick the ${YT_NAME[want]} channel.` };
+  if ((ids[want] && ids[want] !== ch.id) || (owner && owner !== want)) return { ok: false, why: `You picked "${ch.title}"${owner ? `, which is ${YT_NAME[owner]}` : ''}. Open the link again and pick ${ytListed(want)}.` };
   const isC3 = ytChannelOk(ch, match);
-  if (want === 'c3' && !isC3) return { ok: false, why: `You picked "${ch.title}". Open the link again and pick the Turns Out channel.` };
-  if (want !== 'c3' && isC3) return { ok: false, why: `You picked "${ch.title}", which is Turns Out. Open the link again and pick the ${YT_NAME[want]} channel.` };
+  if (want === 'c3' && !isC3) return { ok: false, why: `You picked "${ch.title}". Open the link again and pick ${ytListed(want)}.` };
+  if (want !== 'c3' && isC3) return { ok: false, why: `You picked "${ch.title}", which is Turns Out. Open the link again and pick ${ytListed(want)}.` };
   return { ok: true };
 }
 async function ytConnect(request, env, p, url) {
@@ -1952,7 +1954,7 @@ async function ytConnect(request, env, p, url) {
   if (!ytAllGranted(granted)) return ytPage('Not connected', 'Not every box was ticked. Nothing was changed: uploads carry on as before. Open the link again and tick every box.');
   let ch = null;
   try { const r = await fetch('https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true', { headers: { Authorization: 'Bearer ' + tok.access_token } }); const j = await r.json(); ch = j.items && j.items[0] ? { id: j.items[0].id, title: j.items[0].snippet.title, customUrl: j.items[0].snippet.customUrl || '' } : null; } catch { /* below */ }
-  if (!ch) return ytPage('Not connected', `That Google sign-in has no YouTube channel. Open the link again and pick the ${YT_NAME[want]} channel.`);
+  if (!ch) return ytPage('Not connected', `That Google sign-in has no YouTube channel. Open the link again and pick ${ytListed(want)}.`);
   const others = {}; for (const r of ((await db.prepare('SELECT ch, channel_id FROM yt_conn').all()).results || [])) others[r.ch] = r.channel_id;
   const ycfg = AUTO_CONFIG.youtube || {}, ids = Object.fromEntries(Object.entries(ycfg.channels || {}).filter(([, c]) => c.id).map(([k, c]) => [k, c.id]));
   const ok = ytPickOk(want, ch, others, ycfg.match, ids);

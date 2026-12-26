@@ -76,6 +76,9 @@ async function main() {
       const k = await q({ metrics: 'audienceWatchRatio', dimensions: 'elapsedVideoTimeRatio', filters: 'video==' + id });
       console.log(`YT_WATCH ${ch} ${r.reel || id}: ${sec} of ${Math.round(r.seconds)} s watched (${Math.round(share)}%) | there at 3 s: ${pct(at3s(k.ok && k.j.rows, r.seconds))} | ${eng} of ${views} views stayed past the first moment | +${subs} subscribers`); }
     await send();
+    // shares, for the channel marks (review Mon 4 Jan). Its own request, so a refusal never costs the watch numbers, and after they are saved
+    const sh = await q({ metrics: 'views,shares', dimensions: 'video', sort: '-views', maxResults: '50' }).catch(() => ({ ok: false, status: 'no answer' })), mine = ((sh.ok && sh.j.rows) || []).filter((x) => ours.some((r) => r.id === x[0]));
+    console.log(mine.length ? `YT_SHARES ${ch}: ${mine.reduce((a, x) => a + x[2], 0)} of ${mine.reduce((a, x) => a + x[1], 0)} counted views, ${mine.length} Shorts` : `YT_SHARES ${ch}: no numbers (${sh.ok ? 'none yet' : sh.status})`);
   }
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await main();

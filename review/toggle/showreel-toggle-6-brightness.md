@@ -1,6 +1,6 @@
 # Review: showreel-toggle-6-brightness (toggle, postOn 2026-12-29 postAt 13:30 IST)
 
-IDEA: A large glass brightness slider on a dim wall. Push it up and it fills with daylight while a window of sun opens across the wall behind it; slide it down and the room goes dim again.
+IDEA: A thick glass brightness slider glows like a lamp on a night-blue wall. Push it up and the wall goes through dawn to day: sun comes in through a window with leaves moving in it, and shines amber through the glass. Slide it down and it is night again.
 
 3. Safe zone: PASS: SAFE ZONE: ok (slider centred, title y 1425, level y 1500, above Instagram's caption)
 4. No overlap: PASS: OVERLAP: none (frames looked at full size)

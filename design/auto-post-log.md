@@ -37,3 +37,10 @@ Known differences from a hand upload (Instagram's API, checked 21 Dec 2026, desi
 | 25 Dec 17:30:03 | web | showreel-100-timetable (trial 25) | Posted once, early start (ready ~8 min before). https://www.instagram.com/reel/DhXtlcmBVlU/ Short KIWkjSoFNUA | (read at 24 h) |
 | 25 Dec 17:30:04 | tech | showreel-tech-crying-baby | Posted once, early start (ready ~8 min before). https://www.instagram.com/reel/DhXtlKWzryD/ Short 61esjAHAtfg | (read at 24 h) |
 | 25 Dec 17:30:02 | toggle | showreel-toggle-2-winter | Posted once, early start (ready ~8 min before). https://www.instagram.com/reel/DhXtlantjkt/ Short AwO6srClDX8 | (read at 24 h) |
+| 26 Dec 12:00:03 | web | showreel-97-toggle (trial 26-r) | Posted once. https://www.instagram.com/reel/DhZsksDtNNE/ Short r7R_rJNcYPQ | (read at 24 h) |
+| 26 Dec 13:00:02 | story | showreel-story-3-tree | Posted once. https://www.instagram.com/reel/DhZzgGkt9Qa/ Short Izg7kQytzP8 | (read at 24 h) |
+| 26 Dec 13:30:02 | toggle | showreel-toggle-3-pause | Posted once. https://www.instagram.com/reel/DhZ25DxqnWz/ Short Dla6iloCKis | (read at 24 h) |
+| 26 Dec 13:30:03 | tech | showreel-tech-power-bank | Posted once. https://www.instagram.com/reel/DhZ28DfP4Ol/ Short 2a-oCiqOrQc | (read at 24 h) |
+| 26 Dec 13:30:03 | c3 | showreel-c3-why-tape-measure | Posted once. https://www.instagram.com/reel/DhZ24TUJs-O/ Short OKQHE20KwSU | (read at 24 h) |
+| 26 Dec 14:00:02 | web | showreel-109-glowbox | Posted once. https://www.instagram.com/reel/DhZ6Ty3pJ05/ Short 8J_rKb3zHJE | (read at 24 h) |
+| 26 Dec 15:30:02 | web | showreel-101-menusnap (trial 26) | Posted once. https://www.instagram.com/reel/DhaEm1ToADI/ Short I-AAuTxXefM | (read at 24 h) |

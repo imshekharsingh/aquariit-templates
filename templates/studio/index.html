@@ -306,6 +306,9 @@ main { position: relative; }
 .pf-list { background: var(--s1); border-radius: 18px; overflow: hidden; } .pf-ln + .pf-ln { border-top: 1px solid var(--line); } .pf-ln summary { list-style: none; display: flex; align-items: center; gap: 12px; padding: 13px 16px; cursor: pointer; } .pf-ln summary::-webkit-details-marker { display: none; }
 .pf-ln summary span { flex: 1; min-width: 0; } .pf-ln summary b { display: block; font-weight: 600; } .pf-ln summary small { display: block; color: var(--mut); font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .pf-ln summary svg { width: 15px; height: 15px; color: var(--mut); transition: transform .2s; } .pf-ln[open] summary svg { transform: rotate(90deg); }
 .pf-ln[open] summary small { display: none; } .pf-in { padding: 0 16px 16px; } .pf-in .pf-val { margin-top: 0; } .pf-in .pf-act .btn { flex: none; }
+.aud-row { display: grid; gap: 8px; width: 100%; text-align: left; background: var(--s1); border-radius: 22px; padding: 16px 18px; margin: 0 0 14px; } .aud-h { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; } .aud-h b { font: 650 17px/1.2 var(--disp); } .aud-h small { color: var(--mut); font-size: 13px; }
+.aud-p { color: var(--tx2); font-size: 14.5px; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; } .aud-m { color: var(--tx); font-size: 14px; font-weight: 600; }
+.aud ul { list-style: none; margin: 0; padding: 0; } .aud li { padding: 14px 0; border-top: 1px solid var(--line); font-size: 15.5px; line-height: 1.45; } .aud ul:first-child li:first-child { border-top: 0; padding-top: 4px; } .aud h3 { margin: 18px 0 6px; font: 650 16px/1.2 var(--disp); color: var(--ch, var(--tx)); }
 .arch-row { display: flex; align-items: center; justify-content: space-between; width: 100%; margin: 18px 0 0; padding: 14px 4px; color: var(--mut); font-size: 13.5px; border-top: 1px solid var(--s2); }
 .arch-row svg { width: 15px; height: 15px; }
 .gstatus { position: relative; display: flex; align-items: center; justify-content: space-between; margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.06); font-size: 14px; color: var(--tx2); }
@@ -450,6 +453,7 @@ button.caption { text-align: left; width: 100%; font: inherit; font-size: 13.5px
 .lab-v b { display: block; margin: 8px 0 1px; font: 650 19px/1.15 var(--disp); } .lab-v b.lab-hi { color: var(--good); } .lab-vs.four small { white-space: nowrap; } .lab-v small { display: block; font-size: 13.5px; line-height: 1.3; color: var(--tx2); } .lab-v small.on { color: var(--c); font-weight: 600; } .lab-l { margin: 14px 0 0; padding: 12px 15px; border-radius: 16px; background: var(--s1); color: var(--tx2); } .lab-l b { color: var(--tx); } .lab-what { margin: 0; font: 650 19px/1.25 var(--disp); }
 .lab-tests h2 { margin-bottom: 12px; } .test { display: grid; gap: 6px; width: 100%; text-align: left; padding: 14px 16px; margin: 0 0 10px; border-radius: 18px; background: var(--s1); border: 1px solid var(--line); } .test > b { font-weight: 600; font-size: 16px; line-height: 1.3; } .test > span:not(.pill) { font-weight: 600; font-size: 14px; } .test .res { color: var(--good); } .test small { color: var(--mut); font-size: 13.5px; }
 .tst { gap: 6px !important; } .tst h3 { margin: 12px 0 0; font: 650 16px/1.3 var(--disp); } .tst p { margin: 0; color: var(--tx2); } .tst .tl { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--s2); color: var(--tx); } .tst .tl span:last-child { color: var(--tx2); white-space: nowrap; }
+.wall .two { position: absolute; z-index: 1; right: 6px; top: 9px; padding: 3px 7px; border-radius: 9px; background: rgba(8,8,10,.84); color: #fff; font-size: 12px; font-weight: 600; }
 .wall .st { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; height: 32px; padding: 0 8px; display: flex; align-items: center; justify-content: space-between; background: rgba(8,8,10,.84); color: #fff; font-size: 15px; font-weight: 650; font-variant-numeric: tabular-nums; } .wall .st span { display: flex; align-items: center; gap: 4px; } .wall .st svg { width: 13px; height: 13px; flex: none; }
 .fol { display: flex; justify-content: space-between; margin: 2px -6px 0; } .fol button { flex: 1; min-width: 0; text-align: center; } .fol img { width: 50px; height: 50px; border-radius: 50%; display: block; margin: 0 auto; box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--c); } .fol b { display: block; font: 650 17px/1.2 var(--disp); margin-top: 9px; } .fol span { display: block; font-size: 12.5px; color: var(--tx2); white-space: nowrap; } .fol i { display: flex; align-items: center; justify-content: center; gap: 4px; font: 650 15px/1.3 var(--disp); color: var(--tx); } .fol img + i { margin-top: 9px; } .fol i svg { width: 13px; height: 13px; flex: none; color: var(--tx2); } .fol i + span { margin-top: 3px; } .fol-l svg { width: 13px; height: 13px; vertical-align: -2px; margin-right: 4px; } .fol-l { margin: 8px 0 16px; text-align: center; color: var(--mut); font-size: 13px; }
 .pro { margin: 0 0 16px; } .pro-t { display: flex; align-items: center; gap: 16px; } .pro-t img { width: 76px; height: 76px; border-radius: 50%; flex: none; } .pro-s { flex: 1; display: flex; justify-content: space-around; text-align: center; } .pro-s b { display: block; font: 650 20px/1.2 var(--disp); } .pro-s span { font-size: 13.5px; color: var(--tx2); } .pro-n { display: block; font-size: 16px; font-weight: 650; margin-top: 12px; } .pro-b { margin: 3px 0 0; font-size: 15px; line-height: 1.4; color: var(--tx2); display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; } .pro .btn { margin-top: 12px; }
@@ -974,8 +978,10 @@ function usageCard(box){ var now = istNow(), d = now.toISOString().slice(0, 10),
 // posts with numbers, newest first (all channels)
 function allPosts(){ var rev = {}, mt = matchAll(); Object.keys(mt).forEach(function(n){ rev[mt[n].ig_id] = n; });
   var trialIds = {}; ((S.trial && S.trial.rows) || []).forEach(function(r){ if (r.media_id) trialIds[r.media_id] = r; });
+  // reposts he put up by hand before the studio kept a row for them (trial-plan.json history): matched by reel and day, else the 18 Dec repost passed for the main post
+  var byHand = {}; ((S.trial && S.trial.history) || []).forEach(function(h){ if (h.reel && h.day) byHand[h.reel + ' ' + h.day] = { day: h.day + '-r', kind: h.kind }; });
   var out = []; ORDER.forEach(function(k){ ((S.perf[k] && S.perf[k].media) || []).forEach(function(m){ if (!m.posted_at) return; var n = rev[m.ig_id] || (m.template_id && S.caps && S.caps[m.template_id] ? m.template_id : null);
-    var tr = trialIds[m.ig_id], rp = tr && /-r$/.test(tr.day); out.push({ ch: k, m: m, name: n, trial: !!tr, type: !tr ? 'main' : rp && (!tr.kind || tr.kind === 'winner') ? 'repost' : !rp && String(tr.day) >= NEW_LOOK_FROM ? 'look' : 'trial', fresh: Date.now() - Date.parse(m.posted_at) < DAY || m.views == null }); }); });
+    var tr = trialIds[m.ig_id] || (n && byHand[n + ' ' + istDay(m.posted_at)]) || null, rp = tr && /-r$/.test(tr.day); out.push({ ch: k, m: m, name: n, trial: !!tr, type: !tr ? 'main' : rp && (!tr.kind || tr.kind === 'winner') ? 'repost' : !rp && String(tr.day) >= NEW_LOOK_FROM ? 'look' : 'trial', fresh: Date.now() - Date.parse(m.posted_at) < DAY || m.views == null }); }); });
   return out.sort(function(a, b){ return a.m.posted_at < b.m.posted_at ? 1 : -1; }); }
 // only posts matched to one of our reels: an unmatched one (a re-post, say) has no cover to show; it stays in the Library
 function recentPosts(n){ return allPosts().filter(function(p){ return p.name; }).slice(0, n); }
@@ -1156,9 +1162,12 @@ var PERIODS = [[0, 'All time'], [30, 'Last 30 days'], [7, 'Last 7 days']], TYPES
 function ytPosts(){ return ((S.ytv && S.ytv.videos) || []).filter(function(v){ return v.publishedAt; }).map(function(v){ var n = v.reel && S.caps && S.caps[v.reel] ? v.reel : null, t = String(v.title || '').replace(/\s*#shorts\b/i, '');
   return { ch: v.ch, yt: v, name: n, title: n ? titleOf(n) : t, type: 'main', m: { posted_at: v.publishedAt, views: v.views, likes: v.likes, comments: v.comments, permalink: v.url, caption: t, watch_avg_ms: v.watchSeconds == null ? null : v.watchSeconds * 1000 } }; }); }
 // All channels, both platforms (client 25 Dec 09:10 IST: the Library as "one go to place"): one tile per reel with its views on each, never added up. A reel that went
-// out twice on Instagram (a trial, then the main post; a repost) is one tile, its main post; each post still has its own tile under Instagram.
+// out twice on Instagram (a trial, then the main post; a repost) is one tile, its main post; each post still has its own tile under Instagram. Posted twice as a main
+// reel: the one with more views, never simply the newer one (26 Dec 2026: number wiggle showed its repost's 8.9K, not the original's 170.5K). The tile says "2 posts".
+function better(p, o){ return (p.type === 'main') - (o.type === 'main') || (+p.m.views || 0) - (+o.m.views || 0); }
+function igPosts(n){ return allPosts().filter(function(y){ return y.name === n; }).sort(function(a, b){ return better(b, a); }); }
 function bothPosts(){ var y = {}, by = {}, out = []; ytPosts().forEach(function(p){ if (p.name && !y[p.name]) y[p.name] = p; });
-  allPosts().forEach(function(p){ if (!p.name) { out.push(p); return; } var o = by[p.name]; if (!o) out.push(by[p.name] = o = { ch: p.ch, name: p.name, on: p.m.posted_at }); if (!o.m || (o.type !== 'main' && p.type === 'main')) { o.m = p.m; o.type = p.type; o.trial = p.trial; o.fresh = p.fresh; } o.y = y[p.name]; });
+  allPosts().forEach(function(p){ if (!p.name) { out.push(p); return; } var o = by[p.name]; if (!o) out.push(by[p.name] = o = { ch: p.ch, name: p.name, on: p.m.posted_at, n: 0 }); o.n++; if (!o.m || better(p, o) > 0) { o.m = p.m; o.type = p.type; o.trial = p.trial; o.fresh = p.fresh; } o.y = y[p.name]; });
   ytPosts().forEach(function(p){ if (!p.name || !by[p.name]) out.push(p); }); return out.sort(function(a, b){ return (a.on || a.m.posted_at) < (b.on || b.m.posted_at) ? 1 : -1; }); }
 function igNums(p){ return p.yt ? null : p.m; } function ytNums(p){ return p.yt ? p.m : p.y ? p.y.m : null; }
 function libSorts(){ return SORTS[LIB.on].concat(LIB.on === 'yt' && ytPosts().some(function(p){ return p.m.watch_avg_ms != null; }) ? [['watch', 'Watch time']] : []); }
@@ -1217,7 +1226,7 @@ function drawLibrary(box){
   bar.appendChild(el('span', null, posts.length + (both ? ' reel' : ' post') + (posts.length === 1 ? '' : 's'))); box.appendChild(bar);
   if (CM.on) { bar.lastChild.remove(); var bk = el('button', 'btn', 'Back to posts'); bk.type = 'button'; bk.addEventListener('click', function(){ CM.on = false; ENTER = 'enter'; draw(); }); sb.replaceWith(bk); cmList(box, LIB.on === 'both' ? 'all' : LIB.on, LIB.ch); return; }
   var k = libSort()[0], strip = both || k === 'new', wall = el('div', strip ? 'wall' : 'wall sorted'); box.appendChild(wall);
-  posts.slice(0, LIB.max).forEach(function(p){ var c = p.name ? cover(p.name, { ch: p.ch }) : cover(null, { ch: p.ch, ph: p.title || firstLine(p.m.caption) || 'Post' }); if (LIB.ch === 'all') c.appendChild(el('div', 'stripe'));
+  posts.slice(0, LIB.max).forEach(function(p){ var c = p.name ? cover(p.name, { ch: p.ch }) : cover(null, { ch: p.ch, ph: p.title || firstLine(p.m.caption) || 'Post' }); if (both && p.n > 1) c.appendChild(el('div', 'two', p.n + ' posts')); if (LIB.ch === 'all') c.appendChild(el('div', 'stripe'));
     if (strip) libStrip(c, p, both, yt); else { badge(c, null, libTxt(p)); var un = libUnit(p); if (un) c.querySelector('.badge').appendChild(el('small', null, ' ' + un)); else c.querySelector('.badge').classList.add('none'); } var b = el('button'); b.type = 'button'; b.setAttribute('data-post', p.name || ''); b.appendChild(c); b.addEventListener('click', function(){ openPostDetail(p); }); wall.appendChild(b); });
   if (posts.length > LIB.max) { var mo = el('button', 'btn full', 'Show more'); mo.type = 'button'; mo.id = 'lib-more'; mo.addEventListener('click', function(){ LIB.max += 60; draw(); }); box.appendChild(mo); }
   if (!posts.length) box.appendChild(el('div', 'allset', extra ? 'No posts match this filter.' : 'No posts here yet.'));
@@ -1233,12 +1242,23 @@ function gStats(k){ var pf = S.perf[k]; if (!pf) return null; var acc = (pf.acco
 function cadTxt(k){ var cc = CH[k] || {}, cad = cc.cadence, per = cc.perDay > 1 ? cc.perDay + ' a day' : ''; if (cc.home === 'lab') return 'In the Lab'; return (cad === 'daily' || !cad ? 'Daily' + (per ? ', ' + per : '') + (cc.trial ? ' + trial' : '') : !cad.length ? (((S.perf[k] || {}).media || []).length || Object.keys(S.ticks).some(function(n){ return chOf(n) === k; }) ? 'No fixed days' : 'Not started yet') : cad.join(' \u00b7 ') + (per ? '\n' + per : '')); }
 function gTop(k){ var p = prof(k) || {}, top = el('div', 'gtop'), im = new Image(); im.src = p.logo || ''; im.alt = ''; top.appendChild(im); var who = el('div'); who.appendChild(el('b', null, chName(k))); who.appendChild(el('small', null, p.username || '')); top.appendChild(who); top.appendChild(el('div', 'cad', cadTxt(k))); return top; }
 function archRow(box){ var a = el('button', 'arch-row'); a.type = 'button'; a.appendChild(el('span', null, 'Archive: older notes, references, tool reports')); a.appendChild(svg(I.chev)); a.addEventListener('click', function(){ go('archive'); }); box.appendChild(a); }
+// the morning audit (client 26 Dec 2026: "Where do I see latest audit in app?"): one row on top of Growth, the whole of it in a sheet. Asked for when Growth opens,
+// at most every 10 minutes, never by the timer or the quiet reload (a few database rows each time)
+var AUD = { at: 0, card: null };
+function audGet(){ if (Date.now() - AUD.at < 6e5) return; AUD.at = Date.now(); get('/api/cards').then(function(d){ var c = (d.cards || []).filter(function(x){ return x && (x.kind || 'audit') === 'audit' && x.day; })[0] || null, was = JSON.stringify(AUD.card); AUD.card = c; if (SCREEN === 'growth' && JSON.stringify(c) !== was) draw(); }, function(){ AUD.at = 0; }); }
+function audName(c){ return c.day === today() ? 'Today\u2019s audit' : 'Latest audit'; }
+function audWhen(c){ var t = c.at && istDay(c.at) === c.day ? istTime(c.at) : ''; return (c.day === today() ? '' : niceDay(c.day)) + (c.day !== today() && t ? ', ' : '') + t; }
+function audRow(box){ audGet(); var c = AUD.card; if (!c) return; var p = (c.points || [])[0] || '', b = el('button', 'aud-row'), h = el('span', 'aud-h'); b.type = 'button'; h.appendChild(el('b', null, audName(c))); h.appendChild(el('small', null, audWhen(c))); b.appendChild(h); if (p) b.appendChild(el('span', 'aud-p', p));
+  b.appendChild(el('span', 'aud-m', 'Read all')); b.addEventListener('click', function(){ openAudit(c); }); box.appendChild(b); }
+function openAudit(c){ var hd = el('div'), body = el('div', 'aud'), ul = function(a){ var u = el('ul'); a.forEach(function(t){ u.appendChild(el('li', null, t)); }); return u; };
+  hd.appendChild(el('h2', null, audName(c))); hd.appendChild(el('p', 'sub', audWhen(c))); if ((c.points || []).length) body.appendChild(ul(c.points));
+  ORDER.forEach(function(k){ var a = (c.channels || {})[k]; if (!a || !a.length) return; var h = el('h3', null, chName(k)); h.setAttribute('data-ch', k); body.appendChild(h); body.appendChild(ul(a)); }); openSheet(hd, body); }
 function drawGrowth(box){
   box.appendChild(el('div', 'kicker', 'Growth'));
   var tf = 0, tw = 0; ORDER.forEach(function(k){ var g = gStats(k); if (g && g.last) { tf += +g.last.followers; if (g.wk) tw += g.last.followers - g.wk.followers; } });
   var h = el('h2', 'hero'); h.appendChild(document.createTextNode(fmt(tf) + ' ')); h.appendChild(el('em', null, 'followers')); box.appendChild(h);
   var dl = el('p', 'sub hero-d'); dl.appendChild(diffTxt(tw, ' this week, all channels')); box.appendChild(dl);
-  profRow(box);
+  audRow(box); profRow(box);
   var notes = S.cfg.growth || {};
   ORDER.forEach(function(k){ var g = el('button', 'gcard'); g.type = 'button'; g.setAttribute('data-ch', k); box.appendChild(g); g.appendChild(gTop(k)); var st = gStats(k);
     if (!st) { var sk = el('div', 'skel'); sk.style.height = '90px'; sk.style.marginTop = '14px'; g.appendChild(sk); return; }
@@ -1507,8 +1527,8 @@ function viewer(name, file, pic){ var src = file || videoUrl(name); if (!src) { 
 
 // a posted reel: its numbers against the channel's usual
 // one platform's part of an opened reel: name, when it went up, its link, its numbers
-function platBlock(q){ var m = q.m, box = el('section', 'pn'), h = el(m.permalink ? 'a' : 'div', 'pn-h'), t = el('span');
-  t.appendChild(el('b', null, q.yt ? 'YouTube' : 'Instagram')); t.appendChild(el('small', null, relDay(istDay(m.posted_at)) + ', ' + istTime(m.posted_at))); h.appendChild(t);
+function platBlock(q, many){ var m = q.m, box = el('section', 'pn'), h = el(m.permalink ? 'a' : 'div', 'pn-h'), t = el('span');
+  t.appendChild(el('b', null, q.yt ? 'YouTube' : 'Instagram' + (many ? { main: '', repost: ', repost', trial: ', trial', look: ', new look trial' }[q.type] || '' : ''))); t.appendChild(el('small', null, relDay(istDay(m.posted_at)) + ', ' + istTime(m.posted_at))); h.appendChild(t);
   if (m.permalink) { h.href = m.permalink; h.target = '_blank'; h.rel = 'noopener'; h.setAttribute('aria-label', 'Open on ' + (q.yt ? 'YouTube' : 'Instagram')); var o = el('span', 'pn-o', 'Open'); o.appendChild(svg(I.ext)); h.appendChild(o); }
   box.appendChild(h);
   if (!q.yt && q.fresh && m.views == null) box.appendChild(el('div', 'vs', 'Its numbers arrive with the next Instagram read, ' + nextRead() + '.'));
@@ -1518,8 +1538,8 @@ function platBlock(q){ var m = q.m, box = el('section', 'pn'), h = el(m.permalin
 function openPostDetail(p){ var m = p.m, body = el('div'), x = { ch: p.ch, kind: p.trial ? 'trial' : 'main' };
   if (p.name) body.appendChild(player(p.name));
   // each platform's own numbers and link, the one he came from first; never added up (client 25 Dec 09:10 IST: the Library as one place to go)
-  var row = el('div', 'steps'), ig = p.yt ? p.name && allPosts().filter(function(y){ return y.name === p.name; }).sort(function(a, b){ return (b.type === 'main') - (a.type === 'main'); })[0] : p, yt = p.yt ? p : p.name && ytPosts().filter(function(y){ return y.name === p.name; })[0];
-  (p.yt ? [yt, ig] : [ig, yt]).forEach(function(q){ if (q) body.appendChild(platBlock(q)); });
+  var row = el('div', 'steps'), all = p.name ? igPosts(p.name) : [], ig = p.yt ? all[0] : p, more = all.filter(function(y){ return ig && y.m.ig_id !== ig.m.ig_id; }), yt = p.yt ? p : p.name && ytPosts().filter(function(y){ return y.name === p.name; })[0];
+  (p.yt ? [yt, ig].concat(more) : [ig].concat(more, yt)).forEach(function(q){ if (q) body.appendChild(platBlock(q, more.length > 0)); });   // posted more than once: every post with its own date and numbers
   if (p.name && capOf(p.name).caption) { var t = postText({ name: p.name, kind: 'main' }); row.appendChild(mkBtn('Copy post text', 'copy', function(b){ copy(t, b); })); row.lastChild.classList.add('full'); }
   body.appendChild(row); cmInPost(body, ig ? ig.m.ig_id : null, yt ? yt.yt.id : null, (ig && +ig.m.comments || 0) + (yt && +yt.m.comments || 0));
   openSheet(head(x, p.name ? titleOf(p.name) : p.title || firstLine(m.caption) || 'Post'), body); }

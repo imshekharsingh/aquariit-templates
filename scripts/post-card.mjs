@@ -15,7 +15,7 @@ if (!/^[a-z0-9-]{1,60}$/.test(id)) die('id must be lowercase letters, digits and
 if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) die('day must be YYYY-MM-DD');
 const isList = (v) => Array.isArray(v) && v.every((x) => typeof x === 'string');
 if (card.points !== undefined && !isList(card.points)) die('points must be a list of strings');
-for (const [k, v] of Object.entries(card.channels || {})) { if (!['web', 'tech', 'c3'].includes(k)) die(`unknown channel "${k}" (web, tech, c3)`); if (!isList(v)) die(`channels.${k} must be a list of strings`); }
+for (const [k, v] of Object.entries(card.channels || {})) { if (!['web', 'tech', 'c3', 'story', 'toggle'].includes(k)) die(`unknown channel "${k}" (web, tech, c3, story, toggle)`); if (!isList(v)) die(`channels.${k} must be a list of strings`); }
 const body = { kind, day, title: card.title, points: card.points || [], channels: card.channels || {} };
 if (!body.points.length && !Object.values(body.channels).some((v) => v.length)) die('the card is empty');
 console.log(`Card ${id} (${kind}, ${day}): ${body.points.length} points, channels ${Object.keys(body.channels).join(', ') || 'none'}`);
