@@ -9,6 +9,8 @@
 //              (POST /api/shorts/claim) before the upload. If either cannot be read, nothing goes up and he gets one alert. Then it marks the key (/api/shorts).
 //   MODE=dress REEL=<reel> [VIDEO=<id>]      no upload: puts the reel's cover on a Short already up (VIDEO, else the link the app keeps) and adds it to the
 //              channel's playlist (design/auto-post.json youtube.channels.<ch>.playlist). A post does the same by itself after the upload.
+//   MODE=retitle REEL=<reel> VIDEO=<id>      no upload: gives a Short already up the title written in templates/studio/shorts.json and changes nothing else.
+//              Prints the old title first. Only with the client's yes: it changes what is public.
 //   MODE=check REEL=<web|tech|c3|story|toggle>     no upload, no change: names the connected channel, its newest 50 uploads with their views, whether its playlist exists and the permissions given. For a new channel
 //              that has no reel yet.
 //   KEY (optional): the app key (reel name, or trial:YYYY-MM-DD); default = templates/studio/shorts.json reels.<reel>.key, else the reel name.
@@ -26,7 +28,7 @@ const SITE = (process.env.SITE_BASE || 'https://templates.aquariit.com').replace
 const RUN = `${String(process.env.RUN || '').trim() || 'hand'}-${process.pid}-${Date.now()}`, LAST = process.env.LAST !== '0', wait = (ms) => new Promise((r) => setTimeout(r, ms * Number(process.env.WAIT_SCALE || 1)));
 const die = (m) => { console.error('✗ ' + m); process.exit(1); };
 const CHECK = MODE === 'check';
-if (!['test', 'post', 'dress', 'check'].includes(MODE)) die('MODE is test, post, dress or check.');
+if (!['test', 'post', 'dress', 'retitle', 'check'].includes(MODE)) die('MODE is test, post, dress, retitle or check.');
 if (VIDEO && !/^[\w-]{11}$/.test(VIDEO)) die('VIDEO is an 11-letter YouTube id.');
 if (!CHECK && !/^showreel-[a-z0-9-]{1,60}$/.test(REEL)) die('REEL is a showreel name. Nothing was uploaded.');
 const cfg = loadCfg(), yt = cfg.youtube || {}, caps = loadCaps(), m = CHECK ? { channel: REEL } : caps[REEL];
@@ -119,6 +121,19 @@ if (CHECK) {
   const ti = await fetch('https://oauth2.googleapis.com/tokeninfo', { method: 'POST', body: new URLSearchParams({ access_token: acc.access_token }) }).then((x) => x.json(), () => null);   // names only; the key is never printed
   console.log(`PERMISSIONS: ${ti && ti.scope ? ti.scope.split(' ').map((x) => x.split('/').pop()).join(', ') : 'could not read'}`);
   process.exit(0);
+}
+if (MODE === 'retitle') {
+  if (!VIDEO || !words.title) await halt('retitle needs VIDEO and a title for the reel in templates/studio/shorts.json. Nothing was changed.');
+  const get = async () => { const g = await api(`/youtube/v3/videos?part=snippet&id=${VIDEO}`); return g.ok && g.j.items && g.j.items[0] ? g.j.items[0].snippet : null; }, was = await get();
+  if (!was || was.channelId !== acc.channel_id) await halt(`${VIDEO} is not on ${acc.channel}. Nothing was changed.`);
+  console.log(`OLD TITLE: ${was.title}`); console.log(`NEW TITLE: ${title}`);
+  if (DRY || was.title === title) { console.log(DRY ? 'DRY: stopped before any change.' : 'Already has that title.'); process.exit(0); }
+  // videos.update clears every writable snippet field that is left out, so all of them go back as they were
+  const snippet = { title, categoryId: was.categoryId }; for (const k of ['description', 'tags', 'defaultLanguage', 'defaultAudioLanguage']) if (was[k] !== undefined) snippet[k] = was[k];
+  const up = await api('/youtube/v3/videos?part=snippet', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: VIDEO, snippet }) });
+  if (!up.ok) await halt(`YouTube refused the new title (HTTP ${up.status}): ${String((up.j.error && up.j.error.message) || '').replace(/<[^>]*>/g, '').slice(0, 200)}`);
+  const now = await get(), same = now && ['description', 'categoryId', 'tags', 'defaultLanguage', 'defaultAudioLanguage'].every((k) => JSON.stringify(now[k]) === JSON.stringify(was[k]));
+  console.log(`RETITLED: ${now ? now.title : 'could not read it back'} | everything else ${same ? 'unchanged' : 'NOT the same, look at it'}`); process.exit(now && now.title === title && same ? 0 : 1);
 }
 if (MODE === 'dress') {
   const sh = await read('/api/shorts'), rec = sh.posted && sh.posted[KEY], id = VIDEO || (/(?:shorts\/|v=|youtu\.be\/)([\w-]{11})/.exec((rec && rec.url) || '') || [])[1];

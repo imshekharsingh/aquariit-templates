@@ -90,6 +90,9 @@
       "title": "Make your tab underline slide, not jump, with one line and transform #Shorts",
       "description": "You tap a tab and the underline blinks to its new place. It feels cheap because nothing moves.\n\nEach tab draws its own border, so one switches off as another switches on.\n\nUse one line for the whole bar and move it:\ntransform: translateX(the tab's left) scaleX(the tab's width);\ntransition: transform .3s;\n\nWith a line 1px wide and transform-origin: left, it slides to the new tab and stretches to fit.\n\nJump or slide, which do you like more? One word in the comments.\n\nSubscribe for a one-line web fix every day.\n\n#css #uidesign #webdev #Shorts"
     },
+    "showreel-100-timetable": { "title": "Where did the station names go? 🚉 #Shorts" },
+    "showreel-93-tabmono": { "title": "Why does your timer wiggle? 🔢 #Shorts" },
+    "showreel-96-ticker": { "title": "Why does your ticker jump back on every loop? 📰 #Shorts" },
     "showreel-46-tabwiggle": {
       "key": "trial:2026-12-31-r",
       "title": "Why your tabs wiggle when you tap them, and the CSS fix #Shorts",
