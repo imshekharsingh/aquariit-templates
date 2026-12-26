@@ -11,7 +11,7 @@ concurrency:
 jobs:
   usage:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -21,4 +21,4 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           VIEW_KEY: ${{ inputs.key }}
-        run: set -o pipefail; node scripts/private-view.mjs need; node scripts/cf-usage-probe.mjs | node scripts/private-view.mjs lock; echo '== now'; node scripts/store-cleanup.mjs list; echo '== 10 Jan'; ADD=15 node scripts/store-cleanup.mjs list
+        run: set -o pipefail; node scripts/private-view.mjs need; which ffmpeg >/dev/null || { sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg >/dev/null; }; node scripts/ref-size-probe.mjs | node scripts/private-view.mjs lock
