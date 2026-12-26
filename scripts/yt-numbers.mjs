@@ -18,6 +18,9 @@ export const ageOf = (h) => (h < 1 ? Math.round(h * 60) + ' min' : h < 48 ? Math
 // which reel is this video? The studio's own mark first, then the link the app keeps (keys: a reel name, or trial:<day>[-r] looked up in the plan).
 export function reelOf(v, marks, links) { return (v.tags || []).map((t) => marks.get(t)).find(Boolean) || links.get(v.id) || null; }
 
+// only our Shorts are compared and the first went up on FROM (its Instagram post at most 3 days earlier): older Instagram readings are database rows read for nothing (25 Dec 2026). Never past the old 60 days.
+export const igDays = (now) => Math.min(60, Math.max(7, Math.ceil((now - Date.parse(FROM + 'T00:00:00Z')) / 864e5) + 4));
+
 // the same reel on Instagram when it was as old as the Short is now: the saved reading nearest in age, and only one within 40% (or 1 h) of it.
 // A reel posted twice (deleted and put up again) counts from its newest post near the Short's day.
 export function igAtAge(reel, bornMs, hours, { media = [], runs = [] }) {
@@ -56,7 +59,7 @@ async function main() {
     for (let i = 0; i < ids.length; i += 50) { const v = await get(`${API}/videos?part=snippet,statistics,status,contentDetails,processingDetails&id=${ids.slice(i, i + 50).join(',')}`); if (!v.ok) whole = false;
       for (const x of v.j.items || []) vids.push({ id: x.id, title: x.snippet.title, tags: x.snippet.tags, born: Date.parse(x.snippet.publishedAt), st: x.statistics || {}, status: x.status, processing: (x.processingDetails || {}).processingStatus,
         region: (x.contentDetails || {}).regionRestriction, ageLimit: ((x.contentDetails || {}).contentRating || {}).ytRating === 'ytAgeRestricted', seconds: isoSeconds(x.contentDetails.duration) }); }
-    const ig = await site(`/api/perf?days=60&extra=1&account=${encodeURIComponent((cfg.channels[ch] || {}).account || '')}`);
+    const ig = await site(`/api/perf?days=${igDays(now)}&extra=1&account=${encodeURIComponent((cfg.channels[ch] || {}).account || '')}`);
     const rows = vids.filter((v) => !/^\s*\[test\]/i.test(v.title)).map((v) => { const reel = reelOf(v, marks, links), h = (now - v.born) / HOUR, x = reel && igAtAge(reel, v.born, h, ig); return { ...v, reel, h, x, n: v.st.viewCount == null ? null : +v.st.viewCount }; });
     const ours = rows.filter((r) => r.reel), pairs = ours.filter((r) => r.x && r.n != null);
     console.log(`AUDIT_YT ${ch}: ${me.statistics.hiddenSubscriberCount ? 'subscribers hidden' : me.statistics.subscriberCount + ' subscribers'}; ${ours.length} Shorts since ${FROM}${rows.length > ours.length ? ` (+${rows.length - ours.length} not from the studio)` : ''}, median ${med(ours.map((r) => r.n)) ?? '-'} views`
