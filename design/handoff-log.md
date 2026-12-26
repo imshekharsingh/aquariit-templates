@@ -8,6 +8,9 @@ Format (at most 6 lines):
 
 
 
+## 26 Dec 2026 · claude/yt-short-titles · YouTube titles no longer end in "..."
+- scripts/yt-words.mjs: a reel without its own words in templates/studio/shorts.json now keeps the whole sentences of its first caption line that fit (92 letters), instead of a cut one.
+
 ## 25 Dec 2026 ~16:30 IST · claude/project-thread-yzztvf · References 58 to 63 studied, one learning plan for the client's review
 - Twelve glass controls in one reel: we take only the button that fills up and then says the result (web trial "Why do people tap Send twice?"). Notes RS-58 to RS-63 in design/references.md.
 - The plan (twelve clips, four lessons to try first, keep or drop numbers) is a Claude Doc for the client; nothing is built from it before the client chooses.
