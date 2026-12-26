@@ -167,7 +167,8 @@ main { position: relative; }
 .ask-note { width: 100%; font: 400 15px/1.4 var(--ui); color: var(--tx); background: var(--s2); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
 .dayv { margin: 0 0 18px; } .dayv-h { display: flex; align-items: baseline; gap: 10px; margin: 0 0 8px; } .dayv-h h2 { margin: 0; font: 650 22px/1.1 var(--disp); } .dayv-h span { color: var(--mut); font-size: 13px; }
 .dayv:not(.near) .dayv-h h2 { font-size: 17px; }
-.dayv-h.first { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: center; margin-bottom: 12px; } .dayv-h.first .upd { grid-row: 2; margin: 0; } .sort { grid-area: 1 / 2 / 3 / 3; display: flex; padding: 3px; border-radius: 999px; background: var(--s1); } .sort button { height: 38px; padding: 0 13px; border-radius: 999px; font-size: 14px; font-weight: 600; color: var(--tx2); } .sort [aria-pressed=true] { background: var(--s3); color: var(--tx); }
+.dayv-h.first { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: center; margin-bottom: 12px; } .dayv-h.first .day-sub { grid-row: 2; margin: 0; } .day-sub .upd { margin: 0; } .daytabs { display: flex; gap: 14px; } .daytabs button { min-height: 44px; margin: -8px 0; padding: 0; border: 0; background: none; color: var(--mut); font: 650 20px/1.1 var(--disp); } .daytabs button[aria-pressed=true] { color: var(--tx); }
+.sort { grid-area: 1 / 2 / 3 / 3; display: flex; padding: 3px; border-radius: 999px; background: var(--s1); } .sort button { height: 38px; padding: 0 13px; border-radius: 999px; font-size: 14px; font-weight: 600; color: var(--tx2); } .sort [aria-pressed=true] { background: var(--s3); color: var(--tx); }
 .lane { display: grid; grid-template-columns: 54px 1fr; gap: 6px 12px; padding: 10px; margin: 0 0 8px; border-radius: 16px; background: var(--s1); border: 1px solid var(--line); align-items: start; }
 .lane.tap { cursor: pointer; } .lane-th { width: 54px; aspect-ratio: 9 / 16; border-radius: 8px; overflow: hidden; background: var(--s2); grid-row: span 2; } .lane-th img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .lane-mid { display: grid; gap: 3px; min-width: 0; } .lane .pill { justify-self: start; } .lane-t { margin: 1px 0 2px; font-weight: 600; font-size: 15px; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
@@ -261,11 +262,11 @@ main { position: relative; }
 .cm-chip[aria-pressed=true] { background: var(--tx); color: var(--bg); }
 .cm { padding: 14px; background: var(--s1); border-radius: var(--r); margin-bottom: 10px; }
 .cm-top { display: flex; gap: 12px; } .cm-top .cover { width: 46px; border-radius: 8px; } .cm-top > div { flex: 1; min-width: 0; }
-.cm-who { color: var(--c, var(--tx2)); font-size: 14px; font-weight: 600; } .cm-of { color: var(--tx2); font-size: 14px; border-left: 2px solid var(--line); padding-left: 8px; margin: 6px 0; }
+.cm-who { color: var(--c, var(--tx2)); font-size: 14px; font-weight: 600; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; } .cm-top { align-items: center; margin-bottom: 14px; } .cm-e + .cm-e { margin-top: 14px; } .cm-e.cm-in { margin-left: 12px; padding-left: 12px; border-left: 2px solid var(--line); } .cm-e .cm-lk { padding-left: 0; } .lib-bar > * { white-space: nowrap; } .cm-chip .cm-new { margin: 0; } .cm-new { color: var(--bg); background: var(--good); font-size: 12px; border-radius: 6px; padding: 2px 6px; margin-right: 6px; } .cm-name { margin-top: 8px; } .cm-wait { color: var(--tx2); font-size: 15px; } .cm-e.us .cm-r { margin-top: 0; } .cm-note { color: var(--tx2); font-size: 15px; line-height: 1.4; margin: 6px 0; } .cm-of { color: var(--tx2); font-size: 14px; border-left: 2px solid var(--line); padding-left: 8px; margin: 6px 0; }
 .cm-t { font-size: 17px; line-height: 1.4; margin: 2px 0 4px; overflow-wrap: anywhere; white-space: pre-line; } .cm-m { color: var(--tx2); font-size: 14px; }
 .cm-r { background: var(--s3); border-radius: 14px; padding: 12px; margin-top: 12px; } .cm-r small { display: block; font-size: 14px; color: var(--tx2); margin-bottom: 2px; } .cm-r p { margin: 0; font-size: 16px; overflow-wrap: anywhere; white-space: pre-line; }
 .cm-r textarea { width: 100%; border: 0; outline: 0; background: none; color: var(--tx); font: inherit; font-size: 16px; padding: 0; resize: vertical; }
-.cm-b { display: flex; gap: 8px; margin-top: 12px; } .cm-b .btn { flex: 1; padding: 0 10px; } .cm-b .btn.go { flex: 1.5; width: auto; }
+.cm-b { display: flex; gap: 8px; margin-top: 12px; } .cm-b .btn { flex: 1; padding: 0 10px; } .cm-b .btn { white-space: nowrap; } .cm-b .btn.go { flex: 1.5; width: auto; } .cm-b .btn.ask { flex: 1.45; }
 .cm-ok { color: var(--good); font-weight: 600; font-size: 14px; } .cm-bad { color: #ff8a73; font-size: 14px; margin: 10px 0 0; } .cm-lk { height: 44px; padding: 0 12px 0 0; color: var(--tx2); font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
 /* library */
 .chips { display: flex; gap: 8px; overflow-x: auto; margin: 12px -20px 16px; padding: 0 20px; scrollbar-width: none; }
@@ -276,6 +277,7 @@ main { position: relative; }
 .wall { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin: 0 -16px; }
 .wall .cover { border-radius: 6px; width: 100%; }
 .wall .cover .badge { font-size: 11px; } .wall.sorted .cover .badge { font-family: inherit; font-size: 17px; font-weight: 650; line-height: 1.15; display: block; text-align: left; } .wall.sorted .cover .badge.none { font-size: 13px; font-weight: 500; opacity: .75; } .wall.sorted .cover .badge small { display: block; font-size: 12.5px; font-weight: 500; opacity: .9; }
+.wall.sorted .cover.done::after { background: linear-gradient(transparent 40%, rgba(0,0,0,.92) 80%); }
 .wall .cover .ph { font-size: 12px; padding: 8px; align-items: center; text-align: left; }
 .tot { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 4px 0 6px; }
 .tot div { background: var(--s1); border-radius: 14px; padding: 12px; }
@@ -304,6 +306,9 @@ main { position: relative; }
 .pf-list { background: var(--s1); border-radius: 18px; overflow: hidden; } .pf-ln + .pf-ln { border-top: 1px solid var(--line); } .pf-ln summary { list-style: none; display: flex; align-items: center; gap: 12px; padding: 13px 16px; cursor: pointer; } .pf-ln summary::-webkit-details-marker { display: none; }
 .pf-ln summary span { flex: 1; min-width: 0; } .pf-ln summary b { display: block; font-weight: 600; } .pf-ln summary small { display: block; color: var(--mut); font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .pf-ln summary svg { width: 15px; height: 15px; color: var(--mut); transition: transform .2s; } .pf-ln[open] summary svg { transform: rotate(90deg); }
 .pf-ln[open] summary small { display: none; } .pf-in { padding: 0 16px 16px; } .pf-in .pf-val { margin-top: 0; } .pf-in .pf-act .btn { flex: none; }
+.aud-row { display: grid; gap: 8px; width: 100%; text-align: left; background: var(--s1); border-radius: 22px; padding: 16px 18px; margin: 0 0 14px; } .aud-h { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; } .aud-h b { font: 650 17px/1.2 var(--disp); } .aud-h small { color: var(--mut); font-size: 13px; }
+.aud-p { color: var(--tx2); font-size: 14.5px; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; } .aud-m { color: var(--tx); font-size: 14px; font-weight: 600; }
+.aud ul { list-style: none; margin: 0; padding: 0; } .aud li { padding: 14px 0; border-top: 1px solid var(--line); font-size: 15.5px; line-height: 1.45; } .aud ul:first-child li:first-child { border-top: 0; padding-top: 4px; } .aud h3 { margin: 18px 0 6px; font: 650 16px/1.2 var(--disp); color: var(--ch, var(--tx)); }
 .arch-row { display: flex; align-items: center; justify-content: space-between; width: 100%; margin: 18px 0 0; padding: 14px 4px; color: var(--mut); font-size: 13.5px; border-top: 1px solid var(--s2); }
 .arch-row svg { width: 15px; height: 15px; }
 .gstatus { position: relative; display: flex; align-items: center; justify-content: space-between; margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.06); font-size: 14px; color: var(--tx2); }
@@ -406,6 +411,9 @@ button.caption { text-align: left; width: 100%; font: inherit; font-size: 13.5px
 .ig-set span { font: 500 11px/1 var(--mono); padding: 8px 10px; border-radius: 8px; background: var(--bg); color: var(--tx2); }
 .ig-set span.on { color: var(--good); } .ig-set span.off { color: #ff8a73; }
 .posted-box { margin-top: 16px; }
+.pn { margin: 6px 0 20px; } .pn .vs { margin-bottom: 0; } .pn .facts { margin-bottom: 8px; }
+.pn-h { display: flex; align-items: center; justify-content: space-between; min-height: 48px; margin-bottom: 8px; color: var(--tx); text-decoration: none; } .pn-h b { display: block; font: 650 17px/1.25 var(--disp); } .pn-h small { color: var(--mut); font-size: 13px; }
+.pn-o { display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 0 15px; border-radius: 20px; background: var(--s2); font-size: 14px; font-weight: 600; } .pn-o svg { width: 15px; height: 15px; }
 .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0 0 14px; }
 .facts div { background: var(--s1); border-radius: 14px; padding: 12px 10px; }
 .facts b { display: block; font: 650 19px/1.1 var(--disp); }
@@ -445,9 +453,12 @@ button.caption { text-align: left; width: 100%; font: inherit; font-size: 13.5px
 .lab-v b { display: block; margin: 8px 0 1px; font: 650 19px/1.15 var(--disp); } .lab-v b.lab-hi { color: var(--good); } .lab-vs.four small { white-space: nowrap; } .lab-v small { display: block; font-size: 13.5px; line-height: 1.3; color: var(--tx2); } .lab-v small.on { color: var(--c); font-weight: 600; } .lab-l { margin: 14px 0 0; padding: 12px 15px; border-radius: 16px; background: var(--s1); color: var(--tx2); } .lab-l b { color: var(--tx); } .lab-what { margin: 0; font: 650 19px/1.25 var(--disp); }
 .lab-tests h2 { margin-bottom: 12px; } .test { display: grid; gap: 6px; width: 100%; text-align: left; padding: 14px 16px; margin: 0 0 10px; border-radius: 18px; background: var(--s1); border: 1px solid var(--line); } .test > b { font-weight: 600; font-size: 16px; line-height: 1.3; } .test > span:not(.pill) { font-weight: 600; font-size: 14px; } .test .res { color: var(--good); } .test small { color: var(--mut); font-size: 13.5px; }
 .tst { gap: 6px !important; } .tst h3 { margin: 12px 0 0; font: 650 16px/1.3 var(--disp); } .tst p { margin: 0; color: var(--tx2); } .tst .tl { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--s2); color: var(--tx); } .tst .tl span:last-child { color: var(--tx2); white-space: nowrap; }
-.plat { margin: 4px 0 14px; } .plat button { flex: 1; height: 42px; font-size: 16px; } .lib-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 14px; } .lib-bar .btn { height: 44px; padding: 0 16px; font-size: 15px; } .lib-bar span { color: var(--mut); font-size: 13.5px; text-align: right; }
+.wall .two { position: absolute; z-index: 1; right: 6px; top: 9px; padding: 3px 7px; border-radius: 9px; background: rgba(8,8,10,.84); color: #fff; font-size: 12px; font-weight: 600; }
+.wall .st { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; height: 32px; padding: 0 8px; display: flex; align-items: center; justify-content: space-between; background: rgba(8,8,10,.84); color: #fff; font-size: 15px; font-weight: 650; font-variant-numeric: tabular-nums; } .wall .st span { display: flex; align-items: center; gap: 4px; } .wall .st svg { width: 13px; height: 13px; flex: none; }
+.fol { display: flex; justify-content: space-between; margin: 2px -6px 0; } .fol button { flex: 1; min-width: 0; text-align: center; } .fol img { width: 50px; height: 50px; border-radius: 50%; display: block; margin: 0 auto; box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--c); } .fol b { display: block; font: 650 17px/1.2 var(--disp); margin-top: 9px; } .fol span { display: block; font-size: 12.5px; color: var(--tx2); white-space: nowrap; } .fol i { display: flex; align-items: center; justify-content: center; gap: 4px; font: 650 15px/1.3 var(--disp); color: var(--tx); } .fol img + i { margin-top: 9px; } .fol i svg { width: 13px; height: 13px; flex: none; color: var(--tx2); } .fol i + span { margin-top: 3px; } .fol-l svg { width: 13px; height: 13px; vertical-align: -2px; margin-right: 4px; } .fol-l { margin: 8px 0 16px; text-align: center; color: var(--mut); font-size: 13px; }
+.pro { margin: 0 0 16px; } .pro-t { display: flex; align-items: center; gap: 16px; } .pro-t img { width: 76px; height: 76px; border-radius: 50%; flex: none; } .pro-s { flex: 1; display: flex; justify-content: space-around; text-align: center; } .pro-s b { display: block; font: 650 20px/1.2 var(--disp); } .pro-s span { font-size: 13.5px; color: var(--tx2); } .pro-n { display: block; font-size: 16px; font-weight: 650; margin-top: 12px; } .pro-b { margin: 3px 0 0; font-size: 15px; line-height: 1.4; color: var(--tx2); display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; } .pro .btn { margin-top: 12px; }
+.plat { margin: 4px 0 14px; } .plat button { flex: 1; height: 42px; font-size: 16px; } .lib-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 14px; } .lib-bar .btn { height: 44px; padding: 0 14px; font-size: 15px; } .lib-bar span { color: var(--mut); font-size: 13.5px; text-align: right; }
 .srt { gap: 22px !important; } .srt-g h3 { margin: 0 0 10px; font: 650 16px/1.2 var(--disp); } .srt-o { display: flex; flex-wrap: wrap; gap: 8px; } .srt-o .chip { height: 44px; padding: 0 16px; font-size: 15px; background: var(--s2); } .srt-o .chip[aria-pressed=true] { background: var(--tx); }
-.other { display: flex; align-items: center; gap: 10px; margin: 14px 0 12px; padding: 13px 15px; border-radius: 16px; background: var(--s1); } .other span { flex: 1; color: var(--tx2); font-size: 14px; } .other svg { width: 18px; height: 18px; color: var(--mut); }
 </style>
 </head>
 <body>
@@ -511,7 +522,9 @@ function firstLine(c){ var t = String(c || '').split('\n')[0].replace(/[\u{1F300
 // ---------- data ----------
 var S = { caps: null, reels: {}, ticks: {}, trial: null, prof: {}, perf: {}, cfg: {}, err: {}, review: {}, rstats: {} };
 function get(u){ return fetch(u, { credentials: 'same-origin', cache: /^\/(api|reels)\//.test(u) ? 'no-store' : 'no-cache' }).then(function(r){ if (r.status === 401 || r.redirected && /\/login/.test(r.url)) { location.href = '/login?next=' + encodeURIComponent('/studio/'); throw new Error('signin'); } if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }); }
-function load(){
+// Instagram numbers change four times a day: the quiet 3-minute reload asks for them at most every 15 minutes; opening, coming back and the refresh button always do
+var perfAt = 0, PERF_GAP = 15 * 6e4;
+function load(quiet){ var withPerf = !quiet || Date.now() - perfAt >= PERF_GAP; if (withPerf) perfAt = Date.now(); if (!quiet && SCREEN === 'library') cmNews();
   var cfgP = get('/studio/studio.json').then(function(j){ S.cfg = j || {}; setChannels(S.cfg.channels); if (S.cfg.defaultAt) DEFAULT_AT = S.cfg.defaultAt; }).catch(function(){}),
     profP = get('/channels/channels.json').then(function(j){ S.prof = j || {}; });
   var jobs = [
@@ -529,8 +542,8 @@ function load(){
     labLoad(),
     get('/studio/profiles.json').then(function(j){ S.pf = j || {}; }, function(){ S.pf = { error: true }; }),
     cfgP, profP,
-    Promise.all([cfgP, profP.catch(function(){})]).then(function(){ return Promise.all(ORDER.map(function(k){ var p = prof(k); if (!p || !p.username) return null;
-      return get('/api/perf?days=90&account=' + encodeURIComponent(p.username.replace(/^@/, ''))).then(function(x){ S.perf[k] = x; }, function(e){ S.err.perf = String(e.message || e); }); })); })
+    !withPerf ? Promise.resolve() : Promise.all([cfgP, profP.catch(function(){})]).then(function(){ return Promise.all(ORDER.map(function(k){ var p = prof(k); if (!p || !p.username) return null;
+      return get('/api/perf?days=90&account=' + encodeURIComponent(p.username.replace(/^@/, ''))).then(function(x){ S.perf[k] = x; }, function(e){ perfAt = 0; S.err.perf = String(e.message || e); }); })); })
   ];
   jobs.forEach(function(p, i){ p.then(function(){ draw(); openWanted(); }, function(e){ S.err[i] = String(e && e.message || e); draw(); }); });
   return Promise.all(jobs.map(function(p){ return p.catch(function(){}); }));
@@ -543,13 +556,17 @@ function chOf(name){ var m = capOf(name); if (m.channel) return m.channel; var p
 function titleOf(name, first){ if (first) return firstLine(first); var m = capOf(name); if (m.title) return m.title; if (m.caption) return firstLine(m.caption); var t = String(name).replace(/^showreel-(tech-|c3-|t\d+-)?(\d+-)?/, '').replace(/-/g, ' '); return t.charAt(0).toUpperCase() + t.slice(1); }
 function coverUrl(name){ var r = S.reels[name]; return (r && r.cover) || (name ? '/reels/' + name + '-cover.jpg' : null); }
 function videoUrl(name){ var r = S.reels[name]; return r && (r.video || r.play) || null; }
-// every Instagram post of a channel matched to our reel (the collector's template_id first, else the post closest to the "I posted it" tap, within 2 days)
+// every Instagram post of a channel matched to our reel (the collector's template_id first, else by the posted mark: a post
+// within 2 days that opens with this reel's own first line, or one within 30 minutes that isn't a trial's or another reel's. No proof = no numbers yet: the
+// nearest post alone gave a new reel another post's numbers, client's app 25 Dec 2026)
 var MATCH = null;
-function matchAll(){ if (MATCH) return MATCH; var out = {};
+function matchAll(){ if (MATCH) return MATCH; var out = {}, trials = {}, lines = {}, line = function(c){ return firstLine(c).toLowerCase(); };
+  ((S.trial && S.trial.rows) || []).forEach(function(r){ if (r.media_id) trials[r.media_id] = 1; }); Object.keys(S.caps || {}).forEach(function(n){ var c = S.caps[n]; if (c && c.caption) lines[line(c.caption)] = n; });
   ORDER.forEach(function(k){ var media = ((S.perf[k] && S.perf[k].media) || []).filter(function(m){ return m.posted_at; }), used = {};
     media.slice().reverse().forEach(function(m){ if (m.template_id && !out[m.template_id]) { used[m.ig_id] = 1; out[m.template_id] = m; } });
-    Object.keys(S.ticks).forEach(function(n){ if (out[n] || chOf(n) !== k) return; var t = Date.parse(S.ticks[n]), best = null, gap = 2 * DAY;
-      media.forEach(function(m){ var g = Math.abs(Date.parse(m.posted_at) - t); if (!used[m.ig_id] && g < gap) { gap = g; best = m; } });
+    Object.keys(S.ticks).forEach(function(n){ if (out[n] || chOf(n) !== k) return; var t = Date.parse(S.ticks[n]), best = null, gap = 2 * DAY, own = line(capOf(n).caption), sure = false;
+      media.forEach(function(m){ var g = Math.abs(Date.parse(m.posted_at) - t), l = line(m.caption), same = !!own && l === own; if (used[m.ig_id] || trials[m.ig_id] || g >= 2 * DAY || !same && (sure || g > 18e5 || lines[l])) return;
+        if (same && !sure || g < gap) { gap = g; best = m; sure = same; } });
       if (best) { used[best.ig_id] = 1; out[n] = best; } }); });
   return (MATCH = out); }
 function postOf(name){ return matchAll()[name] || null; }
@@ -632,9 +649,9 @@ function waiting(row){ var out = []; for (var k = 0; k < AHEAD; k++) dayItems(ad
 function postText(x){ var m = capOf(x.name), c = String(m.caption || '').trim(); if (!c) return '';
   if (x.kind === 'trial' && x.first) c = [x.first].concat(c.split('\n').slice(1)).join('\n');
   if (m.keywords && m.keywords.length) c += '\n\n' + m.keywords.slice(0, 6).join(' \u00b7 '); if (m.hashtags && m.hashtags.length) c += '\n\n' + m.hashtags.slice(0, 5).join(' '); return c; }
-function shortsText(name){ var w = (S.ytWords || {})[name]; if (w && w.title) return { title: w.title, desc: w.description || '' }; var m = capOf(name), lines = String(m.caption || '').split('\n'), t = firstLine(lines[0]); if (!t) return null; var title = t + ' #Shorts'; if (title.length > 100) title = t.slice(0, 91).replace(/\s+\S*$/, '') + '\u2026 #Shorts';
+function shortsText(name){ var w = (S.ytWords || {})[name]; if (w && w.title && w.description) return { title: w.title, desc: w.description }; var m = capOf(name), lines = String(m.caption || '').split('\n'), t = firstLine(lines[0]); if (!t) return null; var title = t + ' #Shorts'; if (title.length > 100) title = t.slice(0, 91).replace(/\s+\S*$/, '') + '\u2026 #Shorts';
   var body = lines.slice(1).join('\n').replace(/(^|\s)#\S+/g, '').replace(/\n{3,}/g, '\n\n').trim(), mm = /^([\s\S]{40,420}?[.?!])(\s|$)/.exec(body); if (body.length > 420) body = mm ? mm[1] : body.slice(0, 419).replace(/\s+\S*$/, '') + '\u2026';
-  var h = (m.hashtags || []).filter(function(x){ return /^#\w+$/.test(x) && !/^#shorts$/i.test(x); }).slice(0, 3); h.push('#Shorts'); return { title: title, desc: (body ? body + '\n\n' : '') + h.join(' ') }; }
+  var h = (m.hashtags || []).filter(function(x){ return /^#\w+$/.test(x) && !/^#shorts$/i.test(x); }).slice(0, 3); h.push('#Shorts'); return { title: (w && w.title) || title, desc: (body ? body + '\n\n' : '') + h.join(' ') }; }
 function itemTitle(x){ return titleOf(x.name, x.kind === 'trial' ? x.first : null); }
 function chName(k){ return (CH[k] && CH[k].name) || k; }
 function chLabel(x){ return x.kind === 'trial' ? chName(x.ch) + (x.repost ? ' repost' : x.look ? ' new look' : ' trial') : chName(x.ch) + (x.ch === trialCh() ? ' main' : ''); }
@@ -649,10 +666,10 @@ function cover(name, opts){ opts = opts || {}; var c = el('div', 'cover'); c.set
 function badge(c, icon, text){ c.classList.add('done'); var b = el('div', 'badge'); if (icon) b.appendChild(svg(I[icon], '2.4')); b.appendChild(el('span', null, text)); c.appendChild(b); return c; }
 
 // ---------- screens ----------
-var SCREEN = 'today', LIB = { on: 'ig', ch: 'all', sort: 'new', per: false, days: 0, type: 'all' }, WEEK = 0;
+var SCREEN = 'today', LIB = { on: 'both', ch: 'all', max: 60, sort: 'new', per: false, days: 0, type: 'all' }, WEEK = 0;
 var NAMES = { today: 'Today', lab: 'Lab', calendar: 'Calendar', library: 'Library', growth: 'Growth', archive: 'Archive', profiles: 'Channel details' };
 var TABS = ['today', 'lab', 'calendar', 'library', 'growth', 'archive', 'profiles'], ENTER = 'enter';
-function go(s){ if (s === SCREEN) { window.scrollTo({ top: 0, behavior: 'smooth' }); return; } var a = TABS.indexOf(SCREEN), b = TABS.indexOf(s); ENTER = 'enter ' + (b > a ? 'from-r' : 'from-l'); SCREEN = s; try { history.replaceState(null, '', '#' + s); } catch (e) {} window.scrollTo(0, 0); paint(); }
+function go(s){ if (s === SCREEN) { window.scrollTo({ top: 0, behavior: 'smooth' }); return; } var a = TABS.indexOf(SCREEN), b = TABS.indexOf(s); ENTER = 'enter ' + (b > a ? 'from-r' : 'from-l'); SCREEN = s; if (s === 'library') cmNews(); try { history.replaceState(null, '', '#' + s); } catch (e) {} window.scrollTo(0, 0); paint(); }
 var drawQ = 0; function draw(){ if (drawQ) return; drawQ = requestAnimationFrame(function(){ drawQ = 0; paint(); }); }
 function paint(){ var ra = document.getElementById('ref-add'); if (ra) ra.hidden = SCREEN !== 'lab'; Array.prototype.forEach.call(document.querySelectorAll('body > .lab-dock'), function(d){ d.remove(); }); MATCH = null; var m = document.getElementById('main'), y = window.scrollY; m.textContent = ''; var box = el('div', 'screen' + (ENTER ? ' ' + ENTER : '')); ENTER = ''; m.appendChild(box);
   m.setAttribute('data-s', SCREEN); document.getElementById('title').textContent = NAMES[SCREEN];
@@ -886,32 +903,37 @@ function rowBar(box){ var row = rowPick(), all = waiting(), known = !needErr(), 
   return row; }
 // the approved reel that goes out next
 function nextUp(){ var now = Date.now() - 6e4, best = null; for (var k = 0; k < 7 && !best; k++) dayItems(addDays(today(), k)).forEach(function(x){ if (x.st !== 'ready' || Date.parse(x.day + 'T' + x.at + ':00+05:30') < now) return; if (!best || x.at < best.at) best = x; }); return best ? rkey(best) : null; }
-function sortBox(){ var s = el('div', 'sort'), t = byTime(); s.setAttribute('role', 'group'); s.setAttribute('aria-label', 'Order');
-  [['channel', 'By channel', !t], ['time', 'By time', t]].forEach(function(o){ var b = el('button', null, o[1]); b.type = 'button'; b.setAttribute('data-sort', o[0]); b.setAttribute('aria-pressed', String(o[2])); b.addEventListener('click', function(){ if (o[2]) return; try { localStorage.setItem('today-sort', o[0]); } catch (e) {} var y = window.scrollY; paint(); window.scrollTo(0, y); }); s.appendChild(b); }); return s; }
+function sortBox(){ var s = el('div', 'sort'), t = byTime(); s.setAttribute('role', 'group'); s.setAttribute('aria-label', 'Order by');
+  [['channel', 'Channel', !t], ['time', 'Time', t]].forEach(function(o){ var b = el('button', null, o[1]); b.type = 'button'; b.setAttribute('data-sort', o[0]); b.setAttribute('aria-pressed', String(o[2])); b.addEventListener('click', function(){ if (o[2]) return; try { localStorage.setItem('today-sort', o[0]); } catch (e) {} var y = window.scrollY; paint(); window.scrollTo(0, y); }); s.appendChild(b); }); return s; }
+// today or tomorrow first (client 25 Dec 2026 23:26 IST: "a next day filter here"). The days are all loaded already, so nothing is read again. S.dayPick is the
+// picked date, not "tomorrow": after midnight that date is today and the page starts there by itself.
+function dayStart(){ return S.dayPick === addDays(today(), 1) ? 1 : 0; }
+function dayHead(row){ var h = el('div', 'dayv-h first'), tabs = el('div', 'daytabs'), k0 = dayStart(); tabs.setAttribute('role', 'group'); tabs.setAttribute('aria-label', 'Day');
+  ['Today', 'Tomorrow'].forEach(function(n, k){ var b = el('button', null, n); b.type = 'button'; b.setAttribute('data-off', k); b.setAttribute('aria-pressed', String(k === k0)); b.addEventListener('click', function(){ if (k === dayStart()) return; S.dayPick = addDays(today(), k); var y = window.scrollY; paint(); window.scrollTo(0, y); }); tabs.appendChild(b); });
+  h.appendChild(tabs); var up = el('span', 'upd', stampTxt()), sub = el('span', 'day-sub'); up.id = 'upd'; if (k0) sub.appendChild(document.createTextNode(niceDay(addDays(today(), 1)) + ' \u00b7 ')); sub.appendChild(up); h.appendChild(sub); if (!row) h.appendChild(sortBox()); return h; }
 function drawToday(box){
   // the page waits for the approvals and asks too, so the row on top never pops in or out after the rest is drawn
   if (!S.caps || !S.trial || !(S.reviewAt || S.reviewErr) || !(S.asksAt || S.asksErr) || !(S.outAt || S.outErr)) { var sk = el('div', 'skel'); sk.style.height = '320px'; box.appendChild(sk); return; }
   needRow(box); usageCard(box); var row = rowBar(box);
-  var t = today(), days = el('div', 'days'), nextKey = nextUp(); box.appendChild(days);
-  for (var k = 0; k < (row ? AHEAD : 7); k++) { var d = addDays(t, k), sec = el('section', 'dayv' + (k < 2 ? ' near' : '')); sec.setAttribute('data-day', d);
-    var dh = el('div', 'dayv-h' + (k ? '' : ' first')); dh.appendChild(el('h2', null, k === 0 ? 'Today' : k === 1 ? 'Tomorrow' : niceDay(d))); if (k === 1) dh.appendChild(el('span', null, niceDay(d)));
-    if (!k) { var up = el('span', 'upd', stampTxt()); up.id = 'upd'; dh.appendChild(up); if (!row) dh.appendChild(sortBox()); } sec.appendChild(dh);
+  var t = today(), days = el('div', 'days'), nextKey = nextUp(), k0 = dayStart(); box.appendChild(dayHead(row)); box.appendChild(days);
+  for (var k = k0; k < (row ? AHEAD : k0 + 7); k++) { var d = addDays(t, k), sec = el('section', 'dayv' + (k < 2 ? ' near' : '')); sec.setAttribute('data-day', d);
+    if (k > k0) { var dh = el('div', 'dayv-h'); dh.appendChild(el('h2', null, k === 1 ? 'Tomorrow' : niceDay(d))); if (k === 1) dh.appendChild(el('span', null, niceDay(d))); sec.appendChild(dh); }
     // the lanes in their fixed order, then the ones with nothing, one line each
     var empty = [], none = [], soon = [];   // soon: a channel that has not started says so once, on today, and is no gap
       // none: the lanes with nothing chosen share one line
     var line = [];   // the day's rows, in his order
     lanes().forEach(function(L){ if (row && L.id !== row) return; var its = laneItems(L, d); if (!its.length) { if (row || L.look === 'repost' || L.kind === 'short' || (L.id === 'web-trial' && dayItems(d).some(function(x){ return x.repost; }))) return;   // a repost takes the trial's slot, so neither is a gap
-        if (L.soon && igCell(L, null, d).st === 'none') { if (!k) soon.push(L); return; } if (igCell(L, null, d).st === 'none' && !(L.instagram && !setupOf('setup-ig-' + L.ch)) && igCell(L, null, d).line !== 'Paused') none.push(L); else empty.push(laneRow(L, d, null)); return; }
+        if (L.soon && igCell(L, null, d).st === 'none') { if (k === k0) soon.push(L); return; } if (igCell(L, null, d).st === 'none' && !(L.instagram && !setupOf('setup-ig-' + L.ch)) && igCell(L, null, d).line !== 'Paused') none.push(L); else empty.push(laneRow(L, d, null)); return; }
             its.forEach(function(x){ line.push([L, x]); }); });
     if (byTime()) line.sort(function(a, b){ return inOrder(a[1], b[1]); });
     line.forEach(function(q){ sec.appendChild(q[0].kind === 'short' ? oldRow(q[0], d, q[1]) : laneRow(q[0], d, q[1], rkey(q[1]) === nextKey)); });
-    if (row && !sec.querySelector('.lane')) continue;   // one row picked: only the days that have a reel
+    if (row && !sec.querySelector('.lane')) { if (k > k0) continue; sec.appendChild(el('p', 'row-none', k ? 'Nothing here tomorrow.' : 'Nothing here today.')); }   // one row picked: only the days that have a reel, and the picked day
     empty.forEach(function(e){ sec.appendChild(e); });
     if (none.length) { var nr = el('div', 'lane-none'); nr.appendChild(el('span', 'lane-why', 'Not chosen yet')); none.forEach(function(L){ var np = el('span', 'pill' + (L.kind === 'trial' ? ' trial' : ''), L.name); np.setAttribute('data-ch', L.ch); np.setAttribute('data-lane', L.id); np.setAttribute('data-day', d); np.setAttribute('data-ig', 'none'); np.setAttribute('data-shorts', 'none'); nr.appendChild(np); }); sec.appendChild(nr); }
     soon.forEach(function(L){ var sr = el('div', 'lane-soon'), sp = el('span', 'pill', L.name); sp.setAttribute('data-ch', L.ch); sr.setAttribute('data-lane', L.id); sr.setAttribute('data-day', d); sr.setAttribute('data-ig', 'none'); sr.appendChild(sp); sr.appendChild(el('span', 'lane-why', L.soon)); sec.appendChild(sr); });
     days.appendChild(sec); }
   if (row === 'web-old') oldOut().forEach(function(n){ var r = el('div', 'setup-row'), b = el('button', 'cell-add', 'Put it back'); r.appendChild(el('span', null, titleOf(n) + ' \u00b7 taken out')); b.type = 'button'; b.addEventListener('click', function(){ holdOld(n, false, b); }); r.appendChild(b); box.appendChild(r); });
-  if (row) { if (!days.firstChild) days.appendChild(el('p', 'row-none', 'No reels planned here yet.')); return; }
+  if (row) { if (!days.querySelector('.lane')) days.lastChild.lastChild.textContent = 'No reels planned here yet.'; return; }
   storiesBlock(box); setupBlock(box);
   var last = recentPosts(8);
   if (last.length) { secH(box, 'How the last posts did', 'Library', function(){ go('library'); }); var st2 = el('div', 'strip'); box.appendChild(st2);
@@ -956,8 +978,10 @@ function usageCard(box){ var now = istNow(), d = now.toISOString().slice(0, 10),
 // posts with numbers, newest first (all channels)
 function allPosts(){ var rev = {}, mt = matchAll(); Object.keys(mt).forEach(function(n){ rev[mt[n].ig_id] = n; });
   var trialIds = {}; ((S.trial && S.trial.rows) || []).forEach(function(r){ if (r.media_id) trialIds[r.media_id] = r; });
+  // reposts he put up by hand before the studio kept a row for them (trial-plan.json history): matched by reel and day, else the 18 Dec repost passed for the main post
+  var byHand = {}; ((S.trial && S.trial.history) || []).forEach(function(h){ if (h.reel && h.day) byHand[h.reel + ' ' + h.day] = { day: h.day + '-r', kind: h.kind }; });
   var out = []; ORDER.forEach(function(k){ ((S.perf[k] && S.perf[k].media) || []).forEach(function(m){ if (!m.posted_at) return; var n = rev[m.ig_id] || (m.template_id && S.caps && S.caps[m.template_id] ? m.template_id : null);
-    var tr = trialIds[m.ig_id], rp = tr && /-r$/.test(tr.day); out.push({ ch: k, m: m, name: n, trial: !!tr, type: !tr ? 'main' : rp && (!tr.kind || tr.kind === 'winner') ? 'repost' : !rp && String(tr.day) >= NEW_LOOK_FROM ? 'look' : 'trial', fresh: Date.now() - Date.parse(m.posted_at) < DAY || m.views == null }); }); });
+    var tr = trialIds[m.ig_id] || (n && byHand[n + ' ' + istDay(m.posted_at)]) || null, rp = tr && /-r$/.test(tr.day); out.push({ ch: k, m: m, name: n, trial: !!tr, type: !tr ? 'main' : rp && (!tr.kind || tr.kind === 'winner') ? 'repost' : !rp && String(tr.day) >= NEW_LOOK_FROM ? 'look' : 'trial', fresh: Date.now() - Date.parse(m.posted_at) < DAY || m.views == null }); }); });
   return out.sort(function(a, b){ return a.m.posted_at < b.m.posted_at ? 1 : -1; }); }
 // only posts matched to one of our reels: an unmatched one (a re-post, say) has no cover to show; it stays in the Library
 function recentPosts(n){ return allPosts().filter(function(p){ return p.name; }).slice(0, n); }
@@ -1039,56 +1063,84 @@ function drawCalendar(box){
 // COMMENTS: what viewers wrote, with our reply; nothing goes out without his tap (server and rules: src/comments.js)
 // CM.ui[key]: edit (box open), text (his words), left (the 5 s before it is sent), busy, sure (second tap to delete)
 // CM.v: which lists are loaded, a page at a time and only when he opens them (the database has a daily read limit)
-var CM = { on: false, items: [], reads: [], v: {}, ui: {} }, CM_SITE = { ig: 'Instagram', yt: 'YouTube' };
+var CM = { on: false, items: [], ours: [], reads: [], news: null, newsAt: 0, v: {}, ui: {} }, CM_SITE = { ig: 'Instagram', yt: 'YouTube' };
 function cmKey(c){ return c.site + ':' + c.id; }
 function cmUi(c){ return CM.ui[cmKey(c)] || (CM.ui[cmKey(c)] = {}); }
-function cmMerge(d, fresh){ var k = {}; d.items.forEach(function(c){ k[cmKey(c)] = 1; }); CM.items = CM.items.filter(function(c){ return !k[cmKey(c)] && !(fresh && fresh(c)); }).concat(d.items).sort(function(a, b){ return a.at < b.at ? 1 : -1; }); CM.reads = d.reads || CM.reads; }
+function cmMerge(d, fresh){ var k = {}; d.items.forEach(function(c){ k[cmKey(c)] = 1; }); CM.items = CM.items.filter(function(c){ return !k[cmKey(c)] && !(fresh && fresh(c)); }).concat(d.items).sort(function(a, b){ return a.at < b.at ? 1 : -1; }); CM.reads = d.reads || CM.reads;
+  var o = {}, talks = {}; d.items.forEach(function(c){ talks[c.site + ':' + c.root] = 1; }); (d.ours || []).forEach(function(x){ o[cmKey(x)] = 1; }); CM.ours = CM.ours.filter(function(x){ return !o[cmKey(x)] && !talks[x.site + ':' + x.root]; }).concat(d.ours || []); }
 function cmLoad(site, ch, before){ if (site === 'all') return Promise.all([cmLoad('ig', ch, before), cmLoad('yt', ch, before)]); var v = CM.v[site + ':' + ch] || (CM.v[site + ':' + ch] = {}); if (v.busy) return v.busy;
   return v.busy = get('/api/comments?site=' + site + '&ch=' + ch + (before && v.more ? '&before=' + encodeURIComponent(v.more) : '')).then(function(d){ v.busy = 0; v.ok = 1; v.err = 0; v.more = d.more; cmMerge(d, before ? null : function(c){ return c.site === site && (ch === 'all' || c.ch === ch); }); }, function(){ v.busy = 0; v.err = 1; }); }
 function cmV(site, ch){ return (site === 'all' ? ['ig', 'yt'] : [site]).map(function(s){ return CM.v[s + ':' + ch] || {}; }); }
 function cmOf(site, ch){ return CM.items.filter(function(c){ return (site === 'all' || c.site === site) && (!ch || ch === 'all' || c.ch === ch); }); }
-function cmChip(site, ch){ var vs = cmV(site, ch), n = vs.every(function(v){ return v.ok; }) ? cmOf(site, ch).length + (vs.some(function(v){ return v.more; }) ? '+' : '') : '', b = el('button', 'btn cm-chip', 'Comments' + (n ? ' \u00b7 ' + n : '')); b.type = 'button'; b.setAttribute('aria-pressed', String(CM.on)); b.addEventListener('click', function(){ CM.on = !CM.on; ENTER = 'enter'; draw(); if (CM.on) cmLoad(site, ch).then(draw); }); return b; }
-function cmRe(c){ Array.prototype.forEach.call(document.querySelectorAll('.cm'), function(x){ if (x.getAttribute('data-k') === cmKey(c)) x.replaceWith(cmCard(c, x.classList.contains('in-post'), x.classList.contains('both'))); }); }
+// answers to our replies that still wait for him: counted on the server until the list is open, then from the list itself
+function cmNew(site, ch){ var vs = cmV(site, ch); if (vs.every(function(v){ return v.ok; })) return cmOf(site, ch).filter(function(c){ return c.back; }).length; var n = 0; Object.keys((CM.news || {})).forEach(function(k){ var q = k.split(':'); if ((site === 'all' || q[0] === site) && (ch === 'all' || q[1] === ch)) n += CM.news[k]; }); return n; }
+// asked when he opens the Library or comes back to it, at most every 5 minutes, never by the quiet reload
+function cmNews(){ if (Date.now() - CM.newsAt < 300000) return; CM.newsAt = Date.now(); get('/api/comments/new').then(function(d){ var was = JSON.stringify(CM.news || {}); CM.news = d.n || {}; if (SCREEN === 'library' && !CM.on && JSON.stringify(CM.news) !== was) draw(); }, function(){}); }
+function cmChip(site, ch){ var vs = cmV(site, ch), n = vs.every(function(v){ return v.ok; }) ? cmOf(site, ch).length + (vs.some(function(v){ return v.more; }) ? '+' : '') : '', w = cmNew(site, ch), b = el('button', 'btn cm-chip', 'Comments' + (w ? '' : n ? ' \u00b7 ' + n : '')); if (w) { b.appendChild(el('b', 'cm-new', String(w))); b.setAttribute('aria-label', 'Comments, ' + w + ' new'); } b.type = 'button'; b.setAttribute('aria-pressed', String(CM.on)); b.addEventListener('click', function(){ CM.on = !CM.on; ENTER = 'enter'; draw(); if (CM.on) cmLoad(site, ch).then(draw); }); return b; }
+function cmEach(sel, k, fn){ Array.prototype.forEach.call(document.querySelectorAll(sel), function(x){ if (x.getAttribute('data-k') === k) fn(x); }); }
+function cmRe(c){ cmEach('.cm-e', cmKey(c), function(x){ var t = x.closest('.cm'); x.replaceWith(cmEntry(c, t && t.cmTalk || cmTalk(c))); }); }   // one line of the conversation: his typing in another line stays
+function cmReT(c){ cmEach('.cm', c.site + ':' + c.root, function(x){ x.replaceWith(cmCard(cmTalk(c), x.classList.contains('in-post'), x.classList.contains('both'))); }); }
 // a fresh read replaces the list while a card is open: both copies get the change
-function cmSet(c, x){ [c].concat(cmOf(c.site).filter(function(y){ return y.id === c.id && y !== c; })).forEach(function(y){ Object.keys(x).forEach(function(k){ y[k] = x[k]; }); }); cmRe(c); }
+function cmSet(c, x){ [c].concat(cmOf(c.site).filter(function(y){ return y.id === c.id && y !== c; })).forEach(function(y){ Object.keys(x).forEach(function(k){ y[k] = x[k]; }); }); cmReT(c); }
 function cmPending(){ return Object.keys(CM.ui).some(function(k){ return CM.ui[k].left || CM.ui[k].busy; }); }
 // Post reply: 5 seconds with Undo first. Leaving the app in those seconds sends nothing: the reply stays ready
 function cmPost(c, text){ var u = cmUi(c); if (u.left || u.busy) return; u.text = text; u.edit = false; u.why = null; u.left = 5;
   u.t = setInterval(function(){ u.left--; if (u.left > 0) { cmRe(c); return; } clearInterval(u.t); u.left = 0; u.busy = true; cmRe(c);
-    sendJson('/api/comments/reply', { site: c.site, id: c.id, text: text, seen: c.text }).then(function(j){ u.busy = false; delete u.text; cmSet(c, { state: 'replied', reply: j.reply, draft: text, why: null }); toast('Reply posted'); },
+    sendJson('/api/comments/reply', { site: c.site, id: c.id, text: text, seen: c.text }).then(function(j){ u.busy = false; delete u.text; CM.ours = CM.ours.filter(function(o){ return o.site !== c.site || o.id !== j.reply.id; }).concat([{ site: c.site, ch: c.ch, post: c.post, id: j.reply.id, root: c.root, at: j.reply.at, text: j.reply.text }]); cmSet(c, { state: 'replied', reply: j.reply, draft: text, why: null, back: false }); toast('Reply posted'); },
       function(e){ u.busy = false; u.why = (e && e.message) || 'No answer. Look at the post before you try again.'; cmRe(c); toast('Not confirmed', true); }); }, 1000); cmRe(c); }
 function cmUndo(c){ var u = cmUi(c); clearInterval(u.t); u.left = 0; cmRe(c); }
 document.addEventListener('visibilitychange', function(){ if (document.hidden) CM.items.forEach(function(c){ if (cmUi(c).left) cmUndo(c); }); });
-function cmSkip(c, undo){ var was = c.state; cmSet(c, { state: undo ? 'ready' : 'skipped' }); sendJson('/api/comments/skip', { site: c.site, id: c.id, undo: !!undo }).then(function(){ if (!undo) toast('Skipped', false, 5000, function(){ cmSkip(c, true); }); }, function(e){ cmSet(c, { state: was }); toast((e && e.message) || 'Not saved. Try again.', true); }); }
-function cmDel(c){ var u = cmUi(c); if (!u.sure) { u.sure = 1; setTimeout(function(){ if (u.sure) { u.sure = 0; cmRe(c); } }, 5000); cmRe(c); return; }
-  u.sure = 0; u.busy = true; cmRe(c); sendJson('/api/comments/delete', { site: c.site, id: c.reply.id }).then(function(){ u.busy = false; cmSet(c, { state: 'deleted', reply: null }); toast('Reply deleted'); }, function(e){ u.busy = false; u.why = (e && e.message) || 'Not deleted. Try again.'; cmRe(c); }); }
+function cmSkip(c, undo){ var was = c.state, back = c.back; if (!undo) c.wasBack = back; cmSet(c, { state: undo ? 'ready' : 'skipped', back: undo ? !!c.wasBack : false }); sendJson('/api/comments/skip', { site: c.site, id: c.id, undo: !!undo }).then(function(){ if (!undo) toast('Skipped', false, 5000, function(){ cmSkip(c, true); }); }, function(e){ cmSet(c, { state: was, back: back }); toast((e && e.message) || 'Not saved. Try again.', true); }); }
+function cmDel(o){ var u = cmUi(o); if (!u.sure) { u.sure = 1; u.why = null; setTimeout(function(){ if (u.sure) { u.sure = 0; cmRe(o); } }, 5000); cmRe(o); return; }
+  u.sure = 0; u.busy = true; cmRe(o); sendJson('/api/comments/delete', { site: o.site, id: o.id }).then(function(){ u.busy = false; CM.ours = CM.ours.filter(function(x){ return cmKey(x) !== cmKey(o); }); CM.items.forEach(function(c){ if (c.site === o.site && c.reply && c.reply.id === o.id) { c.state = 'deleted'; c.reply = null; } }); cmReT(o); toast('Reply deleted'); }, function(e){ u.busy = false; u.why = (e && e.message) || 'Not deleted. Try again.'; cmRe(o); }); }
+// Ask Claude to draft: the studio is told, the draft comes later and waits here like any other; nothing is posted
+function cmAsk(c, undo){ var was = c.state; cmUi(c).why = null; cmSet(c, { state: undo ? 'ready' : 'asked', draft: undo ? c.draft : '' }); sendJson('/api/comments/ask', { site: c.site, id: c.id, undo: !!undo }).then(function(){ if (!undo) toast('Claude will draft a reply'); }, function(e){ cmSet(c, { state: was }); toast((e && e.message) || 'Not sent. Try again.', true); }); }
+function cmLink(t, fn){ var b = el('button', 'cm-lk', t); b.type = 'button'; b.addEventListener('click', fn); return b; }
 function cmBtn(t, cls, fn){ var b = el('button', 'btn' + (cls ? ' ' + cls : ''), t); b.type = 'button'; b.addEventListener('click', fn); return b; }
-function cmCard(c, inPost, both){ var u = cmUi(c), d = el('div', 'cm' + (inPost ? ' in-post' : '')); d.setAttribute('data-k', cmKey(c)); d.setAttribute('data-ch', c.ch); if (both) d.classList.add('both');
-  var top = el('div', 'cm-top'), w = el('div'); if (!inPost) { var cv = c.reel ? cover(c.reel, { ch: c.ch }) : cover(null, { ch: c.ch, ph: '' }), cb = el('button'); cb.type = 'button'; cb.setAttribute('aria-label', 'Open the reel'); cb.appendChild(cv); cb.addEventListener('click', function(){ cmOpen(c); }); top.appendChild(cb); w.appendChild(el('div', 'cm-who', chName(c.ch) + (both ? ' on ' + CM_SITE[c.site] : '') + (c.title ? ' \u00b7 ' + (c.title.length > 44 ? c.title.slice(0, 42).trim() + '\u2026' : c.title) : ''))); }
-  else if (both) w.appendChild(el('div', 'cm-m', 'On ' + CM_SITE[c.site]));
-  if (c.of) w.appendChild(el('div', 'cm-of', 'Answering: ' + (c.of.length > 60 ? c.of.slice(0, 58) + '\u2026' : c.of)));
-  w.appendChild(el('div', 'cm-t', c.text)); w.appendChild(el('div', 'cm-m', relDay(istDay(c.at)) + (c.likes ? ' \u00b7 ' + fmt(c.likes) + (c.likes === 1 ? ' like' : ' likes') : ''))); top.appendChild(w); d.appendChild(top);
-  var words = u.text != null ? u.text : c.draft || '', box = function(label, text){ var r = el('div', 'cm-r'); r.appendChild(el('small', null, label)); r.appendChild(el('p', null, text)); d.appendChild(r); }, bs = el('div', 'cm-b');
-  if (c.state === 'replied') { if (c.reply) { box('You replied, ' + relDay(istDay(c.reply.at)), c.reply.text); var del = el('button', 'cm-lk', u.busy ? 'Deleting\u2026' : u.sure ? 'Tap again to delete this reply' : 'Delete reply'); del.type = 'button'; del.disabled = !!u.busy; if (u.sure) del.style.color = '#ff8a73'; del.addEventListener('click', function(){ cmDel(c); }); d.appendChild(del); } }
-  else if (u.left) { box('Posting in ' + u.left + ' s', words); bs.appendChild(cmBtn('Undo', '', function(){ cmUndo(c); })); d.appendChild(bs); }
+// a conversation = the first comment and everything under it, oldest first (both platforms keep replies one level deep)
+function cmTalk(c){ var k = function(x){ return x.site === c.site && x.root === c.root; }, seen = {}, l = CM.items.filter(k).concat(CM.ours.filter(k).map(function(o){ o.us = 1; return o; })).filter(function(x){ return seen[x.id] ? 0 : seen[x.id] = 1; });
+  l.sort(function(a, b){ return a.id === c.root ? -1 : b.id === c.root ? 1 : a.at < b.at ? -1 : 1; }); var v = l.filter(function(x){ return !x.us; }), who = {}; v.forEach(function(x){ if (x.who) who[x.who] = 1; });
+  return { site: c.site, root: c.root, ch: c.ch, post: c.post, l: l, v: v, many: Object.keys(who).length > 1, c: v[0] || c }; }
+function cmTalks(l){ var seen = {}; return l.filter(function(c){ var k = c.site + ':' + c.root; return seen[k] ? 0 : seen[k] = 1; }).map(cmTalk); }
+function cmCard(t, inPost, both){ var c = t.c, d = el('div', 'cm' + (inPost ? ' in-post' : '')); d.cmTalk = t; d.setAttribute('data-k', t.site + ':' + t.root); d.setAttribute('data-ch', t.ch); if (both) d.classList.add('both');
+  if (!inPost) { var top = el('div', 'cm-top'), w = el('div'), cv = c.reel ? cover(c.reel, { ch: c.ch, eager: true }) : cover(null, { ch: c.ch, ph: '' }), cb = el('button'); cb.type = 'button'; cb.setAttribute('aria-label', 'Open the reel'); cb.appendChild(cv); cb.addEventListener('click', function(){ cmOpen(c); }); top.appendChild(cb); w.appendChild(el('div', 'cm-who', chName(c.ch) + (both ? ' on ' + CM_SITE[c.site] : '') + (c.title ? ' \u00b7 ' + c.title : ''))); top.appendChild(w); d.appendChild(top); }
+  else if (both) d.appendChild(el('div', 'cm-m', 'On ' + CM_SITE[t.site]));
+  t.l.forEach(function(x){ d.appendChild(cmEntry(x, t)); }); return d; }
+function cmWhen(at){ return relDay(istDay(at)) + ', ' + istTime(at); }
+// one line of it: a viewer's comment with what he can do, or our reply
+function cmEntry(c, t){ var u = cmUi(c), d = el('div', 'cm-e' + (c.us ? ' us' : '') + (c.id === t.root ? '' : ' cm-in')), act = function(){ for (var i = 0; i < arguments.length; i++) bs.appendChild(arguments[i]); d.appendChild(bs); }, bs = el('div', 'cm-b'); d.setAttribute('data-k', cmKey(c));
+  if (c.us) { var r0 = el('div', 'cm-r'); r0.appendChild(el('small', null, 'You replied \u00b7 ' + cmWhen(c.at))); r0.appendChild(el('p', null, c.text)); d.appendChild(r0);
+    if (c.id !== t.root) { var del = cmLink(u.busy ? 'Deleting\u2026' : u.sure ? 'Tap again to delete this reply' : 'Delete reply', function(){ cmDel(c); }); del.disabled = !!u.busy; if (u.sure) del.style.color = '#ff8a73'; d.appendChild(del); }
+    if (u.why && !u.busy) d.appendChild(el('p', 'cm-bad', u.why)); return d; }
+  var h = el('div', 'cm-m cm-lab', 'Viewer' + (t.many && c.who ? ' ' + c.who : '') + ' \u00b7 ' + cmWhen(c.at) + (c.likes ? ' \u00b7 ' + fmt(c.likes) + (c.likes === 1 ? ' like' : ' likes') : '')); if (c.back) h.insertBefore(el('b', 'cm-new', 'New'), h.firstChild); d.appendChild(h);
+  d.appendChild(el('div', 'cm-t', c.text)); if (c.note) d.appendChild(el('div', 'cm-note', 'In plain words: ' + c.note));
+  var words = u.text != null ? u.text : c.draft || '', box = function(label, text){ var r = el('div', 'cm-r'); r.appendChild(el('small', null, label)); r.appendChild(el('p', null, text)); d.appendChild(r); }, name = function(){ if (c.parent) d.appendChild(el('div', 'cm-m cm-name', 'Starts with this viewer\u2019s @name, added when it posts.')); },
+    write = function(t2){ return cmBtn(t2 || 'Write a reply', '', function(){ u.edit = true; cmRe(c); }); }, ask = function(){ return cmBtn('Ask Claude to draft', 'ask', function(){ cmAsk(c); }); };
+  if (c.state === 'replied') return d;
+  if (u.left) { box('Posting in ' + u.left + ' s', words); name(); act(cmBtn('Undo', '', function(){ cmUndo(c); })); }
   else if (u.busy || c.state === 'sending') box('Posting\u2026', words);
-  else if (u.edit) { var r = el('div', 'cm-r'), ta = document.createElement('textarea'); ta.rows = 4; ta.maxLength = 1000; ta.value = ta.defaultValue = words; ta.setAttribute('aria-label', 'Our reply'); r.appendChild(el('small', null, 'Our reply')); r.appendChild(ta); d.appendChild(r); ta.addEventListener('input', function(){ u.text = ta.value; });
-    bs.appendChild(cmBtn('Post reply', 'go', function(){ var t = ta.value.trim(); if (t) cmPost(c, t); else ta.focus(); })); bs.appendChild(cmBtn('Cancel', '', function(){ u.edit = false; delete u.text; cmRe(c); })); d.appendChild(bs); }
-  else if (c.state === 'skipped') { d.appendChild(el('div', 'cm-m', 'Skipped')); bs.appendChild(cmBtn('Write a reply', '', function(){ u.edit = true; cmRe(c); })); d.appendChild(bs); }
+  else if (u.edit) { var r = el('div', 'cm-r'), ta = document.createElement('textarea'); ta.rows = 4; ta.maxLength = 1000; ta.value = ta.defaultValue = words; ta.setAttribute('aria-label', 'Our reply'); r.appendChild(el('small', null, 'Our reply')); r.appendChild(ta); d.appendChild(r); name(); ta.addEventListener('input', function(){ u.text = ta.value; });
+    act(cmBtn('Post reply', 'go', function(){ var x = ta.value.trim(); if (x) cmPost(c, x); else ta.focus(); }), cmBtn('Cancel', '', function(){ u.edit = false; delete u.text; cmRe(c); })); }
+  else if (c.state === 'skipped') { d.appendChild(el('div', 'cm-m', 'Skipped')); act(ask(), write()); }
+  else if (c.state === 'asked') { d.appendChild(el('div', 'cm-r cm-wait', 'Claude is drafting a reply. It usually takes 5 to 15 minutes, then it waits here for you.')); act(write('Write it myself'), cmBtn('Cancel', '', function(){ cmAsk(c, true); })); }
   else if (c.state !== 'emoji') { if (c.state === 'deleted') d.appendChild(el('div', 'cm-m', 'You deleted our reply.'));
-    if (words && c.state !== 'deleted') { box('Our reply', words); bs.appendChild(cmBtn(c.state === 'failed' || c.state === 'unclear' || u.why ? 'Try again' : 'Post reply', 'go', function(){ cmPost(c, words); })); bs.appendChild(cmBtn('Edit', '', function(){ u.edit = true; cmRe(c); })); bs.appendChild(cmBtn('Skip', '', function(){ cmSkip(c); })); }
-    else bs.appendChild(cmBtn('Write a reply', '', function(){ u.edit = true; cmRe(c); })); d.appendChild(bs); }
-  if ((u.why || c.why) && !u.busy && !u.left && c.state !== 'replied' || (u.why && c.state === 'replied' && !u.busy)) d.appendChild(el('p', 'cm-bad', u.why || c.why));
+    if (words && c.state !== 'deleted') { box('Our reply', words); name(); act(cmBtn(c.state === 'failed' || c.state === 'unclear' || u.why ? 'Try again' : 'Post reply', 'go', function(){ cmPost(c, words); }), cmBtn('Edit', '', function(){ u.edit = true; cmRe(c); }), cmBtn('Skip', '', function(){ cmSkip(c); })); }
+    // viewers talking to each other: one quiet link, not two buttons under every line
+    else if (c.id !== t.root && !c.back && !u.more) d.appendChild(cmLink('Reply', function(){ u.more = 1; cmRe(c); }));
+    else { act(ask(), write()); if (c.back) d.appendChild(cmLink('No reply needed', function(){ cmSkip(c); })); } }
+  if ((u.why || c.why) && !u.busy && !u.left) d.appendChild(el('p', 'cm-bad', u.why || c.why));
   return d; }
 function cmOpen(c){ var p = c.site === 'ig' ? allPosts().filter(function(x){ return String(x.m.ig_id) === c.post; })[0] : ytPosts().filter(function(x){ return x.yt.id === c.post; })[0]; if (p) openPostDetail(p); else if (c.url) window.open(c.url, '_blank', 'noopener'); }
-var CM_READY = { ready: 1, failed: 1, unclear: 1, sending: 1 };
-function cmSort(l){ var a = [], b = [], z = []; l.forEach(function(c){ (c.state === 'replied' ? z : CM_READY[c.state] && c.draft ? a : b).push(c); }); a.sort(function(x, y){ return y.likes - x.likes || (x.at < y.at ? 1 : -1); }); return [['Reply ready', a], ['Other comments', b], ['Replied', z]]; }
+// waiting for us = an answer to us, a reply that is ready or asked for, or a first comment nobody of us answered; the one that waited longest is on top (client 25 Dec 2026)
+function cmWaits(c){ return !!(c.back || { ready: 1, failed: 1, unclear: 1, sending: 1, asked: 1 }[c.state] && (c.draft || c.state !== 'ready') || c.id === c.root && (c.state === 'open' || c.state === 'ready')); }
+function cmSort(l){ var a = [], b = [], z = []; cmTalks(l).forEach(function(t){ var w = t.v.filter(cmWaits).map(function(c){ return c.at; }).sort(); t.w = w[0]; t.n = t.l[t.l.length - 1].at; (w.length ? a : t.l.some(function(x){ return x.us; }) ? z : b).push(t); });
+  a.sort(function(x, y){ return x.w < y.w ? -1 : 1; }); [b, z].forEach(function(q){ q.sort(function(x, y){ return x.n < y.n ? 1 : -1; }); }); return [['Waiting for us', a], ['Answered', z], ['Other comments', b]]; }
 // the whole list, in place of the wall of covers: site = 'ig' | 'yt', ch = a channel or 'all'
 function cmList(box, site, ch){
   var vs = cmV(site, ch); if (!vs.every(function(v){ return v.ok; })) { if (vs.some(function(v){ return v.err; })) box.appendChild(el('p', 'err', 'Comments could not load right now.')); else { var sk = el('div', 'skel'); sk.style.height = '300px'; box.appendChild(sk); if (!vs.some(function(v){ return v.busy; })) cmLoad(site, ch).then(draw); } return; }
   var l = cmOf(site, ch), off = CM.reads.filter(function(r){ return (site === 'all' || r.site === site) && r.why === 'not-connected' && (ch === 'all' || r.ch === ch); });
   ['ig', 'yt'].forEach(function(s){ var o = off.filter(function(r){ return r.site === s; }); if (o.length) box.appendChild(el('p', 'sub', CM_SITE[s] + ' comments are not connected yet for ' + o.map(function(r){ return chName(r.ch); }).join(', ') + '.')); });
-  cmSort(l).forEach(function(g){ if (!g[1].length) return; secH(box, g[0] + ' \u00b7 ' + g[1].length); g[1].forEach(function(c){ box.appendChild(cmCard(c, false, site === 'all')); }); });
+  cmSort(l).forEach(function(g){ if (!g[1].length) return; secH(box, g[0] + ' \u00b7 ' + g[1].length); if (g[0] === 'Waiting for us') box.appendChild(el('p', 'sub cm-safe', 'Nothing is posted until you tap Post reply.')); g[1].forEach(function(c){ box.appendChild(cmCard(c, false, site === 'all')); }); });
   if (vs.some(function(v){ return v.more; })) { var mo = cmBtn('Show older comments', 'full', function(){ mo.disabled = true; cmLoad(site, ch, true).then(draw); }); box.appendChild(mo); }
   if (!l.length && !off.length) box.appendChild(el('div', 'allset', 'No comments here yet.'));
   var t = CM.reads.filter(function(r){ return (site === 'all' || r.site === site) && r.ok; }).map(function(r){ return r.ok; }).sort()[0]; if (t) box.appendChild(el('p', 'asof', 'Comments read at ' + istTime(t) + ' or later.')); }
@@ -1104,20 +1156,30 @@ function nextRead(){ var h = istNow().getUTCHours(); return h < 6 ? 'about 6 AM'
 // with that platform's own numbers, dates and links; the two are never added up. One button opens sort, period and type. Each cover shows the number it is sorted by;
 // a reel without that number goes last and says so. New channels come in from studio.json by themselves.
 var SORTS = { ig: [['new', 'Newest'], ['views', 'Views'], ['reach', 'People reached'], ['likes', 'Likes', 1], ['shares', 'Shares', 1], ['saves', 'Saves', 1], ['watch', 'Watch time'], ['left', 'Fewest left in the first 3 seconds']],
-  yt: [['new', 'Newest'], ['views', 'Views'], ['likes', 'Likes', 1], ['comments', 'Comments', 1]] };
+  yt: [['new', 'Newest'], ['views', 'Views'], ['likes', 'Likes', 1], ['comments', 'Comments', 1]],
+  both: [['new', 'Newest'], ['igv', 'Instagram views'], ['ytv', 'YouTube views']] };
 var PERIODS = [[0, 'All time'], [30, 'Last 30 days'], [7, 'Last 7 days']], TYPES = [['all', 'All'], ['main', 'Main reels'], ['trial', 'Trials'], ['look', 'New look'], ['repost', 'Reposts']], FEW = 100;
 function ytPosts(){ return ((S.ytv && S.ytv.videos) || []).filter(function(v){ return v.publishedAt; }).map(function(v){ var n = v.reel && S.caps && S.caps[v.reel] ? v.reel : null, t = String(v.title || '').replace(/\s*#shorts\b/i, '');
   return { ch: v.ch, yt: v, name: n, title: n ? titleOf(n) : t, type: 'main', m: { posted_at: v.publishedAt, views: v.views, likes: v.likes, comments: v.comments, permalink: v.url, caption: t, watch_avg_ms: v.watchSeconds == null ? null : v.watchSeconds * 1000 } }; }); }
+// All channels, both platforms (client 25 Dec 09:10 IST: the Library as "one go to place"): one tile per reel with its views on each, never added up. A reel that went
+// out twice on Instagram (a trial, then the main post; a repost) is one tile, its main post; each post still has its own tile under Instagram. Posted twice as a main
+// reel: the one with more views, never simply the newer one (26 Dec 2026: number wiggle showed its repost's 8.9K, not the original's 170.5K). The tile says "2 posts".
+function better(p, o){ return (p.type === 'main') - (o.type === 'main') || (+p.m.views || 0) - (+o.m.views || 0); }
+function igPosts(n){ return allPosts().filter(function(y){ return y.name === n; }).sort(function(a, b){ return better(b, a); }); }
+function bothPosts(){ var y = {}, by = {}, out = []; ytPosts().forEach(function(p){ if (p.name && !y[p.name]) y[p.name] = p; });
+  allPosts().forEach(function(p){ if (!p.name) { out.push(p); return; } var o = by[p.name]; if (!o) out.push(by[p.name] = o = { ch: p.ch, name: p.name, on: p.m.posted_at, n: 0 }); o.n++; if (!o.m || better(p, o) > 0) { o.m = p.m; o.type = p.type; o.trial = p.trial; o.fresh = p.fresh; } o.y = y[p.name]; });
+  ytPosts().forEach(function(p){ if (!p.name || !by[p.name]) out.push(p); }); return out.sort(function(a, b){ return (a.on || a.m.posted_at) < (b.on || b.m.posted_at) ? 1 : -1; }); }
+function igNums(p){ return p.yt ? null : p.m; } function ytNums(p){ return p.yt ? p.m : p.y ? p.y.m : null; }
 function libSorts(){ return SORTS[LIB.on].concat(LIB.on === 'yt' && ytPosts().some(function(p){ return p.m.watch_avg_ms != null; }) ? [['watch', 'Watch time']] : []); }
 function libSort(){ return libSorts().filter(function(s){ return s[0] === LIB.sort; })[0] || SORTS.ig[0]; }
 function libRate(){ return !!(LIB.per && libSort()[2]); }
 function libBase(){ return LIB.on === 'yt' ? 'views' : 'reached'; }
 // the number a post is sorted by; null = none yet (or, for a rate, too few people for it to mean anything)
-function libVal(p){ var m = p.m, k = libSort()[0], num = function(v){ return v == null || v === '' ? null : +v; }, v = k === 'new' ? num(m.views) : k === 'watch' ? (m.watch_avg_ms ? +m.watch_avg_ms : null) : k === 'left' ? num(m.skip_pct) : num(m[k]); if (!libRate() || v == null) return v; var b = +(LIB.on === 'yt' ? m.views : m.reach) || 0; return b >= FEW ? v / b * 1000 : null; }
+function libVal(p){ var m = p.m, k = libSort()[0], num = function(v){ return v == null || v === '' ? null : +v; }, v = k === 'igv' ? num((igNums(p) || {}).views) : k === 'ytv' ? num((ytNums(p) || {}).views) : k === 'new' ? num(m.views) : k === 'watch' ? (m.watch_avg_ms ? +m.watch_avg_ms : null) : k === 'left' ? num(m.skip_pct) : num(m[k]); if (!libRate() || v == null) return v; var b = +(LIB.on === 'yt' ? m.views : m.reach) || 0; return b >= FEW ? v / b * 1000 : null; }
 function libTxt(p){ var v = libVal(p), k = libSort()[0]; return v == null ? (libRate() && p.m[k] != null ? 'too few' : 'no number') : k === 'watch' ? (v / 1000).toFixed(1) + ' s' : k === 'left' ? Math.round(v) + '% left' : libRate() ? (v < 10 ? v.toFixed(1) : String(Math.round(v))) : fmt(v); }
 // the unit under the number (client 25 Dec: "80 likes", never a bare 80)
 function libUnit(p){ var k = libSort()[0]; if (libVal(p) == null) return ''; var w = { likes: 'like', shares: 'share', saves: 'save', views: 'view', comments: 'comment' }[k], one = !libRate() && libVal(p) === 1; return k === 'reach' ? 'reached' : k === 'watch' ? 'watched' : k === 'left' ? 'in the first 3 s' : w ? w + (one ? '' : 's') + (libRate() ? ' per 1,000' : '') : ''; }
-function libList(){ var now = Date.now(), l = (LIB.on === 'yt' ? ytPosts() : allPosts()).filter(function(p){ return (LIB.ch === 'all' || p.ch === LIB.ch) && (!LIB.days || now - Date.parse(p.m.posted_at) < LIB.days * DAY) && (LIB.on === 'yt' || LIB.type === 'all' || p.type === LIB.type); }), k = libSort()[0];
+function libList(){ var now = Date.now(), l = (LIB.on === 'yt' ? ytPosts() : LIB.on === 'both' ? bothPosts() : allPosts()).filter(function(p){ return (LIB.ch === 'all' || p.ch === LIB.ch) && (!LIB.days || now - Date.parse(p.m.posted_at) < LIB.days * DAY) && (LIB.on !== 'ig' || LIB.type === 'all' || p.type === LIB.type); }), k = libSort()[0];
   return l.map(function(p){ return [p, libVal(p)]; }).sort(function(a, b){ var t = a[0].m.posted_at < b[0].m.posted_at ? 1 : -1; if (k === 'new') return t; if (a[1] == null || b[1] == null) return (a[1] == null) - (b[1] == null) || t; return (k === 'left' ? a[1] - b[1] : b[1] - a[1]) || t; }).map(function(x){ return x[0]; }); }
 function libWords(){ return libSort()[0] === 'new' ? 'Newest' : libSort()[0] === 'left' ? 'Fewest left early' : libSort()[1] + (libRate() ? ' per 1,000 ' + libBase() : ''); }
 function openSort(){ var body = el('div', 'rv srt'), foot = el('div', 'sh-foot'), done = el('button', 'btn go big'), hd = el('div'); done.type = 'button'; done.setAttribute('data-act', 'show'); done.addEventListener('click', closeSheet); foot.appendChild(done); hd.appendChild(el('h2', null, 'Sort and filter'));
@@ -1127,22 +1189,49 @@ function openSort(){ var body = el('div', 'rv srt'), foot = el('div', 'sh-foot')
     group('Posted', PERIODS, LIB.days, function(v){ LIB.days = v; }); if (LIB.on === 'ig') group('Type', TYPES, LIB.type, function(v){ LIB.type = v; });
     var n = libList().length; done.textContent = n ? 'Show ' + n + (n === 1 ? ' post' : ' posts') : 'No posts match'; }
   fill(); openSheet(hd, body, foot); }
+// THE LIBRARY AS A PROFILE (client 25 Dec 09:10 IST; version A, coordinator's go 25 Dec): a channel opens like its own page: picture, followers, posts, bio, one way out.
+// Everything here is already loaded with the app: opening the Library asks the database for nothing.
+function libGo(k){ LIB.on = k === 'all' ? 'both' : LIB.on === 'both' ? 'ig' : LIB.on; LIB.ch = k; LIB.max = 60; }
+function libFans(k, yt){ if (yt) { var c = ((S.ytv && S.ytv.channels) || {})[k]; return c && c.subscribers != null ? +c.subscribers : null; } var g = gStats(k); return g && g.last ? +g.last.followers : null; }   // not read yet = a dash, never 0
+// When the numbers on the page were read (client 25 Dec 2026: "last refresh here"): each platform's own time, and any channel whose read is more than 3 hours older by name
+function readsOf(yt, ch){ var c = (S.ytv && S.ytv.channels) || {}; return ORDER.filter(function(k){ return !CH[ch] || ch === k; }).map(function(k){ return { k: k, at: yt ? (c[k] || {}).readAt : (S.perf[k] || {}).read_at }; }).filter(function(x){ return x.at; }).sort(function(a, b){ return Date.parse(b.at) - Date.parse(a.at); }); }
+function dayWord(iso){ return istDay(iso) === today() ? 'today' : relDay(istDay(iso)).toLowerCase().replace(/^(mon|tue|wed|thu|fri|sat|sun) .*/, niceDay(istDay(iso))); }
+function libRead(box){ var one = LIB.on === 'both' ? ['ig', 'yt'] : [LIB.on], L = one.map(function(o){ return { o: o, l: readsOf(o === 'yt', LIB.ch) }; }).filter(function(x){ return x.l.length; }), p = el('p', 'fol-l'), at = function(x){ return x.l[0].at; }; if (!L.length) return; p.id = 'lib-read';
+  var sameDay = L.every(function(x){ return dayWord(at(x)) === dayWord(at(L[0])); }), same = sameDay && L.length === one.length && L.every(function(x){ return istTime(at(x)) === istTime(at(L[0])); }), add = function(t){ p.appendChild(document.createTextNode(t)); };
+  if (same) add('Last read ' + dayWord(at(L[0])) + ' at ' + istTime(at(L[0])));
+  else { add('Last read ' + (sameDay ? dayWord(at(L[0])) + ' ' : '')); L.forEach(function(x, i){ if (i) add(' \u00b7 '); var g = svg(LIB_I[x.o], '2.2'); g.setAttribute('role', 'img'); g.removeAttribute('aria-hidden'); g.setAttribute('aria-label', x.o === 'yt' ? 'YouTube' : 'Instagram'); p.appendChild(g); add((sameDay ? '' : dayWord(at(x)) + ' ') + istTime(at(x))); }); }
+  L.forEach(function(x){ x.l.filter(function(c){ return Date.parse(at(x)) - Date.parse(c.at) > 3 * 36e5; }).forEach(function(c){ p.appendChild(el('br')); add((L.length > 1 ? (x.o === 'yt' ? 'YouTube, ' : 'Instagram, ') : '') + chName(c.k) + ': ' + dayWord(c.at) + ' ' + istTime(c.at)); }); });
+  box.appendChild(p); }
+function libFol(box, yt, both){ var w = el('div', 'fol'); ORDER.forEach(function(k){ var n = libFans(k, yt), b = el('button'), im = new Image(); b.type = 'button'; b.setAttribute('data-ch', k); b.setAttribute('data-fol', k); im.src = (prof(k) || {}).logo || ''; im.alt = ''; b.appendChild(im);
+    if (both) ['ig', 'yt'].forEach(function(o){ var i = el('i'); i.setAttribute('data-n', o); i.appendChild(svg(LIB_I[o], '2.2')); i.appendChild(document.createTextNode(fmt(libFans(k, o === 'yt')))); b.appendChild(i); }); else b.appendChild(el('b', null, fmt(n))); b.appendChild(el('span', null, k === 'story' ? 'Last Thing' : chName(k)));
+    var say = function(y){ var m = libFans(k, y); return m == null ? (y ? 'subscribers' : 'followers') + ' not read yet' : m + (y ? ' subscribers' : ' followers'); }; b.setAttribute('aria-label', chName(k) + ', ' + (both ? 'Instagram ' + say(false) + ', YouTube ' + say(true) : say(yt))); b.addEventListener('click', function(){ libGo(k); ENTER = 'enter'; draw(); }); w.appendChild(b); }); box.appendChild(w); if (!both) { var cap = el('p', 'fol-l', yt ? 'YouTube subscribers' : 'Instagram followers'); cap.style.marginBottom = '0'; box.appendChild(cap); } }
+function libProfile(box, k, yt){ var c = pfCh().filter(function(x){ return x.key === k; })[0] || {}, pl = (c.platforms || []).filter(function(x){ return x.key === (yt ? 'youtube' : 'instagram'); })[0] || {}, it = function(id){ return ((pl.items || []).filter(function(x){ return x.id === id; })[0] || {}).text; }, g = gStats(k), n = libFans(k, yt), w = el('div', 'pro'), top = el('div', 'pro-t'), im = new Image(), st = el('div', 'pro-s');
+  w.setAttribute('data-ch', k); im.src = (prof(k) || {}).logo || ''; im.alt = ''; top.appendChild(im); var d = !yt && g && g.last && g.wk ? g.last.followers - g.wk.followers : null, ps = yt ? ytPosts().filter(function(p){ return p.ch === k; }).length : g && g.last ? g.last.media_count : null;
+  [[fmt(n), n === 1 ? (yt ? 'subscriber' : 'follower') : yt ? 'subscribers' : 'followers'], [fmt(ps), yt ? (ps === 1 ? 'Short' : 'Shorts') : ps === 1 ? 'post' : 'posts'], d == null ? null : [(d > 0 ? '+' : d < 0 ? '\u2212' : '') + fmt(Math.abs(d)), 'this week']].forEach(function(r){ if (!r) return; var x = el('div'); x.appendChild(el('b', null, r[0])); x.appendChild(el('span', null, r[1])); st.appendChild(x); }); top.appendChild(st); w.appendChild(top);
+  w.appendChild(el('b', 'pro-n', it('name') || chName(k))); if (it('bio') || it('description')) w.appendChild(el('p', 'pro-b', it('bio') || it('description')));
+  var u = pl.view || pl.open; if (u) { var a = el('a', 'btn full', yt ? 'Open on YouTube' : 'Open on Instagram'); a.href = u; a.target = '_blank'; a.rel = 'noopener'; w.appendChild(a); } box.appendChild(w); }
+// the dark strip at the foot of a cover: two numbers with their icons, readable on a light cover too
+function libStrip(c, p, both, yt){ var s = el('div', 'st'), one = function(icon, n, word){ var u = el('span'); u.appendChild(svg(LIB_I[icon], '2.2')); u.appendChild(document.createTextNode(fmt(n))); u.setAttribute('aria-label', (n == null ? 'no number yet for ' : n + ' ') + word); s.appendChild(u); }, i = igNums(p), y = ytNums(p);
+  if (both) { if (i) one('ig', i.views, 'Instagram views'); if (y) one('yt', y.views, 'YouTube views'); } else if (p.m.views == null) s.appendChild(el('span', null, 'New')); else { one('play', p.m.views, 'views'); if (yt) one('like', p.m.likes, 'likes'); else one('save', p.m.saves, 'saves'); } c.appendChild(s); }
+var LIB_I = { play: I.play, save: '<path d="M6 4h12v16l-6-4.5L6 20z"/>', like: '<path d="M12 20S4 15 4 9.5A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 8 2.5C20 15 12 20 12 20z"/>', ig: '<rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/>', yt: '<rect x="3" y="6" width="18" height="12" rx="4"/><path d="M10.5 9.6v4.8l4-2.4z" fill="currentColor"/>' };
 function drawLibrary(box){
-  var yt = LIB.on === 'yt', have = yt ? S.ytv !== undefined : ORDER.some(function(k){ return S.perf[k]; }), sw = el('div', 'sort plat');
-  sw.setAttribute('role', 'group'); sw.setAttribute('aria-label', 'Platform'); [['ig', 'Instagram'], ['yt', 'YouTube']].forEach(function(o){ var b = el('button', null, o[1]); b.type = 'button'; b.setAttribute('data-on', o[0]); b.setAttribute('aria-pressed', String(LIB.on === o[0])); b.addEventListener('click', function(){ if (LIB.on === o[0]) return; LIB.on = o[0]; draw(); }); sw.appendChild(b); }); box.appendChild(sw);
+  if (LIB.ch !== 'all' && LIB.on === 'both') LIB.on = 'ig'; var yt = LIB.on === 'yt', both = LIB.on === 'both', have = yt ? S.ytv !== undefined : ORDER.some(function(k){ return S.perf[k]; }), sw = el('div', 'sort plat');
+  sw.setAttribute('role', 'group'); sw.setAttribute('aria-label', 'Platform'); (LIB.ch === 'all' ? [['both', 'Both']] : []).concat([['ig', 'Instagram'], ['yt', 'YouTube']]).forEach(function(o){ var b = el('button', null, o[1]); b.type = 'button'; b.setAttribute('data-on', o[0]); b.setAttribute('aria-pressed', String(LIB.on === o[0])); b.addEventListener('click', function(){ if (LIB.on === o[0]) return; LIB.on = o[0]; LIB.max = 60; draw(); }); sw.appendChild(b); }); box.appendChild(sw);
   if (!have) { var sk = el('div', 'skel'); sk.style.height = '400px'; box.appendChild(sk); if (!yt && S.err.perf) box.appendChild(el('p', 'err', 'Numbers could not load right now.')); return; }
   if (yt && !S.ytv) { box.appendChild(el('p', 'err', 'The YouTube numbers could not load right now.')); return; }
   var chips = el('div', 'chips'); [['all', 'All']].concat(ORDER.map(function(k){ return [k, chName(k)]; })).forEach(function(o){ var b = el('button', 'chip', o[1]); b.setAttribute('data-lib', o[0]); b.setAttribute('aria-pressed', String(LIB.ch === o[0])); if (o[0] !== 'all') { var dd = el('span', 'pill'); dd.setAttribute('data-ch', o[0]); dd.style.gap = '0'; b.prepend(dd); }
-    b.addEventListener('click', function(){ LIB.ch = o[0]; ENTER = 'enter'; draw(); }); chips.appendChild(b); }); box.appendChild(chips);
-  var posts = libList(), bar = el('div', 'lib-bar'), sb = el('button', 'btn'), extra = (LIB.days ? 1 : 0) + (!yt && LIB.type !== 'all' ? 1 : 0); sb.type = 'button'; sb.id = 'lib-sort'; sb.textContent = [(extra ? '' : 'Sort: ') + libWords(), LIB.days ? LIB.days + ' days' : '', !yt && LIB.type !== 'all' ? TYPES.filter(function(t){ return t[0] === LIB.type; })[0][1] : ''].filter(Boolean).join(' \u00b7 '); sb.addEventListener('click', openSort); bar.appendChild(sb); bar.appendChild(cmChip(LIB.on, LIB.ch));
-  bar.appendChild(el('span', null, posts.length + (posts.length === 1 ? ' post' : ' posts'))); box.appendChild(bar);
-  if (CM.on) { bar.lastChild.remove(); var bk = el('button', 'btn', 'Back to posts'); bk.type = 'button'; bk.addEventListener('click', function(){ CM.on = false; ENTER = 'enter'; draw(); }); sb.replaceWith(bk); cmList(box, LIB.on, LIB.ch); return; }
-  var k = libSort()[0], wall = el('div', k === 'new' ? 'wall' : 'wall sorted'); box.appendChild(wall);
-  posts.forEach(function(p){ var c = p.name ? cover(p.name, { ch: p.ch }) : cover(null, { ch: p.ch, ph: p.title || firstLine(p.m.caption) || 'Post' }); if (LIB.ch === 'all') c.appendChild(el('div', 'stripe'));
-    badge(c, k === 'new' ? 'play' : null, k === 'new' && p.m.views == null ? 'new' : libTxt(p)); if (k !== 'new') { var un = libUnit(p); if (un) c.querySelector('.badge').appendChild(el('small', null, ' ' + un)); else c.querySelector('.badge').classList.add('none'); } var b = el('button'); b.type = 'button'; b.setAttribute('data-post', p.name || ''); b.appendChild(c); b.addEventListener('click', function(){ openPostDetail(p); }); wall.appendChild(b); });
+    b.addEventListener('click', function(){ libGo(o[0]); ENTER = 'enter'; draw(); }); chips.appendChild(b); }); box.appendChild(chips);
+  if (!CM.on) { if (LIB.ch === 'all') libFol(box, yt, both); else libProfile(box, LIB.ch, yt); libRead(box); }
+  var posts = libList(), bar = el('div', 'lib-bar'), sb = el('button', 'btn'), extra = (LIB.days ? 1 : 0) + (LIB.on === 'ig' && LIB.type !== 'all' ? 1 : 0); sb.type = 'button'; sb.id = 'lib-sort'; sb.textContent = [(extra ? '' : 'Sort: ') + libWords(), LIB.days ? LIB.days + ' days' : '', LIB.on === 'ig' && LIB.type !== 'all' ? TYPES.filter(function(t){ return t[0] === LIB.type; })[0][1] : ''].filter(Boolean).join(' \u00b7 '); sb.addEventListener('click', openSort); bar.appendChild(sb); bar.appendChild(cmChip(LIB.on === 'both' ? 'all' : LIB.on, LIB.ch));
+  bar.appendChild(el('span', null, posts.length + (both ? ' reel' : ' post') + (posts.length === 1 ? '' : 's'))); box.appendChild(bar);
+  if (CM.on) { bar.lastChild.remove(); var bk = el('button', 'btn', 'Back to posts'); bk.type = 'button'; bk.addEventListener('click', function(){ CM.on = false; ENTER = 'enter'; draw(); }); sb.replaceWith(bk); cmList(box, LIB.on === 'both' ? 'all' : LIB.on, LIB.ch); return; }
+  var k = libSort()[0], strip = both || k === 'new', wall = el('div', strip ? 'wall' : 'wall sorted'); box.appendChild(wall);
+  posts.slice(0, LIB.max).forEach(function(p){ var c = p.name ? cover(p.name, { ch: p.ch }) : cover(null, { ch: p.ch, ph: p.title || firstLine(p.m.caption) || 'Post' }); if (both && p.n > 1) c.appendChild(el('div', 'two', p.n + ' posts')); if (LIB.ch === 'all') c.appendChild(el('div', 'stripe'));
+    if (strip) libStrip(c, p, both, yt); else { badge(c, null, libTxt(p)); var un = libUnit(p); if (un) c.querySelector('.badge').appendChild(el('small', null, ' ' + un)); else c.querySelector('.badge').classList.add('none'); } var b = el('button'); b.type = 'button'; b.setAttribute('data-post', p.name || ''); b.appendChild(c); b.addEventListener('click', function(){ openPostDetail(p); }); wall.appendChild(b); });
+  if (posts.length > LIB.max) { var mo = el('button', 'btn full', 'Show more'); mo.type = 'button'; mo.id = 'lib-more'; mo.addEventListener('click', function(){ LIB.max += 60; draw(); }); box.appendChild(mo); }
   if (!posts.length) box.appendChild(el('div', 'allset', extra ? 'No posts match this filter.' : 'No posts here yet.'));
   if (libRate()) box.appendChild(el('p', 'asof', 'Too few: under ' + FEW + (yt ? ' views' : ' people reached') + ', so a rate would mislead.'));
-  box.appendChild(el('p', 'asof', yt ? 'YouTube numbers' + (S.ytv.readAt ? ' read ' + relDay(istDay(S.ytv.readAt)).toLowerCase().replace(/^(mon|tue|wed|thu|fri|sat|sun) .*/, niceDay(istDay(S.ytv.readAt))) + ' at ' + istTime(S.ytv.readAt) : ' not read yet') + '. Shorts since 23 December.' : readTxt(LIB.ch))); }
+  box.appendChild(el('p', 'asof', yt ? 'YouTube numbers' + (S.ytv.readAt ? ' read ' + relDay(istDay(S.ytv.readAt)).toLowerCase().replace(/^(mon|tue|wed|thu|fri|sat|sun) .*/, niceDay(istDay(S.ytv.readAt))) + ' at ' + istTime(S.ytv.readAt) : ' not read yet') + '. Shorts since 23 December.' : readTxt(LIB.ch) + (both ? ' YouTube since 23 December.' : ''))); }
 
 // GROWTH: one card per channel (followers, trend, one line); everything else one tap deeper
 function gStats(k){ var pf = S.perf[k]; if (!pf) return null; var acc = (pf.account || []).filter(function(a){ return a.followers != null; }), last = acc[acc.length - 1], wk = acc.filter(function(a){ return last && a.day <= addDays(last.day, -7); }).pop();
@@ -1150,15 +1239,26 @@ function gStats(k){ var pf = S.perf[k]; if (!pf) return null; var acc = (pf.acco
   var reach = a7.reduce(function(x, m){ return x + (+m.reach || 0); }, 0), ss = a7.reduce(function(x, m){ return x + (+m.saves || 0) + (+m.shares || 0); }, 0);
   var best = media.filter(function(m){ return Date.now() - Date.parse(m.posted_at) < 8 * DAY; }).sort(function(x, y){ return y.views - x.views; })[0] || null;
   return { acc: acc, last: last, wk: wk, v7: med(a7.map(function(m){ return +m.views; })), vp: med(b7.map(function(m){ return +m.views; })), ss1k: reach ? ss / reach * 1000 : null, best: best }; }
-function cadTxt(k){ var cc = CH[k] || {}, cad = cc.cadence, per = cc.perDay > 1 ? cc.perDay + ' a day' : ''; if (cc.home === 'lab') return 'In the Lab'; return (cad === 'daily' || !cad ? 'Daily' + (per ? ', ' + per : '') + (cc.trial ? ' + trial' : '') : !cad.length ? 'Not started yet' : cad.join(' \u00b7 ') + (per ? '\n' + per : '')); }
+function cadTxt(k){ var cc = CH[k] || {}, cad = cc.cadence, per = cc.perDay > 1 ? cc.perDay + ' a day' : ''; if (cc.home === 'lab') return 'In the Lab'; return (cad === 'daily' || !cad ? 'Daily' + (per ? ', ' + per : '') + (cc.trial ? ' + trial' : '') : !cad.length ? (((S.perf[k] || {}).media || []).length || Object.keys(S.ticks).some(function(n){ return chOf(n) === k; }) ? 'No fixed days' : 'Not started yet') : cad.join(' \u00b7 ') + (per ? '\n' + per : '')); }
 function gTop(k){ var p = prof(k) || {}, top = el('div', 'gtop'), im = new Image(); im.src = p.logo || ''; im.alt = ''; top.appendChild(im); var who = el('div'); who.appendChild(el('b', null, chName(k))); who.appendChild(el('small', null, p.username || '')); top.appendChild(who); top.appendChild(el('div', 'cad', cadTxt(k))); return top; }
 function archRow(box){ var a = el('button', 'arch-row'); a.type = 'button'; a.appendChild(el('span', null, 'Archive: older notes, references, tool reports')); a.appendChild(svg(I.chev)); a.addEventListener('click', function(){ go('archive'); }); box.appendChild(a); }
+// the morning audit (client 26 Dec 2026: "Where do I see latest audit in app?"): one row on top of Growth, the whole of it in a sheet. Asked for when Growth opens,
+// at most every 10 minutes, never by the timer or the quiet reload (a few database rows each time)
+var AUD = { at: 0, card: null };
+function audGet(){ if (Date.now() - AUD.at < 6e5) return; AUD.at = Date.now(); get('/api/cards').then(function(d){ var c = (d.cards || []).filter(function(x){ return x && (x.kind || 'audit') === 'audit' && x.day; })[0] || null, was = JSON.stringify(AUD.card); AUD.card = c; if (SCREEN === 'growth' && JSON.stringify(c) !== was) draw(); }, function(){ AUD.at = 0; }); }
+function audName(c){ return c.day === today() ? 'Today\u2019s audit' : 'Latest audit'; }
+function audWhen(c){ var t = c.at && istDay(c.at) === c.day ? istTime(c.at) : ''; return (c.day === today() ? '' : niceDay(c.day)) + (c.day !== today() && t ? ', ' : '') + t; }
+function audRow(box){ audGet(); var c = AUD.card; if (!c) return; var p = (c.points || [])[0] || '', b = el('button', 'aud-row'), h = el('span', 'aud-h'); b.type = 'button'; h.appendChild(el('b', null, audName(c))); h.appendChild(el('small', null, audWhen(c))); b.appendChild(h); if (p) b.appendChild(el('span', 'aud-p', p));
+  b.appendChild(el('span', 'aud-m', 'Read all')); b.addEventListener('click', function(){ openAudit(c); }); box.appendChild(b); }
+function openAudit(c){ var hd = el('div'), body = el('div', 'aud'), ul = function(a){ var u = el('ul'); a.forEach(function(t){ u.appendChild(el('li', null, t)); }); return u; };
+  hd.appendChild(el('h2', null, audName(c))); hd.appendChild(el('p', 'sub', audWhen(c))); if ((c.points || []).length) body.appendChild(ul(c.points));
+  ORDER.forEach(function(k){ var a = (c.channels || {})[k]; if (!a || !a.length) return; var h = el('h3', null, chName(k)); h.setAttribute('data-ch', k); body.appendChild(h); body.appendChild(ul(a)); }); openSheet(hd, body); }
 function drawGrowth(box){
   box.appendChild(el('div', 'kicker', 'Growth'));
   var tf = 0, tw = 0; ORDER.forEach(function(k){ var g = gStats(k); if (g && g.last) { tf += +g.last.followers; if (g.wk) tw += g.last.followers - g.wk.followers; } });
   var h = el('h2', 'hero'); h.appendChild(document.createTextNode(fmt(tf) + ' ')); h.appendChild(el('em', null, 'followers')); box.appendChild(h);
   var dl = el('p', 'sub hero-d'); dl.appendChild(diffTxt(tw, ' this week, all channels')); box.appendChild(dl);
-  profRow(box);
+  audRow(box); profRow(box);
   var notes = S.cfg.growth || {};
   ORDER.forEach(function(k){ var g = el('button', 'gcard'); g.type = 'button'; g.setAttribute('data-ch', k); box.appendChild(g); g.appendChild(gTop(k)); var st = gStats(k);
     if (!st) { var sk = el('div', 'skel'); sk.style.height = '90px'; sk.style.marginTop = '14px'; g.appendChild(sk); return; }
@@ -1426,19 +1526,22 @@ function viewer(name, file, pic){ var src = file || videoUrl(name); if (!src) { 
   function close(){ v.pause(); ov.classList.remove('on'); setTimeout(function(){ ov.remove(); }, 250); } x.addEventListener('click', close); ov.addEventListener('click', function(e){ if (e.target === ov) close(); }); }
 
 // a posted reel: its numbers against the channel's usual
+// one platform's part of an opened reel: name, when it went up, its link, its numbers
+function platBlock(q, many){ var m = q.m, box = el('section', 'pn'), h = el(m.permalink ? 'a' : 'div', 'pn-h'), t = el('span');
+  t.appendChild(el('b', null, q.yt ? 'YouTube' : 'Instagram' + (many ? { main: '', repost: ', repost', trial: ', trial', look: ', new look trial' }[q.type] || '' : ''))); t.appendChild(el('small', null, relDay(istDay(m.posted_at)) + ', ' + istTime(m.posted_at))); h.appendChild(t);
+  if (m.permalink) { h.href = m.permalink; h.target = '_blank'; h.rel = 'noopener'; h.setAttribute('aria-label', 'Open on ' + (q.yt ? 'YouTube' : 'Instagram')); var o = el('span', 'pn-o', 'Open'); o.appendChild(svg(I.ext)); h.appendChild(o); }
+  box.appendChild(h);
+  if (!q.yt && q.fresh && m.views == null) box.appendChild(el('div', 'vs', 'Its numbers arrive with the next Instagram read, ' + nextRead() + '.'));
+  else { var f = el('div', 'facts'); (q.yt ? [[m.views, 'views'], [m.likes, 'likes'], [m.comments, 'comments']] : [[m.views, 'views'], [m.reach, 'reached'], [m.likes, 'likes'], [m.saves, 'saves'], [m.shares, 'shares']].concat(m.comments != null ? [[m.comments, 'comments']] : [])).concat(m.watch_avg_ms ? [[(m.watch_avg_ms / 1000).toFixed(1) + 's', 'avg watch']] : [], m.skip_pct != null ? [[Math.round(m.skip_pct) + '%', 'left in 3 s']] : []).forEach(function(r){ var d = el('div'); d.appendChild(el('b', null, typeof r[0] === 'string' ? r[0] : fmt(r[0]))); d.appendChild(el('small', null, r[1])); f.appendChild(d); }); box.appendChild(f); }
+  var u = q.yt ? null : usualViews(q.ch); if (u && m.views != null && !q.fresh) { var v = el('div', 'vs'), r = m.views / u; v.appendChild(el('b', null, (r >= 1 ? '+' : '') + Math.round((r - 1) * 100) + '%')); v.appendChild(document.createTextNode(' vs this channel\u2019s usual (' + fmt(u) + ' views, middle of its last 20 posts)')); box.appendChild(v); }
+  return box; }
 function openPostDetail(p){ var m = p.m, body = el('div'), x = { ch: p.ch, kind: p.trial ? 'trial' : 'main' };
   if (p.name) body.appendChild(player(p.name));
-  var when = el('p', 'sub'); when.style.textAlign = 'center'; when.textContent = 'Posted ' + relDay(istDay(m.posted_at)) + ', ' + istTime(m.posted_at); body.appendChild(when);
-  if (!p.yt && p.fresh && m.views == null) body.appendChild(el('div', 'vs', 'Its numbers arrive with the next Instagram read, ' + nextRead() + '.'));
-  var f = el('div', 'facts'); (p.yt ? [[m.views, 'views'], [m.likes, 'likes'], [m.comments, 'comments']] : [[m.views, 'views'], [m.reach, 'reached'], [m.likes, 'likes'], [m.saves, 'saves'], [m.shares, 'shares']]).concat(m.watch_avg_ms ? [[(m.watch_avg_ms / 1000).toFixed(1) + 's', 'avg watch']] : [], m.skip_pct != null ? [[Math.round(m.skip_pct) + '%', 'left in 3 s']] : []).forEach(function(r){ var d = el('div'); d.appendChild(el('b', null, typeof r[0] === 'string' ? r[0] : fmt(r[0]))); d.appendChild(el('small', null, r[1])); f.appendChild(d); }); body.appendChild(f);
-  var u = p.yt ? null : usualViews(p.ch); if (u && m.views != null && !p.fresh) { var v = el('div', 'vs'), r = m.views / u; v.appendChild(el('b', null, (r >= 1 ? '+' : '') + Math.round((r - 1) * 100) + '%')); v.appendChild(document.createTextNode(' vs this channel\u2019s usual (' + fmt(u) + ' views, middle of its last 20 posts)')); body.appendChild(v); }
-  var row = el('div', 'steps'); if (m.permalink) { var a = el('a', 'btn full'); a.href = m.permalink; a.target = '_blank'; a.rel = 'noopener'; a.appendChild(svg(I.ext)); a.appendChild(el('span', null, p.yt ? 'Open on YouTube' : 'Open on Instagram')); row.appendChild(a); }
-  // the same reel on the other platform, named, never added up
-  var ot = !p.name ? null : p.yt ? postOf(p.name) : (ytPosts().filter(function(y){ return y.name === p.name; })[0] || {}).m, ol = ot && ot.permalink ? el('a', 'other') : null;
-  if (ol) { ol.href = ot.permalink; ol.target = '_blank'; ol.rel = 'noopener'; ol.appendChild(el('b', null, p.yt ? 'On Instagram' : 'On YouTube')); ol.appendChild(el('span', null, (ot.views == null ? 'no numbers yet' : fmt(ot.views) + ' views') + ' \u00b7 ' + niceDay(istDay(ot.posted_at)))); ol.appendChild(svg(I.ext)); body.appendChild(ol); }
+  // each platform's own numbers and link, the one he came from first; never added up (client 25 Dec 09:10 IST: the Library as one place to go)
+  var row = el('div', 'steps'), all = p.name ? igPosts(p.name) : [], ig = p.yt ? all[0] : p, more = all.filter(function(y){ return ig && y.m.ig_id !== ig.m.ig_id; }), yt = p.yt ? p : p.name && ytPosts().filter(function(y){ return y.name === p.name; })[0];
+  (p.yt ? [yt, ig].concat(more) : [ig].concat(more, yt)).forEach(function(q){ if (q) body.appendChild(platBlock(q, more.length > 0)); });   // posted more than once: every post with its own date and numbers
   if (p.name && capOf(p.name).caption) { var t = postText({ name: p.name, kind: 'main' }); row.appendChild(mkBtn('Copy post text', 'copy', function(b){ copy(t, b); })); row.lastChild.classList.add('full'); }
-  body.appendChild(row); var igp = p.yt ? p.name && allPosts().filter(function(y){ return y.name === p.name; })[0] : p, ytp = p.yt ? p : p.name && ytPosts().filter(function(y){ return y.name === p.name; })[0];
-  cmInPost(body, igp ? igp.m.ig_id : null, ytp ? ytp.yt.id : null, (igp && +igp.m.comments || 0) + (ytp && +ytp.m.comments || 0));
+  body.appendChild(row); cmInPost(body, ig ? ig.m.ig_id : null, yt ? yt.yt.id : null, (ig && +ig.m.comments || 0) + (yt && +yt.m.comments || 0));
   openSheet(head(x, p.name ? titleOf(p.name) : p.title || firstLine(m.caption) || 'Post'), body); }
 
 // ---------- boot ----------
@@ -1475,7 +1578,7 @@ function back(){ if (document.hidden) return; quick(); if (!typing()) { load(); 
 var wide = innerWidth; window.addEventListener('resize', function(){ if (innerWidth !== wide && !typing() && !playing()) { wide = innerWidth; draw(); } });   // turned or resized: the row counts again what fits
 document.addEventListener('visibilitychange', back); window.addEventListener('pageshow', function(e){ if (e.persisted) back(); });
 setInterval(function(){ if (!document.hidden) quick(); }, 6e4);
-setInterval(function(){ if (document.hidden) return; fresh().then(function(going){ if (!going && !busy()) load(); }); }, 18e4);
+setInterval(function(){ if (document.hidden) return; fresh().then(function(going){ if (!going && !busy()) load(true); }); }, 18e4);
 // the refresh button (client 24 Dec 2026): the newest page and the newest data on any tab, then a short "Updated 9:43 AM"
 function updated(){ toast('Updated ' + istTime(new Date().toISOString())); }
 var refreshBtn = document.getElementById('refresh');

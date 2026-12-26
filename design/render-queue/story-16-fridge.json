@@ -1,0 +1,11 @@
+{
+  "workflow": "showreel.yml",
+  "posts": "2027-01-08T13:00",
+  "since": "2026-12-25T11:10",
+  "machines": 3,
+  "minutes": 45,
+  "inputs": {
+    "config": "design/story-samples/showreel-story-16-fridge.json",
+    "parts": "3"
+  }
+}
