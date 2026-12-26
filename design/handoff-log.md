@@ -8,12 +8,17 @@ Format (at most 6 lines):
 
 
 
+## 26 Dec 2026 ~14:20 IST · claude/project-thread-yzztvf · Reference 64 studied
+- Taken: one line sliding over the same screen, fault on one side and fix on the other, for the glass card web reel (Sat 9 or Sun 10 Jan, not chosen by the client yet). Notes RS-64 in design/references.md.
+
 ## 26 Dec 2026 ~10:10 IST · claude/yt-retitle · A live Short can get a new title
 - yt-publish.yml mode=retitle reel=<reel> video=<id>: only the title changes (from templates/studio/shorts.json), the old one is printed first. Needs the client's yes.
 - Client yes 26 Dec 09:55 IST for three web Shorts whose titles ended in "...": KIWkjSoFNUA station names, rK5wPCJYQKU timer, gysqzEWm_Zk ticker.
 
 ## 26 Dec 2026 · claude/yt-short-titles · YouTube titles no longer end in "..."
 - scripts/yt-words.mjs: a reel without its own words in templates/studio/shorts.json now keeps the whole sentences of its first caption line that fit (92 letters), instead of a cut one.
+## 26 Dec 2026 ~08:45 IST · claude/project-thread-qystso · Air fryer reel (3 Jan): opening words moved up
+- scripts/blender/af.captions.json: the two opening lines sit 52 px higher (y 170), because "Check your oven first." touched the fryer's lid from about 2 s. Only the finishing step ran again; the picture and sound are unchanged.
 
 ## 25 Dec 2026 ~16:30 IST · claude/project-thread-yzztvf · References 58 to 63 studied, one learning plan for the client's review
 - Twelve glass controls in one reel: we take only the button that fills up and then says the result (web trial "Why do people tap Send twice?"). Notes RS-58 to RS-63 in design/references.md.
@@ -5608,6 +5613,8 @@ showreel-c3-why-escalator-brushes (Blender finish run 51511564870, 26.0 s, 38,63
 - 25 Dec 2026 ~12:20 IST: re.toggle's longer Sunday piece One day (showreel-toggle-12-one-day, Sun 3 Jan 13:30) added for the client's OK; film stored by toggle-film.yml.
 - 25 Dec 2026 ~12:35 IST: Tech waterproof phone (Tue 29 Dec 14:00) is up for the client's OK; the spare key and Midnight are hidden until their new openings are filmed.
 - 25 Dec 2026 ~23:45 IST (live Sat 26 Dec, first release): Today has a Today | Tomorrow switch on the list, beside Channel | Time (client 25 Dec 23:26 IST). The seven days are already loaded, so it reads nothing extra; the picked day is a date, so it turns into today after midnight.
+- 26 Dec 2026 (live tonight): 4K TV (Tech, Thu 31 Dec) and soundbar (Tech, Sat 2 Jan) up for approval; the soundbar caption ends on a new question.
+- 26 Dec 2026 (live tonight after the 15:30 upload): re.toggle Brightness (Tue 29 Dec) with a reworked finish, back for approval; source in scripts/toggle/brightness/.
 - 26 Dec 2026 ~07:30 IST: Not fit now wakes the channel's own thread and the app thread through standing inboxes (runbook-reels.md "App verdicts"). Cause: the shared references inbox moved to another thread on Friday, so Brightness's second Not fit (Fri 16:47) reached nobody; it was the only one lost. Also fixed: app-verdict.yml hid its own errors (a red-card wake had failed quietly), re.toggle references were refused, and a second tap could push out a waiting one.
 - 26 Dec 2026 ~06:20 IST (live today): Studio shots opens the live app three times, not nine (TIMES=3 brings the timing, home page, link and classic checks back). Instagram numbers stay at four reads a day: one read measured 101,000 rows, a normal day with all four about 25% of the limit. Before building anything that shows fresher data: estimate its database rows a day against 5 million and raise the cost first (client, 25 Dec 16:00 IST).
 - 25 Dec 2026 ~19:15 IST (live Sat 26 Dec morning): the mechanical keyboard reel (Tech, Wed 30 Dec) is up for approval; pictures passed by the coordinator, sound not heard by anyone.
@@ -5639,3 +5646,10 @@ showreel-c3-why-escalator-brushes (Blender finish run 51511564870, 26.0 s, 38,63
 - showreel-46-tabwiggle: only Instagram's 720p copy was left, so it was rendered again (run 51762542615), compared with the November film (same words, layout and timing; panels a slightly warmer grey) and promoted. The 720p copy is v/study/showreel-46-tabwiggle-ig-backup.mp4 (expires in 15 days).
 - promote had set the 1.0 s frame, where a word is still blurred, as the cover: the 1.4 s frame is now pinned as cover.image. Pin the cover before promoting an old reel.
 - 26 Dec 2026 ~06:25 IST (morning audit): one full number read a morning: the 06:00 audit now uses the app's own 05:45 read and starts its own only if that failed or is missing (runbook-daily step 2). Today both ran, 8 minutes apart.
+- 26 Dec 2026 ~08:20 IST (Turns Out, jeans): the finished film showed rings in the denim beside the phone and one frame of the phone through the cloth; both fixed in jeans_rivets.py (slack(), pad), two lines moved clear of Instagram's buttons, and the reel is back in the render queue (since 26 Dec 08:00). Check it again before it goes up.
+- 26 Dec 08:10 IST (new-look web trials): showreel-106-photoburst (2026-12-31 13:00) is finished, looked at on frames and unhidden, with its trial-plan entry.
+- 26 Dec 08:10 IST (new-look web trials): showreel-107-lineup (2027-01-01 13:00) is finished, looked at on frames and unhidden, with its trial-plan entry.
+- 26 Dec 08:10 IST (new-look web trials): showreel-114-nightlogo (2027-01-02 13:00) is finished, looked at on frames and unhidden, with its trial-plan entry.
+- 26 Dec 08:10 IST (new-look web trials): showreel-115-chatup (2027-01-03 13:00) is finished, looked at on frames and unhidden, with its trial-plan entry.
+- 26 Dec 08:10 IST (new-look web trials): showreel-116-popupx (2027-01-04 13:00) is finished, looked at on frames and unhidden, with its trial-plan entry.
+- 26 Dec 08:10 IST (new-look web trials): showreel-117-textswell (2027-01-05 13:00) is finished, looked at on frames and unhidden, with its trial-plan entry.

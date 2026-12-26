@@ -105,6 +105,60 @@
       "why": "Experiment 16: the paper look (client 24 Dec: one new-look trial a day). The mouse falls into the gap between a button and its menu and the menu closes; an invisible bridge across the gap keeps it open. Judge at 48 h against the previous-style trial of the same day (design/new-look-test.md)",
       "at": "13:00",
       "since": "2026-12-25T05:16:00Z"
+    },
+    {
+      "day": "2026-12-31",
+      "reel": "showreel-106-photoburst",
+      "kind": "experiment",
+      "first_line": "Image spills out of its card on hover? 🎈 You point at it, it grows, and it covers the corners and the words.",
+      "why": "Experiment 17: the paper look (client 24 Dec: one new-look trial a day). A photo that grows on hover spills over its card's corners and words; with overflow: clip on its box it grows behind the edge. Judge at 48 h against the previous-style trial of the same day (design/new-look-test.md)",
+      "at": "13:00",
+      "since": "2026-12-26T02:40:00Z"
+    },
+    {
+      "day": "2027-01-01",
+      "reel": "showreel-107-lineup",
+      "kind": "experiment",
+      "first_line": "Why don't the buttons on your cards line up? 🪜 One card has more to say, and its button ends up lower than the rest.",
+      "why": "Experiment 18: the paper look (client 24 Dec: one new-look trial a day). Lines of words drop onto three plan cards and knock their buttons to different heights; with margin-top: auto all three drop to the bottom and land in one line. Judge at 48 h against the previous-style trial of the same day (design/new-look-test.md)",
+      "at": "13:00",
+      "since": "2026-12-26T02:40:00Z"
+    },
+    {
+      "day": "2027-01-02",
+      "reel": "showreel-114-nightlogo",
+      "kind": "experiment",
+      "first_line": "Logo disappears in dark mode? 🦋 You tap dark mode, the page turns, and the name of the shop is gone.",
+      "why": "Experiment 19: the paper look (client 24 Dec: one new-look trial a day). The light page peels off into night and its black logo is gone; with fill: currentColor the logo turns over to white. Judge at 48 h against the previous-style trial of the same day (design/new-look-test.md)",
+      "at": "13:00",
+      "since": "2026-12-26T02:40:00Z"
+    },
+    {
+      "day": "2027-01-03",
+      "reel": "showreel-115-chatup",
+      "kind": "experiment",
+      "first_line": "Chat opens on the oldest message? 🐟 You drag, and drag, and drag, just to read what came in a minute ago.",
+      "why": "Experiment 20: the paper look (client 24 Dec: one new-look trial a day). A chat is one long paper strip wound on two rolls; it opens on last Monday and has to be dragged down to today; with column-reverse it opens on the newest message. Judge at 48 h against the previous-style trial of the same day (design/new-look-test.md)",
+      "at": "13:00",
+      "since": "2026-12-26T02:40:00Z"
+    },
+    {
+      "day": "2027-01-04",
+      "reel": "showreel-116-popupx",
+      "kind": "experiment",
+      "first_line": "Popup too tall for the phone screen? 🍞 You tap where the X should be, and there is nothing there.",
+      "why": "Experiment 21: the paper look (client 24 Dec: one new-look trial a day). A popup is taller than the phone and its X is stuck under the top bar; with a max-height it rolls up at the bottom until the X is back. Judge at 48 h against the previous-style trial of the same day (design/new-look-test.md)",
+      "at": "13:00",
+      "since": "2026-12-26T02:40:00Z"
+    },
+    {
+      "day": "2027-01-05",
+      "reel": "showreel-117-textswell",
+      "kind": "experiment",
+      "first_line": "Website text gets bigger when you turn your phone? 🍚 Upright the recipe fits. Sideways the words swell and the last step falls off the screen.",
+      "why": "Experiment 22: the paper look (client 24 Dec: one new-look trial a day). A phone with a recipe is turned sideways and its words swell until the last one hangs off the screen; text-size-adjust: 100% keeps them as they were. Judge at 48 h against the previous-style trial of the same day (design/new-look-test.md)",
+      "at": "13:00",
+      "since": "2026-12-26T02:40:00Z"
     }
   ],
   "history": [

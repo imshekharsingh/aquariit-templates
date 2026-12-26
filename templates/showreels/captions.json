@@ -9601,7 +9601,7 @@
   "engine": "blender",
   "postOn": "2026-12-31",
   "postAt": "13:00",
-  "hidden": true,
+  "hidden": false,
   "caption": "Image spills out of its card on hover? 🎈 You point at it, it grows, and it covers the corners and the words.\n\nScaling makes the picture bigger but the box around it stays the same size, so the extra spills out on every side. Clip the box and the photo grows behind its edge, like a view through a window.\n\n.photo { overflow: clip; border-radius: 16px; }\n.card:hover img { scale: 1.2; }\n\nPut the clip on the box around the photo, not on the photo.\n\nSend this to whoever built the card that can't hold its picture.\n\nFollow for a one-line fix every day.\nWhich bug should we fix next? Tell us in the comments 👇",
   "aiLabel": false,
   "about": "New-look trial (bending paper, dark desk): a photo that grows on hover spills over its card's corners and words; with overflow: clip on its box it grows behind the edge.",
@@ -9641,14 +9641,21 @@
    "shotChanges": 0,
    "source": "plan",
    "wordsPerS": 2.6
-  }
+  },
+  "looked": {
+   "ok": true,
+   "line": "Passes. The photo bursts out of its card in the first second; the fault is clear without the words.",
+   "by": "coordinator 26 Dec 08:10 IST",
+   "at": "2026-12-26T08:10:00+05:30"
+  },
+  "askNote": "Play it with sound at least once. The studio checked the sound only on meters; nobody has heard it yet."
  },
  "showreel-107-lineup": {
   "channel": "web",
   "engine": "blender",
   "postOn": "2027-01-01",
   "postAt": "13:00",
-  "hidden": true,
+  "hidden": false,
   "caption": "Why don't the buttons on your cards line up? 🪜 One card has more to say, and its button ends up lower than the rest.\n\nEach button sits right under its own words, so different words mean different heights. Make the card a flexbox column, and an automatic top margin on the button takes up all the space left over and pushes the button to the bottom of its card.\n\n.card { display: flex; flex-direction: column; }\n.card button { margin-top: auto; }\n\nThe cards need the same height for this. In one grid or flex row they already have it.\n\nSend this to whoever built the price list with the broken stairs.\n\nFollow for a one-line fix every day.\nWhich should we fix first: the popup that loses your place, or FAQ answers that pile up? 👇",
   "aiLabel": false,
   "about": "New-look trial (bending paper, dark desk): lines of words drop onto three plan cards and knock their buttons to different heights; with margin-top: auto all three drop to the bottom and land in one line.",
@@ -9688,7 +9695,14 @@
    "shotChanges": 0,
    "source": "plan",
    "wordsPerS": 2.8
-  }
+  },
+  "looked": {
+   "ok": true,
+   "line": "Passes. The uneven buttons and the fix are clear without the words.",
+   "by": "coordinator 26 Dec 08:10 IST",
+   "at": "2026-12-26T08:10:00+05:30"
+  },
+  "askNote": "Play it with sound at least once. The studio checked the sound only on meters; nobody has heard it yet."
  },
  "showreel-106-headshake": {
   "channel": "web",
@@ -10139,8 +10153,7 @@
   "note": "24 Dec 2026: made by thread 'Build the jar pop Turns Out reel' in Blender (scripts/blender/toast.py, words in toast.captions.json, sound by snd_toast.py, real recordings only). Uploads only on the client's approval in the app.",
   "postOn": "2027-01-02",
   "postAt": "13:00",
-  "hidden": true,
-  "status": "finishing",
+  "hidden": false,
   "aiLabel": false,
   "caption": "Why does toast land butter side down? 🍞\n\nIt isn't bad luck. Toast usually slides off the edge slowly, so it starts to tip on the way over. From a normal kitchen table there's only enough height for about half a turn, and half a turn puts the butter on the floor.\n\nThe fix sounds wrong: when it starts to slip, push it off fast. It has less time to tip, so it usually lands butter side up.\n\nSource: physicist Robert Matthews, European Journal of Physics, 1995.\n\nFollow for the reason behind everyday things.\nWhich one first: the shower curtain that grabs your leg, or the tiny pocket in your jeans? 👇",
   "keywords": [
@@ -10180,7 +10193,14 @@
   },
   "cover": {
    "image": "scripts/cover/art/showreel-c3-why-toast-falls.jpg"
-  }
+  },
+  "looked": {
+   "ok": true,
+   "line": "The fall and the butter side read at once without the words, and the two slices side by side make a clear ending. The table leg passes behind the opening line for a moment, and the words stay readable.",
+   "by": "coordinator 26 Dec 9:34 AM IST",
+   "at": "2026-12-26T04:04:00Z"
+  },
+  "askNote": "Play this one with sound. The studio checked the picture and the cover, but nobody has listened to the sound."
  },
  "showreel-tech-keyboard": {
   "channel": "tech",
@@ -10655,7 +10675,7 @@
   "engine": "blender",
   "postOn": "2027-01-02",
   "postAt": "13:00",
-  "hidden": true,
+  "hidden": false,
   "caption": "Logo disappears in dark mode? 🦋 You tap dark mode, the page turns, and the name of the shop is gone.\n\nThe logo is still there, black on black. Its colour was typed in by hand, so it never hears that the page has changed. Let it take the text colour instead and it turns light with everything else.\n\n.logo svg { fill: currentColor; }\n\nThis needs the logo as inline SVG. An SVG inside an <img> can't see the colour of the page around it.\n\nSend this to whoever forgot the logo after sunset.\n\nFollow for a one-line fix every day.\nDark mode or light mode? 👇",
   "aiLabel": false,
   "about": "New-look trial (bending paper, dark desk): the light page peels off into night and its black logo is gone; with fill: currentColor the logo turns over to white.",
@@ -10695,14 +10715,21 @@
    "shotChanges": 0,
    "source": "plan",
    "wordsPerS": 3.1
-  }
+  },
+  "looked": {
+   "ok": true,
+   "line": "Passes. Small accepted flaw: the light logo ends in a faint outlined box.",
+   "by": "coordinator 26 Dec 08:10 IST",
+   "at": "2026-12-26T08:10:00+05:30"
+  },
+  "askNote": "Play it with sound at least once. The studio checked the sound only on meters; nobody has heard it yet."
  },
  "showreel-115-chatup": {
   "channel": "web",
   "engine": "blender",
   "postOn": "2027-01-03",
   "postAt": "13:00",
-  "hidden": true,
+  "hidden": false,
   "caption": "Chat opens on the oldest message? 🐟 You drag, and drag, and drag, just to read what came in a minute ago.\n\nA box that scrolls starts at its top, and in a chat the top is the oldest message. Turn the column around and it starts at the bottom, on the newest one.\n\n.chat { display: flex; flex-direction: column-reverse; overflow-y: auto; }\n\nPut the newest message first in the HTML, because the column now runs upwards. A screen reader then reads the newest first too, so check that it still makes sense.\n\nSend this to someone who answers last week's messages.\n\nFollow for a one-line fix every day.\nWhat should we fix next? Tell us what bugs you on your phone 👇",
   "aiLabel": false,
   "about": "New-look trial (bending paper, dark desk): a chat is one long paper strip wound on two rolls; it opens on last Monday and has to be dragged down to today; with column-reverse it opens on the newest message.",
@@ -10742,14 +10769,21 @@
    "shotChanges": 0,
    "source": "plan",
    "wordsPerS": 3.0
-  }
+  },
+  "looked": {
+   "ok": true,
+   "line": "Passes. The opening leans on its words more than the others.",
+   "by": "coordinator 26 Dec 08:10 IST",
+   "at": "2026-12-26T08:10:00+05:30"
+  },
+  "askNote": "Play it with sound at least once. The studio checked the sound only on meters; nobody has heard it yet."
  },
  "showreel-116-popupx": {
   "channel": "web",
   "engine": "blender",
   "postOn": "2027-01-04",
   "postAt": "13:00",
-  "hidden": true,
+  "hidden": false,
   "caption": "Popup too tall for the phone screen? 🍞 You tap where the X should be, and there is nothing there.\n\nThe popup is taller than the phone and sits in the middle, so its top, with the X on it, hangs off the screen. Give it a height it can't pass and let the rest scroll inside.\n\n.popup { max-height: 80dvh; overflow: auto; }\n\ndvh is the height you can really see, with the browser's own bars taken off.\n\nSend this to whoever built the popup you had to reload the page to escape.\n\nFollow for a one-line fix every day.\nWhich should we fix first: the popup that loses your place, or the Send button you tap twice? 👇",
   "aiLabel": false,
   "about": "New-look trial (bending paper, dark desk): a popup is taller than the phone and its X is stuck under the top bar; with a max-height it rolls up at the bottom until the X is back.",
@@ -10793,14 +10827,21 @@
    "shotChanges": 0,
    "source": "plan",
    "wordsPerS": 3.3
-  }
+  },
+  "looked": {
+   "ok": true,
+   "line": "Passes. The X slides under the bar in the opening; lifting the bar to show it works well.",
+   "by": "coordinator 26 Dec 08:10 IST",
+   "at": "2026-12-26T08:10:00+05:30"
+  },
+  "askNote": "Play it with sound at least once. The studio checked the sound only on meters; nobody has heard it yet."
  },
  "showreel-117-textswell": {
   "channel": "web",
   "engine": "blender",
   "postOn": "2027-01-05",
   "postAt": "13:00",
-  "hidden": true,
+  "hidden": false,
   "caption": "Website text gets bigger when you turn your phone? 🍚 Upright the recipe fits. Sideways the words swell and the last step falls off the screen.\n\nSome phone browsers make text bigger in wide blocks, to help you read pages that were never made for a phone. Yours was, so tell it to leave the size alone.\n\nhtml { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }\n\nKeep the -webkit- line for the iPhone. And use 100%, not none: in some browsers none has stopped people from zooming the text.\n\nSend this to someone who cooks from their phone.\n\nFollow for a one-line fix every day.\nWhich bug should we fix next? Tell us in the comments 👇",
   "aiLabel": false,
   "about": "New-look trial (bending paper, dark desk): a phone with a recipe is turned sideways and its words swell until the last one hangs off the screen; text-size-adjust: 100% keeps them as they were.",
@@ -10844,7 +10885,14 @@
    "shotChanges": 0,
    "source": "plan",
    "wordsPerS": 3.1
-  }
+  },
+  "looked": {
+   "ok": true,
+   "line": "Passes. Accepted flaw: slow for about 3 s while the voice explains (7.5 to 10.5 s).",
+   "by": "coordinator 26 Dec 08:10 IST",
+   "at": "2026-12-26T08:10:00+05:30"
+  },
+  "askNote": "Play it with sound at least once. The studio checked the sound only on meters; nobody has heard it yet."
  },
  "showreel-118-pricetear": {
   "channel": "web",
@@ -11117,8 +11165,8 @@
   "hidden": false,
   "aiLabel": false,
   "caption": "Slide the morning in.\n\nA glass brightness slider and real birdsong.\n\nWhat should we turn on or off next? Tell us in the comments.\n\nFollow for more everyday controls, made beautiful.",
-  "concept": "re.toggle No 6: A large glass brightness slider on a dim wall. Push it up and it fills with daylight while a window of sun opens across the wall behind it; slide it down and the room goes dim again.",
-  "about": "A large glass brightness slider on a dim wall. Push it up and it fills with daylight while a window of sun opens across the wall behind it; slide it down and the room goes dim again.",
+  "concept": "re.toggle No 6: A thick glass brightness slider glows like a lamp on a night-blue wall. Push it up and the wall goes through dawn to day: sun comes in through a window with leaves moving in it, and shines amber through the glass. Slide it down and it is night again.",
+  "about": "A thick glass brightness slider glows like a lamp on a night-blue wall. Push it up and the wall goes through dawn to day: sun comes in through a window with leaves moving in it, and shines amber through the glass. Slide it down and it is night again.",
   "hashtags": [
    "#uianimation",
    "#satisfying",
@@ -11136,8 +11184,8 @@
   ],
   "style": {
    "lengthS": 6.0,
-   "hero": "large glass brightness slider that fills with daylight",
-   "look": "light piece: pale plaster wall, one window of warm sun"
+   "hero": "thick glass brightness slider, filled with amber light",
+   "look": "night blue to rose to lilac day; sun through a window with leaf shadows"
   },
   "sources": [],
   "cover": {
@@ -11145,11 +11193,11 @@
   },
   "looked": {
    "ok": true,
-   "line": "Push the glass slider up and real daylight climbs the wall with your thumb",
-   "by": "coordinator 25 Dec 8:32 AM IST",
-   "at": "2026-12-25T03:02:00Z"
+   "line": "A thick glass slider glows at night, and pushing it up brings the morning in",
+   "by": "coordinator 26 Dec 7:08 AM IST (frames and cover, not sound)",
+   "at": "2026-12-26T01:38:07Z"
   },
-  "askNote": "Play it with sound. The studio can only measure sound, not hear it."
+  "askNote": "The finish is reworked: thicker glass, a night-blue wall that turns to day, and sun through leaves. Play it with sound; the studio can only measure sound, not hear it."
  },
  "showreel-toggle-7-focus": {
   "channel": "toggle",
@@ -11330,8 +11378,7 @@
   "note": "24 Dec 2026: made by thread 'Build the jar pop Turns Out reel' in Blender (scripts/blender/wobble_table.py, words in wobble_table.captions.json, sound by snd_wobble_table.py, real recordings only). Uploads only on the client's approval in the app.",
   "postOn": "2027-01-03",
   "postAt": "13:00",
-  "hidden": true,
-  "status": "finishing",
+  "hidden": false,
   "aiLabel": false,
   "caption": "How to fix a wobbly table: no napkin, just turn the table. ☕\n\nOften the table is fine and the floor isn't flat. Three legs always find the ground, and the fourth one hangs. Turn the table slowly on the spot, and somewhere within a quarter turn all four legs touch.\n\nMathematicians have proved it: on uneven ground, a table with even legs always has a steady spot.\n\nIt won't work over a step or a loose tile, or if one leg is shorter than the rest.\n\nSources: Smithsonian Magazine, and Baritompa, Löwen, Polster and Ross, \"Mathematical Table Turning Revisited\".\n\nFollow for the next everyday why.\nWhat at home has always puzzled you? It could be our next reel 👇",
   "keywords": [
@@ -11371,7 +11418,14 @@
   },
   "cover": {
    "image": "scripts/cover/art/showreel-c3-why-table-wobbles.jpg"
-  }
+  },
+  "looked": {
+   "ok": true,
+   "line": "The orange foot turning cream when it touches the floor explains the wobble by itself, and the stack of sugar cubes is a good proof. The leg behind the small series line doesn't hurt the caption.",
+   "by": "coordinator 26 Dec 9:34 AM IST",
+   "at": "2026-12-26T04:04:00Z"
+  },
+  "askNote": "Play this one with sound. The studio checked the picture and the cover, but nobody has listened to the sound."
  },
  "showreel-c3-why-zip-splits": {
   "channel": "c3",
@@ -11436,7 +11490,7 @@
   "postAt": "17:30",
   "hidden": false,
   "aiLabel": false,
-  "caption": "Controller moving on its own? It's called stick drift. 🎮\n\nInside most sticks, a tiny metal arm rubs along a strip. The strip slowly wears, and the controller starts reading a push that isn't there.\n\nCheck yours in a minute:\n1. Put the controller flat on a table. Hands off.\n2. Open a stick test: your console's controller settings, or a gamepad test page in a computer browser.\n3. Watch the dot. If it creeps off center on its own, it's drifting. A tiny wobble that stays in the middle is normal.\n\nBuying a new one? Look for \"Hall effect\" or \"TMR\" sticks on the box. They use a magnet, so nothing rubs. It doesn't rule out every fault, but it takes that wear away.\n\nNot sponsored. The controller is our own model.\nSources: iFixit, Hardware Test, read 24 Dec 2026.\n\nSend this to someone who blames the controller.\n\nFollow for more straight gadget answers.\nWhich should we check first: a $300 phone against a $1,200 one, or phones that say they have AI? 👇",
+  "caption": "Controller moving on its own? It's called stick drift. 🎮\n\nInside most sticks, a tiny metal arm rubs along a strip. The strip slowly wears, and the controller starts reading a push that isn't there.\n\nCheck yours in a minute:\n1. Put the controller flat on a table. Hands off.\n2. Open a stick test: your console's controller settings, or a gamepad test page in a computer browser.\n3. Watch the dot. If it creeps off center on its own, it's drifting. A tiny wobble that stays in the middle is normal.\n\nBuying a new one? Look for \"Hall effect\" or \"TMR\" sticks on the box. They use a magnet, so nothing rubs. It doesn't rule out every fault, but it takes that wear away.\n\nNot sponsored. The controller is our own model.\nSources: iFixit, Hardware Test, read 24 Dec 2026.\n\nSend this to someone who blames the controller.\n\nFollow for more straight gadget answers.\nWhich gadget should we check next? Tell us in the comments 👇",
   "about": "What stick drift is, how to check your controller in a minute, and what to look for on the box of the next one.",
   "keywords": [
    "stick drift",
@@ -11552,8 +11606,7 @@
   "note": "24 Dec 2026, thread 'Rethink the Tech channel': made in Blender. Uploads only on the client's approval in the app.",
   "postOn": "2026-12-31",
   "postAt": "14:00",
-  "hidden": true,
-  "status": "finishing",
+  "hidden": false,
   "aiLabel": false,
   "caption": "Is a 4K TV worth it? It depends on how far away you sit.\n\nOn a 55 inch TV, the average eye stops seeing the difference between 4K and plain HD at about 11 feet (3.4 m).\n\nTry it before you buy:\n1. Measure from your eyes on the couch to the screen.\n2. Closer than about 11 feet on a 55 inch? You can see the extra detail.\n3. Further away? Put the money into a bigger screen or a better picture.\n\nMost TVs this size are 4K already, so this matters most when you're asked to pay extra, for 8K for example, or when you're picking a size. And detail isn't everything: contrast, brightness and colour count too.\n\nWhere the number comes from: a 2025 University of Cambridge and Meta study measured the average eye at 94 pixels per degree for black and white detail. We worked out 11 feet from that for a 55 inch HD screen. Sharp eyes can see a little further, and the study used very fine test patterns, not films.\n\nFollow for a gadget question before you buy it.\nWhich gadget should we check next? Tell us in the comments 👇",
   "about": "How far you sit decides whether you can see 4K, and how to measure it before you buy.",
@@ -11592,7 +11645,14 @@
    "payoff": "check"
   },
   "format": "showdown",
-  "device": "home"
+  "device": "home",
+  "looked": {
+   "ok": true,
+   "line": "Final film and cover passed on frames, not on sound",
+   "by": "coordinator",
+   "at": "2026-12-26T01:59:00Z"
+  },
+  "askNote": "Please play it with the sound on. The studio could only measure the sound, not hear it."
  },
  "showreel-tech-soundbar-walls": {
   "channel": "tech",
@@ -11601,10 +11661,9 @@
   "note": "24 Dec 2026, thread 'Rethink the Tech channel': made in Blender. Uploads only on the client's approval in the app.",
   "postOn": "2027-01-02",
   "postAt": "14:00",
-  "hidden": true,
-  "status": "finishing",
+  "hidden": false,
   "aiLabel": false,
-  "caption": "Is a Dolby Atmos soundbar worth it? It can sound like speakers behind you, if your room helps.\n\nSome soundbars have speakers that point sideways and up. They bounce sound off your walls and ceiling, so it reaches you from the side and from above. No wall to bounce off, no trick.\n\nCheck your room before you buy:\n1. Look up. A flat, hard ceiling works best, about 2.3 to 3.7 m (7.5 to 12 ft) high. Steep ceilings and soft tiles don't.\n2. Look left and right. You want a bare wall on both sides, with nothing in the way.\n3. Read the box. Not every soundbar has side and upward speakers, even if it says Atmos.\n\nOpen room or sloped ceiling? A set with real speakers at the back is the safer buy.\n\nFollow for a gadget question before you buy it.\nWhich should we check first: a $300 phone against a $1,200 one, or phones that say they have AI? 👇",
+  "caption": "Is a Dolby Atmos soundbar worth it? It can sound like speakers behind you, if your room helps.\n\nSome soundbars have speakers that point sideways and up. They bounce sound off your walls and ceiling, so it reaches you from the side and from above. No wall to bounce off, no trick.\n\nCheck your room before you buy:\n1. Look up. A flat, hard ceiling works best, about 2.3 to 3.7 m (7.5 to 12 ft) high. Steep ceilings and soft tiles don't.\n2. Look left and right. You want a bare wall on both sides, with nothing in the way.\n3. Read the box. Not every soundbar has side and upward speakers, even if it says Atmos.\n\nOpen room or sloped ceiling? A set with real speakers at the back is the safer buy.\n\nFollow for a gadget question before you buy it.\nWhich would you buy: a $499 phone or a $799 one? 👇",
   "about": "How a soundbar bounces sound off walls and ceiling, and how to check your room before you buy one.",
   "keywords": [
    "is a soundbar worth it",
@@ -11637,7 +11696,14 @@
    "payoff": "check"
   },
   "format": "xray",
-  "device": "audio"
+  "device": "audio",
+  "looked": {
+   "ok": true,
+   "line": "Final film and cover passed on frames, not on sound",
+   "by": "coordinator",
+   "at": "2026-12-26T01:59:00Z"
+  },
+  "askNote": "Please play it with the sound on. The studio could only measure the sound, not hear it."
  },
  "showreel-tech-air-fryer": {
   "channel": "tech",
@@ -11646,8 +11712,7 @@
   "note": "24 Dec 2026, thread 'Rethink the Tech channel': made in Blender. Uploads only on the client's approval in the app.",
   "postOn": "2027-01-03",
   "postAt": "14:00",
-  "hidden": true,
-  "status": "finishing",
+  "hidden": false,
   "aiLabel": false,
   "caption": "Air fryer vs oven: is an air fryer worth it? Check your oven first. 🍟\n\nAn air fryer is a small oven with a strong fan. If your oven has a fan setting, you can get close to the same crisp:\n1. Look for the fan symbol on the dial or in the menu.\n2. Put the food on a wire rack over a tray, so the air gets underneath.\n3. One layer only. A pile steams.\n\nCooking for one or two? The air fryer still wins on time and energy. In one Which? test, a portion of chips took 23 minutes and 0.29 kWh in an air fryer, against 33 minutes and 0.86 kWh in an oven.\n\nCooking for a family, or several dishes at once? The oven does it in one go.\n\nNot sponsored. The air fryer and the oven are our own models.\nSources: Which?, CHOICE and Breville, read 24 Dec 2026.\n\nSend this to someone with no counter space left.\n\nFollow for more straight gadget answers.\nWhat are you thinking of buying? It could be our next reel 👇",
   "about": "What an air fryer really is, how to get close to it with an oven fan and a wire rack, and who should still buy one.",
@@ -11694,7 +11759,14 @@
    "payoff": "check"
   },
   "format": "showdown",
-  "device": "home"
+  "device": "home",
+  "askNote": "Please play it with the sound on. The studio could only measure the sound, not hear it.",
+  "looked": {
+   "ok": true,
+   "line": "Final film and cover passed on frames, not on sound",
+   "by": "coordinator",
+   "at": "2026-12-26T03:13:00Z"
+  }
  },
  "showreel-tech-robot-vacuum": {
   "channel": "tech",
@@ -11827,8 +11899,7 @@
   "note": "24 Dec 2026: made by thread 'Launch a storytelling channel', which sends the video, cover and words. Uploads only on the client's approval in the app.",
   "postOn": "2027-01-04",
   "postAt": "13:00",
-  "hidden": true,
-  "status": "finishing",
+  "hidden": false,
   "aiLabel": false,
   "caption": "He broke his only pencil in half.\nShe still has her half.\n\nA short animated love story that starts at school.\n\nSend this to the one who shared.\n\nFollow for short stories about ordinary people.\nWhen did you guess the ending?",
   "concept": "One Last Thing Nº 12: she forgets her pencil on the day of the spelling test, and he breaks his and gives her the half with the point. She writes with it for years, until a box arrives with the other half in it.",
@@ -11849,7 +11920,13 @@
   ],
   "cover": {
    "image": "scripts/cover/art/showreel-story-12-pencil.jpg"
-  }
+  },
+  "looked": {
+   "ok": true,
+   "line": "The two halves meeting on the ring tell the ending before the words do, and the story reads without sound.",
+   "by": "the coordinator, on frames only"
+  },
+  "askNote": "Please play this one with sound. All its sounds are real recordings, and the studio could only check them on meters."
  },
  "showreel-story-14-cat": {
   "channel": "story",

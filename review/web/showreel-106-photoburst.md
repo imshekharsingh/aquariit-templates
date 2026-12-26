@@ -1,8 +1,8 @@
 # Review: showreel-106-photoburst (web new-look trial, postOn 2026-12-31 postAt 13:00 IST)
 
 IDEA: A photo grows on hover and spills over its card and the words. Fix: overflow: clip on its box.
-STEP: (final render still to come) Built in Blender in the paper look (scripts/blender/README.md, "Paper look"; the client's bar: the menu sample of 24 Dec). Final render (391 frames, 24 fps, 16.3 s), then Blender finish (burst.captions.json, snd_burst.py, voice_run 51517779398).
-NEXT: the coordinator looks at the finished file, then the client approves it in the app. To change a sound, edit snd_burst.py and run Blender finish again; the picture is kept.
+STEP: FINAL STORED (render run 51785458842, finish run 51792765969: 391 frames, 1080x1920, -14.2 LUFS, peak -2.8 dB). The stored film was looked at on frames by the builder and the coordinator; nobody has listened to it. Built in Blender in the paper look (scripts/blender/README.md, "Paper look"; the client's bar: the menu sample of 24 Dec). Final render (391 frames, 24 fps, 16.3 s), then Blender finish (burst.captions.json, snd_burst.py, voice_run 51517779398).
+NEXT: the client approves it in the app. To change a sound, edit snd_burst.py and run Blender finish again; the picture is kept.
 FILES: scripts/blender/burst.py, paper.py, ui-burst.html, snd_burst.py, snd_paper.py, burst.captions.json, burst.reel.json (voice text), cover_paper.py.
 TRIED AND REJECTED: a flat view of the whole page from the start (calm but dull); props crossing the page; captions over the moving part; synth sounds.
 ## CLIENT

@@ -1,8 +1,8 @@
 # Review: showreel-114-nightlogo (web new-look trial, postOn 2027-01-02 postAt 13:00 IST)
 
 IDEA: A page turns to dark mode and its black logo disappears. Fix: fill: currentColor.
-STEP: (final render still to come) Built in Blender in the paper look (scripts/blender/README.md, "Paper look"; the client's bar: the menu sample of 24 Dec). Final render (391 frames, 24 fps, 16.3 s), then Blender finish (nightlogo.captions.json, snd_nightlogo.py, voice_run 51568592926).
-NEXT: the coordinator looks at the finished file, then the client approves it in the app. To change a sound, edit snd_nightlogo.py and run Blender finish again; the picture is kept.
+STEP: FINAL STORED (render run 51830878809, finish run 51836860073: 391 frames, 1080x1920, -13.9 LUFS, peak -2.2 dB). The stored film was looked at on frames by the builder and the coordinator; nobody has listened to it. Built in Blender in the paper look (scripts/blender/README.md, "Paper look"; the client's bar: the menu sample of 24 Dec). Final render (391 frames, 24 fps, 16.3 s), then Blender finish (nightlogo.captions.json, snd_nightlogo.py, voice_run 51568592926).
+NEXT: the client approves it in the app. To change a sound, edit snd_nightlogo.py and run Blender finish again; the picture is kept.
 FILES: scripts/blender/nightlogo.py, paper.py, ui-nightlogo.html, snd_nightlogo.py, snd_paper.py, nightlogo.captions.json, nightlogo.reel.json (voice text), cover_paper.py.
 TRIED AND REJECTED: a flat view of the whole page from the start (calm but dull); props crossing the page; captions over the moving part; synth sounds.
 ## CLIENT

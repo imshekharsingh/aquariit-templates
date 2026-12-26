@@ -153,6 +153,10 @@ ok('YouTube connect: storytelling accepted, unknown studio channel refused', ytP
 const TG = { id: AUTO_YT.channels.toggle.id, title: 're.toggle', customUrl: '@re.toggle' }, IDS = { toggle: TG.id };
 ok('YouTube connect: re.toggle fits only its own exact channel', ytPickOk('toggle', TG, { web: 'UCW' }, undefined, IDS).ok && !ytPickOk('toggle', { id: 'UCX', title: 're.toggle' }, {}, undefined, IDS).ok
   && !ytPickOk('web', TG, {}, undefined, IDS).ok && ytPickOk('web', TW, {}, undefined, IDS).ok);
+{ const Y = AUTO_YT.channels, all = Object.fromEntries(Object.entries(Y).map(([k, c]) => [k, c.id])), own = (k) => ({ id: Y[k].id, title: Y[k].name, customUrl: '' }), ks = Object.keys(Y);
+  ok('YouTube connect: every channel has its own exact id and the name Google lists', ks.length === 5 && ks.every((k) => /^UC[\w-]{22}$/.test(all[k]) && Y[k].name) && new Set(Object.values(all)).size === 5);
+  ok('YouTube connect: an old channel of his is refused for all five, even with the right name, and he is told which one to pick', ks.every((k) => ['My old channel', Y[k].name].every((title) => { const r = ytPickOk(k, { id: 'UCoooooooooooooooooooooo', title }, {}, AUTO_YT.match, all); return !r.ok && r.why.includes(`"${Y[k].name}"`); })));
+  ok('YouTube connect: each channel reconnects as itself and as nothing else', ks.every((k) => ks.every((q) => ytPickOk(k, own(q), all, AUTO_YT.match, all).ok === (k === q)))); }
 ok('YouTube connect asks once for uploads, playlists, comments and numbers', ['youtube.upload', 'youtube.readonly', 'youtube', 'youtube.force-ssl', 'yt-analytics.readonly'].every((s) => YT_SCOPES.split(' ').includes('https://www.googleapis.com/auth/' + s)));
 ok('YouTube reconnect: a box left unticked saves nothing, so the old key stays', ytAllGranted(YT_SCOPES.split(' ').reverse().join(' ')) && !ytAllGranted(YT_SCOPES.replace(/ \S*force-ssl/, '')) && !ytAllGranted(YT_SCOPES.split(' ').slice(1).join(' ')) && !ytAllGranted(''));
 ok('YouTube channels in auto-post.json: web, tech, c3, story, toggle', ['web', 'tech', 'c3', 'story', 'toggle'].every((c) => AUTO_YT.channels && AUTO_YT.channels[c] && typeof AUTO_YT.channels[c].on === 'boolean'));

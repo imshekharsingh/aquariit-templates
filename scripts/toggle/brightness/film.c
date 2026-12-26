@@ -30,51 +30,72 @@ static float tm(float x){x=x<0?0:x;x=x<.55f?x:.55f+.45f*(1-expf(-(x-.55f)/.45f))
 
 
 #define T 6.0f
-static const float CX=540,CY=800,HW=158,HH=450,RD=128;
-static float L,ST_,TT;static float*ST;static unsigned char*DG; // L: how bright, ST_: the glass gives a little at the top
+static const float CX=540,CY=800,HW=162,HH=452,RD=162;
+#define LW 1500
+#define LH 2100
+static float L,ST_,TT;static float*ST;static unsigned char*DG,*LF; // L: how bright, ST_: the glass gives a little at the top
 static float pill(float x,float y,float g){float hh=HH+ST_*.5f,hw=HW-ST_*.10f;return bar(x-CX,y-CY+ST_*.5f,hw-g,hh-g,RD-g);}
 static float sbox(float a,float b,float p,float x){return ss(a-p,a+p,x)-ss(b-p,b+p,x);}
-// one plain window of sun on a pale wall; it opens from below as the level goes up
-static V wall(float X,float Y){float xs=X+.20f*(Y-800),ys=Y-.17f*(X-540);
+static float level(void){return CY+HH-15-L*(2*HH-30+ST_);}
+static float lf(int k,float x,float y){x=fminf(fmaxf(x,0),LW-1.01f);y=fminf(fmaxf(y,0),LH-1.01f);int i=x,j=y;x-=i;y-=j;unsigned char*p=LF+(k*LH+j)*LW+i;return mix(mix(p[0],p[1],x),mix(p[LW],p[LW+1],x),y)/255.f;}
+// distance to the part of the glass that is filled
+static float filled(float X,float Y){float lv=level(),b=CY+HH-15,hh=(b-lv)*.5f,cy=(b+lv)*.5f;float r=fminf(HW-15,hh);return bar(X-CX,Y-cy,HW-15,hh,r);}
+// the light through the window: comes up the wall with the level, with leaves outside moving a little
+static float window_(float X,float Y){float up=(1-L)*150;float xs=X+.20f*(Y-800),ys=Y-.17f*(X-540);float pn=mix(8,17,cl((1330-ys)/1300));
+  float pe=18+190*powf(cl((1-L)/.84f),1.5f),top=1275-cl((L-.16f)/.84f)*1205;float win=sbox(120,985,pn,xs)*ss(top-pe,top+pe,ys)*(1-ss(1275-pn,1275+pn,ys));if(win<=0)return 0;
+  win*=1-sbox(538,566,pn*.7f,xs);win*=1-sbox(460,484,pn*.7f,ys);win*=1-sbox(866,890,pn*.7f,ys);
+  float w1=6.28318f*TT/T;float sw=(Y-300)*.004f,gx=9*sinf(w1)+4*sinf(2*w1+1.f+sw),gy=5*sinf(w1+.8f+sw);
+  float a=lf(0,X+200+gx*(1.6f-X/1080),Y+60-up*.35f+gy),b=lf(1,X+200-gx*1.2f,Y+60-up*.35f-gy*1.2f);
+  return win*(.10f+.90f*a)*(.42f+.58f*b);}
+static V wall(float X,float Y){
   int i=((int)(X*.95f)+610)&1023,j=((int)(Y*.95f)+200)&1023;float tx=ST[j*1024+i];float t2=fbm(X/300,Y/300);
-  float top=1262-L*1130,pn=mix(9,20,cl((1262-ys)/1100));
-  float win=sbox(150,935,pn,xs)*(ss(top-pn*1.4f,top+pn*1.4f,ys)-ss(1262-pn,1262+pn,ys));
-  float mu=1-.97f*sbox(531,555,pn*.55f,xs);mu*=1-.97f*sbox(676,700,pn*.55f,ys);win*=mu;
-  // the slider's own shadow: soft, let through a little by the glass, with a bright line where it gathers the light
-  float sd=pill(X-62,Y-84,0),shw=1-ss(-26,24,sd);float ca=expf(-powf((sd+30)/13,2))*ss(-.2f,.9f,((X-62-CX)*.6f+(Y-84-CY)*.35f)/HW);
-  float sun=win*(1-.90f*shw)+win*shw*ca*.85f;
-  V am=mixv(v(.030f,.040f,.066f),v(.60f,.560f,.505f),powf(L,1.25f));float vg=1.06f-.30f*ss(300,1250,sqrtf((X-620)*(X-620)*1.2f+(Y-760)*(Y-760)));
-  float c0=1-(.26f+.24f*L)*(1-ss(-10,70,pill(X-14,Y-22,0)));am=mul(am,vg*c0);
-  V l=add(am,mul(v(1.02f,.80f,.545f),sun*(1-.45f*L*(1-ss(-6,46,pill(X-16,Y-20,0))))*(.30f+.56f*ss(.05f,.9f,L))));
-  float k=1+(tx-1)*(1.0f+1.6f*sun)+(t2-.5f)*.05f;V a=v(.93f,.905f,.865f);return v(a.x*l.x*k,a.y*l.y*k,a.z*l.z*k);}
+  float day=ss(.18f,1.f,L),win=window_(X,Y)*ss(.16f,.60f,L);
+  // the slider's shadow: amber where the sun came through the light, pale where the glass is empty, dark at the thick edge
+  float sd=pill(X-66,Y-88,0);V tr=v(1,1,1);if(sd<40){float in=1-ss(-20,18,sd),f=ss(level()+88-26,level()+88+26,Y);V g=mixv(v(.50f,.53f,.58f),v(.80f,.36f,.075f),f);
+    float ed=expf(-powf((sd+10)/15,2)),ca=expf(-powf((sd+44)/11,2));g=mul(g,1-.62f*ed);g=add(g,mul(mixv(v(.5f,.5f,.5f),v(.55f,.33f,.10f),f),ca*(.35f+.65f*cl((X-66-CX)/HW))));tr=mixv(tr,g,in);}
+  V sun=mul(v(1.36f*tr.x,.88f*tr.y,.46f*tr.z),win*mix(.45f,1.f,day));
+  // shade: night blue, a rose dawn on the way, then a cool lilac that lets the sun look warm
+  V am=mixv(v(.014f,.019f,.056f),v(.125f,.070f,.125f),ss(.16f,.55f,L));am=mixv(am,v(.335f,.235f,.345f),ss(.45f,1.f,L));
+  float gr=cl((Y-100)/1700);am=v(am.x*mix(.92f,.86f,gr),am.y*mix(1.f,.74f,gr),am.z*mix(1.16f,.84f,gr));
+  float vg=1.12f-.46f*ss(250,1350,sqrtf((X-560)*(X-560)*1.3f+(Y-780)*(Y-780)));
+  float c0=1-.50f*(1-ss(-10,85,pill(X-18,Y-28,0)));am=mul(am,vg*c0);
+  // light bounced off the bright patch, and the slider's own light on the wall
+  am=add(am,mul(v(.20f,.105f,.045f),day*expf(-powf((Y-760)/620,2))));
+  float fd=fmaxf(filled(X,Y),0);V lamp=mul(v(1.f,.40f,.085f),(.42f*expf(-fd/34)+.20f*expf(-fd/120)+.055f*expf(-fd/330))*mix(.75f,.80f,L));am=add(am,lamp);
+  V l=add(am,sun);float br=cl(win*1.2f+.35f);
+  float k=1+(tx-1)*(.9f+1.3f*br)+(t2-.5f)*.07f;V a=v(.90f,.87f,.85f);return v(a.x*l.x*k,a.y*l.y*k,a.z*l.z*k);}
 static V blurw(float X,float Y,float r){V o=v(0,0,0);for(int i=0;i<6;i++){float a=i*2.39996f,q=r*sqrtf((i+.5f)/6);o=add(o,wall(X+q*cosf(a),Y+q*sinf(a)));}return mul(o,1/6.f);}
-static float sunicon(float x,float y){float r=sqrtf(x*x+y*y),a=atan2f(y,x);float d=r-19;float s=6.28318f/8;a=a-s*floorf(a/s+.5f);float px=r*cosf(a),py=r*sinf(a);float e=mix(33,45,L);float t=fminf(fmaxf(px,31),e);float ry=sqrtf((px-t)*(px-t)+py*py)-3.7f;return fminf(d,ry);}
-static V scene(float X,float Y){V c=wall(X,Y);float d=pill(X,Y,0);if(d>60)return c;
-  // light from the filled glass falls on the wall next to it
-  if(d>0){float lv=CY+HH-14-L*(2*HH-28+ST_);c=add(c,mul(v(1.f,.70f,.36f),(.05f+.10f*L)*expf(-d/22)*ss(lv-90,lv+60,Y)));}
+static float sunicon(float x,float y){float r=sqrtf(x*x+y*y),a=atan2f(y,x);float d=r-19;float s=6.28318f/8;a=a-s*floorf(a/s+.5f);float px=r*cosf(a),py=r*sinf(a);float e=mix(35,46,L);float t=fminf(fmaxf(px,32),e);float ry=sqrtf((px-t)*(px-t)+py*py)-3.7f;return fminf(d,ry);}
+static float win2(float a,float b,float s){return ss(-1-s,-1+s,a)*(1-ss(1-s,1+s,a))*ss(-1-s,-1+s,b)*(1-ss(1-s,1+s,b));}
+static V scene(float X,float Y){float d=pill(X,Y,0);V c=wall(X,Y);if(d>3)return c;
   float cov=1-ss(-1,1,d);if(cov<=0)return c;
   float e=1.5f,gx=(pill(X+e,Y,0)-pill(X-e,Y,0))/(2*e),gy=(pill(X,Y+e,0)-pill(X,Y-e,0))/(2*e);
-  float tt=cl(-d/40),til=powf(1-tt,1.7f)*.96f,nz=sqrtf(1-til*til),nx=gx*til,ny=gy*til;
-  // empty glass: the wall behind, bent and softened
-  float bend=64*til;V g=blurw(X-gx*bend,Y-gy*bend,16);g=mul(g,mix(.80f,.70f,L));g=add(g,v(.010f,.012f,.016f));
-  // the light inside: rises with a rounded edge, warm at the bottom, almost white at the top
-  float in=pill(X,Y,17);float lv=CY+HH-17-(.0f+L)*(2*HH-34+ST_*1.0f);float u=(X-CX)/HW;float men=lv+7*u*u;float f=(1-ss(-1.2f,1.2f,in))*ss(men-1.3f,men+1.3f,Y);
-  float h=cl((CY+HH-Y)/(2*HH));V lt=mixv(v(1.18f,.60f,.20f),v(1.14f,.93f,.66f),ss(0,.55f,h));lt=mul(lt,mix(.50f,1.02f,ss(.1f,.9f,L)));lt=mul(lt,.90f+.10f*nz-.22f*powf(cl(-in/-1.f+1-(-in)/46),2)*0);
-  lt=mul(lt,1-.20f*expf(in/16)*1.f);lt=add(lt,mul(v(1,.9f,.7f),.22f*expf(-fabsf(Y-men)/10)*ss(men-1,men+2,Y)));
-  // under the surface of the light the glass above glows for a short way
-  g=add(g,mul(v(1.f,.70f,.38f),(1-ss(-1.2f,1.2f,in))*(1-ss(men-1,men+1,Y))*(.16f*expf(-(men-Y)/46)+.05f*expf(-(men-Y)/170))*mix(.6f,1.f,L)));
+  // a thick rounded glass bar: steep at the edge, flat in the middle
+  float tt=cl(1+d/46),til=powf(tt,2.6f)*.985f,nz=sqrtf(1-til*til),nx=gx*til,ny=gy*til;float day=ss(.2f,1.f,L);
+  float bend=150*til*til+30*til;V g=blurw(X-gx*bend,Y-gy*bend,12);g=v(g.x*.80f,g.y*.84f,g.z*.90f);
+  // the light inside the glass
+  float in=pill(X,Y,15),lv=level(),u=(X-CX)/(HW-15),men=lv+9*u*u;float f=(1-ss(-1.2f,1.2f,in))*ss(men-1.3f,men+1.3f,Y);
+  float h=cl((CY+HH-Y)/(2*HH)),dep=cl(-in/70);
+  V lt=mixv(v(1.10f,.30f,.030f),v(1.22f,.56f,.085f),ss(0,.42f,h));lt=mixv(lt,v(1.28f,.80f,.37f),ss(.35f,1.f,h));
+  lt=mul(lt,mix(.80f,1.f,L)*(.66f+.34f*ss(0,1,dep)));lt=add(lt,mul(v(.42f,.22f,.05f),expf(-u*u*3.2f)*(.35f+.65f*h)));
+  float a1=expf(-fabsf(Y-men)/4.5f)*ss(men-2,men+1,Y),a2=expf(-(Y-men)/46)*ss(men-2,men+1,Y);lt=add(lt,add(mul(v(1.f,.86f,.55f),.75f*a1),mul(v(.60f,.38f,.13f),.45f*a2)));
+  float ab=(1-ss(-1.2f,1.2f,in))*(1-ss(men-1,men+1,Y));g=add(g,mul(v(1.f,.42f,.10f),ab*(.34f*expf(-(men-Y)/38)+.13f*expf(-(men-Y)/190))));
+  // the edge of the glass picks the light up and carries it round
+  {float eg=ss(-1.5f,1.5f,in),fd=fmaxf(filled(X,Y),0);g=add(g,mul(v(1.15f,.46f,.09f),eg*(.62f*expf(-fd/26)+.10f*expf(-fd/200))));}
   g=mixv(g,lt,f);
-  {float ic=sunicon(X-CX,Y-(CY+HH-92));float a=1-ss(-1,1,ic);V ink=mixv(v(.62f,.64f,.70f),v(.30f,.125f,.030f),f);g=mixv(g,ink,a*.92f);}
-  // surface: one long soft window light on the left, a fine bright rim, a dark inner line
-  float fr=powf(1-nz,2.2f);g=add(g,mul(v(.92f,.96f,1.05f),fr*mix(.10f,.34f,L)));
-  float k1=nx*-.52f+ny*-.60f+nz*.60f;g=add(g,mul(v(1,1,1),mix(.55f,.95f,L)*powf(cl(k1),60)));float k2=nx*.60f+ny*.55f+nz*.58f;g=add(g,mul(v(1.f,.86f,.66f),mix(.22f,.70f,L)*powf(cl(k2),44)));
-  float sx=(X-(CX-HW+46))/9.f;float strip=expf(-sx*sx)*ss(CY-HH+70,CY-HH+190,Y)*(1-ss(CY-60,CY+170,Y));g=add(g,mul(v(1,1,1),strip*mix(.045f,.17f,L)));
-  float rim=expf(-powf((d+1.7f)/1.3f,2));g=add(g,mul(v(1,.98f,.95f),rim*(.10f+mix(.35f,.75f,L)*powf(cl(-(gx*.55f+gy*.83f)),2)+.35f*L*powf(cl(gx*.6f+gy*.8f),2))));
-  g=mul(g,1-(.16f+.30f*L)*expf(-powf((d+9)/5,2)));{V tn=v(.80f,.66f,.50f);float q=L*.55f*expf(-powf((d+13)/9,2))*(.35f+.65f*cl(.4f+gx*.7f+gy*.4f));g=v(g.x*mix(1,tn.x,q),g.y*mix(1,tn.y,q),g.z*mix(1,tn.z,q));}
+  {float ic=sunicon(X-CX,Y-(CY+HH-96));float a=1-ss(-1,1,ic);g=mixv(g,v(.30f,.055f,.006f),a*.90f);}
+  // reflections: the window high on the left, a thin strip on the right, the room at the rim
+  float fr=.03f+.97f*powf(1-nz,4);V rm=mixv(v(.10f,.13f,.26f),v(.95f,.88f,.92f),day);g=add(g,mul(rm,fr*(.45f+.55f*cl(.5f-ny*.7f-nx*.3f))));
+  float ra=(X-(CX-HW+43))/10.f,rb=(Y-(CY-HH*.30f))/(HH*.44f);float hl=win2(ra,rb,.45f)*ss(14,34,-in)*(.35f+.65f*ss(1.2f,-1.f,rb));g=add(g,mul(v(1.f,.99f,.97f),hl*mix(.13f,.42f,day)));
+  float k1=nx*-.50f+ny*-.70f+nz*.51f;g=add(g,mul(v(1,1,1),mix(.50f,.95f,day)*powf(cl(k1),90)));
+  float k2=nx*.62f+ny*.62f+nz*.48f;g=add(g,mul(mixv(v(1.f,.55f,.20f),v(1.f,.86f,.62f),day),mix(.75f,.9f,day)*powf(cl(k2),70)));
+  float rs=win2((nx-.86f)/.045f,(Y-CY)/(HH*.62f),.35f);g=add(g,mul(rm,rs*.55f));
+  g=mul(g,1-.42f*expf(-powf((in-.5f)/2.6f,2)));
+  float rim=expf(-powf((d+1.6f)/1.2f,2));g=add(g,mul(mixv(v(.55f,.60f,.80f),v(1,.97f,.93f),day),rim*(.16f+.60f*powf(cl(-(gx*.5f+gy*.86f)),2)+.30f*powf(cl(gx*.6f+gy*.8f),2))));
   return mixv(c,g,cov);}
 int main(int c,char**a){sc=atoi(a[1]);w=W/sc;h=H/sc;int n=c-2;float*ts=malloc(4*400);if(atof(a[2])<0){n=(int)(T*30+.5f);for(int i=0;i<n;i++)ts[i]=i/30.f;}else for(int i=0;i<n;i++)ts[i]=atof(a[2+i]);
   B=malloc(w*h*12);unsigned char*o=malloc(w*h*3),*tx[1];tx[0]=malloc(W*H);FILE*f=fopen("ta.raw","rb");if(!f||fread(tx[0],1,W*H,f)<1)return 1;ST=malloc(4<<20);f=fopen("stone.raw","rb");if(!f||fread(ST,4,1<<20,f)<1)return 1;
-  DG=malloc(2000*660);f=fopen("dg.raw","rb");if(!f||fread(DG,1,2000*660,f)<1)return 1;int bw=w/4,bh=h/4;float*G=calloc(bw*bh,12),*G2=calloc(bw*bh,12);
+  LF=malloc(2*LW*LH);f=fopen("leaf.raw","rb");if(!f||fread(LF,1,2*LW*LH,f)<1)return 1;DG=malloc(2000*660);f=fopen("dg.raw","rb");if(!f||fread(DG,1,2000*660,f)<1)return 1;int bw=w/4,bh=h/4;float*G=calloc(bw*bh,12),*G2=calloc(bw*bh,12);
   for(int fi=0;fi<n;fi++){float t=ts[fi];TT=t;{L=.16f+.84f*((.60f*ss(.26f,1.26f,t)+.40f*ss(1.06f,2.06f,t))*(1-ss(3.30f,4.75f,t)));
     ST_=22*ss(1.86f,2.05f,t)*(1-ss(2.05f,2.45f,t))-6*sinf(3.1416f*cl((t-2.41f)/.30f));}
    
@@ -88,6 +109,6 @@ int main(int c,char**a){sc=atoi(a[1]);w=W/sc;h=H/sc;int n=c-2;float*ts=malloc(4*
     #pragma omp parallel for
     for(int j=0;j<bh;j++)for(int i=0;i<bw;i++){float q[3]={0},ww=0;for(int k=-R;k<=R;k++){int x=ps?i:i+k,y=ps?j+k:j;if(x<0||y<0||x>=bw||y>=bh)continue;float g=expf(-k*k/(2*sg*sg));ww+=g;for(int l=0;l<3;l++)q[l]+=g*s[(y*bw+x)*3+l];}for(int l=0;l<3;l++)d[(j*bw+i)*3+l]=q[l]/ww;}}
    #pragma omp parallel for
-   for(int j=0;j<h;j++)for(int i=0;i<w;i++){float x=(i+.5f)/4-.5f,y=(j+.5f)/4-.5f;x=fminf(fmaxf(x,0),bw-1.01f);y=fminf(fmaxf(y,0),bh-1.01f);int I=x,J=y;x-=I;y-=J;int ti=j*sc*W+i*sc;float al=tx[0][ti]/255.f;{int X=i*sc-440,Y=j*sc-1470,q=(int)(100*L+.5f);if(X>=0&&X<200&&Y>=0&&Y<60)al=.72f*DG[(q/10*60+Y)*2000+q%10*200+X]/255.f;}float tk=ss(.488f,.492f,L);for(int k=0;k<3;k++){float*g=G+(J*bw+I)*3+k;float b=mix(mix(g[0],g[3],x),mix(g[bw*3],g[bw*3+3],x),y);float z=tm(B[(j*w+i)*3+k]+.34f*b);z=mix(z,mix(.95f,k==0?.17f:k==1?.14f:.12f,tk),al);z+=(hsh(i+k*7+fi*13,j)-.5f)/74*(.6f+.8f*hsh(j+fi*29,i+k));o[(j*w+i)*3+k]=cl(z)*255+.5f;}}
+   for(int j=0;j<h;j++)for(int i=0;i<w;i++){float x=(i+.5f)/4-.5f,y=(j+.5f)/4-.5f;x=fminf(fmaxf(x,0),bw-1.01f);y=fminf(fmaxf(y,0),bh-1.01f);int I=x,J=y;x-=I;y-=J;int ti=j*sc*W+i*sc;float al=tx[0][ti]/255.f;{int X=i*sc-440,Y=j*sc-1470,q=(int)(100*L+.5f);if(X>=0&&X<200&&Y>=0&&Y<60)al=.86f*DG[(q/10*60+Y)*2000+q%10*200+X]/255.f;}for(int k=0;k<3;k++){float*g=G+(J*bw+I)*3+k;float b=mix(mix(g[0],g[3],x),mix(g[bw*3],g[bw*3+3],x),y);float z=tm(B[(j*w+i)*3+k]+.34f*b);z=mix(z,.97f,al);z+=(hsh(i+k*7+fi*13,j)-.5f)/74*(.6f+.8f*hsh(j+fi*29,i+k));o[(j*w+i)*3+k]=cl(z)*255+.5f;}}
    fwrite(o,1,w*h*3,stdout);}
 }
