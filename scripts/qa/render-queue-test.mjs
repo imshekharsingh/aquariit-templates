@@ -1,7 +1,7 @@
 // The render queue's rules: machine limits, upload times, order, which run belongs to which entry (scripts/render-queue.mjs).
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
-import { check, choose, fits, guards, isRunOf, machines, minutes, parseIst, timeLimitNote } from '../render-queue.mjs';
+import { check, choose, fits, guards, isRunOf, machines, minutes, parseIst, sameFilm, timeLimitNote } from '../render-queue.mjs';
 const dir = 'design/render-queue', cfg = { ...JSON.parse(readFileSync(`${dir}/settings.json`, 'utf8')), slots: ['21:30'] }, MIN = 6e4;
 const T = (s) => parseIst(`2026-12-24T${s}`), it = (id, need, mins, posts, order) => ({ id, need, mins, posts, order });
 let w = guards(cfg, [], T('17:45'));
@@ -25,4 +25,9 @@ const pv = { workflow: 'showreel.yml', inputs: { config: 'a/b.json', seconds: '2
 assert.ok(check('x', { ...e, inputs: { ...e.inputs, preview: 'true' } })); assert.ok(check('x', { ...e, inputs: { ...e.inputs, name: 'a b;' } }));
 assert.ok(timeLimitNote([{ message: 'The operation was canceled.' }, { message: 'The job has exceeded the maximum execution time of 2h0m0s' }]) && !timeLimitNote([{ message: 'The operation was canceled.' }]), 'out of time is a failure, stopped by hand is not');
 for (const f of readdirSync(dir).filter((x) => x.endsWith('.json') && x !== 'settings.json')) assert.equal(check(f.slice(0, -5), JSON.parse(readFileSync(`${dir}/${f}`, 'utf8'))), '', f);
+const py = { 'a.py': 'import sys\nfrom lib import x\n', 'lib.py': 'import os, desk as d\n', 'desk.py': '', 'other.py': '' }, was = { files: { 'a.py': '1', 'lib.py': '2', 'desk.py': '3', 'other.py': '4', techlook: '5', 'a.captions.json': '6' }, inputs: { scene: 'a', frames: '10' } };
+const same = (files, inputs) => sameFilm('a', was, { files: { ...was.files, ...files }, inputs: { ...was.inputs, ...inputs } }, (f) => py[f]);
+assert.ok(same({}, {}) && same({ 'other.py': '9', 'a.captions.json': '9' }, {}), 'the same film is not rendered twice; another scene may change');
+assert.ok(!same({ 'a.py': '9' }, {}) && !same({ 'lib.py': '9' }, {}) && !same({ 'desk.py': '9' }, {}) && !same({ techlook: '9' }, {}) && !same({ 'new.png': '9' }, {}) && !same({}, { frames: '11' }), 'a changed scene, module, folder, picture or setting is rendered');
+assert.ok(!sameFilm('a', null, was, (f) => py[f]), 'unknown is rendered');
 console.log('render queue: rules hold');

@@ -8,6 +8,7 @@ import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 
 const MIN = 6e4, IST = 5.5 * 36e5, FLOWS = { 'blender.yml': 'Blender render', 'showreel.yml': 'Showreel' };
+const SMALL = ['toggle-film.yml', 'blender-finish.yml', 'blender-sound.yml'];      // film work on one machine each: part of the 16 too (26 Dec 2026)
 const FIRST = ['ig-publish.yml', 'yt-publish.yml', 'app-verdict.yml', 'pipeline.yml'];      // uploads, approvals, app deploys: never kept waiting by a new render
 export const ist = (ms) => new Date(ms + IST).toISOString().slice(5, 16).replace('T', ' ');
 export const parseIst = (s) => Date.parse(`${s}:00+05:30`);
@@ -63,6 +64,23 @@ export function choose(cfg, windows, busy, items, now) {
   return { start, wait };
 }
 
+// Is this film the one already rendered? then/now = { files: { name in scripts/blender: git id }, inputs }. Compared: the scene, every module it imports, every
+// folder, picture and clock file (scenes read them by path) and the settings. Any doubt = not the same = rendered. Captions and sound are not in a silent film.
+const NOT_IN_PICTURE = /\.(captions|reel)\.json$|\.flac$|^(README\.md|fetch\.mjs|sounds|recordings)$/;
+export function sameFilm(scene, then, now, textOf) {
+  if (!then || !now || !then.files[`${scene}.py`]) return false;
+  const other = (x) => !x.endsWith('.py') && !NOT_IN_PICTURE.test(x), names = new Set([...Object.keys(then.files), ...Object.keys(now.files)].filter(other));
+  if ([...names].some((x) => then.files[x] !== now.files[x])) return false;
+  const seen = new Set(), todo = [scene];
+  while (todo.length) {
+    const f = `${todo.pop()}.py`; if (seen.has(f) || !(f in now.files)) continue;
+    seen.add(f); if (then.files[f] !== now.files[f]) return false;
+    for (const m of textOf(f).matchAll(/^[ \t]*(?:from[ \t]+(\w+)[ \t]+import|import[ \t]+([\w, \t]+))/gm)) todo.push(...(m[1] || m[2]).split(',').map((x) => x.trim().split(/\s/)[0]));
+  }
+  const flat = (i) => JSON.stringify(Object.entries(i || {}).sort());
+  return flat(then.inputs) === flat(now.inputs);
+}
+
 const REPO = process.env.GITHUB_REPOSITORY || 'imshekharsingh/aquariit-templates';
 function gh(path, body, method) {
   const a = ['api', ...(method || body ? ['-X', method || 'POST'] : []), `repos/${REPO}/${path}`, ...(body ? ['--input', '-'] : [])];
@@ -70,6 +88,13 @@ function gh(path, body, method) {
     try { const o = execFileSync('gh', a, { input: body ? JSON.stringify(body) : undefined, encoding: 'utf8', maxBuffer: 1 << 26, stdio: ['pipe', 'pipe', 'pipe'] }); return o.trim() ? JSON.parse(o) : {}; }
     catch (e) { if (i >= 2 || body || method) throw new Error(`${path}: ${String(e.stderr).slice(0, 200)}`); execFileSync('sleep', ['4']); }
   }
+}
+// The scene files and the queue entry as they were in a commit; null when they can't be read (then the film is rendered, never skipped by mistake).
+function stateAt(id, ref) {
+  try {
+    const files = Object.fromEntries(gh(`contents/scripts/blender?ref=${ref}`).map((f) => [f.name, f.sha]));
+    return { files, inputs: JSON.parse(Buffer.from(gh(`contents/design/render-queue/${id}.json?ref=${ref}`).content, 'base64').toString('utf8')).inputs };
+  } catch { return null; }
 }
 const runsOf = (wf) => [1, 2].flatMap((p) => gh(`actions/workflows/${wf}/runs?per_page=100&page=${p}`).workflow_runs);
 const jobsOf = (id) => gh(`actions/runs/${id}/jobs?per_page=100`).jobs;
@@ -85,7 +110,8 @@ async function main(cmd) {
   const windows = guards(cfg, uploads, now), all = Object.fromEntries(Object.keys(FLOWS).map((w) => [w, runsOf(w)])), finishes = runsOf('blender-finish.yml');
   const list = readdirSync(dir).filter((f) => f.endsWith('.json') && f !== 'settings.json').map((f) => ({ id: f.slice(0, -5), e: JSON.parse(readFileSync(`${dir}/${f}`, 'utf8')) }));
   const say = (id, s) => console.log(`QUEUE ${id}: ${s}`), failed = [], wait = [];
-  const busy = [];
+  const busy = SMALL.flatMap((w) => (w === 'blender-finish.yml' ? finishes : runsOf(w)).filter((x) => x.status !== 'completed'))
+    .map((x) => { console.log(`RUNNING ${x.display_title}: 1 machine`); return { machines: 1, until: now + 20 * MIN }; });
   for (const [w, runs] of Object.entries(all)) for (const r of runs.filter((x) => x.status !== 'completed')) {
     const own = list.find((q) => q.e.workflow === w && !check(q.id, q.e) && isRunOf(q.e, r)), frames = jobsOf(r.id).filter((j) => j.name.startsWith('frames')), left = frames.filter((j) => j.status !== 'completed');
     const on = left.filter((j) => j.status === 'in_progress').length, cap = own ? machines(own.e) : 8, n = frames.length ? Math.max(on, Math.min(cap, left.length), 1) : cap;   // no frame jobs listed yet: count what it will take; all done: joining, one machine
@@ -98,7 +124,13 @@ async function main(cmd) {
     if (e.ready === false) { say(id, 'not released by its owner yet'); continue; }
     const item = { id, e, need: machines(e), mins: minutes(e), order: e.order, posts: e.posts }, r = all[e.workflow].find((x) => isRunOf(e, x));
     if (!r && now < parseIst(e.since)) { say(id, `not before ${e.since.slice(5).replace('T', ' ')} IST`); continue; }
-    if (!r) { wait.push(item); continue; }
+    if (!r) {
+      const old = e.workflow === 'blender.yml' && !e.again && all[e.workflow].find((x) => x.conclusion === 'success' && x.actor?.login === 'github-actions[bot]' && isRunOf({ ...e, since: '2000-01-01T00:00' }, x));
+      if (old && sameFilm(e.inputs.scene, stateAt(id, old.head_sha), stateAt(id, 'main'), (f) => readFileSync(`scripts/blender/${f}`, 'utf8'))) {
+        say(id, `NOT RENDERED AGAIN: nothing changed since run ${old.id}; "again": true renders it anyway`); continue;
+      }
+      wait.push(item); continue;
+    }
     if (r.status !== 'completed') { say(id, 'running'); continue; }
     if (r.conclusion !== 'success') {
       if (r.conclusion === 'cancelled' && !ranOutOfTime(r.id)) { say(id, `STOPPED by hand (run ${r.id}); a newer "since" starts it again`); continue; }

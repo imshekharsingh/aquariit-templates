@@ -1,8 +1,8 @@
 # Review: showreel-117-textswell (web new-look trial, postOn 2027-01-05 postAt 13:00 IST)
 
 IDEA: The phone turns and the words swell. Fix: text-size-adjust: 100%.
-STEP: (final render still to come) Built in Blender in the paper look (scripts/blender/README.md, "Paper look"; the client's bar: the menu sample of 24 Dec). Final render (434 frames, 24 fps, 18.1 s), then Blender finish (textswell.captions.json, snd_textswell.py, voice_run 51568609128).
-NEXT: the coordinator looks at the finished file, then the client approves it in the app. To change a sound, edit snd_textswell.py and run Blender finish again; the picture is kept.
+STEP: FINAL STORED (render run 51878987531, finish run 51884405895: 434 frames, 1080x1920, -13.8 LUFS, peak -2.7 dB). The stored film was looked at on frames by the builder and the coordinator; nobody has listened to it. Built in Blender in the paper look (scripts/blender/README.md, "Paper look"; the client's bar: the menu sample of 24 Dec). Final render (434 frames, 24 fps, 18.1 s), then Blender finish (textswell.captions.json, snd_textswell.py, voice_run 51568609128).
+NEXT: the client approves it in the app. To change a sound, edit snd_textswell.py and run Blender finish again; the picture is kept.
 FILES: scripts/blender/textswell.py, paper.py, ui-textswell.html, snd_textswell.py, snd_paper.py, textswell.captions.json, textswell.reel.json (voice text), cover_paper.py.
 TRIED AND REJECTED: a flat view of the whole page from the start (calm but dull); props crossing the page; captions over the moving part; synth sounds.
 ## CLIENT
