@@ -13,7 +13,7 @@ import { execFileSync } from 'node:child_process';
 import { join, dirname, relative } from 'node:path';
 
 const WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'];
-export function write({ root, here, out, force, slug, hook, sentences, n = 3, beat = 5.5, palette = 'aurora' }) {
+export function write({ root, here, out, force, slug, hook, sentences, n = 3, beat = 5.5, palette = 'aurora', theme = 'glass', speed = 1 }) {
   if (!slug || !/^[a-z0-9-]+$/.test(slug) || !hook || !(n >= 2 && n <= 6) || (sentences.length && sentences.length !== n + 1)) {
     console.error('usage: node scripts/explainer/newweb.mjs <slug> --details [N, 2-6, default 3] [--beat S, default 5.5] "Hook?" ["One: ..." (N of them) "Save all N ..."] [--out dir] [--force]'); process.exit(1); }
   const html = join(root, out, slug + '.html'), cfgP = join(root, out, slug + '.json');
@@ -33,7 +33,7 @@ export function write({ root, here, out, force, slug, hook, sentences, n = 3, be
   // the timing (calm, rules-web.md rule 13): each sentence spoken on its own at its time (voice.at; the preflight's model: 0.1 s + 70 ms a
   // letter at the speed): the hook at 0.15, detail i's line 0.3 s into its beat (beats of `beat` s from B0, at least 0.6 s of breath after
   // the hook), the recap line 0.3 s into the recap, then a hold of about 2 s after the voice (a recap of 3.5 s or more)
-  const speed = 1, spoken = (x) => (x.match(/[A-Za-z]/g) || []).length + 4 * (x.match(/\d/g) || []).length, sd = (x) => .1 + spoken(x) * .07 / speed;
+  const spoken = (x) => (x.match(/[A-Za-z]/g) || []).length + 4 * (x.match(/\d/g) || []).length, sd = (x) => .1 + spoken(x) * .07 / speed;
   if (!(beat >= 4.5)) { console.error(`--beat ${beat}: a details beat is at least 4.5 s (rules-web.md rule 13)`); process.exit(1); }
   const r1 = (x) => Math.round(x * 100) / 100, B0 = Math.ceil(Math.max(2.3, .15 + sd(hook) + .3) * 10) / 10;
   const at = [.15, ...say.map((_, i) => r1(B0 + .3 + i * beat))];
@@ -42,7 +42,7 @@ export function write({ root, here, out, force, slug, hook, sentences, n = 3, be
   const recap = { eyebrow: `RECAP · ALL ${n} AT 1×`, title: ['All', WORDS[n], 'together'], acc: 1 };
   page = page.replace(/__TITLE__/g, esc(hook)).replace('__HOOK__', hookHtml).replace('__HOOK_FS__', lines.length > 2 ? '40' : '48').replace('__TEXT__', JSON.stringify(text))
     .replace('__DUR__', String(dur)).replace('__BEAT__', String(beat)).replace('__AT__', JSON.stringify(at)).replace('__HOOK_N__', String(hw.length)).replace('__DETAILS__', JSON.stringify(picked.map((k) => ({ kind: k.kind }))))
-    .replace('__RECAP__', JSON.stringify(recap)).replace('__PALETTE__', palette);
+    .replace('__RECAP__', JSON.stringify(recap)).replace('__PALETTE__', palette).replace('__THEME__', theme);
   writeFileSync(html, page);
   execFileSync('node', [join(root, 'scripts/channel3/kit-inline.mjs'), html], { stdio: 'inherit' });
   const seek = relative(root, html);
