@@ -92,7 +92,7 @@ class Panel:
         for ins in(.32,.98):      # two rows along the scoop
             nx,nz=-np.sin(TH_)*abs(SZ)**0,0; dx,dz=np.gradient(EX),np.gradient(EZ); l=np.hypot(dx,dz); px,pz=EX+dz/l*ins,EZ-dx/l*ins; k=(pz<.1)&(px<SX-.25); px,pz=px[k],pz[k]; d=np.r_[0,np.cumsum(np.hypot(np.diff(px),np.diff(pz)))]; t=np.arange(.3,d[-1],.40); g=lambda t:np.stack([np.interp(t,d,px),np.interp(t,d,pz)],1); P.append(g(t)); Q.append(g(t+.05)-g(t)); Q[-1][-1]=Q[-1][-2]; K+=[1]*len(t)
         for ins in(.32,.92): z=np.arange(SZ-.35,-40,-.40); P.append(np.stack([0*z+SX-ins,z],1)); Q.append(np.stack([0*z,0*z-.05],1)); K+=[0]*len(z)
-        s.P,s.Q,s.K=np.concatenate(P),np.concatenate(Q),np.array(K); s.n=len(s.P); s.st=stitchmesh('ps',s.n); s.q=np.random.default_rng(3).random((s.n,6)); s.EP={}; s.top=None; s.pk=(1.,1.); s.lie=1.55      # lie = how far the ripped corner folds over; less leaves it standing off the cloth
+        s.P,s.Q,s.K=np.concatenate(P),np.concatenate(Q),np.array(K); s.n=len(s.P); s.st=stitchmesh('ps',s.n); s.q=np.random.default_rng(3).random((s.n,6)); s.EP={}; s.top=None; s.pk=(1.,1.); s.lie=1.55; s.pad=0.      # pad = room for the phone's own movement while the shutter is open; lie = how far the ripped corner folds over; less leaves it standing off the cloth
     def surf(s,x,z,E,open_,curl,pull=0.,land=False):
         "the cloth in front of the pocket. open_ = how far the mouth gapes, curl = length of the ripped-off corner, pull = load on the corner, pk = how hard each rivet pinches the cloth"
         d,a=E; ro=np.hypot(x-SX,z-SZ); ph=np.arctan2(z-SZ,x-SX); X=x+0.; Z=z+0.
@@ -106,13 +106,20 @@ class Panel:
             u,v=x-SX,z-SZ; A=np.array([-.55*curl,.02]); B=np.array([0,-1.2*curl]); t=(B-A)/np.linalg.norm(B-A); n=np.array([-t[1],t[0]]); n=n if n[0]>0 else -n; d=(u-A[0])*n[0]+(v-A[1])*n[1]; R=.26+.05*curl; fm=1.+min(s.lie,curl*.42); D=np.maximum(d,0); f=np.minimum(D/R,fm); ex=np.maximum(0,D-R*fm); du=R*np.sin(f)+ex*np.cos(fm); dy=R*(1-np.cos(f))+ex*np.sin(fm); k=d>0; X=np.where(k,X-n[0]*D+n[0]*du,X); Z=np.where(k,Z-n[1]*D+n[1]*du,Z); y=np.where(k,y+dy,y)
             if k.any(): xk,zk=X[k],Z[k]; yl=s.surf(xk,zk,edge(xk,zk),open_,0.,pull,True)[...,1]; y[k]=np.maximum(y[k],yl+.16*np.minimum(1.,D[k]/R)+.10*np.clip(f[k]-1.4,0,1))      # the flap lies on the cloth, never through it
         return np.stack([X,y,Z],-1)
+    def slack(s,open_,pull):
+        "how much longer the cloth is than its shadow, counted sideways from the middle of the phone at one height, and evened out, so the weave never bends into rings"
+        if not hasattr(s,'gx'):
+            s.gx,s.gz=np.linspace(0,17.4,175),np.linspace(.2,-46.2,233); s.GX,s.GZ=np.meshgrid(s.gx,s.gz); s.GE=edge(s.GX,s.GZ); bl=lambda g,w:(lambda k:k/k.sum(1,keepdims=True))(np.exp(-((g[:,None]-g[None])/w)**2)); s.bx,s.bz=bl(s.gx,.45),bl(s.gz,2.2)
+            u=np.clip(s.X/.1,0,173.999); v=np.clip((.2-s.Z)/.2,0,231.999); s.iu,s.iv=u.astype(int),v.astype(int); s.fu,s.fv=u-s.iu,v-s.iv; s.mid=int(round(10.75/.1))
+        y=s.surf(s.GX,s.GZ,s.GE,open_,0.,pull)[...,1]@s.bx.T; q=np.hypot(.1,np.diff(y,axis=1))-.1; c=np.concatenate([0*y[:,:1],np.cumsum(q,1)],1); c=s.bz@(c-c[:,s.mid:s.mid+1]); u,v,a,b=s.iu,s.iv,s.fu,s.fv
+        return (c[v,u]*(1-a)+c[v,u+1]*a)*(1-b)+(c[v+1,u]*(1-a)+c[v+1,u+1]*a)*b
     def at(s,p,*a): x,z=np.array([p[0],p[0]+.3,p[0]]),np.array([p[1],p[1],p[1]+.3]); q=s.surf(x,z,edge(x,z),*a); n=-np.cross(q[1]-q[0],q[2]-q[0]); return q[0],n/np.linalg.norm(n)
     def set(s,t,open_=.1,curl=0.,pull=0.,snap=None):
         P=s.surf(s.X,s.Z,s.E,open_,curl,pull); setco(s.o,P); flat=P if curl<=.01 else s.surf(s.X,s.Z,s.E,open_,0.,pull)
         # the weave follows the slope of the cloth, so it is not stretched thin beside the phone
-        dx=np.diff(s.X,axis=1); ex=np.hypot(dx,np.diff(flat[...,1],axis=1))-dx; ex=np.concatenate([np.cumsum(ex[:,::-1],1)[:,::-1],0*s.X[:,:1]],1); me=s.o.data
+        ex=s.slack(open_,pull); me=s.o.data
         if not hasattr(s,'li'): s.li=np.empty(len(me.loops),int); me.loops.foreach_get('vertex_index',s.li)
-        me.uv_layers['uv'].data.foreach_set('uv',np.stack([(s.X+3.7-ex).ravel(),(s.Z+1.3).ravel()],1)[s.li].astype('f').ravel()); h=.03; R=np.stack([-s.Q[:,1],s.Q[:,0]],1)/np.hypot(*s.Q.T)[:,None]*h; F=[]
+        me.uv_layers['uv'].data.foreach_set('uv',np.stack([(s.X+3.7+ex).ravel(),(s.Z+1.3).ravel()],1)[s.li].astype('f').ravel()); h=.03; R=np.stack([-s.Q[:,1],s.Q[:,0]],1)/np.hypot(*s.Q.T)[:,None]*h; F=[]
         for j,dp in enumerate((0*s.Q,s.Q,-s.Q,R,-R)):
             p=s.P+dp; s.EP.setdefault(j,edge(p[:,0],p[:,1])); F.append(s.surf(p[:,0],p[:,1],s.EP[j],open_,curl,pull))
         C=F[0]; T=F[1]-F[2]; T/=np.linalg.norm(T,axis=1)[:,None]; Nn=np.cross(F[3]-F[4],T); Nn/=np.linalg.norm(Nn,axis=1)[:,None]; Nn=np.where((Nn[:,1:2]<0)&(curl<.01),-Nn,Nn); C=C+Nn*.035; sc=np.ones(s.n)
@@ -155,7 +162,7 @@ CO=coin()
 PX,MZ=10.75,-6.      # where the phone goes in, and the height its depth is counted from
 def drop(o,d,tilt=0.):
     "d = how far the phone's foot is below MZ. It leans out over the waistband until it is nearly in"
-    h=13.6; k=1-e(d,5.8,9.6); ln=.15*k; zc=MZ-d+h/2; y=.27+1.05*k; o.location=(PX,y+float(field(PX,-8)),zc); o.rotation_euler=(-ln,tilt,0); yy=o.location.y; PR.top=(PX,3.6+6*abs(tilt),zc-h/2-3*abs(tilt),lambda z: yy+ln*(z-zc)+.97) if d>-3.2 else None
+    h=13.6; k=1-e(d,5.8,9.6); ln=.15*k; zc=MZ-d+h/2; y=.27+1.05*k; o.location=(PX,y+float(field(PX,-8)),zc); o.rotation_euler=(-ln,tilt,0); yy=o.location.y; PR.top=(PX,3.6+6*abs(tilt),zc-h/2-3*abs(tilt),lambda z: yy+ln*(z-zc)+.97+PR.pad) if d>-3.2 else None
 def haze():
     "the picture's empty space is sage; metal sees a dark room with two bright windows, so it reads as metal"
     w=S.world.node_tree; N_,l=w.nodes,w.links.new; out=next(n for n in N_ if n.type=='OUTPUT_WORLD'); old=out.inputs[0].links[0].from_socket; lp=N_.new('ShaderNodeLightPath')
@@ -221,10 +228,14 @@ FILM=[(0, 30.), (2.9, 2.9), (5.6, 7.0)]      # (second of the film, second of th
 def clock(f): u=f/FPS_; a,b=[x for x in FILM if u>=x[0]-1e-6][-1]; return b+u-a
 def frame(f,pct,spp,path_):
     for o in MOV+[cd]: o.animation_data_clear()
-    S.frame_set(f); T=clock(f); n=max(i for i in range(5) if T>=CUTS[i]-1e-6)
+    S.frame_set(f); T=clock(f); n=max(i for i in range(5) if T>=CUTS[i]-1e-6); PR.pad=0.; ys=[]
+    for d in(-1,1): state(max(CUTS[n],min(CUTS[n+1]-1e-3,T+d*.25/FPS_))); ys.append(PH.location.y)
+    PR.pad=1.5*abs(ys[1]-ys[0])      # the cloth clears the phone wherever it is while the shutter is open
     for d in(-1,1):
         g=f+d*.25; t=max(CUTS[n],min(CUTS[n+1]-1e-3,T+d*.25/FPS_)); state(t); camera_(t,n)
-        for o in MOV: key(o,g,'location'); key(o,g,'rotation_quaternion' if o.rotation_mode=='QUATERNION' else 'rotation_euler')
+        for o in MOV:
+            if d<0 and o in RV.values() and (n==3 or n==2 and T>19.): continue      # a rivet in the cloth stays with the cloth, which is drawn once for each frame
+            key(o,g,'location'); key(o,g,'rotation_quaternion' if o.rotation_mode=='QUATERNION' else 'rotation_euler')
         cd.dof.keyframe_insert('focus_distance',frame=g); cd.dof.keyframe_insert('aperture_fstop',frame=g); cd.keyframe_insert('lens',frame=g)
     S.frame_set(f); S.render.resolution_percentage=pct; S.cycles.samples=spp; S.render.filepath=path_; q=time.time(); bpy.ops.render.render(write_still=True); print('FR',f,round(time.time()-q,1),flush=True)
 if __name__=='__main__':
