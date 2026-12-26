@@ -37,6 +37,12 @@ ok(out.status === 200, 'the list of what went out still answers');
 const often = Object.keys(count).filter((q) => /(FROM ig_accounts|FROM reel_uploaded WHERE at|FROM ig_media WHERE posted_at|FROM notif_log)/.test(q));
 ok(often.length === 5 && often.every((q) => !/SCAN (ig_accounts|a|reel_uploaded|ig_media|notif_log)\b/.test(plan(q))), often.length + ' questions the open app repeats, none may scan a table');
 ok(/notif_log_at/.test(plan('DELETE FROM notif_log WHERE at < ?1')), 'clearing old notification marks reads only the old ones');
+// the Library's comments and the count of new answers (25 Dec 2026), on filled tables
+await go('/api/comments/new', { headers: { Cookie } });   // makes its tables
+sql.exec('BEGIN'); for (let i = 0; i < 600; i++) { sql.prepare("INSERT INTO comment_row (site, id, ch, post, parent, at, likes, text, ours) VALUES ('ig', ?, 'web', ?, ?, ?, 0, 'words', ?)").run('k' + i, 'p' + (i % 30), i % 3 ? 'k' + (i - i % 3) : null, day(600 - i), i % 3 === 1 ? 1 : 0); if (i % 3 === 0) sql.prepare("INSERT INTO comment_reply (site, id, state, at) VALUES ('ig', ?, 'posted', ?)").run('k' + i, day(1)); } sql.exec('COMMIT; ANALYZE');
+count = {}; const nw = await (await go('/api/comments/new', { headers: { Cookie } })).json(); for (const p of ['?site=ig&ch=all', '?site=ig&ch=web', '?ig=p1', '/todo']) await go('/api/comments' + p, { headers: { Cookie } });
+const talk = Object.keys(count).filter((q) => /comment_(row|reply|post)\b/.test(q)), slow = talk.filter((q) => /SCAN (?!o\b)/.test(plan(q)));
+ok(nw.n['ig:web'] === 40 && talk.length >= 7 && !slow.length, talk.length + ' comments questions, none may scan a table'); for (const q of slow) console.log(q.slice(0, 160), plan(q));
 const page = (await import('node:fs')).readFileSync(new URL('../../templates/studio/index.html', import.meta.url), 'utf8');
 ok(/load\(true\); \}\); \}, 18e4\)/.test(page) && !/quick\(\); if \(!typing\(\)\) \{ load\(true\)/.test(page), 'only the quiet 3-minute reload leaves the numbers out; coming back and refresh read them');
 console.log('PERF READS TEST: ' + (bad.length ? 'FAIL' : 'PASS')); process.exit(bad.length ? 1 : 0);

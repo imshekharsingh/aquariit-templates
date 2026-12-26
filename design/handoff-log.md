@@ -38,6 +38,11 @@ Format (at most 6 lines):
 - teapot.py: from 9.6 s the camera stands further back, so the whole pot stays below the words (before, the lid passed behind them). Not rendered yet; the queue takes it from main.
 - jeans_rivets.captions.json: "the stitches snap / one by one," is two single lines, clear of the phone.
 - Coordinator's look at the test cuts: jeans words sit right of the stitch lines and the phone settles until the last frame; tape shows a quick rip on "you're pulling too fast" and the slow peel starts on "Go slow". c3_titles.py: a "close" entry can move words sideways ([from, to, y, px]).
+## 25 Dec 2026 ~13:00 IST · claude/comment-talks · Comments as conversations, and "Ask Claude to draft"
+- Library comments: one card per conversation, oldest first, day and time on every line; the ones waiting for us on top, longest wait first. An answer to our reply says New; the Comments button counts them.
+- An answer inside a conversation starts with that viewer's @name: asked for when it is sent, never stored or logged. No name = nothing is sent.
+- "Ask Claude to draft": after two quiet minutes the timer starts app-verdict.yml (cmd=ref, "COMMENTS draft"), which comments on pull request inbox/comments; the comments thread subscribes to it. Tests: comments-test, comments-view-test, comments-read-test.
+
 ## 25 Dec 2026 ~09:30 IST · claude/project-thread-oy02ej · Web reels 25 Dec to 6 Jan: new order, new openings
 - Client 25 Dec: unposted web reels may be reworked, today's too. Timer (93) asks for today's 14:00 slot; if he approves it, the keyboard reel (92) moves to Thu 7 Jan with a new caption in one push (two approved reels in one slot would both upload).
 - Order: 109 Sat 26, 95 Sun, 96 Mon, 97 Tue (new opening), 106, 107, 108, 120-samewait Sat 2 Jan (new: two loading bars), 110, 119-picknudge Mon 4 (new, replaces 111), 112, 113 Wed 6 (new opening).

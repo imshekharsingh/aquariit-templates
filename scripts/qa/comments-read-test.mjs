@@ -28,7 +28,7 @@ ok('Instagram: both pages and the extra replies are read, each comment once, old
 ok('Instagram: a reply knows its comment', r.rows[1].parentId === 'c1' && r.rows[2].parentId === 'c1' && r.rows[0].parentId === null);
 ok('Instagram: our reply is ours even when only one of its two copies has the name', r.rows[1].ours && !r.rows[0].ours && !r.rows[2].ours && !r.rows[3].ours);
 ok('Instagram: time in UTC, likes, hidden names', r.rows[0].at === '2026-10-31T11:02:09.000Z' && r.rows[0].likes === 3 && r.rows[0].text === 'Fix it @viewer');
-ok('rows hold only the agreed fields', r.rows.every((x) => Object.keys(x).sort().join() === 'at,id,likes,ours,parentId,text') && !JSON.stringify(r).includes('fan'));
+ok('rows hold only the agreed fields', r.rows.every((x) => Object.keys(x).sort().join() === 'at,id,likes,ours,parentId,text,who') && !JSON.stringify(r).includes('fan'));
 ok('the paging link with the token is never followed', calls.every((c) => new URL(c.url).hostname === 'graph.instagram.com'));
 r = await ig(() => ({ data: [] }), [{ id: 'a', count: 2 }, { id: 'b', count: 0 }, { id: 'c' }]);
 ok('counted but empty = incomplete, so stored rows are kept', !r[0].complete && r[0].error === 'hidden');
