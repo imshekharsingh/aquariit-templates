@@ -2911,6 +2911,10 @@
   }
  },
  "showreel-46-tabwiggle": {
+  "cover": {
+   "image": "scripts/cover/art/showreel-46-tabwiggle.jpg"
+  },
+  "askNote": "Play this one with sound. The studio compared the picture with the posted version, but nobody has listened to the sound.",
   "postOn": "2026-11-24",
   "postAt": "13:00",
   "caption": "Why do your tabs wiggle when you tap them? 👆 You tap one, it turns bold, and every tab beside it jumps sideways.\n\nBold letters are wider than regular ones, so the bold tab needs more room and shoves its neighbours along. The fix: hide a bold copy of the label inside every tab, so each tab is always as wide as its bold self. Put the label in a data-text attribute too, then: .tab::after { content: attr(data-text); font-weight: 800; display: block; height: 0; visibility: hidden; } Make the tab an inline-block, and use the same weight as your active tab. Watch the reel: before, every tap is a wiggle; after the fix, the count stays at 0.\n\nattr() inside content works in every browser, old ones too (MDN).\n\nSave it for your next tab bar, or send it to whoever builds your UI.",
@@ -9206,8 +9210,7 @@
   "note": "24 Dec 2026: made by thread 'Build the jar pop Turns Out reel' in Blender (scripts/blender/popcorn.py, words in popcorn.captions.json, sound by snd_popcorn.py, real recordings only). Uploads only on the client's approval in the app.",
   "postOn": "2026-12-31",
   "postAt": "13:00",
-  "hidden": true,
-  "status": "finishing",
+  "hidden": false,
   "aiLabel": false,
   "caption": "Why does popcorn pop? 🍿\n\nEvery kernel holds a little water inside a hard shell. In the pan, that water turns to steam with nowhere to go. At around 180°C the shell gives up, the soft starch puffs out and sets into foam. Popcorn is a seed turned inside out.\n\nThe ones that never pop often have a leaky shell. The steam slips out, so the pressure never builds.\n\nSources: a 2015 study in the Journal of the Royal Society Interface and Purdue University research on unpopped kernels.\n\nFollow for the next everyday why.\nWhich everyday thing should we explain next? One word in the comments 👇",
   "keywords": [
@@ -9247,7 +9250,14 @@
   },
   "cover": {
    "image": "scripts/cover/art/showreel-c3-why-popcorn-pops.jpg"
-  }
+  },
+  "looked": {
+   "ok": true,
+   "line": "Every word stays readable where the popcorn brushes \"out.\" and \"turned\". The cut-open seed, the steam and the leaking kernel all read clearly, and the cover is good. This is only my picture check.",
+   "by": "coordinator 25 Dec 9:33 PM IST",
+   "at": "2026-12-25T16:03:00Z"
+  },
+  "askNote": "Play this one with sound. The studio checked the picture and the cover, but nobody has listened to the sound. At about 2 seconds, popcorn brushes the edge of two words for a moment; they stay readable."
  },
  "showreel-100-timetable": {
   "channel": "web",
@@ -10179,8 +10189,7 @@
   "note": "24 Dec 2026, thread 'Build the power bank Tech reel': made in Blender (scripts/blender/keyboard.py, artwork in gear/, words in keyboard.captions.json). Uploads only on the client's approval in the app.",
   "postOn": "2026-12-30",
   "postAt": "14:00",
-  "hidden": true,
-  "status": "finishing",
+  "hidden": false,
   "aiLabel": false,
   "caption": "Is a mechanical keyboard worth it, or is it just louder? ⌨️\n\nUnder most cheap keyboards there's a rubber dome under each key, and you have to press it all the way down. A mechanical key has its own switch with a metal spring. Many count the press halfway: a Cherry MX2A Red, for example, reacts after 2 mm of its 4 mm travel.\n\nThey also last longer. Cherry rates that switch for over 100 million presses, and rubber dome keys for up to 10 million.\n\nWorth it: you type for hours every day.\nSkip it: a few emails a day. Keep what you have.\nWhich switch? Red is smooth, brown has a small bump, blue clicks. Shared office? Not blue; silent ones exist.\nWant easy repairs: look for \"hot-swap\", so a dead switch just pulls out.\n\nSources: Cherry and HP. Not sponsored. The keyboard in the video is our own model.\n\nSend this to the loudest typist you know.\n\nFollow for more straight gadget answers.\nWhich should we check first: night mode, or the heartbeat reading on a watch? 👇",
   "about": "Is a mechanical keyboard worth it: each key has its own switch and metal spring, instead of a rubber dome you press to the bottom. Worth it if you type for hours; for a few emails a day, keep what you have.",
@@ -10234,7 +10243,14 @@
    "hero": "a cream mechanical keyboard and one switch taken apart",
    "firstSecondTension": "yes",
    "payoff": "verdict"
-  }
+  },
+  "looked": {
+   "ok": true,
+   "line": "The opening reads at once, the captions are clear of the objects, and the full-size keys are clean",
+   "by": "coordinator",
+   "at": "2026-12-25T13:40:00Z"
+  },
+  "askNote": "Play it with sound: the studio can check levels and words, but can't hear it. One weak spot we know about: the opening makes the dark keyboard the cheap one, but the rubber dome shot shows cream keys like the good one. The caption explains it, so we didn't render it again."
  },
  "showreel-tech-megapixels": {
   "channel": "tech",
@@ -10243,8 +10259,7 @@
   "note": "24 Dec 2026, thread 'Build the power bank Tech reel': made in Blender (scripts/blender/megapixels.py, artwork in gear/, words in megapixels.captions.json). Uploads only on the client's approval in the app.",
   "postOn": "2027-01-01",
   "postAt": "14:00",
-  "hidden": true,
-  "status": "finishing",
+  "hidden": false,
   "aiLabel": false,
   "caption": "Do you need a 200 megapixel camera phone? Its photos come out at 12. 📸\n\nThe sensor really has 200 million pixels, but each one is tiny and catches very little light. So sixteen of them work together as one bigger pixel (it's called pixel binning): brighter, cleaner photos at about 12 megapixels. Samsung's Galaxy Ultra phones shoot 12 MP by default.\n\nThe full 200 is worth switching on in bright daylight, when you want to crop in or print big. The files are much larger too.\n\nBuying? Take the same indoor photo in the shop at 12 and at 200, then zoom in. If you can't see a difference, don't pay extra for it.\n\nSources: Samsung Semiconductor, SamMobile. Not sponsored. The phone in the video is our own model.\n\nSend this to someone who buys phones by the megapixel.\n\nFollow for the check to do before you pay.\nWhat does yours shoot at? 👇",
   "about": "Why a 200 megapixel phone usually saves 12 megapixel photos: sixteen tiny pixels work as one to catch more light. The full 200 is for bright daylight, cropping and big prints, so the number alone isn't worth paying for.",
@@ -10290,7 +10305,14 @@
    "hero": "a phone and its sensor as a tray of cups",
    "firstSecondTension": "yes",
    "payoff": "verdict"
-  }
+  },
+  "looked": {
+   "ok": true,
+   "line": "The cover, the opening question and the ending are clear",
+   "by": "coordinator",
+   "at": "2026-12-25T23:34:00Z"
+  },
+  "askNote": "Play it with sound: the studio can check levels and words, but can't hear it."
  },
  "showreel-story-5-key": {
   "channel": "story",
@@ -10406,7 +10428,7 @@
   "note": "24 Dec 2026: made by thread 'Launch a storytelling channel', which sends the video, cover and words. Uploads only on the client's approval in the app.",
   "postOn": "2026-12-31",
   "postAt": "13:00",
-  "hidden": true,
+  "hidden": false,
   "aiLabel": false,
   "caption": "Grandpa can't stay up till midnight, so every year we move the clock.\nHe never noticed.\n\nA short animated story for New Year's Eve.\n\nSend this to the family group.\n\nFollow for more stories like this one.\nWill you make it to midnight?",
   "concept": "One Last Thing Nº 8: every New Year's Eve the family moves the clock so Grandpa can have his midnight at nine. At the real midnight, he writes in the group.",
@@ -10429,10 +10451,10 @@
    "image": "scripts/cover/art/showreel-story-8-midnight.jpg"
   },
   "looked": {
-   "ok": false,
-   "line": "A new opening is being made; waits for a look at the new film",
+   "ok": true,
+   "line": "Frames of the stored final passed; judged on frames, not on sound",
    "by": "coordinator",
-   "at": "2026-12-25T01:12:00Z"
+   "at": "2026-12-25T12:14:29Z"
   },
   "askNote": "Please play this one with sound. All its sounds are real recordings, and the studio could only check them on meters."
  },
@@ -10478,8 +10500,7 @@
   "note": "24 Dec 2026: made by thread 'Launch a storytelling channel', which sends the video, cover and words. Uploads only on the client's approval in the app.",
   "postOn": "2026-12-30",
   "postAt": "13:00",
-  "hidden": true,
-  "status": "finishing",
+  "hidden": false,
   "aiLabel": false,
   "caption": "Mum's soup recipe, followed to the letter.\nIt never tasted like hers.\n\nA short animated story about a mum's recipe.\n\nSend this to the best cook you know.\n\nFollow for another small story.\nWhich story next: a funny one, or two old friends?",
   "concept": "One Last Thing Nº 7: he cooks from his mother's recipe card again and again and it is never right. He spills soup on the card, picks it up, and finds what she wrote on the back.",
@@ -10500,7 +10521,14 @@
   ],
   "cover": {
    "image": "scripts/cover/art/showreel-story-7-soup.jpg"
-  }
+  },
+  "looked": {
+   "ok": true,
+   "line": "Frames of the stored final passed; judged on frames, not on sound",
+   "by": "coordinator",
+   "at": "2026-12-25T12:02:57Z"
+  },
+  "askNote": "Please play this one with sound. It now has a soft live piano under the real sounds. The studio could only check the sound on meters."
  },
  "showreel-tech-new-drive": {
   "channel": "tech",
@@ -11865,7 +11893,7 @@
   "note": "25 Dec 2026: made by thread 'Run One Last Thing (ongoing)', which sends the video, cover and words. Uploads only on the client's approval in the app.",
   "postOn": "2027-01-07",
   "postAt": "13:00",
-  "hidden": true,
+  "hidden": false,
   "aiLabel": false,
   "caption": "Some gates need two.\nSo they kept their friend's place.\n\nSend this to the friend you used to play with.\n\nFollow for more stories like this one.\nWho would you wait eleven years for? Tell us in the comments.",
   "concept": "One Last Thing Nº 15: in a small game the gates open only for two players. One friend drops out in front of a gate and stands there asleep, and the other looks after them for eleven years: a scarf, a roof, a lantern. Then Player 2 joins again.",
@@ -11887,7 +11915,13 @@
   "cover": {
    "image": "scripts/cover/art/showreel-story-15-gate.jpg"
   },
-  "askNote": "Please play this one with sound. It has a soft live piano under real recorded sounds, and nobody at the studio has listened to it: we could only check it on meters."
+  "askNote": "Please play this one with sound. The studio could only check it on meters.",
+  "looked": {
+   "ok": true,
+   "line": "Frames of the stored final passed; judged on frames, not on sound",
+   "by": "coordinator",
+   "at": "2026-12-25T11:58:34Z"
+  }
  },
  "showreel-story-16-fridge": {
   "channel": "story",
@@ -11895,7 +11929,7 @@
   "note": "25 Dec 2026: made by thread 'Run One Last Thing (ongoing)', which sends the video, cover and words. Uploads only on the client's approval in the app.",
   "postOn": "2027-01-08",
   "postAt": "13:00",
-  "hidden": true,
+  "hidden": false,
   "aiLabel": false,
   "caption": "Somebody keeps eating Sam's lunch.\nAnd leaving reviews.\n\nSend this to the person who eats yours.\n\nFollow for more stories like this one.\nWhat is the best note you ever saw on a work fridge? Tell us in the comments.",
   "concept": "One Last Thing Nº 16: somebody eats Sam's lunch from the office fridge every day and leaves a note about the taste, and Sam cannot help improving it. On Friday there is a pie with the same words in the thief's handwriting.",
@@ -11917,7 +11951,13 @@
   "cover": {
    "image": "scripts/cover/art/showreel-story-16-fridge.jpg"
   },
-  "askNote": "Please play this one with sound. All its sounds are real recordings, and nobody at the studio has listened to them: we could only check them on meters."
+  "askNote": "Please play this one with sound. The studio could only check it on meters.",
+  "looked": {
+   "ok": true,
+   "line": "Frames of the stored final passed; judged on frames, not on sound",
+   "by": "coordinator",
+   "at": "2026-12-25T11:58:34Z"
+  }
  },
  "showreel-toggle-11-airplane-mode": {
   "channel": "toggle",
@@ -12461,8 +12501,8 @@
   "channel": "web",
   "postOn": "2027-01-08",
   "postAt": "14:00",
-  "hidden": true,
-  "caption": "Your number still jumps at 10? 🚲 tabular-nums isn't enough: it gives every digit the same width, but 10.1 has one digit more than 9.9. So whatever stands beside it moves.\n\nKeep room for the longest number, and line it up on the right:\n\n.speed {\n  display: inline-block;\n  font-variant-numeric: tabular-nums;\n  min-width: 4ch;\n  text-align: right;\n}\n\n1ch is as wide as a zero, so count the characters: 10.1 is four. Expecting 100.0? Use 5ch.\n\nWorks on speeds, prices and scores.\n\nSource: MDN, min-width and the ch unit.\n\nYou asked for this one under our number wiggle reel. Thank you!\n\nSend this to whoever built your timer.\n\nFollow for a one-line fix every day.\nWhat should we fix next? Tell us what bugs you on your phone 👇",
+  "hidden": false,
+  "caption": "Your number still jumps at 10? 🚲 tabular-nums isn't enough: it gives every digit the same width, but 10.1 has one digit more than 9.9. So whatever stands beside it moves.\n\nKeep room for the longest number, and line it up on the right:\n\n.speed {\n  display: inline-block;\n  font-variant-numeric: tabular-nums;\n  min-width: 4ch;\n  text-align: right;\n}\n\nKeep the inline-block: min-width does nothing on a plain span.\n\n1ch is as wide as a zero, so count the characters: 10.1 is four. Expecting 100.0? Use 5ch.\n\nWorks on speeds, prices and scores.\n\nSource: MDN, min-width and the ch unit.\n\nYou asked for this one under our number wiggle reel. Thank you!\n\nSend this to whoever built your timer.\n\nFollow for a one-line fix every day.\nWhat should we fix next? Tell us what bugs you on your phone 👇",
   "aiLabel": false,
   "about": "Sequel to the number wiggle: tabular-nums gives digits one width, but 9.9 to 10.1 adds a digit and pushes the unit; min-width in ch plus text-align right keeps it still. Main web reel for Fri 8 Jan.",
   "concept": "Main web reel Fri 8 Jan, the November look (design/nov-look.md, house web-nov-classic). A bike computer reads speeds around 10: each time the number gains a digit, the unit beside it jumps; with room kept for the longest number it stays.",
@@ -12496,6 +12536,13 @@
   },
   "cover": {
    "image": "scripts/cover/art/showreel-121-tenjump.jpg"
-  }
+  },
+  "looked": {
+   "ok": true,
+   "line": "The number jumps at 10 straight away, and after the fix the unit stays still to the end.",
+   "by": "coordinator 25 Dec 15:21 IST (frames)",
+   "at": "2026-12-25T09:51:48Z"
+  },
+  "askNote": "New reel. Please play it with sound. The studio checked the picture and the cover, but nobody has listened to the sound."
  }
 }

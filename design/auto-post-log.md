@@ -30,3 +30,10 @@ Known differences from a hand upload (Instagram's API, checked 21 Dec 2026, desi
 | 24 Dec 20:01 | tech | School play zoom | Posted once, Short up too. https://www.instagram.com/reel/DhVbGL2hXrG/ | (read at 24 h) |
 | 24 Dec 20:32 | toggle | Do not disturb | Posted once, Short up too. https://www.instagram.com/reel/DhVelkEh4ab/ | (read at 24 h) |
 | 24 Dec 20:20 | c3 | showreel-c3-why-plane-window | 24 h read of the first studio post. | 158 reach, skip 50 %, hold 37 %. The other studio uploads reached 900-1,200 in hours, so the upload itself is not the cause; the opening is the likelier one (not proven). |
+| 25 Dec 13:00:02 | web | showreel-96-ticker (trial 25-r) | Posted once, early start (ready ~8 min before). https://www.instagram.com/reel/DhXOuHCS98X/ Short gysqzEWm_Zk | (read at 24 h) |
+| 25 Dec 13:00:03 | c3 | showreel-c3-why-manhole | Posted once, early start (ready ~8 min before). https://www.instagram.com/reel/DhXOo9uvkSF/ Short kVkwGOFUH4A | (read at 24 h) |
+| 25 Dec 13:00:03 | story | showreel-story-2-bus-stop | Posted once, early start (ready ~8 min before). https://www.instagram.com/reel/DhXOwCehogY/ Short y3MFgtQKOjw | (read at 24 h) |
+| 25 Dec 14:00:02 | web | showreel-93-tabmono | Posted once, early start (ready ~8 min before). https://www.instagram.com/reel/DhXVhplsA__/ Short rK5wPCJYQKU | (read at 24 h) |
+| 25 Dec 17:30:03 | web | showreel-100-timetable (trial 25) | Posted once, early start (ready ~8 min before). https://www.instagram.com/reel/DhXtlcmBVlU/ Short KIWkjSoFNUA | (read at 24 h) |
+| 25 Dec 17:30:04 | tech | showreel-tech-crying-baby | Posted once, early start (ready ~8 min before). https://www.instagram.com/reel/DhXtlKWzryD/ Short 61esjAHAtfg | (read at 24 h) |
+| 25 Dec 17:30:02 | toggle | showreel-toggle-2-winter | Posted once, early start (ready ~8 min before). https://www.instagram.com/reel/DhXtlantjkt/ Short AwO6srClDX8 | (read at 24 h) |

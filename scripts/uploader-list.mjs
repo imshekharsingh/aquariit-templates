@@ -17,7 +17,10 @@ for (const r of auto.reels) { const rv = await read('/api/review/' + encodeURICo
 // everything else with a decision or a slot from today to two days ahead, and why the uploader does not have it
 const day = (n) => new Date(Date.now() + 5.5 * 36e5 + n * 864e5).toISOString().slice(0, 10), caps = JSON.parse(readFileSync('templates/showreels/captions.json', 'utf8')), all = (await read('/api/review')).reviews || {};
 const near = Object.keys(caps).filter((n) => caps[n] && !caps[n].hidden && !caps[n].sample && caps[n].postOn >= day(0) && caps[n].postOn <= day(2)), listed = new Set(auto.reels.map((r) => r.key));
-for (const k of new Set([...near, ...Object.keys(all)])) { if (listed.has(k)) continue; const rv = await read('/api/review/' + encodeURIComponent(k));
-  console.log(`NOT IN LIST ${k}: ${rv.state || 'no decision'}${rv.day ? ' ' + rv.day + ' ' + (rv.time || '') : ''}${rv.why ? ' (' + rv.why + ')' : ''}${rv.at ? ' at ' + rv.at : ''}`); }
+// planned trials too, decided or not (25 Dec 2026: an old reel's repost is filed under its first date, so it was missing here until he decided)
+const plan = JSON.parse(readFileSync('design/trial-plan.json', 'utf8')), soon = (l, x) => (l || []).filter((q) => q && q.reel && q.day >= day(0) && q.day <= day(2)).map((q) => ['trial:' + q.day + x, `${q.reel} planned ${q.day} ${q.at || plan.clock || ''}`]);
+const trials = new Map([...soon(plan.queue, ''), ...soon(plan.reposts, '-r')]);
+for (const k of new Set([...near, ...trials.keys(), ...Object.keys(all)])) { if (listed.has(k)) continue; const rv = await read('/api/review/' + encodeURIComponent(k));
+  console.log(`NOT IN LIST ${k}${trials.has(k) ? ' (' + trials.get(k) + ')' : ''}: ${rv.state || 'no decision'}${rv.day ? ' ' + rv.day + ' ' + (rv.time || '') : ''}${rv.why ? ' (' + rv.why + ')' : ''}${rv.at ? ' at ' + rv.at : ''}`); }
 console.log('SHORTS SWITCHES ' + JSON.stringify(ycfg.channels || ycfg).slice(0, 700));
 console.log('YOUTUBE CONNECTED ' + JSON.stringify(yt).slice(0, 1200));

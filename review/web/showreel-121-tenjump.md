@@ -36,7 +36,7 @@ SCRIPT: Why does your number still jump; at 10? Tabular nums made every digit th
 10. Facts: PASS: MDN min-width and ch; the fault and the fix measured in Chromium 25 Dec: tabular digits, the unit moves 31 px at 48 px type from 9.9 to 10.1; with min-width 4ch and text-align right it moves 0
 11. Post data: PASS: captions.json showreel-121-tenjump, channel web, postOn 2027-01-08 14:00, hidden true until the finish render; series Nº 97
 12. Review file: PASS: this file
-13. After the render: pending
+13. After the render: PASS: rendered as a preview (run 51741842239), sound gate -14 LUFS, every word heard; every frame compared with a clean capture, no wrong patch; promoted to v/showreel-121-tenjump.mp4
 14. Cuts: PASS: AUTO FLOW: cuts 0
 15. Dead runs: PASS: AUTO FLOW: dead runs none
 16. Continuity: PASS: the same bike computer from 0 to the end
