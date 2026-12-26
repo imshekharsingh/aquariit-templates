@@ -11117,8 +11117,8 @@
   "hidden": false,
   "aiLabel": false,
   "caption": "Slide the morning in.\n\nA glass brightness slider and real birdsong.\n\nWhat should we turn on or off next? Tell us in the comments.\n\nFollow for more everyday controls, made beautiful.",
-  "concept": "re.toggle No 6: A large glass brightness slider on a dim wall. Push it up and it fills with daylight while a window of sun opens across the wall behind it; slide it down and the room goes dim again.",
-  "about": "A large glass brightness slider on a dim wall. Push it up and it fills with daylight while a window of sun opens across the wall behind it; slide it down and the room goes dim again.",
+  "concept": "re.toggle No 6: A thick glass brightness slider glows like a lamp on a night-blue wall. Push it up and the wall goes through dawn to day: sun comes in through a window with leaves moving in it, and shines amber through the glass. Slide it down and it is night again.",
+  "about": "A thick glass brightness slider glows like a lamp on a night-blue wall. Push it up and the wall goes through dawn to day: sun comes in through a window with leaves moving in it, and shines amber through the glass. Slide it down and it is night again.",
   "hashtags": [
    "#uianimation",
    "#satisfying",
@@ -11136,8 +11136,8 @@
   ],
   "style": {
    "lengthS": 6.0,
-   "hero": "large glass brightness slider that fills with daylight",
-   "look": "light piece: pale plaster wall, one window of warm sun"
+   "hero": "thick glass brightness slider, filled with amber light",
+   "look": "night blue to rose to lilac day; sun through a window with leaf shadows"
   },
   "sources": [],
   "cover": {
@@ -11145,11 +11145,11 @@
   },
   "looked": {
    "ok": true,
-   "line": "Push the glass slider up and real daylight climbs the wall with your thumb",
-   "by": "coordinator 25 Dec 8:32 AM IST",
-   "at": "2026-12-25T03:02:00Z"
+   "line": "A thick glass slider glows at night, and pushing it up brings the morning in",
+   "by": "coordinator 26 Dec 7:08 AM IST (frames and cover, not sound)",
+   "at": "2026-12-26T01:38:07Z"
   },
-  "askNote": "Play it with sound. The studio can only measure sound, not hear it."
+  "askNote": "The finish is reworked: thicker glass, a night-blue wall that turns to day, and sun through leaves. Play it with sound; the studio can only measure sound, not hear it."
  },
  "showreel-toggle-7-focus": {
   "channel": "toggle",
