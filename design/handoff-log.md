@@ -8,6 +8,10 @@ Format (at most 6 lines):
 
 
 
+## 26 Dec 2026 ~10:10 IST · claude/yt-retitle · A live Short can get a new title
+- yt-publish.yml mode=retitle reel=<reel> video=<id>: only the title changes (from templates/studio/shorts.json), the old one is printed first. Needs the client's yes.
+- Client yes 26 Dec 09:55 IST for three web Shorts whose titles ended in "...": KIWkjSoFNUA station names, rK5wPCJYQKU timer, gysqzEWm_Zk ticker.
+
 ## 26 Dec 2026 · claude/yt-short-titles · YouTube titles no longer end in "..."
 - scripts/yt-words.mjs: a reel without its own words in templates/studio/shorts.json now keeps the whole sentences of its first caption line that fit (92 letters), instead of a cut one.
 

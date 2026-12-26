@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "test (one unlisted upload, checks the private lock), post (public Short) dress (cover + playlist on a Short already up) or check (names the connected channel and its playlists, no upload)"
+        description: "test (one unlisted upload, checks the private lock), post (public Short) dress (cover + playlist on a Short already up), retitle (the title from shorts.json on a Short already up, needs video) or check (names the connected channel and its playlists, no upload)"
         required: true
         default: test
         type: string
@@ -23,7 +23,7 @@ on:
         default: ""
         type: string
       video:
-        description: "dress only: YouTube video id; empty = the link the app keeps for the reel"
+        description: "dress and retitle: YouTube video id; empty = the link the app keeps for the reel"
         required: false
         default: ""
         type: string
