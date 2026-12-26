@@ -8,6 +8,9 @@ Format (at most 6 lines):
 
 
 
+## 26 Dec 2026 ~08:45 IST · claude/project-thread-qystso · Air fryer reel (3 Jan): opening words moved up
+- scripts/blender/af.captions.json: the two opening lines sit 52 px higher (y 170), because "Check your oven first." touched the fryer's lid from about 2 s. Only the finishing step ran again; the picture and sound are unchanged.
+
 ## 25 Dec 2026 ~16:30 IST · claude/project-thread-yzztvf · References 58 to 63 studied, one learning plan for the client's review
 - Twelve glass controls in one reel: we take only the button that fills up and then says the result (web trial "Why do people tap Send twice?"). Notes RS-58 to RS-63 in design/references.md.
 - The plan (twelve clips, four lessons to try first, keep or drop numbers) is a Claude Doc for the client; nothing is built from it before the client chooses.
