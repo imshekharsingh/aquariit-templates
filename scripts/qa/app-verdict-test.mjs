@@ -69,6 +69,16 @@ await run('usage', '', 'USAGE 79% (Tue 22 Dec)');
 ok('the usage issue is reused; the App verdicts issue is untouched', st.issues.filter((x) => (x.labels || []).includes('usage-log')).length === 1 && st.comments.filter((c) => c.on === ui.number).length === 2);
 r = await run('usage', '', 'hello');
 ok('a usage text without a % is refused', r.code !== 0);
+// every "Not fit" wakes the thread that makes the channel's reels, and the app thread (26 Dec 2026: one was lost on Friday)
+for (const [n, box] of [['showreel-toggle-6-x', 'toggle'], ['showreel-tech-x', 'tech'], ['showreel-c3-why-x', 'c3'], ['showreel-story-3-x', 'story'], ['showreel-97-toggle', 'web']]) {
+  st.comments.length = 0; r = await run('verdict', n, `REVIEW ${n}: SEND BACK: not fit (keep 2026-12-29): needs a better finish. Find what is wrong yourself and rework it.`);
+  const on = (b) => { const q = st.pulls.find((x) => x.state === 'open' && x.head.ref === 'inbox/' + b); return !!q && st.comments.filter((c) => c.on === q.number && c.body.includes(n) && /needs a better finish/.test(c.body)).length === 1; };
+  ok(`not fit ${n}: told once on inbox/${box} and once on inbox/app, in his words`, r.code === 0 && on(box) && on('app') && st.comments.length === 3); }
+st.comments.length = 0; await run('verdict', 'showreel-tech-x', 'REVIEW showreel-tech-x: APPROVED for 2026-12-29 13:30 IST'); ok('an approval wakes nobody extra', st.comments.length === 1);
+r = await run('ref', '', 'ASK some-ask'); { const q = st.pulls.find((x) => x.head.ref === 'inbox/app'); ok('an answered ask goes to the app thread', r.code === 0 && st.comments.at(-1).on === q.number && /Ask answered: some-ask/.test(st.comments.at(-1).body)); }
+r = await run('ref', '', 'STUDIO CARD: a new critical item is in the app'); ok('a critical card wakes the app thread', r.code === 0 && /STUDIO CARD/.test(st.comments.at(-1).body) && st.comments.at(-1).on === st.pulls.find((x) => x.head.ref === 'inbox/app').number);
+r = await run('ref', '', 'REF 70 toggle clip'); ok('a reference for re.toggle is passed on', r.code === 0 && /New reference 70/.test(st.comments.at(-1).body)); await run('open', 'comments');
+for (const q of st.pulls) q.updated_at = '2026-12-01T00:00:00Z'; await run('sweep'); ok('the sweep never closes a standing inbox', st.pulls.filter((x) => x.state === 'open').length === 8);
 r = await run('verdict', 'not-a-reel', 'x');
 ok('a bad reel name is refused', r.code !== 0);
 srv.close();

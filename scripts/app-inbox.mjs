@@ -11,6 +11,11 @@ const [cmd, reel, ...rest] = process.argv.slice(2), text = rest.join(' ').trim()
 const REPO = process.env.GITHUB_REPOSITORY || 'imshekharsingh/aquariit-templates', TOKEN = process.env.GH_TOKEN || process.env.GITHUB_TOKEN || '';
 const API = process.env.GH_API || 'https://api.github.com';
 export const REEL_RX = /^showreel-[a-z0-9-]{1,60}$/;
+// The standing inboxes, never swept. One session can listen to a pull request, so each has ONE owner (26 Dec 2026: a "Not fit" of Friday 16:47 was lost because the
+// references inbox had moved to another thread): references = the thread that studies them, comments = the comments thread, app = the Studio app thread, and one per
+// channel = the thread that makes that channel's reels. A reel sent back goes to its channel's inbox AND to app.
+export const STANDING = ['references', 'comments', 'app', 'web', 'tech', 'c3', 'story', 'toggle'];
+export const channelOf = (r) => (/^showreel-(tech|c3|story|toggle)-/.exec(r) || [])[1] || 'web';
 const gh = async (method, path, body) => {
   const r = await fetch(API + path, { method, headers: { Authorization: 'Bearer ' + TOKEN, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', 'User-Agent': 'studio-inbox', ...(body ? { 'Content-Type': 'application/json' } : {}) }, body: body ? JSON.stringify(body) : undefined });
   const t = await r.text(); let j = null; try { j = t ? JSON.parse(t) : null; } catch { j = t; }
@@ -49,12 +54,20 @@ export function verdictComment(r, t, when = istNow()) {
   const what = m[1] === 'DRAFT' ? `draft #${m[2]}` : m[1] === 'LOOK' ? `look board #${m[2]}` : m[1] === 'CLIP' ? `5 s clip #${m[2]}` : 'the reel';
   return `**The client answered in the app (${when}): ${what}: ${(m[3] || t).trim()}**\n\n\`${t}\`\n\nBuilder of ${r}: act on this now (design/runbook-reels.md "App verdicts"). A Good on a finish draft posts that file; a Good on a quick draft starts the finish render; a Not yet carries the note to fix.`;
 }
+// a comment on a standing inbox, opened first when it is not there
+async function say(box, body) {
+  const p = await findPr(box) || await open(box), c = await gh('POST', `/repos/${REPO}/issues/${p.number}/comments`, { body }); if (c.s !== 201) throw new Error('HTTP ' + c.s);
+  console.log(`-> inbox/${box} PR #${p.number}`);
+}
 async function verdict(r, t) {
   const pr = await findPr(r), target = pr ? pr.number : (await fallbackIssue()).number;
   const c = await gh('POST', `/repos/${REPO}/issues/${target}/comments`, { body: verdictComment(r, t) });
   if (c.s !== 201) throw new Error('comment: HTTP ' + c.s);
-  // a reel sent back also goes to the standing inbox, so the app thread can tell the coordinator (client 24 Dec 2026: a note with Not fit)
-  if (/SEND BACK/.test(t)) { const std = await findPr('references'); if (std) await gh('POST', `/repos/${REPO}/issues/${std.number}/comments`, { body: `**Not fit: ${r}** (the client, in the app, ${istNow()})\n\n\`${t}\`\n\nApp thread: pass this on to the coordinator and to the reel's builder.` }); }
+  // a reel sent back wakes the thread that makes its channel, and the app thread, which tells the coordinator (client 24 Dec 2026: a note with Not fit). Either failing makes the run red.
+  if (/SEND BACK/.test(t)) { const lost = [];
+    for (const [box, what] of [[channelOf(r), 'Rework it: start from his words, then look for anything else a viewer would feel. The new version goes up under the same name and waits for his review again.'], ['app', 'App thread: tell the coordinator, and check that the channel\u2019s thread has started.']])
+      try { await say(box, `**Not fit: ${r}** (the client, in the app, ${istNow()})\n\n\`${t}\`\n\n${what}`); } catch (e) { lost.push(box + ' (' + e.message + ')'); }
+    if (lost.length) throw new Error('sent back, but not told: ' + lost.join(', ')); }
   console.log(pr ? `VERDICT -> inbox PR #${target}: ${t}` : `VERDICT -> no inbox for ${r}; App verdicts issue #${target}: ${t}`);
 }
 // the morning usage answer (client 21 Dec 2026): one comment a day on the open "Weekly usage" issue (label usage-log); the 06:00 audit and each 11:00 build read the newest
@@ -81,12 +94,13 @@ async function lab(t) {
 // Add reference (client 24 Dec 2026): each new reference is a comment on the pull request inbox/references (never swept). The repo is public: no link, no note.
 async function ref(t) {
   const ask = /^ASK ([a-z0-9-]{1,60})$/.exec(t || '');   // an ask answered in the "Needs you" row (24 Dec 2026): the id only, the answer stays in the app
-  if (ask) { const p = await findPr('references') || await open('references'), k = await gh('POST', `/repos/${REPO}/issues/${p.number}/comments`, { body: `**Ask answered: ${ask[1]}** (the client, in the app, ${istNow()})\n\nRead it with the "Owner answers" workflow (asks.yml, action read: ANSWER ${ask[1]}), pass it on to the thread that asked, then clear it (action clear, ["${ask[1]}"]).` });
+  if (ask) { const p = await findPr('app') || await open('app'), k = await gh('POST', `/repos/${REPO}/issues/${p.number}/comments`, { body: `**Ask answered: ${ask[1]}** (the client, in the app, ${istNow()})\n\nRead it with the "Owner answers" workflow (asks.yml, action read: ANSWER ${ask[1]}), pass it on to the thread that asked, then clear it (action clear, ["${ask[1]}"]).` });
     if (k.s !== 201) throw new Error('comment: HTTP ' + k.s); console.log(`ASK ${ask[1]} -> inbox PR #${p.number}`); return; }
+  if (/^STUDIO CARD: /.test(t || '')) { await say('app', `**${t}** (${istNow()})\n\nApp thread: look at the red card in the app and tell the coordinator. No details here: this is public.`); return; }
   // "Ask Claude to draft" in the Library's comments (client 25 Dec 2026): its own standing pull request, inbox/comments. Never a comment's words, id or writer.
   if (t === 'COMMENTS draft') { const p = await findPr('comments') || await open('comments'), k = await gh('POST', `/repos/${REPO}/issues/${p.number}/comments`, { body: `**The client asked for drafted replies** (in the app, ${istNow()})\n\nComments thread: run \`node scripts/comments.mjs todo\`, draft the ones marked "asked", and send them back with \`draft\` (scripts/comments.mjs). Never write a comment here: this is public.` });
     if (k.s !== 201) throw new Error('comment: HTTP ' + k.s); console.log(`COMMENTS -> inbox PR #${p.number}`); return; }
-  const m = /^REF (\d{1,9}) (web|tech|c3|app|story|any) (link|screenshot|clip)$/.exec(t || ''); if (!m) throw new Error('ref needs "REF <id> <channel> <link|screenshot|clip>"');
+  const m = /^REF (\d{1,9}) (web|tech|c3|app|story|toggle|any) (link|screenshot|clip)$/.exec(t || ''); if (!m) throw new Error('ref needs "REF <id> <channel> <link|screenshot|clip>"');
   const pr = await findPr('references') || await open('references');
   const c = await gh('POST', `/repos/${REPO}/issues/${pr.number}/comments`, { body: `**New reference ${m[1]}** (${m[3]}, channel: ${m[2]}; sent by the client in the app, ${istNow()})\n\nRead it with the "Owner answers" workflow (asks.yml, action refs), mark it at once with refs-done {"ids":[${m[1]}],"state":"new","note":"Being studied"}, study it into design/references.md, then refs-done with state studied and one or two plain lines on what we took from it: the app shows that note under the reference.` });
   if (c.s !== 201) throw new Error('comment: HTTP ' + c.s);
@@ -99,7 +113,7 @@ async function close(r) {
 }
 async function sweep() {
   const l = await gh('GET', `/repos/${REPO}/pulls?state=open&per_page=100`), cut = Date.now() - 4 * 864e5;
-  for (const p of Array.isArray(l.j) ? l.j : []) if (p.head && /^inbox\/(?!(references|comments)$)/.test(p.head.ref) && Date.parse(p.updated_at) < cut) await close(p.head.ref.slice(6));
+  for (const p of Array.isArray(l.j) ? l.j : []) if (p.head && /^inbox\//.test(p.head.ref) && !STANDING.includes(p.head.ref.slice(6)) && Date.parse(p.updated_at) < cut) await close(p.head.ref.slice(6));
 }
 if (process.argv[1] && process.argv[1].endsWith('app-inbox.mjs')) {
   try {
@@ -107,7 +121,7 @@ if (process.argv[1] && process.argv[1].endsWith('app-inbox.mjs')) {
     if (cmd === 'usage') { await usage(text || reel); process.exit(0); }
     if (cmd === 'lab') { await lab(text); process.exit(0); }
     if (cmd === 'ref') { await ref(text); process.exit(0); }
-    if (cmd === 'open' && ['references', 'comments'].includes(reel)) { await open(reel); process.exit(0); }
+    if (cmd === 'open' && STANDING.includes(reel)) { await open(reel); process.exit(0); }
     if (cmd !== 'sweep' && !REEL_RX.test(reel || '')) throw new Error('usage: open|verdict|close <showreel-...> [text] | sweep');
     if (cmd === 'open') await open(reel); else if (cmd === 'verdict') { if (!text) throw new Error('verdict needs the text'); await verdict(reel, text); }
     else if (cmd === 'close') await close(reel); else if (cmd === 'sweep') await sweep(); else throw new Error('unknown command ' + cmd);
