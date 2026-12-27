@@ -13575,11 +13575,11 @@
   },
   "looked": {
    "ok": true,
-   "line": "A flip clock counts the last minute of the year down to midnight",
-   "by": "the coordinator, 27 Dec (picture)",
-   "at": "2026-12-27T15:51:32Z"
+   "line": "newyear, reworked from his notes, passed by the coordinator",
+   "by": "the coordinator, 27 Dec (film)",
+   "at": "2026-12-27T18:58:09Z"
   },
-  "askNote": "Play it with sound. The studio can only measure sound, not hear it.",
+  "askNote": "New sound that no other reel uses: a real catch for each falling number, an old clock at midnight and distant fireworks. The picture is the same.",
   "slotNote": "27 Dec 2026: re.toggle runs at least five pieces a day from Tue 29 Dec, every two hours (client, 27 Dec 19:36 IST). The studio uploads it, so no push reminder.",
   "noReminder": true,
   "onlyOn": "2026-12-31",
@@ -13727,8 +13727,8 @@
   "channel": "toggle",
   "title": "Typing",
   "note": "27 Dec 2026: made by thread 'Run re.toggle (ongoing)'. Film made by toggle-film.yml. Uploads only on the client's approval in the app.",
-  "postOn": "2026-12-30",
-  "postAt": "18:00",
+  "postOn": "2026-12-29",
+  "postAt": "21:00",
   "hidden": false,
   "aiLabel": false,
   "igAiLabel": false,
@@ -13747,7 +13747,7 @@
    "satisfying 3d animation",
    "typing indicator",
    "chat bubble animation",
-   "satisfying pop sounds",
+   "keyboard typing sounds",
    "ui design"
   ],
   "style": {
@@ -13761,11 +13761,11 @@
   },
   "looked": {
    "ok": true,
-   "line": "Typing, passed by the coordinator",
+   "line": "typing, reworked from his notes, passed by the coordinator",
    "by": "the coordinator, 27 Dec (film)",
-   "at": "2026-12-27T16:10:44Z"
+   "at": "2026-12-27T18:57:46Z"
   },
-  "askNote": "Play it with sound. The studio can only measure sound, not hear it.",
+  "askNote": "From your note: the drops and marimba it shared with other reels are gone. Each dot now sounds like one real keyboard key. The picture is the same.",
   "slotNote": "27 Dec 2026: re.toggle runs at least five pieces a day from Tue 29 Dec, every two hours (client, 27 Dec 19:36 IST). The studio uploads it, so no push reminder.",
   "noReminder": true
  },
@@ -13773,14 +13773,14 @@
   "channel": "toggle",
   "title": "Sunny soon",
   "note": "27 Dec 2026: made by thread 'Run re.toggle (ongoing)'. Film made by toggle-film.yml. Uploads only on the client's approval in the app.",
-  "postOn": "2026-12-30",
-  "postAt": "14:00",
+  "postOn": "2026-12-29",
+  "postAt": "18:00",
   "hidden": false,
   "aiLabel": false,
   "igAiLabel": true,
-  "caption": "Give it a minute, the sun is on its way.\n\nA cloud slides off the sun in a little weather app, with real wind and birdsong.\n\nWhat's the weather where you are?\n\nSound on. Follow for more everyday screens, made beautiful.",
-  "concept": "re.toggle No 21: A soft cloud drifts off the sun behind a pane of glass. The sky warms, the degrees climb from 18 to 24 and the birds start; then the next cloud comes along.",
-  "about": "A soft cloud drifts off the sun behind a pane of glass. The sky warms, the degrees climb from 18 to 24 and the birds start; then the next cloud comes along.",
+  "caption": "Give it a minute, the sun is on its way.\n\nA cloud slides off the sun in a little weather app, with a real breeze and a real blackbird.\n\nWhat's the weather where you are?\n\nSound on. Follow for more everyday screens, made beautiful.",
+  "concept": "re.toggle No 21: A soft cloud drifts off the sun behind a pane of glass. The light spreads from the sun across the whole wall, the degrees roll up from 18 to 24 and a blackbird sings; then the next cloud comes along.",
+  "about": "A soft cloud drifts off the sun behind a pane of glass. The light spreads from the sun across the whole wall, the degrees roll up from 18 to 24 and a blackbird sings; then the next cloud comes along.",
   "hashtags": [
    "#weather",
    "#satisfying",
@@ -13799,7 +13799,7 @@
   "style": {
    "lengthS": 11.0,
    "hero": "a small soft cloud and the sun in a pane of glass",
-   "look": "blue glass that warms to peach"
+   "look": "night blue wall that warms to apricot, clean blue sky"
   },
   "sources": [],
   "cover": {
@@ -13807,11 +13807,11 @@
   },
   "looked": {
    "ok": true,
-   "line": "Weather, passed by the coordinator",
+   "line": "weather, reworked from his notes, passed by the coordinator",
    "by": "the coordinator, 27 Dec (film)",
-   "at": "2026-12-27T16:26:03Z"
+   "at": "2026-12-27T18:57:24Z"
   },
-  "askNote": "Play it with sound. The studio can only measure sound, not hear it.",
+  "askNote": "From your note: when the sun comes out, its light now spreads over the whole wall, from night blue to warm apricot, and the degrees roll up. New sound too: one breeze and one blackbird, used in no other reel.",
   "slotNote": "27 Dec 2026: re.toggle runs at least five pieces a day from Tue 29 Dec, every two hours (client, 27 Dec 19:36 IST). The studio uploads it, so no push reminder.",
   "noReminder": true
  },
@@ -13819,8 +13819,8 @@
   "channel": "toggle",
   "title": "Syncing",
   "note": "27 Dec 2026: made by thread 'Run re.toggle (ongoing)'. Film made by toggle-film.yml. Uploads only on the client's approval in the app.",
-  "postOn": "2026-12-30",
-  "postAt": "15:00",
+  "postOn": "2026-12-29",
+  "postAt": "19:00",
   "hidden": false,
   "aiLabel": false,
   "igAiLabel": false,
@@ -13839,13 +13839,13 @@
    "satisfying 3d animation",
    "satisfying loop",
    "sync animation",
-   "asmr clicking sound",
+   "newtons cradle sound",
    "ui design"
   ],
   "style": {
-   "lengthS": 8.8,
+   "lengthS": 8.4,
    "hero": "four hanging china balls, one of them orange",
-   "look": "deep violet, white and orange"
+   "look": "warm cream wall, white porcelain and orange"
   },
   "sources": [],
   "cover": {
@@ -13853,11 +13853,11 @@
   },
   "looked": {
    "ok": true,
-   "line": "Syncing, passed by the coordinator",
+   "line": "cradle, reworked from his notes, passed by the coordinator",
    "by": "the coordinator, 27 Dec (film)",
-   "at": "2026-12-27T16:31:23Z"
+   "at": "2026-12-27T18:57:32Z"
   },
-  "askNote": "Play it with sound. The studio can only measure sound, not hear it.",
+  "askNote": "From your note: a plain light wall, softer balls and a slower swing. The sound is now one soft knock at each touch.",
   "slotNote": "27 Dec 2026: re.toggle runs at least five pieces a day from Tue 29 Dec, every two hours (client, 27 Dec 19:36 IST). The studio uploads it, so no push reminder.",
   "noReminder": true
  },
@@ -13865,8 +13865,8 @@
   "channel": "toggle",
   "title": "Pairing",
   "note": "27 Dec 2026: made by thread 'Run re.toggle (ongoing)'. Film made by toggle-film.yml. Uploads only on the client's approval in the app.",
-  "postOn": "2026-12-30",
-  "postAt": "13:00",
+  "postOn": "2026-12-29",
+  "postAt": "17:00",
   "hidden": false,
   "aiLabel": false,
   "igAiLabel": false,
@@ -13899,11 +13899,11 @@
   },
   "looked": {
    "ok": true,
-   "line": "Pairing, passed by the coordinator",
+   "line": "pairing, reworked from his notes, passed by the coordinator",
    "by": "the coordinator, 27 Dec (film)",
-   "at": "2026-12-27T16:31:30Z"
+   "at": "2026-12-27T18:57:16Z"
   },
-  "askNote": "Play it with sound. The studio can only measure sound, not hear it.",
+  "askNote": "From your note: the music notes and squelch are gone. One real plop when the drops touch, a smaller one when they part. The picture is the same.",
   "slotNote": "27 Dec 2026: re.toggle runs at least five pieces a day from Tue 29 Dec, every two hours (client, 27 Dec 19:36 IST). The studio uploads it, so no push reminder.",
   "noReminder": true
  },
@@ -13912,7 +13912,7 @@
   "title": "Downloading",
   "note": "27 Dec 2026: made by thread 'Run re.toggle (ongoing)'. Film made by toggle-film.yml. Uploads only on the client's approval in the app.",
   "postOn": "2026-12-30",
-  "postAt": "19:00",
+  "postAt": "12:00",
   "hidden": false,
   "aiLabel": false,
   "igAiLabel": false,
@@ -13945,11 +13945,11 @@
   },
   "looked": {
    "ok": true,
-   "line": "marble, passed by the coordinator",
+   "line": "marble, reworked from his notes, passed by the coordinator",
    "by": "the coordinator, 27 Dec (film)",
-   "at": "2026-12-27T16:56:35Z"
+   "at": "2026-12-27T18:58:01Z"
   },
-  "askNote": "Play it with sound. The studio can only measure sound, not hear it.",
+  "askNote": "New sound that no other reel uses: only a real rolling coin, as the ball rolls. The picture is the same.",
   "slotNote": "27 Dec 2026: re.toggle runs at least five pieces a day from Tue 29 Dec, every two hours (client, 27 Dec 19:36 IST). The studio uploads it, so no push reminder.",
   "noReminder": true
  },
@@ -13957,7 +13957,7 @@
   "channel": "toggle",
   "title": "Loading",
   "note": "27 Dec 2026: made by thread 'Run re.toggle (ongoing)'. Film made by toggle-film.yml. Uploads only on the client's approval in the app.",
-  "postOn": "2026-12-30",
+  "postOn": "2026-12-29",
   "postAt": "20:00",
   "hidden": false,
   "aiLabel": false,
@@ -13991,11 +13991,11 @@
   },
   "looked": {
    "ok": true,
-   "line": "loading, passed by the coordinator",
+   "line": "loading, reworked from his notes, passed by the coordinator",
    "by": "the coordinator, 27 Dec (film)",
-   "at": "2026-12-27T16:56:43Z"
+   "at": "2026-12-27T18:57:39Z"
   },
-  "askNote": "Play it with sound. The studio can only measure sound, not hear it.",
+  "askNote": "New sound that no other reel uses: a real paint brush on canvas that follows the paint. The picture is the same.",
   "slotNote": "27 Dec 2026: re.toggle runs at least five pieces a day from Tue 29 Dec, every two hours (client, 27 Dec 19:36 IST). The studio uploads it, so no push reminder.",
   "noReminder": true
  },
@@ -14003,8 +14003,8 @@
   "channel": "toggle",
   "title": "Delivered",
   "note": "27 Dec 2026: made by thread 'Run re.toggle (ongoing)'. Film made by toggle-film.yml. Uploads only on the client's approval in the app.",
-  "postOn": "2026-12-30",
-  "postAt": "21:00",
+  "postOn": "2026-12-29",
+  "postAt": "22:00",
   "hidden": false,
   "aiLabel": false,
   "igAiLabel": false,
@@ -14037,11 +14037,11 @@
   },
   "looked": {
    "ok": true,
-   "line": "Delivered, passed by the coordinator",
+   "line": "domino, reworked from his notes, passed by the coordinator",
    "by": "the coordinator, 27 Dec (film)",
-   "at": "2026-12-27T17:04:40Z"
+   "at": "2026-12-27T18:57:54Z"
   },
-  "askNote": "Play it with sound. The studio can only measure sound, not hear it.",
+  "askNote": "The music notes are gone. Only real wooden hits, one for each tile. The picture is the same.",
   "slotNote": "27 Dec 2026: re.toggle runs at least five pieces a day from Tue 29 Dec, every two hours (client, 27 Dec 19:36 IST). The studio uploads it, so no push reminder.",
   "noReminder": true
  }

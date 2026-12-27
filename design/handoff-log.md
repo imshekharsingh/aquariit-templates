@@ -5737,3 +5737,11 @@ showreel-c3-why-escalator-brushes (Blender finish run 51511564870, 26.0 s, 38,63
 - 27 Dec 22:26 IST (app thread): re.toggle Loading (showreel-toggle-22-loading), 2026-12-30 20:00, for approval.
 - 27 Dec 22:34 IST (app thread): re.toggle Delivered (showreel-toggle-32-domino), 2026-12-30 21:00, for approval.
 - 27 Dec 23:06 IST (app thread): re.toggle Private is parked and hidden (client: the curtain doesn't look good). Files stay.
+- 28 Dec 00:27 IST (app thread): re.toggle Pairing (showreel-toggle-31-pairing), 2026-12-29 17:00, for approval.
+- 28 Dec 00:27 IST (app thread): re.toggle Sunny soon (showreel-toggle-21-weather), 2026-12-29 18:00, for approval.
+- 28 Dec 00:27 IST (app thread): re.toggle Syncing (showreel-toggle-30-cradle), 2026-12-29 19:00, for approval.
+- 28 Dec 00:27 IST (app thread): re.toggle Loading (showreel-toggle-22-loading), 2026-12-29 20:00, for approval.
+- 28 Dec 00:27 IST (app thread): re.toggle Typing (showreel-toggle-23-typing), 2026-12-29 21:00, for approval.
+- 28 Dec 00:27 IST (app thread): re.toggle Delivered (showreel-toggle-32-domino), 2026-12-29 22:00, for approval.
+- 28 Dec 00:28 IST (app thread): re.toggle Downloading (showreel-toggle-29-marble), 2026-12-30 12:00, for approval.
+- 28 Dec 00:28 IST (app thread): re.toggle New year (showreel-toggle-27-newyear), 2026-12-31 23:00, for approval.
