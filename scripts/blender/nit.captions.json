@@ -1,0 +1,290 @@
+[
+ {
+  "from": 0,
+  "to": 1.2,
+  "lines": [
+   "{o:Dark photos?}"
+  ],
+  "y": 123,
+  "size": 142
+ },
+ {
+  "from": 1.2,
+  "to": 3.2,
+  "lines": [
+   "You may not need"
+  ],
+  "y": 83,
+  "size": 104
+ },
+ {
+  "from": 1.2,
+  "to": 3.2,
+  "lines": [
+   "{o:a new phone.}"
+  ],
+  "y": 204,
+  "size": 104
+ },
+ {
+  "from": 3.4,
+  "to": 4.68,
+  "lines": [
+   "Most iPhones"
+  ],
+  "y": 83,
+  "size": 98
+ },
+ {
+  "from": 3.4,
+  "to": 4.68,
+  "lines": [
+   "{o:since the 11}"
+  ],
+  "y": 197,
+  "size": 98
+ },
+ {
+  "from": 4.68,
+  "to": 5.6,
+  "lines": [
+   "have {o:night mode.}"
+  ],
+  "y": 130,
+  "size": 98
+ },
+ {
+  "from": 5.6,
+  "to": 6.45,
+  "lines": [
+   "So do {o:Pixels.}"
+  ],
+  "y": 130,
+  "size": 98
+ },
+ {
+  "from": 6.45,
+  "to": 8.2,
+  "lines": [
+   "And it turns"
+  ],
+  "y": 83,
+  "size": 98
+ },
+ {
+  "from": 6.45,
+  "to": 8.2,
+  "lines": [
+   "{o:itself on.}"
+  ],
+  "y": 197,
+  "size": 98
+ },
+ {
+  "from": 8.4,
+  "to": 9.33,
+  "lines": [
+   "For a"
+  ],
+  "y": 83,
+  "size": 98
+ },
+ {
+  "from": 8.4,
+  "to": 9.33,
+  "lines": [
+   "{o:few seconds,}"
+  ],
+  "y": 197,
+  "size": 98
+ },
+ {
+  "from": 9.33,
+  "to": 11.1,
+  "lines": [
+   "it keeps"
+  ],
+  "y": 83,
+  "size": 98
+ },
+ {
+  "from": 9.33,
+  "to": 11.1,
+  "lines": [
+   "{o:collecting light.}"
+  ],
+  "y": 197,
+  "size": 98
+ },
+ {
+  "from": 11.3,
+  "to": 12.33,
+  "lines": [
+   "If {o:anything}"
+  ],
+  "y": 83,
+  "size": 98
+ },
+ {
+  "from": 11.3,
+  "to": 12.33,
+  "lines": [
+   "{o:moves...}"
+  ],
+  "y": 197,
+  "size": 98
+ },
+ {
+  "from": 12.33,
+  "to": 13.38,
+  "lines": [
+   "{o:it smears.}"
+  ],
+  "y": 130,
+  "size": 98
+ },
+ {
+  "from": 13.38,
+  "to": 14.4,
+  "lines": [
+   "So lean the phone"
+  ],
+  "y": 83,
+  "size": 98
+ },
+ {
+  "from": 13.38,
+  "to": 14.4,
+  "lines": [
+   "{o:on a cup,}"
+  ],
+  "y": 197,
+  "size": 98
+ },
+ {
+  "from": 14.4,
+  "to": 16.6,
+  "lines": [
+   "and {o:tap once.}"
+  ],
+  "y": 130,
+  "size": 98
+ },
+ {
+  "from": 16.8,
+  "to": 17.8,
+  "lines": [
+   "Still {o:too dark?}"
+  ],
+  "y": 130,
+  "size": 98
+ },
+ {
+  "from": 17.8,
+  "to": 18.62,
+  "lines": [
+   "On an iPhone,"
+  ],
+  "y": 130,
+  "size": 98
+ },
+ {
+  "from": 18.62,
+  "to": 20.5,
+  "lines": [
+   "slide the timer"
+  ],
+  "y": 83,
+  "size": 98
+ },
+ {
+  "from": 18.62,
+  "to": 20.5,
+  "lines": [
+   "{o:to Max.}"
+  ],
+  "y": 197,
+  "size": 98
+ },
+ {
+  "from": 20.7,
+  "to": 22.0,
+  "lines": [
+   "No {o:night mode}"
+  ],
+  "y": 83,
+  "size": 98
+ },
+ {
+  "from": 20.7,
+  "to": 22.0,
+  "lines": [
+   "at all?"
+  ],
+  "y": 197,
+  "size": 98
+ },
+ {
+  "from": 22.0,
+  "to": 22.55,
+  "lines": [
+   "Then {o:yes...}"
+  ],
+  "y": 130,
+  "size": 98
+ },
+ {
+  "from": 22.55,
+  "to": 24.0,
+  "lines": [
+   "a {o:newer phone}"
+  ],
+  "y": 83,
+  "size": 98
+ },
+ {
+  "from": 22.55,
+  "to": 24.0,
+  "lines": [
+   "will help."
+  ],
+  "y": 197,
+  "size": 98
+ },
+ {
+  "from": 24.15,
+  "to": 25.3,
+  "lines": [
+   "Send this to"
+  ],
+  "y": 83,
+  "size": 98
+ },
+ {
+  "from": 24.15,
+  "to": 25.3,
+  "lines": [
+   "{o:whoever takes}"
+  ],
+  "y": 197,
+  "size": 98
+ },
+ {
+  "from": 25.3,
+  "to": 28.3,
+  "lines": [
+   "the {o:blurry}"
+  ],
+  "y": 83,
+  "size": 98
+ },
+ {
+  "from": 25.3,
+  "to": 28.3,
+  "lines": [
+   "{o:birthday photos.}"
+  ],
+  "y": 197,
+  "size": 98
+ }
+]

@@ -10038,7 +10038,7 @@
   "postOn": "2027-01-06",
   "postAt": "14:00",
   "hidden": false,
-  "caption": "CSS typing effect slices through its letters? ⌨️ The box gets wider at one smooth speed, so its edge cuts every letter on the way.\n\nA typewriter doesn't slide. It jumps, one letter at a time. CSS can too:\n\n.type {\n  font-family: monospace;\n  width: 13ch;\n  overflow: hidden;\n  white-space: nowrap;\n  animation: type 2s steps(13);\n}\n@keyframes type { from { width: 0; } }\n\nsteps(13) is the one that matters: one step for each character, spaces included. Change the text and you change the number. It needs a monospaced font, where every letter is 1ch wide.\n\nWorks on typing, clocks and pixel art.\n\nSource: MDN, steps() and the ch unit.\n\nSend this to whoever animated yours.\n\nFollow for a one-line fix every day.\nWhich bug should we fix next? Tell us in the comments 👇",
+  "caption": "A typewriter effect in a few lines of CSS ⌨️ And no letter gets sliced in half.\n\nMost versions widen the box at one smooth speed, so its edge cuts every letter on the way. A typewriter jumps, one letter at a time. So does this one:\n\n.type {\n  font-family: monospace;\n  width: 13ch;\n  overflow: hidden;\n  white-space: nowrap;\n  animation: type 2s steps(13);\n}\n@keyframes type { from { width: 0; } }\n\nsteps(13) is the one that matters: one step for each character, spaces included. Change the text and you change the number. It needs a monospaced font, where every letter is 1ch wide.\n\nWorks on typing, clocks and pixel art.\n\nSource: MDN, steps() and the ch unit.\n\nSend this to whoever animated yours.\n\nFollow for a one-line fix every day.\nWhich bug should we fix next? Tell us in the comments 👇",
   "aiLabel": false,
   "about": "The CSS typing effect uncovers text at a smooth speed, so its edge slices every letter. Fix: steps(13), one step per character. Main web reel for Wed 6 Jan.",
   "concept": "Main web reel Wed 6 Jan, the November look (design/nov-look.md, house web-nov-classic). A sheet in a typewriter: the CSS typing effect slides its edge through every letter; real keys strike one letter at a time; steps(13) makes the CSS do the same.",
@@ -10481,6 +10481,37 @@
    "line": "Frames of the stored final passed; judged on frames, not on sound",
    "by": "coordinator",
    "at": "2026-12-25T12:14:29Z"
+  },
+  "askNote": "Please play this one with sound. All its sounds are real recordings, and the studio could only check them on meters."
+ },
+ "showreel-story-17-green-pen": {
+  "channel": "story",
+  "title": "The green pen",
+  "note": "27 Dec 2026: made by thread 'Run One Last Thing', which sends the video, cover and words. Uploads only on the client's approval in the app.",
+  "postOn": "2027-01-02",
+  "postAt": "13:00",
+  "hidden": true,
+  "status": "finishing",
+  "aiLabel": false,
+  "caption": "He never finished the crossword.\nEvery morning, somebody else had.\n\nA short animated story about two strangers on a train.\n\nSend this to someone you'd sit opposite.\n\nFollow for another small story.\nWould you have written back?",
+  "concept": "One Last Thing Nº 17: every morning a man leaves half a crossword on his train seat, and every next morning it is finished in green. So he draws a puzzle of his own, eight squares and one question: \"Where do you sit?\" The answer sends the green pen, and us, across the aisle.",
+  "hashtags": [
+   "#animatedshort",
+   "#shortstory",
+   "#strangers",
+   "#animation",
+   "#shortfilm"
+  ],
+  "keywords": [
+   "animated short film",
+   "short animated story",
+   "strangers on a train",
+   "crossword",
+   "heartwarming short film",
+   "3d animation short"
+  ],
+  "cover": {
+   "image": "scripts/cover/art/showreel-story-17-green-pen.jpg"
   },
   "askNote": "Please play this one with sound. All its sounds are real recordings, and the studio could only check them on meters."
  },
@@ -11313,7 +11344,7 @@
   "channel": "toggle",
   "title": "Lock",
   "note": "24 Dec 2026: made by thread 'Start a clean design channel'; film made by toggle-film.yml. Uploads only on the client's approval in the app.",
-  "postOn": "2027-01-01",
+  "postOn": "2027-01-02",
   "postAt": "13:30",
   "hidden": false,
   "aiLabel": false,
@@ -11356,7 +11387,7 @@
   "channel": "toggle",
   "title": "Undo",
   "note": "24 Dec 2026: made by thread 'Start a clean design channel'; film made by toggle-film.yml. Uploads only on the client's approval in the app.",
-  "postOn": "2027-01-02",
+  "postOn": "2027-01-06",
   "postAt": "13:30",
   "hidden": false,
   "aiLabel": false,
@@ -11459,8 +11490,7 @@
   "note": "24 Dec 2026: made by thread 'Build the jar pop Turns Out reel' in Blender (scripts/blender/zip_split.py, words in zip_split.captions.json, sound by snd_zip_split.py, real recordings only). Uploads only on the client's approval in the app.",
   "postOn": "2027-01-05",
   "postAt": "13:00",
-  "hidden": true,
-  "status": "finishing",
+  "hidden": false,
   "aiLabel": false,
   "caption": "Zipper splits open after you zip it up? 🧥\n\nDon't blame the teeth. Often it's the slider. Inside it, two walls press the teeth together. With wear it opens up a little, and the teeth pass through without locking.\n\nThe fix: with pliers, gently squeeze one side of the slider, then the other. Test the zip, and repeat only if it still splits.\n\nMetal sliders only, a plastic one can crack. And go gently: squeeze too hard and it jams.\n\nSources: Nike's zip repair guide, iFixit and HowStuffWorks.\n\nFollow for the reason behind everyday things.\nWhich one first: the gaps in bridges, or why water makes an oil fire explode? 👇",
   "keywords": [
@@ -11504,7 +11534,14 @@
   },
   "cover": {
    "image": "scripts/cover/art/showreel-c3-why-zip-splits.jpg"
-  }
+  },
+  "looked": {
+   "ok": true,
+   "line": "The opening shows the split at once, and the cut-away of the slider makes the cause clear. I judged stills only, not the motion or the sound.",
+   "by": "coordinator 26 Dec 8:36 PM IST",
+   "at": "2026-12-26T15:06:00Z"
+  },
+  "askNote": "Play this one with sound. The studio checked the picture and the cover, but nobody has listened to the sound."
  },
  "showreel-tech-stick-drift": {
   "channel": "tech",
@@ -11800,8 +11837,7 @@
   "note": "24 Dec 2026, thread 'Rethink the Tech channel': made in Blender. Uploads only on the client's approval in the app.",
   "postOn": "2027-01-05",
   "postAt": "14:00",
-  "hidden": true,
-  "status": "finishing",
+  "hidden": false,
   "aiLabel": false,
   "caption": "Is a stronger robot vacuum worth it? 🧦\n\n20,000 pascals (Pa) of suction sounds better than 8,000. But the number only says how hard it pulls, not how much dirt comes out.\n\nIn one PCMag carpet test with sand, a vacuum with 8,000 Pa picked up about 46%, and one with 20,000 Pa about 21%. That's one pair in one test, not a rule. The brush, the airflow and the wheels matter too.\n\nBefore you pay more:\n1. Mostly hard floors? You can skip the big number.\n2. Thick carpet or pets? Look for a test on carpet, not only the number on the box.\n3. Look at the brush. It has to lift the dirt before the suction can take it.\n\nNot sponsored. The robots are our own models.\nSources: PCMag, TechRadar and eufy, read 24 Dec 2026.\n\nSend this to someone whose robot eats socks.\n\nFollow for a gadget question before you buy it.\nWhich should we check first: night mode, or the heartbeat reading on a watch? 👇",
   "about": "What the pascal number on a robot vacuum says, what it leaves out, and how to choose by your floor.",
@@ -11844,7 +11880,14 @@
    "payoff": "check"
   },
   "format": "quickmyth",
-  "device": "home"
+  "device": "home",
+  "askNote": "Please play it with the sound on. The studio could only measure the sound, not hear it.",
+  "looked": {
+   "ok": true,
+   "line": "Passed the look from stills, not the motion or the sound",
+   "by": "coordinator",
+   "at": "2026-12-27T02:26:00Z"
+  }
  },
  "showreel-story-11-red-glove": {
   "channel": "story",
@@ -12219,8 +12262,7 @@
   "note": "24 Dec 2026: made by thread 'Rethink the Turns Out channel' in Blender (scripts/blender/jeans_rivets.py, words in jeans_rivets.captions.json, sound by snd_jeans_rivets.py, real recordings only). Uploads only on the client's approval in the app.",
   "postOn": "2027-01-01",
   "postAt": "13:00",
-  "hidden": true,
-  "status": "finishing",
+  "hidden": false,
   "aiLabel": false,
   "caption": "Why do jeans have little metal rivets? You stuff your phone in there every day. 👖\n\nStuff something in a pocket and its corner takes the pull. With only thread, the stitches can give way one after another. The dot is a rivet: it clamps the cloth together right where it would tear. The idea was patented in 1873.\n\nSource: Levi Strauss & Co.\n\nFollow for more whys like this one.\nWhat's the heaviest thing in your pockets? One word 👇",
   "keywords": [
@@ -12260,6 +12302,13 @@
   },
   "cover": {
    "image": "scripts/cover/art/showreel-c3-why-jeans-rivets.jpg"
+  },
+  "askNote": "Play it with sound: the studio can check levels and words, but can't hear it.",
+  "looked": {
+   "ok": true,
+   "line": "Passed the look from stills, not the motion or the sound",
+   "by": "coordinator",
+   "at": "2026-12-27T02:11:00Z"
   }
  },
  "showreel-c3-why-teapot-dribble": {
@@ -12325,8 +12374,7 @@
   "note": "24 Dec 2026: made by thread 'Rethink the Turns Out channel' in Blender (scripts/blender/tape_split.py, words in tape_split.captions.json, sound by snd_tape_split.py, real recordings only). Uploads only on the client's approval in the app.",
   "postOn": "2027-01-06",
   "postAt": "13:00",
-  "hidden": true,
-  "status": "finishing",
+  "hidden": false,
   "aiLabel": false,
   "caption": "Why does tape tear to a point when you peel it? 📦\n\nPull hard and the tape folds tight right where it lifts. That fold wants to shrink, so the tears on both sides run inward until they meet.\n\nGo slow: the fold is softer and the glue grips less. It won't save every strip, but it's the advice of the scientist who studied it.\n\nSources: MIT News, Science News and NPR.\n\nFollow for the next everyday why.\nWhat at home has always puzzled you? It could be our next reel 👇",
   "keywords": [
@@ -12370,6 +12418,13 @@
   },
   "cover": {
    "image": "scripts/cover/art/showreel-c3-why-tape-splits.jpg"
+  },
+  "askNote": "Play it with sound: the studio can check levels and words, but can't hear it.",
+  "looked": {
+   "ok": true,
+   "line": "Passed the look from stills, not the motion or the sound",
+   "by": "coordinator",
+   "at": "2026-12-27T02:11:00Z"
   }
  },
  "showreel-119-picknudge": {
@@ -12419,6 +12474,55 @@
   },
   "askNote": "New reel. Please play it with sound. The studio checked the picture and the cover, but nobody has listened to the sound."
  },
+ "showreel-tech-air-purifier": {
+  "channel": "tech",
+  "engine": "blender",
+  "title": "Is your air purifier big enough?",
+  "note": "27 Dec 2026, thread 'Rethink the Tech channel': made in Blender. Uploads only on the client's approval in the app.",
+  "postOn": "2026-12-31",
+  "postAt": "14:00",
+  "hidden": true,
+  "status": "finishing",
+  "aiLabel": false,
+  "caption": "What size air purifier do you need? Match it to your room. 🛋️\n\nLook on the box for CADR, the clean air delivery rate. It tells you how much clean air the machine makes.\n\nThe quick sum: take about two thirds of your floor area in square feet.\n1. 100 sq ft (about 9 m²): CADR 65 cfm\n2. 200 sq ft (about 19 m²): CADR 130 cfm\n3. 300 sq ft (about 28 m²): CADR 195 cfm\n\ncfm means cubic feet a minute. This holds for a normal ceiling of about 8 feet (2.4 m). Higher ceiling? Go bigger.\n\nGood to know:\nCADR is about particles in the air, such as dust and smoke. Smells and gases need a different filter, such as activated carbon.\nDust that has already landed stays where it is until you wipe it.\nA higher fan speed and more hours clean more air.\n\nThe room in the video is a model: one hour is shown in a few seconds, and there is more dust in the air than you would normally see.\n\nNot sponsored. Sources: US Environmental Protection Agency, read 27 Dec 2026.\n\nSend this to someone who sneezes at home.\n\nFollow for more straight gadget answers.\nHow big is the room yours has to clean? 👇",
+  "about": "How to match an air purifier to a room with the CADR number on the box, and what to do with one that is too small.",
+  "keywords": [
+   "what size air purifier do i need",
+   "air purifier for large room",
+   "what is cadr",
+   "cadr room size",
+   "air purifier for dust",
+   "best place for air purifier"
+  ],
+  "hashtags": [
+   "#airpurifier",
+   "#cleanair",
+   "#allergies",
+   "#homegadgets",
+   "#buyingguide"
+  ],
+  "sources": [
+   {
+    "title": "epa.gov: Guide to Air Cleaners in the Home",
+    "url": "https://www.epa.gov/indoor-air-quality-iaq/guide-air-cleaners-home"
+   },
+   {
+    "title": "epa.gov: Will air cleaners reduce health risks?",
+    "url": "https://epa.gov/indoor-air-quality-iaq/will-air-cleaners-reduce-health-risks"
+   }
+  ],
+  "cover": {
+   "image": "scripts/cover/art/showreel-tech-air-purifier.jpg"
+  },
+  "style": {
+   "hookType": "question",
+   "look": "dark",
+   "hero": "an air purifier",
+   "payoff": "check"
+  },
+  "format": "quickmyth",
+  "device": "home"
+ },
  "showreel-tech-laptop-lid": {
   "channel": "tech",
   "engine": "blender",
@@ -12426,8 +12530,7 @@
   "note": "25 Dec 2026, thread 'Rethink the Tech channel': made in Blender. Uploads only on the client's approval in the app.",
   "postOn": "2027-01-07",
   "postAt": "14:00",
-  "hidden": true,
-  "status": "finishing",
+  "hidden": false,
   "aiLabel": false,
   "caption": "Should you shut down your laptop every night, or just close the lid? 💻\n\nYou don't have to shut it down every night. Closing the lid normally puts it to sleep: it uses much less power, and everything you had open is waiting when you come back.\n\nThe simple version:\n1. Back tomorrow? Close the lid.\n2. Away for days? Shut it down. On Windows, Hibernate works too: it saves your open work and uses less power than sleep.\n3. Update waiting? Restart when it asks.\n\nCheck yours on Windows: open Control Panel, System and Security, Power Options, \"Choose what the power buttons do\", and look at \"When I close the lid\". On a Mac, closing the display puts it to sleep.\n\nRunning low while it sleeps? Windows saves your work and turns the laptop off.\n\nSources: Microsoft and Apple support pages, read 25 Dec 2026. Not sponsored. The laptop in the video is our own model.\n\nSend this to someone with forty open tabs.\n\nFollow for more straight gadget answers.\nShut down or close the lid, which one are you? 👇",
   "about": "What closing the lid does to a laptop, when to shut it down instead, and the Windows setting to check.",
@@ -12470,7 +12573,14 @@
    "payoff": "check"
   },
   "format": "quickmyth",
-  "device": "laptop"
+  "device": "laptop",
+  "askNote": "Please play it with the sound on. The studio could only measure the sound, not hear it.",
+  "looked": {
+   "ok": true,
+   "line": "Passed the look from stills, not the motion or the sound",
+   "by": "coordinator",
+   "at": "2026-12-27T02:26:00Z"
+  }
  },
  "showreel-120-samewait": {
   "channel": "web",
@@ -12607,6 +12717,94 @@
   },
   "askNote": "Play it with sound. The studio can only measure sound, not hear it."
  },
+ "showreel-toggle-14-tuning": {
+  "channel": "toggle",
+  "title": "Tuning",
+  "note": "27 Dec 2026: made by thread 'Run re.toggle (ongoing)'. Film made by toggle-film.yml. Uploads only on the client's approval in the app.",
+  "postOn": "2027-01-01",
+  "postAt": "13:30",
+  "hidden": false,
+  "aiLabel": false,
+  "igAiLabel": true,
+  "caption": "Turn the dial until the noise turns into something.\n\nA radio dial, loose sand and real recorded sounds.\n\nWhere would you stop: 91.5, 97.3 or 104.9?\n\nSound on. Follow for more everyday controls, made beautiful.",
+  "concept": "re.toggle No 14: Gold sand lies in a perfect net on a metal plate. The radio dial turns, the sand bursts into the air, and at each station it falls into a new pattern.",
+  "about": "Gold sand lies in a perfect net on a metal plate. The radio dial turns, the sand bursts into the air, and at each station it falls into a new pattern.",
+  "hashtags": [
+   "#uianimation",
+   "#satisfying",
+   "#cymatics",
+   "#uidesign",
+   "#motiondesign"
+  ],
+  "keywords": [
+   "satisfying animation",
+   "ui animation",
+   "radio dial",
+   "sand patterns",
+   "cymatics",
+   "ui design"
+  ],
+  "style": {
+   "lengthS": 8.0,
+   "hero": "radio tuning dial with a glowing needle under a plate of loose sand",
+   "look": "dark metal, gold sand; cold blue between stations"
+  },
+  "sources": [],
+  "cover": {
+   "image": "scripts/cover/art/showreel-toggle-14-tuning.jpg"
+  },
+  "looked": {
+   "ok": true,
+   "line": "Turn the dial and a million grains of gold sand leap up and settle into a new pattern",
+   "by": "coordinator 27 Dec 11:19 AM IST (frames, not sound)",
+   "at": "2026-12-27T05:49:00Z"
+  },
+  "askNote": "Play it with sound. The studio can only measure sound, not hear it."
+ },
+ "showreel-toggle-15-bass": {
+  "channel": "toggle",
+  "title": "Bass",
+  "note": "27 Dec 2026: made by thread 'Run re.toggle (ongoing)'. Film made by toggle-film.yml. Uploads only on the client's approval in the app.",
+  "postOn": "2027-01-05",
+  "postAt": "13:30",
+  "hidden": false,
+  "aiLabel": false,
+  "igAiLabel": true,
+  "caption": "Turn it up until the liquid can't sit still.\n\nA bass dial, black liquid and a real drum.\n\nWhich song would you play through it?\n\nSound on. Follow for more everyday controls, made beautiful.",
+  "concept": "re.toggle No 15: A pool of black liquid sits inside a dial. Every drum hit makes it leap into a crown of spikes. Turn the bass to zero and it is a calm mirror; turn it up and the spikes climb back.",
+  "about": "A pool of black liquid sits inside a dial. Every drum hit makes it leap into a crown of spikes. Turn the bass to zero and it is a calm mirror; turn it up and the spikes climb back.",
+  "hashtags": [
+   "#uianimation",
+   "#satisfying",
+   "#ferrofluid",
+   "#uidesign",
+   "#motiondesign"
+  ],
+  "keywords": [
+   "satisfying animation",
+   "ui animation",
+   "ferrofluid",
+   "bass boost",
+   "drum sound",
+   "ui design"
+  ],
+  "style": {
+   "lengthS": 7.67,
+   "hero": "round bass dial with a pool of black spiked liquid inside",
+   "look": "coral at full, through pink to pale blue at zero; glossy black liquid"
+  },
+  "sources": [],
+  "cover": {
+   "image": "scripts/cover/art/showreel-toggle-15-bass.jpg"
+  },
+  "looked": {
+   "ok": true,
+   "line": "Every drum hit makes a pool of black liquid leap into a crown of spikes",
+   "by": "coordinator 27 Dec 12:18 PM IST (frames, not sound)",
+   "at": "2026-12-27T06:48:00Z"
+  },
+  "askNote": "Play it with sound. The studio can only measure sound, not hear it."
+ },
  "showreel-121-tenjump": {
   "channel": "web",
   "postOn": "2027-01-08",
@@ -12654,6 +12852,129 @@
    "at": "2026-12-25T09:51:48Z"
   },
   "askNote": "New reel. Please play it with sound. The studio checked the picture and the cover, but nobody has listened to the sound."
+ },
+ "showreel-124-popvanish": {
+  "channel": "web",
+  "postOn": "2027-01-01",
+  "postAt": "14:00",
+  "hidden": true,
+  "caption": "Popup fades in but vanishes when you close it? 🍜 Your fade is there, it just never gets seen.\n\nThe moment a popup closes, the browser sets it to display: none. It's gone in the first frame, so there is nothing left to fade.\n\nLet display wait for the fade:\n\n.popup {\n  opacity: 0;\n  transition: .4s allow-discrete;\n}\n.popup[open] {\n  opacity: 1;\n}\n\nNow it stays on the page until the fade is done. Works on dialogs, menus and messages that open and close with display.\n\nWant it to fade in too? Add @starting-style with opacity: 0, as in our earlier popup reel.\n\nWorks in Chrome, Edge and Safari 18. In Firefox it still closes at once, nothing breaks.\n\nSource: MDN, transition-behavior.\n\nSend this to whoever builds your popups.\n\nFollow for a one-line fix every day.\nWhat should we fix next? Tell us what bugs you on your phone 👇",
+  "aiLabel": false,
+  "about": "Popup that fades in but vanishes on close: display none hides the fade; transition allow-discrete keeps it until the fade is over. Main web reel for Fri 1 Jan.",
+  "concept": "Main web reel Fri 1 Jan, the November look (design/nov-look.md, house web-nov-classic). A table booking popup opens softly and is gone in one frame on Close; with allow-discrete it stays until its fade is done.",
+  "hashtags": [
+   "#css",
+   "#webdev",
+   "#uidesign",
+   "#frontend",
+   "#csstips"
+  ],
+  "keywords": [
+   "css popup animation",
+   "dialog close animation",
+   "allow-discrete",
+   "transition-behavior",
+   "css exit animation",
+   "web design",
+   "css"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a booking popup on a map; Close cuts it off in one frame, then it fades",
+   "hookType": "question",
+   "lengthS": 25,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.4
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-124-popvanish.jpg"
+  }
+ },
+ "showreel-125-darkhalf": {
+  "channel": "web",
+  "postOn": "2027-01-07",
+  "postAt": "14:00",
+  "hidden": true,
+  "caption": "Dark mode done, but your form fields are still white? 🌙 You painted the background. You didn't paint the date, the list, the tick box or the scroll bar.\n\nThe browser draws those, and it thinks your page is light until you say otherwise:\n\n:root {\n  color-scheme: dark;\n}\n\nNow it draws them dark too, with no extra styling. Anything you gave your own colours stays as you made it.\n\nPage has a light and a dark version? Use color-scheme: light dark, and it follows the visitor's setting.\n\nWorks in every major browser.\n\nSource: MDN, color-scheme.\n\nSend this to whoever built your dark mode.\n\nFollow for a one-line fix every day.\nWhat should we fix next? Tell us what bugs you on your phone 👇",
+  "aiLabel": false,
+  "about": "Dark page with white fields: the browser draws the date, list, tick box and scroll bar and thinks the page is light; color-scheme: dark. Main web reel for Thu 7 Jan, second result-first opening.",
+  "concept": "Main web reel Thu 7 Jan, the November look (design/nov-look.md, house web-nov-classic). A dark cabin booking page, fine for a second; the picture runs back and the date, the list, the tick box and the note turn white; color-scheme: dark turns them dark again.",
+  "hashtags": [
+   "#css",
+   "#darkmode",
+   "#webdev",
+   "#uidesign",
+   "#csstips"
+  ],
+  "keywords": [
+   "css color-scheme",
+   "dark mode form fields",
+   "dark mode white input",
+   "date picker dark mode",
+   "dark scrollbar css",
+   "web design",
+   "css"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a dark cabin booking page whose date, list, tick box and note are white, then dark",
+   "hookType": "question",
+   "lengthS": 25,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.4
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-125-darkhalf.jpg"
+  }
+ },
+ "showreel-127-goodtap": {
+  "channel": "web",
+  "postOn": "2027-01-05",
+  "postAt": "14:00",
+  "hidden": true,
+  "caption": "Three CSS animations that make an app feel good to tap 👆 Each one is a few lines, so save this for your next build.\n\n1. The button gives, then springs back\n.button { transition: scale .4s cubic-bezier(.34, 1.56, .64, 1); }\n.button:active { scale: .92; transition-duration: .08s; }\n\n2. A wrong code shakes\n.wrong { animation: shake .35s; }\n@keyframes shake {\n  20% { translate: -12px; }\n  40% { translate: 10px; }\n  60% { translate: -7px; }\n  80% { translate: 4px; }\n}\n\n3. Cards arrive one by one\n.card {\n  animation: arrive .4s cubic-bezier(.2, 0, 0, 1) backwards;\n  animation-delay: calc(var(--i) * 70ms);\n}\n@keyframes arrive { from { opacity: 0; translate: 0 28px; } }\nGive each card its number in the HTML: style=\"--i: 0\", then 1, 2, 3.\n\niPhone: Safari only shows :active if the page listens for touch. Add it once: <body ontouchstart=\"\">\n\nSome people get dizzy from motion, so switch it off for them:\n@media (prefers-reduced-motion: reduce) {\n  .button, .wrong, .card { animation: none; transition: none; }\n}\n\nWorks in Chrome, Edge, Firefox and Safari.\n\nSend these to whoever builds your app.\n\nFollow for a one-line fix every day.\nWhich motion should we slow down next? 👇",
+  "aiLabel": false,
+  "about": "Three small motions in slow motion with their CSS: a button that gives, a wrong code that shakes, cards that arrive one by one. Main web reel for Tue 5 Jan.",
+  "concept": "Main web reel Tue 5 Jan, the November look (design/nov-look.md, house web-nov-classic). Three small motions, each at real speed and then four times slower: a button that gives, a wrong code that shakes, cards that arrive one by one.",
+  "hashtags": [
+   "#cssanimation",
+   "#microinteractions",
+   "#uidesign",
+   "#webdev",
+   "#frontend"
+  ],
+  "keywords": [
+   "css button press animation",
+   "css shake animation",
+   "staggered animation css",
+   "ui micro interactions",
+   "css animation-delay",
+   "web design",
+   "css"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a button, a four-digit code and four cards, each moving at real speed and then slowed",
+   "hookType": "question",
+   "lengthS": 25,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.4
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-127-goodtap.jpg"
+  }
  },
  "showreel-c3-why-laces-undone": {
   "channel": "c3",
@@ -12704,6 +13025,133 @@
   "cover": {
    "image": "scripts/cover/art/showreel-c3-why-laces-undone.jpg"
   }
+ },
+ "showreel-128-crookedx": {
+  "channel": "web",
+  "postOn": "2026-12-31",
+  "postAt": "12:00",
+  "hidden": false,
+  "caption": "Menu icon turns into a crooked X? 🪴 You tap the three lines, and the X lands lopsided and off to the left, every time.\n\nIt's the order of two moves. CSS transforms run left to right, and each one starts from where the last one left off. Rotate first, and the line is already turned when it slides, so it slides diagonally.\n\nSlide first, then rotate:\n\n.open .top { transform: translateY(8px) rotate(45deg); }\n.open .middle { opacity: 0; }\n.open .bottom { transform: translateY(-8px) rotate(-45deg); }\n\nUse your own gap instead of 8px: the distance from the middle line to the outer ones.\n\nSource: MDN, transform.\n\nFollow for a one-line fix every day.\nWhat should we fix next? Tell us what bugs you on your phone 👇",
+  "aiLabel": false,
+  "about": "Previous-style web trial for Thu 31 Dec: a menu button's X is lopsided because rotate comes before translateY; swapping the two centres it.",
+  "concept": "Web trial Thu 31 Dec, the November look (design/nov-look.md, house web-nov-classic). A menu button drawn very large opens into a crooked X; the two moves play one at a time, are swapped, and the X lands in the middle.",
+  "hashtags": [
+   "#hamburgermenu",
+   "#cssanimation",
+   "#uidesign",
+   "#css",
+   "#webdev"
+  ],
+  "keywords": [
+   "hamburger menu animation",
+   "hamburger icon to x css",
+   "css transform order",
+   "css menu icon",
+   "translate rotate order",
+   "css animation"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a very large menu button whose X sits to the left, then in the middle",
+   "hookType": "question",
+   "lengthS": 23,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.4
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-128-crookedx.jpg"
+  },
+  "looked": {
+   "ok": true,
+   "line": "The fault is clear in the first frame, and the slide and turn make the reason easy to follow.",
+   "by": "coordinator 27 Dec 11:38 IST (frames)",
+   "at": "2026-12-27T06:08:29Z"
+  },
+  "askNote": "New reel. Please play it with sound. The studio checked the picture and the cover, but nobody has listened to the sound."
+ },
+ "showreel-story-18-look-up": {
+  "channel": "story",
+  "title": "Look up",
+  "note": "27 Dec 2026: made by thread 'Run One Last Thing', which sends the video, cover and words. Uploads only on the client's approval in the app.",
+  "postOn": "2027-01-09",
+  "postAt": "13:00",
+  "hidden": true,
+  "status": "finishing",
+  "aiLabel": false,
+  "caption": "Every evening, the lift stops at floor four.\nNobody ever gets in.\n\nA short animated story about neighbours, and the ones we don't notice.\n\nSend this to a neighbour you should say hello to.\n\nFollow for another small story.\nWho do you always wave to?",
+  "concept": "One Last Thing Nº 18: a small boy presses floor four for his neighbour every evening, and the man never looks up from his phone to see who is waving there. The evening the lift doesn't stop, he presses four himself. He is the man from The green pen.",
+  "hashtags": [
+   "#animatedshort",
+   "#shortstory",
+   "#neighbours",
+   "#animation",
+   "#shortfilm"
+  ],
+  "keywords": [
+   "animated short film",
+   "short animated story",
+   "neighbours story",
+   "look up from your phone",
+   "heartwarming short film",
+   "3d animation short"
+  ],
+  "cover": {
+   "image": "scripts/cover/art/showreel-story-18-look-up.jpg"
+  },
+  "askNote": "Please play this one with sound. It has a soft live piano at the end, and all its sounds are real recordings. The studio could only check them on meters."
+ },
+ "showreel-tech-night-photos": {
+  "channel": "tech",
+  "engine": "blender",
+  "title": "Dark photos? You may not need a new phone",
+  "note": "27 Dec 2026, thread 'Rethink the Tech channel': made in Blender. Uploads only on the client's approval in the app.",
+  "postOn": "2027-01-02",
+  "postAt": "14:00",
+  "hidden": true,
+  "status": "finishing",
+  "aiLabel": false,
+  "caption": "Dark, grainy night photos? Try night mode before you buy a new phone. 🌙\n\nHow to use it:\n1. It turns on by itself when the light is low. iPhone: 11 and most later models. Pixel: it is called Night Sight.\n2. Lean the phone on something steady, like a cup.\n3. Tap once and wait until it has finished.\n4. Still too dark on an iPhone? Open the night mode button and slide the timer to Max. It then collects light for longer.\n\nGood to know:\nPeople who move will still look blurry, so ask them to hold still too.\nCandle flames can turn out plain white.\nThe iPhone SE models have no night mode, and neither do many older phones.\n\nThe photos in the video are drawn to show the difference. Your results depend on your phone and the light.\n\nNot sponsored. Sources: Apple Support and Google Pixel Camera Help.\n\nSend this to whoever takes the blurry birthday photos.\n\nFollow for more straight gadget answers.\nWhich phone do you take night photos with? 👇",
+  "about": "How night mode makes dark photos clear, how to hold the phone still for it, and when a newer phone is worth it.",
+  "keywords": [
+   "how to take photos at night with phone",
+   "night mode iphone",
+   "night sight pixel",
+   "dark grainy photos",
+   "blurry night photos",
+   "low light photography phone"
+  ],
+  "hashtags": [
+   "#nightmode",
+   "#phonephotography",
+   "#iphonetips",
+   "#googlepixel",
+   "#lowlightphotography"
+  ],
+  "sources": [
+   {
+    "title": "support.apple.com: Use Night mode on your iPhone",
+    "url": "https://support.apple.com/en-us/102519"
+   },
+   {
+    "title": "support.google.com: Take photos in low light",
+    "url": "https://support.google.com/pixelcamera/answer/9708795"
+   }
+  ],
+  "cover": {
+   "image": "scripts/cover/art/showreel-tech-night-photos.jpg"
+  },
+  "style": {
+   "hookType": "question",
+   "look": "dark",
+   "hero": "a phone and a birthday cake",
+   "payoff": "check"
+  },
+  "format": "quickmyth",
+  "device": "phone"
  },
  "showreel-c3-why-oil-fire": {
   "channel": "c3",

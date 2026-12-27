@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=540, initial-scale=1">
+<title>Why is the X on your menu button crooked?</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Inter:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* THE NOVEMBER OPENING (design/nov-look.md, house web-nov-classic). Made by: node scripts/starter.mjs web <slug> --nov
+   What is ready: the whole question dim at frame 0 and lit word by word, the small card under it already doing the fault, the card rising when the
+   question leaves, the deck, the rule typing itself, captions, sound cues, and every time taken from the spoken words (window.setVoice).
+   What is yours: the object, the fault and the fix. The object here (a price that loads late and shoves the button) is only an example.
+   Every frame is a pure function of t. */
+:root{--ink:#121110;--paper:#f2efe8;--dim:#8d877c;--surface:#1c1a1f;--rule:#34303c;--row:#24222a;--acc:#ffb547;--red:#ff5a4a;--f:'Bricolage Grotesque',system-ui,sans-serif;--m:'JetBrains Mono',ui-monospace,monospace;--u:'Inter',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:var(--paper);font-family:var(--f);-webkit-font-smoothing:antialiased}
+.a{position:absolute}
+#lbl{left:36px;top:130px;font:700 18px/1 var(--m);letter-spacing:.14em;color:var(--dim);white-space:nowrap}
+#hud{right:62px;top:130px;font:700 18px/1 var(--m);letter-spacing:.06em;white-space:nowrap;color:var(--dim);text-align:right}
+#hud b{font-weight:700;color:var(--paper)}#hud .r{color:var(--red)}#hud .y{color:var(--acc)}
+#tag{left:36px;top:170px;font:700 18px/1 var(--m);letter-spacing:.14em;white-space:nowrap;color:var(--dim)}
+#hook{left:35px;top:146px;font-weight:800;font-size:48px;line-height:1.04;letter-spacing:-.03em;font-variation-settings:'wdth' 92,'opsz' 96}
+#hook .ln{display:block;white-space:nowrap}
+#hook .ln > span{display:inline-block;transform-origin:0 80%}
+#hook .acc{color:var(--acc)}
+#scr{left:36px;top:206px;width:468px;height:286px;border-radius:30px;background:var(--surface);overflow:hidden;transform-origin:50% 0}
+#zm{left:0;top:0;width:468px;height:286px;transform-origin:0 0}
+#rw{left:0;top:0;width:468px;height:286px;opacity:0;background:repeating-linear-gradient(0deg,rgba(242,239,232,0) 0 18px,rgba(242,239,232,.16) 18px 21px,rgba(242,239,232,0) 21px 46px)}
+/* the object: a shop header, its menu button drawn very large. The icon is the real CSS at 6x: three 26 x 3 px lines, 8 px apart */
+#brand,#menu{left:30px;top:30px;width:170px}
+#brand b{display:block;font:700 30px/1 var(--u);letter-spacing:-.02em}
+#brand i{display:block;margin-top:14px;font:500 18px/1.35 var(--u);font-style:normal;color:var(--dim)}
+#menu span{display:block;font:600 25px/1 var(--u);letter-spacing:-.01em;margin-bottom:25px}
+#mb{left:206px;top:24px;width:238px;height:238px;border-radius:52px;background:linear-gradient(180deg,#33303a,#292630);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.09),0 10px 24px rgba(0,0,0,.34)}
+#mid i{position:absolute;display:block}
+#mid .v{left:118px;top:20px;height:198px;border-left:2px dashed currentColor}
+#mid .h{top:118px;left:20px;width:198px;border-top:2px dashed currentColor}
+#ic{left:119px;top:119px;width:0;height:0;transform:scale(6)}
+#ic div{position:absolute;left:-13px;width:26px;height:3px;border-radius:1.5px;background:#cfcac0}
+#l1{top:-9.5px}#l2{top:-1.5px}#l3{top:6.5px}
+#tr{position:absolute;left:-20px;top:-20px}#tr path{fill:none;stroke:var(--red);stroke-width:.75;stroke-dasharray:1.5 1.1}
+#dot{left:392px;top:206px;width:54px;height:54px;border-radius:27px;background:rgba(242,239,232,.2);box-shadow:inset 0 0 0 2px rgba(242,239,232,.75)}
+/* the deck under the card, one big figure or broken beside fixed (DECK below). Pick the one the last two web reels did not use */
+#deck{left:36px;width:468px;border-radius:20px;background:var(--surface);overflow:hidden;box-shadow:inset 0 0 0 1px var(--rule)}
+#deck > .lay{position:absolute;left:0;top:0;right:0;bottom:0}
+#big{position:absolute;left:28px;top:16px;font:700 78px/1 var(--u);letter-spacing:-.03em;white-space:nowrap}
+#br{position:absolute;left:28px;top:100px;height:10px;border:2.5px solid var(--red);border-top:0;border-radius:0 0 4px 4px}
+#bw{position:absolute;top:40px;font:600 20px/1.25 var(--u);white-space:pre}
+#sp .half{position:absolute;top:0;bottom:0;width:234px;padding:22px 24px}
+#sp .half + .half{left:234px;border-left:1px solid var(--rule)}
+#sp .half b{display:block;font:700 48px/1 var(--u);letter-spacing:-.02em}
+#sp .half i{display:block;margin-top:14px;font:600 18px/1.2 var(--u);font-style:normal;color:var(--dim)}
+#cd{padding:22px 22px;font:500 20px/1.42 var(--m);white-space:pre;color:var(--paper)}
+#cd b{font-weight:500;color:var(--acc)}#cd .dim{color:var(--dim)}
+#uses{display:flex;gap:12px;align-items:center;padding:0 22px}
+#uses span{height:40px;padding:0 16px;border-radius:20px;background:rgba(255,181,71,.12);color:var(--acc);font:600 18px/40px var(--u);white-space:nowrap}
+#deckL{left:36px;font:700 18px/1 var(--m);letter-spacing:.12em;white-space:nowrap}
+#cap{left:36px;right:60px;top:698px;font:700 34px/1.05 var(--f);font-variation-settings:'opsz' 36;letter-spacing:-.015em}
+#cap span{display:inline-block;margin-right:.24em}
+</style>
+</head>
+<body>
+<div id="lbl" class="a">ICONS</div>
+<div id="hud" class="a"></div>
+<div id="tag" class="a"></div>
+<div id="hook" class="a" data-hook><span class="ln"><span>Why</span> <span>is</span> <span>the</span> <span>X</span> <span>on</span> <span>your</span></span><span class="ln"><span>menu</span> <span>button</span> <span class="acc">crooked?</span></span></div>
+<div id="scr" class="a" data-subject data-ui>
+ <div id="zm" class="a">
+  <div id="brand" class="a"><b>Fernly</b><i>Plants<br>and pots</i></div>
+  <div id="menu" class="a"><span>Plants</span><span>Pots</span><span>Care</span></div>
+  <div id="mb" class="a"><div id="mid" class="a"><i class="v"></i><i class="h"></i></div><div id="ic" class="a"><div id="l1"></div><div id="l2"></div><div id="l3"></div><svg id="tr" width="40" height="40" viewBox="-20 -20 40 40"><path/><path/></svg></div></div>
+  <div id="dot" class="a"></div>
+ </div>
+ <div id="rw" class="a"></div>
+</div>
+<div id="deck" class="a"><div id="sp" class="lay"></div><div id="cd" class="lay"></div><div id="uses" class="lay"></div></div>
+<div id="deckL" class="a"></div>
+<div id="cap" class="a" data-subs data-band></div>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var cl = function(v){ return v < 0 ? 0 : v > 1 ? 1 : v; }, P = function(t, a, b){ return cl((t - a) / (b - a)); }, mix = function(a, b, k){ return a + (b - a) * k; };
+  var out = function(k){ return 1 - Math.pow(1 - k, 3); }, io = function(k){ return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; };
+  var win = function(t, a, b, f){ return Math.min(P(t, a - f, a), 1 - P(t, b - f, b)); };
+  // ==== THE TOPIC ============================================================================================================================
+  // TEXT = the config's voice.text, word for word. The opening sentence is the question; the scene keys on "turns", "diagonally", "fix", "now" and "works".
+  var TEXT = "Why is the X on your menu button crooked? Each line turns first, then slides. But a turned line slides diagonally, so it lands off to the left. Here's the fix: swap the two. Now each line slides first, then turns, and they cross in the middle. Works on menus, arrows and badges.";
+  var RED = /^(diagonally|off|left)$/i, ACC = /^(swap|cross|middle)$/i;
+  // OPEN 'fault': the page is already broken at frame 0. 'rewind': the FIXED page for a second, the picture runs back, then it breaks (97-toggle, 26 Dec: 25 % left in 3 s)
+  var OPEN = 'fault';                                                                         // the crooked X is there at frame 0
+  var DECK = 'number';                                                                        
+  var FAULT = { big: '5.7 px', side: 'OFF TO\nTHE LEFT', label: 'THE X MISSES THE MIDDLE' }, FIXED = { big: '0 px', side: 'RIGHT IN\nTHE MIDDLE', label: 'SAME TWO MOVES, SWAPPED' };
+  var ORDER = { big: 'Turn', side: 'THEN\nSLIDE', label: 'THE ORDER IN THE CODE' }, ORDER2 = { big: 'Slide', side: 'THEN\nTURN', label: 'THE NEW ORDER' };   // shown while the two moves play one by one
+  var HUD = ['PAGE · <b>LIVE</b>', 'OFF CENTRE <b class="r">5.7 PX</b>', 'SWAP <b>2 MOVES</b>', 'OFF CENTRE <b class="y">0 PX</b>'];
+  var TAG = ['WATCH THE LINES', 'THE FIX', 'CENTRED'];
+  var CODE = '<span class="dim">transform:</span>\n<b>translateY(8px)</b> rotate(45deg);\n<b>translateY(-8px)</b> rotate(-45deg);';
+  var CODE_WHERE = 'TOP LINE, THEN BOTTOM LINE', USES = ['Menus', 'Arrows', 'Badges'], SEND = 'SAVE IT FOR YOUR NEXT MENU';
+  var PER = 2.4;                                                                               // seconds between two taps that open the menu
+  // turn, slide = how far each of the two moves has gone (0-1); open = the menu; swapped = slide first. The strings are the reel's real CSS
+  function drawIcon(turn, slide, open, swapped, press){
+    var l = function(id, s){ var tr = 'translateY(' + (s * 8 * slide).toFixed(3) + 'px)', ro = 'rotate(' + (s * 45 * turn).toFixed(3) + 'deg)'; $(id).style.transform = swapped ? tr + ' ' + ro : ro + ' ' + tr; };
+    l('l1', 1); l('l3', -1);
+    var both = Math.max(turn, slide); $('l2').style.opacity = (1 - Math.min(1, both * 1.6)).toFixed(3); $('l2').style.transform = 'scaleX(' + (1 - .7 * both).toFixed(3) + ')';
+    $('mid').style.color = swapped ? 'var(--acc)' : 'var(--red)'; $('mid').style.opacity = (.75 * Math.min(1, both * 2)).toFixed(3);
+    $('brand').style.opacity = (1 - Math.min(1, open * 2)).toFixed(3); $('menu').style.opacity = Math.max(0, open * 2 - 1).toFixed(3);
+    [].forEach.call($('menu').children, function(c, i){ c.style.transform = 'translateX(' + ((1 - open) * -(10 + i * 6)).toFixed(1) + 'px)'; });
+    $('mb').style.transform = 'scale(' + (1 - .035 * press).toFixed(4) + ')'; $('dot').style.transform = 'scale(' + (1.12 - .24 * press).toFixed(3) + ')';
+  }
+  // ==== THE GRAMMAR (leave it, or change it knowingly) ==========================================================================================
+  var WORDS = [], DUR = 22, LEAD = .15, HOOK_N = TEXT.slice(0, TEXT.search(/[?.!]/) + 1).split(/\s+/).length;
+  (function(){ var t = .2; TEXT.split(/\s+/).forEach(function(w){ var d = .14 + w.length * .03; WORDS.push({ w: w, s: t, e: t + d }); t += d + (/[.?:,;]$/.test(w) ? .32 : .06); }); })();
+  var norm = function(w){ return w.toLowerCase().replace(/[^a-z0-9]/g, ''); };
+  function at(word, after){ for (var i = HOOK_N; i < WORDS.length; i++) if (norm(WORDS[i].w) === word && WORDS[i].s > (after || 0)) return WORDS[i].s - LEAD; throw new Error('nov starter: the script has no "' + word + '" after the question'); }
+  function align(){ var T = TEXT.split(/\s+/), j = 0;
+    WORDS.forEach(function(w){ w.d = w.w; for (var k = j; k < Math.min(T.length, j + 4); k++) if (norm(T[k]) === norm(w.w)) { w.d = T[k]; j = k + 1; break; } }); }
+  var A = {}, PH = [];
+  function anchors(){
+    align();
+    A = { fix: at('fix'), now: at('now'), works: at('works') }; A.t1 = at('turns'); A.s0 = at('slides'); A.back = at('turned'); A.s1 = at('diagonally'); A.s2 = at('slides', A.now); A.t2 = at('turns', A.now); A.loop = A.works - .1;
+    A.hookIn = WORDS[HOOK_N - 1].s - LEAD + .3; A.leave = Math.max(WORDS[HOOK_N].s - LEAD - .3, A.hookIn + .35);
+    A.codeEnd = Math.max(A.fix + .8, A.now - .7);
+    var lastW = WORDS[WORDS.length - 1]; DUR = Math.max(18, lastW.e + 1.9); window.DURATION = DUR;
+    window.COVER = +(A.hookIn + .1).toFixed(2);
+    window.HOLDS = [[DUR - 1.2, DUR, 'keep frame: the menu opens again and the X is centred']];
+    PH = []; var cur = [];
+    WORDS.forEach(function(w, i){ cur.push(i); if (/[.?!]$/.test(w.d) || i === WORDS.length - 1) {
+      if (cur.length > 6) { var best = -1; cur.forEach(function(j, k){ if (/[,:;]$/.test(WORDS[j].d) && k > 1 && k < cur.length - 2 && (best < 0 || Math.abs(k - cur.length / 2) < Math.abs(best - cur.length / 2))) best = k; });
+        if (best < 0) best = Math.floor(cur.length / 2) - 1; PH.push(cur.slice(0, best + 1)); PH.push(cur.slice(best + 1)); }
+      else PH.push(cur);
+      cur = []; } });
+    window.CALM = { dur: DUR, beats: [[0, A.fix - .2, 'the X lands crooked; then one move at a time'], [A.fix - .2, A.now - .2, 'the rule'], [A.now - .2, DUR, 'the same page, calm']],
+      steps: [[0, A.fix - .3], [A.fix - .3, DUR, 'loop']], moves: [[A.fix - .35, A.fix + .15, 'the rule arrives'], [A.now - .45, A.now - .1, 'back to the object']] };
+    buildCues();
+  }
+  // 'rewind': fixed page 0-1.1 s, runs back until 1.65 s, first fault lands about 2 s. T0 = when the rounds of faults start counting
+  var R = { t0: 1.1, t1: 1.65, mid: 1.375 }, RW = OPEN === 'rewind', T0 = RW ? R.t1 + .24 * PER : 0;
+  // the way each line slides once it is turned: from its own middle, along the turned direction (sin 45 x 8 = 5.7 px left, 2.3 px short of the middle)
+  function trail(t){ var k = t > A.s1 && t < A.now - .5 ? io(P(t, A.s1, A.s1 + 1.5)) : 0, o = Math.min(1, k * 6) * (1 - P(t, A.fix - .3, A.fix)), d = 8 * Math.SQRT1_2 * k;
+    [-1, 1].forEach(function(g, i){ $('tr').children[i].setAttribute('d', 'M0 ' + 8 * g + 'L' + (-d).toFixed(2) + ' ' + (8 * g - g * d).toFixed(2)); }); $('tr').style.opacity = o.toFixed(3); }
+  // a tap opens the menu at the start of each round, another closes it at .8 of the round. The first round starts half open, so frame 0 already shows the X
+  function loopK(t){ var p = (t % PER + PER) % PER; return p < .34 ? io(p / .34) : p < PER * .8 ? 1 : 1 - io(Math.min(1, (p - PER * .8) / .3)); }
+  function pressK(t){ var p = (t % PER + PER) % PER, b = function(x){ return x > -.12 && x < .22 ? Math.sin(Math.PI * (x + .12) / .34) : 0; }; return Math.max(b(p), b(p - PER), b(p - PER * .8)); }
+  function drawAt(t){
+    var S = A.t1 - .5, k;
+    if (t < S) { k = Math.min(loopK(t + .24), 1 - io(P(t, S - .3, S))); return drawIcon(k, k, k, false, t < S - .4 ? pressK(t + .24) : 0); }   // tapping: crooked every time
+    if (t < A.now - .5) return drawIcon(io(P(t, A.t1, A.t1 + .6)), t < A.s1 ? io(P(t, A.s0, A.s0 + .7)) * (1 - io(P(t, A.back, A.back + .6))) : io(P(t, A.s1, A.s1 + 1.5)), io(P(t, A.t1, A.t1 + .4)), false, 0);   // one move at a time: turn, then slide; on "diagonally" the slide again, with its path
+    if (t < A.now) { k = 1 - io(P(t, A.now - .5, A.now - .15)); return drawIcon(k, k, k, false, 0); }                                             // back to three lines
+    if (t < A.loop) { return drawIcon(io(P(t, A.t2, A.t2 + .55)), io(P(t, A.s2, A.s2 + .55)), io(P(t, A.s2, A.s2 + .4)), true, 0); }                 // slide, then turn
+    k = 1 - io(P(t, A.loop, A.loop + .3)); if (t > A.loop + .5) k = loopK(t - A.loop - .5); drawIcon(k, k, k, true, pressK(t - A.loop - .5));        // tapping again: centred every time
+  }
+  function typed(src, n){ var o = '', k = 0, open = [];
+    for (var i = 0; i < src.length; i++) { if (src[i] === '<') { var e = src.indexOf('>', i), tag = src.slice(i, e + 1); o += tag; if (tag[1] === '/') open.pop(); else open.push(tag.match(/<(\w+)/)[1]); i = e; continue; }
+      if (k >= n) break; o += src[i]; k++; }
+    while (open.length) o += '</' + open.pop() + '>'; return o; }
+  var CODE_LEN = CODE.replace(/<[^>]+>/g, '').length;
+  function build(){
+    $('uses').innerHTML = USES.map(function(u){ return '<span>' + u + '</span>'; }).join('');
+    $('sp').innerHTML = DECK === 'split' ? '<div class="half"><b style="color:var(--red)">' + FAULT.big + '</b><i>' + FAULT.side + '</i></div><div class="half"><b style="color:var(--acc)">' + FIXED.big + '</b><i>' + FIXED.side + '</i></div>'
+      : '<div id="big"></div><div id="br"></div><div id="bw"></div>';
+  }
+  function seek(t){
+    t = Math.max(0, t);
+    var gone = io(P(t, A.leave, A.leave + .35));
+    [].forEach.call($('hook').querySelectorAll('.ln > span'), function(sp, i){
+      var s = WORDS[i] ? WORDS[i].s - LEAD : 0, k = out(P(t, s, s + .22));
+      sp.style.opacity = (mix(.62, 1, k) * (1 - gone)).toFixed(3); sp.style.transform = 'translateY(' + ((1 - k) * 6 - gone * 24).toFixed(1) + 'px)'; });
+    var rise = io(P(t, A.leave + .25, A.leave + .7)), fixed = t >= A.now - .3, codeK = io(P(t, A.fix - .35, A.fix + .15)) * (1 - io(P(t, A.now - .45, A.now - .1)));
+    $('scr').style.transform = 'translateY(' + ((1 - rise) * 131 + Math.sin(t * .9) * 3 * (1 - rise)).toFixed(1) + 'px)';
+    drawAt(t); trail(t);
+    var rb = RW && t > R.t0 && t < R.t1 ? Math.sin(Math.PI * P(t, R.t0, R.t1)) : 0;
+    $('rw').style.opacity = (rb * .9).toFixed(3); $('rw').style.backgroundPosition = '0 ' + (-((t - R.t0) * 260) % 46).toFixed(1) + 'px';
+    $('scr').style.filter = rb ? 'saturate(' + (1 - .55 * rb).toFixed(3) + ') brightness(' + (1 + .08 * rb).toFixed(3) + ')' : 'none';
+    var dIn = out(P(t, A.leave + .75, A.leave + 1.1)), m4 = io(P(t, A.works - .35, A.works - .05)), dH = 132 + 8 * codeK - 40 * m4, dk = $('deck');
+    dk.style.top = '510px'; dk.style.height = dH + 'px'; dk.style.opacity = dIn * rise; dk.style.transform = 'translateY(' + ((1 - dIn) * 30) + 'px)';
+    $('sp').style.opacity = Math.max(win(t, A.leave + .75, A.fix - .12, .12), win(t, A.now - .05, A.works - .1, .12));
+    var kept = t >= A.now - .1, S = kept ? (t < A.t2 + .5 ? ORDER2 : FIXED) : t < A.s1 + 1.4 ? ORDER : FAULT, col = kept ? 'var(--acc)' : S === ORDER ? 'var(--paper)' : 'var(--red)';
+    if (DECK === 'split') $('sp').children[1].style.opacity = kept ? 1 : 0;
+    else { var bg = $('big'), bk = kept ? out(P(t, A.now, A.now + .4)) : out(P(t, A.leave + .5, A.leave + .8)); bg.textContent = S.big; bg.style.color = col; var bwid = bg.offsetWidth;
+      $('br').style.width = bwid + 'px'; $('br').style.borderColor = col; $('br').style.opacity = bk;
+      $('bw').style.left = (50 + bwid) + 'px'; $('bw').style.color = col; $('bw').style.opacity = bk; $('bw').textContent = S.side; }
+    $('cd').style.opacity = win(t, A.fix, A.now - .15, .12);
+    $('cd').innerHTML = typed(CODE, 4 + Math.floor((CODE_LEN - 4) * P(t, A.fix + .15, A.codeEnd)));
+    $('uses').style.opacity = P(t, A.works - .22, A.works - .1);
+    USES.forEach(function(u, i){ var a = A.works + .25 + i * .5, s = $('uses').children[i], k = out(P(t, a - .05, a + .25)); s.style.opacity = k; s.style.transform = 'translateY(' + (1 - k) * 10 + 'px)'; });
+    var last = t >= DUR - 2.4, dl = $('deckL'); dl.style.top = (510 + dH + 14) + 'px';
+    dl.textContent = t < A.fix - .12 ? S.label : t < A.now - .15 ? CODE_WHERE : last ? SEND : S.label;
+    dl.style.color = t < A.fix - .12 ? (S === ORDER ? '#8d877c' : '#ff5a4a') : last ? '#f2efe8' : '#ffb547'; dl.style.opacity = dIn * rise;
+    $('hud').innerHTML = S === ORDER || S === ORDER2 ? '' : HUD[t < A.leave + .2 ? 0 : t < A.fix - .2 ? 1 : t < A.now - .2 ? 2 : 3]; $('hud').style.opacity = $('lbl').style.opacity = P(t, A.leave + .4, A.leave + .6).toFixed(2);   // the side labels wait for the title to go
+    $('tag').style.opacity = P(t, A.leave + .35, A.leave + .55).toFixed(2); $('tag').textContent = TAG[t < A.fix - .2 ? 0 : t < A.now - .2 ? 1 : 2];
+    var ph0 = null; for (var i = 0; i < PH.length; i++) if (t >= WORDS[PH[i][0]].s - LEAD - .05) ph0 = PH[i];
+    $('cap').innerHTML = ph0 && ph0[0] >= HOOK_N ? ph0.map(function(j){ var w = WORDS[j], k = out(P(t, w.s - LEAD, w.s - LEAD + .2)), n = norm(w.d);
+      return '<span style="opacity:' + (t >= w.s - LEAD ? 1 : 0) + ';transform:translateY(' + (1 - k) * 12 + 'px);color:' + (w.s < A.fix && RED.test(n) ? 'var(--red)' : w.s > A.fix && ACC.test(n) ? 'var(--acc)' : 'var(--paper)') + '">' + w.d.replace(/</g, '') + '</span>'; }).join('') : '';
+  }
+  window.setVoice = function(v){ if (v && v.words && v.words.length) { WORDS = v.words; anchors(); } };
+  function buildCues(){
+    var Q = [], n, x, tap = function(t, g){ Q.push({ t: Math.max(0, t), k: 'tap', g: g, p: Q.length % 3 }); };
+    for (n = 0; (x = n * PER - .24) < A.t1 - .9; n++) { if (x > 0) tap(x, .3); if (x + PER * .8 < A.t1 - .9) tap(x + PER * .8, .22); }
+    Q.push({ t: A.s0, k: 'swish', d: .45, g: .35, p: -.2 }, { t: A.back, k: 'swish', d: .4, g: .22, p: .1 }, { t: A.s1, k: 'swish', d: .9, g: .4, p: -.2 }, { t: A.s2, k: 'swish', d: .4, g: .35, p: .2 });
+    for (n = 0; (x = A.loop + .5 + n * PER) < DUR - .4; n++) { tap(x, .3); if (x + PER * .8 < DUR - .4) tap(x + PER * .8, .22); }
+    for (var c = 0, t1 = A.fix + .15; t1 + c * .08 < A.codeEnd; c++) Q.push({ t: t1 + c * .08, k: 'tick', g: .1, p: (c * 5) % 7 });
+    Q.sort(function(a, b){ return a.t - b.t; });
+    window.CUES = { dur: DUR, mix: { fx_db: -9.5 }, cues: Q };
+  }
+  window.seek = seek; window.render = seek; window.DURATION = DUR;
+  document.fonts.load("800 74px 'Bricolage Grotesque'").then(function(){ return document.fonts.load("500 22px 'JetBrains Mono'"); }).then(function(){ return document.fonts.ready; })
+    .then(function(){ window.ELEMENT_SOUND = true; [].forEach.call(document.body.children, function(c){ if (!/^(SCRIPT|STYLE)$/.test(c.tagName)) c.setAttribute('data-sfx', 'tree'); });
+      build(); anchors(); seek(+(new URLSearchParams(location.search).get('t') || 0)); document.documentElement.dataset.ready = 1; });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=540, initial-scale=1">
+<title>Why do some apps feel so good to tap?</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Inter:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* @webin20sec main web reel Nº 94 (Tue 5 Jan 2027): "Why do some apps feel so good to tap?" in the November look (design/nov-look.md, house
+   web-nov-classic). The return of three small motions in slow motion (30-alive, 31-menus, 32-waiting, 40-expensive; last made 18 Nov): each one once at real
+   speed, then four times slower, with its CSS. The curves drawn here are the ones in the caption (checked in Chromium 159, 27 Dec): a button that gives
+   (scale .92, back on cubic-bezier(.34,1.56,.64,1)), a wrong code that shakes, cards that arrive 70 ms apart. Every frame a pure function of t. */
+:root{--ink:#121110;--paper:#f2efe8;--dim:#8d877c;--surface:#1c1a1f;--rule:#34303c;--row:#24222a;--acc:#ffb547;--red:#ff5a4a;--f:'Bricolage Grotesque',system-ui,sans-serif;--m:'JetBrains Mono',ui-monospace,monospace;--u:'Inter',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:var(--paper);font-family:var(--f);-webkit-font-smoothing:antialiased}
+.a{position:absolute}
+#lbl{left:36px;top:130px;font:700 18px/1 var(--m);letter-spacing:.14em;color:var(--dim);white-space:nowrap}
+#hud{right:62px;top:130px;font:700 18px/1 var(--m);letter-spacing:.06em;white-space:nowrap;color:var(--dim);text-align:right}
+#hud b{font-weight:700;color:var(--paper)}#hud .r{color:var(--red)}#hud .y{color:var(--acc)}
+#hook{left:35px;top:146px;font-weight:800;font-size:46px;line-height:1.04;letter-spacing:-.03em;font-variation-settings:'wdth' 95,'opsz' 96}
+#hook .ln{display:block;white-space:nowrap}
+#hook .ln > span{display:inline-block;transform-origin:0 80%}
+#hook .acc{color:var(--acc)}
+/* the three objects, one at a time */
+#dev{border-radius:30px;background:#17202b;box-shadow:inset 0 0 0 1px #2b3846;overflow:hidden;isolation:isolate}
+#dev .sc{position:absolute;inset:0}
+.bt,.bg{position:absolute;border-radius:60px;text-align:center;font-family:var(--u);font-weight:700}
+.bt{background:var(--acc);color:#17130b}.bg{border:3px dashed #56677a}
+.lb{position:absolute;text-align:center;font:600 24px/1 var(--u);white-space:nowrap}
+.dg,.dh{position:absolute;border-radius:20px;text-align:center;font-family:var(--u);font-weight:700}
+.dg{background:#2f3a47;color:var(--paper)}.dh{border:3px dashed #56677a}
+.cd1{position:absolute;border-radius:20px;background:#2f3a47;font:600 25px/70px var(--u);height:70px;color:var(--paper)}
+.cd1 u{position:absolute;left:16px;top:13px;width:44px;height:44px;border-radius:50%}.cd1 em{position:absolute;left:80px;font-style:normal;white-space:nowrap}.cd1 b{position:absolute;right:22px;color:var(--acc)}
+.fg{position:absolute;width:58px;height:58px;border-radius:50%;background:rgba(242,239,232,.45);box-shadow:0 0 0 3px #f2efe8}
+/* the deck: the scroll line and where you are -> the rule -> once, and it stays -> where it applies */
+#deck{left:36px;width:468px;border-radius:20px;background:var(--surface);overflow:hidden;box-shadow:inset 0 0 0 1px var(--rule)}
+#deck > .lay{position:absolute;left:0;top:0;right:0;bottom:0}
+#sp .n1{position:absolute;top:22px;font:700 58px/1 var(--u);letter-spacing:-.03em;white-space:nowrap;font-variant-numeric:tabular-nums}
+#sp .n2{position:absolute;top:92px;font:600 20px/1 var(--u);color:var(--dim);white-space:nowrap}
+#cd{padding:22px 24px;font:500 20px/1.3 var(--m);white-space:pre;color:var(--paper)}
+#cd b{font-weight:500;color:var(--acc)}#cd .dim{color:var(--dim)}
+#rule{display:flex;align-items:center;padding:0 24px;font:700 26px/1 var(--u);letter-spacing:-.02em;color:var(--acc);opacity:0;white-space:nowrap}
+#uses{display:flex;gap:12px;align-items:center;padding:0 22px}
+#uses span{height:40px;padding:0 16px;border-radius:20px;background:rgba(255,181,71,.12);color:var(--acc);font:600 18px/40px var(--u);white-space:nowrap}
+#deckL{left:36px;font:700 18px/1 var(--m);letter-spacing:.12em;white-space:nowrap}
+#cap{left:36px;right:60px;top:712px;font:700 34px/1.05 var(--f);font-variation-settings:'opsz' 36;letter-spacing:-.015em}
+#cap span{display:inline-block;margin-right:.24em}
+</style>
+</head>
+<body>
+<div id="lbl" class="a"></div>
+<div id="hud" class="a"></div>
+
+<div id="hook" class="a" data-hook><span class="ln"><span>Why</span> <span>do</span> <span>some</span> <span>apps</span></span><span class="ln"><span>feel</span> <span class="acc">so</span> <span class="acc">good</span> <span class="acc">to</span> <span class="acc">tap?</span></span></div>
+<div id="dev" class="a" data-subject data-ui></div>
+<div id="deck" class="a">
+  <div id="sp" class="lay"><div class="n1" id="nA" style="left:26px"></div><div class="n2" id="lA" style="left:30px"></div><div class="n1" id="nB" style="left:236px"></div><div class="n2" id="lB" style="left:240px"></div></div>
+  <div id="cd" class="lay"></div>
+  <div id="rule" class="lay">save these three for your app</div>
+  <div id="uses" class="lay"><span>Button</span><span>Wrong code</span><span>Cards</span></div>
+</div>
+<div id="deckL" class="a"></div>
+<div id="cap" class="a" data-subs data-band></div>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var cl = function(v){ return v < 0 ? 0 : v > 1 ? 1 : v; }, P = function(t, a, b){ return cl((t - a) / (b - a)); }, mix = function(a, b, k){ return a + (b - a) * k; };
+  var out = function(k){ return 1 - Math.pow(1 - k, 3); }, io = function(k){ return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; };
+  var win = function(t, a, b, f){ return Math.min(P(t, a - f, a), 1 - P(t, b - f, b)); };
+  var TEXT = "Why do some apps feel so good; to tap? Three small motions. One: the button gives under your finger, then softly springs back. Two: a wrong code shakes, like a head saying no. Three: the cards arrive one by one, so your eyes can easily keep up. Save them, or send them to whoever builds your app.";
+  var WORDS = [], DUR = 22, LEAD = .15, HOOK_N = 9;
+  (function(){ var t = .2; TEXT.split(/\s+/).forEach(function(w){ var d = .14 + w.length * .03; WORDS.push({ w: w, s: t, e: t + d }); t += d + (/[.?:,;]$/.test(w) ? .32 : .06); }); })();
+  var norm = function(w){ return w.toLowerCase().replace(/[^a-z0-9]/g, ''); };
+  function at(word, nth){ var n = nth || 1; for (var i = 0; i < WORDS.length; i++) if (norm(WORDS[i].w) === word && --n === 0) return WORDS[i].s - LEAD; return 99; }
+  function align(){ var T = TEXT.split(/\s+/), j = 0;
+    WORDS.forEach(function(w){ w.d = w.w; for (var k = j; k < Math.min(T.length, j + 4); k++) if (norm(T[k]) === norm(w.w)) { w.d = T[k]; j = k + 1; break; } }); }
+  var SLOW = 4, M = [], A = {}, SW = [], PH = [], HIT = [];
+  function anchors(){
+    align();
+    A = { three0: at('three'), small: at('small'), motions: at('motions'), one: at('one'), button: at('button'), cards: at('cards'), gives: at('gives'), back: at('back'), two: at('two'), wrong: at('wrong'), shakes: at('shakes'), head: at('head'), no: at('no'),
+      three: at('three', 2), arrive: at('arrive'), never: at('never'), once: at('once'), save: at('save'), send: at('send') };
+    // each motion: once at real speed, a breath, then four times slower
+    M = [{ a: A.one - .25, z: A.two - .25, r: A.one + .05, len: .65 }, { a: A.two - .25, z: A.three - .25, r: A.two + .15, len: .35 }, { a: A.three - .25, z: A.save - .3, r: A.three + .05, len: .61 }];
+    M.forEach(function(m, i){ m.s = Math.max(m.r + m.len + .3, [A.button, A.wrong, A.cards][i] - .1); m.e = m.s + m.len * SLOW;   /* the slow run starts with its sentence; then the picture rests */ });
+    A.hookIn = (WORDS[HOOK_N - 1] ? WORDS[HOOK_N - 1].s - LEAD : 2) + .3; A.leave = Math.max(A.three0 - .45, A.hookIn + .2);
+    A.codeEnd = 0;
+    var lastW = WORDS[WORDS.length - 1]; DUR = Math.min(24.9, Math.max(20, lastW.e + 1.9)); window.DURATION = DUR;
+    window.COVER = +(A.hookIn + .1).toFixed(2);
+    window.HOLDS = [[DUR - 1.7, DUR, 'keep frame: all three at real speed, one after the other']];
+    PH = []; var cur = [];
+    WORDS.forEach(function(w, i){ cur.push(i); if (/[.?!]$/.test(w.d) || i === WORDS.length - 1) {
+      // long lines break at every comma, so a caption is never more than two rows
+      if (cur.length > 8) { var part = []; cur.forEach(function(j, kk){ part.push(j); if (/[,;]$/.test(WORDS[j].d) && part.length > 2 && kk < cur.length - 2) { PH.push(part); part = []; } }); PH.push(part); }
+      else PH.push(cur);
+      cur = []; } });
+    window.CALM = { dur: DUR, beats: [[0, M[0].a, 'two buttons, one gives'], [M[0].a, A.save - .3, 'each motion at real speed, then slowed'], [A.save - .3, DUR, 'all three']],
+      steps: [[0, M[0].a], [M[0].a, M[1].a], [M[1].a, M[2].a], [M[2].a, A.save - .3], [A.save - .3, DUR, 'loop']],
+      moves: [[A.leave, A.leave + .55, 'the card moves into place']].concat(M.map(function(m){ return [m.r, m.r + m.len, 'real speed']; }), M.map(function(m){ return [m.s, m.e, 'slow motion']; })) };
+    buildCues();
+  }
+  // the CSS curves themselves, so what is drawn is what the caption's code does
+  function bez(x1, y1, x2, y2){ var f = function(u, a, b){ return 3 * (1 - u) * (1 - u) * u * a + 3 * (1 - u) * u * u * b + u * u * u; };
+    return function(x){ if (x <= 0) return 0; if (x >= 1) return 1; var lo = 0, hi = 1, u; for (var i = 0; i < 24; i++) { u = (lo + hi) / 2; if (f(u, x1, x2) < x) lo = u; else hi = u; } return f(u, y1, y2); }; }
+  var SPRING = bez(.34, 1.56, .64, 1), EASE = bez(.25, .1, .25, 1), ARR = bez(.2, 0, 0, 1), LOW = .92;
+  // q = seconds of real time since the finger touches (it lets go after .25 s)
+  function press(q){ return q < 0 ? 1 : q < .08 ? mix(1, LOW, EASE(q / .08)) : q < .25 ? LOW : mix(LOW, 1, SPRING((q - .25) / .4)); }
+  var SH = [0, -12, 10, -7, 4, 0]; function shake(q){ var p = q / .35 * 5; if (p <= 0 || p >= 5) return 0; var i = Math.floor(p); return mix(SH[i], SH[i + 1], EASE(p - i)); }
+  function card(q, i){ return ARR((q - i * .07) / .4); }
+  function down(q){ return Math.min(P(q, -.3, 0), 1 - P(q, .25, .45)); }
+  function px(o){ var r = ''; for (var k in o) r += k + ':' + o[k] + (typeof o[k] === 'number' && !/opacity/.test(k) ? 'px' : '') + ';'; return r; }
+  function button(x, y, w, h, fs, sc, ring){ return (ring ? '<div class="bg" style="' + px({ left: x, top: y, width: w, height: h, opacity: ring }) + '"></div>' : '') + '<div class="bt" style="' + px({ left: x, top: y, width: w, height: h, 'line-height': h, 'font-size': fs }) + 'transform:scale(' + sc.toFixed(4) + ')">Pay \u20ac12</div>'; }
+  function finger(x, y, k){ return k > .01 ? '<div class="fg" style="' + px({ left: x - 29, top: y - 29, opacity: +k.toFixed(2) }) + 'transform:scale(' + mix(1.25, 1, k).toFixed(3) + ')"></div>' : ''; }
+  function code(x, y, w, h, gap, fs, dx, red, ring){ return ['4', '7', '1', '9'].map(function(d, i){ var l = x + i * (w + gap); return (ring > .01 ? '<div class="dh" style="' + px({ left: l, top: y, width: w, height: h, opacity: +ring.toFixed(2) }) + '"></div>' : '') + '<div class="dg" style="' + px({ left: +(l + dx).toFixed(2), top: y, width: w, height: h, 'line-height': h, 'font-size': fs }) + (red ? 'box-shadow:inset 0 0 0 3px #ff5a4a;color:#ff5a4a' : '') + '">' + d + '</div>'; }).join(''); }
+  var DISH = [['#c9572f', 'Tomato soup', '\u20ac6'], ['#4f7d46', 'Green salad', '\u20ac8'], ['#d08a2c', 'Lemon pasta', '\u20ac11'], ['#8a4b8f', 'Berry tart', '\u20ac5']];
+  function cards(x, y, w, n, q, hide){ return DISH.slice(0, n).map(function(a, i){ var e = card(q, i), o = Math.min(1, Math.max(0, e)) * (1 - hide); return '<div class="cd1" style="' + px({ left: x, top: y + i * 80, width: w }) + 'opacity:' + o.toFixed(3) + ';transform:translateY(' + ((1 - e) * 28).toFixed(2) + 'px)"><u style="background:' + a[0] + '"></u><em>' + a[1] + '</em><b>' + a[2] + '</b></div>'; }).join(''); }
+  // the real-time clock of motion m at film time t: the real run, then the slow one
+  function clock(m, t){ if (t < m.s - .3) return t - m.r; return (t - m.s) / SLOW; }
+  function show(el, o, y, s){ el.style.opacity = o; el.style.transform = 'translateY(' + (y || 0) + 'px) scale(' + (s === undefined ? 1 : s) + ')'; }
+  var CODES = ['<span class="dim">.button:active {</span>\n  <b>scale: .92;</b>\n<span class="dim">}</span>', '<span class="dim">.wrong {</span>\n  <b>animation: shake .35s;</b>\n<span class="dim">}</span>', '<span class="dim">.card {</span>\n  <b>animation-delay:\n    calc(var(--i) * 70ms);</b>\n<span class="dim">}</span>'];
+  function typed(src, n){ var o = '', k = 0, open = [];
+    for (var i = 0; i < src.length; i++) { if (src[i] === '<') { var e = src.indexOf('>', i), tag = src.slice(i, e + 1); o += tag; if (tag[1] === '/') open.pop(); else open.push(tag.match(/<(\w+)/)[1]); i = e; continue; }
+      if (k >= n) break; o += src[i]; k++; }
+    while (open.length) o += '</' + open.pop() + '>'; return o; }
+  function seek(t){
+    t = Math.max(0, t);
+    // ---- the question: holds until it is complete, then leaves ----
+    var gone = io(P(t, A.leave, A.leave + .35));
+    [].forEach.call($('hook').querySelectorAll('.ln > span'), function(sp, i){
+      var s = WORDS[i] ? WORDS[i].s - LEAD : 0, k = out(P(t, s, s + .26));
+      sp.style.opacity = (.62 + .38 * cl((t - s) * 9)) * (1 - gone); sp.style.transform = 'translateY(' + (-(k * (1 - k)) * 24 - gone * 24) + 'px)'; });   // the whole question stands at frame 0, each word lights as it is said
+    // ---- the card: under the question first, up to the top when it leaves ----
+    var rise = io(P(t, A.leave + .05, A.leave + .5)), dev = $('dev'), top = mix(270, 176, rise), ph = -1;
+    dev.style.cssText = 'left:36px;width:468px;top:' + top.toFixed(1) + 'px;height:364px';
+    M.forEach(function(m, i){ if (t >= m.a) ph = i; }); if (t >= A.save - .3) ph = 3;
+    var h = '', q, m = M[ph], ent = ph < 0 ? 1 : out(P(t, ph === 3 ? A.save - .3 : m.a, (ph === 3 ? A.save - .3 : m.a) + .3));
+    if (ph < 0) {   // the same button twice: one does nothing, one gives. At frame 0 both fingers are down
+      q = (t + .12) % 1.1; h = button(24, 112, 200, 104, 34, 1) + button(244, 112, 200, 104, 34, press(q), q < .7 && q > .02 ? 1 : 0) + finger(124, 206, down(q > .8 ? q - 1.1 : q)) + finger(344, 206, down(q > .8 ? q - 1.1 : q))
+        + '<div class="lb" style="left:24px;top:256px;width:200px;color:#cfcad6">Nothing</div><div class="lb" style="left:244px;top:256px;width:200px;color:var(--acc)">Gives</div>';
+    } else if (ph === 0) { q = clock(m, t); h = button(74, 116, 320, 120, 42, press(q), t > m.s - .3 ? win(t, m.s, m.e + .1, .2) : 0) + finger(234, 226, down(q)); }
+    else if (ph === 1) { q = clock(m, t); var bad = t >= m.r; h = '<div class="lb" style="left:0;top:66px;width:468px;font-size:27px;color:' + (bad ? 'var(--red)' : 'var(--paper)') + '">' + (bad ? 'Wrong code' : 'Enter the code') + '</div>' + code(64, 132, 76, 104, 12, 52, shake(q), bad, t > m.s - .3 ? win(t, m.s, m.e + .05, .15) : 0); }
+    else if (ph === 2) { q = clock(m, t); h = cards(26, 24, 416, 4, t < m.s - .3 ? q : t < m.s ? 9 : q, t < m.s - .3 ? 0 : t < m.s ? P(t, m.s - .3, m.s - .1) : 0); }
+    else { var c = (t - A.save) % 2.7, L = t - A.save < 2.7; h = button(26, 28, 196, 92, 32, press(c - .3)) + finger(124, 110, down(c - .3)) + code(240, 34, 44, 80, 8, 32, shake(c - 1.15), c > 1.15 && c < 2.3, 0) + cards(26, 152, 416, 2, L ? c - 1.7 + (c < 1.7 ? 9 : 0) : c - 1.7 + (c < 1.7 ? 9 : 0), 0) ; }
+    dev.innerHTML = '<div class="sc" style="opacity:' + ent.toFixed(2) + '">' + h + '</div>';
+    // ---- the deck: the three names, then each motion's rule, then the line to keep ----
+    var dIn = out(P(t, A.small - .3, A.small + .05)), m4 = io(P(t, A.save - .35, A.save - .05)), dTop = 560, dH = 138 - 48 * m4 - 48 * (1 - io(P(t, M[0].a - .2, M[0].a + .15))), dk2 = $('deck');
+    dk2.style.top = dTop + 'px'; dk2.style.height = dH + 'px'; dk2.style.opacity = dIn * rise; dk2.style.transform = 'translateY(' + ((1 - dIn) * 30) + 'px)'; $('sp').style.opacity = 0;
+    $('uses').style.opacity = (1 - P(t, M[0].a - .3, M[0].a - .1)).toFixed(2);
+    [0, 1, 2].forEach(function(i){ var s = $('uses').children[i], a = A.small + i * .22, k = out(P(t, a - .05, a + .25)); s.style.opacity = k; s.style.transform = 'translateY(' + (1 - k) * 10 + 'px)'; });
+    $('cd').style.opacity = ph >= 0 && ph < 3 ? win(t, m.a + .15, m.z - .02, .12) : 0;
+    if (ph >= 0 && ph < 3) { var CT = CODES[ph].replace(/<[^>]+>/g, ''); $('cd').innerHTML = typed(CODES[ph], 6 + Math.floor((CT.length - 6) * P(t, m.r, m.s + .3))); }
+    var rk = out(P(t, A.save, A.save + .35)); $('rule').style.opacity = rk.toFixed(2); $('rule').style.transform = 'translateY(' + ((1 - rk) * 14).toFixed(1) + 'px)';
+    var dl2 = $('deckL'); dl2.style.top = (dTop + dH + 14) + 'px';
+    dl2.textContent = 'SEND TO WHOEVER BUILDS YOUR APP'; dl2.style.color = '#f2efe8'; dl2.style.opacity = P(t, A.send - .05, A.send + .3);   // one label under the deck, and only at the end
+    // ---- the readout top right ----
+    var H;
+    if (ph === 3) H = '<b class="y">REAL SPEED</b>'; else if (ph < 0) H = '3 MOTIONS'; else H = t < m.s - .1 ? '<b>REAL SPEED</b>' : '<b class="y">SLOWED 4×</b>';
+    $('lbl').textContent = ph < 0 ? 'SAME BUTTON' : ph === 3 ? 'ALL THREE' : (ph + 1) + ' OF 3';
+    $('hud').innerHTML = H; $('hud').style.opacity = $('lbl').style.opacity = P(t, A.leave + .4, A.leave + .6);   // the side labels wait for the title to go
+    // ---- captions (from line 2), then the send line in the deck label ----
+    var ph0 = null;
+    for (var i = 0; i < PH.length; i++) { if (t >= WORDS[PH[i][0]].s - LEAD - .05 && (i === PH.length - 1 || t < WORDS[PH[i + 1][0]].s - LEAD - .05)) ph0 = PH[i]; }
+    var html = '';
+    if (ph0 && ph0[0] >= HOOK_N && t >= A.leave + .5)
+      ph0.forEach(function(j){ var w = WORDS[j], on = t >= w.s - LEAD, k = out(P(t, w.s - LEAD, w.s - LEAD + .2));
+        var col = /^(gives|springs|shakes|one|save)$/i.test(w.d) ? 'var(--acc)' : 'var(--paper)';
+        html += '<span style="opacity:' + (on ? 1 : 0) + ';transform:translateY(' + (1 - k) * 12 + 'px);color:' + col + '">' + w.d.replace(/</g, '') + '</span>'; });
+    $('cap').innerHTML = html;
+  }
+  window.setVoice = function(v){ if (v && v.words && v.words.length) { WORDS = v.words; anchors(); } };
+  // sound: a finger tap on every press, a soft one as it springs back; a dull knock for the wrong code; paper for each card
+  function buildCues(){
+    var Q = [{ t: A.leave, k: 'swish', d: .4, g: .3 }];
+    for (var a = .98; a < M[0].a - .3; a += 1.1) Q.push({ t: a, k: 'tap', g: .26, p: 2 });
+    var m = M[0]; Q.push({ t: m.r, k: 'tap', g: .32, p: 1 }, { t: m.r + .25, k: 'tap', g: .16, p: 5 }, { t: m.s, k: 'tap', g: .3, p: 0 }, { t: m.s + 1, k: 'swish', take: 'paper_slide1', d: .5, g: .16 });
+    m = M[1]; [0, .14].forEach(function(d){ Q.push({ t: m.r + d, k: 'tap', take: 'lid', g: .28, p: 0 }); }); [.07, .21].forEach(function(d, i){ Q.push({ t: m.s + (d - .07) * SLOW + .1, k: 'tap', take: 'lid', g: .22 - i * .05, p: i }); });
+    m = M[2]; Q.push({ t: m.r + .05, k: 'swish', take: 'paper_slide1', d: .5, g: .22 }); [0, 1, 2, 3].forEach(function(i){ Q.push({ t: m.s + i * .07 * SLOW + .12, k: 'tick', take: i % 2 ? 'key2' : 'key1', g: .16, p: 2 + i }); });
+    for (a = A.save; a < DUR - 1.4; a += 2.7) { Q.push({ t: a + .3, k: 'tap', g: .26, p: 1 }, { t: a + 1.15, k: 'tap', take: 'lid', g: .2, p: 0 }); if (a + 1.75 < DUR - .8) Q.push({ t: a + 1.75, k: 'swish', take: 'paper_slide1', d: .4, g: .18 }); }
+    Q.sort(function(a, b){ return a.t - b.t; });
+    window.CUES = { dur: DUR, cues: Q, mix: { fx_db: -10 }, bed: { bpm: 240 / (DUR / 8), origin: 0, gain: .3, chords: [[45, 57, 64, 67, 71], [41, 57, 60, 64, 69], [43, 55, 62, 67, 71], [40, 55, 59, 64, 67]] } };
+  }
+  window.seek = seek; window.render = seek; window.DURATION = DUR;
+  document.fonts.load("800 72px 'Bricolage Grotesque'").then(function(){ return document.fonts.load("500 22px 'JetBrains Mono'"); }).then(function(){ return document.fonts.load("600 20px Inter"); }).then(function(){ return document.fonts.ready; })
+    .then(function(){ window.ELEMENT_SOUND = true; [].forEach.call(document.body.children, function(c){ if (!/^(SCRIPT|STYLE)$/.test(c.tagName)) c.setAttribute('data-sfx', 'tree'); });
+      anchors(); seek(+(new URLSearchParams(location.search).get('t') || 0)); document.documentElement.dataset.ready = 1; });
+})();
+</script>
+</body>
+</html>

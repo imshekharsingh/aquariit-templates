@@ -5,10 +5,17 @@
 //   YT_WATCH <ch>: watch time and the share still there at 3 s, for every channel whose sign-in Google accepts (all five, 25 Dec) and with YouTube's Analytics API
 //   switched on in Google Cloud (YouTube fills these 2-3 days late); otherwise one line saying which of the two is missing.
 //   Then it hands each channel's list to the app (POST /api/yt/videos), which the Library shows. A channel that could not be read in full is not sent.
+//   --recent H: only the Shorts of the last H hours, views, likes and comments only, straight to the app (the hourly refresh, 26 Dec 2026)
+//   YT_WATCH with numbers and YT_SHARES come from YouTube Analytics, which only the channel's owner may see (YouTube API developer policies III.E.3.b), and this
+//   repository's run logs are public: those lines are printed LOCKED (YT_LOCK ...). Read them: node scripts/yt-numbers.mjs open <saved log> <key.pem>
+//   (the key of scripts/app-copy.mjs, project files app-copy/key.pem): prints the log with those lines in plain words.
 //   env: BASIC_AUTH_USER / BASIC_AUTH_PASS, SITE_BASE, YT_FROM (default 2026-12-23, the first studio Shorts)
 import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { reelTag, isoSeconds } from './yt-guard.mjs';
+const RECENT = process.argv.includes('--recent') ? Math.max(1, Math.min(72, +process.argv[process.argv.indexOf('--recent') + 1] || 48)) : 0;
+import { lock, unlock } from './private-view.mjs';
+import { KEY } from './app-copy.mjs';
 const HOUR = 36e5, FROM = process.env.YT_FROM || '2026-12-23';
 const SITE = (process.env.SITE_BASE || 'https://templates.aquariit.com').replace(/\/$/, ''), API = 'https://www.googleapis.com/youtube/v3', AN = 'https://youtubeanalytics.googleapis.com/v2/reports';
 const json = (f) => JSON.parse(readFileSync(new URL('../' + f, import.meta.url), 'utf8'));
@@ -39,6 +46,10 @@ export function faultOf(v) {
 // the share of viewers still there at 3 s, from YouTube's retention curve (100 points, elapsed share of the video -> share watching)
 export function at3s(rows, seconds) { if (!rows || !rows.length || !seconds) return null; const want = Math.min(1, 3 / seconds); return rows.reduce((a, b) => (Math.abs(b[0] - want) < Math.abs(a[0] - want) ? b : a))[1]; }
 
+// one private line -> what a public log may show, and back
+export const lockLine = (line, pub = KEY) => 'YT_LOCK ' + lock(line, pub).toString('base64');
+export const openLines = (log, pem) => log.replace(/YT_LOCK ([A-Za-z0-9+/=]+)/g, (_, b) => unlock(Buffer.from(b, 'base64'), pem));
+
 async function main() {
   const { BASIC_AUTH_USER: u, BASIC_AUTH_PASS: p } = process.env; if (!u || !p) { console.log('YT not read: no sign-in'); return; }
   const login = await fetch(SITE + '/login', { method: 'POST', redirect: 'manual', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ username: u, password: p }) });
@@ -47,18 +58,23 @@ async function main() {
   const cfg = json('design/auto-post.json'), caps = json('templates/showreels/captions.json'), plan = json('design/trial-plan.json'), marks = new Map(Object.keys(caps).map((k) => [reelTag(k), k]));
   const day = new Map([...(plan.history || []), ...(plan.queue || [])].map((e) => ['trial:' + e.day, e.reel]).concat((plan.reposts || []).map((e) => [`trial:${e.day}-r`, e.reel]))), links = new Map();
   for (const [key, s] of Object.entries((await site('/api/shorts')).posted || {})) { const id = (/(?:shorts\/|v=|youtu\.be\/)([\w-]{11})/.exec((s && s.url) || '') || [])[1]; if (id) links.set(id, day.get(key) || key); }
-  const now = Date.now(), today = new Date(now).toISOString().slice(0, 10), pct = (x) => (x == null ? '?' : Math.round(100 * x) + '%');
+  const now = Date.now(), since = RECENT ? new Date(now - RECENT * HOUR).toISOString().replace(/\.\d+/, '') : FROM, today = new Date(now).toISOString().slice(0, 10), pct = (x) => (x == null ? '?' : Math.round(100 * x) + '%');
   for (const ch of Object.keys(cfg.youtube.channels)) {
     const acc = await site('/api/yt/access?ch=' + ch, { method: 'POST' }); if (!acc.access_token) { console.log(`AUDIT_YT ${ch}: not read (${String(acc.message || acc.error).slice(0, 120)})`); continue; }
     const get = async (url) => { const r = await fetch(url, { headers: { Authorization: 'Bearer ' + acc.access_token } }); return { ok: r.ok, status: r.status, j: await r.json().catch(() => ({})) }; };
     const c = await get(`${API}/channels?part=statistics,contentDetails&mine=true`), me = c.ok && (c.j.items || [])[0]; if (!me) { console.log(`AUDIT_YT ${ch}: not read (YouTube answered ${c.status})`); continue; }
     const ids = []; let page = '', whole = true;
     for (let i = 0; i < 40; i++) { const l = await get(`${API}/playlistItems?part=contentDetails&maxResults=50&playlistId=${me.contentDetails.relatedPlaylists.uploads}${page && '&pageToken=' + page}`), it = l.j.items || []; if (!l.ok && l.status !== 404) whole = false;   // 404 = nothing uploaded yet
-      ids.push(...it.filter((x) => (x.contentDetails.videoPublishedAt || '9') >= FROM).map((x) => x.contentDetails.videoId)); page = l.j.nextPageToken; if (!page || !it.length || (it.at(-1).contentDetails.videoPublishedAt || '9') < FROM) break; }
+      ids.push(...it.filter((x) => (x.contentDetails.videoPublishedAt || '9') >= since).map((x) => x.contentDetails.videoId)); page = l.j.nextPageToken; if (!page || !it.length || (it.at(-1).contentDetails.videoPublishedAt || '9') < since) break; }
     const vids = [];
     for (let i = 0; i < ids.length; i += 50) { const v = await get(`${API}/videos?part=snippet,statistics,status,contentDetails,processingDetails&id=${ids.slice(i, i + 50).join(',')}`); if (!v.ok) whole = false;
       for (const x of v.j.items || []) vids.push({ id: x.id, title: x.snippet.title, tags: x.snippet.tags, born: Date.parse(x.snippet.publishedAt), st: x.statistics || {}, status: x.status, processing: (x.processingDetails || {}).processingStatus,
         region: (x.contentDetails || {}).regionRestriction, ageLimit: ((x.contentDetails || {}).contentRating || {}).ytRating === 'ytAgeRestricted', seconds: isoSeconds(x.contentDetails.duration) }); }
+    if (RECENT) { const l = vids.filter((v) => !/^\s*\[test\]/i.test(v.title) && v.born >= Date.parse(since)), n = (x) => (x == null ? null : +x);
+      if (!whole) { console.log(`YT_SAVE ${ch}: not sent, YouTube did not answer everything`); continue; } if (!l.length) { console.log(`YT_SAVE ${ch}: nothing new in ${RECENT} h`); continue; }
+      const r = await fetch(SITE + '/api/yt/videos', { method: 'POST', headers: { ...H, 'Content-Type': 'application/json' }, body: JSON.stringify({ ch, partial: true, subscribers: me.statistics.hiddenSubscriberCount ? null : n(me.statistics.subscriberCount), from: since,
+        videos: l.map((v) => ({ id: v.id, reel: reelOf(v, marks, links), title: v.title, publishedAt: new Date(v.born).toISOString(), views: n(v.st.viewCount), likes: n(v.st.likeCount), comments: n(v.st.commentCount), seconds: v.seconds, status: v.status.privacyStatus, fault: faultOf(v) })) }) });
+      console.log(`YT_SAVE ${ch}: ${r.ok ? l.length + ' recent Shorts in the app' : 'the app answered ' + r.status}`); continue; }
     const ig = await site(`/api/perf?days=${igDays(now)}&extra=1&account=${encodeURIComponent((cfg.channels[ch] || {}).account || '')}`);
     const rows = vids.filter((v) => !/^\s*\[test\]/i.test(v.title)).map((v) => { const reel = reelOf(v, marks, links), h = (now - v.born) / HOUR, x = reel && igAtAge(reel, v.born, h, ig); return { ...v, reel, h, x, n: v.st.viewCount == null ? null : +v.st.viewCount }; });
     const ours = rows.filter((r) => r.reel), pairs = ours.filter((r) => r.x && r.n != null);
@@ -77,11 +93,14 @@ async function main() {
     if (!(w.j.rows || []).length) console.log(`YT_WATCH ${ch}: allowed, no numbers yet (YouTube fills them 2-3 days late)`);
     for (const [id, eng, views, sec, share, subs] of w.j.rows || []) { const r = rows.find((x) => x.id === id); if (!r) continue; watch.set(id, { watchSeconds: sec, watchPct: share });
       const k = await q({ metrics: 'audienceWatchRatio', dimensions: 'elapsedVideoTimeRatio', filters: 'video==' + id });
-      console.log(`YT_WATCH ${ch} ${r.reel || id}: ${sec} of ${Math.round(r.seconds)} s watched (${Math.round(share)}%) | there at 3 s: ${pct(at3s(k.ok && k.j.rows, r.seconds))} | ${eng} of ${views} views stayed past the first moment | +${subs} subscribers`); }
+      console.log(lockLine(`YT_WATCH ${ch} ${r.reel || id}: ${sec} of ${Math.round(r.seconds)} s watched (${Math.round(share)}%) | there at 3 s: ${pct(at3s(k.ok && k.j.rows, r.seconds))} | ${eng} of ${views} views stayed past the first moment | +${subs} subscribers`)); }
     await send();
     // shares, for the channel marks (review Mon 4 Jan). Its own request, so a refusal never costs the watch numbers, and after they are saved
     const sh = await q({ metrics: 'views,shares', dimensions: 'video', sort: '-views', maxResults: '50' }).catch(() => ({ ok: false, status: 'no answer' })), mine = ((sh.ok && sh.j.rows) || []).filter((x) => ours.some((r) => r.id === x[0]));
-    console.log(mine.length ? `YT_SHARES ${ch}: ${mine.reduce((a, x) => a + x[2], 0)} of ${mine.reduce((a, x) => a + x[1], 0)} counted views, ${mine.length} Shorts` : `YT_SHARES ${ch}: no numbers (${sh.ok ? 'none yet' : sh.status})`);
+    console.log(mine.length ? lockLine(`YT_SHARES ${ch}: ${mine.reduce((a, x) => a + x[2], 0)} of ${mine.reduce((a, x) => a + x[1], 0)} counted views, ${mine.length} Shorts`) : `YT_SHARES ${ch}: no numbers (${sh.ok ? 'none yet' : sh.status})`);
   }
 }
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await main();
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const [cmd, log, pem] = process.argv.slice(2);
+  if (cmd === 'open') process.stdout.write(openLines(readFileSync(log, 'utf8'), readFileSync(pem, 'utf8'))); else await main();
+}

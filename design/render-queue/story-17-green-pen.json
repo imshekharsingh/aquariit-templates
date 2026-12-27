@@ -1,0 +1,19 @@
+{
+  "workflow": "blender.yml",
+  "posts": "2027-01-02T13:00",
+  "since": "2026-12-27T11:45",
+  "inputs": {
+    "scene": "story_pen",
+    "name": "story-17-green-pen",
+    "frames": "720",
+    "samples": "16",
+    "parts": "16",
+    "at_once": "8",
+    "preview": "false"
+  },
+  "finish": {
+    "name": "story-17-green-pen",
+    "captions": "story_pen.captions.json",
+    "sound": "snd_story_pen.py"
+  }
+}

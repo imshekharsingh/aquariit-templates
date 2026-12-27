@@ -132,6 +132,23 @@ Ref 66 (26 Dec 2026, owner upload 15:59 IST: one night and day switch, 11 s; the
 - RS-66-3 weak spot: the whole page fades through grey, and halfway the switch almost disappears -> web dark mode reel: spread the dark from the switch (RS-63), never a plain fade
 - Not taken: a block of unrelated code under the switch, the same press three times with nothing new
 
+Ref 67 (26 Dec 2026, owner upload 17:01 IST: one app screen before and after, 16 s). 370 saves, 187 likes, 59 sends, 14 comments (small numbers; views hidden, age unknown):
+- RS-67-1 one press and the dark spreads out of the switch over the whole page in about 0.7 s, like ink; every word keeps its place and stays readable on both sides of the edge (8.3-9 s, back to light 11.8-12.5 s) -> web "Why does your dark mode snap on?": use exactly this as the fixed state. Own test 26 Dec in Chromium: document.startViewTransition + clip-path circle() from the switch, 0.6 s, works; needs a few lines of script, not one line of CSS; not tried on an iPhone
+- RS-67-2 the first frame already shows both sides, with a handle on the line that bends like water as it is pulled -> the glass card reel's sliding line (RS-64-1) may bend a little; the plain straight line stays first choice
+- RS-67-3 weak spot: "Before" is easier to read than "After" (pale grey on pale grey), so the fix looks like a matter of taste -> our fixed side must be plainly better at a glance
+- Not taken: soft pale panels, the words "Before" and "After" under Instagram's header, small labels
+
+Ref 68 (26 Dec 2026, owner upload 20:20 IST: a brand film for an invented AI company, 8 s). 2,594 likes, 4,028 saves, 1,122 sends, 55 comments; views hidden, age unknown:
+- RS-68-1 the logo never moves: same place, same size, dead centre, while about 15 scenes cut around it (rings, red cloth, code, a phone, an app icon, a drawing with measurements), so fast cuts still feel calm because the eye has one place to rest. Pace about half a second a scene, an estimate: the recording was held and scrubbed -> One Last Thing "One move a year": the chess board stays in exactly the same place in every winter, only the window, the chairs and the hands change; about 1.5-2 s a winter, not half a second
+- RS-68-2 the logo changes only its colour, to stay clear on each background -> same story: the board keeps its light, the room round it changes
+- RS-68-3 possible later: a short re.toggle film of its own pieces with the channel mark still in the middle, a click on each cut; only if the channel is kept on 4 Jan
+- Not taken: the half-second pace (against the calm rule), code and small labels nobody can read, words running under Instagram's header
+
+Ref 69 (27 Dec 2026, owner upload 08:07 IST: a cartoon story about a boy, an old man and a box of umbrellas; 66 s, the recording holds the first 45). 1.7M likes, 112K saves, 62.9K sends, 6,473 comments; views hidden. SET ASIDE by the client the same morning as an idea for a new channel for all ages; nothing is taken from it for the present channels:
+- RS-69-1 why children and adults both follow it: the story needs no words, big faces with one clear feeling each, one bright thing in a dark street, and an unkind act in the first seconds (the boy takes back the dollar he gave) that is only explained later
+- RS-69-2 the last part turns into talk about making videos for children, so the maker seems to sell something; seen in the captions, not confirmed
+- RS-69-3 we cannot make faces like these for free every week; a small character without a human face is within reach
+
 ## R-ref 6 Dec 2026 · ids 31, 32, 34-38 (owner uploads 5-6 Dec; asks refs run 47633251742, 8-frame sheets only, not lab-measured; report design/archive/refs-report-2026-12-06b.md)
 Fit by theme (client rule 6 Dec, we pick the channel): web 31, 34, 36, 37, 38; tech 32; Turns Out 35 (web second). Pattern refs for the 7 Dec reels: web 37 (one component through its states, one headline a beat, dark), tech 32 (chapter rail with a sliding pill, look-alike cards edge to edge at 0 s, compare table that loops back), Turns Out 35 (one beam under the object that tips per beat with a mono readout; on Turns Out the red pencil line is the beam). Refs 34, 36, 38 carry "AI content" or AI-profile labels: motion ideas only. Ref 34 (client): toggle animations as transition elements, a later kit test. Not lab-measured yet: run refs-study on 32, 35, 37 when a number is needed.
 
