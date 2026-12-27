@@ -8,6 +8,10 @@ Format (at most 6 lines):
 
 
 
+## 27 Dec 2026 ~16:30 IST · claude/project-thread-bauu45 · The spare key tells its story on screen
+- Prashant didn't follow the film, so three short lines were added in her parents' voice (story_key.captions.json). Same picture and sound; Blender finish only. The new film needs a fresh approval for Mon 28 Dec 13:00.
+- Lesson: a story told only by objects needs a line at each turn (who, what changed, why). The wrong button gets two lines next; the other films to 8 Jan explain themselves.
+
 ## 27 Dec 2026 ~13:20 IST · claude/tech-night-photos · New Tech film: "Dark photos? You may not need a new phone" (aimed at Sat 2 Jan 14:00)
 - Our first film set at night: a birthday cake lit by its own candles, the phone shows the same cake dark, smeared and clear. The coordinator passed the moving test; four fixes followed (room stays dark, bigger opening line, bigger captions, softer smoke).
 - Row showreel-tech-night-photos is hidden; the coordinator passed stills of the fixes, so the render is released in the queue, behind web and the air purifier. It takes Sat 2 Jan only if the soundbar isn't approved, else Sat 9 Jan. Scene scripts/blender/nit.py (flames, smoke, cake, a phone whose picture changes), sound voiced/nit.json + mix_nit.py, made privately (reel nit, name tech-night-photos).

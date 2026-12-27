@@ -10349,7 +10349,7 @@
   "hidden": false,
   "aiLabel": false,
   "caption": "This key kept getting heavier. Every time she came home, something new hung on it.\n\nA short animated story about a daughter and a spare key.\n\nSend this to someone with a spare key to your place.\n\nFollow for more stories like this one.\nWhose story should we tell next? Tell us in the comments.",
-  "concept": "One Last Thing Nº 5: a house key leaves its hook and comes back with more of her life on it each time, until one wet night she stands at the door with a bag, and the key has a note on it.",
+  "concept": "One Last Thing Nº 5: a house key leaves its hook and comes back with more of her life on it each time, until one wet night she stands at the door with a bag, and the key has a note on it. Three short lines tell it in her parents' voice.",
   "hashtags": [
    "#animatedshort",
    "#shortstory",
@@ -10370,11 +10370,12 @@
   },
   "looked": {
    "ok": true,
-   "line": "New opening: the key leaves sooner, and the first line is on screen from the start",
+   "line": "Three short lines now tell the story on screen, in her parents' voice",
    "by": "coordinator",
-   "at": "2026-12-25T09:19:23Z"
+   "at": "2026-12-27T10:52:21Z"
   },
-  "askNote": "Please play it with sound: it has a soft real piano now, and the studio could only check it on meters."
+  "askNote": "Please play it with sound: it has a soft real piano now, and the studio could only check it on meters.",
+  "changed": "Three short lines on screen now tell the story: she moved out but kept visiting, then stopped coming, until the night she had nowhere else to go. Picture and sound are the same."
  },
  "showreel-story-6-button": {
   "channel": "story",
