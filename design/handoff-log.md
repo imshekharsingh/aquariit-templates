@@ -5717,3 +5717,10 @@ showreel-c3-why-escalator-brushes (Blender finish run 51511564870, 26.0 s, 38,63
 - 27 Dec 19:45 IST (app thread): re.toggle goes to at least five a day from Tue 29 Dec (client, 19:36 IST): Timer 12:00, Bass 14:00, Private 16:00 on Tue 29 Dec; Refresh 18:00 and Weather 20:00 follow. One release a day with the next day's five.
 - 27 Dec 20:50 IST (app thread): re.toggle runs as a queue (client, 20:44 IST): the next approved piece goes up two hours after the last upload, day or night; nothing approved, nothing goes up. design/auto-post.md 'The queue', queue_gap_min in auto-post.json. Snooze and Lock keep their own days (onlyOn, queueFrom).
 - 27 Dec 21:20 IST (app thread): the app shows the re.toggle queue (no time to set, when each piece goes up, 'Goes up once you approve it' when nothing is approved); new search words for Timer, Bass and Private; new Shorts titles for Tuning and Shuffle.
+- 27 Dec 21:21 IST (app thread): re.toggle Refresh (showreel-toggle-20-refresh), 2026-12-29 18:00, for approval.
+- 27 Dec 21:21 IST (app thread): re.toggle Charging (showreel-toggle-25-charging), 2026-12-29 20:00, for approval.
+- 27 Dec 21:21 IST (app thread): re.toggle New year (showreel-toggle-27-newyear), 2026-12-31 about 23:00, for approval.
+- 27 Dec 21:30 IST (app thread): re.toggle Zoom (showreel-toggle-26-zoom), 2026-12-30 12:00, for approval.
+- 27 Dec 21:40 IST (app thread): re.toggle Mark all as read (showreel-toggle-28-read), 2026-12-29 22:00, for approval.
+- 27 Dec 21:40 IST (app thread): re.toggle Like (showreel-toggle-24-like), 2026-12-30 16:00, for approval.
+- 27 Dec 21:40 IST (app thread): re.toggle Typing (showreel-toggle-23-typing), 2026-12-30 18:00, for approval.
