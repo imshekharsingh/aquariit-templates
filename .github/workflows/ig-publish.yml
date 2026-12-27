@@ -58,7 +58,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main
+          ref: claude/ai-label-dry
       - uses: actions/setup-node@v4
         with:
           node-version: 22
