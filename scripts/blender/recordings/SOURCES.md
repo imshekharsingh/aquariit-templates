@@ -47,3 +47,5 @@ All CC0 1.0 (public domain), from Freesound through FSD50K; licence read from it
 - peel_rip: "rip long" by baryy (adhesive tape), https://freesound.org/s/409236/
 - peel_snap: "Rip quickly" by baryy (adhesive tape), https://freesound.org/s/409142/
 - peel_slow: "Duct tape.wav" by Marissrar (tape pulled slowly), https://freesound.org/s/366893/
+- sneaker1, sneaker2, sneaker3: "WoodType_1_Footstep_Sneakers.wav" by monte32, https://freesound.org/s/405114/
+- rope_swing1, rope_swing2: "swishes.wav" (a swung rope) by buzbe20, https://freesound.org/s/389771/
