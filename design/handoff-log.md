@@ -8,6 +8,9 @@ Format (at most 6 lines):
 
 
 
+## 27 Dec 2026 ~21:20 IST · claude/project-thread-rl0kbu · Reference 72 studied
+- A clip of a switch whose handle turns from solid white to clear glass while it is touched. One lesson for re.toggle's "Pairing", which is still not chosen. Notes RS-72 in design/references.md; nothing built.
+
 ## 27 Dec 2026 ~13:20 IST · claude/tech-night-photos · New Tech film: "Dark photos? You may not need a new phone" (aimed at Sat 2 Jan 14:00)
 - 27 Dec 17:35 IST (Turns Out): shoelaces film (Nº 16) finished, passed and shown for approval, Wed 30 Dec 13:00; the drink can moves to Thu 31 Dec, popcorn to Thu 7 Jan. The oil fire film (Nº 17) stays hidden until rendered and checked.
 - Our first film set at night: a birthday cake lit by its own candles, the phone shows the same cake dark, smeared and clear. The coordinator passed the moving test; four fixes followed (room stays dark, bigger opening line, bigger captions, softer smoke).
@@ -5706,3 +5709,27 @@ showreel-c3-why-escalator-brushes (Blender finish run 51511564870, 26.0 s, 38,63
 - 27 Dec 16:16 IST (app thread): re.toggle Shuffle (showreel-toggle-17-shuffle), 2026-12-28 12:00 (Bass, being reworked, to 30 Dec 13:30), for approval.
 - 27 Dec ~16:30 IST (One Last Thing): The spare key has three short lines on screen in her parents' voice (story_key.captions.json; same picture and sound, Blender finish only) and asks for a fresh OK for Mon 28 Dec 13:00. Lesson: a story told only by objects needs a line at each turn (who, what changed, why).
 - 27 Dec ~16:50 IST: references 70 (hand-drawn lightning, steam, cup) and 71 (open loops) studied; notes RS-70, RS-71 in design/references.md.
+- 27 Dec 17:16 IST (app thread): re.toggle Timer (showreel-toggle-18-timer), 2026-12-29 13:30, for approval.
+- 27 Dec 17:40 IST (app thread): the arrow on a "Sent back" row behind the bell was drawn huge (missing class); the UI test now measures it.
+- 27 Dec 17:35 IST (Turns Out): shoelaces film (No 16) finished, passed and shown for approval, Wed 30 Dec 13:00; the drink can moves to Thu 31 Dec, popcorn to Thu 7 Jan. The oil fire film (No 17) stays hidden until rendered and checked.
+- 27 Dec 17:45 IST (app thread): re.toggle Bass rebuilt after the client sent it back (new film, real bass guitar), Wed 30 Dec 13:30, for a fresh OK.
+- 27 Dec 17:42 IST (app thread): re.toggle Private (showreel-toggle-19-private), 2026-12-29 17:00, for approval.
+- 27 Dec 18:10 IST (app thread): Tech router reel (showreel-tech-router-spot) shown for approval, Wed 6 Jan 14:00.
+- 27 Dec 19:45 IST (app thread): re.toggle goes to at least five a day from Tue 29 Dec (client, 19:36 IST): Timer 12:00, Bass 14:00, Private 16:00 on Tue 29 Dec; Refresh 18:00 and Weather 20:00 follow. One release a day with the next day's five.
+- 27 Dec 20:50 IST (app thread): re.toggle runs as a queue (client, 20:44 IST): the next approved piece goes up two hours after the last upload, day or night; nothing approved, nothing goes up. design/auto-post.md 'The queue', queue_gap_min in auto-post.json. Snooze and Lock keep their own days (onlyOn, queueFrom).
+- 27 Dec 21:20 IST (app thread): the app shows the re.toggle queue (no time to set, when each piece goes up, 'Goes up once you approve it' when nothing is approved); new search words for Timer, Bass and Private; new Shorts titles for Tuning and Shuffle.
+- 27 Dec 21:21 IST (app thread): re.toggle Refresh (showreel-toggle-20-refresh), 2026-12-29 18:00, for approval.
+- 27 Dec 21:21 IST (app thread): re.toggle Charging (showreel-toggle-25-charging), 2026-12-29 20:00, for approval.
+- 27 Dec 21:21 IST (app thread): re.toggle New year (showreel-toggle-27-newyear), 2026-12-31 about 23:00, for approval.
+- 27 Dec 21:30 IST (app thread): re.toggle Zoom (showreel-toggle-26-zoom), 2026-12-30 12:00, for approval.
+- 27 Dec 21:40 IST (app thread): re.toggle Mark all as read (showreel-toggle-28-read), 2026-12-29 22:00, for approval.
+- 27 Dec 21:40 IST (app thread): re.toggle Like (showreel-toggle-24-like), 2026-12-30 16:00, for approval.
+- 27 Dec 21:40 IST (app thread): re.toggle Typing (showreel-toggle-23-typing), 2026-12-30 18:00, for approval.
+- 27 Dec 21:56 IST (app thread): re.toggle Sunny soon (showreel-toggle-21-weather), 2026-12-30 14:00, for approval.
+- 27 Dec 22:01 IST (app thread): re.toggle Syncing (showreel-toggle-30-cradle), 2026-12-30 15:00, for approval.
+- 27 Dec 22:01 IST (app thread): re.toggle Pairing (showreel-toggle-31-pairing), 2026-12-30 13:00, for approval.
+- 27 Dec 22:26 IST (app thread): re.toggle Private (showreel-toggle-19-private), 2026-12-29 17:00, for approval.
+- 27 Dec 22:26 IST (app thread): re.toggle Downloading (showreel-toggle-29-marble), 2026-12-30 19:00, for approval.
+- 27 Dec 22:26 IST (app thread): re.toggle Loading (showreel-toggle-22-loading), 2026-12-30 20:00, for approval.
+- 27 Dec 22:34 IST (app thread): re.toggle Delivered (showreel-toggle-32-domino), 2026-12-30 21:00, for approval.
+- 27 Dec 23:06 IST (app thread): re.toggle Private is parked and hidden (client: the curtain doesn't look good). Files stay.
