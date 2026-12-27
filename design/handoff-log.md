@@ -5712,7 +5712,7 @@ showreel-c3-why-escalator-brushes (Blender finish run 51511564870, 26.0 s, 38,63
 - 27 Dec 17:40 IST (app thread): the arrow on a "Sent back" row behind the bell was drawn huge (missing class); the UI test now measures it.
 - 27 Dec 17:35 IST (Turns Out): shoelaces film (No 16) finished, passed and shown for approval, Wed 30 Dec 13:00; the drink can moves to Thu 31 Dec, popcorn to Thu 7 Jan. The oil fire film (No 17) stays hidden until rendered and checked.
 - 27 Dec 17:45 IST (app thread): re.toggle Bass rebuilt after the client sent it back (new film, real bass guitar), Wed 30 Dec 13:30, for a fresh OK.
-- 27 Dec 17:42 IST (app thread): re.toggle Private (showreel-toggle-19-private), 2027-01-02 13:30, for approval.
+- 27 Dec 17:42 IST (app thread): re.toggle Private (showreel-toggle-19-private), 2026-12-29 17:00, for approval.
 - 27 Dec 18:10 IST (app thread): Tech router reel (showreel-tech-router-spot) shown for approval, Wed 6 Jan 14:00.
 - 27 Dec 19:45 IST (app thread): re.toggle goes to at least five a day from Tue 29 Dec (client, 19:36 IST): Timer 12:00, Bass 14:00, Private 16:00 on Tue 29 Dec; Refresh 18:00 and Weather 20:00 follow. One release a day with the next day's five.
 - 27 Dec 20:50 IST (app thread): re.toggle runs as a queue (client, 20:44 IST): the next approved piece goes up two hours after the last upload, day or night; nothing approved, nothing goes up. design/auto-post.md 'The queue', queue_gap_min in auto-post.json. Snooze and Lock keep their own days (onlyOn, queueFrom).
@@ -5724,3 +5724,11 @@ showreel-c3-why-escalator-brushes (Blender finish run 51511564870, 26.0 s, 38,63
 - 27 Dec 21:40 IST (app thread): re.toggle Mark all as read (showreel-toggle-28-read), 2026-12-29 22:00, for approval.
 - 27 Dec 21:40 IST (app thread): re.toggle Like (showreel-toggle-24-like), 2026-12-30 16:00, for approval.
 - 27 Dec 21:40 IST (app thread): re.toggle Typing (showreel-toggle-23-typing), 2026-12-30 18:00, for approval.
+- 27 Dec 21:56 IST (app thread): re.toggle Sunny soon (showreel-toggle-21-weather), 2026-12-30 14:00, for approval.
+- 27 Dec 22:01 IST (app thread): re.toggle Syncing (showreel-toggle-30-cradle), 2026-12-30 15:00, for approval.
+- 27 Dec 22:01 IST (app thread): re.toggle Pairing (showreel-toggle-31-pairing), 2026-12-30 13:00, for approval.
+- 27 Dec 22:26 IST (app thread): re.toggle Private (showreel-toggle-19-private), 2026-12-29 17:00, for approval.
+- 27 Dec 22:26 IST (app thread): re.toggle Downloading (showreel-toggle-29-marble), 2026-12-30 19:00, for approval.
+- 27 Dec 22:26 IST (app thread): re.toggle Loading (showreel-toggle-22-loading), 2026-12-30 20:00, for approval.
+- 27 Dec 22:34 IST (app thread): re.toggle Delivered (showreel-toggle-32-domino), 2026-12-30 21:00, for approval.
+- 27 Dec 23:06 IST (app thread): re.toggle Private is parked and hidden (client: the curtain doesn't look good). Files stay.
