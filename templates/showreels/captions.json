@@ -13402,15 +13402,15 @@
  "showreel-toggle-19-private": {
   "channel": "toggle",
   "title": "Private",
-  "note": "27 Dec 2026: made by thread 'Run re.toggle (ongoing)'. Film made by toggle-film.yml. Uploads only on the client's approval in the app.",
+  "note": "27 Dec 2026: parked. The client didn't like the curtain (27 Dec 23:03 IST), also in the reworked film. Files kept; not for approval.",
   "postOn": "2026-12-29",
-  "postAt": "16:00",
-  "hidden": false,
+  "postAt": "17:00",
+  "hidden": true,
   "aiLabel": false,
   "igAiLabel": true,
-  "caption": "Some mornings are just for you.\n\nA satin curtain opens and closes with one switch. A satisfying 3D animation with real recorded sounds.\n\nWould you leave it open or closed?\n\nSound on. Follow for more everyday controls, made beautiful.",
-  "concept": "re.toggle No 19: A white switch slides and a yellow satin curtain glides across a bright morning by the sea. The sun keeps glowing through the cloth and the sea goes quiet. The switch slides back and the morning returns.",
-  "about": "A white switch slides and a yellow satin curtain glides across a bright morning by the sea. The sun keeps glowing through the cloth and the sea goes quiet. The switch slides back and the morning returns.",
+  "caption": "Close the curtain. The rest can wait.\n\nA satin curtain opens and closes with one switch. A satisfying 3D animation with real recorded sounds.\n\nWould you leave it open or closed?\n\nSound on. Follow for more everyday controls, made beautiful.",
+  "concept": "re.toggle No 19: A white switch slides and a yellow satin curtain glides across a plain blue wall. The soft light behind it glows through the cloth. The switch slides back and the curtain draws open again.",
+  "about": "A white switch slides and a yellow satin curtain glides across a plain blue wall. The soft light behind it glows through the cloth. The switch slides back and the curtain draws open again.",
   "hashtags": [
    "#curtain",
    "#satisfying",
@@ -13419,17 +13419,17 @@
    "#motiondesign"
   ],
   "keywords": [
-   "curtain opening",
    "satisfying curtain",
+   "curtain opening",
+   "curtain sound",
    "toggle switch animation",
    "satisfying 3d animation",
-   "satin cloth simulation",
-   "sea sounds"
+   "satin cloth simulation"
   ],
   "style": {
    "lengthS": 8.0,
    "hero": "large white switch in front of a yellow satin curtain",
-   "look": "butter yellow satin over a soft blue morning"
+   "look": "butter yellow satin on one plain blue wall"
   },
   "sources": [],
   "cover": {
@@ -13437,11 +13437,11 @@
   },
   "looked": {
    "ok": true,
-   "line": "A white switch slides and a yellow satin curtain glides across a bright morning by the sea. The sun keeps glowing through the cloth and the sea goes quiet",
-   "by": "the coordinator, 27 Dec (picture)",
-   "at": "2026-12-27T12:12:32Z"
+   "line": "private, passed by the coordinator",
+   "by": "the coordinator, 27 Dec (film)",
+   "at": "2026-12-27T16:56:27Z"
   },
-  "askNote": "Play it with sound. The studio can only measure sound, not hear it.",
+  "askNote": "Reworked from your note: the garden view is gone. Only the curtain, the switch and a plain blue wall.",
   "slotNote": "27 Dec 2026: re.toggle runs at least five pieces a day from Tue 29 Dec, every two hours (client, 27 Dec 19:36 IST). The studio uploads it, so no push reminder.",
   "noReminder": true
  },
@@ -13764,6 +13764,282 @@
    "line": "Typing, passed by the coordinator",
    "by": "the coordinator, 27 Dec (film)",
    "at": "2026-12-27T16:10:44Z"
+  },
+  "askNote": "Play it with sound. The studio can only measure sound, not hear it.",
+  "slotNote": "27 Dec 2026: re.toggle runs at least five pieces a day from Tue 29 Dec, every two hours (client, 27 Dec 19:36 IST). The studio uploads it, so no push reminder.",
+  "noReminder": true
+ },
+ "showreel-toggle-21-weather": {
+  "channel": "toggle",
+  "title": "Sunny soon",
+  "note": "27 Dec 2026: made by thread 'Run re.toggle (ongoing)'. Film made by toggle-film.yml. Uploads only on the client's approval in the app.",
+  "postOn": "2026-12-30",
+  "postAt": "14:00",
+  "hidden": false,
+  "aiLabel": false,
+  "igAiLabel": true,
+  "caption": "Give it a minute, the sun is on its way.\n\nA cloud slides off the sun in a little weather app, with real wind and birdsong.\n\nWhat's the weather where you are?\n\nSound on. Follow for more everyday screens, made beautiful.",
+  "concept": "re.toggle No 21: A soft cloud drifts off the sun behind a pane of glass. The sky warms, the degrees climb from 18 to 24 and the birds start; then the next cloud comes along.",
+  "about": "A soft cloud drifts off the sun behind a pane of glass. The sky warms, the degrees climb from 18 to 24 and the birds start; then the next cloud comes along.",
+  "hashtags": [
+   "#weather",
+   "#satisfying",
+   "#3danimation",
+   "#uidesign",
+   "#motiondesign"
+  ],
+  "keywords": [
+   "satisfying 3d animation",
+   "weather app animation",
+   "sun and clouds animation",
+   "weather widget design",
+   "birdsong",
+   "ui design"
+  ],
+  "style": {
+   "lengthS": 11.0,
+   "hero": "a small soft cloud and the sun in a pane of glass",
+   "look": "blue glass that warms to peach"
+  },
+  "sources": [],
+  "cover": {
+   "image": "scripts/cover/art/showreel-toggle-21-weather.jpg"
+  },
+  "looked": {
+   "ok": true,
+   "line": "Weather, passed by the coordinator",
+   "by": "the coordinator, 27 Dec (film)",
+   "at": "2026-12-27T16:26:03Z"
+  },
+  "askNote": "Play it with sound. The studio can only measure sound, not hear it.",
+  "slotNote": "27 Dec 2026: re.toggle runs at least five pieces a day from Tue 29 Dec, every two hours (client, 27 Dec 19:36 IST). The studio uploads it, so no push reminder.",
+  "noReminder": true
+ },
+ "showreel-toggle-30-cradle": {
+  "channel": "toggle",
+  "title": "Syncing",
+  "note": "27 Dec 2026: made by thread 'Run re.toggle (ongoing)'. Film made by toggle-film.yml. Uploads only on the client's approval in the app.",
+  "postOn": "2026-12-30",
+  "postAt": "15:00",
+  "hidden": false,
+  "aiLabel": false,
+  "igAiLabel": false,
+  "caption": "Back and forth, until everything matches.\n\nA Newton's cradle where the colour jumps with every knock. Every sound is a real recording.\n\nWhich two things in your life need to sync?\n\nSound on. Follow for more everyday screens, made beautiful.",
+  "concept": "re.toggle No 30: Four white china balls hang in a row. An orange one swings in, its colour runs through the row, and the last ball swings out in orange. Then it all comes back.",
+  "about": "Four white china balls hang in a row. An orange one swings in, its colour runs through the row, and the last ball swings out in orange. Then it all comes back.",
+  "hashtags": [
+   "#newtonscradle",
+   "#satisfying",
+   "#3danimation",
+   "#uidesign",
+   "#motiondesign"
+  ],
+  "keywords": [
+   "newton's cradle",
+   "satisfying 3d animation",
+   "satisfying loop",
+   "sync animation",
+   "asmr clicking sound",
+   "ui design"
+  ],
+  "style": {
+   "lengthS": 8.8,
+   "hero": "four hanging china balls, one of them orange",
+   "look": "deep violet, white and orange"
+  },
+  "sources": [],
+  "cover": {
+   "image": "scripts/cover/art/showreel-toggle-30-cradle.jpg"
+  },
+  "looked": {
+   "ok": true,
+   "line": "Syncing, passed by the coordinator",
+   "by": "the coordinator, 27 Dec (film)",
+   "at": "2026-12-27T16:31:23Z"
+  },
+  "askNote": "Play it with sound. The studio can only measure sound, not hear it.",
+  "slotNote": "27 Dec 2026: re.toggle runs at least five pieces a day from Tue 29 Dec, every two hours (client, 27 Dec 19:36 IST). The studio uploads it, so no push reminder.",
+  "noReminder": true
+ },
+ "showreel-toggle-31-pairing": {
+  "channel": "toggle",
+  "title": "Pairing",
+  "note": "27 Dec 2026: made by thread 'Run re.toggle (ongoing)'. Film made by toggle-film.yml. Uploads only on the client's approval in the app.",
+  "postOn": "2026-12-30",
+  "postAt": "13:00",
+  "hidden": false,
+  "aiLabel": false,
+  "igAiLabel": false,
+  "caption": "Some things only come clear when you're close.\n\nTwo milky drops of liquid touch and turn clear, with real recorded sounds.\n\nWho would you pair with right now?\n\nSound on. Follow for more everyday screens, made beautiful.",
+  "concept": "re.toggle No 31: Two milk-white drops drift together and melt into one. They turn clear from the join outwards, show a phone and headphones underneath, and warm orange light fills the scene. Then they part and turn milky again.",
+  "about": "Two milk-white drops drift together and melt into one. They turn clear from the join outwards, show a phone and headphones underneath, and warm orange light fills the scene. Then they part and turn milky again.",
+  "hashtags": [
+   "#liquid",
+   "#satisfying",
+   "#3danimation",
+   "#uidesign",
+   "#motiondesign"
+  ],
+  "keywords": [
+   "satisfying liquid",
+   "liquid animation",
+   "satisfying 3d animation",
+   "bluetooth pairing",
+   "water drops merging",
+   "ui design"
+  ],
+  "style": {
+   "lengthS": 8.0,
+   "hero": "two soft milky drops on a lilac surface",
+   "look": "lilac that warms to coral, orange liquid"
+  },
+  "sources": [],
+  "cover": {
+   "image": "scripts/cover/art/showreel-toggle-31-pairing.jpg"
+  },
+  "looked": {
+   "ok": true,
+   "line": "Pairing, passed by the coordinator",
+   "by": "the coordinator, 27 Dec (film)",
+   "at": "2026-12-27T16:31:30Z"
+  },
+  "askNote": "Play it with sound. The studio can only measure sound, not hear it.",
+  "slotNote": "27 Dec 2026: re.toggle runs at least five pieces a day from Tue 29 Dec, every two hours (client, 27 Dec 19:36 IST). The studio uploads it, so no push reminder.",
+  "noReminder": true
+ },
+ "showreel-toggle-29-marble": {
+  "channel": "toggle",
+  "title": "Downloading",
+  "note": "27 Dec 2026: made by thread 'Run re.toggle (ongoing)'. Film made by toggle-film.yml. Uploads only on the client's approval in the app.",
+  "postOn": "2026-12-30",
+  "postAt": "19:00",
+  "hidden": false,
+  "aiLabel": false,
+  "igAiLabel": false,
+  "caption": "Let it roll. It'll get there.\n\nA little marble run that paints its own way down. Every sound is a real recording.\n\nWhat are you waiting for right now?\n\nSound on. Follow for more everyday screens, made beautiful.",
+  "concept": "re.toggle No 29: A white china ball rolls down one long groove and paints it orange as it goes. The full colour rests for a moment, slides away, and the next ball comes in.",
+  "about": "A white china ball rolls down one long groove and paints it orange as it goes. The full colour rests for a moment, slides away, and the next ball comes in.",
+  "hashtags": [
+   "#marblerun",
+   "#satisfying",
+   "#3danimation",
+   "#uidesign",
+   "#motiondesign"
+  ],
+  "keywords": [
+   "marble run",
+   "satisfying marble run",
+   "satisfying 3d animation",
+   "download animation",
+   "ball rolling sound",
+   "ui design"
+  ],
+  "style": {
+   "lengthS": 9.0,
+   "hero": "a white china ball in a deep groove",
+   "look": "sky blue wall, orange paint"
+  },
+  "sources": [],
+  "cover": {
+   "image": "scripts/cover/art/showreel-toggle-29-marble.jpg"
+  },
+  "looked": {
+   "ok": true,
+   "line": "marble, passed by the coordinator",
+   "by": "the coordinator, 27 Dec (film)",
+   "at": "2026-12-27T16:56:35Z"
+  },
+  "askNote": "Play it with sound. The studio can only measure sound, not hear it.",
+  "slotNote": "27 Dec 2026: re.toggle runs at least five pieces a day from Tue 29 Dec, every two hours (client, 27 Dec 19:36 IST). The studio uploads it, so no push reminder.",
+  "noReminder": true
+ },
+ "showreel-toggle-22-loading": {
+  "channel": "toggle",
+  "title": "Loading",
+  "note": "27 Dec 2026: made by thread 'Run re.toggle (ongoing)'. Film made by toggle-film.yml. Uploads only on the client's approval in the app.",
+  "postOn": "2026-12-30",
+  "postAt": "20:00",
+  "hidden": false,
+  "aiLabel": false,
+  "igAiLabel": true,
+  "caption": "Almost there. Stay for the last bit.\n\nA loading circle drawn in thick blue paint. A satisfying 3D animation with real recorded sounds.\n\nDid you wait for the 100%?\n\nSound on. Follow for more everyday screens, made beautiful.",
+  "concept": "re.toggle No 22: A bead of thick blue paint runs round a groove until its two ends meet and melt into one ring. It rests, then its tail runs after its head.",
+  "about": "A bead of thick blue paint runs round a groove until its two ends meet and melt into one ring. It rests, then its tail runs after its head.",
+  "hashtags": [
+   "#loading",
+   "#satisfying",
+   "#3danimation",
+   "#uidesign",
+   "#motiondesign"
+  ],
+  "keywords": [
+   "loading animation",
+   "satisfying paint",
+   "loading circle",
+   "satisfying 3d animation",
+   "satisfying loop",
+   "ui design"
+  ],
+  "style": {
+   "lengthS": 9.0,
+   "hero": "a ring of thick blue paint in a groove",
+   "look": "cobalt blue on yellow"
+  },
+  "sources": [],
+  "cover": {
+   "image": "scripts/cover/art/showreel-toggle-22-loading.jpg"
+  },
+  "looked": {
+   "ok": true,
+   "line": "loading, passed by the coordinator",
+   "by": "the coordinator, 27 Dec (film)",
+   "at": "2026-12-27T16:56:43Z"
+  },
+  "askNote": "Play it with sound. The studio can only measure sound, not hear it.",
+  "slotNote": "27 Dec 2026: re.toggle runs at least five pieces a day from Tue 29 Dec, every two hours (client, 27 Dec 19:36 IST). The studio uploads it, so no push reminder.",
+  "noReminder": true
+ },
+ "showreel-toggle-32-domino": {
+  "channel": "toggle",
+  "title": "Delivered",
+  "note": "27 Dec 2026: made by thread 'Run re.toggle (ongoing)'. Film made by toggle-film.yml. Uploads only on the client's approval in the app.",
+  "postOn": "2026-12-30",
+  "postAt": "21:00",
+  "hidden": false,
+  "aiLabel": false,
+  "igAiLabel": false,
+  "caption": "One small push, all the way to you.\n\nFalling dominoes that turn into a message. Every sound is a real recording.\n\nWhat are you waiting to hear back about?\n\nSound on. Follow for more everyday screens, made beautiful.",
+  "concept": "re.toggle No 32: Seventeen ivory dominoes stand in a wide S. The first one leans, and the row falls towards you, each tile landing blue side up. The last, larger one lands with a white tick. Then they all stand up again, last to first.",
+  "about": "Seventeen ivory dominoes stand in a wide S. The first one leans, and the row falls towards you, each tile landing blue side up. The last, larger one lands with a white tick. Then they all stand up again, last to first.",
+  "hashtags": [
+   "#dominoes",
+   "#satisfying",
+   "#3danimation",
+   "#uidesign",
+   "#motiondesign"
+  ],
+  "keywords": [
+   "domino effect",
+   "falling dominoes",
+   "satisfying dominoes",
+   "satisfying 3d animation",
+   "message delivered",
+   "ui design"
+  ],
+  "style": {
+   "lengthS": 8.2,
+   "hero": "a wide S of ivory dominoes with blue backs",
+   "look": "ivory and cobalt blue on coral"
+  },
+  "sources": [],
+  "cover": {
+   "image": "scripts/cover/art/showreel-toggle-32-domino.jpg"
+  },
+  "looked": {
+   "ok": true,
+   "line": "Delivered, passed by the coordinator",
+   "by": "the coordinator, 27 Dec (film)",
+   "at": "2026-12-27T17:04:40Z"
   },
   "askNote": "Play it with sound. The studio can only measure sound, not hear it.",
   "slotNote": "27 Dec 2026: re.toggle runs at least five pieces a day from Tue 29 Dec, every two hours (client, 27 Dec 19:36 IST). The studio uploads it, so no push reminder.",

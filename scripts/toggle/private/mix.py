@@ -34,9 +34,8 @@ for t0,n,a,b in((.10,2.95,.95,2.95),(4.45,3.15,5.75,7.45)):
 # the switch: a small click as it lets go and as it lands
 k=flt(load('340520'),320,7000);k=k[:int(.16*SR)]/abs(k).max();k[-int(.05*SR):]*=np.linspace(1,0,int(.05*SR))[:,None];j=int(np.argmax(abs(k).max(1)))/SR
 for t0,g in((.22,-19),(2.22,-12),(4.60,-18),(6.76,-12.5)):add('switch',k*db(g),t0-j)
-# the sea through the open window; the closed curtain takes the brightness off it
-s=load('425072');s=flt(s,130,9000)[int(5.0*SR):];s=even(s[:int(9.3*SR)],1.2,.75);X=int(1.2*SR);b=s[:N].copy();u=np.linspace(0,1,X)[:,None];b[:X]=b[:X]*np.sqrt(u)+s[N:N+X]*np.sqrt(1-u);b=b/rms(b)
-lo=sosfiltfilt(butter(2,520,'lp',fs=SR,output='sos'),np.concatenate([b,b,b]),axis=0)[N:2*N];c=shut(t)[:,None];lay['sea']=(b*(1-c)+lo*c*.55)*db(-25)
+# nothing but a quiet room behind the cloth
+r=flt(load('207129')[8*SR:],150,900);X=int(.6*SR);r=reach(r,T+.7);b=r[:N].copy();u=np.linspace(0,1,X)[:,None];b[:X]=b[:X]*np.sqrt(u)+r[N:N+X]*np.sqrt(1-u);lay['room']=b/rms(b)*db(-52)
 m=sum(lay.values());G=10**(float(open('gain').read())/20)
 e=maximum_filter1d(abs(m*G).max(1),int(.060*SR),mode='wrap');q=uniform_filter1d(np.minimum(1,.70/np.maximum(e,1e-9)),int(.060*SR),mode='wrap');m=np.clip(m*G*q[:,None],-.76,.76)
 assert np.isfinite(m).all();print('limiter',round(20*np.log10(q.min()),1),'seam',abs(m[0]-m[-1]).max());wavfile.write('mix.wav',SR,(m*32767).astype('int16'))
