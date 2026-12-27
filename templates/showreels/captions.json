@@ -12415,6 +12415,55 @@
   },
   "askNote": "New reel. Please play it with sound. The studio checked the picture and the cover, but nobody has listened to the sound."
  },
+ "showreel-tech-air-purifier": {
+  "channel": "tech",
+  "engine": "blender",
+  "title": "Is your air purifier big enough?",
+  "note": "27 Dec 2026, thread 'Rethink the Tech channel': made in Blender. Uploads only on the client's approval in the app.",
+  "postOn": "2026-12-31",
+  "postAt": "14:00",
+  "hidden": true,
+  "status": "finishing",
+  "aiLabel": false,
+  "caption": "What size air purifier do you need? Match it to your room. 🛋️\n\nLook on the box for CADR, the clean air delivery rate. It tells you how much clean air the machine makes.\n\nThe quick sum: take about two thirds of your floor area in square feet.\n1. 100 sq ft (about 9 m²): CADR 65 cfm\n2. 200 sq ft (about 19 m²): CADR 130 cfm\n3. 300 sq ft (about 28 m²): CADR 195 cfm\n\ncfm means cubic feet a minute. This holds for a normal ceiling of about 8 feet (2.4 m). Higher ceiling? Go bigger.\n\nGood to know:\nCADR is about particles in the air, such as dust and smoke. Smells and gases need a different filter, such as activated carbon.\nDust that has already landed stays where it is until you wipe it.\nA higher fan speed and more hours clean more air.\n\nThe room in the video is a model: one hour is shown in a few seconds, and there is more dust in the air than you would normally see.\n\nNot sponsored. Sources: US Environmental Protection Agency, read 27 Dec 2026.\n\nSend this to someone who sneezes at home.\n\nFollow for more straight gadget answers.\nHow big is the room yours has to clean? 👇",
+  "about": "How to match an air purifier to a room with the CADR number on the box, and what to do with one that is too small.",
+  "keywords": [
+   "what size air purifier do i need",
+   "air purifier for large room",
+   "what is cadr",
+   "cadr room size",
+   "air purifier for dust",
+   "best place for air purifier"
+  ],
+  "hashtags": [
+   "#airpurifier",
+   "#cleanair",
+   "#allergies",
+   "#homegadgets",
+   "#buyingguide"
+  ],
+  "sources": [
+   {
+    "title": "epa.gov: Guide to Air Cleaners in the Home",
+    "url": "https://www.epa.gov/indoor-air-quality-iaq/guide-air-cleaners-home"
+   },
+   {
+    "title": "epa.gov: Will air cleaners reduce health risks?",
+    "url": "https://epa.gov/indoor-air-quality-iaq/will-air-cleaners-reduce-health-risks"
+   }
+  ],
+  "cover": {
+   "image": "scripts/cover/art/showreel-tech-air-purifier.jpg"
+  },
+  "style": {
+   "hookType": "question",
+   "look": "dark",
+   "hero": "an air purifier",
+   "payoff": "check"
+  },
+  "format": "quickmyth",
+  "device": "home"
+ },
  "showreel-tech-laptop-lid": {
   "channel": "tech",
   "engine": "blender",

@@ -8,6 +8,10 @@ Format (at most 6 lines):
 
 
 
+## 27 Dec 2026 ~12:15 IST · claude/tech-air-purifier · New Tech film: is your air purifier big enough for the room? (aimed at Thu 31 Dec 14:00)
+- Client, 27 Dec: improvements in the look every day, more real and alive. New here: a real sunbeam in dusty air (one box of haze per room, `haze()` and `Motes` in scripts/blender/pur.py) that clears while a wall clock runs an hour. The coordinator passed the small moving test.
+- Row showreel-tech-air-purifier is hidden; the 4K TV keeps the slot until the new film is approved, then moves to Fri 8 Jan. Sound: voiced/pur.json + mix_pur.py, made privately by Blender sound (reel pur, name tech-air-purifier) before the finish step.
+
 ## 26 Dec 2026 ~14:20 IST · claude/project-thread-yzztvf · References 64, 65 and 66 studied
 - Taken: one line sliding over the same screen, fault on one side and fix on the other, for the glass card web reel (Sat 9 or Sun 10 Jan, not chosen by the client yet). Ref 65 (salmon farm screen) repeats the air purifier lesson. Ref 66 (night and day switch): a sign that breaks into dots and gathers as the next one, for the planned re.toggle piece "Tuning". Notes RS-64 to RS-66 in design/references.md.
 
