@@ -1,6 +1,5 @@
 [
-  {"from": 0.0, "to": 1.13, "lines": ["Why does the", "menu {o:close}"], "y": 1412},
-  {"from": 1.13, "to": 2.3, "lines": ["before you", "get there?"], "y": 1412},
+  {"from": 0.0, "to": 2.3, "lines": ["Why does the menu {o:close}", "before you get there?"], "y": 1414, "size": 74},
   {"from": 2.66, "to": 4.6, "lines": ["There's a {o:tiny gap}", "under the button."], "y": 1412},
   {"from": 4.98, "to": 6.25, "lines": ["The mouse", "{o:falls in,}"], "y": 1412},
   {"from": 6.25, "to": 7.8, "lines": ["and the menu", "thinks {o:you left.}"], "y": 1412},

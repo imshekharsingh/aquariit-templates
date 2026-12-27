@@ -11,6 +11,7 @@ import { readFileSync } from 'node:fs';
 import { norm, SLOT_CHANNEL, CHANNEL_ACCOUNT } from './reel-match.mjs';
 import { AUTO_CHANNELS, approvalProblems, loadCfg, loadCaps } from './auto-post-gate.mjs';
 import { isRepost } from '../src/post-once.js';
+import { wantsLabel, labelOn } from './ai-label.mjs';
 
 const args = process.argv.slice(2), opt = (n, d) => { const i = args.indexOf(n); return i > -1 ? args[i + 1] : d; };
 const REEL = String(opt('--reel', process.env.REEL || '')).trim(), CH = String(opt('--channel', process.env.CHANNEL || '')).trim();
@@ -209,10 +210,14 @@ const links = await sr.json();
 const params = { media_type: 'REELS', video_url: links.video, caption, share_to_feed: 'true' };
 if (TRIAL) { delete params.share_to_feed; params.trial_params = JSON.stringify({ graduation_strategy: TRIAL }); console.log(`Trial reel, graduation ${TRIAL}`); }
 if (links.cover) params.cover_url = links.cover;
-if (m.aiLabel === true) params.is_ai_generated = 'true';   // the AI info label (Meta changelog, 22 Jun 2026: is_ai_generated on POST /{ig-user}/media); set per reel as "aiLabel" in captions.json
+// Instagram's AI info label (Meta changelog, 22 Jun 2026: is_ai_generated on POST /{ig-user}/media), decided per reel in scripts/ai-label.mjs. It can only be set here:
+// Instagram's API can't change it on a post that is already up.
+const wants = wantsLabel(CH, m), LABEL = wants && (DRY || m.aiLabel === true || labelOn(loadCfg()));
+if (LABEL) params.is_ai_generated = 'true';
+console.log(`AI LABEL: ${LABEL ? 'sent' : wants ? 'this reel needs it, but the switch is off (design/auto-post.json "instagram_ai_label")' : 'not needed for this reel'}`);
 const made = await ig('/me/media', { method: 'POST', params });
 if (!made.ok && TRIAL) await fail(`Instagram would not make a trial reel on ${ACCOUNT}, so nothing was posted (${plain(made.error)}) It may not be eligible yet (Instagram's follower minimum).`);
-if (!made.ok) await fail(m.aiLabel === true ? 'Instagram would not take the AI label, so nothing was posted. Post it by hand and turn on AI info in Instagram for this reel.' : plain(made.error));
+if (!made.ok) { if (LABEL) console.error('Instagram, with the AI label: ' + plain(made.error)); await fail(LABEL && /is_ai_generated/i.test(made.error.message || '') ? 'Instagram would not take the AI label, so nothing was posted. Post it by hand and turn on AI info in Instagram for this reel.' : plain(made.error)); }
 const cid = made.json.id;
 
 // 6. wait until Instagram has processed the video
@@ -246,7 +251,7 @@ async function hisTime(ask) {
 }
 if (AUTO) await hisTime(DRY ? { dry: true, until: Date.now() + +(process.env.DRY_WAIT_MS || 60e3) } : { auto: { sig: SIG } });
 
-if (DRY) { console.log(`DRY RUN OK: ${ACCOUNT} took the video and Instagram processed it (container ${cid}, ${Math.round((Date.now() - t0) / 1000)} s); caption ${caption.length} chars; cover ${links.cover ? 'yes' : 'no (Instagram picks a frame)'}. NOTHING WAS PUBLISHED (the container expires unused in 24 h).`); process.exit(0); }
+if (DRY) { console.log(`DRY RUN OK: ${ACCOUNT} took the video and Instagram processed it (container ${cid}, ${Math.round((Date.now() - t0) / 1000)} s); caption ${caption.length} chars; cover ${links.cover ? 'yes' : 'no (Instagram picks a frame)'}. AI label ${LABEL ? 'taken' : 'not sent'}. NOTHING WAS PUBLISHED (the container expires unused in 24 h).`); process.exit(0); }
 
 // 7. publish (once): the account again, then the app's row for this reel, then Instagram
 await lookFirst();
@@ -279,6 +284,7 @@ if (!mediaId) {
   }
 }
 await once('posted', { id: mine.id, media_id: String(mediaId) });   // from here nothing can post it a second time
+if (LABEL) { const a = await ig('/' + mediaId, { params: { fields: 'is_ai_generated' } }); console.log('AI LABEL on the post: ' + (a.ok ? a.json.is_ai_generated : 'not readable (' + plain(a.error) + ')')); }
 // 8. confirm it is live (23 Dec 2026, studio auto-post): the post must show on the account itself before the app is told "Posted"
 let live = null, pl = null;
 for (let i = 0; i < 6 && !live; i++) {

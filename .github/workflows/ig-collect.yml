@@ -29,9 +29,9 @@ on:
         type: boolean
         default: false
       read:
-        description: full = every post and the day's follower snapshot (the morning read); numbers = the latest 50 posts, fresh numbers only
+        description: full = every post and the day's follower snapshot (the morning read); numbers = the latest 50 posts, fresh numbers only; recent = only the reels of the last 48 hours, on both platforms
         type: choice
-        options: ['full', 'numbers']
+        options: ['full', 'numbers', 'recent']
         default: 'full'
       post_check:
         description: Light post check only (latest 5 posts, match + mark, POSTED lines; under a minute)
@@ -67,7 +67,7 @@ permissions:
   issues: write
 
 concurrency:
-  group: ig-collect
+  group: ig-collect${{ inputs.read == 'recent' && '-recent' || '' }}   # GitHub keeps one waiting run per group: the hourly refresh must never push out a full read
   cancel-in-progress: false
 
 jobs:
@@ -77,7 +77,7 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       REPO: ${{ github.repository }}
-      MODE: ${{ (inputs.profiles == true && 'profiles') || (github.event.schedule == '23 14 * * *' && 'fallback') || ((github.event_name == 'schedule' || inputs.post_check == true) && 'post') || (inputs.read == 'numbers' && 'numbers') || 'full' }}
+      MODE: ${{ (inputs.profiles == true && 'profiles') || (github.event.schedule == '23 14 * * *' && 'fallback') || ((github.event_name == 'schedule' || inputs.post_check == true) && 'post') || (inputs.read == 'recent' && 'recent') || (inputs.read == 'numbers' && 'numbers') || 'full' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -113,7 +113,7 @@ jobs:
         run: |
           # 25 Dec 2026: the app's database is near its daily read limit, so no number read before its reset (Sat 26 Dec 05:30 IST). Post checks still run
           if [ "$MODE" = "fallback" ] && [ "$(date +%s)" -lt "$(date -d 2026-12-26T05:30:00+05:30 +%s)" ]; then echo "SKIPPED: no number read before the database limit resets at 05:30 IST"; exit 0; fi
-          case "$MODE" in post) flags="--post-check" ;; numbers) flags="--midday" ;; fallback) flags="--midday --if-stale 7" ;; *) flags="--all" ;; esac
+          case "$MODE" in post) flags="--post-check" ;; numbers) flags="--midday" ;; recent) flags="--recent 48" ;; fallback) flags="--midday --if-stale 7" ;; *) flags="--all" ;; esac
           if [ -n "$MEDIA_CHECK" ]; then node scripts/ig-collect.mjs --media-check "$MEDIA_CHECK" ${MEDIA_AT:+--at "$MEDIA_AT"} 2>&1 | tee collect.log; exit 0; fi
           if [ "$COMMENTS" = "true" ]; then
             for s in 1 2 3 4 5; do t=INSTAGRAM_TOKEN; [ $s -gt 1 ] && t=INSTAGRAM_TOKEN_$s; [ -z "${!t}" ] && continue
@@ -153,7 +153,7 @@ jobs:
         env:
           BASIC_AUTH_USER: ${{ secrets.BASIC_AUTH_USER }}
           BASIC_AUTH_PASS: ${{ secrets.BASIC_AUTH_PASS }}
-        run: node scripts/yt-numbers.mjs
+        run: node scripts/yt-numbers.mjs ${{ env.MODE == 'recent' && '--recent 48' || '' }}
       - name: Keep the winners (client 19 Dec 2026, scripts/keep-winners.sh) - a reel at 1,500+ views is copied to c/keep/ so it can be a trial reel months later
         if: success() && inputs.comments != true && inputs.dry != true && inputs.state_only != true && env.MODE == 'full'
         continue-on-error: true
@@ -173,7 +173,7 @@ jobs:
         run: |
           if [ "$STATE_ONLY" = "true" ]; then node scripts/post-state.mjs; else node scripts/post-state.mjs --fresh; fi
       - name: Tell the owner when it fails (one open issue at a time)
-        if: failure() && inputs.profiles != true
+        if: failure() && inputs.profiles != true && env.MODE != 'recent'
         run: |
           [ -n "$(gh issue list --repo "$REPO" --state open --search 'Instagram collector failed in:title' --json number -q '.[0].number')" ] && exit 0
           msg=$(grep -E '^✗' collect.log | head -n 1)

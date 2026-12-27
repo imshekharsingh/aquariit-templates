@@ -238,10 +238,23 @@
       "title": "Someone eats Sam's lunch every day, and leaves reviews #Shorts",
       "description": "Somebody keeps eating Sam's lunch.\nAnd leaving reviews.\n\nSend this to the person who eats yours. What is the best note you ever saw on a work fridge? Tell us in the comments.\n\nAn original story by One Last Thing.\n\nSubscribe for short stories with an ending you won't see coming.\n\n#shortstory #officelife #funny #Shorts"
     },
+    "showreel-story-17-green-pen": {
+      "key": "showreel-story-17-green-pen",
+      "title": "Someone kept finishing his crossword on the train #Shorts",
+      "description": "He never finished the crossword.\nEvery morning, somebody else had.\n\nSend this to someone you'd sit opposite. Would you have written back? Tell us in the comments.\n\nAn original story by One Last Thing.\n\nSubscribe for short stories with an ending you won't see coming.\n\n#shortstory #animation #strangers #Shorts"
+    },
     "showreel-toggle-13-lion": {
       "key": "showreel-toggle-13-lion",
       "title": "Tap to focus: a lion's eyes in the dark #Shorts",
       "description": "Something is out there in the dark, and one tap shows you what.\n\nThe lens motor and the night crickets are real recordings, so turn your sound on. What should be hiding in the next one? Tell us in the comments.\n\nSubscribe for everyday controls, made beautiful.\n\n#uianimation #satisfying #lion #Shorts"
+    },
+    "showreel-toggle-15-bass": {
+      "title": "Black liquid jumps every time this drum hits #Shorts",
+      "description": "Turn the bass down and it's a mirror. Turn it up and the spikes climb back, taller with every hit.\n\nOne real drum and real water, so put your headphones on. Which song would you play through it? Tell us in the comments.\n\nSubscribe for everyday controls, made beautiful.\n\n#uianimation #satisfying #ferrofluid #Shorts"
+    },
+    "showreel-toggle-14-tuning": {
+      "title": "Sand finds a new pattern at every radio station #Shorts",
+      "description": "Turn the dial, the sand leaps up, and at each station it lands in a new shape.\n\nEvery sound is a real recording, so turn yours on. Where would you stop: 91.5, 97.3 or 104.9? Tell us in the comments.\n\nSubscribe for everyday controls, made beautiful.\n\n#uianimation #satisfying #cymatics #Shorts"
     },
     "showreel-toggle-12-one-day": {
       "key": "showreel-toggle-12-one-day",
@@ -339,31 +352,34 @@
       "title": "Why do golf balls have dimples? #Shorts"
     },
     "showreel-c3-why-egg-dent": {
-      "title": "Why does a boiled egg have a dent? Start peeling there #Shorts"
+      "title": "A boiled egg tells you where to peel it. Look for the dent #Shorts"
     },
     "showreel-c3-why-can-dent": {
       "title": "Why is the bottom of a soda can curved in? #Shorts"
     },
     "showreel-c3-why-popcorn-pops": {
-      "title": "Why does popcorn pop, and why do some kernels never do? #Shorts"
+      "title": "Popcorn is a seed turned inside out. So what flips it? #Shorts"
     },
     "showreel-c3-why-jeans-rivets": {
       "title": "Why do jeans have tiny metal rivets? #Shorts"
     },
     "showreel-c3-why-toast-falls": {
-      "title": "Why does toast land butter side down? #Shorts"
+      "title": "Toast usually lands butter side down. And it isn't bad luck #Shorts"
     },
     "showreel-c3-why-table-wobbles": {
       "title": "How to fix a wobbly table without a napkin #Shorts"
     },
     "showreel-c3-why-teapot-dribble": {
-      "title": "Why does your teapot dribble when you pour slowly? #Shorts"
+      "title": "Pour tea slowly and the teapot dribbles. Pour faster and it stops #Shorts"
     },
     "showreel-c3-why-zip-splits": {
       "title": "Zipper splits open? How to fix it with pliers #Shorts"
     },
+    "showreel-c3-why-laces-undone": {
+      "title": "Why do shoelaces come undone? The knot that stays tied longer #Shorts"
+    },
     "showreel-c3-why-tape-splits": {
-      "title": "Why does tape tear into a triangle when you peel it? #Shorts"
+      "title": "Nobody cuts packing tape to a point. So why does it tear that way? #Shorts"
     },
     "showreel-tech-power-bank": {
       "title": "Is a 20,000 mAh power bank worth it? How many charges you get #Shorts"
@@ -404,11 +420,37 @@
     "showreel-tech-router-spot": {
       "title": "Best place to put your Wi-Fi router (before you buy a new one) #Shorts"
     },
+    "showreel-tech-air-purifier": {
+      "title": "What size air purifier do you need? CADR and room size #Shorts"
+    },
     "showreel-tech-laptop-lid": {
       "title": "Should you shut down your laptop every night, or just close it? #Shorts"
     },
     "showreel-26-longname": {
       "title": "text-overflow: ellipsis not working in flexbox? min-width: 0 #Shorts"
+    },
+    "showreel-124-popvanish": {
+      "title": "CSS popup close animation: why the fade never shows #Shorts"
+    },
+    "showreel-125-darkhalf": {
+      "title": "Dark mode input fields still white? color-scheme fixes it #Shorts"
+    },
+    "showreel-127-goodtap": {
+      "title": "CSS micro animations worth copying: button press, shake, stagger #Shorts"
+    },
+    "showreel-128-crookedx": {
+      "title": "Hamburger menu to X in CSS: why the X looks crooked #Shorts"
+    },
+    "showreel-story-18-look-up": {
+      "key": "showreel-story-18-look-up",
+      "title": "Why does the lift always stop at floor four? #Shorts",
+      "description": "Every evening, the lift stops at floor four.\nNobody ever gets in.\n\nSend this to a neighbour you should say hello to. Who do you always wave to? Tell us in the comments.\n\nAn original story by One Last Thing.\n\nSubscribe for short stories with an ending you won't see coming.\n\n#shortstory #animation #neighbours #Shorts"
+    },
+    "showreel-tech-night-photos": {
+      "title": "Dark, blurry night photos? Try this before a new phone #Shorts"
+    },
+    "showreel-c3-why-oil-fire": {
+      "title": "Pan on fire? Why water makes it explode #Shorts"
     }
   }
 }

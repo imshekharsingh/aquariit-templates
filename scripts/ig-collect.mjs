@@ -10,6 +10,8 @@
 //                 match + auto-mark at Instagram's time, a first metrics reading, no account insights / audience / token refresh / follower snapshot.
 //                 Prints one POSTED / NOT POSTED line per reel of this channel due today (IST), e.g. "POSTED web: showreel-29-flash at 19:04 IST (marked)".
 //   --all         every post of the account, not only the latest 50 (the morning read)
+//   --recent H    only the posts of the last H hours, fresh numbers and nothing else (client yes, 26 Dec 2026: an hourly refresh of the last two days' reels). It adds
+//                 no row to the history, marks nothing and leaves the time of the last full read alone.
 //   --if-stale H  stop when the site's last read of this account is younger than H hours (the fallback run)
 //   --midday      the later reads of the day; first the 12:30 IST run (owner, 5 Nov 2026): fresh reel numbers for the day's builds; it keeps the nightly follower snapshot of the day
 //   --slot N      which account (1 = the main one, the default; 2 = the second account, its token in INSTAGRAM_TOKEN_2). Each slot keeps its own refreshed token on the site.
@@ -22,7 +24,7 @@ import { matchPosts, SLOT_CHANNEL, CHANNEL_ACCOUNT, catalogue, istDay, norm } fr
 
 const args = process.argv.slice(2), has = (f) => args.includes(f), opt = (n, d) => { const i = args.indexOf(n); return i > -1 ? args[i + 1] : d; };
 const ENV_TOKEN = process.env.INSTAGRAM_TOKEN || '', IG = (process.env.IG_API_BASE || 'https://graph.instagram.com').replace(/\/$/, ''), SITE = (process.env.SITE_BASE || 'https://templates.aquariit.com').replace(/\/$/, '');
-const POST_CHECK = has('--post-check'), ALL = has('--all') && !has('--post-check'), MIDDAY = has('--midday') || POST_CHECK, DRY = has('--dry'), LIMIT = Math.max(1, Math.min(100, +opt('--limit', 50))), SLOT = Math.max(1, Math.min(9, +opt('--slot', 1) || 1)), SECRET = SLOT === 1 ? 'INSTAGRAM_TOKEN' : 'INSTAGRAM_TOKEN_' + SLOT;
+const RECENT = has('--recent') ? Math.max(1, Math.min(72, +opt('--recent', 48) || 48)) : 0, POST_CHECK = has('--post-check') || RECENT > 0, ALL = has('--all') && !has('--post-check'), MIDDAY = has('--midday') || POST_CHECK, DRY = has('--dry'), LIMIT = Math.max(1, Math.min(100, +opt('--limit', 50))), SLOT = Math.max(1, Math.min(9, +opt('--slot', 1) || 1)), SECRET = SLOT === 1 ? 'INSTAGRAM_TOKEN' : 'INSTAGRAM_TOKEN_' + SLOT;
 const out = [], say = (m) => { out.push(m); console.log(m); };
 const summary = (md) => { if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, md + '\n'); };
 // a failure is also posted to the site, where the app shows it as a red banner until the next good run (owner, 31 Oct 2026: GitHub issues go unseen)
@@ -131,9 +133,10 @@ if (has('--if-stale') && cookie) { const j = await fetch(SITE + '/api/perf?days=
   if (h < +opt('--if-stale', 7)) { say(`Numbers of @${A.username} were read ${h.toFixed(1)} h ago: nothing to do.`); process.exit(0); } }
 
 // 2. recent media (--all: every post, page by page; Instagram gives 50 at a time)
-const FIELDS = 'id,caption,media_type,media_product_type,permalink,timestamp,like_count,comments_count', list = await ig('/me/media', { fields: FIELDS, limit: String(POST_CHECK ? 5 : Math.min(LIMIT, 50)) });
+const FIELDS = 'id,caption,media_type,media_product_type,permalink,timestamp,like_count,comments_count', list = await ig('/me/media', { fields: FIELDS, limit: String(RECENT ? 25 : POST_CHECK ? 5 : Math.min(LIMIT, 50)) });
 if (!list.ok) await die(`Could not list posts: ${errText(list.error)}`);
-const items = (list.json.data || []).filter((m) => m && m.id);
+const items = (list.json.data || []).filter((m) => m && m.id && (!RECENT || Date.now() - Date.parse(m.timestamp) < RECENT * 36e5));
+if (RECENT && !items.length) { say(`Nothing posted by @${A.username} in the last ${RECENT} h: nothing to refresh.`); process.exit(0); }
 for (let pg = list, k = 0; ALL && k < 7 && pg.json.paging && pg.json.paging.next && pg.json.paging.cursors; k++) {
   pg = await ig('/me/media', { fields: FIELDS, limit: '50', after: pg.json.paging.cursors.after }); if (!pg.ok) { say('\u26a0 Older posts not read: ' + errText(pg.error).slice(0, 120)); break; }
   for (const m of pg.json.data || []) if (m && m.id && !items.some((x) => x.id === m.id)) items.push(m); }
@@ -340,13 +343,14 @@ say(`Token: ${tokenNote}`);
 
 // 6. send everything to the site
 const day = new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 10); // IST day
-const body = { day, at: new Date().toISOString(), snapshot: !MIDDAY, post_check: POST_CHECK, audience, insights, slot: SLOT, account: { username: A.username, followers: A.followers_count, follows: A.follows_count, media_count: A.media_count }, media };
+const body = { day, at: new Date().toISOString(), snapshot: !MIDDAY, post_check: POST_CHECK, history: !RECENT, audience, insights, slot: SLOT, account: { username: A.username, followers: A.followers_count, follows: A.follows_count, media_count: A.media_count }, media };
 if (DRY) { say(`Dry run: would send ${media.length} posts for ${day}. Nothing written.`); summary('### Instagram collector (dry run)\n\n```\n' + out.join('\n') + '\n```'); process.exit(0); }
 if (!U || !P || !cookie) await die('BASIC_AUTH_USER / BASIC_AUTH_PASS are not set or not accepted, so the results cannot be saved to the site.');
 const post = await fetch(SITE + '/api/perf/ingest', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'reel', Cookie: cookie }, body: JSON.stringify(body) });
 if (post.status === 501) await die('The site has no D1 database bound, so results cannot be stored. Give the Cloudflare token Account → D1 → Edit and redeploy.');
 if (!post.ok) await die(`The site refused the data (HTTP ${post.status}).`);
 say(`Saved to the site for ${day}: ${media.length} posts + the account snapshot.`);
+if (RECENT) process.exit(0);
 // 7. auto-mark (owner, 5 Nov 2026): every matched reel is marked uploaded at its post's real Instagram time, overwriting a hand-tapped time
 let markedOk = false;
 {
@@ -384,7 +388,8 @@ if (POST_CHECK) {
     if (m.template_id) seen.add(m.template_id);
     if (m.trial) { seen.add(trialToday.reel);   // a new reel made for the trial (kind experiment) is not also listed as NOT POSTED
       lines.push(`POSTED trial: ${trialToday.reel} at ${hm(m.posted_at)} IST (${trialMarked ? 'marked' : 'NOT marked'})`); continue; }
-    if (m.repost) { lines.push(`POSTED repost: ${repostToday.reel} at ${hm(m.posted_at)} IST (${repostMarked ? 'marked' : 'NOT marked'})`); continue; }
+    if (m.repost) { seen.add(repostToday.reel);   // a trial idea sent out in the repost slot (kind experiment) is not also listed as NOT POSTED
+      lines.push(`POSTED repost: ${repostToday.reel} at ${hm(m.posted_at)} IST (${repostMarked ? 'marked' : 'NOT marked'})`); continue; }
     lines.push(`POSTED ${CHANNEL}: ${m.template_id || 'unmatched post (' + (m.permalink || m.ig_id) + ')'} at ${hm(m.posted_at)} IST (${m.template_id ? (markedOk ? 'marked' : 'NOT marked') : 'no reel matched'})`);
   }
   for (const r of Object.values(cat).filter((x) => x.channel === CHANNEL && x.postOn === today && !x.hidden && !seen.has(x.name)).sort((a, b) => String(a.postAt).localeCompare(String(b.postAt)))) {
