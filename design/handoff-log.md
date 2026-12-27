@@ -8,6 +8,10 @@ Format (at most 6 lines):
 
 
 
+## 27 Dec 2026 ~13:20 IST · claude/tech-night-photos · New Tech film: "Dark photos? You may not need a new phone" (aimed at Sat 2 Jan 14:00)
+- Our first film set at night: a birthday cake lit by its own candles, the phone shows the same cake dark, smeared and clear. The coordinator passed the moving test; four fixes followed (room stays dark, bigger opening line, bigger captions, softer smoke).
+- Row showreel-tech-night-photos is hidden; the coordinator passed stills of the fixes, so the render is released in the queue, behind web and the air purifier. It takes Sat 2 Jan only if the soundbar isn't approved, else Sat 9 Jan. Scene scripts/blender/nit.py (flames, smoke, cake, a phone whose picture changes), sound voiced/nit.json + mix_nit.py, made privately (reel nit, name tech-night-photos).
+
 ## 27 Dec 2026 ~11:40 IST · claude/ai-label-voice · Instagram's AI label per reel, switched off
 - Done: Instagram asks for its label on realistic-sounding voices, so scripts/ai-label.mjs puts it on every web, Tech and Turns Out reel by default, plus six re.toggle pieces ("igAiLabel": true). YouTube keeps its own "aiLabel". Dry runs send the label; real posts don't until the switch is on.
 - Left: a dry run once this is live; the client's answer; then "on": true in design/auto-post.json and IG_AI_LABEL = true in templates/index.html, in one push.

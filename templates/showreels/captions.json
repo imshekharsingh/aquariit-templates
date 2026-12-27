@@ -11730,6 +11730,55 @@
   },
   "askNote": "Please play it with the sound on. The studio could only measure the sound, not hear it."
  },
+ "showreel-tech-night-photos": {
+  "channel": "tech",
+  "engine": "blender",
+  "title": "Dark photos? You may not need a new phone",
+  "note": "27 Dec 2026, thread 'Rethink the Tech channel': made in Blender. Uploads only on the client's approval in the app.",
+  "postOn": "2027-01-02",
+  "postAt": "14:00",
+  "hidden": true,
+  "status": "finishing",
+  "aiLabel": false,
+  "caption": "Dark, grainy night photos? Try night mode before you buy a new phone. 🌙\n\nHow to use it:\n1. It turns on by itself when the light is low. iPhone: 11 and most later models. Pixel: it is called Night Sight.\n2. Lean the phone on something steady, like a cup.\n3. Tap once and wait until it has finished.\n4. Still too dark on an iPhone? Open the night mode button and slide the timer to Max. It then collects light for longer.\n\nGood to know:\nPeople who move will still look blurry, so ask them to hold still too.\nCandle flames can turn out plain white.\nThe iPhone SE models have no night mode, and neither do many older phones.\n\nThe photos in the video are drawn to show the difference. Your results depend on your phone and the light.\n\nNot sponsored. Sources: Apple Support and Google Pixel Camera Help.\n\nSend this to whoever takes the blurry birthday photos.\n\nFollow for more straight gadget answers.\nWhich phone do you take night photos with? 👇",
+  "about": "How night mode makes dark photos clear, how to hold the phone still for it, and when a newer phone is worth it.",
+  "keywords": [
+   "how to take photos at night with phone",
+   "night mode iphone",
+   "night sight pixel",
+   "dark grainy photos",
+   "blurry night photos",
+   "low light photography phone"
+  ],
+  "hashtags": [
+   "#nightmode",
+   "#phonephotography",
+   "#iphonetips",
+   "#googlepixel",
+   "#lowlightphotography"
+  ],
+  "sources": [
+   {
+    "title": "support.apple.com: Use Night mode on your iPhone",
+    "url": "https://support.apple.com/en-us/102519"
+   },
+   {
+    "title": "support.google.com: Take photos in low light",
+    "url": "https://support.google.com/pixelcamera/answer/9708795"
+   }
+  ],
+  "cover": {
+   "image": "scripts/cover/art/showreel-tech-night-photos.jpg"
+  },
+  "style": {
+   "hookType": "question",
+   "look": "dark",
+   "hero": "a phone and a birthday cake",
+   "payoff": "check"
+  },
+  "format": "quickmyth",
+  "device": "phone"
+ },
  "showreel-tech-air-fryer": {
   "channel": "tech",
   "engine": "blender",
