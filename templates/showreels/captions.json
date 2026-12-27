@@ -10349,7 +10349,7 @@
   "hidden": false,
   "aiLabel": false,
   "caption": "This key kept getting heavier. Every time she came home, something new hung on it.\n\nA short animated story about a daughter and a spare key.\n\nSend this to someone with a spare key to your place.\n\nFollow for more stories like this one.\nWhose story should we tell next? Tell us in the comments.",
-  "concept": "One Last Thing Nº 5: a house key leaves its hook and comes back with more of her life on it each time, until one wet night she stands at the door with a bag, and the key has a note on it.",
+  "concept": "One Last Thing Nº 5: a house key leaves its hook and comes back with more of her life on it each time, until one wet night she stands at the door with a bag, and the key has a note on it. Three short lines tell it in her parents' voice.",
   "hashtags": [
    "#animatedshort",
    "#shortstory",
@@ -10370,11 +10370,12 @@
   },
   "looked": {
    "ok": true,
-   "line": "New opening: the key leaves sooner, and the first line is on screen from the start",
+   "line": "Three short lines now tell the story on screen, in her parents' voice",
    "by": "coordinator",
-   "at": "2026-12-25T09:19:23Z"
+   "at": "2026-12-27T10:52:21Z"
   },
-  "askNote": "Please play it with sound: it has a soft real piano now, and the studio could only check it on meters."
+  "askNote": "Please play it with sound: it has a soft real piano now, and the studio could only check it on meters.",
+  "changed": "Three short lines on screen now tell the story: she moved out but kept visiting, then stopped coming, until the night she had nowhere else to go. Picture and sound are the same."
  },
  "showreel-story-6-button": {
   "channel": "story",
@@ -12794,8 +12795,8 @@
   "channel": "toggle",
   "title": "Bass",
   "note": "27 Dec 2026: made by thread 'Run re.toggle (ongoing)'. Film made by toggle-film.yml. Uploads only on the client's approval in the app.",
-  "postOn": "2026-12-28",
-  "postAt": "12:00",
+  "postOn": "2026-12-30",
+  "postAt": "13:30",
   "hidden": false,
   "aiLabel": false,
   "igAiLabel": true,
@@ -13292,5 +13293,51 @@
    "at": "18:00",
    "since": "2026-12-27T10:46:16Z"
   }
+ },
+ "showreel-toggle-17-shuffle": {
+  "channel": "toggle",
+  "title": "Shuffle",
+  "note": "27 Dec 2026: made by thread 'Run re.toggle (ongoing)'. Film made by toggle-film.yml. Uploads only on the client's approval in the app.",
+  "postOn": "2026-12-28",
+  "postAt": "12:00",
+  "hidden": false,
+  "aiLabel": false,
+  "igAiLabel": true,
+  "caption": "Everything in its place. Then one tap.\n\nA shuffle button, rings of candy-coloured balls and real recorded sounds.\n\nMixed or sorted: which one feels better?\n\nSound on. Follow for more everyday controls, made beautiful.",
+  "concept": "re.toggle No 17: The shuffle button from a music app sits in rings of glossy balls sorted by colour. One press and every ring glides round by its own amount until the colours are mixed; one more and they all glide back into order.",
+  "about": "The shuffle button from a music app sits in rings of glossy balls sorted by colour. One press and every ring glides round by its own amount until the colours are mixed; one more and they all glide back into order.",
+  "hashtags": [
+   "#uianimation",
+   "#satisfying",
+   "#coloursorting",
+   "#uidesign",
+   "#motiondesign"
+  ],
+  "keywords": [
+   "satisfying animation",
+   "ui animation",
+   "shuffle button",
+   "colour sorting",
+   "satisfying balls",
+   "ui design"
+  ],
+  "style": {
+   "lengthS": 7.6,
+   "hero": "large pill-shaped shuffle button ringed by balls",
+   "look": "violet, pink, orange and cream balls on a pale board"
+  },
+  "sources": [],
+  "cover": {
+   "image": "scripts/cover/art/showreel-toggle-17-shuffle.jpg"
+  },
+  "looked": {
+   "ok": true,
+   "line": "One press and rings of glossy balls glide round until every colour is mixed",
+   "by": "coordinator 27 Dec 4:12 PM IST (frames, not sound)",
+   "at": "2026-12-27T10:46:50Z"
+  },
+  "askNote": "Play it with sound. The studio can only measure sound, not hear it.",
+  "slotNote": "27 Dec 2026: seven re.toggle pieces on Mon 28 Dec, every two hours (client, 27 Dec 15:26 IST). The studio uploads it, so no push reminder.",
+  "noReminder": true
  }
 }
