@@ -3,6 +3,10 @@
   "release": "approval",
   "trials": true,
   "trials_why": "on 23 Dec ~21:45 IST (coordinator): trial dry runs 51375070325 (35-list repost, 24-r) and 51375075839 (91-btnwiggle, 24) both DRY RUN OK with trial_params MANUAL accepted, nothing published",
+  "instagram_ai_label": {
+    "on": false,
+    "why": "Instagram's AI info label, per reel (scripts/ai-label.mjs). Off until the client says yes: it shows on his reels. Dry runs send it already. Change IG_AI_LABEL in templates/index.html in the same push."
+  },
   "channels": {
     "web": {
       "on": true,

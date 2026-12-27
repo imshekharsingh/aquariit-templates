@@ -8,6 +8,7 @@ import { KITS, kitText, kitCopy } from './channel3/kit-inline.mjs';
 import { gateProblems } from './review-gate.mjs';
 import { cardGate } from './client-gate.mjs';
 import { isLean, LEAN_ON } from './lean.mjs';
+import { labelProblems } from './ai-label.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const T = join(root, 'templates');
@@ -137,6 +138,9 @@ if (caps) for (const [name, j] of Object.entries(caps)) {
   if (!j || j.hidden || j.sample || !j.postOn || j.postOn < '2026-11-27') continue;
   if (typeof j.aiLabel !== 'boolean') err(`captions.json ${name}: add "aiLabel": true or false (true when anything looks realistic enough to pass as real footage; runbook-reels.md "AI label")`);
 }
+
+// 4d2b. Instagram's AI info label, per reel (27 Dec 2026; scripts/ai-label.mjs)
+if (caps) for (const p of labelProblems(JSON.parse(readFileSync(join(root, 'design/auto-post.json'), 'utf8')), caps, readFileSync(join(root, 'templates/index.html'), 'utf8'))) err(p);
 
 // 4d3. follow fix (client yes, 23 Dec 2026; design/follow-fix.md): every visible web reel posting from 24 Dec carries the series tag + follow line
 // ("series" in its config: { "n": <next number> } for main reels, {} for trials; scripts/kit/series.js via seek.mjs) and a caption that says "one-line fix".

@@ -7,7 +7,7 @@ Known differences from a hand upload (Instagram's API, checked 21 Dec 2026, desi
 - No Instagram library music or trending audio: only the audio inside our MP4 (that is how we make every reel anyway).
 - The cover comes from c/<reel>-cover.jpg if present, else Instagram picks a frame; it cannot be changed after posting through the API.
 - No alt text, no stickers, no Facebook cross-post, no location unless we add location_id.
-- The AI label goes on only when captions.json has "aiLabel": true.
+- The AI label: runbook-reels.md "AI label" (per reel; the switch is in design/auto-post.json).
 
 | Date (IST) | Channel | Reel | What happened | Differs from a hand upload? |
 |---|---|---|---|---|
