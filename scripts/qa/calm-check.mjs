@@ -29,7 +29,10 @@ export const LEGACY = ['showreel-51-fieldsize', 'showreel-52-threefixes',
   // owner chat 11 Dec: same conflict as 65-lazy-v3 (open-items 13): the 9 Dec reach rule (a change every 1.5-2 s) and ground rule 3 (cause, travel, reaction on every line) win over the calm limits; restraint still applies, and the critic names anything overdone
   'showreel-66-focus',
   // owner chat (session_01AYvWRhykdyMDYDGccKVe5a) 11 Dec: same as 66-focus; the reviewer judges calm by eye; the pixel CALM check still holds
-  'showreel-67-faq'];
+  'showreel-67-faq',
+  // Coordinator's decision, 27 December 2026: 127-goodtap only. Each step shows one motion twice, at real speed and then slowed down. Measured rests after the slow passes are 1.6, 1.7 and 2.0 s. Not a precedent for other reels.
+  // (the coordinator's decision, not the client's approval: the client left the look to the studio on 27 Dec, has said nothing about this check, and asked for calmer reels on 24 Dec)
+  'showreel-127-goodtap'];
 export const LIMITS = { beats: 3, hold: 1.5, atOnce: 2, perStep: 1, perLoop: 2 };
 const r2 = (x) => Math.round(x * 100) / 100;
 

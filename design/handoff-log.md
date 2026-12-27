@@ -8,9 +8,29 @@ Format (at most 6 lines):
 
 
 
+## 27 Dec 2026 ~13:20 IST · claude/tech-night-photos · New Tech film: "Dark photos? You may not need a new phone" (aimed at Sat 2 Jan 14:00)
+- Our first film set at night: a birthday cake lit by its own candles, the phone shows the same cake dark, smeared and clear. The coordinator passed the moving test; four fixes followed (room stays dark, bigger opening line, bigger captions, softer smoke).
+- Row showreel-tech-night-photos is hidden; the coordinator passed stills of the fixes, so the render is released in the queue, behind web and the air purifier. It takes Sat 2 Jan only if the soundbar isn't approved, else Sat 9 Jan. Scene scripts/blender/nit.py (flames, smoke, cake, a phone whose picture changes), sound voiced/nit.json + mix_nit.py, made privately (reel nit, name tech-night-photos).
+
 ## 27 Dec 2026 ~11:40 IST · claude/ai-label-voice · Instagram's AI label per reel, switched off
 - Done: Instagram asks for its label on realistic-sounding voices, so scripts/ai-label.mjs puts it on every web, Tech and Turns Out reel by default, plus six re.toggle pieces ("igAiLabel": true). YouTube keeps its own "aiLabel". Dry runs send the label; real posts don't until the switch is on.
 - Left: a dry run once this is live; the client's answer; then "on": true in design/auto-post.json and IG_AI_LABEL = true in templates/index.html, in one push.
+## 27 Dec 2026 ~07:45 IST · claude/project-thread-qystso · Laptop lid reel (7 Jan): three wide lines split in two
+- scripts/blender/lap.captions.json: "and make sure it says sleep." ran 1050 px wide on a 1080 px picture; it and two other wide lines now break into two. Only the finishing step ran again; picture and sound are unchanged.
+- scripts/blender/rv.captions.json (robot vacuum, 5 Jan): the opening lines and "The number only tells you" are size 70 instead of 80, for the same reason. Finished again the same way.
+## 27 Dec 2026 ~08:40 IST · claude/project-thread-yzztvf · References 67, 68 and 69 studied
+- Ref 67 (before and after app screen): dark that spreads out of the switch, for the web dark mode reel (tested in Chromium). Ref 68 (brand film with a still logo): one thing never moves while scenes change round it, for the story "One move a year". Ref 69 (cartoon story with umbrellas): set aside by the client as an idea for a new channel, nothing built. Notes RS-67 to RS-69 in design/references.md.
+## 27 Dec 2026 ~11:55 IST · claude/project-thread-oy02ej · Web Nº 94 "Why do some apps feel so good to tap?" for the render queue
+- 127-goodtap (Tue 5 Jan, replaces 112-photogap once approved): three motions, each at real speed, then slowed 4x, with 1.6 to 2 s of rest after each. Draft check passed. Exempt by name in calm-check.mjs (coordinator's decision, two moves per step); run that check by hand on the full render.
+## 27 Dec 2026 ~12:50 IST · claude/project-thread-bauu45 · One Last Thing Nº 18 "Look up" (Sat 9 Jan 13:00 IST)
+- scripts/blender/story_lift.py + story_lift/ (lift, corridor, three people whose arms bend to where the hand is, a small modelled hand for the close-up), snd_story_lift.py, six new CC0 recordings, cover, post words. Hidden; last in the render queue. Same man as in The green pen.
+
+## 27 Dec 2026 ~11:50 IST · claude/project-thread-bauu45 · One Last Thing Nº 17 "The green pen", first story in the deeper look
+- scripts/blender/story_pen.py + story_pen/ (train carriage, two rows of seats, real cloth, metal and light), snd_story_pen.py, four new CC0 recordings, cover, post words. Hidden; joins the render queue for Sat 2 Jan 13:00 IST, where "Eaten?" stays until this film passes.
+- The coordinator passed the moving cut on frames. Nobody has listened to the sound.
+## 27 Dec 2026 ~12:15 IST · claude/tech-air-purifier · New Tech film: is your air purifier big enough for the room? (aimed at Thu 31 Dec 14:00)
+- Client, 27 Dec: improvements in the look every day, more real and alive. New here: a real sunbeam in dusty air (one box of haze per room, `haze()` and `Motes` in scripts/blender/pur.py) that clears while a wall clock runs an hour. The coordinator passed the small moving test.
+- Row showreel-tech-air-purifier is hidden; the 4K TV keeps the slot until the new film is approved, then moves to Fri 8 Jan. Sound: voiced/pur.json + mix_pur.py, made privately by Blender sound (reel pur, name tech-air-purifier) before the finish step.
 
 ## 26 Dec 2026 ~14:20 IST · claude/project-thread-yzztvf · References 64, 65 and 66 studied
 - Taken: one line sliding over the same screen, fault on one side and fix on the other, for the glass card web reel (Sat 9 or Sun 10 Jan, not chosen by the client yet). Ref 65 (salmon farm screen) repeats the air purifier lesson. Ref 66 (night and day switch): a sign that breaks into dots and gathers as the next one, for the planned re.toggle piece "Tuning". Notes RS-64 to RS-66 in design/references.md.
@@ -5663,3 +5683,12 @@ showreel-c3-why-escalator-brushes (Blender finish run 51511564870, 26.0 s, 38,63
 - 26 Dec 18:40 IST (app thread): showreel-tech-new-drive (Tech, 2027-01-04 14:00) unhidden for approval, passed from stills; Today shows the older web Shorts row like every other row.
 - 26 Dec 19:00 IST (app thread): showreel-c3-why-teapot-dribble (Turns Out, 2027-01-04 13:00) unhidden for approval, passed on the picture.
 - 27 Dec 06:20 IST (new-look web trials, from the morning audit): 104-eggphoto and 105-menugap show the whole question from the first frame instead of half of it (captions only; neither was approved yet). Finish both again from main once this is merged: blender-finish.yml with the inputs in design/render-queue/, before the client approves them.
+- 27 Dec 2026 ~11:15 IST (web main reels): 124-popvanish (popup vanishes on close, Nº 90) is in the render queue, to replace 108-flipback on Fri 1 Jan; the old reel keeps its slot until the new one is approved. New caption for 113-typecut (Wed 6 Jan). Phone test page templates/bartest/ removed: 100dvh moved the button 40 px on the client's iPhone, 100svh 0. 125-darkhalf (dark page with white fields, Nº 96, to replace 92-kbcover on Thu 7 Jan) is queued too; it opens on the fixed page for 0.4 s, then rewinds.
+- 27 Dec 06:50 IST (app thread): For you is one line per thing that waits, the rest is behind a bell with suggestions (templates/studio/suggestions.json); uploads can be paused per channel; the last two days of reels are read every hour (src/numbers.js RECENT); showreel-c3-why-zip-splits (2027-01-05 13:00) up for approval.
+- 27 Dec 07:45 IST (app thread): showreel-c3-why-jeans-rivets (2027-01-01 13:00) and showreel-c3-why-tape-splits (2027-01-06 13:00) unhidden for approval, passed from stills.
+- 27 Dec 08:00 IST (app thread): showreel-tech-robot-vacuum (2027-01-05 14:00) and showreel-tech-laptop-lid (2027-01-07 14:00) unhidden for approval, passed from stills.
+- 27 Dec 08:50 IST (app thread): title test on five Turns Out Shorts (client yes 27 Dec 08:42), titles only in templates/studio/shorts.json; read Sat 9 Jan (design/post-words.md).
+- 27 Dec 2026 ~11:20 IST (web trial thread): winner reposts paused until Mon 4 Jan; 46-tabwiggle (Thu 31 Dec) and 23-sideways (Sun 3 Jan) taken out of the trial plan, neither was approved. A new previous-style trial, the crooked menu X, is being built for Thu 31 Dec 12:00.
+- 27 Dec 14:08 IST (app thread): new showreel-toggle-14-tuning (re.toggle, 2027-01-01 13:30) and showreel-toggle-15-bass (2027-01-05 13:30) unhidden for approval, passed on frames by the coordinator; showreel-toggle-9-lock moves to 2027-01-02 and showreel-toggle-10-undo to 2027-01-06 (neither approved). Focus keeps 30 Dec: approved.
+- 27 Dec 2026 ~11:40 IST (Turns Out, shoelaces): new film for Wed 30 Dec 13:00, first with woven cloth, stitches and a lace worked out as a rope (scripts/blender/laces_undone.py: cloth(), Braid, simulate() can be reused). Joined the render queue; hidden until it is finished, looked at and approved.
+- 27 Dec 2026 ~11:50 IST (web trial thread): showreel-128-crookedx, a crooked menu X, is the new previous-style web trial for Thu 31 Dec 12:00 (scene, words, cover, plan row).

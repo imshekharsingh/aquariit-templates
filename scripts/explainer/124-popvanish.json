@@ -1,0 +1,147 @@
+{
+ "name": "showreel-124-popvanish",
+ "seek": "scripts/explainer/124-popvanish.html",
+ "style": "Main web reel Fri 1 Jan, the November look (design/nov-look.md, house web-nov-classic). A table booking popup opens softly and is gone in one frame on Close; with allow-discrete it stays until its fade is done.",
+ "dur": 24.3,
+ "fps": 60,
+ "grain": 4,
+ "vignette": true,
+ "cover": 1.9,
+ "voice": {
+  "text": "Why does your popup vanish; when you close it? You gave it a fade, and it opens softly. But on close, it turns to display none right away, so nobody sees the fade. Here's the fix: add allow discrete to the transition. Now the popup stays until the fade is done. Works on popups, menus and messages.",
+  "voice": "af_heart",
+  "speed": 0.87,
+  "gap": [
+   0.5,
+   0.55,
+   0.55,
+   0.55,
+   0.55
+  ]
+ },
+ "caption": "Popup fades in but vanishes when you close it? 🍜 Your fade is there, it just never gets seen.\n\nThe moment a popup closes, the browser sets it to display: none. It's gone in the first frame, so there is nothing left to fade.\n\nLet display wait for the fade:\n\n.popup {\n  opacity: 0;\n  transition: .4s allow-discrete;\n}\n.popup[open] {\n  opacity: 1;\n}\n\nNow it stays on the page until the fade is done. Works on dialogs, menus and messages that open and close with display.\n\nWant it to fade in too? Add @starting-style with opacity: 0, as in our earlier popup reel.\n\nWorks in Chrome, Edge and Safari 18. In Firefox it still closes at once, nothing breaks.\n\nSource: MDN, transition-behavior.\n\nSend this to whoever builds your popups.\n\nFollow for a one-line fix every day.\nWhat should we fix next? Tell us what bugs you on your phone 👇",
+ "keywords": [
+  "css popup animation",
+  "dialog close animation",
+  "allow-discrete",
+  "transition-behavior",
+  "css exit animation",
+  "web design",
+  "css"
+ ],
+ "hashtags": [
+  "#css",
+  "#webdev",
+  "#uidesign",
+  "#frontend",
+  "#csstips"
+ ],
+ "sources": [
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/transition-behavior",
+   "note": "allow-discrete lets display take part in a transition, so the element stays visible for the whole exit; support from MDN browser-compat-data 8.1.14: display transitions in Chrome 117, Safari 18, not Firefox"
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog",
+   "note": "a closed dialog is display: none"
+  }
+ ],
+ "series": {
+  "n": 90
+ },
+ "qa": {
+  "subject": [
+   36,
+   206,
+   504,
+   512
+  ],
+  "palette": {
+   "look": "web-nov-classic",
+   "ground": [
+    "#121110"
+   ],
+   "lead": "#ffb547",
+   "support": [
+    "#1c1a1f",
+    "#24222a",
+    "#34303c"
+   ],
+   "text": "#f2efe8",
+   "hot": "#ff5a4a"
+  },
+  "focus": {
+   "demo": [
+    36,
+    206,
+    504,
+    512
+   ],
+   "subject": [
+    36,
+    206,
+    504,
+    512
+   ],
+   "from": 2.6,
+   "to": 8.6
+  }
+ },
+ "max_len": 25,
+ "sound": "real",
+ "capture": {
+  "noGpu": true
+ },
+ "calm": {
+  "dur": 21.254448275862064,
+  "beats": [
+   [
+    0,
+    5.748137931034481,
+    "the popup opens softly and vanishes on close"
+   ],
+   [
+    5.748137931034481,
+    10.93627586206896,
+    "display none hides the fade"
+   ],
+   [
+    10.93627586206896,
+    21.254448275862064,
+    "the fix: it stays until the fade is done"
+   ]
+  ],
+  "steps": [
+   [
+    0,
+    5.748137931034481
+   ],
+   [
+    5.748137931034481,
+    10.836275862068959
+   ],
+   [
+    10.836275862068959,
+    21.254448275862064,
+    "loop"
+   ]
+  ],
+  "moves": [
+   [
+    2.7835862068965516,
+    3.333586206896552,
+    "the card moves into place"
+   ],
+   [
+    14.979551724137924,
+    16.615379310344828,
+    "the slow fade"
+   ],
+   [
+    11.883379310344822,
+    13.404689655172408,
+    "the rule types"
+   ]
+  ]
+ }
+}

@@ -62,6 +62,7 @@ The best result this month is a repost (31 Oct numbers wiggle as a trial: 6,012 
 407. So the web trial queue (design/trial-plan.json) runs 5 one-variable experiments (client 20 Dec: trials are how we learn) and 2 reposts
 of 10k+ or 2,000+ winners a week, with a fresh first line. Cheapest experiment to add: the same day's main reel with a second
 opening, as the trial.
+**Paused 27 Dec (coordinator): no new winner reposts until the review on Mon 4 Jan.** Why: `repostRhythm.paused` in design/trial-plan.json.
 Weekly rhythm (client 22 Dec, yes to "two reposts, starting Thursday"): the 2 reposts are EXTRA trial posts on top of the daily experiment, from
 Thu 24 Dec, every Thursday and Sunday at 14:00 IST (6 h before the 20:00 posts; the post hour made almost no difference to reach, and 23:00 was too late to ask of the client). Each is its own row
 in the app on its day, marked "Repost · Trial ON · Auto-share OFF"; the client posts it himself. Picks and first lines live in

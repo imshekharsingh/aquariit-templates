@@ -22,6 +22,8 @@ The first 3 seconds of the film decide reach; words help the right people find a
    nobody searches them. Every tag must be true of the reel.
 Then a **Shorts title** in templates/studio/shorts.json, `reels.<reel>.title`: the search phrase first, 70 letters or fewer, then " #Shorts". Leave `description`
 out and it is made from the caption. Start every title differently: the double-post guard refuses look-alikes.
+Title test (client, 27 Dec 2026): five Turns Out Shorts (egg, popcorn, toast, teapot, tape) open with a true fact that sounds odd instead of the search phrase; golf,
+can, jeans, table and zip keep theirs. Don't change either set. Read Sat 9 Jan, together with the search share below, split by set.
 
 ## Per channel
 | | First line | Shorts title | Hashtags, after the subject |
