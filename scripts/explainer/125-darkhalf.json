@@ -1,0 +1,153 @@
+{
+ "name": "showreel-125-darkhalf",
+ "seek": "scripts/explainer/125-darkhalf.html",
+ "style": "Main web reel Thu 7 Jan, the November look (design/nov-look.md, house web-nov-classic). A dark cabin booking page, fine for a second; the picture runs back and the date, the list, the tick box and the note turn white; color-scheme: dark turns them dark again.",
+ "dur": 22.7,
+ "fps": 60,
+ "grain": 4,
+ "vignette": true,
+ "cover": 2.4,
+ "voice": {
+  "text": "Why is half of your dark page; still white? You painted the background. But the date, the list and the tick box are drawn by the browser, and it thinks your page is light. Here's the fix: color scheme, dark. Now the browser draws them dark too. Works on fields, lists and scroll bars.",
+  "voice": "af_heart",
+  "speed": 0.87,
+  "gap": [
+   0.5,
+   0.55,
+   0.55,
+   0.55,
+   0.55
+  ]
+ },
+ "caption": "Dark mode done, but your form fields are still white? 🌙 You painted the background. You didn't paint the date, the list, the tick box or the scroll bar.\n\nThe browser draws those, and it thinks your page is light until you say otherwise:\n\n:root {\n  color-scheme: dark;\n}\n\nNow it draws them dark too, with no extra styling. Anything you gave your own colours stays as you made it.\n\nPage has a light and a dark version? Use color-scheme: light dark, and it follows the visitor's setting.\n\nWorks in every major browser.\n\nSource: MDN, color-scheme.\n\nSend this to whoever built your dark mode.\n\nFollow for a one-line fix every day.\nWhat should we fix next? Tell us what bugs you on your phone 👇",
+ "keywords": [
+  "css color-scheme",
+  "dark mode form fields",
+  "dark mode white input",
+  "date picker dark mode",
+  "dark scrollbar css",
+  "web design",
+  "css"
+ ],
+ "hashtags": [
+  "#css",
+  "#darkmode",
+  "#webdev",
+  "#uidesign",
+  "#csstips"
+ ],
+ "sources": [
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/color-scheme",
+   "note": "color-scheme sets which colour schemes an element is drawn in: form controls, scroll bars and the canvas; support from MDN browser-compat-data 8.1.14: Chrome 81, Safari 13, Firefox 96"
+  }
+ ],
+ "series": {
+  "n": 96
+ },
+ "qa": {
+  "subject": [
+   36,
+   206,
+   504,
+   512
+  ],
+  "palette": {
+   "look": "web-nov-classic",
+   "ground": [
+    "#121110"
+   ],
+   "lead": "#ffb547",
+   "support": [
+    "#1c1a1f",
+    "#24222a",
+    "#34303c"
+   ],
+   "text": "#f2efe8",
+   "hot": "#ff5a4a"
+  },
+  "focus": {
+   "demo": [
+    36,
+    206,
+    504,
+    512
+   ],
+   "subject": [
+    36,
+    206,
+    504,
+    512
+   ],
+   "from": 2.6,
+   "to": 8.6
+  }
+ },
+ "max_len": 25,
+ "sound": "real",
+ "capture": {
+  "noGpu": true
+ },
+ "experiment": {
+  "id": "result-first",
+  "change": "the fixed result for 0.4 s, a quick rewind, all of the fault by 1 s (97-toggle held the fixed result for 1.1 s)",
+  "vs": "median"
+ },
+ "calm": {
+  "dur": 20.47475862068965,
+  "beats": [
+   [
+    0,
+    4.662965517241379,
+    "dark page, rewind, white parts"
+   ],
+   [
+    4.662965517241379,
+    11.192413793103448,
+    "the browser draws them"
+   ],
+   [
+    11.192413793103448,
+    20.47475862068965,
+    "the fix: all of it dark"
+   ]
+  ],
+  "steps": [
+   [
+    0,
+    4.662965517241379
+   ],
+   [
+    4.662965517241379,
+    11.092413793103447
+   ],
+   [
+    11.092413793103447,
+    20.47475862068965,
+    "loop"
+   ]
+  ],
+  "moves": [
+   [
+    2.4564827586206897,
+    3.00648275862069,
+    "the card moves into place"
+   ],
+   [
+    5.210068965517241,
+    7.454931034482759,
+    "each white part is marked"
+   ],
+   [
+    11.915965517241379,
+    13.175655172413794,
+    "the rule types"
+   ],
+   [
+    13.643724137931034,
+    15.193724137931035,
+    "the parts turn dark"
+   ]
+  ]
+ }
+}

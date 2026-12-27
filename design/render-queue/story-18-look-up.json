@@ -1,0 +1,19 @@
+{
+  "workflow": "blender.yml",
+  "posts": "2027-01-09T13:00",
+  "since": "2026-12-27T13:00",
+  "inputs": {
+    "scene": "story_lift",
+    "name": "story-18-look-up",
+    "frames": "732",
+    "samples": "16",
+    "parts": "16",
+    "at_once": "8",
+    "preview": "false"
+  },
+  "finish": {
+    "name": "story-18-look-up",
+    "captions": "story_lift.captions.json",
+    "sound": "snd_story_lift.py"
+  }
+}

@@ -5,7 +5,7 @@
 import { sendPush, PUSH_HOST } from './push.js';
 import { onceClaim, onceMark, plannedTrial, isRepost, againFor } from './post-once.js';
 import { uploadWatch, watchList, checkInstagram, checkYouTube } from './upload-watch.js';
-import { numbersTick, backlogTick, READS_SQL } from './numbers.js';
+import { numbersTick, recentTick, backlogTick, READS_SQL } from './numbers.js';
 import { journeyApi, versionsOf, verLabel } from './journey.js';
 import { plan, NOTIFY_TYPES, istParts, fill, planToday } from './notify.js';
 import SLOT_CONFIG from '../design/slots.json' with { type: 'json' };
@@ -227,6 +227,9 @@ export const DAILY_SQL = 'SELECT x.ig_id, x.day, x.reach FROM ig_media m CROSS J
 // the private store under cache/. Every save raises that account's stamp in the same batch as its last rows; a kept answer counts only while its stamp and its
 // UTC day still match, so an old copy can never pass as current. One row read instead of hundreds or thousands. Test: scripts/qa/number-copies-test.mjs
 const STAMP_SQL = 'CREATE TABLE IF NOT EXISTS num_stamp (k TEXT PRIMARY KEY, n INTEGER NOT NULL)';
+// when the newest reels were last refreshed (the hourly read of the last 48 hours), beside the time of the last full read
+const recentAt = (db, k) => db.prepare('INSERT INTO num_stamp (k, n) VALUES (?1, ?2) ON CONFLICT(k) DO UPDATE SET n = excluded.n').bind('recent:' + k, Date.now());
+const isoOf = (n) => (n ? new Date(n).toISOString() : null);
 const bump = (db, k) => db.prepare('INSERT INTO num_stamp (k, n) VALUES (?1, 1) ON CONFLICT(k) DO UPDATE SET n = n + 1').bind(k);
 async function kept(env, db, k, name, build) {
   const file = `cache/${name}.json`, day = new Date().toISOString().slice(0, 10), send = (t) => new Response(t, { headers: jsonHeaders });
@@ -294,7 +297,7 @@ async function perfApi(request, env, p, url) {
     // the share that left in the first 3 seconds, from each post's latest reading that has it (the Library's "Fewest left early", client 25 Dec 2026)
     if (who) { const sk = {}; for (const r of ((await db.prepare(SKIP_SQL).bind(who).all()).results || [])) { try { const v = JSON.parse(r.extra).reels_skip_rate; if (typeof v === 'number') sk[r.ig_id] = Math.round((v <= 1 ? v * 100 : v) * 10) / 10; } catch { /* cut short */ } }
       for (const m of media.results || []) m.skip_pct = sk[m.ig_id] ?? null; }
-    const outp = { account: (acc.results || []).reverse(), accounts: (names.results || []).map((r) => r.username), media: media.results || [], updated: (last && last.d) || null, read_at: (rd && rd.at) || null };
+    const outp = { account: (acc.results || []).reverse(), accounts: (names.results || []).map((r) => r.username), media: media.results || [], updated: (last && last.d) || null, read_at: (rd && rd.at) || null, recent_at: who ? isoOf((await db.prepare('SELECT n FROM num_stamp WHERE k = ?1').bind('recent:ig:' + who).first())?.n) : null };
     if (who && extra) { // for scripts/audit-numbers.mjs: per-run readings (and the older daily rows), latest audience, daily insights
       const since = new Date(Date.now() - days * 864e5).toISOString();
       const runs = await db.prepare(RUNS_SQL).bind(who, since).all();
@@ -332,7 +335,7 @@ async function perfApi(request, env, p, url) {
       const x = m.metrics;
       if (x && typeof x === 'object') st.push(db.prepare('INSERT INTO ig_metrics (ig_id, day, views, reach, likes, comments, saves, shares, watch_avg_ms, watch_total_ms) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10) ON CONFLICT(ig_id, day) DO UPDATE SET views = excluded.views, reach = excluded.reach, likes = excluded.likes, comments = excluded.comments, saves = excluded.saves, shares = excluded.shares, watch_avg_ms = excluded.watch_avg_ms, watch_total_ms = excluded.watch_total_ms')
         .bind(m.ig_id, day, nInt(x.views), nInt(x.reach), nInt(x.likes), nInt(x.comments), nInt(x.saves), nInt(x.shares), nInt(x.watch_avg_ms), nInt(x.watch_total_ms)));
-      if (x && typeof x === 'object' && x.reach != null) { let ex = null; try { ex = x.extra && typeof x.extra === 'object' && Object.keys(x.extra).length ? JSON.stringify(x.extra).slice(0, 600) : null; } catch { /* none */ }
+      if (b.history !== false && x && typeof x === 'object' && x.reach != null) { let ex = null; try { ex = x.extra && typeof x.extra === 'object' && Object.keys(x.extra).length ? JSON.stringify(x.extra).slice(0, 600) : null; } catch { /* none */ }
         st.push(db.prepare('INSERT OR REPLACE INTO ig_media_runs (ig_id, at, views, reach, saves, shares, watch_avg_ms, follows, profile_visits, profile_activity, extra) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11)')
           .bind(m.ig_id, at, nInt(x.views), nInt(x.reach), nInt(x.saves), nInt(x.shares), nInt(x.watch_avg_ms), nInt(x.follows), nInt(x.profile_visits), nInt(x.profile_activity), ex)); }
     }
@@ -344,6 +347,7 @@ async function perfApi(request, env, p, url) {
         st.push(db.prepare('INSERT OR REPLACE INTO ig_insights_day (day, username, metric, value) VALUES (?1, ?2, ?3, ?4)').bind(r.day, uname, r.metric, nInt(r.value)));
     }
     if (uname && b.post_check !== true && list.length) st.push(db.prepare('INSERT INTO ig_reads (username, at, posts) VALUES (?1, ?2, ?3) ON CONFLICT(username) DO UPDATE SET at = excluded.at, posts = excluded.posts').bind(uname, at, list.length));
+    if (uname && st.length && b.history === false) st.push(recentAt(db, 'ig:' + uname));
     if (uname && st.length) st.push(bump(db, 'ig:' + uname));   // last, so half a save never marks the kept answers old
     for (let i = 0; i < st.length; i += 90) await db.batch(st.slice(i, i + 90));
     return jres({ ok: true, day, statements: st.length });
@@ -1296,6 +1300,21 @@ async function shortsApi(request, env) {
 // ---- What went out (client, 24 Dec 2026 12:58 IST: "what's gone out today and platforms ... give me option to mark done so that it goes away"): one item per
 // reel or trial of today and yesterday (IST), with Instagram and Shorts side by side. A platform is "up" only on a confirmed upload; "uploading" while it is on
 // its way, "failed" once it was refused or is 45 min late. Done (out_seen) only means he looked at it: nothing here changes a posted state or is read by the uploader.
+// SUGGESTIONS (client, 26 Dec 2026): templates/studio/suggestions.json holds them, this holds what he did with each. One empty file per answer in the private
+// store, suggest/<id>.done or .skip, so nothing reads the database and two taps never overwrite each other. An answered id never comes back.
+// GET /api/suggest -> { state: { id: 'done' | 'skip' } }   POST { id, as: 'done' | 'skip' | null }  (null = undo)
+async function suggestApi(request, env) {
+  if (!env.REELS) return jres({ error: 'no-store' }, 501);
+  try {
+    if (request.method === 'GET') { const state = {}; let cursor; do { const r = await env.REELS.list({ prefix: 'suggest/', cursor, limit: 1000 }); for (const o of r.objects) { const m = /^suggest\/([a-z0-9-]+)\.(done|skip)$/.exec(o.key); if (m) state[m[1]] = m[2]; } cursor = r.truncated ? r.cursor : null; } while (cursor); return jres({ state }); }
+    if (request.method !== 'POST' || request.headers.get('X-Requested-With') !== 'reel' || !(await isPrimary(request, env))) return jres({ error: 'forbidden' }, 403);
+    let b = null; try { b = await request.json(); } catch { /* below */ }
+    if (!b || !/^[a-z0-9-]{3,60}$/.test(b.id || '') || ![null, 'done', 'skip'].includes(b.as)) return jres({ error: 'bad-request' }, 400);
+    if (b.as) await env.REELS.put(`suggest/${b.id}.${b.as}`, '');
+    for (const k of ['done', 'skip']) if (k !== b.as) await env.REELS.delete(`suggest/${b.id}.${k}`);
+    return jres({ ok: true });
+  } catch { return jres({ error: 'store-unavailable' }, 503); }
+}
 // GET /api/out -> { items: [{ key, reel, ch, trial, first, ig: { st, at, url }, yt: { st, at, url } | null, bad, seen }] } newest first; POST { key, seen }
 const READY_LINE = 'Ready, waiting for his time';   // scripts/ig-publish.mjs hisTime
 const OUT_FROM = '2026-12-24', OUT_LATE_MS = 45 * 60e3;
@@ -1569,6 +1588,7 @@ async function runCron(env, cron, scheduled) { tickNo++;
     try { await queueTick(env, scheduled || Date.now()); } catch { /* the next one, 10 minutes later */ }
     try { await limitsTick(wakeToken(env), POST_REPO, scheduled || Date.now()); } catch { /* the next hour */ }
     // Instagram numbers at 5:45, 12, 6 and 11 PM (src/numbers.js)
+    try { const h = await recentTick(env.DB, wakeToken(env), POST_REPO, scheduled || Date.now()); if (h) r = { recent: h, ...(typeof r === 'object' && r ? r : { out: r }) }; } catch { /* the next hour */ }
     try { const n = await numbersTick(env.DB, wakeToken(env), POST_REPO, scheduled || Date.now()); if (n) r = { numbers: n, ...(typeof r === 'object' && r ? r : { out: r }) }; } catch { /* the next tick */ }
     try { const b = await backlogTick(env.DB, wakeToken(env), POST_REPO, SHORTS_WORDS.backlog, scheduled || Date.now()); if (b) r = { shorts: b, ...(typeof r === 'object' && r ? r : { out: r }) }; } catch { /* the next tick */ } }
   await cronLog(env, cron, scheduled, JSON.stringify(r));
@@ -1776,15 +1796,16 @@ async function autoState(env, db, names, approvals = []) {
   const video = {}; for (const n of names) video[n] = !!(env.REELS && (await env.REELS.head('v/' + n + '.mp4')));
   // read fresh every time, but only these reels' own marks (25 Dec 2026): the whole list was read three times every 2 minutes
   return { uploaded: new Set((await marksOf(db, names)).map((r) => r.id)), holds: new Set((await all('SELECT reel FROM auto_hold')).map((r) => r.reel)),
-    off: new Set((await all('SELECT ch FROM auto_switch WHERE off = 1')).map((r) => r.ch)), rows, tries, video, approvals, trials };
+    off: new Map((await all('SELECT ch, at FROM auto_switch WHERE off = 1')).map((r) => [r.ch, r.at])), rows, tries, video, approvals, trials };
 }
+// (a paused channel's reels too: they wait for him to turn uploads on again, so nothing asks him to post them by hand, 26 Dec 2026)
 // reels the studio will post itself: the app shows them as "the studio posts this" and the post-now reminders leave them out
 // (a read fault throws: the reminders wait for the next tick instead of asking him to post a reel the studio is posting)
 async function autoOwned(env, db, caps) {
   const approvals = await autoApprovals(env, caps), es = autoEntries(approvals, caps).filter((e) => !e.trial && caps[e.reel]); if (!es.length) return new Set();
   const st = await autoState(env, await autoDb(env) || db, es.map((e) => e.reel), approvals);
   return new Set(es.filter((e) => { const c = (AUTO_CONFIG.channels || {})[e.ch], m = caps[e.reel];
-      return c && c.on && m.channel === e.ch && !st.off.has(e.ch) && !st.holds.has(e.reel) && !m.hidden && (st.tries[e.reel] || 0) < (AUTO_CONFIG.max_attempts || 2); }).map((e) => e.reel));
+      return c && c.on && m.channel === e.ch && !st.holds.has(e.reel) && !m.hidden && (st.tries[e.reel] || 0) < (AUTO_CONFIG.max_attempts || 2); }).map((e) => e.reel));
 }
 export async function autoPost(env, now = Date.now()) {
   const db = await autoDb(env); if (!db) return { error: 'no db' };
@@ -1888,8 +1909,17 @@ async function autoApi(request, env) {
     if (request.headers.get('X-Requested-With') !== 'reel') return jres({ error: 'forbidden' }, 403);
     let b = null; try { b = await request.json(); } catch { /* below */ }
     const t = new Date().toISOString();
-    if (b && typeof b.ch === 'string' && AUTO_CONFIG.channels[b.ch]) await db.prepare('INSERT INTO auto_switch (ch, off, at) VALUES (?1, ?2, ?3) ON CONFLICT(ch) DO UPDATE SET off = excluded.off, at = excluded.at').bind(b.ch, b.off ? 1 : 0, t).run();
-    else if (b && typeof b.reel === 'string' && (POST_REEL.test(b.reel) || REVIEW_KEY.test(b.reel))) { if (b.hold) await db.prepare('INSERT INTO auto_hold (reel, at) VALUES (?1, ?2) ON CONFLICT(reel) DO NOTHING').bind(b.reel, t).run(); else await db.prepare('DELETE FROM auto_hold WHERE reel = ?1').bind(b.reel).run(); }
+    const chs = b && b.ch === 'all' ? Object.keys(AUTO_CONFIG.channels) : b && typeof b.ch === 'string' && AUTO_CONFIG.channels[b.ch] ? [b.ch] : [];
+    // one tap pauses a channel or all of them, in one go; a channel already in that state keeps the time it was switched
+    if (chs.length) await db.batch(chs.map((ch) => db.prepare('INSERT INTO auto_switch (ch, off, at) VALUES (?1, ?2, ?3) ON CONFLICT(ch) DO UPDATE SET off = excluded.off, at = excluded.at WHERE auto_switch.off <> excluded.off').bind(ch, b.off ? 1 : 0, t)));
+    else if (b && typeof b.reel === 'string' && (POST_REEL.test(b.reel) || REVIEW_KEY.test(b.reel))) {
+      if (b.hold && b.hand) {   // "Post this one myself": never while the studio is putting it up, or once it is up (that would be a second post)
+        const tr = /^trial:(.+)$/.exec(b.reel); if (tr) await trialDb(env);
+        const w = await (tr ? db.prepare('SELECT state, at FROM ig_trial WHERE day = ?1').bind(tr[1]) : db.prepare('SELECT state, at FROM ig_publish WHERE reel = ?1').bind(b.reel)).first(), up = !tr && await db.prepare('SELECT id FROM reel_uploaded WHERE id = ?1').bind(b.reel).first();
+        if (up || (w && w.state === 'posted')) return jres({ error: 'up', why: 'it\u2019s already on Instagram' }, 409);
+        if (w && w.state !== 'failed' && Date.now() - Date.parse(w.at) < POST_STALE_MS) return jres({ error: 'busy', why: 'the studio is putting it up right now. If that fails, you can post it yourself' }, 409);
+      }
+      if (b.hold) await db.prepare('INSERT INTO auto_hold (reel, at) VALUES (?1, ?2) ON CONFLICT(reel) DO NOTHING').bind(b.reel, t).run(); else await db.prepare('DELETE FROM auto_hold WHERE reel = ?1').bind(b.reel).run(); }
     else return jres({ error: 'bad-request' }, 400);
   }
   try {
@@ -1901,7 +1931,7 @@ async function autoApi(request, env) {
     const state = (!e.trial && st.uploaded.has(e.reel)) || (row && row.state === 'posted') ? 'posted' : row && row.state !== 'failed' ? 'posting' : st.holds.has(id) ? 'held' : !c.on || st.off.has(e.ch) ? 'off' : p && p.act === 'warn' ? 'problem' : row && row.state === 'failed' ? 'failed' : 'armed';
     return { reel: e.reel, key: e.key, ch: e.ch, postOn: e.postOn, postAt: e.postAt, title: hookLine(m.caption), state, why: p ? p.why : '', error: row && row.state === 'failed' ? row.error : null, permalink: row ? row.permalink : null, tries: st.tries[id] || 0, trial: e.trial };
   });
-  const channels = Object.fromEntries(Object.entries(AUTO_CONFIG.channels).map(([k, c]) => [k, { studio: !!c.on, app: !st.off.has(k), account: c.account || null }]));
+  const channels = Object.fromEntries(Object.entries(AUTO_CONFIG.channels).map(([k, c]) => [k, { studio: !!c.on, app: !st.off.has(k), account: c.account || null, since: st.off.get(k) || null }]));
   return jres({ release: 'approval', trials: !!AUTO_CONFIG.trials, channels, reels, held: [...st.holds] });
   } catch { return jres({ error: 'db-unavailable' }, 503); }
 }
@@ -2003,12 +2033,13 @@ async function ytVideos(request, env) {
       const at = new Date().toISOString(), put = db.prepare(`INSERT INTO yt_video (id, ch, reel, title, published, views, likes, comments, seconds, status, fault, watch_s, watch_pct, read_at) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14)
         ON CONFLICT(id) DO UPDATE SET ch = ?2, reel = ?3, title = ?4, published = ?5, views = ?6, likes = ?7, comments = ?8, seconds = ?9, status = ?10, fault = ?11, watch_s = COALESCE(?12, watch_s), watch_pct = COALESCE(?13, watch_pct), read_at = ?14`);
       const sets = list.map((v) => put.bind(v.id, ch, REEL_NAME.test(v.reel || '') ? v.reel : null, nStr(v.title, 200), new Date(v.publishedAt).toISOString(), num(v.views), num(v.likes), num(v.comments), num(v.seconds), nStr(v.status, 20), nStr(v.fault, 200) || '', num(v.watchSeconds), num(v.watchPct), at));
+      // partial = only the newest Shorts were read (the hourly refresh): the channel's own read time stays, so older numbers never look newer than they are
       await db.batch([...sets, db.prepare('DELETE FROM yt_video WHERE ch = ?1 AND published >= ?2 AND read_at <> ?3').bind(ch, new Date(b.from).toISOString(), at),
-        db.prepare('INSERT INTO yt_channel (ch, subscribers, read_at) VALUES (?1, ?2, ?3) ON CONFLICT(ch) DO UPDATE SET subscribers = ?2, read_at = ?3').bind(ch, num(b.subscribers), at), bump(db, 'yt')]);
+        b.partial === true ? db.prepare('UPDATE yt_channel SET subscribers = COALESCE(?2, subscribers) WHERE ch = ?1').bind(ch, num(b.subscribers)) : db.prepare('INSERT INTO yt_channel (ch, subscribers, read_at) VALUES (?1, ?2, ?3) ON CONFLICT(ch) DO UPDATE SET subscribers = ?2, read_at = ?3').bind(ch, num(b.subscribers), at), ...(b.partial === true ? [recentAt(db, 'yt')] : []), bump(db, 'yt')]);
       return jres({ ok: true, saved: list.length });
     }
     return await kept(env, db, 'yt', 'yt-videos', async () => { const v = (await db.prepare('SELECT * FROM yt_video ORDER BY published DESC').all()).results || [], c = (await db.prepare('SELECT * FROM yt_channel').all()).results || [];
-    return { readAt: c.map((r) => r.read_at).sort().pop() || null, channels: Object.fromEntries(c.map((r) => [r.ch, { subscribers: r.subscribers, readAt: r.read_at }])),
+    return { readAt: c.map((r) => r.read_at).sort().pop() || null, recentAt: isoOf((await db.prepare("SELECT n FROM num_stamp WHERE k = 'recent:yt'").first())?.n), channels: Object.fromEntries(c.map((r) => [r.ch, { subscribers: r.subscribers, readAt: r.read_at }])),
       videos: v.map((r) => ({ id: r.id, ch: r.ch, reel: r.reel, title: r.title, publishedAt: r.published, url: 'https://youtube.com/shorts/' + r.id, views: r.views, likes: r.likes, comments: r.comments, seconds: r.seconds, status: r.status, fault: r.fault || '', watchSeconds: r.watch_s, watchPct: r.watch_pct, readAt: r.read_at })) }; });
   } catch { return jres({ error: 'db-unavailable' }, 503); }
 }
@@ -2793,7 +2824,7 @@ export default {
     if (p === '/api/slots' && request.method === 'GET') return signedIn ? jres({ slots: SLOT_CONFIG.slots, reviewOn: SLOT_CONFIG.reviewOn }) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });
     if (p === '/api/version' && request.method === 'GET') return signedIn ? appVersion(env).then((v) => new Response(JSON.stringify({ v }), { headers: { 'Content-Type': 'application/json', ...noStore } })) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });
     if (p === '/yt/connect' || p === '/yt/callback') return signedIn ? ytConnect(request, env, p, url) : go('/login?next=' + encodeURIComponent(p === '/yt/connect' ? p + url.search : '/yt/connect'));   // YouTube connect: the signed-in app only (23 Dec 2026)
-    if (p.startsWith('/api/')) return signedIn ? (p === '/api/comments' || p.startsWith('/api/comments/')) ? ((await isPrimary(request, env)) ? commentsOf(env).api(request, p) : jres({ error: 'forbidden' }, 403)) : p === '/api/yt/videos' ? ytVideos(request, env) : (p === '/api/yt' || p === '/api/yt/access') ? ytApi(request, env, p, url) : (p === '/api/projects' ? projectsApi(request, env) : p.startsWith('/api/stage') ? stageApi(request, env, p, ctx) : (p === '/api/post' || p.startsWith('/api/post/')) ? postApi(request, env, p) : p === '/api/auto' ? autoApi(request, env) : p === '/api/upload-watch' ? accessApi(request, env) : (p === '/api/trial' || p.startsWith('/api/trial/')) ? trialApi(request, env, p) : p.startsWith('/api/uploaded') ? uploadedApi(request, env, p) : p.startsWith('/api/perf') ? perfApi(request, env, p, url) : p.startsWith('/api/cards') ? cardsApi(request, env, p) : p.startsWith('/api/asks') ? asksApi(request, env, p, url, ctx) : p.startsWith('/api/feedback') ? feedbackApi(request, env, p, url, ctx) : p === '/api/lab' ? labApi(request, env, p, ctx) : (p === '/api/review' || p.startsWith('/api/review/')) ? reviewApi(request, env, p, ctx) : p === '/api/shorts/claim' ? shortsClaim(request, env) : p === '/api/shorts' ? shortsApi(request, env) : p === '/api/out' ? outApi(request, env) : p.startsWith('/api/refs') ? refsApi(request, env, p, url) : (p === '/api/spare' || p.startsWith('/api/push/')) ? spareApi(request, env, p, url) : p.startsWith('/api/stills') ? stillsApi(request, env, p) : p === '/api/drafts' ? draftsApi(request, env, p, url) : p === '/api/showreels' ? showreelList(env) : p === '/api/tests' ? testsList(env) : p === '/api/journey' && request.method === 'GET' ? journeyFast(env, ctx) : jres({ error: 'not-found' }, 404)) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });
+    if (p.startsWith('/api/')) return signedIn ? (p === '/api/comments' || p.startsWith('/api/comments/')) ? ((await isPrimary(request, env)) ? commentsOf(env).api(request, p) : jres({ error: 'forbidden' }, 403)) : p === '/api/suggest' ? suggestApi(request, env) : p === '/api/yt/videos' ? ytVideos(request, env) : (p === '/api/yt' || p === '/api/yt/access') ? ytApi(request, env, p, url) : (p === '/api/projects' ? projectsApi(request, env) : p.startsWith('/api/stage') ? stageApi(request, env, p, ctx) : (p === '/api/post' || p.startsWith('/api/post/')) ? postApi(request, env, p) : p === '/api/auto' ? autoApi(request, env) : p === '/api/upload-watch' ? accessApi(request, env) : (p === '/api/trial' || p.startsWith('/api/trial/')) ? trialApi(request, env, p) : p.startsWith('/api/uploaded') ? uploadedApi(request, env, p) : p.startsWith('/api/perf') ? perfApi(request, env, p, url) : p.startsWith('/api/cards') ? cardsApi(request, env, p) : p.startsWith('/api/asks') ? asksApi(request, env, p, url, ctx) : p.startsWith('/api/feedback') ? feedbackApi(request, env, p, url, ctx) : p === '/api/lab' ? labApi(request, env, p, ctx) : (p === '/api/review' || p.startsWith('/api/review/')) ? reviewApi(request, env, p, ctx) : p === '/api/shorts/claim' ? shortsClaim(request, env) : p === '/api/shorts' ? shortsApi(request, env) : p === '/api/out' ? outApi(request, env) : p.startsWith('/api/refs') ? refsApi(request, env, p, url) : (p === '/api/spare' || p.startsWith('/api/push/')) ? spareApi(request, env, p, url) : p.startsWith('/api/stills') ? stillsApi(request, env, p) : p === '/api/drafts' ? draftsApi(request, env, p, url) : p === '/api/showreels' ? showreelList(env) : p === '/api/tests' ? testsList(env) : p === '/api/journey' && request.method === 'GET' ? journeyFast(env, ctx) : jres({ error: 'not-found' }, 404)) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });
     // Read-only reel key (owner, 23 Nov 2026): critic and review sessions fetch the final reel files with Authorization: Bearer <REELS_READ_KEY>.
     // It opens ONLY GET/HEAD of /reels/<file> from R2: no API, no app pages, no writes, no site-copy fallback. Unset or empty secret = off.
     if (!signedIn && (await readKeyOk(request, env))) {

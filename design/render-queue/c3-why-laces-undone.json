@@ -1,0 +1,20 @@
+{
+  "workflow": "blender.yml",
+  "posts": "2026-12-30T13:00",
+  "since": "2026-12-27T11:00",
+  "inputs": {
+    "scene": "laces_undone",
+    "name": "c3-why-laces-undone",
+    "frames": "654",
+    "samples": "16",
+    "parts": "16",
+    "at_once": "8",
+    "preview": "false"
+  },
+  "finish": {
+    "name": "c3-why-laces-undone",
+    "captions": "laces_undone.captions.json",
+    "sound": "snd_laces_undone.py",
+    "voice_run": "52063761940"
+  }
+}

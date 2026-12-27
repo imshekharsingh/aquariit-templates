@@ -1,0 +1,14 @@
+{
+  "workflow": "showreel.yml",
+  "posts": "2027-01-01T14:00",
+  "since": "2026-12-27T11:00",
+  "order": 40,
+  "machines": 3,
+  "minutes": 20,
+  "inputs": {
+    "config": "scripts/explainer/124-popvanish.json",
+    "seconds": "24.3",
+    "parts": "3",
+    "finish": "no"
+  }
+}

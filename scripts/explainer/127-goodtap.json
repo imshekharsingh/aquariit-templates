@@ -1,0 +1,185 @@
+{
+ "name": "showreel-127-goodtap",
+ "seek": "scripts/explainer/127-goodtap.html",
+ "style": "Main web reel Tue 5 Jan, the November look (design/nov-look.md, house web-nov-classic). Three small motions, each at real speed and then four times slower: a button that gives, a wrong code that shakes, cards that arrive one by one.",
+ "dur": 24.9,
+ "fps": 60,
+ "grain": 4,
+ "vignette": true,
+ "cover": 2.2,
+ "voice": {
+  "text": "Why do some apps feel so good; to tap? Three small motions. One: the button gives under your finger, then softly springs back. Two: a wrong code shakes, like a head saying no. Three: the cards arrive one by one, so your eyes can easily keep up. Save them, or send them to whoever builds your app.",
+  "voice": "af_heart",
+  "speed": 0.87,
+  "gap": [
+   0.35,
+   0.3,
+   1.4,
+   0.75,
+   1.02
+  ]
+ },
+ "caption": "Three CSS animations that make an app feel good to tap 👆 Each one is a few lines, so save this for your next build.\n\n1. The button gives, then springs back\n.button { transition: scale .4s cubic-bezier(.34, 1.56, .64, 1); }\n.button:active { scale: .92; transition-duration: .08s; }\n\n2. A wrong code shakes\n.wrong { animation: shake .35s; }\n@keyframes shake {\n  20% { translate: -12px; }\n  40% { translate: 10px; }\n  60% { translate: -7px; }\n  80% { translate: 4px; }\n}\n\n3. Cards arrive one by one\n.card {\n  animation: arrive .4s cubic-bezier(.2, 0, 0, 1) backwards;\n  animation-delay: calc(var(--i) * 70ms);\n}\n@keyframes arrive { from { opacity: 0; translate: 0 28px; } }\nGive each card its number in the HTML: style=\"--i: 0\", then 1, 2, 3.\n\niPhone: Safari only shows :active if the page listens for touch. Add it once: <body ontouchstart=\"\">\n\nSome people get dizzy from motion, so switch it off for them:\n@media (prefers-reduced-motion: reduce) {\n  .button, .wrong, .card { animation: none; transition: none; }\n}\n\nWorks in Chrome, Edge, Firefox and Safari.\n\nSend these to whoever builds your app.\n\nFollow for a one-line fix every day.\nWhich motion should we slow down next? 👇",
+ "keywords": [
+  "css button press animation",
+  "css shake animation",
+  "staggered animation css",
+  "ui micro interactions",
+  "css animation-delay",
+  "web design",
+  "css"
+ ],
+ "hashtags": [
+  "#cssanimation",
+  "#microinteractions",
+  "#uidesign",
+  "#webdev",
+  "#frontend"
+ ],
+ "sources": [
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/scale",
+   "note": "the scale property; Chrome 104, Firefox 72, Safari 14.1 (MDN browser-compat-data 8.1.14)"
+  },
+  {
+   "url": "https://web.dev/articles/add-touch-to-your-site",
+   "note": "Safari on iOS does not apply the active state by default; a touchstart listener on the body switches it on"
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/animation-delay",
+   "note": "animation-delay, calc with a custom property"
+  }
+ ],
+ "series": {
+  "n": 94,
+  "label": "THREE SMALL MOTIONS"
+ },
+ "qa": {
+  "subject": [
+   36,
+   206,
+   504,
+   512
+  ],
+  "palette": {
+   "look": "web-nov-classic",
+   "ground": [
+    "#121110"
+   ],
+   "lead": "#ffb547",
+   "support": [
+    "#1c1a1f",
+    "#24222a",
+    "#34303c"
+   ],
+   "text": "#f2efe8",
+   "hot": "#ff5a4a"
+  },
+  "focus": {
+   "demo": [
+    36,
+    206,
+    504,
+    512
+   ],
+   "subject": [
+    36,
+    206,
+    504,
+    512
+   ],
+   "from": 2.6,
+   "to": 8.6
+  }
+ },
+ "max_len": 25,
+ "sound": "real",
+ "capture": {
+  "noGpu": true
+ },
+ "experiment": {
+  "id": "slowmo-return",
+  "change": "three small motions in slow motion (last made 18 Nov), in the November look, opening on the same button with and without the motion",
+  "vs": "median"
+ },
+ "calm": {
+  "dur": 24.9,
+  "beats": [
+   [
+    0,
+    4.54,
+    "two buttons, one gives"
+   ],
+   [
+    4.54,
+    19.74,
+    "each motion at real speed, then slowed"
+   ],
+   [
+    19.74,
+    24.9,
+    "all three"
+   ]
+  ],
+  "steps": [
+   [
+    0,
+    4.54
+   ],
+   [
+    4.54,
+    9.97
+   ],
+   [
+    9.97,
+    14.11
+   ],
+   [
+    14.11,
+    19.74
+   ],
+   [
+    19.74,
+    24.9,
+    "loop"
+   ]
+  ],
+  "moves": [
+   [
+    2.48,
+    3.03,
+    "the card moves into place"
+   ],
+   [
+    4.84,
+    5.49,
+    "real speed"
+   ],
+   [
+    10.37,
+    10.72,
+    "real speed"
+   ],
+   [
+    14.41,
+    15.02,
+    "real speed"
+   ],
+   [
+    5.79,
+    8.39,
+    "slow motion"
+   ],
+   [
+    11.02,
+    12.42,
+    "slow motion"
+   ],
+   [
+    15.32,
+    17.76,
+    "slow motion"
+   ]
+  ]
+ }
+}

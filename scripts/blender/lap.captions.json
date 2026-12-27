@@ -85,7 +85,8 @@
   "from": 13.71,
   "to": 15.31,
   "lines": [
-   "So if you're away {o:for days,}"
+   "So if you're away",
+   "{o:for days,}"
   ],
   "y": 130
  },
@@ -134,7 +135,8 @@
   "from": 22.27,
   "to": 24.3,
   "lines": [
-   "and make sure it says {o:sleep.}"
+   "and make sure",
+   "it says {o:sleep.}"
   ],
   "y": 130
  },
@@ -142,7 +144,8 @@
   "from": 24.55,
   "to": 26.02,
   "lines": [
-   "And your {o:forty open tabs?}"
+   "And your",
+   "{o:forty open tabs?}"
   ],
   "y": 130
  },
