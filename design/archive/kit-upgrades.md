@@ -128,3 +128,9 @@ other November reels and 0.8 and 12 in December. The format stopped on 18 Nov. `
 scripts/explainer/starterdetails.html, changed where the old page fell short of what we know now: the whole question is readable at frame 0 (it showed one word); the opening plays the same component twice, one
 snapping and one eased, so the fault is in the picture with the words covered; the code is 16 px instead of 14; a plain dark look, real recorded sounds, the slower voice. Test scripts/qa/slowmo-starter-test.mjs
 (all 11 components; npm run check). A starting page, not a required look. Sample: project files kit-upgrades/K17-slowmo-starter/ (its captions run early: no real voice in it).
+
+## K18 rewind opening in the November starter (27 Dec 2026, morning audit)
+97-toggle (trial, 26 Dec) opened on the finished result for about a second, rewound, then showed the fault: 25 % left in the first 3 s and people watched 65 % of it, against 34-37 % and 42-47 % on the other
+previous-style web reels of 25-26 Dec. That opening was hand-built. `node scripts/starter.mjs web <slug> --nov --rewind [--trial]` now writes it: fixed page 0-1.1 s, rewind until 1.65 s, first fault at about 2 s.
+In an existing copy it is one word, `var OPEN = 'rewind'`. Test in scripts/qa/nov-starter-test.mjs (npm run check). One reel is not proof: the toggle topic may carry some of it, so the second reel decides.
+Stills: project files kit-upgrades/K18-rewind-starter/.

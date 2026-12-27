@@ -5654,3 +5654,4 @@ showreel-c3-why-escalator-brushes (Blender finish run 51511564870, 26.0 s, 38,63
 - 26 Dec 08:10 IST (new-look web trials): showreel-115-chatup (2027-01-03 13:00) is finished, looked at on frames and unhidden, with its trial-plan entry.
 - 26 Dec 08:10 IST (new-look web trials): showreel-116-popupx (2027-01-04 13:00) is finished, looked at on frames and unhidden, with its trial-plan entry.
 - 26 Dec 08:10 IST (new-look web trials): showreel-117-textswell (2027-01-05 13:00) is finished, looked at on frames and unhidden, with its trial-plan entry.
+- 27 Dec 2026 ~06:35 IST (morning audit): `node scripts/starter.mjs web <slug> --nov --rewind` opens a web reel on the fixed page, then rewinds to the fault (97-toggle: 25 % left in 3 s, one reel). No new reference.
