@@ -9214,7 +9214,7 @@
   "engine": "blender",
   "concept": "Turns Out · Why is it like that? Nº 9: why does popcorn pop? A kernel bursts, the pan follows and it all runs back; the kernel is sliced open: water in the starch turns to steam, the shell holds until it can't, and the starch puffs out; one kernel with a cracked shell never pops.",
   "note": "24 Dec 2026: made by thread 'Build the jar pop Turns Out reel' in Blender (scripts/blender/popcorn.py, words in popcorn.captions.json, sound by snd_popcorn.py, real recordings only). Uploads only on the client's approval in the app.",
-  "postOn": "2026-12-31",
+  "postOn": "2027-01-07",
   "postAt": "13:00",
   "hidden": false,
   "aiLabel": false,
@@ -10663,8 +10663,7 @@
   "note": "24 Dec 2026, thread 'Build the power bank Tech reel': made in Blender (scripts/blender/wifispot.py, artwork in gear/, words in wifispot.captions.json). Uploads only on the client's approval in the app.",
   "postOn": "2027-01-06",
   "postAt": "14:00",
-  "hidden": true,
-  "status": "finishing",
+  "hidden": false,
   "aiLabel": false,
   "caption": "Best place for your Wi-Fi router? Move it before you buy a new one. 📶\n\nWi-Fi spreads out like light, and every wall takes some away. So don't hide the router in a corner or behind the TV. Put it in the middle of your home, up high, out in the open.\n\nTest it: run a speed test next to the router, then one in the bad room.\nFast here, slow there: move it first.\nSlow right beside it: it's your plan, or an old router. Plug a laptop in by cable; if that is slow too, it's the plan. Routers from before 2019 can struggle with fast plans.\nCan't move it, or thick walls all round? A mesh system or an extra access point is the next step.\n\nThe speeds in the video are examples, not a measurement.\n\nSources: nbn, Sky, Netgear. Not sponsored. The router in the video is our own model.\n\nSend this to whoever hid the router behind the TV.\n\nFollow for more straight gadget answers.\nWhich gadget should we check next? Tell us in the comments 👇",
   "about": "New router or a better spot: Wi-Fi weakens with every wall, so a router in the middle, up high and in the open reaches more rooms. Run a speed test beside it and in the bad room before you buy anything.",
@@ -10706,7 +10705,7 @@
    "image": "scripts/cover/art/showreel-tech-router-spot.jpg"
   },
   "style": {
-   "lengthS": 30,
+   "lengthS": 27.6,
    "wordsPerS": 2.8,
    "shotChanges": 5,
    "hookType": "question",
@@ -10714,7 +10713,16 @@
    "hero": "a small open house lit by Wi-Fi",
    "firstSecondTension": "yes",
    "payoff": "verdict"
-  }
+  },
+  "looked": {
+   "ok": true,
+   "line": "The little house explains Wi-Fi at a glance, and the two speed tests give people something useful to do",
+   "by": "coordinator 27 Dec 6:04 PM IST (pictures, not sound)",
+   "at": "2026-12-27T12:35:36Z"
+  },
+  "askNote": "Play it with sound: the studio can check levels and words, but can't hear it.",
+  "format": "showdown",
+  "device": "home"
  },
  "showreel-114-nightlogo": {
   "channel": "web",
@@ -12227,7 +12235,7 @@
   "engine": "blender",
   "concept": "Turns Out · Why is it like that? Nº 8: why is the bottom of a can dented? A bead rolls in the dent of a full can; with a flat bottom the fizz bulges it out and the can rocks; the dent works like a dam and holds the pressure back.",
   "note": "24 Dec 2026: made by thread 'Rethink the Turns Out channel' in Blender (scripts/blender/can_dent.py, words in can_dent.captions.json, sound by snd_can_dent.py, real recordings only). Uploads only on the client's approval in the app.",
-  "postOn": "2026-12-30",
+  "postOn": "2026-12-31",
   "postAt": "13:00",
   "hidden": false,
   "aiLabel": false,
@@ -12800,9 +12808,9 @@
   "hidden": false,
   "aiLabel": false,
   "igAiLabel": true,
-  "caption": "Turn it up until the liquid can't sit still.\n\nA bass dial, black liquid and a real drum.\n\nWhich song would you play through it?\n\nSound on. Follow for more everyday controls, made beautiful.",
-  "concept": "re.toggle No 15: A pool of black liquid sits inside a dial. Every drum hit makes it leap into a crown of spikes. Turn the bass to zero and it is a calm mirror; turn it up and the spikes climb back.",
-  "about": "A pool of black liquid sits inside a dial. Every drum hit makes it leap into a crown of spikes. Turn the bass to zero and it is a calm mirror; turn it up and the spikes climb back.",
+  "caption": "One deep note, and the liquid stands up.\n\nA bass dial, black liquid and a real bass guitar.\n\nWhich song would you play through it?\n\nSound on. Follow for more everyday controls, made beautiful.",
+  "concept": "re.toggle No 15: A pool of black liquid sits inside a dial. A deep bass note lifts it into a crown of soft peaks. Turn the bass down and it sinks to a still, silent mirror; turn it up and the note swells and the crown rises again.",
+  "about": "A pool of black liquid sits inside a dial. A deep bass note lifts it into a crown of soft peaks. Turn the bass down and it sinks to a still, silent mirror; turn it up and the note swells and the crown rises again.",
   "hashtags": [
    "#uianimation",
    "#satisfying",
@@ -12815,13 +12823,13 @@
    "ui animation",
    "ferrofluid",
    "bass boost",
-   "drum sound",
+   "bass guitar sound",
    "ui design"
   ],
   "style": {
-   "lengthS": 7.67,
-   "hero": "round bass dial with a pool of black spiked liquid inside",
-   "look": "coral at full, through pink to pale blue at zero; glossy black liquid"
+   "lengthS": 8.0,
+   "hero": "round bass dial with a crown of black liquid inside",
+   "look": "glossy black on orange, turning pink, lilac and pale blue"
   },
   "sources": [],
   "cover": {
@@ -12829,13 +12837,12 @@
   },
   "looked": {
    "ok": true,
-   "line": "Every drum hit makes a pool of black liquid leap into a crown of spikes",
-   "by": "coordinator 27 Dec 12:18 PM IST (frames, not sound)",
-   "at": "2026-12-27T06:48:00Z"
+   "line": "One deep bass note lifts black liquid into a crown; turned down, it sinks to a still mirror",
+   "by": "the coordinator, 27 Dec (picture)",
+   "at": "2026-12-27T12:00:47Z"
   },
-  "askNote": "Play it with sound. The studio can only measure sound, not hear it.",
-  "slotNote": "27 Dec 2026: seven re.toggle pieces on Mon 28 Dec, every two hours (client, 27 Dec 15:26 IST). The studio uploads it, so no push reminder.",
-  "noReminder": true
+  "askNote": "Listen once with headphones and once on the phone speaker: the deepest part of the note only comes through on headphones. The studio can only measure sound, not hear it.",
+  "changed": "New film and new sound: a real bass guitar now lifts the liquid."
  },
  "showreel-121-tenjump": {
   "channel": "web",
@@ -13015,8 +13022,7 @@
   "note": "27 Dec 2026: made by thread 'Run Turns Out (ongoing)' in Blender (scripts/blender/laces_undone.py, words in laces_undone.captions.json, sound by snd_laces_undone.py, real recordings only). First film with the woven, stitched look and a lace that moves by itself. Uploads only on the client's approval in the app.",
   "postOn": "2026-12-30",
   "postAt": "13:00",
-  "hidden": true,
-  "status": "finishing",
+  "hidden": false,
   "aiLabel": false,
   "caption": "Why do shoelaces come undone, even when you tied them? 👟\n\nEvery time your foot lands, the knot stretches and relaxes, so it loosens a little. Then your leg swings and the loose ends tug at it. Once it starts, it can open within a few strides.\n\nCheck your bow. If it lies across the shoe, that's the stronger knot. If it points along the shoe, wrap the lace round the loop the other way next time. Even the stronger bow can come undone in time, just not as easily.\n\nSources: a 2017 study from the University of California, Berkeley, and NPR.\n\nFollow for the next everyday why.\nLook down: is your bow across or along? 👇",
   "keywords": [
@@ -13056,7 +13062,8 @@
   },
   "cover": {
    "image": "scripts/cover/art/showreel-c3-why-laces-undone.jpg"
-  }
+  },
+  "askNote": "Play this one with sound. The studio checked the picture and the cover, but nobody has listened to the sound."
  },
  "showreel-128-crookedx": {
   "channel": "web",
@@ -13339,5 +13346,93 @@
   "askNote": "Play it with sound. The studio can only measure sound, not hear it.",
   "slotNote": "27 Dec 2026: seven re.toggle pieces on Mon 28 Dec, every two hours (client, 27 Dec 15:26 IST). The studio uploads it, so no push reminder.",
   "noReminder": true
+ },
+ "showreel-toggle-18-timer": {
+  "channel": "toggle",
+  "title": "Timer",
+  "note": "27 Dec 2026: made by thread 'Run re.toggle (ongoing)'. Film made by toggle-film.yml. Uploads only on the client's approval in the app.",
+  "postOn": "2026-12-29",
+  "postAt": "13:30",
+  "hidden": false,
+  "aiLabel": false,
+  "igAiLabel": true,
+  "caption": "Five seconds, folded away.\n\nA timer, one paper fan and real recorded sounds.\n\nWhat do you set a timer for most?\n\nSound on. Follow for more everyday controls, made beautiful.",
+  "concept": "re.toggle No 18: A round timer button sits in the middle of one big paper fan. As five real seconds run out the fan folds away; at nought a small bell rings, and the fan sweeps open again.",
+  "about": "A round timer button sits in the middle of one big paper fan. As five real seconds run out the fan folds away; at nought a small bell rings, and the fan sweeps open again.",
+  "hashtags": [
+   "#uianimation",
+   "#satisfying",
+   "#timer",
+   "#uidesign",
+   "#motiondesign"
+  ],
+  "keywords": [
+   "satisfying animation",
+   "ui animation",
+   "countdown timer",
+   "paper fan",
+   "satisfying paper",
+   "ui design"
+  ],
+  "style": {
+   "lengthS": 7.7,
+   "hero": "round white timer button on a pleated paper fan",
+   "look": "cream, coral and red paper on plain blush"
+  },
+  "sources": [],
+  "cover": {
+   "image": "scripts/cover/art/showreel-toggle-18-timer.jpg"
+  },
+  "looked": {
+   "ok": true,
+   "line": "A round white button on a pleated paper fan; the fan folds away as five seconds run out, a bell, and it sweeps open again",
+   "by": "the coordinator",
+   "at": "2026-12-27T11:46:25Z"
+  },
+  "askNote": "Play it with sound. The studio can only measure sound, not hear it."
+ },
+ "showreel-toggle-19-private": {
+  "channel": "toggle",
+  "title": "Private",
+  "note": "27 Dec 2026: made by thread 'Run re.toggle (ongoing)'. Film made by toggle-film.yml. Uploads only on the client's approval in the app.",
+  "postOn": "2027-01-02",
+  "postAt": "13:30",
+  "hidden": false,
+  "aiLabel": false,
+  "igAiLabel": true,
+  "caption": "Some mornings are just for you.\n\nA switch, a satin curtain and real recorded sounds.\n\nWould you leave it open or closed?\n\nSound on. Follow for more everyday controls, made beautiful.",
+  "concept": "re.toggle No 19: A white switch slides and a yellow satin curtain glides across a bright morning by the sea. The sun keeps glowing through the cloth and the sea goes quiet. The switch slides back and the morning returns.",
+  "about": "A white switch slides and a yellow satin curtain glides across a bright morning by the sea. The sun keeps glowing through the cloth and the sea goes quiet. The switch slides back and the morning returns.",
+  "hashtags": [
+   "#uianimation",
+   "#satisfying",
+   "#curtain",
+   "#uidesign",
+   "#motiondesign"
+  ],
+  "keywords": [
+   "satisfying animation",
+   "ui animation",
+   "toggle switch animation",
+   "satin cloth animation",
+   "curtain sound",
+   "ui design"
+  ],
+  "style": {
+   "lengthS": 8.0,
+   "hero": "large white switch in front of a yellow satin curtain",
+   "look": "butter yellow satin over a soft blue morning"
+  },
+  "sources": [],
+  "cover": {
+   "image": "scripts/cover/art/showreel-toggle-19-private.jpg"
+  },
+  "looked": {
+   "ok": true,
+   "line": "A white switch slides and a yellow satin curtain glides across a bright morning by the sea. The sun keeps glowing through the cloth and the sea goes quiet",
+   "by": "the coordinator, 27 Dec (picture)",
+   "at": "2026-12-27T12:12:32Z"
+  },
+  "askNote": "Play it with sound. The studio can only measure sound, not hear it."
  }
 }

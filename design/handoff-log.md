@@ -5705,3 +5705,9 @@ showreel-c3-why-escalator-brushes (Blender finish run 51511564870, 26.0 s, 38,63
 - 27 Dec 16:16 IST (app thread): re.toggle Shuffle (showreel-toggle-17-shuffle), 2026-12-28 12:00 (Bass, being reworked, to 30 Dec 13:30), for approval.
 - 27 Dec ~16:30 IST (One Last Thing): The spare key has three short lines on screen in her parents' voice (story_key.captions.json; same picture and sound, Blender finish only) and asks for a fresh OK for Mon 28 Dec 13:00. Lesson: a story told only by objects needs a line at each turn (who, what changed, why).
 - 27 Dec ~16:50 IST: references 70 (hand-drawn lightning, steam, cup) and 71 (open loops) studied; notes RS-70, RS-71 in design/references.md.
+- 27 Dec 17:16 IST (app thread): re.toggle Timer (showreel-toggle-18-timer), 2026-12-29 13:30, for approval.
+- 27 Dec 17:40 IST (app thread): the arrow on a "Sent back" row behind the bell was drawn huge (missing class); the UI test now measures it.
+- 27 Dec 17:35 IST (Turns Out): shoelaces film (No 16) finished, passed and shown for approval, Wed 30 Dec 13:00; the drink can moves to Thu 31 Dec, popcorn to Thu 7 Jan. The oil fire film (No 17) stays hidden until rendered and checked.
+- 27 Dec 17:45 IST (app thread): re.toggle Bass rebuilt after the client sent it back (new film, real bass guitar), Wed 30 Dec 13:30, for a fresh OK.
+- 27 Dec 17:42 IST (app thread): re.toggle Private (showreel-toggle-19-private), 2027-01-02 13:30, for approval.
+- 27 Dec 18:10 IST (app thread): Tech router reel (showreel-tech-router-spot) shown for approval, Wed 6 Jan 14:00.
