@@ -18,6 +18,7 @@ export function check(id, e) {      // -> the problem in words, or ''
   if (!FLOWS[e.workflow]) return 'workflow must be blender.yml or showreel.yml';
   if (!e.inputs || Object.values(e.inputs).some((v) => typeof v !== 'string' || !/^[\w./-]*$/.test(v))) return 'inputs must be plain strings';
   if (e.workflow === 'blender.yml' && !['scene', 'name', 'frames', 'samples', 'parts', 'at_once'].every((k) => e.inputs[k])) return 'inputs need scene, name, frames, samples, parts, at_once';
+  if (e.workflow === 'blender.yml' && !(['1', '2', '4', '8', '12', '16'].includes(e.inputs.parts) && ['4', '8', '12', '16'].includes(e.inputs.at_once))) return 'parts must be 1, 2, 4, 8, 12 or 16 and at_once 4, 8, 12 or 16: GitHub refuses anything else';      // the lists in blender.yml (27 Dec 2026)
   if (e.workflow === 'blender.yml' && e.inputs.preview === 'true') return 'preview prints pictures in a public log';
   if (e.workflow === 'showreel.yml' && !(e.inputs.config && e.machines && e.minutes)) return 'a showreel render needs inputs.config, machines and minutes';
   if (!/^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(e.posts || '') || !/^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(e.since || '')) return 'posts and since: YYYY-MM-DDTHH:MM (IST)';

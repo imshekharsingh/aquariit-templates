@@ -9,10 +9,10 @@ Format (at most 6 lines):
 
 
 ## 27 Dec 2026 ~21:20 IST · claude/project-thread-rl0kbu · Reference 72 studied
+- 27 Dec 23:40 IST (Turns Out): the oil fire render was refused by GitHub because its queue entry asked for 20 parts; now 16, and the queue check says so before an entry reaches main.
 - A clip of a switch whose handle turns from solid white to clear glass while it is touched. One lesson for re.toggle's "Pairing", which is still not chosen. Notes RS-72 in design/references.md; nothing built.
 
 ## 27 Dec 2026 ~13:20 IST · claude/tech-night-photos · New Tech film: "Dark photos? You may not need a new phone" (aimed at Sat 2 Jan 14:00)
-- 27 Dec 17:35 IST (Turns Out): shoelaces film (Nº 16) finished, passed and shown for approval, Wed 30 Dec 13:00; the drink can moves to Thu 31 Dec, popcorn to Thu 7 Jan. The oil fire film (Nº 17) stays hidden until rendered and checked.
 - Our first film set at night: a birthday cake lit by its own candles, the phone shows the same cake dark, smeared and clear. The coordinator passed the moving test; four fixes followed (room stays dark, bigger opening line, bigger captions, softer smoke).
 - Row showreel-tech-night-photos is hidden; the coordinator passed stills of the fixes, so the render is released in the queue, behind web and the air purifier. It takes Sat 2 Jan only if the soundbar isn't approved, else Sat 9 Jan. Scene scripts/blender/nit.py (flames, smoke, cake, a phone whose picture changes), sound voiced/nit.json + mix_nit.py, made privately (reel nit, name tech-night-photos).
 
