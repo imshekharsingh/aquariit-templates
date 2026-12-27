@@ -8,6 +8,9 @@ Format (at most 6 lines):
 
 
 
+## 27 Dec 2026 ~16:40 IST · claude/project-thread-bauu45 · Two lines on The wrong button
+- "He always said no." and "Years earlier, he lost a button." (story_button.captions.json), so the jump back in time is clear. finish.py has a new "serif" option: the story films' own type, laid on without a new 3D render. The new film needs a fresh approval for Tue 29 Dec 13:00.
+
 ## 27 Dec 2026 ~16:30 IST · claude/project-thread-bauu45 · The spare key tells its story on screen
 - Prashant didn't follow the film, so three short lines were added in her parents' voice (story_key.captions.json). Same picture and sound; Blender finish only. The new film needs a fresh approval for Mon 28 Dec 13:00.
 - Lesson: a story told only by objects needs a line at each turn (who, what changed, why). The wrong button gets two lines next; the other films to 8 Jan explain themselves.
