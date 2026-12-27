@@ -93,7 +93,7 @@ jobs:
           INSTAGRAM_TOKEN_3: ${{ secrets.INSTAGRAM_TOKEN_3 }}
           INSTAGRAM_TOKEN_4: ${{ secrets.INSTAGRAM_TOKEN_4 }}
           INSTAGRAM_TOKEN_5: ${{ secrets.INSTAGRAM_TOKEN_5 }}
-        run: node scripts/profiles-read.mjs
+        run: node scripts/messages-check.mjs   # this branch only: a one-time count of conversations, never merged
       - name: Collect
         if: inputs.state_only != true && inputs.profiles != true
         env:
