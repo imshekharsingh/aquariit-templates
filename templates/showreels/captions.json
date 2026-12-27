@@ -11364,7 +11364,9 @@
    "by": "coordinator 24 Dec 20:11 IST",
    "at": "2026-12-24T14:41:00Z"
   },
-  "askNote": "Play it with sound at least once: it opens on a short, soft alarm beep. The studio checked the sound only on meters; nobody has heard it yet."
+  "askNote": "Play it with sound at least once: it opens on a short, soft alarm beep. The studio checked the sound only on meters; nobody has heard it yet.",
+  "onlyOn": "2026-12-31",
+  "queueFrom": "2026-12-31 12:00"
  },
  "showreel-toggle-9-lock": {
   "channel": "toggle",
@@ -11408,7 +11410,9 @@
    "at": "2026-12-24T15:01:00Z"
   },
   "askNote": "Play it with sound at least once. The studio checked the sound only on meters; nobody has heard it yet.",
-  "igAiLabel": true
+  "igAiLabel": true,
+  "onlyOn": "2027-01-01",
+  "queueFrom": "2027-01-01 12:00"
  },
  "showreel-toggle-10-undo": {
   "channel": "toggle",
