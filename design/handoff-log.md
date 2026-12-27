@@ -5711,3 +5711,4 @@ showreel-c3-why-escalator-brushes (Blender finish run 51511564870, 26.0 s, 38,63
 - 27 Dec 17:45 IST (app thread): re.toggle Bass rebuilt after the client sent it back (new film, real bass guitar), Wed 30 Dec 13:30, for a fresh OK.
 - 27 Dec 17:42 IST (app thread): re.toggle Private (showreel-toggle-19-private), 2027-01-02 13:30, for approval.
 - 27 Dec 18:10 IST (app thread): Tech router reel (showreel-tech-router-spot) shown for approval, Wed 6 Jan 14:00.
+- 27 Dec 19:45 IST (app thread): re.toggle goes to at least five a day from Tue 29 Dec (client, 19:36 IST): Timer 12:00, Bass 14:00, Private 16:00 on Tue 29 Dec; Refresh 18:00 and Weather 20:00 follow. One release a day with the next day's five.

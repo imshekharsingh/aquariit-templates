@@ -1,4 +1,4 @@
-# Review: showreel-toggle-18-timer (toggle, postOn 2026-12-29 postAt 13:30 IST)
+# Review: showreel-toggle-18-timer (toggle, postOn 2026-12-29 postAt 12:00 IST)
 
 IDEA: A round timer button sits in the middle of one big paper fan. As five real seconds run out the fan folds away; at nought a small bell rings, and the fan sweeps open again.
 
