@@ -1439,7 +1439,7 @@
   // Failed with the reason and Try again). The Worker starts the publish workflow (POST /api/post); the Instagram tokens never reach this page.
   var PSTEPS = ['Uploading', 'Processing', 'Publishing', 'Posted'], PIDX = { queued: 0, uploading: 0, processing: 1, publishing: 2, posted: 3 };
   // Instagram's AI info label: the same rule and switch as scripts/ai-label.mjs and design/auto-post.json (npm run check compares the switch)
-  var IG_AI_LABEL = false;
+  var IG_AI_LABEL = true;
   function igLabel(m){ var w = typeof m.igAiLabel === 'boolean' ? m.igAiLabel : m.aiLabel === true || ['web', 'tech', 'c3'].indexOf(m.channel) > -1; return w && (IG_AI_LABEL || m.aiLabel === true); }
   function postJson(path, body){ return fetch(path, { method: body ? 'POST' : 'GET', credentials: 'same-origin', headers: body ? { 'Content-Type': 'application/json', 'X-Requested-With': 'reel' } : {}, body: body ? JSON.stringify(body) : undefined })
     .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ j.http = r.status; return j; }); }); }
