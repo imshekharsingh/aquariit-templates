@@ -85,6 +85,24 @@
    "Leave it."
   ],
   "top",
-  25.75
+  25.7
+ ],
+ "labels": [
+  [
+   4.0,
+   8.3,
+   "Inside the pan",
+   70,
+   1440,
+   46
+  ],
+  [
+   26.9,
+   99,
+   "Bigger? Get out\nand call for help.",
+   null,
+   560,
+   72
+  ]
  ]
 }

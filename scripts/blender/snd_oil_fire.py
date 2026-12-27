@@ -7,7 +7,7 @@ from scipy.io import wavfile
 import recorded
 import sound3d as S
 
-SR, SECONDS = S.SR, 27.5
+SR, SECONDS = S.SR, 29.25
 GAIN, CEILING = 7.5, .70        # dB of lift into the limiter: about -14 LUFS, peaks under -2 dB
 
 # (from, to, starts at): each line of the voice, moved to its action

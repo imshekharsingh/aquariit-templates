@@ -5,7 +5,7 @@
   "inputs": {
     "scene": "oil_fire",
     "name": "c3-why-oil-fire",
-    "frames": "660",
+    "frames": "702",
     "samples": "16",
     "parts": "16",
     "at_once": "8",

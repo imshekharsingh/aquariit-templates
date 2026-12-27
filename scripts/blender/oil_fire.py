@@ -1,10 +1,10 @@
 """Why water makes a pan fire explode (Turns Out). Seven shots, timed by CUTS; the voice is in snd_oil_fire.py. 1 unit = 1 cm.
 The fire is moving gas (gas.py), worked out once at the start (about 4 minutes) and played slowly, so nothing flickers.
-    python oil_fire.py still 0.5,9.8,17 30 8      python oil_fire.py anim 0 660 16 0 8      (BL_FAST=1: a coarse fire for looking at the timing)"""
+    python oil_fire.py still 0.5,9.8,17 30 8      python oil_fire.py anim 0 702 16 0 8      (BL_FAST=1: a coarse fire for looking at the timing)"""
 from workbench import *
 from gas import Fire, Flames
 from scipy.interpolate import CubicSpline
-FPS_=24; END=27.5; CUTS=[0,3.6,11.75,14.7,18.3,20.4,23.55,END]; e=lambda x,a,b: float(smooth(x,a,b)); R=15.; PZ=14.; FAST=bool(os.environ.get('BL_FAST'))
+FPS_=24; END=29.25; CUTS=[0,3.6,11.75,14.7,18.3,20.4,23.55,END]; e=lambda x,a,b: float(smooth(x,a,b)); R=15.; PZ=14.; FAST=bool(os.environ.get('BL_FAST'))
 IRON=mat('iron',(.014,.015,.016),.34,.6,coat=.3); HOB=mat('hob',(.006,.007,.008),.42,coat=.35,coat_r=.30); WALL=mat('wall',(.030,.115,.078),.42,coat=.25,coat_r=.35); GROUT=mat('grout',(.006,.02,.014),.9); OILTOP=mat('oiltop',(.35,.12,.01),.05,coat=1.)
 LID=mat('lid',(.62,.64,.66),.20,1.); KNOB=mat('knob',(.55,.56,.58),.26,1.); MARK=mat('mark',(1.,.30,.03),.4,emit=.6,ecol=(1.,.30,.03)); TICK=mat('tick',(.75,.78,.76),.5); bpy.data.objects['table'].data.materials[0]=HOB
 PAN,TANK=[],[]
@@ -120,7 +120,7 @@ CK={0:[(0,(14,-140,46),(0,0,47.5),46,(0,-12,20),1.),(3.6,(12,-134,45),(0,0,48.5)
  3:[(14.7,(14,-122,54),(0,0,27.5),58,(0,-10,14),1.),(18.3,(10,-116,56),(0,0,27.),58,(0,-10,14),1.)],
  4:[(18.3,(-16,-92,44),(-7.5,-26,10.5),50,(KX,KY,3),.8),(20.4,(-14.5,-91,43),(-7.5,-26,10.5),50,(KX,KY,3),.8)],
  5:[(20.4,(58,-74,33),(3,-3,21.),58,(12,-12,14),1.),(23.55,(46,-84,36),(2,-3,21.),58,(12,-12,14),1.)],
- 6:[(23.55,(-12,-116,44),(0,0,27.5),52,(0,-10,14),1.),(END,(-2,-106,50),(0,0,26.5),52,(0,-10,14),1.)]}
+ 6:[(23.55,(-12,-116,44),(0,0,27.5),52,(0,-10,14),1.),(END,(0,-104,50),(0,0,27.5),52,(0,-10,14),1.)]}
 def shot(t): return max(i for i in range(7) if t>=CUTS[i]-1e-6)
 SIM=None
 def pose(t):
@@ -132,15 +132,15 @@ def pose(t):
     FA.o.hide_render=n not in(0,2); FD.o.hide_render=n in(0,2); heat=0
     if n in(0,2): at=(36+u*24*.27) if n==0 else (23+u*24*.37); heat=FA.set(A,at,at/60*.9,.34)/(NA[0]*NA[1]*NA[2])*FA.o.scale.z
     else:
-        at={1:14+u*24*.45,3:D0+u*24*DR8,4:D0+(18.3-14.7+u)*24*DR8,5:D0+(t-14.7-2.1)*24*DR8,6:D0+(t-14.7-2.1)*24*DR8}[n]; heat=FD.set(D,at,at/60*.9,.60 if n==1 else .40,1-e(t,22.2,24.4) if n>4 else 1.,.25 if n==1 else 1.,.40 if n==1 else 9.)/(ND[0]*ND[1]*ND[2])*FD.o.scale.z
+        at={1:14+u*24*.45,3:D0+u*24*DR8,4:D0+(18.3-14.7+u)*24*DR8,5:D0+(t-14.7-2.1)*24*DR8,6:D0+(t-14.7-2.1)*24*DR8}[n]; heat=FD.set(D,at,at/60*.9,.60 if n==1 else .40,1-e(t,22.2,24.4) if n>4 else 1.,.25 if n==1 else 1.,.27 if n==1 else 9.)/(ND[0]*ND[1]*ND[2])*FD.o.scale.z
         if at>len(D)-2 or n==4 or t>24.4: FD.o.hide_render=True
     fire=min(1.,heat/1.4)
-    if n==1: FD.o.scale=(58,58,box(ND)[2]*.85); FD.o.location=(0,3,TOP-1.6+FD.o.scale.z/2); tank(t)
+    if n==1: FD.o.scale=(58,58,box(ND)[2]*.85); FD.o.location=(0,3,TOP-.6+FD.o.scale.z/2); tank(t)
     else: FD.o.scale=box(ND); FD.o.location=(0,0,PZ-3.2+FD.o.scale.z/2)
     L1.energy=190000*fire if n!=1 else 0; L2.energy=150000*fire if n!=1 else 0
     for l in(LB,LT,LF): l.hide_render=n!=1
     up=0 if n<3 else 1+.9*e(t,17.6,21.5); COOL[0].data.energy=30000+45000*up; COOL[1].data.energy=30000+75000*up; COOL[2].data.energy=50000+30000*up; SOFT.data.energy=48000*up; bg.inputs[1].default_value=.13+.16*up      # the room comes back once the fire is covered
-    sun.energy=15.*e(t,23.7,25.8) if n==6 else 0
+    sun.energy=11.*e(t,23.7,25.8) if n==6 else 0
     for o in BARS: o.hide_render=n!=6; o.location=Vector((6+3.*(t-25),69,58+1.5*(t-25)))-SD*230
     LIDO.location=(lidx(t),0,PZ+.12); LIDO.hide_render=False
     for o in LIDO.children: o.hide_render=n<3

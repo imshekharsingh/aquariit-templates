@@ -12715,7 +12715,7 @@
   "hidden": true,
   "status": "finishing",
   "aiLabel": true,
-  "caption": "Why does water make a pan fire explode? 🔥\n\nWater is heavier than oil, so it sinks to the hot bottom of the pan. There it flashes into steam, over a thousand times bigger, and throws the burning oil into the air.\n\nIf the fire is small:\n1. Slide a lid on from the side.\n2. Turn off the heat.\n3. Leave it covered until the pan is cold.\nNever pour water on it, and never carry the pan. If the fire is bigger than the pan, get everyone out, close the door and call the fire service.\n\nThis film is computer-made. Nobody burned a kitchen.\n\nSources: US Fire Administration and Cambridge Fire Department.\n\nFollow for the next everyday why.\nDo you keep a lid near the stove, yes or no? 👇",
+  "caption": "Why does water make a pan fire explode? 🔥\n\nWater is heavier than oil, so it sinks to the hot bottom of the pan. There it flashes into steam, over a thousand times bigger, and throws the burning oil into the air.\n\nIf the fire is small:\n1. Slide a lid on from the side.\n2. Turn off the heat.\n3. Leave it covered until the pan is cold.\nNever pour water on it, and never carry the pan. If the fire is bigger than the pan, get everyone out, close the door and call the fire service from outside.\n\nThis film is computer-made. Nobody burned a kitchen.\n\nSources: US Fire Administration and Cambridge Fire Department.\n\nFollow for the next everyday why.\nDo you keep a lid near the stove, yes or no? 👇",
   "keywords": [
    "why can't you put water on an oil fire",
    "how to put out a pan fire",
@@ -12737,6 +12737,10 @@
     "url": "https://www.usfa.fema.gov/gallery/pictographs/pictograph34.html"
    },
    {
+    "title": "US Fire Administration: cooking safety card (lid, heat off; when in doubt get out, call from outside)",
+    "url": "https://www.usfa.fema.gov/downloads/fief/handouts/fief_cooking_safety_info_card.pdf"
+   },
+   {
     "title": "Cambridge Fire Department (2023): cooking fire safety",
     "url": "https://cambridgema.gov/en/cfd/News/2023/05/cookingfiresafety"
    },
@@ -12746,7 +12750,7 @@
    }
   ],
   "style": {
-   "lengthS": 27.5,
+   "lengthS": 29.3,
    "wordsPerS": 2.4,
    "shotChanges": 5,
    "hookType": "claim",
