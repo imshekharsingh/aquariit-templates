@@ -12800,9 +12800,9 @@
   "hidden": false,
   "aiLabel": false,
   "igAiLabel": true,
-  "caption": "Turn it up until the liquid can't sit still.\n\nA bass dial, black liquid and a real drum.\n\nWhich song would you play through it?\n\nSound on. Follow for more everyday controls, made beautiful.",
-  "concept": "re.toggle No 15: A pool of black liquid sits inside a dial. Every drum hit makes it leap into a crown of spikes. Turn the bass to zero and it is a calm mirror; turn it up and the spikes climb back.",
-  "about": "A pool of black liquid sits inside a dial. Every drum hit makes it leap into a crown of spikes. Turn the bass to zero and it is a calm mirror; turn it up and the spikes climb back.",
+  "caption": "One deep note, and the liquid stands up.\n\nA bass dial, black liquid and a real bass guitar.\n\nWhich song would you play through it?\n\nSound on. Follow for more everyday controls, made beautiful.",
+  "concept": "re.toggle No 15: A pool of black liquid sits inside a dial. A deep bass note lifts it into a crown of soft peaks. Turn the bass down and it sinks to a still, silent mirror; turn it up and the note swells and the crown rises again.",
+  "about": "A pool of black liquid sits inside a dial. A deep bass note lifts it into a crown of soft peaks. Turn the bass down and it sinks to a still, silent mirror; turn it up and the note swells and the crown rises again.",
   "hashtags": [
    "#uianimation",
    "#satisfying",
@@ -12815,13 +12815,13 @@
    "ui animation",
    "ferrofluid",
    "bass boost",
-   "drum sound",
+   "bass guitar sound",
    "ui design"
   ],
   "style": {
-   "lengthS": 7.67,
-   "hero": "round bass dial with a pool of black spiked liquid inside",
-   "look": "coral at full, through pink to pale blue at zero; glossy black liquid"
+   "lengthS": 8.0,
+   "hero": "round bass dial with a crown of black liquid inside",
+   "look": "glossy black on orange, turning pink, lilac and pale blue"
   },
   "sources": [],
   "cover": {
@@ -12829,13 +12829,12 @@
   },
   "looked": {
    "ok": true,
-   "line": "Every drum hit makes a pool of black liquid leap into a crown of spikes",
-   "by": "coordinator 27 Dec 12:18 PM IST (frames, not sound)",
-   "at": "2026-12-27T06:48:00Z"
+   "line": "One deep bass note lifts black liquid into a crown; turned down, it sinks to a still mirror",
+   "by": "the coordinator, 27 Dec (picture)",
+   "at": "2026-12-27T12:00:47Z"
   },
-  "askNote": "Play it with sound. The studio can only measure sound, not hear it.",
-  "slotNote": "27 Dec 2026: seven re.toggle pieces on Mon 28 Dec, every two hours (client, 27 Dec 15:26 IST). The studio uploads it, so no push reminder.",
-  "noReminder": true
+  "askNote": "Listen once with headphones and once on the phone speaker: the deepest part of the note only comes through on headphones. The studio can only measure sound, not hear it.",
+  "changed": "New film and new sound: a real bass guitar now lifts the liquid."
  },
  "showreel-121-tenjump": {
   "channel": "web",
