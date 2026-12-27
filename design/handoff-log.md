@@ -5708,3 +5708,4 @@ showreel-c3-why-escalator-brushes (Blender finish run 51511564870, 26.0 s, 38,63
 - 27 Dec 17:16 IST (app thread): re.toggle Timer (showreel-toggle-18-timer), 2026-12-29 13:30, for approval.
 - 27 Dec 17:40 IST (app thread): the arrow on a "Sent back" row behind the bell was drawn huge (missing class); the UI test now measures it.
 - 27 Dec 17:35 IST (Turns Out): shoelaces film (No 16) finished, passed and shown for approval, Wed 30 Dec 13:00; the drink can moves to Thu 31 Dec, popcorn to Thu 7 Jan. The oil fire film (No 17) stays hidden until rendered and checked.
+- 27 Dec 17:45 IST (app thread): re.toggle Bass rebuilt after the client sent it back (new film, real bass guitar), Wed 30 Dec 13:30, for a fresh OK.
