@@ -13286,6 +13286,11 @@
   },
   "askNote": "Play it with sound. The studio can only measure sound, not hear it.",
   "slotNote": "27 Dec 2026: seven re.toggle pieces on Mon 28 Dec, every two hours (client, 27 Dec 15:26 IST). The studio uploads it, so no push reminder.",
-  "noReminder": true
+  "noReminder": true,
+  "newSlot": {
+   "day": "2026-12-28",
+   "at": "18:00",
+   "since": "2026-12-27T10:46:16Z"
+  }
  }
 }
