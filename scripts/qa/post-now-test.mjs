@@ -75,15 +75,15 @@ globalThis.fetch = realFetch;
 // ---------- part 2: the script against mock Instagram + mock site ----------
 const serve = (h) => new Promise((res) => { const s = http.createServer(h); s.listen(0, '127.0.0.1', () => res(s)); });
 const read = (q) => new Promise((res) => { let b = ''; q.on('data', (d) => (b += d)); q.on('end', () => res(b)); });
-async function scenario(name, { channel = 'web', secrets = {}, ig: igBehaviour = {}, existing = [], expect }) {
+async function scenario(name, { channel = 'web', secrets = {}, ig: igBehaviour = {}, existing = [], reel = 'showreel-1-demo', meta = {}, env = {}, expect }) {
   const log = { calls: [], status: [], created: null };
   const igSrv = await serve(async (q, s) => {
     const u = new URL(q.url, 'http://x'), body = new URLSearchParams(await read(q)), tok = u.searchParams.get('access_token') || body.get('access_token');
     log.calls.push({ m: q.method, p: u.pathname, tok }); const send = (o, c = 200) => { s.writeHead(c, { 'Content-Type': 'application/json' }); s.end(JSON.stringify(o)); };
-    if (u.pathname === '/me' && !igBehaviour.badToken) return send({ user_id: '1', username: 'acct' });
+    if (u.pathname === '/me' && !igBehaviour.badToken) return send({ user_id: '1', username: igBehaviour.name || 'acct' });
     if (u.pathname === '/me') return send({ error: { message: 'Invalid OAuth access token', code: 190 } }, 400);
     if (u.pathname === '/me/media' && q.method === 'GET') return send({ data: log.published ? [{ id: 'M1', permalink: 'https://www.instagram.com/reel/M1/', timestamp: new Date().toISOString(), media_product_type: 'REELS', caption: 'x' }, ...existing] : existing });   // a published post shows on the account (the live check, 23 Dec 2026)
-    if (u.pathname === '/me/media' && q.method === 'POST') { log.created = Object.fromEntries(body); if (igBehaviour.noPermission) return send({ error: { message: '(#10) Application does not have permission for this action', code: 10 } }, 403); return send({ id: 'C1' }); }
+    if (u.pathname === '/me/media' && q.method === 'POST') { log.created = Object.fromEntries(body); if (igBehaviour.noLabel && log.created.is_ai_generated) return send({ error: { message: '(#100) Unexpected param is_ai_generated', code: 100 } }, 400); if (igBehaviour.noPermission) return send({ error: { message: '(#10) Application does not have permission for this action', code: 10 } }, 403); return send({ id: 'C1' }); }
     if (u.pathname === '/C1') { log.polls = (log.polls || 0) + 1; return send({ status_code: igBehaviour.processError ? 'ERROR' : log.polls < 2 ? 'IN_PROGRESS' : 'FINISHED', status: igBehaviour.processError ? 'Video is too long' : '' }); }
     if (u.pathname === '/me/media_publish') { log.published = (log.published || 0) + 1; return send({ id: 'M1' }); }
     if (u.pathname === '/M1') return send({ permalink: 'https://www.instagram.com/reel/M1/' });
@@ -94,13 +94,13 @@ async function scenario(name, { channel = 'web', secrets = {}, ig: igBehaviour =
     if (q.headers.cookie !== 'aq_session=abc') { s.writeHead(401); return s.end(); }
     const send = (o) => { s.writeHead(200, { 'Content-Type': 'application/json' }); s.end(JSON.stringify(o)); };
     if (u.pathname === '/api/perf/token') { s.writeHead(404); return s.end(); }
-    if (u.pathname === '/reels/showreel-1-demo.json') return send({ caption: 'Fix this?\nBody line.', keywords: ['a', 'b', 'c', 'd', 'e', 'f', 'g'], hashtags: ['#1', '#2', '#3', '#4', '#5', '#6'] });
-    if (u.pathname === '/showreels/captions.json') return send({ 'showreel-1-demo': {} });
+    if (u.pathname === `/reels/${reel}.json`) return send({ caption: 'Fix this?\nBody line.', keywords: ['a', 'b', 'c', 'd', 'e', 'f', 'g'], hashtags: ['#1', '#2', '#3', '#4', '#5', '#6'] });
+    if (u.pathname === '/showreels/captions.json') return send({ [reel]: meta });
     if (u.pathname === '/api/post/sign') return send({ video: 'https://signed.test/v.mp4', cover: 'https://signed.test/c.jpg', exp: 1 });
     if (u.pathname === '/api/post/claim') { log.claims = (log.claims || []).concat(JSON.parse(body)); return send({ ok: true, id: 'x', resume: null }); }
     if (u.pathname === '/api/post/status') { log.status.push(JSON.parse(body)); return send({ ok: true }); }
     s.writeHead(404); s.end(); });
-  const env2 = { PATH: process.env.PATH, REEL: 'showreel-1-demo', CHANNEL: channel, BASIC_AUTH_USER: 'u', BASIC_AUTH_PASS: 'p', ...secrets,
+  const env2 = { PATH: process.env.PATH, REEL: reel, CHANNEL: channel, ...env, BASIC_AUTH_USER: 'u', BASIC_AUTH_PASS: 'p', ...secrets,
     SITE_BASE: `http://127.0.0.1:${siteSrv.address().port}`, IG_API_BASE: `http://127.0.0.1:${igSrv.address().port}`, POLL_MS: '20', POLL_MAX_MS: '3000' };
   const out = await new Promise((res) => { const c = spawn(process.execPath, ['scripts/ig-publish.mjs'], { env: env2 }); let t = ''; c.stdout.on('data', (d) => (t += d)); c.stderr.on('data', (d) => (t += d)); c.on('close', (code) => res({ code, t })); });
   igSrv.close(); siteSrv.close();
@@ -115,6 +115,19 @@ await scenario('happy', { secrets: { INSTAGRAM_TOKEN: 'TOK-WEB', INSTAGRAM_TOKEN
   ok('script: reports the post id and permalink', l.status.at(-1).media_id === 'M1' && l.status.at(-1).permalink === 'https://www.instagram.com/reel/M1/');
   ok('script: web uses INSTAGRAM_TOKEN only', l.calls.every((c) => c.tok === 'TOK-WEB'));
   ok('script: the token is never printed', !/TOK-/.test(o.t)); } });
+// Instagram's AI info label (scripts/ai-label.mjs): the switch in design/auto-post.json decides for real posts; a dry run always sends it, a refusal posts nothing
+{ const { wantsLabel, labelOn, labelProblems } = await import('../ai-label.mjs'), { readFileSync } = await import('node:fs'), T = { INSTAGRAM_TOKEN: 'TOK-WEB', INSTAGRAM_TOKEN_4: 'TOK-STORY', INSTAGRAM_TOKEN_5: 'TOK-TOG' }, J = (f) => JSON.parse(readFileSync(f, 'utf8'));
+  const on = labelOn(J('design/auto-post.json')), caps = J('templates/showreels/captions.json'), of = (c) => Object.keys(caps).find((k) => caps[k].channel === c && caps[k].caption && !caps[k].hidden && !caps[k].igAiLabel);
+  ok('label: our computer voice needs it (web, Tech, Turns Out), a drawn story does not', ['web', 'tech', 'c3'].every((c) => wantsLabel(c, { aiLabel: false })) && !wantsLabel('story', { aiLabel: false }) && !wantsLabel('toggle', {}));
+  ok('label: the setting on the reel wins', wantsLabel('toggle', { igAiLabel: true }) && !wantsLabel('web', { igAiLabel: false }));
+  const pg = (v) => 'var IG_AI_LABEL = ' + v + ';', C = (v) => ({ instagram_ai_label: { on: v } });
+  ok('label check: page and config must agree; a wrong value, and an unexplained false, are refused', !labelProblems(C(true), {}, pg(true)).length && labelProblems(C(true), {}, pg(false)).length === 1 && labelProblems({}, {}, pg(false)).length === 1
+    && labelProblems(C(false), { a: { channel: 'web', igAiLabel: false } }, pg(false)).length === 1 && labelProblems(C(false), { a: { channel: 'web', igAiLabel: 'yes' } }, pg(false)).length === 1 && !labelProblems(C(false), { a: { channel: 'web', igAiLabel: false, igAiLabelWhy: 'no voice' } }, pg(false)).length);
+  await scenario('label real', { secrets: T, meta: { aiLabel: false }, expect(l, o) { ok(`label: a real post ${on ? 'carries it (switch on)' : 'does not carry it while the switch is off, and the log says so'}`, o.code === 0 && l.published === 1 && l.created.is_ai_generated === (on ? 'true' : undefined) && (on || /switch is off/.test(o.t))); } });
+  for (const [c, m, want] of [['web', { aiLabel: false }, true], ['toggle', { aiLabel: false, igAiLabel: true }, true], ['story', { aiLabel: false }, false]])
+    await scenario('label dry ' + c, { channel: c, reel: of(c), secrets: T, meta: m, ig: { name: J('design/auto-post.json').channels[c].account }, env: { AUTO: '1', DRY: '1', DRY_WAIT_MS: '20' }, expect(l, o) { ok(`label: dry run on ${c}: ${want ? 'sent' : 'not sent'}, nothing published`, /DRY RUN OK/.test(o.t) && !l.published && l.created.is_ai_generated === (want ? 'true' : undefined)); } });
+  await scenario('label refused', { secrets: T, meta: { aiLabel: true }, ig: { noLabel: true }, expect(l, o) { ok('label: Instagram refuses it: nothing is posted, said in plain words', o.code === 1 && !l.published && /would not take the AI label/.test(l.status.at(-1).error)); } });
+  await scenario('other refusal', { secrets: T, meta: { aiLabel: true }, ig: { noPermission: true }, expect(l) { ok('label: another refusal keeps its own reason', !l.published && /content publish permission/.test(l.status.at(-1).error)); } }); }
 await scenario('tech', { channel: 'tech', secrets: { INSTAGRAM_TOKEN: 'TOK-WEB', INSTAGRAM_TOKEN_2: 'TOK-TECH', INSTAGRAM_TOKEN_3: 'TOK-C3' }, expect(l) { ok('script: tech uses INSTAGRAM_TOKEN_2 only', l.calls.length > 0 && l.calls.every((c) => c.tok === 'TOK-TECH')); } });
 await scenario('c3', { channel: 'c3', secrets: { INSTAGRAM_TOKEN: 'TOK-WEB', INSTAGRAM_TOKEN_3: 'TOK-C3' }, expect(l) { ok('script: Turns Out uses INSTAGRAM_TOKEN_3 only', l.calls.length > 0 && l.calls.every((c) => c.tok === 'TOK-C3')); } });
 await scenario('permission', { secrets: { INSTAGRAM_TOKEN: 'TOK-WEB' }, ig: { noPermission: true }, expect(l, o) {

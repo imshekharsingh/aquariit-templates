@@ -117,10 +117,12 @@ Channel briefs: web design/archive/rules-web.md, tech design/archive/rules-tech.
 - Settings (gear) > "What to be told about": one switch per type (GET/PUT /api/push/prefs, D1 push_prefs; all on until switched off). Every send has a key in D1 notif_log, so a reel
   never gets more than 1 nudge and 1 last call. The old "10 minutes before" reminder is gone; the 12:50 cron stays only so old 13:00 entries pass `npm run check`.
 
-## AI label (owner plan, 24 Nov 2026; built 25 Nov)
-- Every reel posting from 27 Nov has `"aiLabel": true|false` in its captions.json entry (npm run check fails without it). **true when anything looks realistic enough to pass as real footage** (photoreal 3D or media, a real-looking person, place or screen, a voice that could pass as a real person); false for clearly drawn or flat graphics. The builder sets it; the critic checks it (design/archive/critic.md item 0b).
-- The reel card and the Post now confirm sheet show it. Post now sends `is_ai_generated=true` with the container when it is true (Meta changelog 22 Jun 2026, Instagram API with Instagram login; scripts/ig-publish.mjs); if Instagram refuses it nothing is posted and the app says to post by hand and turn on AI info. For a post made by hand the card says to turn on AI info in Instagram for that reel.
-- YouTube is reserved for later: its field is `containsSyntheticMedia`; nothing sends it yet.
+## AI label (owner plan, 24 Nov 2026; Instagram and YouTube split, 27 Dec)
+- **Instagram ("AI info"), rule: scripts/ai-label.mjs.** Its help page (help.instagram.com/761121959519495) asks for a label on photorealistic video and on realistic-sounding audio, and gives a reel with a realistic AI voiceover as an example. So every web, Tech and Turns Out reel gets it by default, because our computer voice speaks in it, flat or 3D. A drawn reel without a voice doesn't need it.
+- **Per reel:** `"igAiLabel": true|false` in captions.json wins over the default. Set true on a film without our voice when anything in it could pass for real footage or a photo (several re.toggle pieces). false on web, Tech or Turns Out needs `"igAiLabelWhy"`. re.toggle reels from 5 Jan must have it (npm run check).
+- **Switch:** design/auto-post.json `"instagram_ai_label"`, with IG_AI_LABEL in templates/index.html in the same push. Off = nothing changes on real posts; only a dry run sends the label. It changes no approval: the video, cover and caption stay the same.
+- It is sent with the upload (`is_ai_generated`, Meta changelog 22 Jun 2026). Instagram's API can't change it on a post that is already up. If Instagram refuses it, nothing is posted.
+- **YouTube:** `"aiLabel": true|false` (required on every reel) goes to YouTube as `containsSyntheticMedia`: true when a scene could pass as real footage. `"aiLabel": true` turns on Instagram's label too, switch or not.
 
 ## Weekly scorecard (owner plan, 24 Nov 2026; built 25 Nov)
 - Growth > All channels opens with "This week": one card per channel, the last 7 days against the 7 before: reach per reel, watched on average (% of the reel), saves per 1,000 reached, new followers, the critic's average score and changes kept or dropped. Anything missing says "not measured yet".
