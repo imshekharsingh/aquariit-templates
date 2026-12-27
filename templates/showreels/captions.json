@@ -10563,8 +10563,7 @@
   "note": "24 Dec 2026, thread 'Build the power bank Tech reel': made in Blender (scripts/blender/newdrive.py, artwork in gear/, words in newdrive.captions.json). Uploads only on the client's approval in the app.",
   "postOn": "2027-01-04",
   "postAt": "14:00",
-  "hidden": true,
-  "status": "finishing",
+  "hidden": false,
   "aiLabel": false,
   "caption": "Slow laptop? An SSD upgrade may be all it needs. Check before you buy a new one. 💻\n\nOlder laptops may still have a hard drive: a tiny arm reads a spinning disk, and everything waits for it. An SSD has no moving parts. In a 2019 test of 38 laptops, paid for by Microsoft, everyday models with an SSD started in 16 seconds on average, those with a hard drive in 47.\n\nCheck yours on Windows: Task Manager > Performance > Disk. It says HDD or SSD.\n\nHDD: back up first, then change the drive, if your laptop lets you. Look up your exact model: some thin laptops have no drive you can change. A repair shop can do it too. SSD prices went up in 2026, so compare before you buy.\nAlready an SSD: a new one won't help much.\nOn a Mac? Macs from the last several years already have an SSD.\nCan't run Windows 11? Then a new drive won't fix that. Microsoft's PC Health Check app tells you.\n\nSources: Principled Technologies, Which?, Dell. Not sponsored. The laptops in the video are our own models.\n\nSend this to someone about to buy a new laptop.\n\nFollow for the check to do before you pay.\nHDD or SSD, what does yours say? 👇",
   "about": "New laptop or new drive: an old laptop with a hard drive starts slowly because an arm has to wait for a spinning disk. Check Task Manager > Performance > Disk; if it says HDD, an SSD may be all it needs.",
@@ -10614,7 +10613,16 @@
    "hero": "a laptop and an open hard drive",
    "firstSecondTension": "yes",
    "payoff": "verdict"
-  }
+  },
+  "askNote": "Play it with sound: the studio can check levels and words, but can't hear it.",
+  "looked": {
+   "ok": true,
+   "line": "Passed the look from stills, not the motion or the sound",
+   "by": "coordinator",
+   "at": "2026-12-26T13:04:00Z"
+  },
+  "format": "showdown",
+  "device": "laptop"
  },
  "showreel-tech-router-spot": {
   "channel": "tech",
@@ -10905,7 +10913,7 @@
   "engine": "blender",
   "postOn": "2027-01-06",
   "postAt": "13:00",
-  "hidden": true,
+  "hidden": false,
   "caption": "Why does your price break onto two lines? 💶 The number stays on one line and the euro sign lands on the next.\n\nWhen a line runs out of room, a browser may break it at any space, and there is one between the number and the sign. Tell the price it can't be broken and it moves to the next line whole.\n\n.price { white-space: nowrap; }\n\nIt works for phone numbers, dates and names too. Only use it on short things: a long line that can't break pushes the page sideways.\n\nSend this to whoever wrote the price list.\n\nFollow for a one-line fix every day.\nEuro sign before or after the number? 👇",
   "aiLabel": false,
   "about": "New-look trial (bending paper, dark desk): a neighbouring card squeezes the line and the price tears between the number and the euro; with white-space: nowrap it stays in one piece and moves to the next line.",
@@ -10945,7 +10953,14 @@
    "shotChanges": 0,
    "source": "plan",
    "wordsPerS": 3.1
-  }
+  },
+  "looked": {
+   "ok": true,
+   "line": "The price tears and the euro drops before a word is read, and the whole price moving down together shows the fix.",
+   "by": "coordinator 26 Dec 16:09 IST",
+   "at": "2026-12-26T16:09:00+05:30"
+  },
+  "askNote": "Play it with sound at least once. The studio checked the sound only on meters; nobody has heard it yet."
  },
  "showreel-toggle-1-do-not-disturb": {
   "channel": "toggle",
@@ -12250,8 +12265,7 @@
   "note": "24 Dec 2026: made by thread 'Rethink the Turns Out channel' in Blender (scripts/blender/teapot.py, words in teapot.captions.json, sound by snd_teapot.py, real recordings only). Uploads only on the client's approval in the app.",
   "postOn": "2027-01-04",
   "postAt": "13:00",
-  "hidden": true,
-  "status": "finishing",
+  "hidden": false,
   "aiLabel": false,
   "caption": "Why does a teapot dribble? You poured the tea, and it ran down the pot. 🫖\n\nPour slowly and a drop sticks under the lip. It drags the rest of the tea around the edge and down the spout. Pour a bit faster and the tea lets go in one clean arc.\n\nTwo more things: a thin, sharp lip drips less, and go easy if the cup is nearly full.\n\nSources: TU Wien and Phys.org.\n\nFollow for more whys like this one.\nDoes your teapot dribble? Yes or no 👇",
   "keywords": [
@@ -12291,6 +12305,13 @@
   },
   "cover": {
    "image": "scripts/cover/art/showreel-c3-why-teapot-dribble.jpg"
+  },
+  "askNote": "Play it with sound: the studio can check levels and words, but can't hear it.",
+  "looked": {
+   "ok": true,
+   "line": "Film and cover passed on the picture, not the sound",
+   "by": "coordinator",
+   "at": "2026-12-26T13:23:00Z"
   }
  },
  "showreel-c3-why-tape-splits": {

@@ -121,6 +121,16 @@ Ref 64 (26 Dec 2026, owner upload 14:06 IST: plain buttons against buttons that 
 - RS-64-2 it then moves close on two buttons and slides the line again, so the difference is big enough to see -> same reel, one pass wide and one close
 - RS-64-3 metal looks real because it reflects the picture behind it; change the background and the buttons change too -> re.toggle: reflect the scene, never a painted shine
 - Not taken: metal buttons as web's look, eight controls at once, title under Instagram's header, comment-for-link
+Ref 65 (26 Dec 2026, owner upload 14:54 IST: a salmon farm screen, 14 s; same maker and same format as the tree farm, Ref 54). 2,380 likes, 3,099 saves, 827 sends, 29 comments (the tree farm had 13.9K likes and 14.9K saves; ages and reach unknown); views hidden:
+- RS-65-1 a small story inside the screen: the whole pool turns blue for low oxygen, one press on "Start aeration", the pool turns back and its label says recovered (5-8 s) -> same lesson as RS-61-1 (the big thing shows the result), so it supports Tech's air purifier reel: trouble first, one press, the room recovers
+- RS-65-2 weak spot: blue for trouble on a blue-green picture is hard to tell from normal -> the two states must differ at a glance
+- Not taken: fast blurred glides over text, ten panels, tiny labels, title behind the screen
+
+Ref 66 (26 Dec 2026, owner upload 15:59 IST: one night and day switch, 11 s; the maker labels it AI content). 4,555 likes, 2,803 saves, 883 sends, 359 comments; views hidden, age unknown:
+- RS-66-1 the sign itself changes: the moon breaks into about a hundred small squares, they drift loose while the handle crosses, then gather as the sun (about 1.2 s, no cut) -> re.toggle "Tuning" (planned, no date): show the sand loose first, then gathering grain by grain as the wheel turns; not another night and day switch, "One day" posts Sun 3 Jan
+- RS-66-2 the light runs round the handle's edge and lands on the side it moved to, blue for night, orange for day -> re.toggle, same piece
+- RS-66-3 weak spot: the whole page fades through grey, and halfway the switch almost disappears -> web dark mode reel: spread the dark from the switch (RS-63), never a plain fade
+- Not taken: a block of unrelated code under the switch, the same press three times with nothing new
 
 ## R-ref 6 Dec 2026 · ids 31, 32, 34-38 (owner uploads 5-6 Dec; asks refs run 47633251742, 8-frame sheets only, not lab-measured; report design/archive/refs-report-2026-12-06b.md)
 Fit by theme (client rule 6 Dec, we pick the channel): web 31, 34, 36, 37, 38; tech 32; Turns Out 35 (web second). Pattern refs for the 7 Dec reels: web 37 (one component through its states, one headline a beat, dark), tech 32 (chapter rail with a sliding pill, look-alike cards edge to edge at 0 s, compare table that loops back), Turns Out 35 (one beam under the object that tips per beat with a mono readout; on Turns Out the red pencil line is the beam). Refs 34, 36, 38 carry "AI content" or AI-profile labels: motion ideas only. Ref 34 (client): toggle animations as transition elements, a later kit test. Not lab-measured yet: run refs-study on 32, 35, 37 when a number is needed.
