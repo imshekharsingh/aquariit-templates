@@ -8,6 +8,9 @@ Format (at most 6 lines):
 
 
 
+## 27 Dec 2026 ~21:20 IST · claude/project-thread-rl0kbu · Reference 72 studied
+- A clip of a switch whose handle turns from solid white to clear glass while it is touched. One lesson for re.toggle's "Pairing", which is still not chosen. Notes RS-72 in design/references.md; nothing built.
+
 ## 27 Dec 2026 ~13:20 IST · claude/tech-night-photos · New Tech film: "Dark photos? You may not need a new phone" (aimed at Sat 2 Jan 14:00)
 - Our first film set at night: a birthday cake lit by its own candles, the phone shows the same cake dark, smeared and clear. The coordinator passed the moving test; four fixes followed (room stays dark, bigger opening line, bigger captions, softer smoke).
 - Row showreel-tech-night-photos is hidden; the coordinator passed stills of the fixes, so the render is released in the queue, behind web and the air purifier. It takes Sat 2 Jan only if the soundbar isn't approved, else Sat 9 Jan. Scene scripts/blender/nit.py (flames, smoke, cake, a phone whose picture changes), sound voiced/nit.json + mix_nit.py, made privately (reel nit, name tech-night-photos).
@@ -5713,3 +5716,4 @@ showreel-c3-why-escalator-brushes (Blender finish run 51511564870, 26.0 s, 38,63
 - 27 Dec 18:10 IST (app thread): Tech router reel (showreel-tech-router-spot) shown for approval, Wed 6 Jan 14:00.
 - 27 Dec 19:45 IST (app thread): re.toggle goes to at least five a day from Tue 29 Dec (client, 19:36 IST): Timer 12:00, Bass 14:00, Private 16:00 on Tue 29 Dec; Refresh 18:00 and Weather 20:00 follow. One release a day with the next day's five.
 - 27 Dec 20:50 IST (app thread): re.toggle runs as a queue (client, 20:44 IST): the next approved piece goes up two hours after the last upload, day or night; nothing approved, nothing goes up. design/auto-post.md 'The queue', queue_gap_min in auto-post.json. Snooze and Lock keep their own days (onlyOn, queueFrom).
+- 27 Dec 21:20 IST (app thread): the app shows the re.toggle queue (no time to set, when each piece goes up, 'Goes up once you approve it' when nothing is approved); new search words for Timer, Bass and Private; new Shorts titles for Tuning and Shuffle.

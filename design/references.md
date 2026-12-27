@@ -163,6 +163,13 @@ Ref 71 (27 Dec 2026, owner upload 16:34 IST, with his question "Does this really
 - RS-71-4 where: Tech "$10 cable or $100 cable" (planned Sun 10 Jan, held until the 4 Jan review), words only. Pass = over 18 s watched on average at 72 h (last four: 14.3 to 16.1). Then Turns Out. Stories do it by nature; re.toggle has no words; web stays one fault, one fix
 - Not taken: holding the answer back, more than two extra questions in a reel, talking heads, word-by-word captions
 
+Ref 72 (27 Dec 2026, owner upload 21:05 IST, no note: a switch and a slider seen close up, 14 s recording, partly at double speed). 129 likes, 70 saves, 24 shares; views hidden. Same maker as Ref 52, which had 3,775 likes and 2,422 saves. LOOKED at 1 and 10 frames a second and stills:
+- RS-72-1 the handle is solid white at rest. The moment a finger lands it swells, lifts and turns to clear glass that bends the colour under it; on release it is solid white again. Each change takes about 0.2-0.3 s. The material changes only while it is touched
+- RS-72-2 almost nothing else happens: grey room, one colour, no words, and the last frame meets the first. Close-ups from the side first, then the same thing used at normal size
+- RS-72-3 where: re.toggle "Pairing" (not chosen, not before Fri 8 Jan). Both drops start milky white, turn clear while they touch so the warm colour shows, and go milky again when they part
+- RS-72-4 don't expect reach from it: re.toggle pieces reach about 100 people whatever the kind (27 Dec). Not for web: glass as a look did worse there, and a button that answers the press is already in the Send twice trial
+- Not taken: the white-and-green switch itself (it looks like the one on new iPhones), the finger (it hides the control), a song
+
 ## R-ref 6 Dec 2026 · ids 31, 32, 34-38 (owner uploads 5-6 Dec; asks refs run 47633251742, 8-frame sheets only, not lab-measured; report design/archive/refs-report-2026-12-06b.md)
 Fit by theme (client rule 6 Dec, we pick the channel): web 31, 34, 36, 37, 38; tech 32; Turns Out 35 (web second). Pattern refs for the 7 Dec reels: web 37 (one component through its states, one headline a beat, dark), tech 32 (chapter rail with a sliding pill, look-alike cards edge to edge at 0 s, compare table that loops back), Turns Out 35 (one beam under the object that tips per beat with a mono readout; on Turns Out the red pencil line is the beam). Refs 34, 36, 38 carry "AI content" or AI-profile labels: motion ideas only. Ref 34 (client): toggle animations as transition elements, a later kit test. Not lab-measured yet: run refs-study on 32, 35, 37 when a number is needed.
 
