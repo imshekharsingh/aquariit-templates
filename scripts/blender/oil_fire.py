@@ -159,4 +159,5 @@ if __name__=='__main__':
     for f in fr:
         path_=f'{o}/f{f:04d}.png'
         if os.path.exists(path_): continue
-        q=time.time(); S.frame_set(f); pose(f/FPS_); S.render.resolution_percentage=pct; S.cycles.samples=spp; S.render.filepath=path_; bpy.ops.render.render(write_still=True); print('FR',f,round(time.time()-q,1),flush=True)
+        q=time.time(); S.frame_set(f); pose(f/FPS_); S.render.resolution_percentage=pct; S.cycles.samples=spp if a[0]=='still' else min(spp,{0:7,1:9,2:7,3:9}.get(shot(f/FPS_),spp));      # fire needs fewer samples to look the same, and is slow
+        S.render.filepath=path_; bpy.ops.render.render(write_still=True); print('FR',f,round(time.time()-q,1),flush=True)
