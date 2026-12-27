@@ -8,6 +8,10 @@ Format (at most 6 lines):
 
 
 
+## 27 Dec 2026 ~11:40 IST · claude/ai-label-voice · Instagram's AI label per reel, switched off
+- Done: Instagram asks for its label on realistic-sounding voices, so scripts/ai-label.mjs puts it on every web, Tech and Turns Out reel by default, plus six re.toggle pieces ("igAiLabel": true). YouTube keeps its own "aiLabel". Dry runs send the label; real posts don't until the switch is on.
+- Left: a dry run once this is live; the client's answer; then "on": true in design/auto-post.json and IG_AI_LABEL = true in templates/index.html, in one push.
+
 ## 26 Dec 2026 ~14:20 IST · claude/project-thread-yzztvf · References 64, 65 and 66 studied
 - Taken: one line sliding over the same screen, fault on one side and fix on the other, for the glass card web reel (Sat 9 or Sun 10 Jan, not chosen by the client yet). Ref 65 (salmon farm screen) repeats the air purifier lesson. Ref 66 (night and day switch): a sign that breaks into dots and gathers as the next one, for the planned re.toggle piece "Tuning". Notes RS-64 to RS-66 in design/references.md.
 
