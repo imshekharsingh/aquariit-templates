@@ -1,7 +1,7 @@
 {
   "workflow": "blender.yml",
   "posts": "2027-01-02T14:00",
-  "since": "2026-12-27T08:00",
+  "since": "2026-12-27T23:30",
   "inputs": {
     "scene": "nit",
     "name": "tech-night-photos",

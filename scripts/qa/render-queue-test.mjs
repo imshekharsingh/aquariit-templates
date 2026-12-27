@@ -23,6 +23,7 @@ assert.ok(isRunOf(e, run('Blender render · timetable · 100-timetable (1080x192
 assert.ok(!isRunOf(e, run('Blender render · timetable · speed-test (1080x1920)'))); assert.ok(!isRunOf(e, run('Blender render · timetable (1080x1920)', '2026-12-24T06:00:00Z')), 'an older render does not count');
 const pv = { workflow: 'showreel.yml', inputs: { config: 'a/b.json', seconds: '24.1' }, since: e.since }; assert.ok(isRunOf(pv, run('Showreel · a/b.json (preview)', '2026-12-24T13:00:00Z')) && !isRunOf(pv, run('Showreel · a/b.json', '2026-12-24T13:00:00Z')));
 assert.ok(check('x', { ...e, inputs: { ...e.inputs, preview: 'true' } })); assert.ok(check('x', { ...e, inputs: { ...e.inputs, name: 'a b;' } }));
+assert.ok(check('x', { ...e, inputs: { ...e.inputs, parts: '20' } }));      // GitHub refuses a number that is not in the workflow's list
 assert.ok(timeLimitNote([{ message: 'The operation was canceled.' }, { message: 'The job has exceeded the maximum execution time of 2h0m0s' }]) && !timeLimitNote([{ message: 'The operation was canceled.' }]), 'out of time is a failure, stopped by hand is not');
 for (const f of readdirSync(dir).filter((x) => x.endsWith('.json') && x !== 'settings.json')) assert.equal(check(f.slice(0, -5), JSON.parse(readFileSync(`${dir}/${f}`, 'utf8'))), '', f);
 const py = { 'a.py': 'import sys\nfrom lib import x\n', 'lib.py': 'import os, desk as d\n', 'desk.py': '', 'other.py': '' }, was = { files: { 'a.py': '1', 'lib.py': '2', 'desk.py': '3', 'other.py': '4', techlook: '5', 'a.captions.json': '6' }, inputs: { scene: 'a', frames: '10' } };
