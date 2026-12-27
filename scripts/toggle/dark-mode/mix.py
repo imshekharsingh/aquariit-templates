@@ -35,16 +35,9 @@ for w in(0,1):
         r=np.hypot(i,j-4.4);t0=-.47+w*3+r/17.5+hs(i+50,j+90)*.05+.24;x=B[R.integers(len(B))];f=int(R.integers(17,24));x=resample_poly(x,20,f+(2 if w else -1));p=np.clip(i/16,-.7,.7)
         add('tiles',np.stack([x*np.sqrt((1-p)/2),x*np.sqrt((1+p)/2)],1)*db(-7-.32*r+R.uniform(-5,0)-(0 if w else 7*(1-ss(0,.3,t0)))),t0)
 r=flt(load('207129')[8*SR:],150,700);X=int(.6*SR);b=r[:N].copy();u=np.linspace(0,1,X)[:,None];b[:X]=b[:X]*np.sqrt(u)+r[N:N+X]*np.sqrt(1-u);lay['room']=b/rms(b)*db(-54)
-# the picture leaves out frames 52 to 63 and 142 to 153, where the wall stands still; so does the sound
-def cut(x):
-    x=x.copy();f=int(.03*SR);u=np.linspace(0,1,f)[:,None]
-    for a,b in((142,154),(52,64)):
-        A=a*SR//30;B_=b*SR//30;x[B_:B_+f]=x[A:A+f]*(1-u)+x[B_:B_+f]*u;x=np.concatenate([x[:A],x[B_:]])
-    return x
-lay={n:cut(x) for n,x in lay.items()};N=len(lay['room']);T=N/SR
 m=sum(lay.values());G=10**(float(open('gain').read())/20) if os.path.exists('gain') else 1
 e=maximum_filter1d(abs(m*G).max(1),int(.006*SR),mode='wrap');k=uniform_filter1d(np.minimum(1,.72/np.maximum(e,1e-9)),int(.006*SR),mode='wrap');m=np.clip(m*G*k[:,None],-.76,.76)
 assert np.isfinite(m).all();print('limiter',round(20*np.log10(k.min()),1),'seam',abs(m[0]-m[-1]).max());wavfile.write('mix.wav',SR,(m*32767).astype('int16'))
 for n,x in[*lay.items(),('all',m)]:print('%6s'%n,' '.join('%.0f'%(20*np.log10(rms(x[int(a*SR):int((a+.25)*SR)]))) for a in np.arange(0,T-.2,.25)))
 S=abs(np.fft.rfft(m[:,0]))**2;fr=np.fft.rfftfreq(N,1/SR);print('share below 250 Hz %.2f, 250 to 1000 %.2f, 1000 to 4000 %.2f, above %.2f'%tuple(S[(fr>=a)&(fr<b)].sum()/S.sum() for a,b in((0,250),(250,1000),(1000,4000),(4000,24000))))
-for a in(2.27,4.87):print('switch peak %.1f, wave peak %.1f'%(20*np.log10(abs(m[int(a*SR):int((a+.1)*SR)]).max()),20*np.log10(abs(m[int((a+.25)*SR)%N:][:int(1.3*SR)]).max())))
+for a in(2.67,5.67):print('switch peak %.1f, wave peak %.1f'%(20*np.log10(abs(m[int(a*SR):int((a+.1)*SR)]).max()),20*np.log10(abs(m[int((a+.25)*SR)%N:][:int(1.3*SR)]).max())))
