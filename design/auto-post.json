@@ -40,6 +40,8 @@
       "slot": 5,
       "account": "re.toggle",
       "secret": "INSTAGRAM_TOKEN_5",
+      "queue_gap_min": 120,
+      "queue_why": "client 27 Dec 2026 20:44 IST: no clock times on this channel for now; the next approved piece goes up two hours after the last upload, day or night; nothing approved = nothing goes up. Remove this line to go back to approved times.",
       "why": "On from 24 Dec 2026 (client 18:49 IST: first piece today); key check run 51592954717 OK. His approval in the app is still the only release."
     }
   },
