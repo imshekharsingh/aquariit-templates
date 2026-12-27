@@ -12638,8 +12638,8 @@
   "channel": "toggle",
   "title": "Focus, the lion",
   "note": "25 Dec 2026: made by thread 'Start a clean design channel'; the client likes both Focus films and wants them on different days (25 Dec 10:27 IST). Film made by toggle-film.yml. Uploads only on the client's approval in the app.",
-  "postOn": "2026-12-28",
-  "postAt": "15:30",
+  "postOn": "2026-12-27",
+  "postAt": "21:30",
   "hidden": false,
   "aiLabel": false,
   "igAiLabel": true,
@@ -12676,7 +12676,9 @@
    "by": "app thread (frames, not sound); the client liked it 25 Dec",
    "at": "2026-12-25T05:12:00Z"
   },
-  "askNote": "Play it with sound. The studio can only measure sound, not hear it."
+  "askNote": "Play it with sound. The studio can only measure sound, not hear it.",
+  "slotNote": "27 Dec 2026: the client asked for a third re.toggle piece tonight. The studio uploads it, so no push reminder.",
+  "noReminder": true
  },
  "showreel-toggle-12-one-day": {
   "channel": "toggle",
