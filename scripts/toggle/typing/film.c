@@ -15,4 +15,4 @@ static V shade(V p,V n,V d,int m,F t){V L=nr(KEY);F l=fmaxf(dt(n,L),0),a=ao(p,n,
 #include "smart.h"
 static void set(F t){for(int k=0;k<3;k++){F u=fmodf(t+1.25f-k*.55f+36.f,3.6f);F a=ss(0,1.05f,u)*ss(2.1f,1.05f,u);Z[k]=.13f+.51f*a;}cam(v(0,-1.6f,9.f),v(0,-.05f,.1f),2330);CY=880;}
 static V ink(void){return v(1,1,1);}
-int main(int c,char**g){T=3.6f;sheet("typing.raw");return run(c,g,ink);}
+int main(int c,char**g){T=7.2f;sheet("typing.raw");return run(c,g,ink);}
