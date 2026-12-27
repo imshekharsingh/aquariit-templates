@@ -5704,3 +5704,4 @@ showreel-c3-why-escalator-brushes (Blender finish run 51511564870, 26.0 s, 38,63
 - 27 Dec 16:20 IST (app thread): Library: one channel row (a tap drops the follower counts down), two rows of reels in view on a phone. Dark mode, approved for 19:30 before the plan changed, asks for 18:00 (newSlot).
 - 27 Dec 16:16 IST (app thread): re.toggle Shuffle (showreel-toggle-17-shuffle), 2026-12-28 12:00 (Bass, being reworked, to 30 Dec 13:30), for approval.
 - 27 Dec ~16:30 IST (One Last Thing): The spare key has three short lines on screen in her parents' voice (story_key.captions.json; same picture and sound, Blender finish only) and asks for a fresh OK for Mon 28 Dec 13:00. Lesson: a story told only by objects needs a line at each turn (who, what changed, why).
+- 27 Dec ~16:50 IST: references 70 (hand-drawn lightning, steam, cup) and 71 (open loops) studied; notes RS-70, RS-71 in design/references.md.
