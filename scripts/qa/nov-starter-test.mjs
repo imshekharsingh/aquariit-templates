@@ -24,7 +24,16 @@ await Promise.all(['number', 'split'].map(async (deck) => {
   ok(r.hook0, `${deck}: part of the question is missing at frame 0`); ok(r.moved > 20, `${deck}: the fault moves ${r.moved.toFixed(0)} px in the first 2 s`); ok(r.still < 0.5, `${deck}: the object still moves after the fix (${r.still.toFixed(1)} px)`);
   ok(!r.over, `${deck}: text past the frame edge: ${r.over}`); ok(r.pure, `${deck}: the same t draws two different frames`); ok(r.cues > 20, `${deck}: ${r.cues} sound cues`);
 }));
+{ const { p, errs } = await open(src.replace("var OPEN = 'fault'", "var OPEN = 'rewind'")); ok(!errs.length, `rewind: page error ${errs[0]}`);
+  if (!errs.length) { const r = await p.evaluate(() => {
+      const y = () => document.getElementById('btn').getBoundingClientRect().top - document.getElementById('scr').getBoundingClientRect().top, rw = () => +document.getElementById('rw').style.opacity;
+      const run = (a, z) => { const v = []; for (let t = a; t < z; t += 0.05) { window.seek(t); v.push(y()); } return Math.max(...v) - Math.min(...v); };
+      const calm = run(0, 1.1), broke = run(1.7, 2.3); window.seek(1.375); const mid = rw(); window.seek(1.7); const after = rw(); window.seek(0.5); const before = rw();
+      window.seek(1.3); const one = document.body.innerHTML; window.seek(9); window.seek(1.3);
+      return { calm, broke, mid, after, before, pure: one === document.body.innerHTML, cue: window.CUES.cues.filter((c) => c.t < 1.9 && c.k === 'thud').length }; });
+    ok(r.calm < 0.5, `rewind: the fixed page moves ${r.calm.toFixed(1)} px before the rewind`); ok(r.broke > 20, `rewind: the fault moves only ${r.broke.toFixed(0)} px by 2.3 s`);
+    ok(r.mid > 0.5 && !r.after && !r.before, `rewind: the rewind lines show at the wrong time (${r.before}, ${r.mid}, ${r.after})`); ok(r.pure, 'rewind: the same t draws two different frames'); ok(!r.cue, 'rewind: a fault is heard before one is seen'); } }
 { const { errs } = await open(src.replace('Now the space', 'So the space'), 1500); ok(errs.some((e) => /no "now"/.test(e)), 'a script without "now" must say so'); }
 await b.close();
 if (bad.length) { console.error('nov-starter-test FAIL\n  ' + bad.join('\n  ')); process.exit(1); }
-console.log('nov-starter-test: OK (2 deck kinds)');
+console.log('nov-starter-test: OK (2 deck kinds, the rewind opening)');

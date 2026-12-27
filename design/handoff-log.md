@@ -8,8 +8,8 @@ Format (at most 6 lines):
 
 
 
-## 26 Dec 2026 ~14:20 IST · claude/project-thread-yzztvf · Reference 64 studied
-- Taken: one line sliding over the same screen, fault on one side and fix on the other, for the glass card web reel (Sat 9 or Sun 10 Jan, not chosen by the client yet). Notes RS-64 in design/references.md.
+## 26 Dec 2026 ~14:20 IST · claude/project-thread-yzztvf · References 64, 65 and 66 studied
+- Taken: one line sliding over the same screen, fault on one side and fix on the other, for the glass card web reel (Sat 9 or Sun 10 Jan, not chosen by the client yet). Ref 65 (salmon farm screen) repeats the air purifier lesson. Ref 66 (night and day switch): a sign that breaks into dots and gathers as the next one, for the planned re.toggle piece "Tuning". Notes RS-64 to RS-66 in design/references.md.
 
 ## 26 Dec 2026 ~10:10 IST · claude/yt-retitle · A live Short can get a new title
 - yt-publish.yml mode=retitle reel=<reel> video=<id>: only the title changes (from templates/studio/shorts.json), the old one is printed first. Needs the client's yes.
@@ -5654,3 +5654,8 @@ showreel-c3-why-escalator-brushes (Blender finish run 51511564870, 26.0 s, 38,63
 - 26 Dec 08:10 IST (new-look web trials): showreel-115-chatup (2027-01-03 13:00) is finished, looked at on frames and unhidden, with its trial-plan entry.
 - 26 Dec 08:10 IST (new-look web trials): showreel-116-popupx (2027-01-04 13:00) is finished, looked at on frames and unhidden, with its trial-plan entry.
 - 26 Dec 08:10 IST (new-look web trials): showreel-117-textswell (2027-01-05 13:00) is finished, looked at on frames and unhidden, with its trial-plan entry.
+- 27 Dec 2026 ~06:35 IST (morning audit): `node scripts/starter.mjs web <slug> --nov --rewind` opens a web reel on the fixed page, then rewinds to the fault (97-toggle: 25 % left in 3 s, one reel). No new reference.
+- 26 Dec 16:09 IST (new-look web trials): showreel-118-pricetear (2027-01-06 13:00) is finished, looked at on frames and unhidden, with its trial-plan entry.
+- 26 Dec 18:40 IST (app thread): showreel-tech-new-drive (Tech, 2027-01-04 14:00) unhidden for approval, passed from stills; Today shows the older web Shorts row like every other row.
+- 26 Dec 19:00 IST (app thread): showreel-c3-why-teapot-dribble (Turns Out, 2027-01-04 13:00) unhidden for approval, passed on the picture.
+- 27 Dec 06:20 IST (new-look web trials, from the morning audit): 104-eggphoto and 105-menugap show the whole question from the first frame instead of half of it (captions only; neither was approved yet). Finish both again from main once this is merged: blender-finish.yml with the inputs in design/render-queue/, before the client approves them.
