@@ -5702,3 +5702,4 @@ showreel-c3-why-escalator-brushes (Blender finish run 51511564870, 26.0 s, 38,63
 - 27 Dec 15:50 IST (app thread): seven re.toggle pieces on Mon 28 Dec: airplane 10:00, bass 12:00, brightness 14:00, record 16:00, dark mode 18:00, tuning 20:00, focus 22:00. captions.json `newSlot` {day, at, since} asks him to move a piece he already approved; the old approval stays until his new OK. A reel sent back leaves every day list after 8 s and waits behind the bell (client, 27 Dec).
 - 27 Dec 15:55 IST (app thread): Tuning is a new film (one smooth surface, no sand), Mon 28 Dec 20:00, for a fresh OK.
 - 27 Dec 16:20 IST (app thread): Library: one channel row (a tap drops the follower counts down), two rows of reels in view on a phone. Dark mode, approved for 19:30 before the plan changed, asks for 18:00 (newSlot).
+- 27 Dec 16:16 IST (app thread): re.toggle Shuffle (showreel-toggle-17-shuffle), 2026-12-28 12:00 (Bass, being reworked, to 30 Dec 13:30), for approval.
