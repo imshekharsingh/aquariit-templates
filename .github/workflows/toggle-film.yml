@@ -20,7 +20,7 @@ concurrency:
 jobs:
   film:
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 100
     env:
       PIECE: ${{ inputs.piece }}
       REEL: ${{ inputs.reel }}
