@@ -32,18 +32,16 @@ def warp(x,r):
     q=np.cumsum(r);q=q[q<len(x)-1];return np.stack([np.interp(q,np.arange(len(x)),x[:,c])for c in(0,1)],1)
 
 
-cd=flt(load('96130'),250,9000);rf=flt(load('217503'),300,9000);ck=flt(load('412546'),200,7000);j=int(np.argmax(abs(ck).max(1)));ck=ck[j-int(.004*SR):j+int(.14*SR)].copy();u=np.arange(len(ck))/SR;ck*=np.exp(-u/.03)[:,None];ck/=abs(ck).max()
-wd=start(flt(load('166317'),150,3000));wd/=abs(wd).max()
+# one real spring catch letting go for each number that falls, with a plastic drawer closing for its weight; a clock's chime at midnight; real fireworks
+ck=start(flt(load('418229')[int(.62*SR):],250,9000))[:int(.30*SR)];u=np.arange(len(ck))/SR;ck=ck*(1-ss(.15,.28,u))[:,None];ck/=abs(ck).max()
+dr=flt(load('426266'),110,2500);j=int(1.95*SR);dr=start(dr[j:j+int(.45*SR)])[:int(.22*SR)];u=np.arange(len(dr))/SR;dr=dr*np.exp(-u/.05)[:,None];dr/=abs(dr).max()
 def flip(t0,s_,pan,v_):
-    x=rf[int((1.0+.31*s_)*SR):int((1.0+.31*s_+.42)*SR)].copy();u=np.arange(len(x))/SR;x*=((u/.42)**1.5*ss(.42,.36,u))[:,None];pn=np.array([1-pan,1+pan]);add('flap',x/rms(x)*pn*db(-27+v_),t0+.06)
-    x=cd[int(.02*SR):int(.16*SR)].copy();u=np.arange(len(x))/SR;x*=np.exp(-u/.035)[:,None];x/=abs(x).max();add('clack',x*pn*db(-12+v_),t0+.50);add('clack',pitch(np.pad(ck,((0,4000),(0,0))),-7+s_)*pn*db(-11+v_),t0+.505)
-    x=pitch(np.pad(wd,((0,9000),(0,0))),-14+s_)[:int(.3*SR)];add('thud',x*pn*db(-15+v_),t0+.50)
+    pn=np.array([1-pan,1+pan]);x=pitch(np.pad(ck,((0,6000),(0,0))),-3+s_)[:int(.30*SR)];add('catch',x*pn*db(-8+v_),t0+.50);x=pitch(np.pad(dr,((0,6000),(0,0))),s_)[:int(.22*SR)];add('drawer',x*pn*db(-9+v_),t0+.50)
 for k in range(4):flip(.12+.42*k,k,[.25,-.25,.25,-.25][k],k*.8);flip(5.25+.30*k,3-k,[-.25,.25,-.25,.25][k],-2)
-b=start(flt(load('434627'),300,9000));b/=abs(b).max();x=pitch(b,-5)[:int(1.4*SR)].copy();add('bell',x*db(-7),1.95)
+b=start(flt(load('388310')[int(2.9*SR):],250,9000));b/=abs(b).max();n=int(3.2*SR);u=np.arange(n)/SR;add('chime',b[:n]*(1-ss(1.6,3.1,u))[:,None]*db(-7),1.95)
 f=flt(load('394174'),110,3500);f/=abs(f).max()
 for d,s_,v_,p_ in((2.35,0,-6,-.3),(3.05,-3,-7,.35),(3.45,2,-8,-.1),(4.15,-1,-9,.2)):
     x=pitch(f,s_)[:int(1.2*SR)];u=np.arange(len(x))/SR;x=x*(1-ss(.8,1.15,u))[:,None];add('fireworks',x*np.array([1-p_,1+p_])*db(v_),d)
-r=flt(load('207129')[8*SR:],150,900);X=int(.6*SR);r=reach(r,T+.7);b=r[:N].copy();u=np.linspace(0,1,X)[:,None];b[:X]=b[:X]*np.sqrt(u)+r[N:N+X]*np.sqrt(1-u);lay['room']=b/rms(b)*db(-54)
 m=sum(lay.values());G=10**(float(open('gain').read())/20)
 e=maximum_filter1d(abs(m*G).max(1),int(.060*SR),mode='wrap');q=uniform_filter1d(np.minimum(1,.70/np.maximum(e,1e-9)),int(.060*SR),mode='wrap');m=np.clip(m*G*q[:,None],-.76,.76)
 assert np.isfinite(m).all();print('limiter',round(20*np.log10(q.min()),1),'seam',abs(m[0]-m[-1]).max());wavfile.write('mix.wav',SR,(m*32767).astype('int16'))
