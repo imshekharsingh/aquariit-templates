@@ -163,7 +163,7 @@ class Phone:
             for i,o in enumerate(k.tk): x=i*.20-dial*4.0; o.location=(x,0,.022); o.hide_render=abs(x)>1.6
             k.w1.hide_render=dial>.85; k.w2.hide_render=dial<=.85
 if ARGV[1]!='photo':
-    pics_=screens(); import desk; phone2_=phone2
+    pics_=screens(); import desk; desk.scrmat=lambda *_: mat('screen',(0,0,0),.10)      # Phone() puts its own picture on the glass, so the zoom reel's screen image (made at run time, not in the repo) is not needed
     PH1=Phone('zoom'); PH2=Phone('zoom',True)
 # specks of light on their way from the flames into the lens
 class Rays:
