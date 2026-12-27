@@ -1,4 +1,4 @@
-NAME='cradle';TT=8.8
+NAME='cradle';TT=8.4
 import numpy as np
 from scipy.io import wavfile
 from scipy.signal import butter,sosfiltfilt,resample_poly
@@ -31,18 +31,11 @@ def start(x):
 def warp(x,r):
     q=np.cumsum(r);q=q[q<len(x)-1];return np.stack([np.interp(q,np.arange(len(x)),x[:,c])for c in(0,1)],1)
 
-# china cups touching: one soft knock per swing, side to side, with a thread of moving air under it
-def one(k,lo,hi,L=.5):
-    x=start(flt(load(k),lo,hi));x=x[:int(L*SR)].copy();x/=abs(x).max();u=np.arange(len(x))/SR;x*=(1-ss(L*.5,L,u))[:,None];return x
-c=one('214191',260,6500,.45);tea=one('60470',240,6000,.4);gl=one('346697',300,5000,.4)
-mar=start(flt(load('373577'),110,5000));mar/=abs(mar).max()
-av=flt(load('207129')[20*SR:],250,2200)
-for n in range(8):
-    d=(1.1*(n+1)-.33)%T;right=(n%2==0);p=.28 if right else -.28;pn=np.array([1-p,1+p])
-    add('cup',pitch(np.pad(c,((0,4000),(0,0))),[-5,-7,-5,-8][n%4])[:int(.45*SR)]*pn*db(-6-(n%3)*.7),d);add('tea',pitch(np.pad(tea,((0,4000),(0,0))),[-2,0][n%2])*pn*db(-9),d+.012);add('glass',gl*pn*db(-19),d+.026)
-    s_=[0,7,3,10,0,7,5,12][n];x=pitch(mar,s_)[:int(1.6*SR)].copy();u=np.arange(len(x))/SR;x*=(1-ss(.6,1.6,u))[:,None];add('note',x*pn*db(-19),d)
-    w=reach(even(av),1.1)[:int(1.1*SR)];u=np.arange(len(w))/SR/1.1;w=w*(np.sin(np.pi*u)*abs(np.cos(np.pi*u))**.8)[:,None];add('air',w/rms(w)*pn*db(-37),d)
-r=flt(load('207129')[8*SR:],150,900);X=int(.6*SR);r=reach(r,T+.7);b=r[:N].copy();u=np.linspace(0,1,X)[:,None];b[:X]=b[:X]*np.sqrt(u)+r[N:N+X]*np.sqrt(1-u);lay['room']=b/rms(b)*db(-54)
+# one soft knock for each touch, the same rounded china sound every time, and nothing else
+x=start(flt(load('214191'),180,2600));x=x[:int(.5*SR)].copy();x/=abs(x).max();x=pitch(np.pad(x,((0,9000),(0,0))),-8)[:int(.6*SR)]
+u=np.arange(len(x))/SR;x*=(ss(0,.004,u)*(1-ss(.22,.6,u)))[:,None]
+for n in range(6):
+    d=.98+1.4*n;p=[-.22,.22][n%2];add('knock',x*np.array([1-p,1+p])*db(-6-[0,.8,.3][n%3]),d)
 m=sum(lay.values());G=10**(float(open('gain').read())/20)
 e=maximum_filter1d(abs(m*G).max(1),int(.060*SR),mode='wrap');q=uniform_filter1d(np.minimum(1,.70/np.maximum(e,1e-9)),int(.060*SR),mode='wrap');m=np.clip(m*G*q[:,None],-.76,.76)
 assert np.isfinite(m).all();print('limiter',round(20*np.log10(q.min()),1),'seam',abs(m[0]-m[-1]).max());wavfile.write('mix.wav',SR,(m*32767).astype('int16'))

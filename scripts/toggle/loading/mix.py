@@ -31,20 +31,17 @@ def start(x):
 def warp(x,r):
     q=np.cumsum(r);q=q[q<len(x)-1];return np.stack([np.interp(q,np.arange(len(x)),x[:,c])for c in(0,1)],1)
 
-# thick real gel runs round, faster in the middle; the ends meet with one wet touch and a real marimba bar
-g=even(flt(load('391982'),200,5000),.35,.6)
-E=lambda a,b:np.gradient(ease((t-a)/b),t)
-v1=E(.02,4.6);v2=E(6.5,2.45);x=reach(g[int(.8*SR):int(9*SR)],T);x2=pitch(x,-4)[:N];x2=np.pad(x2,((0,N-len(x2)),(0,0)))
-lay['paint']=x/rms(x)*((np.clip(v1,0,None)/v1.max())**.7)[:,None]*db(-24);lay['tail']=x2[::1]/rms(x2)*((np.clip(v2,0,None)/v2.max())**.7)[:,None]*db(-26)
-dr=[start(flt(load(k),200,6000)) for k in('166317','166320','166325')]
-def dot(k,s_,v_,d):
-    x=pitch(np.pad(dr[k]/abs(dr[k]).max(),((0,9000),(0,0))),s_)[:int(.6*SR)];add('meet',x*db(v_),d)
-dot(0,-6,-4,3.98);dot(2,1,-12,4.24)
-mar=start(flt(load('373577'),110,5000));mar/=abs(mar).max()
-for s_,d,v_ in((0,4.0,-9),(7,4.05,-14),(12,4.30,-15)):
-    x=pitch(mar,s_)[:int(2.6*SR)].copy();u=np.arange(len(x))/SR;x*=(1-ss(1.6,2.6,u))[:,None];add('ring',x*db(v_),d)
-dot(1,3,-13,8.62)
-r=flt(load('207129')[8*SR:],150,900);X=int(.6*SR);r=reach(r,T+.7);b=r[:N].copy();u=np.linspace(0,1,X)[:,None];b[:X]=b[:X]*np.sqrt(u)+r[N:N+X]*np.sqrt(1-u);lay['room']=b/rms(b)*db(-54)
+# a real brush drawn over canvas follows the paint: slow, quicker, slow, and it stops when the circle closes
+c=flt(load('409608'),160,7000);s1=c[int(.03*SR):int(.56*SR)];s2=c[int(.69*SR):int(1.22*SR)]
+def join(l,X=int(.16*SR)):
+    y=l[0].copy();u=np.linspace(0,1,X)[:,None]
+    for z in l[1:]:y=np.concatenate([y[:-X],y[-X:]*np.sqrt(1-u)+z[:X]*np.sqrt(u),z[X:]])
+    return y
+br=join([s1,s2,s1[::-1],s2,s1,s2[::-1]]*5);br=even(br,.12,.85)
+E=lambda a,b:np.clip(np.gradient(ease((t-a)/b),t),0,None)
+v1=E(.02,4.6);v2=E(6.5,2.45);x=br[:N];x2=pitch(br,-3)[int(1.3*SR):int(1.3*SR)+N]
+pan=.35*np.sin(2*np.pi*ease((t-.02)/4.6)*.75+1.5);pn=np.stack([1-pan,1+pan],1)
+lay['brush']=x/rms(x)*pn*((v1/v1.max())**.8)[:,None]*db(-20);lay['away']=x2/rms(x2)*((v2/v2.max())**.8)[:,None]*db(-25)
 m=sum(lay.values());G=10**(float(open('gain').read())/20)
 e=maximum_filter1d(abs(m*G).max(1),int(.060*SR),mode='wrap');q=uniform_filter1d(np.minimum(1,.70/np.maximum(e,1e-9)),int(.060*SR),mode='wrap');m=np.clip(m*G*q[:,None],-.76,.76)
 assert np.isfinite(m).all();print('limiter',round(20*np.log10(q.min()),1),'seam',abs(m[0]-m[-1]).max());wavfile.write('mix.wav',SR,(m*32767).astype('int16'))
