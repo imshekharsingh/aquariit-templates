@@ -10,6 +10,7 @@ Format (at most 6 lines):
 
 ## 27 Dec 2026 ~07:45 IST · claude/project-thread-qystso · Laptop lid reel (7 Jan): three wide lines split in two
 - scripts/blender/lap.captions.json: "and make sure it says sleep." ran 1050 px wide on a 1080 px picture; it and two other wide lines now break into two. Only the finishing step ran again; picture and sound are unchanged.
+- scripts/blender/rv.captions.json (robot vacuum, 5 Jan): the opening lines and "The number only tells you" are size 70 instead of 80, for the same reason. Finished again the same way.
 
 ## 26 Dec 2026 ~14:20 IST · claude/project-thread-yzztvf · References 64, 65 and 66 studied
 - Taken: one line sliding over the same screen, fault on one side and fix on the other, for the glass card web reel (Sat 9 or Sun 10 Jan, not chosen by the client yet). Ref 65 (salmon farm screen) repeats the air purifier lesson. Ref 66 (night and day switch): a sign that breaks into dots and gathers as the next one, for the planned re.toggle piece "Tuning". Notes RS-64 to RS-66 in design/references.md.
