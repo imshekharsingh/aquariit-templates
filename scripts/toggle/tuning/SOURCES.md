@@ -1,3 +1,3 @@
 # Tuning: sources
-- Plate, dial, light and a million grains of sand: computed (film.c simulates every grain; text.cjs draws the scale and digits, Inter font, open licence)
-- Sounds: Freesound, all CC0: 219637 sand shaker, 412546 camera dial clicks, 102698 worn record hiss, 255650 / 255662 / 255654 three tuned wine glasses
+- Scale, satin surface, ripples and light: computed (film.c; text.cjs draws the scale and digits, Inter font, open licence)
+- Sounds: Freesound, all CC0: 255654 and 255650 a rubbed wine glass, 102698 worn record hiss, 412546 camera dial clicks, 207129 quiet room
