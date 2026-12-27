@@ -49,3 +49,9 @@ All CC0 1.0 (public domain), from Freesound through FSD50K; licence read from it
 - peel_slow: "Duct tape.wav" by Marissrar (tape pulled slowly), https://freesound.org/s/366893/
 - sneaker1, sneaker2, sneaker3: "WoodType_1_Footstep_Sneakers.wav" by monte32, https://freesound.org/s/405114/
 - rope_swing1, rope_swing2: "swishes.wav" (a swung rope) by buzbe20, https://freesound.org/s/389771/
+- fire_whoosh: "Whoosh.wav" (a fire being lit) by kingsrow, https://freesound.org/s/181577/
+- fire_roar: "Fire -massive no cracking.wav" by Aegersum, https://freesound.org/s/387924/
+- pan_sizzle: "Intense Sizzling 2" (water poured into a hot frying pan) by Yoyodaman234, https://freesound.org/s/334674/
+- steam_burst: "steam_burst.wav" by pengo_au, https://freesound.org/s/90143/
+- gas_burner: "cooking-gas-burner.wav" by cynthia_1968, https://freesound.org/s/342637/
+- pan_down: "Setting Pan Down.wav" by Kane53126, https://freesound.org/s/257937/

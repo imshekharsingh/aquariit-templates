@@ -1,4 +1,4 @@
-# Review: showreel-toggle-12-one-day (toggle, postOn 2027-01-03 postAt 13:30 IST)
+# Review: showreel-toggle-12-one-day (toggle, postOn 2026-12-27 postAt 22:30 IST)
 
 IDEA: The sun is the handle of a big ring over the sea. Drag it through dusk and it sinks, comes back as the moon, and the lighthouse switches on. One more push brings the morning.
 

@@ -71,6 +71,9 @@ ok('a trial: tries are counted per day key, not per reel', act(due + 60e3, S({ a
 ok('a trial approval, web off: skip', act(due + 60e3, S({ approvals: [{ ...OK, key: 'trial:2026-12-23', reel: W }] }), { ...cfg, channels: { ...cfg.channels, web: { on: false } } }, { [W]: WM }).act === 'skip');
 ok('hidden: warn', act(due + 60e3, S(), cfg, { [R]: { ...M, hidden: true } }).act === 'warn');
 ok('entries: a bad time or key is ignored', autoEntries([{ ...OK, time: '8pm' }, { ...OK, key: 'x', reel: 'x' }], caps).length === 0);
+{ const t = { ...M, channel: 'toggle' }, n = ['showreel-toggle-a', 'showreel-toggle-b'], c = { ...cfg, channels: { ...cfg.channels, toggle: { on: true } } }, cp = Object.fromEntries(n.map((k) => [k, t])), st = (rows = {}) => S({ rows, approvals: n.map((k) => ({ ...OK, key: k, reel: k })), video: { [n[0]]: true, [n[1]]: true } }), plan = (now, rows) => autoPostPlan(now, c, cp, st(rows)).map((x) => x.act).join();
+  ok('re.toggle: two due at once, one goes and the other waits', plan(due + 60e3) === 'post,wait', plan(due + 60e3)); const R1 = (min) => ({ [n[0]]: { reel: n[0], ch: 'toggle', state: 'posted', at: new Date(due).toISOString() }, x: min });
+  ok('re.toggle: the second waits while the first is fresh, then goes', autoPostPlan(due + 30 * 60e3, c, cp, st({ [n[0]]: R1()[n[0]] }))[1].act === 'wait' && autoPostPlan(due + 90 * 60e3, c, cp, st({ [n[0]]: R1()[n[0]] }))[1].act === 'post'); }
 ok('two approved reels on one channel at one time: both post (each checked against Instagram on its own)', autoPostPlan(due + 60e3, cfg, { [R]: M, 'showreel-c3-b': M }, S({ approvals: [OK, { ...OK, key: 'showreel-c3-b', reel: 'showreel-c3-b' }], video: { [R]: true, 'showreel-c3-b': true } })).every((x) => x.act === 'post'));
 
 // ---------- part 2b: his approval as the app stores it reaches the plan; a changed file stops it ----------
