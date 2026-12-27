@@ -12601,6 +12601,44 @@
   },
   "askNote": "Play it with sound. The studio can only measure sound, not hear it."
  },
+ "showreel-128-crookedx": {
+  "channel": "web",
+  "postOn": "2026-12-31",
+  "postAt": "12:00",
+  "hidden": true,
+  "caption": "Menu icon turns into a crooked X? 🪴 You tap the three lines, and the X lands lopsided and off to the left, every time.\n\nIt's the order of two moves. CSS transforms run left to right, and each one starts from where the last one left off. Rotate first, and the line is already turned when it slides, so it slides diagonally.\n\nSlide first, then rotate:\n\n.open .top { transform: translateY(8px) rotate(45deg); }\n.open .middle { opacity: 0; }\n.open .bottom { transform: translateY(-8px) rotate(-45deg); }\n\nUse your own gap instead of 8px: the distance from the middle line to the outer ones.\n\nSource: MDN, transform.\n\nFollow for a one-line fix every day.\nWhat should we fix next? Tell us what bugs you on your phone 👇",
+  "aiLabel": false,
+  "about": "Previous-style web trial for Thu 31 Dec: a menu button's X is lopsided because rotate comes before translateY; swapping the two centres it.",
+  "concept": "Web trial Thu 31 Dec, the November look (design/nov-look.md, house web-nov-classic). A menu button drawn very large opens into a crooked X; the two moves play one at a time, are swapped, and the X lands in the middle.",
+  "hashtags": [
+   "#hamburgermenu",
+   "#cssanimation",
+   "#uidesign",
+   "#css",
+   "#webdev"
+  ],
+  "keywords": [
+   "hamburger menu animation",
+   "hamburger icon to x css",
+   "css transform order",
+   "css menu icon",
+   "translate rotate order",
+   "css animation"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a very large menu button whose X sits to the left, then in the middle",
+   "hookType": "question",
+   "lengthS": 23,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.4
+  },
+  "askNote": "New reel. Please play it with sound. The studio checked the picture and the cover, but nobody has listened to the sound."
+ },
  "showreel-121-tenjump": {
   "channel": "web",
   "postOn": "2027-01-08",
