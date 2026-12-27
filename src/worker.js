@@ -1156,6 +1156,23 @@ export function trialOnly(name, plan = TRIAL_PLAN, now = Date.now()) {
   for (const [l, x] of [[plan.queue, ''], [plan.reposts, '-r']]) { const q = (l || []).find((y) => y && y.reel === name && y.kind === 'experiment' && y.day >= day); if (q) return 'trial:' + q.day + x; }
   return null;
 }
+// SEVERAL A DAY (client 27 Dec 2026, re.toggle "every couple of hours"): approved after its time, a piece takes the next free slot, 2 h or more from every
+// other piece of the channel (approved, or planned and still ahead), 11:30 AM to 10:30 PM. captions.json `onlyOn` (a day) = it never moves to another day.
+// The app shows the new time first (templates/studio/index.html, the same freeSlot); this is the last word.
+export const SPACED = { toggle: 1 };
+export function freeSlot(busy, from, only) {
+  var H = 36e5, t = Math.ceil(from / 18e5) * 18e5;
+  for (var i = 0; i < 672; i++, t += 18e5) { var d = new Date(t + 5.5 * H), day = d.toISOString().slice(0, 10), m = d.getUTCHours() * 60 + d.getUTCMinutes();
+    if (only && day > only) return null;
+    if (m >= 690 && m <= 1350 && (!only || day === only) && busy.every(function(b){ return Math.abs(b - t) >= 2 * H; })) return t; }
+  return null; }
+export function lateSlot(reel, ch, day, time, caps, rows, now = Date.now()) {   // -> null (in time) | { day, time } | { none: true }
+  const at = (d, t) => Date.parse(`${d}T${t}:00+05:30`); if (!SPACED[ch] || !(at(day, time) < now - 5 * 60e3)) return null;
+  const busy = []; for (const [n, m] of Object.entries(caps)) { if (n === reel || !m || m.channel !== ch || m.sample || m.hidden || (rows[n] && rows[n].state === 'rework')) continue;   // one being reworked holds no slot
+    const r = rows[n], own = r && r.state === 'approved' && r.day && r.time, t = own ? at(r.day, r.time) : at(r && r.day ? r.day : m.postOn, m.postAt || '14:00'); if (own || t > now) busy.push(t); }
+  const t = freeSlot(busy, now + 10 * 60e3, caps[reel] && caps[reel].onlyOn); if (t == null) return { none: true };
+  const i = new Date(t + 5.5 * 36e5).toISOString(); return { day: i.slice(0, 10), time: i.slice(11, 16) };
+}
 export function reviewTarget(key, caps, plan = TRIAL_PLAN) {
   if (!REVIEW_KEY.test(key || '')) return null;
   const t = /^trial:(\d{4}-\d{2}-\d{2})(-r)?$/.exec(key);
@@ -1256,9 +1273,12 @@ async function reviewApi(request, env, p, ctx) {
   const reel = key, m = tg.m, ch = /^trial:/.test(key) ? 'web' : chOfReel(tg.reel, m), t = new Date().toISOString(), who = /^trial:/.test(key) ? `${tg.reel} (${/-r$/.test(key) ? 'repost' : 'trial'} ${tg.postOn})` : tg.reel;
   if (b.act === 'approve') {
     if (trialOnly(key)) return jres({ error: 'trial-only', why: 'this reel goes out as a trial: refresh the app and approve it there' }, 409);
-    const day = REVIEW_DAY.test(b.day || '') ? b.day : tg.postOn, time = String(b.time || '');
+    let day = REVIEW_DAY.test(b.day || '') ? b.day : tg.postOn, time = String(b.time || '');
     if (!REVIEW_DAY.test(day || '') || !REVIEW_TIME.test(time)) return jres({ error: 'bad-request', why: 'a day and a time (HH:MM) are needed' }, 400);
     const sig = await reviewSig(env, tg.reel, m, tg.first); if (!sig) return jres({ error: 'no-video', why: 'the video is not in the store yet' }, 409);
+    const mv = SPACED[ch] ? lateSlot(reel, ch, day, time, caps, await reviewRows(db, null)) : null;
+    if (mv && mv.none) return jres({ error: 'day-over', why: 'its day is over, and this one only fits that day' }, 409);
+    if (mv) { day = mv.day; time = mv.time; }
     await db.batch([db.prepare('INSERT INTO reel_review (reel, state, day, time, sig, note, at) VALUES (?1, \'approved\', ?2, ?3, ?4, NULL, ?5) ON CONFLICT(reel) DO UPDATE SET state = \'approved\', day = ?2, time = ?3, sig = ?4, note = NULL, at = ?5').bind(reel, day, time, sig, t),
       db.prepare('INSERT INTO review_log (reel, ch, act, note, sig, at) VALUES (?1, ?2, \'approve\', ?3, ?4, ?5)').bind(reel, ch, `${day} ${time}`, sig, t)]);
     const w = reviewWake(env, tg.reel, `REVIEW ${who}: APPROVED for ${day} ${time} IST`); if (w && ctx) ctx.waitUntil(w);
@@ -1718,7 +1738,7 @@ function autoTwice(e, now, state, taken) {
   return '';
 }
 export function autoPostPlan(now, cfg, caps, state) {
-  const out = [], max = cfg.max_attempts || 2, taken = new Set();
+  const out = [], max = cfg.max_attempts || 2, taken = new Set(), spaced = new Set();
   for (const e of autoEntries(state.approvals, caps)) {
     const w = autoWindow(e, cfg); if (!(now >= w.from && now <= w.to)) continue;
     // a trial (web, posted as an Instagram trial reel, off the grid) has its own row per day (ig_trial) and its own tries: the reel itself may be Posted long ago
@@ -1743,6 +1763,9 @@ export function autoPostPlan(now, cfg, caps, state) {
     if (n >= AUTO_STOP) { say('skip', 'stopped: it could be a second post of the same reel'); continue; }
     if (!again && n >= max + ((cfg.again || []).some((a) => a.key === e.key) ? 3 : 0)) { say('warn', `did not post after ${n} tries`); continue; }
     if (row && row.state === 'failed' && now - Date.parse(row.at) < AUTO_RETRY_MS) { say('wait', 'waiting to try again'); continue; }
+    // several a day (re.toggle): never beside another piece of the channel, also when paused uploads start again with several due (27 Dec 2026)
+    if (SPACED[e.ch] && !e.trial) { const near = Object.values(state.rows).some((x) => x && x.reel !== e.reel && x.ch === e.ch && x.state !== 'failed' && now - Date.parse(x.at) < 80 * 60e3);
+      if (near || spaced.has(e.ch)) { say('wait', 'another one just went up: it keeps two hours between them'); continue; } spaced.add(e.ch); }
     say('post', again ? 'he deleted the post and asked for it again' : n ? `try ${n + 1}` : now < w.due ? 'getting it ready before his time' : Date.parse(e.at || '') > w.due ? 'approved after its time: as soon as possible' : 'his time reached');
   }
   return out;

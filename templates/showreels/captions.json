@@ -10349,7 +10349,7 @@
   "hidden": false,
   "aiLabel": false,
   "caption": "This key kept getting heavier. Every time she came home, something new hung on it.\n\nA short animated story about a daughter and a spare key.\n\nSend this to someone with a spare key to your place.\n\nFollow for more stories like this one.\nWhose story should we tell next? Tell us in the comments.",
-  "concept": "One Last Thing Nº 5: a house key leaves its hook and comes back with more of her life on it each time, until one wet night she stands at the door with a bag, and the key has a note on it.",
+  "concept": "One Last Thing Nº 5: a house key leaves its hook and comes back with more of her life on it each time, until one wet night she stands at the door with a bag, and the key has a note on it. Three short lines tell it in her parents' voice.",
   "hashtags": [
    "#animatedshort",
    "#shortstory",
@@ -10370,11 +10370,12 @@
   },
   "looked": {
    "ok": true,
-   "line": "New opening: the key leaves sooner, and the first line is on screen from the start",
+   "line": "Three short lines now tell the story on screen, in her parents' voice",
    "by": "coordinator",
-   "at": "2026-12-25T09:19:23Z"
+   "at": "2026-12-27T10:52:21Z"
   },
-  "askNote": "Please play it with sound: it has a soft real piano now, and the studio could only check it on meters."
+  "askNote": "Please play it with sound: it has a soft real piano now, and the studio could only check it on meters.",
+  "changed": "Three short lines on screen now tell the story: she moved out but kept visiting, then stopped coming, until the night she had nowhere else to go. Picture and sound are the same."
  },
  "showreel-story-6-button": {
   "channel": "story",
@@ -11207,7 +11208,13 @@
    "by": "coordinator 25 Dec 8:24 AM IST",
    "at": "2026-12-25T02:54:00Z"
   },
-  "askNote": "Play it with sound: please judge the piano by ear. The studio can only measure sound, not hear it."
+  "askNote": "Play it with sound: please judge the piano by ear. The studio can only measure sound, not hear it.",
+  "newSlot": {
+   "day": "2026-12-28",
+   "at": "16:00",
+   "since": "2026-12-27T10:20:00Z"
+  },
+  "igAiLabel": true
  },
  "showreel-toggle-6-brightness": {
   "channel": "toggle",
@@ -11250,7 +11257,13 @@
    "by": "coordinator 26 Dec 7:08 AM IST (frames and cover, not sound)",
    "at": "2026-12-26T01:38:07Z"
   },
-  "askNote": "The finish is reworked: thicker glass, a night-blue wall that turns to day, and sun through leaves. Play it with sound; the studio can only measure sound, not hear it."
+  "askNote": "The finish is reworked: thicker glass, a night-blue wall that turns to day, and sun through leaves. Play it with sound; the studio can only measure sound, not hear it.",
+  "newSlot": {
+   "day": "2026-12-28",
+   "at": "14:00",
+   "since": "2026-12-27T10:20:00Z"
+  },
+  "igAiLabel": true
  },
  "showreel-toggle-7-focus": {
   "channel": "toggle",
@@ -11294,7 +11307,12 @@
    "by": "coordinator 24 Dec 19:24 IST",
    "at": "2026-12-24T13:54:00Z"
   },
-  "askNote": "Play it with sound at least once. The studio checked the sound only on meters; nobody has heard it yet."
+  "askNote": "Play it with sound at least once. The studio checked the sound only on meters; nobody has heard it yet.",
+  "newSlot": {
+   "day": "2026-12-28",
+   "at": "22:00",
+   "since": "2026-12-27T10:20:00Z"
+  }
  },
  "showreel-toggle-8-snooze": {
   "channel": "toggle",
@@ -11344,7 +11362,7 @@
   "channel": "toggle",
   "title": "Lock",
   "note": "24 Dec 2026: made by thread 'Start a clean design channel'; film made by toggle-film.yml. Uploads only on the client's approval in the app.",
-  "postOn": "2027-01-02",
+  "postOn": "2027-01-01",
   "postAt": "13:30",
   "hidden": false,
   "aiLabel": false,
@@ -11381,14 +11399,15 @@
    "by": "coordinator 24 Dec 20:31 IST",
    "at": "2026-12-24T15:01:00Z"
   },
-  "askNote": "Play it with sound at least once. The studio checked the sound only on meters; nobody has heard it yet."
+  "askNote": "Play it with sound at least once. The studio checked the sound only on meters; nobody has heard it yet.",
+  "igAiLabel": true
  },
  "showreel-toggle-10-undo": {
   "channel": "toggle",
   "title": "Undo",
   "note": "24 Dec 2026: made by thread 'Start a clean design channel'; film made by toggle-film.yml. Uploads only on the client's approval in the app.",
-  "postOn": "2027-01-06",
-  "postAt": "13:30",
+  "postOn": "2026-12-27",
+  "postAt": "20:30",
   "hidden": false,
   "aiLabel": false,
   "igAiLabel": true,
@@ -12108,8 +12127,8 @@
   "channel": "toggle",
   "title": "Airplane mode",
   "note": "24 Dec 2026: made by thread 'Start a clean design channel'; film made by toggle-film.yml. Uploads only on the client's approval in the app.",
-  "postOn": "2027-01-04",
-  "postAt": "13:30",
+  "postOn": "2026-12-28",
+  "postAt": "11:30",
   "hidden": false,
   "aiLabel": false,
   "caption": "It's Monday. One switch, and nobody can reach you.\n\nAn airplane mode switch, above the clouds.\n\nWhere would you be flying right now?\n\nFollow for more everyday controls, made beautiful.",
@@ -12145,7 +12164,11 @@
    "by": "coordinator 25 Dec 9:13 AM IST",
    "at": "2026-12-25T03:43:30Z"
   },
-  "askNote": "Play it with sound. The studio can only measure sound, not hear it."
+  "askNote": "Play it with sound. The studio can only measure sound, not hear it.",
+  "igAiLabel": true,
+  "onlyOn": "2026-12-28",
+  "slotNote": "27 Dec 2026: re.toggle every two hours for now (client, 27 Dec 14:24 IST). The studio uploads it, so no push reminder.",
+  "noReminder": true
  },
  "showreel-c3-why-golf-dimples": {
   "channel": "c3",
@@ -12633,8 +12656,8 @@
   "channel": "toggle",
   "title": "Focus, the lion",
   "note": "25 Dec 2026: made by thread 'Start a clean design channel'; the client likes both Focus films and wants them on different days (25 Dec 10:27 IST). Film made by toggle-film.yml. Uploads only on the client's approval in the app.",
-  "postOn": "2027-01-07",
-  "postAt": "13:30",
+  "postOn": "2026-12-27",
+  "postAt": "21:30",
   "hidden": false,
   "aiLabel": false,
   "igAiLabel": true,
@@ -12671,14 +12694,16 @@
    "by": "app thread (frames, not sound); the client liked it 25 Dec",
    "at": "2026-12-25T05:12:00Z"
   },
-  "askNote": "Play it with sound. The studio can only measure sound, not hear it."
+  "askNote": "Play it with sound. The studio can only measure sound, not hear it.",
+  "slotNote": "27 Dec 2026: the client asked for a third re.toggle piece tonight. The studio uploads it, so no push reminder.",
+  "noReminder": true
  },
  "showreel-toggle-12-one-day": {
   "channel": "toggle",
   "title": "One day",
   "note": "25 Dec 2026: made by thread 'Run re.toggle (ongoing)', the longer Sunday piece. Film made by toggle-film.yml. Uploads only on the client's approval in the app.",
-  "postOn": "2027-01-03",
-  "postAt": "13:30",
+  "postOn": "2026-12-27",
+  "postAt": "22:30",
   "hidden": false,
   "aiLabel": false,
   "igAiLabel": true,
@@ -12715,24 +12740,26 @@
    "by": "app thread (frames, not sound)",
    "at": "2026-12-25T06:45:00Z"
   },
-  "askNote": "Play it with sound. The studio can only measure sound, not hear it."
+  "askNote": "Play it with sound. The studio can only measure sound, not hear it.",
+  "slotNote": "27 Dec 2026: re.toggle every two hours for now (client, 27 Dec 14:24 IST). The studio uploads it, so no push reminder.",
+  "noReminder": true
  },
  "showreel-toggle-14-tuning": {
   "channel": "toggle",
   "title": "Tuning",
   "note": "27 Dec 2026: made by thread 'Run re.toggle (ongoing)'. Film made by toggle-film.yml. Uploads only on the client's approval in the app.",
-  "postOn": "2027-01-01",
-  "postAt": "13:30",
+  "postOn": "2026-12-28",
+  "postAt": "20:00",
   "hidden": false,
   "aiLabel": false,
   "igAiLabel": true,
-  "caption": "Turn the dial until the noise turns into something.\n\nA radio dial, loose sand and real recorded sounds.\n\nWhere would you stop: 91.5, 97.3 or 104.9?\n\nSound on. Follow for more everyday controls, made beautiful.",
-  "concept": "re.toggle No 14: Gold sand lies in a perfect net on a metal plate. The radio dial turns, the sand bursts into the air, and at each station it falls into a new pattern.",
-  "about": "Gold sand lies in a perfect net on a metal plate. The radio dial turns, the sand bursts into the air, and at each station it falls into a new pattern.",
+  "caption": "Somewhere in all that noise, there's a station.\n\nA radio dial, one smooth surface and real recorded sounds.\n\nWhat would be playing on your station?\n\nSound on. Follow for more everyday controls, made beautiful.",
+  "concept": "re.toggle No 14: A radio scale sits on one smooth surface. Off the station, ripples cross and blur; the dial turns slowly, they slide together into perfect rings, and warm orange runs out over the blue.",
+  "about": "A radio scale sits on one smooth surface. Off the station, ripples cross and blur; the dial turns slowly, they slide together into perfect rings, and warm orange runs out over the blue.",
   "hashtags": [
    "#uianimation",
    "#satisfying",
-   "#cymatics",
+   "#radio",
    "#uidesign",
    "#motiondesign"
   ],
@@ -12740,14 +12767,14 @@
    "satisfying animation",
    "ui animation",
    "radio dial",
-   "sand patterns",
-   "cymatics",
+   "radio tuning",
+   "satisfying ripples",
    "ui design"
   ],
   "style": {
-   "lengthS": 8.0,
-   "hero": "radio tuning dial with a glowing needle under a plate of loose sand",
-   "look": "dark metal, gold sand; cold blue between stations"
+   "lengthS": 7.0,
+   "hero": "white radio scale with an orange needle",
+   "look": "periwinkle blue turning to warm orange, one satin surface"
   },
   "sources": [],
   "cover": {
@@ -12755,17 +12782,20 @@
   },
   "looked": {
    "ok": true,
-   "line": "Turn the dial and a million grains of gold sand leap up and settle into a new pattern",
-   "by": "coordinator 27 Dec 11:19 AM IST (frames, not sound)",
-   "at": "2026-12-27T05:49:00Z"
+   "line": "The dial finds its station and blurred ripples settle into perfect rings",
+   "by": "coordinator 27 Dec 3:40 PM IST (frames, not sound)",
+   "at": "2026-12-27T10:12:00Z"
   },
-  "askNote": "Play it with sound. The studio can only measure sound, not hear it."
+  "askNote": "Play it with sound. The studio can only measure sound, not hear it.",
+  "slotNote": "27 Dec 2026: seven re.toggle pieces on Mon 28 Dec, every two hours (client, 27 Dec 15:26 IST). The studio uploads it, so no push reminder.",
+  "noReminder": true,
+  "changed": "A new film: no sand, one smooth surface, slower and calmer."
  },
  "showreel-toggle-15-bass": {
   "channel": "toggle",
   "title": "Bass",
   "note": "27 Dec 2026: made by thread 'Run re.toggle (ongoing)'. Film made by toggle-film.yml. Uploads only on the client's approval in the app.",
-  "postOn": "2027-01-05",
+  "postOn": "2026-12-30",
   "postAt": "13:30",
   "hidden": false,
   "aiLabel": false,
@@ -12803,7 +12833,9 @@
    "by": "coordinator 27 Dec 12:18 PM IST (frames, not sound)",
    "at": "2026-12-27T06:48:00Z"
   },
-  "askNote": "Play it with sound. The studio can only measure sound, not hear it."
+  "askNote": "Play it with sound. The studio can only measure sound, not hear it.",
+  "slotNote": "27 Dec 2026: seven re.toggle pieces on Mon 28 Dec, every two hours (client, 27 Dec 15:26 IST). The studio uploads it, so no push reminder.",
+  "noReminder": true
  },
  "showreel-121-tenjump": {
   "channel": "web",
@@ -13210,5 +13242,102 @@
   "cover": {
    "image": "scripts/cover/art/showreel-c3-why-oil-fire.jpg"
   }
+ },
+ "showreel-toggle-16-dark-mode": {
+  "channel": "toggle",
+  "title": "Dark mode",
+  "note": "27 Dec 2026: made by thread 'Run re.toggle (ongoing)'. Film made by toggle-film.yml. Uploads only on the client's approval in the app.",
+  "postOn": "2026-12-28",
+  "postAt": "18:00",
+  "hidden": false,
+  "aiLabel": false,
+  "igAiLabel": true,
+  "caption": "Everything looks better after dark.\n\nA dark mode switch, a wall of tiles and real recorded sounds.\n\nLight or dark: which one are you?\n\nSound on. Follow for more everyday controls, made beautiful.",
+  "concept": "re.toggle No 16: A big switch sits on a wall of small ivory tiles. It flips, and the tiles turn over in a wave until the wall is midnight blue and the word Light has become Dark; then it flips back.",
+  "about": "A big switch sits on a wall of small ivory tiles. It flips, and the tiles turn over in a wave until the wall is midnight blue and the word Light has become Dark; then it flips back.",
+  "hashtags": [
+   "#uianimation",
+   "#satisfying",
+   "#darkmode",
+   "#uidesign",
+   "#motiondesign"
+  ],
+  "keywords": [
+   "satisfying animation",
+   "ui animation",
+   "dark mode",
+   "light or dark mode",
+   "toggle switch",
+   "ui design"
+  ],
+  "style": {
+   "lengthS": 6.0,
+   "hero": "large pill switch on a wall of turning tiles",
+   "look": "ivory turning to midnight blue, coral edges while the tiles turn"
+  },
+  "sources": [],
+  "cover": {
+   "image": "scripts/cover/art/showreel-toggle-16-dark-mode.jpg"
+  },
+  "looked": {
+   "ok": true,
+   "line": "One flip and the wall of tiles turns over from ivory to midnight blue",
+   "by": "coordinator 27 Dec 2:42 PM IST",
+   "at": "2026-12-27T09:12:00Z"
+  },
+  "askNote": "Play it with sound. The studio can only measure sound, not hear it.",
+  "slotNote": "27 Dec 2026: seven re.toggle pieces on Mon 28 Dec, every two hours (client, 27 Dec 15:26 IST). The studio uploads it, so no push reminder.",
+  "noReminder": true,
+  "newSlot": {
+   "day": "2026-12-28",
+   "at": "18:00",
+   "since": "2026-12-27T10:46:16Z"
+  }
+ },
+ "showreel-toggle-17-shuffle": {
+  "channel": "toggle",
+  "title": "Shuffle",
+  "note": "27 Dec 2026: made by thread 'Run re.toggle (ongoing)'. Film made by toggle-film.yml. Uploads only on the client's approval in the app.",
+  "postOn": "2026-12-28",
+  "postAt": "12:00",
+  "hidden": false,
+  "aiLabel": false,
+  "igAiLabel": true,
+  "caption": "Everything in its place. Then one tap.\n\nA shuffle button, rings of candy-coloured balls and real recorded sounds.\n\nMixed or sorted: which one feels better?\n\nSound on. Follow for more everyday controls, made beautiful.",
+  "concept": "re.toggle No 17: The shuffle button from a music app sits in rings of glossy balls sorted by colour. One press and every ring glides round by its own amount until the colours are mixed; one more and they all glide back into order.",
+  "about": "The shuffle button from a music app sits in rings of glossy balls sorted by colour. One press and every ring glides round by its own amount until the colours are mixed; one more and they all glide back into order.",
+  "hashtags": [
+   "#uianimation",
+   "#satisfying",
+   "#coloursorting",
+   "#uidesign",
+   "#motiondesign"
+  ],
+  "keywords": [
+   "satisfying animation",
+   "ui animation",
+   "shuffle button",
+   "colour sorting",
+   "satisfying balls",
+   "ui design"
+  ],
+  "style": {
+   "lengthS": 7.6,
+   "hero": "large pill-shaped shuffle button ringed by balls",
+   "look": "violet, pink, orange and cream balls on a pale board"
+  },
+  "sources": [],
+  "cover": {
+   "image": "scripts/cover/art/showreel-toggle-17-shuffle.jpg"
+  },
+  "looked": {
+   "ok": true,
+   "line": "One press and rings of glossy balls glide round until every colour is mixed",
+   "by": "coordinator 27 Dec 4:12 PM IST (frames, not sound)",
+   "at": "2026-12-27T10:46:50Z"
+  },
+  "askNote": "Play it with sound. The studio can only measure sound, not hear it.",
+  "slotNote": "27 Dec 2026: seven re.toggle pieces on Mon 28 Dec, every two hours (client, 27 Dec 15:26 IST). The studio uploads it, so no push reminder.",
+  "noReminder": true
  }
 }

@@ -8,15 +8,15 @@
 //   node scripts/app-inbox.mjs sweep                  -> closes inbox PRs untouched for 4 days
 // env: GH_TOKEN (contents, pull-requests, issues write), GITHUB_REPOSITORY (owner/name).
 const [cmd, reel, ...rest] = process.argv.slice(2), text = rest.join(' ').trim();
-const REPO = process.env.GITHUB_REPOSITORY || 'imshekharsingh/aquariit-templates', TOKEN = process.env.GH_TOKEN || process.env.GITHUB_TOKEN || '';
+export const REPO = process.env.GITHUB_REPOSITORY || 'imshekharsingh/aquariit-templates', TOKEN = process.env.GH_TOKEN || process.env.GITHUB_TOKEN || '';
 const API = process.env.GH_API || 'https://api.github.com';
 export const REEL_RX = /^showreel-[a-z0-9-]{1,60}$/;
 // The standing inboxes, never swept. One session can listen to a pull request, so each has ONE owner (26 Dec 2026: a "Not fit" of Friday 16:47 was lost because the
-// references inbox had moved to another thread): references = the thread that studies them, comments = the comments thread, app = the Studio app thread, and one per
+// references inbox had moved to another thread): references = the thread that studies them, comments = the comments thread, uploads = the thread that uploads approved reels (scripts/studio-alert.mjs), app = the Studio app thread, and one per
 // channel = the thread that makes that channel's reels. A reel sent back goes to its channel's inbox AND to app.
-export const STANDING = ['references', 'comments', 'app', 'web', 'tech', 'c3', 'story', 'toggle'];
+export const STANDING = ['references', 'comments', 'uploads', 'app', 'web', 'tech', 'c3', 'story', 'toggle'];
 export const channelOf = (r) => (/^showreel-(tech|c3|story|toggle)-/.exec(r) || [])[1] || 'web';
-const gh = async (method, path, body) => {
+export const gh = async (method, path, body) => {
   const r = await fetch(API + path, { method, headers: { Authorization: 'Bearer ' + TOKEN, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', 'User-Agent': 'studio-inbox', ...(body ? { 'Content-Type': 'application/json' } : {}) }, body: body ? JSON.stringify(body) : undefined });
   const t = await r.text(); let j = null; try { j = t ? JSON.parse(t) : null; } catch { j = t; }
   return { s: r.status, j };
@@ -55,7 +55,9 @@ export function verdictComment(r, t, when = istNow()) {
   return `**The client answered in the app (${when}): ${what}: ${(m[3] || t).trim()}**\n\n\`${t}\`\n\nBuilder of ${r}: act on this now (design/runbook-reels.md "App verdicts"). A Good on a finish draft posts that file; a Good on a quick draft starts the finish render; a Not yet carries the note to fix.`;
 }
 // a comment on a standing inbox, opened first when it is not there
-async function say(box, body) {
+// the newest comments of a standing inbox (none when it is not open yet)
+export async function comments(box) { const p = await findPr(box); if (!p) return []; const n = Math.max(1, Math.ceil(((await gh('GET', `/repos/${REPO}/issues/${p.number}`)).j.comments || 0) / 100)), l = await gh('GET', `/repos/${REPO}/issues/${p.number}/comments?per_page=100&page=${n}`); return Array.isArray(l.j) ? l.j : []; }
+export async function say(box, body) {
   const p = await findPr(box) || await open(box), c = await gh('POST', `/repos/${REPO}/issues/${p.number}/comments`, { body }); if (c.s !== 201) throw new Error('HTTP ' + c.s);
   console.log(`-> inbox/${box} PR #${p.number}`);
 }
