@@ -73,6 +73,16 @@ stopped: Web, Tech". No answer, a limit or a server error is not a refusal and s
 - When he reports the push: run the token check above for each channel first (the uploader also tries the GitHub secret). Ask him for a new token only if it fails.
 - By hand: upload-watch.yml mode=now (every channel's real keys) or mode=test (made-up keys must be refused and must make one alert per site; nothing is sent).
 
+## When something fails, a thread is woken (client, 27 Dec 2026)
+.github/workflows/studio-alert.yml starts by itself when "Instagram publish", "YouTube Short" or "Template pipeline" finishes, so it works while the app is broken. A failed
+upload, a Short that did not go up, a failed release or the same reel twice on an account = one comment on the standing pull request inbox/uploads. The uploads thread
+subscribes to it (`node scripts/app-inbox.mjs open uploads` prints it). Quiet: good uploads, dry runs, key checks, a branch that fails its own checks, and what the client stopped
+himself. The same alert is written once in two hours. Rules: scripts/studio-alert.mjs. Test: scripts/qa/studio-alert-test.mjs.
+- Missed reels: every 10 minutes the app's timer looks for an approved reel 6 to 26 minutes past its time with nothing uploading it (LATE), or one whose approval lapsed within
+  the hour before its time (LAPSED), and starts the same workflow (src/upload-late.js).
+- Try it: ig-publish.yml reel=showreel-alert-test channel=tech auto=1 dry=1. It fails on purpose, posts nothing, and the comment says TEST.
+- Not covered: all of Cloudflare down. Then no timer runs, and only the upload jobs already started can tell.
+
 ## Off switches
 - Studio: set the channel `"on": false` in design/auto-post.json (deploys in a few minutes).
 - Client, any time: the channel button in the app, or Hold on one reel. Both are read by the Worker at his time.
