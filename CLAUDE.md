@@ -30,6 +30,7 @@ Any job over about $5, any 3rd render of a reel, any new side job or tooling job
 - Images are code (inline SVG, CSS, canvas); tech may use free real media (PD / CC0 / CC BY, licence per file). Fonts: open-licensed Google Fonts or system. Facts on screen are checked against a primary source.
 - Turns Out: friendly cartoon figures of people who died 50+ years ago only; no living or recently dead people, politicians in office or religious figures.
 - Every reel is checked against design/safety.md.
+- Platform rules (client, 27 Dec): official Instagram, YouTube, GitHub and Cloudflare pages are checked every Monday in the morning audit and before anything new on a platform (design/runbook-daily.md "Platform rules check").
 
 ## Secrets
 Never write or print secrets. The site sign-in (BASIC_AUTH_*), REELS_READ_KEY, Instagram tokens (INSTAGRAM_TOKEN, _2, _3), GH_DISPATCH_TOKEN, GH_READ_TOKEN, VAPID and sound-API keys live only as GitHub / Worker / session secrets. Reels and MP4s live in the private R2 bucket "aquarii-reels"; nothing goes to GitHub releases.

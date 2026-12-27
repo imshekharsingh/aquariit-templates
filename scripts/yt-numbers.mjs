@@ -5,10 +5,15 @@
 //   YT_WATCH <ch>: watch time and the share still there at 3 s, for every channel whose sign-in Google accepts (all five, 25 Dec) and with YouTube's Analytics API
 //   switched on in Google Cloud (YouTube fills these 2-3 days late); otherwise one line saying which of the two is missing.
 //   Then it hands each channel's list to the app (POST /api/yt/videos), which the Library shows. A channel that could not be read in full is not sent.
+//   YT_WATCH with numbers and YT_SHARES come from YouTube Analytics, which only the channel's owner may see (YouTube API developer policies III.E.3.b), and this
+//   repository's run logs are public: those lines are printed LOCKED (YT_LOCK ...). Read them: node scripts/yt-numbers.mjs open <saved log> <key.pem>
+//   (the key of scripts/app-copy.mjs, project files app-copy/key.pem): prints the log with those lines in plain words.
 //   env: BASIC_AUTH_USER / BASIC_AUTH_PASS, SITE_BASE, YT_FROM (default 2026-12-23, the first studio Shorts)
 import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { reelTag, isoSeconds } from './yt-guard.mjs';
+import { lock, unlock } from './private-view.mjs';
+import { KEY } from './app-copy.mjs';
 const HOUR = 36e5, FROM = process.env.YT_FROM || '2026-12-23';
 const SITE = (process.env.SITE_BASE || 'https://templates.aquariit.com').replace(/\/$/, ''), API = 'https://www.googleapis.com/youtube/v3', AN = 'https://youtubeanalytics.googleapis.com/v2/reports';
 const json = (f) => JSON.parse(readFileSync(new URL('../' + f, import.meta.url), 'utf8'));
@@ -38,6 +43,10 @@ export function faultOf(v) {
 }
 // the share of viewers still there at 3 s, from YouTube's retention curve (100 points, elapsed share of the video -> share watching)
 export function at3s(rows, seconds) { if (!rows || !rows.length || !seconds) return null; const want = Math.min(1, 3 / seconds); return rows.reduce((a, b) => (Math.abs(b[0] - want) < Math.abs(a[0] - want) ? b : a))[1]; }
+
+// one private line -> what a public log may show, and back
+export const lockLine = (line, pub = KEY) => 'YT_LOCK ' + lock(line, pub).toString('base64');
+export const openLines = (log, pem) => log.replace(/YT_LOCK ([A-Za-z0-9+/=]+)/g, (_, b) => unlock(Buffer.from(b, 'base64'), pem));
 
 async function main() {
   const { BASIC_AUTH_USER: u, BASIC_AUTH_PASS: p } = process.env; if (!u || !p) { console.log('YT not read: no sign-in'); return; }
@@ -77,11 +86,14 @@ async function main() {
     if (!(w.j.rows || []).length) console.log(`YT_WATCH ${ch}: allowed, no numbers yet (YouTube fills them 2-3 days late)`);
     for (const [id, eng, views, sec, share, subs] of w.j.rows || []) { const r = rows.find((x) => x.id === id); if (!r) continue; watch.set(id, { watchSeconds: sec, watchPct: share });
       const k = await q({ metrics: 'audienceWatchRatio', dimensions: 'elapsedVideoTimeRatio', filters: 'video==' + id });
-      console.log(`YT_WATCH ${ch} ${r.reel || id}: ${sec} of ${Math.round(r.seconds)} s watched (${Math.round(share)}%) | there at 3 s: ${pct(at3s(k.ok && k.j.rows, r.seconds))} | ${eng} of ${views} views stayed past the first moment | +${subs} subscribers`); }
+      console.log(lockLine(`YT_WATCH ${ch} ${r.reel || id}: ${sec} of ${Math.round(r.seconds)} s watched (${Math.round(share)}%) | there at 3 s: ${pct(at3s(k.ok && k.j.rows, r.seconds))} | ${eng} of ${views} views stayed past the first moment | +${subs} subscribers`)); }
     await send();
     // shares, for the channel marks (review Mon 4 Jan). Its own request, so a refusal never costs the watch numbers, and after they are saved
     const sh = await q({ metrics: 'views,shares', dimensions: 'video', sort: '-views', maxResults: '50' }).catch(() => ({ ok: false, status: 'no answer' })), mine = ((sh.ok && sh.j.rows) || []).filter((x) => ours.some((r) => r.id === x[0]));
-    console.log(mine.length ? `YT_SHARES ${ch}: ${mine.reduce((a, x) => a + x[2], 0)} of ${mine.reduce((a, x) => a + x[1], 0)} counted views, ${mine.length} Shorts` : `YT_SHARES ${ch}: no numbers (${sh.ok ? 'none yet' : sh.status})`);
+    console.log(mine.length ? lockLine(`YT_SHARES ${ch}: ${mine.reduce((a, x) => a + x[2], 0)} of ${mine.reduce((a, x) => a + x[1], 0)} counted views, ${mine.length} Shorts`) : `YT_SHARES ${ch}: no numbers (${sh.ok ? 'none yet' : sh.status})`);
   }
 }
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await main();
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const [cmd, log, pem] = process.argv.slice(2);
+  if (cmd === 'open') process.stdout.write(openLines(readFileSync(log, 'utf8'), readFileSync(pem, 'utf8'))); else await main();
+}
