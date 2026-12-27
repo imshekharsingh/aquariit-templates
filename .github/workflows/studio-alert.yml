@@ -1,0 +1,49 @@
+name: Studio alert
+
+# Wakes the uploads thread when an upload, a Short or a release fails, or an approved reel passed its time (client, 27 Dec 2026). scripts/studio-alert.mjs has the rules.
+# "run" starts by itself when one of these workflows finishes, so it needs neither the app nor a schedule (GitHub's schedules run hours late).
+run-name: "Studio alert · ${{ inputs.text || github.event.workflow_run.display_title }}"
+on:
+  workflow_run:
+    workflows: ['Instagram publish', 'YouTube Short', 'YouTube backlog', 'Template pipeline']
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      text:
+        description: "LATE <key> <HH:MM> or LAPSED <key> <HH:MM> (sent by the app's timer)"
+        required: true
+        type: string
+
+permissions:
+  actions: read
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: studio-alert-${{ github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  tell:
+    # a good release or Short needs no look; every Instagram upload gets one, to see that the reel is there only once
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.name == 'Instagram publish' || !contains(fromJSON('["success", "skipped", "neutral", "cancelled"]'), github.event.workflow_run.conclusion)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      TEXT: ${{ inputs.text }}
+      RUN_ID: ${{ github.event.workflow_run.id }}
+      RUN_NAME: ${{ github.event.workflow_run.name }}
+      RUN_TITLE: ${{ github.event.workflow_run.display_title }}
+      RUN_RESULT: ${{ github.event.workflow_run.conclusion }}
+      RUN_URL: ${{ github.event.workflow_run.html_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: scripts
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: if [ -n "$TEXT" ]; then node scripts/studio-alert.mjs note "$TEXT"; else node scripts/studio-alert.mjs run; fi

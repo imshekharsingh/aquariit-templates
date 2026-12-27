@@ -1168,7 +1168,7 @@ export function freeSlot(busy, from, only) {
   return null; }
 export function lateSlot(reel, ch, day, time, caps, rows, now = Date.now()) {   // -> null (in time) | { day, time } | { none: true }
   const at = (d, t) => Date.parse(`${d}T${t}:00+05:30`); if (!SPACED[ch] || !(at(day, time) < now - 5 * 60e3)) return null;
-  const busy = []; for (const [n, m] of Object.entries(caps)) { if (n === reel || !m || m.channel !== ch || m.sample || m.hidden) continue;
+  const busy = []; for (const [n, m] of Object.entries(caps)) { if (n === reel || !m || m.channel !== ch || m.sample || m.hidden || (rows[n] && rows[n].state === 'rework')) continue;   // one being reworked holds no slot
     const r = rows[n], own = r && r.state === 'approved' && r.day && r.time, t = own ? at(r.day, r.time) : at(r && r.day ? r.day : m.postOn, m.postAt || '14:00'); if (own || t > now) busy.push(t); }
   const t = freeSlot(busy, now + 10 * 60e3, caps[reel] && caps[reel].onlyOn); if (t == null) return { none: true };
   const i = new Date(t + 5.5 * 36e5).toISOString(); return { day: i.slice(0, 10), time: i.slice(11, 16) };

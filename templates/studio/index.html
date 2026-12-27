@@ -187,7 +187,7 @@ main { position: relative; }
 .cell-link, .cell-add { justify-self: start; margin-top: 4px; font: 600 12.5px/1 var(--ui); color: var(--tx); background: none; border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; text-decoration: none; cursor: pointer; }
 .setup { margin: 8px 0 22px; padding: 14px 16px; border-radius: 16px; border: 1px solid var(--line); } .setup h2 { margin: 0 0 2px; font: 650 17px/1.2 var(--disp); } .setup-sub { margin: 0 0 8px; color: var(--mut); font-size: 13px; }
 .setup-row { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); font-size: 14px; } .setup-row span { flex: 1; } .setup-row small { color: var(--mut); } .setup-row .cell-add { margin: 0; }
-.rv-foot { display: grid; gap: 10px; } .rv-foot .rv-when { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 13px; color: var(--mut); } .rv-foot .rv-when input { font: 600 15px/1 var(--ui); color: var(--tx); background: var(--s2); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; }
+.rv-foot { display: grid; gap: 10px; } .rv-foot .rv-when { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 13px; color: var(--mut); } .rv-foot .rv-when input, .rv-foot .rv-when select { font: 600 15px/1 var(--ui); color: var(--tx); background: var(--s2); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; }
 .rv-foot .rv-two { display: grid; grid-template-columns: 1fr 2fr; gap: 10px; } .rv-foot .rv-two .btn { width: 100%; } .rv-back[hidden] { display: none; }
 }
 .lane-go { height: 40px; } .dayv:not(.near) .lane { padding: 10px; } .dayv:not(.near) .cell span { display: none; }
@@ -663,19 +663,23 @@ function freeSlot(busy, from, only) {
     if (m >= 690 && m <= 1350 && (!only || day === only) && busy.every(function(b){ return Math.abs(b - t) >= 2 * H; })) return t; }
   return null; }
 function dueMs(d, t){ return Date.parse(d + 'T' + t + ':00+05:30'); }
-function spacedPlan(){ var c = S.caps || {}, out = {}, late = [], busy = {}, now = Date.now(); if (!S.reviewAt) return out;
+// { reel: { day, at, was?, close? } }: approved pieces stay; an open one keeps its plan unless that time is over or under 2 h from an approved one; one being reworked holds no slot
+function spacedPlan(){ var c = S.caps || {}, out = {}, open = [], busy = {}, now = Date.now(); if (!S.reviewAt) return out;
   Object.keys(c).forEach(function(n){ var m = c[n], k = m && chOf(n); if (!m || !SPACED[k] || m.sample || m.hidden || !m.postOn) return; var r = S.review[n], own = r && r.day && r.time && /^(approved|changed)$/.test(r.state), day = own || (r && r.state === 'back' && r.day) ? r.day : m.postOn, at = own ? r.time : m.postAt || DEFAULT_AT, due = dueMs(day, at);
-    var open = !isPosted(n) && !(r && r.state === 'approved' && r.valid); out[n] = { day: day, at: at };
-    if (open && due <= now) { if (!r || r.state !== 'rework') late.push({ n: n, k: k, due: due, only: m.onlyOn, was: day }); } else (busy[k] = busy[k] || []).push(due); });
-  late.sort(function(a, b){ return a.due - b.due; }).forEach(function(l){ var t = freeSlot(busy[l.k] = busy[l.k] || [], now + 6e5, l.only), i; if (t == null) return; busy[l.k].push(t); i = new Date(t + IST).toISOString(); out[l.n] = { day: i.slice(0, 10), at: i.slice(11, 16), was: { day: l.was, at: out[l.n].at } }; });
+    out[n] = { day: day, at: at }; busy[k] = busy[k] || []; if (isPosted(n) || (r && r.state === 'approved' && r.valid)) busy[k].push(due); else if (!r || r.state !== 'rework') open.push({ n: n, k: k, due: due, only: m.onlyOn }); });
+  open.sort(function(a, b){ return a.due - b.due; }).filter(function(l){ l.late = l.due <= now; if (l.late || !isFree(busy[l.k], l.due)) return true; busy[l.k].push(l.due); }).forEach(function(l){ var t = freeSlot(busy[l.k], now + 6e5, l.only), o = out[l.n]; if (t == null) return; busy[l.k].push(t); out[l.n] = { day: istOf(t).slice(0, 10), at: istOf(t).slice(11, 16), was: { day: o.day, at: o.at }, close: !l.late }; });
   return out; }
+function isFree(l, t){ return l.every(function(b){ return Math.abs(b - t) >= 72e5; }); }
+function istOf(t){ return new Date(t + IST).toISOString(); }
+// the next free time on one day beside every other piece, as "HH:MM" ('' = that day is full)
+function freeOn(x, d){ var sp = spacedPlan(), l = Object.keys(sp).filter(function(n){ var r = S.review[n]; return n !== x.name && chOf(n) === x.ch && !(r && r.state === 'rework'); }).map(function(n){ return dueMs(sp[n].day, sp[n].at); }), t = freeSlot(l, Math.max(Date.now() + 6e5, dueMs(d, '00:00')), d); return t == null ? '' : istOf(t).slice(11, 16); }
 
 // main reels of one day: captions postOn = day. Release rule: hidden reels never show, except a remade slot (hidden + heldNote) as one line.
 function mainsOn(d){ var c = S.caps || {}, out = [], sp = spacedPlan();
   Object.keys(c).forEach(function(n){ var m = c[n], w = sp[n]; if (!m || (w ? w.day : m.postOn) !== d || m.sample) return; var k = chOf(n), posted = isPosted(n); if (!CH[k]) return;
     if (m.hidden && !posted && !m.heldNote) return;
     var st = posted ? 'posted' : m.hidden ? 'remake' : videoUrl(n) ? 'ready' : 'coming';
-    var it = reviewed({ kind: 'main', name: n, ch: k, day: d, at: (w && w.at) || m.postAt || DEFAULT_AT, st: st, note: m.heldNote || '' }); if (w && w.was && it.st === 'review') { it.at = w.at; it.was = w.was; } out.push(it); });
+    var it = reviewed({ kind: 'main', name: n, ch: k, day: d, at: (w && w.at) || m.postAt || DEFAULT_AT, st: st, note: m.heldNote || '' }); if (w && w.was && it.st === 'review') { it.at = w.at; it.was = w.was; it.close = w.close; } out.push(it); });
   return out; }
 // trial reels of one day: /api/trial. Two slots from 24 Dec 2026 (client: one trial in the previous style, one in the new look): the plan's queue is the
 // new look (key trial:<day>, at the plan's clock), its reposts are the previous style (key trial:<day>-r, own time; kind 'winner' = an old reel again)
@@ -1564,7 +1568,7 @@ function afterSheet(x, words){ var row = rowOf(x), list = waiting(row), k = rkey
 function openReview(x){ var name = x.name, key = rkey(x), body = el('div', 'rv'), foot = el('div', 'sh-foot'), r = x.rv || S.review[key] || null, appr = x.st === 'ready' && r && r.state === 'approved';
   var can = x.st === 'review' || appr || (r && r.state === 'changed');
   if (capOf(name).askNote && !appr) { var an = el('div', 'rv-note'); an.appendChild(el('b', null, 'Before you approve')); an.appendChild(el('p', null, capOf(name).askNote)); body.appendChild(an); }   // captions.json `askNote`: what the studio could not check itself
-  if (x.was && x.st === 'review') { var mv = el('div', 'rv-note'); mv.setAttribute('data-moved', ''); mv.appendChild(el('b', null, 'New time: ' + relDay(x.day).toLowerCase() + ', ' + clock(x.at))); mv.appendChild(el('p', null, 'Its ' + clock(x.was.at) + ' slot has passed. This is the next free one.')); body.appendChild(mv); }
+  if (x.was && x.st === 'review') { var mv = el('div', 'rv-note'); mv.setAttribute('data-moved', ''); mv.appendChild(el('b', null, 'New time: ' + relDay(x.day).toLowerCase() + ', ' + clock(x.at))); mv.appendChild(el('p', null, x.close ? clock(x.was.at) + ' is too close to another ' + chName(x.ch) + ' piece. This is the next free slot.' : 'Its ' + clock(x.was.at) + ' slot has passed. This is the next free one.')); body.appendChild(mv); }
   body.appendChild(player(name));
   if (capOf(name).changed) { var ch = el('div', 'rv-note'); ch.appendChild(el('b', null, 'Changed since you watched it')); ch.appendChild(el('p', null, capOf(name).changed)); body.appendChild(ch); }   // captions.json `changed`: one plain line
   var row = el('div', 'rv-cover'), im = new Image(); im.src = coverUrl(name); im.alt = 'Cover'; row.appendChild(im); var ct = el('div'); ct.appendChild(el('b', null, 'Cover')); ct.appendChild(el('small', null, 'Shown on the grid')); row.appendChild(ct); body.appendChild(row);
@@ -1580,6 +1584,10 @@ function openReview(x){ var name = x.name, key = rkey(x), body = el('div', 'rv')
     foot.classList.add('rv-foot');
     var tl = el('label', 'rv-when'); tl.appendChild(el('span', null, (appr ? 'Time' : 'Upload') + ' \u00b7 ' + relDay(x.day))); var ti = document.createElement('input'); ti.type = 'time'; ti.value = (r && r.time) || x.at || DEFAULT_AT; ti.step = 300; tl.appendChild(ti);
     tl.appendChild(el('span', null, 'suggested ' + clock(x.at) + ' \u00b7 ' + untilTxt(x.day, x.at).replace(/ before .*$/, ''))); foot.appendChild(tl);
+    // several a day: the day can be chosen here too, and a new day suggests its next free time (client 27 Dec 2026: "I don't see an option to set today there")
+    if (SPACED[x.ch] && x.kind === 'main') { var ds = document.createElement('select'), sg = tl.lastChild, d0 = x.day < today() ? x.day : today(); ds.setAttribute('aria-label', 'Upload day'); for (var q = 0; q < 8; q++) { var qd = addDays(d0, q), qo = document.createElement('option'); if (capOf(name).onlyOn && qd !== capOf(name).onlyOn && qd !== x.day) continue; qo.value = qd; qo.textContent = relDay(qd); ds.appendChild(qo); }
+      if (x.day > addDays(d0, 7)) { var lo = document.createElement('option'); lo.value = x.day; lo.textContent = relDay(x.day); ds.appendChild(lo); } ds.value = x.day; tl.replaceChild(ds, tl.firstChild);
+      ds.addEventListener('change', function(){ var f = freeOn(x, ds.value); if (f) ti.value = f; sg.textContent = f ? 'next free: ' + clock(f) : 'That day is full, pick a time yourself'; }); }
     var nf = el('div', 'rv-back'); nf.hidden = true; nf.appendChild(el('b', null, 'Not fit')); nf.appendChild(el('small', null, 'What feels off? Tap any, or just send it back.'));
     var tags = el('div', 'chips rv-tags'); ['Sound', 'Look', 'Hard to follow', 'Too slow', 'Topic'].forEach(function(n){ var g = el('button', 'chip', n); g.type = 'button'; g.setAttribute('aria-pressed', 'false'); g.addEventListener('click', function(){ g.setAttribute('aria-pressed', String(g.getAttribute('aria-pressed') !== 'true')); }); tags.appendChild(g); }); nf.appendChild(tags);
     var said = function(){ var t = Array.prototype.map.call(tags.querySelectorAll('[aria-pressed=true]'), function(g){ return g.textContent; }).join(', '), w = ta.value.trim(); return t && w ? t + ': ' + w : t || w; };
@@ -1589,6 +1597,7 @@ function openReview(x){ var name = x.name, key = rkey(x), body = el('div', 'rv')
     var apTxt = appr ? 'Save the time' : 'Approve ' + chLabel(x), two = el('div', 'rv-two'), bk = el('button', 'btn', 'Not fit'), ap = el('button', 'btn go', apTxt); bk.type = ap.type = 'button'; bk.setAttribute('data-act', 'notfit'); ap.setAttribute('data-act', 'approve');
     ap.addEventListener('click', function(){ if (!nf.hidden) { nf.hidden = true; bk.classList.remove('go'); ap.classList.add('go'); bk.textContent = 'Not fit'; ap.textContent = apTxt; tl.hidden = false; return; }
       if (!/^\d{2}:\d{2}$/.test(ti.value)) { toast('Pick a time first', true); return; }
+      if (ds) x.day = ds.value;
       if (SPACED[x.ch] && x.kind === 'main' && dueMs(x.day, ti.value) < Date.now() - LATE_OK) { var nw = mainAgain(x); if (nw) { openReview(nw); toast('That time has passed. Next free: ' + relDay(nw.day).toLowerCase() + ', ' + clock(nw.at), true, 6000); } else toast('That time has passed. Pick a later one.', true); return; }
       decide({ key: key, act: 'approve', day: x.day, time: ti.value }, ['Approved', 'for ' + clock(ti.value)], { state: 'approved', day: x.day, time: ti.value, valid: true }).then(function(ok){ if (ok) celebrate(); }); });
     bk.addEventListener('click', function(){ if (nf.hidden) { nf.hidden = false; tl.hidden = true; bk.classList.add('go'); ap.classList.remove('go'); bk.textContent = 'Send back'; ap.textContent = 'Cancel'; nf.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
