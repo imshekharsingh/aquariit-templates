@@ -12698,5 +12698,59 @@
   "cover": {
    "image": "scripts/cover/art/showreel-c3-why-laces-undone.jpg"
   }
+ },
+ "showreel-c3-why-oil-fire": {
+  "channel": "c3",
+  "engine": "blender",
+  "concept": "Turns Out · Why is it like that? Nº 17: why does water make a pan fire explode? Water sinks under the hot oil, flashes into steam over a thousand times its size, and throws the burning oil into the air. The safe way: lid on from the side, heat off, leave it.",
+  "note": "27 Dec 2026: made by thread 'Run Turns Out (ongoing)' in Blender (scripts/blender/oil_fire.py, the fire worked out by gas.py, words in oil_fire.captions.json, sound by snd_oil_fire.py, real recordings only). First film with real moving fire. AI label on: the fire could pass for real footage. Uploads only on the client's approval in the app.",
+  "postOn": "2027-01-03",
+  "postAt": "13:00",
+  "hidden": true,
+  "status": "finishing",
+  "aiLabel": true,
+  "caption": "Why does water make a pan fire explode? 🔥\n\nWater is heavier than oil, so it sinks to the hot bottom of the pan. There it flashes into steam, over a thousand times bigger, and throws the burning oil into the air.\n\nIf the fire is small:\n1. Slide a lid on from the side.\n2. Turn off the heat.\n3. Leave it covered until the pan is cold.\nNever pour water on it, and never carry the pan. If the fire is bigger than the pan, get everyone out, close the door and call the fire service.\n\nThis film is computer-made. Nobody burned a kitchen.\n\nSources: US Fire Administration and Cambridge Fire Department.\n\nFollow for the next everyday why.\nDo you keep a lid near the stove, yes or no? 👇",
+  "keywords": [
+   "why can't you put water on an oil fire",
+   "how to put out a pan fire",
+   "grease fire water",
+   "kitchen fire safety",
+   "oil fire explained",
+   "how things work"
+  ],
+  "hashtags": [
+   "#kitchensafety",
+   "#firesafety",
+   "#cookingtips",
+   "#didyouknow",
+   "#science"
+  ],
+  "sources": [
+   {
+    "title": "US Fire Administration: small pan fire, slide the lid, turn off the burner, leave the lid on",
+    "url": "https://www.usfa.fema.gov/gallery/pictographs/pictograph34.html"
+   },
+   {
+    "title": "Cambridge Fire Department (2023): cooking fire safety",
+    "url": "https://cambridgema.gov/en/cfd/News/2023/05/cookingfiresafety"
+   },
+   {
+    "title": "ScienceABC: does water make a grease fire worse?",
+    "url": "https://www.scienceabc.com/eyeopeners/does-water-make-a-grease-fire-worse-why.html"
+   }
+  ],
+  "style": {
+   "lengthS": 27.5,
+   "wordsPerS": 2.4,
+   "shotChanges": 5,
+   "hookType": "claim",
+   "look": "dark",
+   "hero": "a pan of burning oil",
+   "firstSecondTension": "yes",
+   "payoff": "tip"
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-c3-why-oil-fire.jpg"
+  }
  }
 }

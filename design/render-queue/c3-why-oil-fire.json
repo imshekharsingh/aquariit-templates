@@ -1,0 +1,20 @@
+{
+  "workflow": "blender.yml",
+  "posts": "2027-01-03T13:00",
+  "since": "2026-12-27T13:00",
+  "inputs": {
+    "scene": "oil_fire",
+    "name": "c3-why-oil-fire",
+    "frames": "660",
+    "samples": "16",
+    "parts": "16",
+    "at_once": "8",
+    "preview": "false"
+  },
+  "finish": {
+    "name": "c3-why-oil-fire",
+    "captions": "oil_fire.captions.json",
+    "sound": "snd_oil_fire.py",
+    "voice_run": "52070100015"
+  }
+}
