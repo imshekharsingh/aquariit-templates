@@ -31,19 +31,11 @@ def start(x):
 def warp(x,r):
     q=np.cumsum(r);q=q[q<len(x)-1];return np.stack([np.interp(q,np.arange(len(x)),x[:,c])for c in(0,1)],1)
 
-# thick gel as they drift and flow together, one real drop at the touch, two marimba notes a fourth apart; the same way back
-E=lambda a,b_:np.gradient(ease((t-a)/b_),t)
-g=even(flt(load('391982'),200,4600),.35,.6)
-def flow(n,a,b_,v_,s_):
-    e=np.clip(E(a,b_),0,None);x=pitch(reach(g[int(.8*SR):int(8*SR)],T+3),s_)[:N];lay[n]=x/rms(x)*((e/e.max())**.8)[:,None]*db(v_)
-flow('join',1.45,1.5,-23,-2);flow('part',5.05,2.5,-25,-5)
-dr=[start(flt(load(k),180,6000)) for k in('166317','166320','166325')]
+# two things happen, so two sounds: one round drop when they touch, a smaller one when they let go
+dr=[start(flt(load(k),180,6000)) for k in('166317','166325')]
 def dot(k,s_,v_,d):
-    x=pitch(np.pad(dr[k]/abs(dr[k]).max(),((0,9000),(0,0))),s_)[:int(.6*SR)];add('drop',x*db(v_),d)
-dot(0,-7,-3,1.58);dot(2,-2,-11,1.80);dot(1,-1,-7,6.42);dot(2,3,-14,6.60)
-mar=start(flt(load('373577'),110,5000));mar/=abs(mar).max()
-for s_,d,v_ in((3,1.62,-11),(8,2.30,-12),(15,2.95,-17),(8,6.45,-16)):
-    x=pitch(mar,s_)[:int(2.4*SR)].copy();u=np.arange(len(x))/SR;x*=(1-ss(1.3,2.4,u))[:,None];add('ring',x*db(v_),d)
+    x=pitch(np.pad(dr[k]/abs(dr[k]).max(),((0,9000),(0,0))),s_)[:int(.6*SR)];u=np.arange(len(x))/SR;x=x*(1-ss(.35,.6,u))[:,None];add('drop',x*db(v_),d)
+dot(0,-7,-3,.83);dot(1,-3,-8,6.42)
 r=flt(load('207129')[8*SR:],150,900);X=int(.6*SR);r=reach(r,T+.7);b=r[:N].copy();u=np.linspace(0,1,X)[:,None];b[:X]=b[:X]*np.sqrt(u)+r[N:N+X]*np.sqrt(1-u);lay['room']=b/rms(b)*db(-54)
 m=sum(lay.values());G=10**(float(open('gain').read())/20)
 e=maximum_filter1d(abs(m*G).max(1),int(.060*SR),mode='wrap');q=uniform_filter1d(np.minimum(1,.70/np.maximum(e,1e-9)),int(.060*SR),mode='wrap');m=np.clip(m*G*q[:,None],-.76,.76)
