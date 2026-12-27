@@ -1,4 +1,4 @@
-# Review: showreel-toggle-16-dark-mode (toggle, postOn 2026-12-28 postAt 19:30 IST)
+# Review: showreel-toggle-16-dark-mode (toggle, postOn 2026-12-28 postAt 18:00 IST)
 
 IDEA: A big switch sits on a wall of small ivory tiles. It flips, and the tiles turn over in a wave until the wall is midnight blue and the word Light has become Dark; then it flips back.
 

@@ -638,14 +638,14 @@ function openHand(x){ var hd = el('div'), body = el('div', 'rv'), foot = el('div
   if (p.username) { var a = el('a', 'btn full', 'Open @' + p.username.replace(/^@/, '')); a.href = 'https://www.instagram.com/' + encodeURIComponent(p.username.replace(/^@/, '')) + '/'; a.target = '_blank'; a.rel = 'noopener'; body.appendChild(a); }
   no.type = yes.type = 'button'; no.addEventListener('click', function(){ openReview(x); }); yes.setAttribute('data-act', 'hand'); yes.addEventListener('click', function(){ holdReel(x, true, yes).then(function(ok){ if (ok) openPost(x); }); }); two.appendChild(no); two.appendChild(yes); foot.appendChild(two); openSheet(hd, body, foot); }
 function reviewed(x){ if (x.st !== 'ready' || !x.name) return x; x.key = rkey(x); var r = S.review[x.key], lk = capOf(x.name).looked;
-  if (r && r.state === 'approved' && r.valid) { x.at = r.time || x.at; x.rv = r; return x; }
+  if (r && r.state === 'approved' && r.valid) { x.rv = r; var ns = newSlot(x.name, r); if (ns && x.kind === 'main') { x.at = ns.at; x.move = { day: r.day, at: r.time }; x.st = 'review'; return x; } x.at = r.time || x.at; return x; }
   x.rv = r || null;
   if (r && r.state === 'changed' && r.time) x.at = r.time;   // his approval was cancelled by a new cover, video or caption: the time he chose stays
   if (!r && S.reviewErr) { x.st = 'unknown'; return x; }
   if (r && r.state === 'rework') { x.st = 'rework'; return x; }
   // reworked and uploaded again ('back'): it waits for his OK on its day once the studio has looked at the NEW version: looked.at (ISO time) later than
   // his Not fit. An older look is for the old film, so until then it stays "Being reworked" (24 Dec 2026: a half-finished film showed as "Needs you")
-  if (r && r.state === 'back') { if (r.day) x.day = r.day; x.back = true; if (!(lk && Date.parse(lk.at) > Date.parse(r.at))) { x.st = 'rework'; x.studio = true; return x; } }
+  if (r && r.state === 'back') { if (r.day && !(x.kind === 'main' && SPACED[x.ch])) x.day = r.day; x.back = true; if (!(lk && Date.parse(lk.at) > Date.parse(r.at))) { x.st = 'rework'; x.studio = true; return x; } }
   // the studio's own look comes first (the coordinator or the reel's thread: captions.json "looked": { ok, line, by }); he never sees that step
   if (!lk || lk.ok == null) { x.st = 'checking'; return x; }
   if (lk.ok === false) { x.st = 'rework'; x.studio = true; return x; }
@@ -662,10 +662,12 @@ function freeSlot(busy, from, only) {
     if (only && day > only) return null;
     if (m >= 690 && m <= 1350 && (!only || day === only) && busy.every(function(b){ return Math.abs(b - t) >= 2 * H; })) return t; }
   return null; }
+// captions.json `newSlot` { day, at, since }: the studio asks to move a piece he approved before `since`. It shows at the new time for his OK; the old approval stays and still uploads until then
+function newSlot(n, r){ var ns = capOf(n).newSlot; return ns && r && r.at && Date.parse(r.at) < Date.parse(ns.since) && !isPosted(n) && dueMs(ns.day, ns.at) > Date.now() && (r.day !== ns.day || r.time !== ns.at) ? ns : null; }
 function dueMs(d, t){ return Date.parse(d + 'T' + t + ':00+05:30'); }
 // { reel: { day, at, was?, close? } }: approved pieces stay; an open one keeps its plan unless that time is over or under 2 h from an approved one; one being reworked holds no slot
 function spacedPlan(){ var c = S.caps || {}, out = {}, open = [], busy = {}, now = Date.now(); if (!S.reviewAt) return out;
-  Object.keys(c).forEach(function(n){ var m = c[n], k = m && chOf(n); if (!m || !SPACED[k] || m.sample || m.hidden || !m.postOn) return; var r = S.review[n], own = r && r.day && r.time && /^(approved|changed)$/.test(r.state), day = own || (r && r.state === 'back' && r.day) ? r.day : m.postOn, at = own ? r.time : m.postAt || DEFAULT_AT, due = dueMs(day, at);
+  Object.keys(c).forEach(function(n){ var m = c[n], k = m && chOf(n); if (!m || !SPACED[k] || m.sample || m.hidden || !m.postOn) return; var r = S.review[n], own = r && r.day && r.time && /^(approved|changed)$/.test(r.state), day = own || (r && r.state === 'back' && r.day > m.postOn) ? r.day : m.postOn, at = own ? r.time : m.postAt || DEFAULT_AT, ns = r && r.state === 'approved' && r.valid ? newSlot(n, r) : null; if (ns) { day = ns.day; at = ns.at; } var due = dueMs(day, at);
     out[n] = { day: day, at: at }; busy[k] = busy[k] || []; if (isPosted(n) || (r && r.state === 'approved' && r.valid)) busy[k].push(due); else if (!r || r.state !== 'rework') open.push({ n: n, k: k, due: due, only: m.onlyOn }); });
   open.sort(function(a, b){ return a.due - b.due; }).filter(function(l){ l.late = l.due <= now; if (l.late || !isFree(busy[l.k], l.due)) return true; busy[l.k].push(l.due); }).forEach(function(l){ var t = freeSlot(busy[l.k], now + 6e5, l.only), o = out[l.n]; if (t == null) return; busy[l.k].push(t); out[l.n] = { day: istOf(t).slice(0, 10), at: istOf(t).slice(11, 16), was: { day: o.day, at: o.at }, close: !l.late }; });
   return out; }
@@ -695,7 +697,7 @@ function trialsOn(d){ var j = S.trial; if (!j) return []; var out = [], rows = j
     out.push(reviewed({ kind: 'trial', name: reel, ch: trialCh(), trialDay: p.day, day: d, at: p.at, st: st, repost: p.repost, look: p.look, first: (row && row.first_line) || p.q.first_line || '', row: row, q: p.q, note: m.heldNote || '' })); });
   return out.sort(function(a, b){ return a.at < b.at ? -1 : 1; }); }
 // one day in the fixed row order (rowIx), whatever the upload times
-function homeItems(d){ return dayItems(d).filter(function(x){ return !(CH[x.ch] && CH[x.ch].home === 'lab'); }); }
+function homeItems(d){ return dayItems(d).filter(function(x){ return !away(x) && !(CH[x.ch] && CH[x.ch].home === 'lab'); }); }
 function dayItems(d){ var tr = trialsOn(d), tn = {}; tr.forEach(function(x){ if (x.name) tn[x.name] = 1; });
   // a reel made for a trial day is one item (the trial), never a second main row; a slot being remade shows at most its free slots as lines (shortest note first)
   var mains = mainsOn(d).filter(function(x){ return !tn[x.name]; }), by = {};
@@ -764,16 +766,19 @@ var LANES_DEF = [{ id: 'web', ch: 'web', kind: 'main', name: 'Web main' }, { id:
 function lanes(){ return (S.cfg && Array.isArray(S.cfg.lanes) && S.cfg.lanes.length) ? S.cfg.lanes : LANES_DEF; }
 function setupOf(id){ var st = (S.lab && S.lab.state) || {}; return st[id] && st[id].answer ? st[id].answer : null; }
 // the items of one lane on one day
-function laneItems(L, d){ if (L.kind === 'short') return oldShorts().filter(function(x){ return x.day === d; }); return dayItems(d).filter(function(x){ return rowId(x) === L.id; }); }
+function laneItems(L, d){ if (L.kind === 'short') return oldShorts().filter(function(x){ return x.day === d; }); return dayItems(d).filter(function(x){ return rowId(x) === L.id && !away(x); }); }
+// SENT BACK = OUT OF SIGHT (client 27 Dec 2026: "it should not be visible after few seconds of submitting it"): a reel being reworked leaves every day list; the seconds are for a
+// wrong tap. It waits behind the bell ("Sent back") and comes back by itself once the new version is ready for his OK.
+var SENT_S = 8000;
+function away(x){ return x.st === 'rework' && !(Date.now() - ((S.sentAt || {})[rkey(x)] || 0) < SENT_S); }
+function sentBack(){ var out = []; for (var k = -7; k < AHEAD; k++) dayItems(addDays(today(), k)).forEach(function(x){ if (x.st === 'rework' && x.rv && !out.some(function(y){ return rkey(y) === rkey(x); })) out.push(x); }); return out; }
+function sentEl(x){ var b = el('button', 'nc'), im = new Image(), mid = el('span', 'nc-x'); b.type = 'button'; b.setAttribute('data-sent', x.name); im.alt = ''; im.src = coverUrl(x.name); im.addEventListener('error', function(){ im.style.visibility = 'hidden'; }); b.appendChild(im); mid.appendChild(pill(x)); mid.appendChild(el('b', null, itemTitle(x))); mid.appendChild(el('span', 'nc-s', 'Being reworked')); b.appendChild(mid); b.appendChild(svg(I.right)); b.addEventListener('click', function(){ openReview(x); }); return b; }
 // Instagram cell: [state word, detail, tone]
 var ST = { posted: ['Posted', 'good'], ready: ['Approved', 'ok'], review: ['Needs your OK', 'you'], rework: ['Being reworked', 'work'], checking: ['Studio check', 'work'], unknown: ['Can\u2019t check right now', 'none'], remake: ['Being remade', 'work'], coming: ['Being made', 'work'], finishing: ['Being finished', 'work'], none: ['Nothing planned', 'none'], setup: ['Not set up', 'none'], wait: ['With the Instagram OK', 'none'], todo: ['To upload', 'work'] };
 function igCell(L, x, d){
   if (L.instagram && !setupOf('setup-ig-' + L.ch)) return { st: 'setup', line: L.instagram, add: { id: 'setup-ig-' + L.ch, ask: 'Paste the new Instagram account (@handle)' } };
   if (!x) { var fin = Object.keys(S.caps || {}).filter(function(n){ var m = S.caps[n]; return m && m.status === 'finishing' && m.postOn === d && chOf(n) === L.ch && L.kind === 'main'; })[0];
     if (fin) return { st: 'finishing', line: titleOf(fin) };
-    // a planned reel the studio took back before he ever saw it (hidden, looked.ok false): its day says so instead of "No reel planned"
-    var rew = L.kind === 'main' && Object.keys(S.caps || {}).filter(function(n){ var m = S.caps[n]; return m && m.hidden && m.looked && m.looked.ok === false && m.postOn === d && chOf(n) === L.ch; })[0];
-    if (rew) return { st: 'rework', line: titleOf(rew) };
     return { st: 'none', line: L.empty || (CH[L.ch] && CH[L.ch].pausedUntil && d < CH[L.ch].pausedUntil ? 'Paused' : 'No reel planned') }; }
   var t = x.st === 'posted' ? (x.kind === 'trial' ? (x.row && x.row.at) : (S.ticks[x.name] || (postOf(x.name) || {}).posted_at)) : null;
   var line = x.st === 'posted' ? (t ? istTime(t) : 'Posted') : x.st === 'ready' ? uploader(x) === 'paused' ? 'Waits, uploads are paused' : (studioUploads(x) ? 'for ' : 'You post ') + clock(x.at) : x.st === 'review' ? 'for ' + clock(x.at) : x.st === 'remake' ? (x.note || 'New version coming') : x.st === 'rework' ? (x.rv && x.rv.day && x.rv.day !== d ? 'Moved to ' + relDay(x.rv.day).toLowerCase() : 'Comes back for your OK') : x.st === 'checking' ? 'A last look before it asks you' : '';
@@ -940,7 +945,7 @@ function askEl(c){ var b = el('button', 'nc'), w = dueTxt(c), t = el('span', 'nc
 // go"): suggestions, things to read, what went out. A small dot when something is new since it was last opened, never a number. An upload leaves after 2 days,
 // a suggestion on Done or Skip. Nothing urgent may ever be put here: a failed upload and a limit stay red on Today.
 function sugLive(){ var st = S.sugSt; return !st ? [] : (S.sug || []).filter(function(x){ return x && x.id && x.title && !st[x.id]; }).sort(function(a, b){ return (b.kind === 'recommended') - (a.kind === 'recommended'); }).slice(0, 3); }
-function bellCards(){ return { sug: sugLive(), read: needErr() ? [] : needCards().filter(function(c){ return isRead(c) && !c.note; }), out: outCards().filter(function(c){ return !c.out.bad && !S.ticked[c.out.key]; }) }; }
+function bellCards(){ return { sug: sugLive(), read: needErr() ? [] : needCards().filter(function(c){ return isRead(c) && !c.note; }), out: outCards().filter(function(c){ return !c.out.bad && !S.ticked[c.out.key]; }), sent: S.caps ? sentBack() : [] }; }
 function bellKeys(){ var c = bellCards(); return c.sug.map(function(x){ return 'sug:' + x.id; }).concat(c.read.map(function(x){ return x.key; }), c.out.map(function(x){ return x.key; })); }
 function bellSeen(){ try { return JSON.parse(localStorage.getItem('bell-seen') || '[]'); } catch (e) { return []; } }
 function bellDot(){ var d = document.getElementById('bell-dot'); if (!d) return; var seen = bellSeen(), n = S.caps ? bellKeys().filter(function(k){ return seen.indexOf(k) < 0; }).length : 0; d.hidden = !n; document.getElementById('bell').setAttribute('aria-label', n ? 'Notifications, something new' : 'Notifications'); }
@@ -953,9 +958,9 @@ function sugSet(x, as){ var was = S.sugSt[x.id]; if (as) S.sugSt[x.id] = as; els
 function outUp(o){ return !o.bad && isUp(o.ig) && (!o.yt || isUp(o.yt)); }
 function clearOut(){ var l = outCards().filter(function(c){ return outUp(c.out); }), bad = 0; l.forEach(function(c){ c.out.seen = true; }); openBell(); bellDot();
   l.reduce(function(p, c){ return p.then(function(){ return sendJson('/api/out', { key: c.out.key, seen: true }).catch(function(){ bad++; c.out.seen = false; }); }); }, Promise.resolve()).then(function(){ if (bad) { openBell(); bellDot(); toast(bad + ' could not be cleared. Try again.', true, 6000); } else toast('Cleared'); }); }
-function openBell(){ var hd = el('div'), body = el('div', 'kind'), c = bellCards(), any = c.sug.length + c.read.length + c.out.length, sec = function(t, l, f, btn){ if (!l.length) return; var h = el('h3', null, t), g = el('div', 'kind-l'); if (btn) h.appendChild(btn); body.appendChild(h); l.forEach(function(x){ g.appendChild(f(x)); }); body.appendChild(g); }, cl = null;
+function openBell(){ var hd = el('div'), body = el('div', 'kind'), c = bellCards(), any = c.sug.length + c.read.length + c.out.length + c.sent.length, sec = function(t, l, f, btn){ if (!l.length) return; var h = el('h3', null, t), g = el('div', 'kind-l'); if (btn) h.appendChild(btn); body.appendChild(h); l.forEach(function(x){ g.appendChild(f(x)); }); body.appendChild(g); }, cl = null;
   hd.appendChild(el('h2', null, 'Notifications')); if (any) hd.appendChild(el('p', 'sh-meta', 'Nothing here is urgent'));
-  sec('Suggestions', c.sug, sugEl); sec('To read', c.read, askEl); if (c.out.some(function(x){ return outUp(x.out); })) { cl = el('button', null, 'Clear all'); cl.type = 'button'; cl.addEventListener('click', clearOut); } sec('Went out', c.out, outEl, cl);
+  sec('Suggestions', c.sug, sugEl); sec('To read', c.read, askEl); if (c.out.some(function(x){ return outUp(x.out); })) { cl = el('button', null, 'Clear all'); cl.type = 'button'; cl.addEventListener('click', clearOut); } sec('Sent back', c.sent, sentEl); sec('Went out', c.out, outEl, cl);
   if (!any) body.appendChild(el('p', 'oc-end', S.outErr || needErr() || !S.sugSt ? 'Couldn\u2019t check everything right now.' : 'Nothing new. What goes out and what could help shows here.'));
   var keys = bellKeys(); try { localStorage.setItem('bell-seen', JSON.stringify(keys)); } catch (e) {} bellDot(); openSheet(hd, body, el('div')); }
 document.getElementById('bell').addEventListener('click', openBell);
@@ -1147,7 +1152,7 @@ function drawCalendar(box){
   pv.addEventListener('click', function(){ WEEK--; ENTER = 'enter from-l'; draw(); }); nx.addEventListener('click', function(){ WEEK++; ENTER = 'enter from-r'; draw(); });
   ar.appendChild(pv); ar.appendChild(nx); nav.appendChild(hh); nav.appendChild(ar); box.appendChild(nav);
   reviewHead(box);
-  for (var i = 0; i < 7; i++) { var d = addDays(mon, i), items = dayItems(d), past = d < t, row = el('section', 'cal-day' + (d === t ? ' today' : '') + (past ? ' past' : ''));
+  for (var i = 0; i < 7; i++) { var d = addDays(mon, i), items = dayItems(d).filter(function(x){ return !away(x); }), past = d < t, row = el('section', 'cal-day' + (d === t ? ' today' : '') + (past ? ' past' : ''));
     var hd = el('div', 'cal-dh'); hd.appendChild(el('b', null, d === t ? 'Today' : d === addDays(t, 1) ? 'Tomorrow' : WD[dow(d)])); hd.appendChild(el('span', null, String(+d.slice(8)) + ' ' + MO[+d.slice(5, 7) - 1])); row.appendChild(hd);
     var shown = items.filter(function(x){ return x.st === 'ready' || x.st === 'posted' || x.st === 'review' || x.st === 'rework'; }), rest = items.filter(function(x){ return x.st !== 'ready' && x.st !== 'posted' && x.st !== 'review' && x.st !== 'rework'; });
     if (shown.length) { var st = el('div', past ? 'cal-row small' : 'cal-row'); shown.forEach(function(x){ var b = el('button', 'cal-reel'); b.type = 'button'; var c = cover(x.name, { ch: x.ch, stripe: true }); if (x.kind === 'trial') c.classList.add('is-trial');
@@ -1554,7 +1559,7 @@ function untilTxt(d, at){ var ms = Date.parse(d + 'T' + (at || DEFAULT_AT) + ':0
 // where he is: "2 of 7 on Sat 26 Dec", or "2 of 5 in this row" while one row is picked; the count is of all its reels, so it holds still while he approves
 function rowOf(x){ var r = SCREEN === 'today' ? rowPick() : ''; return r && rowId(x) === r ? r : ''; }
 function mainAgain(x){ var w = spacedPlan()[x.name]; return w && dueMs(w.day, w.at) > Date.now() ? mainsOn(w.day).filter(function(y){ return y.name === x.name; })[0] || null : null; }   // the same reel, placed again as of now
-function placeOf(x){ var row = rowOf(x), l = []; for (var k = 0; k < (row ? AHEAD : 1); k++) l = l.concat(dayItems(row ? addDays(today(), k) : x.day).filter(function(y){ return y.name && /^(ready|posted|review|rework)$/.test(y.st) && (!row || rowId(y) === row); }));
+function placeOf(x){ var row = rowOf(x), l = []; for (var k = 0; k < (row ? AHEAD : 1); k++) l = l.concat(dayItems(row ? addDays(today(), k) : x.day).filter(function(y){ return y.name && /^(ready|posted|review|rework)$/.test(y.st) && (!away(y) || rkey(y) === rkey(x)) && (!row || rowId(y) === row); }));
   var i = l.map(rkey).indexOf(rkey(x)), at = relDay(x.day) + (x.at ? ', ' + clock(x.at) : ''); return at + (i >= 0 && l.length > 1 ? ' \u00b7 ' + (i + 1) + ' of ' + l.length + (row ? ' ' + chLabel(x) : ' that day') : ''); }
 // after his answer the sheet says what was decided and names the next reel on a button; nothing opens by itself (client 24 Dec 2026: "I click on the next one,
 // and then I realize that I just approved web trial, now I'm at turns out"). after(null) = saving, after(true) = saved, after(false) = not saved
@@ -1564,10 +1569,12 @@ function afterSheet(x, words){ var row = rowOf(x), list = waiting(row), k = rkey
     var body = mine = el('div', 'aft'), ic = el('span', 'aft-ic'), b = el('b'), nmx = el('span', null, chLabel(x)), foot = el('div', 'sh-foot'), hd = el('div'); body.setAttribute('role', 'status'); nmx.setAttribute('data-ch', x.ch); ic.appendChild(svg(I.check, '2.6')); body.appendChild(ic); b.appendChild(nmx); b.appendChild(document.createTextNode(': saving\u2026')); body.appendChild(b); body.appendChild(el('small', null, itemTitle(x)));
     var same = rest.filter(function(y){ return y.day === x.day; }).length; body.appendChild(el('p', null, !rest.length ? (row ? 'Nothing else to approve in this row.' : 'Nothing else is waiting for you.') : row ? rest.length + ' more to approve in this row' : same ? same + ' more to approve for ' + relDay(x.day).toLowerCase().replace(/^(mon|tue|wed|thu|fri|sat|sun) .*/, function(){ return niceDay(x.day); }) : 'All done for ' + (relDay(x.day) === niceDay(x.day) ? niceDay(x.day) : relDay(x.day).toLowerCase()) + '. ' + rest.length + ' wait for later days'));
     if (nx) { var nb = el('button', 'btn go big next aft-next'), nt = el('span'); nb.type = 'button'; nb.setAttribute('data-act', 'next'); nb.appendChild(cover(nx.name, { ch: nx.ch })); nt.appendChild(el('b', null, 'Next: ' + chLabel(nx))); nt.appendChild(el('small', null, itemTitle(nx))); nt.appendChild(el('small', null, relDay(nx.day) + ', ' + clock(nx.at))); nb.appendChild(nt); nb.disabled = true; nb.addEventListener('click', function(){ openReview(waiting().filter(function(y){ return rkey(y) === rkey(nx); })[0] || nx); }); foot.appendChild(nb); }
+    if (words[0] === 'Sent back') { var ub = el('button', 'btn full', 'Undo, I didn\u2019t mean to'); ub.type = 'button'; ub.setAttribute('data-act', 'undo'); ub.disabled = true; ub.addEventListener('click', function(){ reviewPost({ key: k, act: 'undo' }, ub).then(function(){ delete (S.sentAt || {})[k]; closeSheet(); toast('Back in the list'); }); }); foot.appendChild(ub); setTimeout(function(){ ub.remove(); }, SENT_S + 1500); }
     var cl = el('button', 'btn full', nx ? 'Stop here' : 'Close'); cl.type = 'button'; cl.setAttribute('data-act', 'stop'); cl.disabled = true; cl.addEventListener('click', closeSheet); foot.appendChild(cl); openSheet(hd, body, foot); return true; }; }
 function openReview(x){ var name = x.name, key = rkey(x), body = el('div', 'rv'), foot = el('div', 'sh-foot'), r = x.rv || S.review[key] || null, appr = x.st === 'ready' && r && r.state === 'approved';
   var can = x.st === 'review' || appr || (r && r.state === 'changed');
   if (capOf(name).askNote && !appr) { var an = el('div', 'rv-note'); an.appendChild(el('b', null, 'Before you approve')); an.appendChild(el('p', null, capOf(name).askNote)); body.appendChild(an); }   // captions.json `askNote`: what the studio could not check itself
+  if (x.move) { var mo = el('div', 'rv-note'); mo.setAttribute('data-moved', ''); mo.appendChild(el('b', null, 'New time: ' + relDay(x.day).toLowerCase() + ', ' + clock(x.at))); mo.appendChild(el('p', null, 'You approved it for ' + relDay(x.move.day).toLowerCase() + ', ' + clock(x.move.at) + '. It keeps that time until you approve this one.')); body.appendChild(mo); }
   if (x.was && x.st === 'review') { var mv = el('div', 'rv-note'); mv.setAttribute('data-moved', ''); mv.appendChild(el('b', null, 'New time: ' + relDay(x.day).toLowerCase() + ', ' + clock(x.at))); mv.appendChild(el('p', null, x.close ? clock(x.was.at) + ' is too close to another ' + chName(x.ch) + ' piece. This is the next free slot.' : 'Its ' + clock(x.was.at) + ' slot has passed. This is the next free one.')); body.appendChild(mv); }
   body.appendChild(player(name));
   if (capOf(name).changed) { var ch = el('div', 'rv-note'); ch.appendChild(el('b', null, 'Changed since you watched it')); ch.appendChild(el('p', null, capOf(name).changed)); body.appendChild(ch); }   // captions.json `changed`: one plain line
@@ -1582,7 +1589,7 @@ function openReview(x){ var name = x.name, key = rkey(x), body = el('div', 'rv')
   // Not fit opens its one question (keep the day or move it, note optional) above the buttons, then Send back.
   if (can) {
     foot.classList.add('rv-foot');
-    var tl = el('label', 'rv-when'); tl.appendChild(el('span', null, (appr ? 'Time' : 'Upload') + ' \u00b7 ' + relDay(x.day))); var ti = document.createElement('input'); ti.type = 'time'; ti.value = (r && r.time) || x.at || DEFAULT_AT; ti.step = 300; tl.appendChild(ti);
+    var tl = el('label', 'rv-when'); tl.appendChild(el('span', null, (appr ? 'Time' : 'Upload') + ' \u00b7 ' + relDay(x.day))); var ti = document.createElement('input'); ti.type = 'time'; ti.value = (!x.move && r && r.time) || x.at || DEFAULT_AT; ti.step = 300; tl.appendChild(ti);
     tl.appendChild(el('span', null, 'suggested ' + clock(x.at) + ' \u00b7 ' + untilTxt(x.day, x.at).replace(/ before .*$/, ''))); foot.appendChild(tl);
     // several a day: the day can be chosen here too, and a new day suggests its next free time (client 27 Dec 2026: "I don't see an option to set today there")
     if (SPACED[x.ch] && x.kind === 'main') { var ds = document.createElement('select'), sg = tl.lastChild, d0 = x.day < today() ? x.day : today(); ds.setAttribute('aria-label', 'Upload day'); for (var q = 0; q < 8; q++) { var qd = addDays(d0, q), qo = document.createElement('option'); if (capOf(name).onlyOn && qd !== capOf(name).onlyOn && qd !== x.day) continue; qo.value = qd; qo.textContent = relDay(qd); ds.appendChild(qo); }
@@ -1601,9 +1608,9 @@ function openReview(x){ var name = x.name, key = rkey(x), body = el('div', 'rv')
       if (SPACED[x.ch] && x.kind === 'main' && dueMs(x.day, ti.value) < Date.now() - LATE_OK) { var nw = mainAgain(x); if (nw) { openReview(nw); toast('That time has passed. Next free: ' + relDay(nw.day).toLowerCase() + ', ' + clock(nw.at), true, 6000); } else toast('That time has passed. Pick a later one.', true); return; }
       decide({ key: key, act: 'approve', day: x.day, time: ti.value }, ['Approved', 'for ' + clock(ti.value)], { state: 'approved', day: x.day, time: ti.value, valid: true }).then(function(ok){ if (ok) celebrate(); }); });
     bk.addEventListener('click', function(){ if (nf.hidden) { nf.hidden = false; tl.hidden = true; bk.classList.add('go'); ap.classList.remove('go'); bk.textContent = 'Send back'; ap.textContent = 'Cancel'; nf.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
-      var nt = said(); S.keepNote[key] = ta.value; decide({ key: key, act: 'notfit', day: dsel.value, note: nt }, ['Sent back', 'returns ' + relDay(dsel.value).toLowerCase()], { state: 'rework', day: dsel.value, note: nt, valid: false }).then(function(ok){ if (ok) delete S.keepNote[key]; }); });
+      var nt = said(); S.keepNote[key] = ta.value; decide({ key: key, act: 'notfit', day: dsel.value, note: nt }, ['Sent back', 'it comes back when the new version is ready'], { state: 'rework', day: dsel.value, note: nt, valid: false }).then(function(ok){ if (!ok) return; delete S.keepNote[key]; (S.sentAt = S.sentAt || {})[key] = Date.now(); draw(); setTimeout(draw, SENT_S + 100); }); });
     two.appendChild(bk); two.appendChild(ap); foot.appendChild(two); }
-  if (r && (r.state === 'approved' || r.state === 'rework' || r.state === 'changed')) { var un = el('button', 'undo', 'Undo my decision'); un.type = 'button'; un.addEventListener('click', function(){ reviewPost({ key: key, act: 'undo' }, un).then(function(){ toast('Back to waiting for review'); closeSheet(); }); }); body.appendChild(un); }
+  if (r && !x.move && (r.state === 'approved' || r.state === 'rework' || r.state === 'changed')) { var un = el('button', 'undo', 'Undo my decision'); un.type = 'button'; un.addEventListener('click', function(){ reviewPost({ key: key, act: 'undo' }, un).then(function(){ toast('Back to waiting for review'); closeSheet(); }); }); body.appendChild(un); }
   if (appr && how !== 'hand' && x.day === today()) { var hb = el('button', 'btn full', 'Post this one myself'); hb.type = 'button'; hb.setAttribute('data-act', 'myself'); hb.addEventListener('click', function(){ openHand(x); }); body.appendChild(hb); }
   if (appr && how === 'hand' && ((S.auto || {}).held || []).indexOf(key) >= 0) { var lb = el('button', 'btn full', 'Let the studio post it'); lb.type = 'button'; lb.setAttribute('data-act', 'studio'); lb.addEventListener('click', function(){ holdReel(x, false, lb).then(function(ok){ if (ok) { openReview(x); toast('The studio posts it'); } }); }); body.appendChild(lb); }
   if (appr && how === 'hand') { var pp = el('button', 'btn full', 'Open the post steps'); pp.type = 'button'; pp.addEventListener('click', function(){ openPost(x); }); body.appendChild(pp); }
