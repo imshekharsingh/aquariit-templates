@@ -204,7 +204,7 @@ async function perfDb(env) {
     env.DB.prepare('CREATE TABLE IF NOT EXISTS ig_media_runs (ig_id TEXT NOT NULL, at TEXT NOT NULL, views INTEGER, reach INTEGER, saves INTEGER, shares INTEGER, watch_avg_ms INTEGER, follows INTEGER, profile_visits INTEGER, profile_activity INTEGER, extra TEXT, PRIMARY KEY (ig_id, at))'),
     env.DB.prepare('CREATE TABLE IF NOT EXISTS ig_audience (day TEXT NOT NULL, username TEXT NOT NULL, metric TEXT NOT NULL, breakdown TEXT NOT NULL, k TEXT NOT NULL, value INTEGER, PRIMARY KEY (day, username, metric, breakdown, k))'),
     env.DB.prepare('CREATE TABLE IF NOT EXISTS ig_insights_day (day TEXT NOT NULL, username TEXT NOT NULL, metric TEXT NOT NULL, value INTEGER, PRIMARY KEY (day, username, metric))'),
-    env.DB.prepare(READS_SQL),
+    env.DB.prepare(READS_SQL), env.DB.prepare(STAMP_SQL),
   ]).then(() => env.DB.prepare('ALTER TABLE ig_media ADD COLUMN username TEXT').run().catch(() => {}))   // already there after the first run
     // 25 Dec 2026: the database may read 5 million rows a day, and a scan counts every row it passes. Test: scripts/qa/perf-reads-test.mjs
     .then(() => env.DB.batch([env.DB.prepare('CREATE INDEX IF NOT EXISTS ig_media_user ON ig_media (username, posted_at)'), env.DB.prepare('CREATE INDEX IF NOT EXISTS ig_audience_user ON ig_audience (username, day)'),
@@ -223,6 +223,21 @@ export const RUNS_SQL = 'SELECT r.ig_id, r.at, r.reach, r.views, r.saves, r.shar
 // every account's name, one index step each (a plain DISTINCT reads every row of every day)
 export const NAMES_SQL = 'WITH RECURSIVE n(username) AS (SELECT MIN(username) FROM ig_accounts UNION ALL SELECT (SELECT MIN(a.username) FROM ig_accounts a WHERE a.username > n.username) FROM n WHERE n.username IS NOT NULL) SELECT username FROM n WHERE username IS NOT NULL';
 export const DAILY_SQL = 'SELECT x.ig_id, x.day, x.reach FROM ig_media m CROSS JOIN ig_metrics x ON x.ig_id = m.ig_id AND x.day >= ?2 WHERE m.username = ?1 ORDER BY x.day';
+// Ready-made answers (client, 26 Dec 2026: "close the caching part"). The numbers change only when a read is saved, so each answer is built once and kept in
+// the private store under cache/. Every save raises that account's stamp in the same batch as its last rows; a kept answer counts only while its stamp and its
+// UTC day still match, so an old copy can never pass as current. One row read instead of hundreds or thousands. Test: scripts/qa/number-copies-test.mjs
+const STAMP_SQL = 'CREATE TABLE IF NOT EXISTS num_stamp (k TEXT PRIMARY KEY, n INTEGER NOT NULL)';
+const bump = (db, k) => db.prepare('INSERT INTO num_stamp (k, n) VALUES (?1, 1) ON CONFLICT(k) DO UPDATE SET n = n + 1').bind(k);
+async function kept(env, db, k, name, build) {
+  const file = `cache/${name}.json`, day = new Date().toISOString().slice(0, 10), send = (t) => new Response(t, { headers: jsonHeaders });
+  // the stamp is read BEFORE the build: a save that lands meanwhile makes this copy old, never the other way round
+  const n = (await db.prepare('SELECT n FROM num_stamp WHERE k = ?1').bind(k).first())?.n ?? 0, want = `${n}/${day}`;
+  if (env.REELS) { try { const o = await env.REELS.get(file); if (o && o.customMetadata && o.customMetadata.stamp === want) return send(await o.text()); } catch { /* build it */ } }
+  const text = JSON.stringify(await build());
+  if (env.REELS) { try { await env.REELS.put(file, text, { httpMetadata: { contentType: 'application/json' }, customMetadata: { stamp: want } }); } catch { /* the next request builds it again */ } }
+  return send(text);
+}
+const PERF_DAYS = [7, 30, 60, 90, 365];   // what our own pages and scripts ask for; any other span is built fresh
 async function perfApi(request, env, p, url) {
   let db;
   try { db = await perfDb(env); } catch { return jres({ error: 'db-unavailable' }, 503); }
@@ -266,6 +281,7 @@ async function perfApi(request, env, p, url) {
   if (request.method === 'GET' && p === '/api/perf') {
     const days = Math.max(7, Math.min(365, Math.round(+url.searchParams.get('days')) || 90));
     const who = nStr(url.searchParams.get('account'), 60);
+    const extra = url.searchParams.get('extra') === '1', build = async () => {
     const acc = who ? await db.prepare('SELECT day, username, followers, follows, media_count FROM ig_accounts WHERE username = ?2 ORDER BY day DESC LIMIT ?1').bind(days, who).all()
       : await db.prepare('SELECT day, username, followers, follows, media_count FROM ig_account ORDER BY day DESC LIMIT ?1').bind(days).all();
     const names = await db.prepare(NAMES_SQL).all();
@@ -279,7 +295,7 @@ async function perfApi(request, env, p, url) {
     if (who) { const sk = {}; for (const r of ((await db.prepare(SKIP_SQL).bind(who).all()).results || [])) { try { const v = JSON.parse(r.extra).reels_skip_rate; if (typeof v === 'number') sk[r.ig_id] = Math.round((v <= 1 ? v * 100 : v) * 10) / 10; } catch { /* cut short */ } }
       for (const m of media.results || []) m.skip_pct = sk[m.ig_id] ?? null; }
     const outp = { account: (acc.results || []).reverse(), accounts: (names.results || []).map((r) => r.username), media: media.results || [], updated: (last && last.d) || null, read_at: (rd && rd.at) || null };
-    if (who && url.searchParams.get('extra') === '1') { // for scripts/audit-numbers.mjs: per-run readings (and the older daily rows), latest audience, daily insights
+    if (who && extra) { // for scripts/audit-numbers.mjs: per-run readings (and the older daily rows), latest audience, daily insights
       const since = new Date(Date.now() - days * 864e5).toISOString();
       const runs = await db.prepare(RUNS_SQL).bind(who, since).all();
       const daily = await db.prepare(DAILY_SQL).bind(who, since.slice(0, 10)).all();
@@ -288,7 +304,8 @@ async function perfApi(request, env, p, url) {
       const ins = await db.prepare('SELECT day, metric, value FROM ig_insights_day WHERE username = ?1 AND day >= ?2 ORDER BY day').bind(who, since.slice(0, 10)).all();
       Object.assign(outp, { runs: runs.results || [], daily: daily.results || [], audience: { day: (aday && aday.d) || null, rows: aud.results || [] }, insights: ins.results || [] });
     }
-    return jres(outp);
+    return outp; };
+    return who && /^[\w.]{1,30}$/.test(who) && PERF_DAYS.includes(days) ? kept(env, db, 'ig:' + who, `perf-${who}-${days}${extra ? '-extra' : ''}`, build) : jres(await build());
   }
   if (request.method === 'POST' && p === '/api/perf/ingest') {
     if (request.headers.get('X-Requested-With') !== 'reel') return jres({ error: 'forbidden' }, 403); // simple cross-site requests cannot set this header
@@ -327,6 +344,7 @@ async function perfApi(request, env, p, url) {
         st.push(db.prepare('INSERT OR REPLACE INTO ig_insights_day (day, username, metric, value) VALUES (?1, ?2, ?3, ?4)').bind(r.day, uname, r.metric, nInt(r.value)));
     }
     if (uname && b.post_check !== true && list.length) st.push(db.prepare('INSERT INTO ig_reads (username, at, posts) VALUES (?1, ?2, ?3) ON CONFLICT(username) DO UPDATE SET at = excluded.at, posts = excluded.posts').bind(uname, at, list.length));
+    if (uname && st.length) st.push(bump(db, 'ig:' + uname));   // last, so half a save never marks the kept answers old
     for (let i = 0; i < st.length; i += 90) await db.batch(st.slice(i, i + 90));
     return jres({ ok: true, day, statements: st.length });
   }
@@ -1976,7 +1994,7 @@ async function ytVideos(request, env) {
   const db = env.DB; if (!db) return jres({ error: 'no-db' }, 501);
   try {
     await db.batch([db.prepare('CREATE TABLE IF NOT EXISTS yt_video (id TEXT PRIMARY KEY, ch TEXT NOT NULL, reel TEXT, title TEXT, published TEXT NOT NULL, views INTEGER, likes INTEGER, comments INTEGER, seconds REAL, status TEXT, fault TEXT, watch_s REAL, watch_pct REAL, read_at TEXT NOT NULL)'),
-      db.prepare('CREATE TABLE IF NOT EXISTS yt_channel (ch TEXT PRIMARY KEY, subscribers INTEGER, read_at TEXT NOT NULL)')]);
+      db.prepare('CREATE TABLE IF NOT EXISTS yt_channel (ch TEXT PRIMARY KEY, subscribers INTEGER, read_at TEXT NOT NULL)'), db.prepare(STAMP_SQL)]);
     if (request.method === 'POST') {
       if (request.headers.get('X-Requested-With') !== 'reel' || !(await isPrimary(request, env))) return jres({ error: 'forbidden' }, 403);
       let b = null; try { b = await request.json(); } catch { /* below */ }
@@ -1986,12 +2004,12 @@ async function ytVideos(request, env) {
         ON CONFLICT(id) DO UPDATE SET ch = ?2, reel = ?3, title = ?4, published = ?5, views = ?6, likes = ?7, comments = ?8, seconds = ?9, status = ?10, fault = ?11, watch_s = COALESCE(?12, watch_s), watch_pct = COALESCE(?13, watch_pct), read_at = ?14`);
       const sets = list.map((v) => put.bind(v.id, ch, REEL_NAME.test(v.reel || '') ? v.reel : null, nStr(v.title, 200), new Date(v.publishedAt).toISOString(), num(v.views), num(v.likes), num(v.comments), num(v.seconds), nStr(v.status, 20), nStr(v.fault, 200) || '', num(v.watchSeconds), num(v.watchPct), at));
       await db.batch([...sets, db.prepare('DELETE FROM yt_video WHERE ch = ?1 AND published >= ?2 AND read_at <> ?3').bind(ch, new Date(b.from).toISOString(), at),
-        db.prepare('INSERT INTO yt_channel (ch, subscribers, read_at) VALUES (?1, ?2, ?3) ON CONFLICT(ch) DO UPDATE SET subscribers = ?2, read_at = ?3').bind(ch, num(b.subscribers), at)]);
+        db.prepare('INSERT INTO yt_channel (ch, subscribers, read_at) VALUES (?1, ?2, ?3) ON CONFLICT(ch) DO UPDATE SET subscribers = ?2, read_at = ?3').bind(ch, num(b.subscribers), at), bump(db, 'yt')]);
       return jres({ ok: true, saved: list.length });
     }
-    const v = (await db.prepare('SELECT * FROM yt_video ORDER BY published DESC').all()).results || [], c = (await db.prepare('SELECT * FROM yt_channel').all()).results || [];
-    return jres({ readAt: c.map((r) => r.read_at).sort().pop() || null, channels: Object.fromEntries(c.map((r) => [r.ch, { subscribers: r.subscribers, readAt: r.read_at }])),
-      videos: v.map((r) => ({ id: r.id, ch: r.ch, reel: r.reel, title: r.title, publishedAt: r.published, url: 'https://youtube.com/shorts/' + r.id, views: r.views, likes: r.likes, comments: r.comments, seconds: r.seconds, status: r.status, fault: r.fault || '', watchSeconds: r.watch_s, watchPct: r.watch_pct, readAt: r.read_at })) });
+    return await kept(env, db, 'yt', 'yt-videos', async () => { const v = (await db.prepare('SELECT * FROM yt_video ORDER BY published DESC').all()).results || [], c = (await db.prepare('SELECT * FROM yt_channel').all()).results || [];
+    return { readAt: c.map((r) => r.read_at).sort().pop() || null, channels: Object.fromEntries(c.map((r) => [r.ch, { subscribers: r.subscribers, readAt: r.read_at }])),
+      videos: v.map((r) => ({ id: r.id, ch: r.ch, reel: r.reel, title: r.title, publishedAt: r.published, url: 'https://youtube.com/shorts/' + r.id, views: r.views, likes: r.likes, comments: r.comments, seconds: r.seconds, status: r.status, fault: r.fault || '', watchSeconds: r.watch_s, watchPct: r.watch_pct, readAt: r.read_at })) }; });
   } catch { return jres({ error: 'db-unavailable' }, 503); }
 }
 const REEL_NAME = /^showreel-[a-z0-9-]{1,60}$/;

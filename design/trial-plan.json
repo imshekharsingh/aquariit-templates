@@ -159,6 +159,15 @@
       "why": "Experiment 22: the paper look (client 24 Dec: one new-look trial a day). A phone with a recipe is turned sideways and its words swell until the last one hangs off the screen; text-size-adjust: 100% keeps them as they were. Judge at 48 h against the previous-style trial of the same day (design/new-look-test.md)",
       "at": "13:00",
       "since": "2026-12-26T02:40:00Z"
+    },
+    {
+      "day": "2027-01-06",
+      "reel": "showreel-118-pricetear",
+      "kind": "experiment",
+      "first_line": "Why does your price break onto two lines? 💶 The number stays on one line and the euro sign lands on the next.",
+      "why": "Experiment 23: the paper look (client 24 Dec: one new-look trial a day). A neighbouring card squeezes the line and the price tears between the number and the euro; with white-space: nowrap it stays in one piece and moves to the next line. Judge at 48 h against the previous-style trial of the same day (design/new-look-test.md)",
+      "at": "13:00",
+      "since": "2026-12-26T10:39:00Z"
     }
   ],
   "history": [
