@@ -318,6 +318,14 @@
       "kind": "experiment",
       "first_line": "Images flash white while loading? 📷 Each one starts as a blank box, flashes, then pops in, and on a dark page every flash hits your eyes.",
       "why": "Experiment 7: sound = voice + soft UI clicks, no music bed (Ref 49 RS-49-7), November look; topic from the web study's Thu 7 Jan slot; judge skip < 50 % and reach > 1,140 against 96-ticker and 97-toggle. Moved from Sun 27 to Tue 29 Dec (client 24 Dec plan)"
+    },
+    {
+     "day": "2026-12-31",
+     "at": "12:00",
+     "reel": "showreel-128-crookedx",
+     "kind": "experiment",
+     "first_line": "Menu icon turns into a crooked X? 🪴 You tap the three lines, and the X lands lopsided and off to the left, every time.",
+     "why": "New previous-style trial in the slot of the 46-tabwiggle repost (coordinator 26 Dec: a fault you can see moving, clear within 1.5 s with the words covered, like the ticker and the toggle); read against 96-ticker (1,200) and 97-toggle (1,286)"
     }
   ]
 }

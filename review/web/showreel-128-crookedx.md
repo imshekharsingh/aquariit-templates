@@ -35,6 +35,7 @@ SCRIPT: Why is the X on your menu button crooked? Each line turns first, then sl
 10. Facts: PASS: MDN transform (functions are combined from left to right); both cases measured in Chromium 27 Dec: 5.66 px left, then 0
 11. Post data: PASS: captions.json showreel-128-crookedx, channel web, postOn 2026-12-31 12:00, hidden true until the final passes; trial, no series number
 12. Review file: PASS: this file
+13. After the render: PASS: run 52066848370, -14.0 LUFS, true peak -3.0 dBTP, 53 of 53 words heard; promoted to v/showreel-128-crookedx.mp4
 14. Cuts: PASS: none, one card
 16. Continuity: PASS: the same button from 0 to the end
 17. Strobes: PASS: AUTO FLOW: strobes 0
