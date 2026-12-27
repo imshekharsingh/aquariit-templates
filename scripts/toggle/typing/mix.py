@@ -31,16 +31,13 @@ def start(x):
 def warp(x,r):
     q=np.cumsum(r);q=q[q<len(x)-1];return np.stack([np.interp(q,np.arange(len(x)),x[:,c])for c in(0,1)],1)
 
-# a real mouth-made drop for every dot, a real marimba bar under it, and thick gel as it swells
-dots=[start(flt(load(k),200,6000)) for k in('166317','166320','166325')];mar=start(flt(load('373580'),180,6000));mar/=abs(mar).max()
-g=even(flt(load('391982'),260,4600),.35,.6)
+# a real computer keyboard: one key for each dot as it comes up, never the same key twice
+k=flt(load('417549'),140,7000)
+A=[1.12,2.08,3.39,5.75,6.84,9.37]
 for c in(0,1):
-    for k in range(3):
-        t0=(-1.25+.55*k+3.6*c)%7.2;d=dots[(k+c)%3]/abs(dots[(k+c)%3]).max()
-        x=pitch(np.pad(d,((0,9000),(0,0))),[-3,0,4][k])[:int(.5*SR)];add('dot',x*db([-7,-7,-5][k])*np.array([[1.15,.85],[1,1],[.85,1.15]][k]),t0+.40)
-        x=pitch(mar,[-8,-5,-1][k])[:int(1.5*SR)].copy();u=np.arange(len(x))/SR;x*=np.exp(-u/.5)[:,None];add('marimba',x*db(-15),t0+.42)
-        x=pitch(g[int((.7*k+2.3*c)*SR):int((.7*k+2.3*c+2.6)*SR)],[-3,0,2][k])[:int(1.9*SR)].copy();u=np.arange(len(x))/SR;x*=(np.sin(np.pi*np.clip(u/1.9,0,1))**1.4*(.45+.55*(u<1.05)))[:,None];add('gel',x/rms(x)*db(-29),t0+.05)
-r=flt(load('207129')[8*SR:],150,900);X=int(.6*SR);r=reach(r,T+.7);b=r[:N].copy();u=np.linspace(0,1,X)[:,None];b[:X]=b[:X]*np.sqrt(u)+r[N:N+X]*np.sqrt(1-u);lay['room']=b/rms(b)*db(-54)
+    for i in range(3):
+        a=A[c*3+i];x=k[int((a-.04)*SR):int((a+.31)*SR)].copy();x=np.tanh(2.2*x/abs(x).max());x=x[max(0,int(np.argmax(abs(x).max(1)>.3*abs(x).max()))-int(.006*SR)):];u=np.arange(len(x))/SR;x*=(ss(0,.003,u)*(1-ss(.16,.27,u)))[:,None];x/=abs(x).max()
+        add('key',x*db([-6,-7,-5][i])*np.array([[1.15,.85],[1,1],[.85,1.15]][i]),(-1.25+.55*i+3.6*c+.40)%7.2)
 m=sum(lay.values());G=10**(float(open('gain').read())/20)
 e=maximum_filter1d(abs(m*G).max(1),int(.060*SR),mode='wrap');q=uniform_filter1d(np.minimum(1,.70/np.maximum(e,1e-9)),int(.060*SR),mode='wrap');m=np.clip(m*G*q[:,None],-.76,.76)
 assert np.isfinite(m).all();print('limiter',round(20*np.log10(q.min()),1),'seam',abs(m[0]-m[-1]).max());wavfile.write('mix.wav',SR,(m*32767).astype('int16'))
