@@ -1,4 +1,4 @@
-// Private: a switch draws a satin curtain across a bright morning. The curtain is pleats of cloth lit from behind by the sun and from the front by the room.
+// Private: a switch draws a satin curtain across a plain blue wall with one soft light. The curtain is pleats of cloth lit from behind by the sun and from the front by the room.
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -22,15 +22,8 @@ static F PH;/* one slow turn per loop: the sea shimmers, the hung cloth breathes
 static F NX;static F EY[H+1],EYP[H+1];
 static F pl[N+2];
 static V sun(F x,F y,F s){/* blurred daylight behind: s = size of the blur */F dx=x-610,dy=y-560;F r2=dx*dx+dy*dy;V k=mv(v(.62f,.82f,1.f),v(.16f,.42f,.90f),ss(1250,-100,y));F g=expf(-r2/(2*s*s));return ad(mu(k,1),mu(v(1.f,.93f,.74f),g));}
-static F GL[W*H];
-static void glints(void){/* sparkle on the water, far out of focus: soft round lights that come and go, the same every loop */
- memset(GL,0,sizeof GL);for(int i=0;i<430;i++){F d=.31f*powf(hs(i,1),1.5f),y=1352+d*610,sp=60+230*d;F g=hs(i,2)+hs(i,3)+hs(i,4)-1.5f;F x=610+g*sp*1.35f,r=2.2f+6*d;int k=1+(int)(hs(i,5)*2);F a=sinf(PH*k+hs(i,6)*6.2831853f);a=a<0?0:a*a;a*=(.20f+.45f*hs(i,7))*(1-ss(.10f,.31f,d));if(a<.004f)continue;
-  for(int v=fmaxf(0,y-r-2);v<fminf(H,y+r+3);v++)for(int u=fmaxf(0,x-r-2);u<fminf(W,x+r+3);u++){F q=sqrtf((u+.5f-x)*(u+.5f-x)+(v+.5f-y)*(v+.5f-y)*1.5f);GL[v*W+u]+=a*ss(r+1.5f,r-1.5f-.45f*r,q);}}}
-static V view(F x,F y){/* a real morning, out of focus: a soft sun in haze, a nearly still sea that melts into the sky */
- V k=mv(mv(v(1.f,.80f,.62f),v(.62f,.80f,.98f),ss(1400,820,y)),v(.075f,.29f,.82f),powf(ss(1150,-250,y),.95f));F dx=x-610,dy=y-560,r=sqrtf(dx*dx+dy*dy);
- k=ad(k,mu(v(1.f,.80f,.48f),.62f*expf(-r*r/(2*215.f*215.f))+.16f*expf(-r/400)));k=ad(k,mu(v(1.f,.95f,.80f),1.6f/(1+expf((r-122)/15.f))));
- F hz=1330,b=ss(hz-26,hz+30,y);if(b>0){F d=cl((y-hz)/590,0,1);V s=mv(v(.80f,.76f,.76f),v(.045f,.20f,.62f),powf(d,.50f));F w=100+190*d;F gl=expf(-dx*dx/(2*w*w));s=ad(s,mu(v(1.f,.80f,.50f),.50f*gl*(1-.62f*d)));int X=cl(x,0,W-1),Y=cl(y,0,H-1);s=ad(s,mu(v(1.f,.90f,.68f),GL[Y*W+X]));k=mv(k,s,b);}
- return k;}
+static V view(F x,F y){/* one plain wall in one colour, and one soft light on it */
+ F dx=x-640,dy=y-560,r2=dx*dx+dy*dy;V k=mv(v(.125f,.33f,.80f),v(.36f,.60f,.95f),expf(-r2/(2*760.f*760.f)));k=ad(k,mu(v(.62f,.52f,.36f),.62f*expf(-r2/(2*330.f*330.f))));return mu(k,1.f-.10f*ss(900,1920,y));}
 // cloth height at (x,y): pleats of a fixed length of cloth, so they stand deeper when pushed together; no two are the same width
 #define LP 285.f
 static F amp(F E){F s=E/N;return fminf(sqrtf(fmaxf(LP*LP-s*s,900))/4.4f,.225f*s);}
@@ -46,7 +39,7 @@ static V satin(F x,F y,F E,F*al){
  F dx=x-610,dy=y-560,g=expf(-(dx*dx+dy*dy)/(2*400.f*400.f));
  /* light through the cloth: thicker where the cloth turns away, and thicker is more orange, never greener */
  F p=.42f+.40f/fmaxf(k,.24f)+.16f*(1-hz);V tr=v(expf(-.10f*p),expf(-.70f*p),expf(-3.1f*p));
- F g2=expf(-(dx*dx+dy*dy)/(2*165.f*165.f));V bk=ad(ad(v(.92f,.74f,.34f),mu(v(1.f,.94f,.80f),.62f*g)),mu(v(1.f,.98f,1.6f),.95f*g2));V c=ml(bk,tr);
+ F g2=expf(-(dx*dx+dy*dy)/(2*165.f*165.f));V bk=ad(ad(v(.92f,.74f,.34f),mu(v(1.f,.92f,.90f),.55f*g)),mu(v(1.f,.90f,1.5f),.45f*g2));V c=ml(bk,tr);
  F tight=ss(170,70,E/N);c=mu(c,mx(.86f,.80f,tight)+mx(.12f,.24f,tight)*hz);
  F df=fmaxf(n.x*-.55f+n.y*-.30f+n.z*.78f,0);c=ad(c,mu(v(1.f,.58f,.055f),.34f*df*df));
  F h1=n.x+.40f,h2=n.x-.46f;F sp=expf(-h1*h1/.115f)*.27f+expf(-h2*h2/.050f)*.08f;c=ad(c,mu(v(1.f,.86f,.42f),sp*(1.05f-.30f*yy)*(1-.45f*tight)));
@@ -64,12 +57,12 @@ static V sw(F x,F y,V c,F K){/* the switch, drawn over the scene */
  {F kx=mx(-172,172,K);F dx=X-kx,r=sqrtf(dx*dx+Y*Y);F s=sqrtf((dx-6)*(dx-6)+(Y-30)*(Y-30))-92;if(g<0)c=mu(c,1-.55f*ss(34,-34,s));
   F R=98;if(r<R+1){F b=cl(1-(R-r)/40,0,1),t=b*b*.93f;F gx=dx/(r+1e-3f),gy=Y/(r+1e-3f);F nx=gx*t,ny=gy*t,nz=sqrtf(1-t*t);F li=.62f+.42f*(-.42f*nx-.62f*ny+.66f*nz);V k=mu(v(1.f,.985f,.96f),li*1.03f);F di=cl(1-r/58,0,1);k=mu(k,1-.05f*ss(0,.12f,di)*(1+Y/58*-.8f));F rr=ss(.6f,.98f,b);k=ad(k,mu(v(1,1,1),.28f*rr*fmaxf(-ny*.8f-nx*.4f,0)));k=ad(k,mu(v(.05f,.12f,.5f),.35f*rr*fmaxf(ny,0)));c=mv(c,k,ss(R+1,R-1,r));}}
  return c;}
-static void add(F t,int sp){PH=t*6.2831853f/T;glints();for(int y=0;y<H;y++)EY[y]=mx(345,1180,cloth(t,(y+.5f)/H));F K=knob(t);
+static void add(F t,int sp){PH=t*6.2831853f/T;for(int y=0;y<H;y++)EY[y]=mx(345,1180,cloth(t,(y+.5f)/H));F K=knob(t);
  #pragma omp parallel for schedule(dynamic,8)
  for(int y=0;y<H;y++)for(int x=0;x<W;x++){V s=v(0,0,0);for(int q=0;q<sp*sp;q++){F X=x+(q%sp+.5f)/sp,Y=y+(q/sp+.5f)/sp;F E=EY[y]+9*sinf(Y*.0048f+1)*ss(1200,900,EY[y])+5*sinf(Y*.011f)*ss(1200,900,EY[y]);
-  V c=view(X,Y);F d=X-E;/* the cloth throws a soft shade beside its edge */c=mu(c,1-.20f*expf(-fmaxf(d,0)/40));if(d<1){V k=satin(X,Y,E,0);F hm=ss(-30,-26,d);k=mu(k,1-.13f*hm);F ed=ss(-8,0,d);k=mu(k,1-.25f*ed);c=mv(c,k,ss(.7f,-.7f,d));}
+  V c=view(X,Y);F d=X-E;/* the cloth throws a soft shade beside its edge */c=mu(c,1-.20f*expf(-fmaxf(d,0)/40));if(d<1){V k=satin(X,Y,E,0);F hm=ss(-30,-26,d);k=mu(k,1-.13f*hm);F ed=ss(-16,-3,d);/* the hem is one thin layer: the light behind it comes through pale */k=mv(k,v(1.f,.86f,.42f),.80f*ed);c=mv(c,k,ss(.7f,-.7f,d));}
   c=sw(X,Y,c,K);s=ad(s,c);}F*p=B+(y*W+x)*3;F w=1.f/(sp*sp);p[0]+=s.x*w;p[1]+=s.y*w;p[2]+=s.z*w;}}
-static void render(F t,unsigned char*o,int fi,int bl){memset(B,0,sizeof B);F m=fabsf(knob(t+.02f)-knob(t-.02f))+fabsf(cloth(t+.02f,.5f)-cloth(t-.02f,.5f));int n=bl&&m>2e-4f?10:1;for(int b=0;b<n;b++)add(t+(n>1?((b+.5f)/n-.5f)*.85f/30:0),n>1?1:2);
+static void render(F t,unsigned char*o,int fi,int bl){memset(B,0,sizeof B);F m=fabsf(knob(t+.02f)-knob(t-.02f))+fabsf(cloth(t+.02f,.5f)-cloth(t-.02f,.5f));int n=bl&&m>2e-4f?10:1;for(int b=0;b<n;b++)add(t+(n>1?((b+.5f)/n-.5f)*.40f/30:0),n>1?1:2);
  #pragma omp parallel for
  for(int y=0;y<H;y++)for(int x=0;x<W;x++){F q=0;if(y>=1210&&y<1340)q=TX[(y-1210)*W+x]/255.f;for(int k=0;k<3;k++){F z=tm(B[(y*W+x)*3+k]/n);static const F ink[3]={.045f,.10f,.34f};z=mx(z,ink[k],q);z+=(hs(x+k*7+fi*13,y)-.5f)/140;o[(y*W+x)*3+k]=cl(z*255+.5f,0,255);}}}
 int main(int c,char**g){FILE*f=fopen("tx.raw","rb");TX=malloc(W*130);if(!f||fread(TX,1,W*130,f)<1)return 1;unsigned char*o=malloc(W*H*3);
