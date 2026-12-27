@@ -8,6 +8,10 @@ Format (at most 6 lines):
 
 
 
+## 27 Dec 2026 ~23:50 IST · claude/night-photos-render-fix · Night photo film: the render that failed twice
+- Cause: nit.py loaded ui_zoom.png, which is git-ignored and only existed on the builder's machine. The scene no longer needs it; checked in a clean checkout. A newer "since" in its queue entry starts the render again.
+- Before queuing a scene, render one small frame from a clean checkout (git worktree), not from the working folder.
+
 ## 27 Dec 2026 ~21:20 IST · claude/project-thread-rl0kbu · Reference 72 studied
 - 27 Dec 23:40 IST (Turns Out): the oil fire render was refused by GitHub because its queue entry asked for 20 parts; now 16, and the queue check says so before an entry reaches main.
 - A clip of a switch whose handle turns from solid white to clear glass while it is touched. One lesson for re.toggle's "Pairing", which is still not chosen. Notes RS-72 in design/references.md; nothing built.
