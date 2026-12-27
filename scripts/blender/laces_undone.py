@@ -1,10 +1,10 @@
 """Why laces come undone (Turns Out). Moves are timed in ctl(), the camera in CK, the voice in snd_laces_undone.py. 1 unit = 1 cm; the toe points to -y.
 The two halves of the lace are ropes of fixed length: each is pulled softly towards a pose (bow, loosened bow, wrap) and otherwise falls, swings and lies on the
 shoe by itself, so the ends whip because the shoe really moves. The whole film is worked out first (a few seconds), so every part of a split render agrees.
-    python laces_undone.py still 0,5.3,13.5 30 6      python laces_undone.py anim 0 636 16 0 8"""
+    python laces_undone.py still 0,5.3,13.5 30 6      python laces_undone.py anim 0 654 16 0 8"""
 from workbench import *
 from scipy.interpolate import CubicSpline
-FPS_=24; END=26.5; CUTS=[0,3.6,9.8,14.2,17.0,20.7,END]; e=lambda x,a,b: smooth(x,a,b)
+FPS_=24; END=27.25; CUTS=[0,3.6,9.8,14.2,17.0,21.45,END]; e=lambda x,a,b: smooth(x,a,b)
 SAGE=mat('sage',(.27,.40,.27),.78,sheen=.2); bpy.data.objects['table'].data.materials[0]=SAGE
 def cloth(name,dark,mid,lit,pitch,st=.55):
     "plain weave laid on in centimetres: each thread goes over one and under the next, dark in the gaps between them"
@@ -131,9 +131,9 @@ def ctl(t,n):
     if n==3:
         o.update(phi=80.)
         if 15.5<t<16.4: u=(t-15.5)/.9; o.update(loc=(0,0,1.6*math.sin(math.pi*u**.8)),rx=math.radians(-6*math.sin(2*math.pi*u)))
-    if n==4: o.update(stand=1-e(t,19.1,19.9),wrap=.05+.95*e(t,17.1,18.9),tie=1-e(t,19.0,19.35),grow=e(t,19.05,20.0))
+    if n==4: o.update(stand=1-e(t,19.9,20.7),wrap=.05+.95*e(t,17.1,19.2),tie=1-e(t,19.8,20.15),grow=e(t,19.85,20.8))      # round the loop, a still half second, then pulled tight
     if n==5:
-        for a,b in((21.0,21.95),(22.35,23.3),(24.5,25.45)):
+        for a,b in((21.75,22.7),(23.1,24.05),(25.25,26.2)):
             if a<t<b: u=(t-a)/(b-a); o.update(loc=(0,1.2*math.sin(2*math.pi*u),2.5*math.sin(math.pi*u**.8)),rx=math.radians(-9*math.sin(2*math.pi*u)))
     return o
 def target(o):
@@ -143,7 +143,7 @@ def target(o):
         for a in np.linspace(0,a1,50): P.append(np.array((.85*math.cos(a)-.15,-.95*math.sin(a)-.1,.75+.45*a/6.28)))
         T=np.array((-math.sin(a1),-math.cos(a1),.1)); q0=P[-1]
         for x in np.linspace(.2,24,100): b=q0+T*x; b[2]=max(q0[2]+.55*x-.10*x*x,float(ground((b+K)[None])[0])-K[2]+.05,-K[2]+.3); P.append(b)
-        T_=even(np.array(P))+K; B=T_*o['tie']+B*(1-o['tie'])
+        T_=even(np.array(P))+K; B=even(T_*o['tie']+B*(1-o['tie']))      # halfway between two laces is a shorter one: give it its length back, or it crumples
     return np.stack([fallen(-1),fallen(1)]) if o.get('lie',0)>0 else np.stack([A,B])
 mt=lambda o: (np.array(Euler((o['rx'],o['ry'],0)).to_matrix()),np.array(o['loc'],float))
 IDX=np.arange(NP)*SEG
@@ -177,8 +177,8 @@ CK={0:[(0,(6,-35,28),(.3,-.2,7.6),43.5,(0,4,9.),.4,-2),(3.6,(5,-35.6,27.6),(.3,0
  1:[(3.6,(-31,-35,35),(-.6,1.8,8.6),41,(-1,4,8.),.5,0),(9.8,(-28,-38,35.5),(-.6,1.8,8.6),42,(-1,4,8.),.5,0)],
  2:[(9.8,(-52,-22,38),(0,1.,11.5),41,(-2,2,12.),.6,0),(14.2,(-50,-26,38.5),(0,1.,11.5),42,(-2,2,12.),.6,0)],
  3:[(14.2,(3,-14,46),(.2,6.6,9.6),50,(0,6,10.),.4,0),(17.,(2,-14.4,45),(.2,6.6,9.6),51,(0,6,10.),.4,0)],
- 4:[(17.,(5,-22,27),(0,5.0,13.3),53,(0,6.5,11.),.35,0),(20.7,(3.,-23,28),(0,4.6,13.3),52,(0,6.5,11.),.35,0)],
- 5:[(20.7,(5,-35.6,29.),(.3,-.2,10.5),42,(0,4,9.),.4,-1),(END,(3.5,-36,29.),(.3,-.2,10.5),42.5,(0,4,9.),.4,0)]}
+ 4:[(17.,(5,-22,27),(0,5.0,13.3),53,(0,6.5,11.),.35,0),(21.45,(3.,-23,28),(0,4.6,13.3),52,(0,6.5,11.),.35,0)],
+ 5:[(21.45,(5,-35.6,29.),(.3,-.2,10.5),42,(0,4,9.),.4,-1),(END,(3.5,-36,29.),(.3,-.2,10.5),42.5,(0,4,9.),.4,0)]}
 KS={n:[spline([k[0] for k in Q],[np.ravel(k[i]) for k in Q]) for i in range(1,7)] for n,Q in CK.items()}
 def camera_(t,n): p,g,l,f,a,r=[k(t) for k in KS[n]]; m=np.array((0,.7*ctl(t,n)['loc'][1] if n==2 else 0,0)); view(p+m,g+m,float(l[0]),f,float(a[0]),float(r[0]))
 def shoe(t,n): o=ctl(t,n); SHOE.location=o['loc']; SHOE.rotation_euler=(o['rx'],o['ry'],0)

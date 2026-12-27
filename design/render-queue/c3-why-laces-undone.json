@@ -5,7 +5,7 @@
   "inputs": {
     "scene": "laces_undone",
     "name": "c3-why-laces-undone",
-    "frames": "636",
+    "frames": "654",
     "samples": "16",
     "parts": "16",
     "at_once": "8",
