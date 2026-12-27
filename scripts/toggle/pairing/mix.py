@@ -31,12 +31,11 @@ def start(x):
 def warp(x,r):
     q=np.cumsum(r);q=q[q<len(x)-1];return np.stack([np.interp(q,np.arange(len(x)),x[:,c])for c in(0,1)],1)
 
-# two things happen, so two sounds: one round drop when they touch, a smaller one when they let go
-dr=[start(flt(load(k),180,6000)) for k in('166317','166325')]
-def dot(k,s_,v_,d):
-    x=pitch(np.pad(dr[k]/abs(dr[k]).max(),((0,9000),(0,0))),s_)[:int(.6*SR)];u=np.arange(len(x))/SR;x=x*(1-ss(.35,.6,u))[:,None];add('drop',x*db(v_),d)
-dot(0,-7,-3,.83);dot(1,-3,-8,6.42)
-r=flt(load('207129')[8*SR:],150,900);X=int(.6*SR);r=reach(r,T+.7);b=r[:N].copy();u=np.linspace(0,1,X)[:,None];b[:X]=b[:X]*np.sqrt(u)+r[N:N+X]*np.sqrt(1-u);lay['room']=b/rms(b)*db(-54)
+# one real stone into deep water when they touch, the same sound smaller and higher when they let go
+p=start(flt(load('174788'),70,4200));p/=abs(p).max()
+def plop(s_,v_,d,L):
+    x=pitch(np.pad(p,((0,9000),(0,0))),s_)[:int(L*SR)].copy();u=np.arange(len(x))/SR;x*=(1-ss(L*.45,L,u))[:,None];add('water',x*db(v_),d)
+plop(2,-4,.83,.9);plop(9,-12,6.42,.5)
 m=sum(lay.values());G=10**(float(open('gain').read())/20)
 e=maximum_filter1d(abs(m*G).max(1),int(.060*SR),mode='wrap');q=uniform_filter1d(np.minimum(1,.70/np.maximum(e,1e-9)),int(.060*SR),mode='wrap');m=np.clip(m*G*q[:,None],-.76,.76)
 assert np.isfinite(m).all();print('limiter',round(20*np.log10(q.min()),1),'seam',abs(m[0]-m[-1]).max());wavfile.write('mix.wav',SR,(m*32767).astype('int16'))
