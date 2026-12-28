@@ -144,18 +144,23 @@ main { position: relative; }
 .card .act { margin-top: auto; padding-top: 12px; }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 18px; border-radius: 999px; font-weight: 600; font-size: 15px; background: var(--s3); color: var(--tx); }
 .btn.go { background: var(--tx); color: var(--bg); width: 100%; }
-/* Needs you (client 24 Dec 2026, design "Looks good" 12:25 IST): slim cards, one row, swiped; only the time is coloured. --need-w = the card's width */
-.need { --need-w: 306px; margin: 2px 0 22px; overflow: hidden; margin-inline: -20px; } .need.out { transition: height .3s cubic-bezier(.2,.8,.2,1), margin .3s cubic-bezier(.2,.8,.2,1), opacity .2s; opacity: 0; }
-/* For you = one line per kind of thing that waits for him; a failed upload and a limit warning are red cards above it (client 26 Dec 2026) */
-.need h2 { margin: 0 20px 10px; font: 650 19px/1.2 var(--disp); } .need-red { display: grid; gap: 10px; margin: 0 20px 14px; } .need-red .nc, .kind-l .nc { width: 100%; }
-.fy { background: var(--s1); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; margin: 0 20px; } .fy-r { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 60px; padding: 9px 14px; text-align: left; } .fy-r + .fy-r { border-top: 1px solid var(--line); } .fy-r > svg { width: 16px; height: 16px; color: var(--mut); flex: none; }
+/* one line for a kind of thing that waits: the later reels, comments, messages (client 26 Dec 2026) */
+.need-red { display: grid; gap: 10px; } .need-red .nc { width: 100%; }
+/* the page behind the bell (client 28 Dec 2026): what needs him first, then the notices; each group is one quiet list, a done row stays where it was */
+.inb { padding: 0 0 24px; } .inb .need-red { margin: 0 0 18px; } .inb h2 { margin: 26px 0 10px; font: 650 19px/1.2 var(--disp); display: flex; align-items: center; } .inb h2:first-child { margin-top: 6px; } .inb h2 button { margin-left: auto; min-height: 44px; margin-block: -12px; padding: 0 4px; color: var(--tx2); font: 500 14px/1 var(--ui); }
+.inb-l { background: var(--s1); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; } .inb-l > * + * { border-top: 1px solid var(--line) !important; } .inb-l .nc { width: 100%; height: auto; min-height: 82px; border: 0; border-radius: 0; background: none; padding: 9px 14px 9px 12px; } .inb-l .fy-r { min-height: 64px; }
+.inb-s { display: grid; gap: 10px; } .inb-s .sg { background: var(--s1); border: 1px solid var(--line); border-radius: 18px; } .inb-s .nc { width: 100%; height: auto; min-height: 64px; }
+.nc.did > img, .nc.did > .nc-ic, .nc.did .nc-x > b, .nc.did .pill { opacity: .5; } .nc.did .nc-x { grid-template-columns: minmax(0, 1fr); } .nc.did .nc-x > b { -webkit-line-clamp: 1; } .nc.did .nc-s { white-space: normal; line-height: 1.3; } .nc.did .btn { flex: none; height: 40px; padding: 0 14px; font-size: 14px; } .inb-0 { margin: 60px 0; text-align: center; color: var(--tx2); font-size: 15px; line-height: 1.5; }
+/* the one line the main page keeps, only when a post would be missed, an upload failed or a limit is near */
+.slim { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 46px; margin: 2px 0 14px; padding: 8px 12px 8px 14px; border-radius: 14px; background: #5c1710; border: 1px solid #a8321f; color: #fff; text-align: left; font-weight: 600; font-size: 15px; line-height: 1.3; } .slim span { flex: 1; min-width: 0; text-wrap: balance; } .slim small { flex: none; font-weight: 500; font-size: 13px; color: #ffb8a8; } .slim > svg { width: 16px; height: 16px; flex: none; } .slim > svg:first-child { width: 18px; height: 18px; }
+.fy-r { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 60px; padding: 9px 14px; text-align: left; } .fy-r + .fy-r { border-top: 1px solid var(--line); } .fy-r > svg { width: 16px; height: 16px; color: var(--mut); flex: none; }
 .fy-n { flex: none; min-width: 30px; height: 30px; padding: 0 8px; border-radius: 15px; display: grid; place-items: center; background: var(--s3); color: var(--tx2); font-weight: 650; font-size: 15px; } .fy-r.you .fy-n { background: var(--dot, #ff5a36); color: #fff; }
 .fy-x { flex: 1; min-width: 0; } .fy-x b { display: block; font-weight: 600; font-size: 16px; line-height: 1.3; } .fy-x small { display: block; color: var(--tx2); font-size: 13.5px; line-height: 1.35; } .fy-x small.now { color: #ff7a5e; } .fy-x b.q { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.kind-l { display: grid; gap: 10px; } .kind h3 { margin: 22px 0 8px; font: 650 17px/1.2 var(--disp); display: flex; align-items: center; } .kind h3:first-child { margin-top: 0; } .kind h3 button { margin-left: auto; min-height: 44px; margin-block: -12px; padding: 0 4px; color: var(--tx2); font: 500 14px/1 var(--ui); }
-.bell i { position: absolute; top: 1px; right: 1px; width: 11px; height: 11px; border-radius: 50%; background: #ff5a36; border: 2px solid var(--bg); }
+.kind h3 { margin: 22px 0 8px; font: 650 17px/1.2 var(--disp); display: flex; align-items: center; } .kind h3:first-child { margin-top: 0; } .kind h3 button { margin-left: auto; min-height: 44px; margin-block: -12px; padding: 0 4px; color: var(--tx2); font: 500 14px/1 var(--ui); }
+.bell i { position: absolute; top: 1px; right: 1px; width: 11px; height: 11px; border-radius: 50%; background: #ff5a36; border: 2px solid var(--bg); } .bell i.n { top: -5px; right: -5px; width: auto; min-width: 20px; height: 20px; padding: 0 4px; border-radius: 10px; color: #fff; font: 650 11px/16px var(--ui); text-align: center; }
 .sg { background: var(--s2); border-radius: 16px; padding: 14px; } .sg em { font-style: normal; font-size: 13px; color: var(--tx2); font-weight: 600; } .sg em.rec { color: var(--good); } .sg b { display: block; margin: 4px 0 6px; font-weight: 600; font-size: 17px; line-height: 1.3; } .sg p { margin: 0 0 10px; color: var(--tx2); font-size: 14.5px; line-height: 1.45; } .sg ol { margin: 6px 0 12px; padding-left: 20px; color: var(--tx2); font-size: 14.5px; line-height: 1.5; } .sg summary { min-height: 36px; line-height: 36px; font-size: 14.5px; cursor: pointer; margin-bottom: 4px; } .sg-b { display: flex; gap: 8px; } .sg-b .btn { padding: 0 14px; } .sg-b a { flex: 1; background: var(--tx); color: var(--bg); }
-.nc { flex: 0 0 min(var(--need-w), calc(100vw - 72px)); height: 92px; display: flex; align-items: center; gap: 12px; text-align: left; background: var(--s1); border: 1px solid var(--line); border-radius: 18px; padding: 12px 14px 12px 12px; scroll-snap-align: start; transition: opacity .25s; }
-.nc img, .nc-ic { width: 36px; height: 64px; border-radius: 8px; object-fit: cover; flex: none; background: var(--s3); } .nc-ic { display: flex; align-items: center; justify-content: center; gap: 2px; color: var(--tx2); } .nc-ic i { width: 2.5px; height: 10px; border-radius: 2px; background: var(--tx2); } .nc-ic i:nth-child(2) { height: 20px; } .nc-ic i:nth-child(3) { height: 28px; } .nc-ic i:nth-child(4) { height: 16px; } .nc-ic svg { width: 18px; height: 18px; }
+.nc { flex: 0 0 min(306px, calc(100vw - 72px)); height: 92px; display: flex; align-items: center; gap: 12px; text-align: left; background: var(--s1); border: 1px solid var(--line); border-radius: 18px; padding: 12px 14px 12px 12px; scroll-snap-align: start; transition: opacity .25s; }
+.nc img, .nc-ic { width: 36px; height: 64px; border-radius: 8px; object-fit: cover; flex: none; background: var(--s3); } .nc-ic { display: flex; align-items: center; justify-content: center; gap: 2px; color: var(--tx2); } .nc-ic i { width: 2.5px; height: 10px; border-radius: 2px; background: var(--tx2); } .nc-ic i:nth-child(2) { height: 20px; } .nc-ic i:nth-child(3) { height: 28px; } .nc-ic i:nth-child(4) { height: 16px; } .nc-ic svg { width: 18px; height: 18px; } .nc-ic b { font: 650 19px/1 var(--disp); }
 .nc-x { flex: 1; min-width: 0; display: grid; gap: 4px; justify-items: start; } .nc-x b { font-weight: 600; font-size: 15px; line-height: 1.28; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .nc-t { flex: none; text-align: right; max-width: 96px; } .nc-t small { display: block; color: var(--mut); font-size: 12px; } .nc-t strong { font: 650 18px/1.25 var(--disp); white-space: nowrap; } .nc-t em { display: block; font-style: normal; color: var(--tx2); font-size: 12px; }
 .nc.now small, .nc.now strong, .nc-t small.bad { color: #ff7a5e; } .nc.today strong { color: var(--c3); } .nc.saved { cursor: default; } .nc.saved .nc-t strong { font-size: 15px; } .nc.gone { opacity: 0; }
@@ -483,7 +488,8 @@ button.caption { text-align: left; width: 100%; font: inherit; font-size: 13.5px
 </head>
 <body>
 <header class="top">
-  <div class="mark" aria-hidden="true">S</div>
+  <button type="button" class="refresh" id="inb-back" aria-label="Back" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <div class="mark" id="mark" aria-hidden="true">S</div>
   <h1 id="title">Today</h1>
   <span class="date" id="date"></span>
   <button type="button" class="refresh bell" id="bell" aria-label="Notifications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10a6 6 0 0 1 12 0c0 5 2 6.5 2 6.5H4S6 15 6 10z"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg><i id="bell-dot" hidden></i></button>
@@ -493,7 +499,7 @@ button.caption { text-align: left; width: 100%; font: inherit; font-size: 13.5px
 </header>
 <main id="main"></main>
 <nav class="tabs" role="tablist">
-  <button type="button" class="tab" data-s="today" role="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 9.5v5l4-2.5z" fill="currentColor"/></svg>Today<i class="dot" id="dot" hidden></i></button>
+  <button type="button" class="tab" data-s="today" role="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 9.5v5l4-2.5z" fill="currentColor"/></svg>Today</button>
   <button type="button" class="tab" data-s="lab" role="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 3h5M10.5 3v6.2L5 18.5A1.7 1.7 0 0 0 6.5 21h11a1.7 1.7 0 0 0 1.5-2.5L13.5 9.2V3"/><path d="M7.5 15h9"/></svg>Lab<i class="dot" id="lab-dot" hidden></i></button>
   <button type="button" class="tab" data-s="calendar" role="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16.5" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg>Calendar</button>
   <button type="button" class="tab" data-s="library" role="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="11" rx="2"/><rect x="13.5" y="3" width="7.5" height="7" rx="2"/><rect x="3" y="17" width="7.5" height="4" rx="1.5"/><rect x="13.5" y="13" width="7.5" height="8" rx="2"/></svg>Library</button>
@@ -550,7 +556,7 @@ var perfAt = 0, PERF_GAP = 15 * 6e4;
 var LOADING = null, SHOWN = false;
 function load(quiet){ if (LOADING && (quiet || !LOADING.quiet) && performance.now() - LOADING.at < 8000) return LOADING.p;
   var me = LOADING = { quiet: !!quiet, at: performance.now(), p: null }, done = function(){ if (LOADING === me) LOADING = null; }; me.p = loadAll(quiet); me.p.then(done, done); return me.p; }
-function loadAll(quiet){ var withPerf = !quiet || Date.now() - perfAt >= PERF_GAP; if (withPerf) perfAt = Date.now(); if (SCREEN === 'library' ? !quiet : SCREEN === 'today') cmNews();
+function loadAll(quiet){ var withPerf = !quiet || Date.now() - perfAt >= PERF_GAP; if (withPerf) perfAt = Date.now(); if (SCREEN === 'library' ? !quiet : SCREEN === 'today' || SCREEN === 'inbox') cmNews();
   var cfgP = get('/studio/studio.json').then(function(j){ S.cfg = j || {}; setChannels(S.cfg.channels); if (S.cfg.defaultAt) DEFAULT_AT = S.cfg.defaultAt; }).catch(function(){}),
     profP = get('/channels/channels.json').then(function(j){ S.prof = j || {}; });
   var jobs = [
@@ -759,10 +765,16 @@ function cover(name, opts){ opts = opts || {}; var c = el('div', 'cover'); c.set
 function badge(c, icon, text){ c.classList.add('done'); var b = el('div', 'badge'); if (icon) b.appendChild(svg(I[icon], '2.4')); b.appendChild(el('span', null, text)); c.appendChild(b); return c; }
 
 // ---------- screens ----------
-var SCREEN = 'today', LIB = { on: 'both', ch: 'all', max: 60, sort: 'new', per: false, days: 0, type: 'all' }, WEEK = 0;
-var NAMES = { today: 'Today', lab: 'Lab', calendar: 'Calendar', library: 'Library', growth: 'Growth', archive: 'Archive', profiles: 'Channel details' };
-var TABS = ['today', 'lab', 'calendar', 'library', 'growth', 'archive', 'profiles'], ENTER = 'enter';
-function go(s){ if (s === SCREEN) { window.scrollTo({ top: 0, behavior: 'smooth' }); return; } var a = TABS.indexOf(SCREEN), b = TABS.indexOf(s); ENTER = 'enter ' + (b > a ? 'from-r' : 'from-l'); SCREEN = s; if (s === 'library' || s === 'today') cmNews(); if (s !== 'library') { CM.on = MS.on = false; MS.v = {}; } try { history.replaceState(null, '', '#' + s); } catch (e) {} window.scrollTo(0, 0); paint(); }
+var IN = null, SCREEN = 'today', LIB = { on: 'both', ch: 'all', max: 60, sort: 'new', per: false, days: 0, type: 'all' }, WEEK = 0;
+var NAMES = { today: 'Today', lab: 'Lab', calendar: 'Calendar', library: 'Library', growth: 'Growth', archive: 'Archive', profiles: 'Channel details', inbox: 'Notifications' };
+var TABS = ['today', 'lab', 'calendar', 'library', 'growth', 'archive', 'profiles', 'inbox'], ENTER = 'enter';
+function go(s, back){ if (s === SCREEN) { window.scrollTo({ top: 0, behavior: 'smooth' }); return; } var a = TABS.indexOf(SCREEN), b = TABS.indexOf(s), was = SCREEN, y = window.scrollY; ENTER = 'enter ' + (b > a ? 'from-r' : 'from-l'); SCREEN = s; if (/^(library|today|inbox)$/.test(s)) cmNews();
+  if (s === 'inbox') IN = { from: was, y: y, rows: {} }; else if (s !== 'library') { CM.on = MS.on = false; MS.v = {}; }
+  try { if (!back) history[s === 'inbox' ? 'pushState' : 'replaceState'](null, '', '#' + s); } catch (e) {} y = back && was === 'inbox' && IN && IN.from === s ? IN.y : null; if (was === 'inbox') IN = null; window.scrollTo(0, 0); paint(); if (y != null) { window.scrollTo(0, y); requestAnimationFrame(function(){ window.scrollTo(0, y); }); } }   // again after the calendar has jumped to today
+// the page behind the bell has its own address: the phone's back step, the arrow on top and a swipe all lead to where he was, at the same place
+function inboxBack(){ if (IN && IN.from) { try { history.back(); return; } catch (e) {} } go('today'); }
+window.addEventListener('popstate', function(){ var h = (location.hash || '').slice(1); if (SCREEN === 'inbox' && h !== 'inbox') { if (sheet.classList.contains('on')) { closeSheet(); try { history.pushState(null, '', '#inbox'); } catch (e) {} return; } if (!wantReel()) go(NAMES[h] ? h : 'today', true); } else if (h === 'inbox' && SCREEN !== 'inbox') { closeSheet(); go('inbox', true); } });
+document.getElementById('inb-back').addEventListener('click', inboxBack);
 // a redraw because data came in waits until the screen has finished sliding in; one because he tapped something never waits
 var IN_TILL = 0, calmT = 0; function calm(){ var w = IN_TILL - performance.now(); if (w <= 0) return draw(); clearTimeout(calmT); calmT = setTimeout(draw, w); }
 // pictures already loaded are put back as they are: made again, a phone shows an empty box first and fades them in once more
@@ -774,10 +786,10 @@ function picsIn(m){ Array.prototype.forEach.call(m.querySelectorAll('img'), func
 var drawQ = 0; function draw(){ if (drawQ) return; drawQ = requestAnimationFrame(function(){ drawQ = 0; paint(); }); }
 function paint(){ var ra = document.getElementById('ref-add'); if (ra) ra.hidden = SCREEN !== 'lab'; Array.prototype.forEach.call(document.querySelectorAll('body > .lab-dock'), function(d){ d.remove(); }); MATCH = null; var m = document.getElementById('main'), y = window.scrollY; picsOut(m); if (ENTER) IN_TILL = performance.now() + 900; m.textContent = ''; var box = el('div', 'screen' + (ENTER ? ' ' + ENTER : '')); ENTER = ''; m.appendChild(box);
   m.setAttribute('data-s', SCREEN); document.getElementById('title').textContent = NAMES[SCREEN]; bellDot();
-  document.getElementById('date').textContent = SCREEN === 'profiles' || SCREEN === 'library' ? '' : niceDay(today());
-  Array.prototype.forEach.call(document.querySelectorAll('.tab'), function(t){ t.setAttribute('aria-selected', String(t.getAttribute('data-s') === (SCREEN === 'profiles' || SCREEN === 'archive' ? 'growth' : SCREEN))); });
-  var n = S.caps && !needErr() ? soonCards().filter(function(c){ return !c.note && !isRead(c); }).length : 0, dot = document.getElementById('dot'); dot.hidden = !n; dot.textContent = n;
-  ({ today: drawToday, lab: drawLab, calendar: drawCalendar, library: drawLibrary, growth: drawGrowth, archive: drawArchive, profiles: drawProfiles })[SCREEN](box);
+  document.getElementById('inb-back').hidden = SCREEN !== 'inbox'; document.getElementById('mark').hidden = document.getElementById('bell').hidden = SCREEN === 'inbox';
+  document.getElementById('date').textContent = /^(profiles|library|inbox)$/.test(SCREEN) ? '' : niceDay(today());
+  Array.prototype.forEach.call(document.querySelectorAll('.tab'), function(t){ t.setAttribute('aria-selected', String(t.getAttribute('data-s') === (SCREEN === 'profiles' || SCREEN === 'archive' ? 'growth' : SCREEN === 'inbox' ? (IN && IN.from) || 'today' : SCREEN))); });
+  ({ today: drawToday, lab: drawLab, calendar: drawCalendar, library: drawLibrary, growth: drawGrowth, archive: drawArchive, profiles: drawProfiles, inbox: drawInbox })[SCREEN](box);
   var i = 0; Array.prototype.forEach.call(box.querySelectorAll('.lineup > *, .lane, .strip > *, .gcard, .lab-card, .cal-day, .wall > button, .tot > div, .archive-list > a, .usage'), function(e){ e.classList.add('rise'); e.style.setProperty('--i', Math.min(i++, 6)); });
   picsIn(box);
   if (y && !box.classList.contains('enter')) window.scrollTo(0, y); }
@@ -819,10 +831,6 @@ function shortsCell(L, x, ig){ var y = ytOf(L.ch), yt = y.st, add = setupOf('set
   if (ig.st === 'posted') return { st: 'todo', line: yt === 'on' ? 'Uploading next' : 'After one test upload' };
   if (ig.st === 'ready') return { st: 'ready', line: 'With Instagram' };
   return { st: 'wait', line: '' }; }
-function cellEl(label, c){ var w = el('div', 'cell t-' + ((ST[c.st] || ST.none)[1])); w.setAttribute('data-st', c.st); var h = el('small', null, label); w.appendChild(h);
-  w.appendChild(el('b', null, (ST[c.st] || [c.st])[0])); if (c.line) w.appendChild(el('span', null, c.line));
-  if (c.link) { var a = el('a', 'cell-link', 'Open'); a.href = c.link; a.target = '_blank'; a.rel = 'noopener'; a.addEventListener('click', function(e){ e.stopPropagation(); }); w.appendChild(a); }
-  return w; }
 // OLDER WEB REELS ON SHORTS (shorts.json "backlog", one each morning about 9:07; he approved the list on 24 Dec 2026, so nothing here asks him). The day of each
 // is worked out as the uploader does it (scripts/yt-backlog.mjs): the queue in order, one a day, without the ones already up or taken out
 function oldShorts(){ var b = S.old || {}, held = (S.auto && S.auto.held) || [], up = S.shorts || {}, out = [], t = today(), d = b.from && b.from > t ? b.from : t; if (!b.on) return out;
@@ -901,7 +909,6 @@ function openReels(){ var hd = el('div'), body = el('div', 'later kind'), l = ne
     k.forEach(function(c){ var b = el('button', 'later-r'), im = new Image(), m = el('span', 'nc-x'), w = dueTxt(c), t = el('span', 'nc-t' + (w.cls === 'now' ? ' hot' : '')), bad = S.failed[c.key]; b.type = 'button'; b.setAttribute('data-key', c.key); im.alt = ''; im.src = c.img; im.addEventListener('error', function(){ im.style.visibility = 'hidden'; }); b.appendChild(im);
       m.appendChild(c.pill); m.appendChild(el('b', null, c.title)); b.appendChild(m); t.appendChild(el('b', null, c.note || w.small)); t.appendChild(bad ? el('small', 'bad', 'Not saved') : el('small', null, c.note ? '' : w.big)); b.appendChild(t); b.addEventListener('click', function(){ if (!c.note) openReview(c.x); }); body.appendChild(b); }); });
   openSheet(hd, body, el('div')); }
-function openAsks(){ var hd = el('div'), body = el('div', 'kind-l'); hd.appendChild(el('h2', null, 'Questions')); needCards().filter(function(c){ return c.ask && !isRead(c) && !c.note; }).forEach(function(c){ body.appendChild(askEl(c)); }); openSheet(hd, body, el('div')); }
 // which kind went out: Web main, Web trial, Web repost, Web new look, or the channel's own name
 function outKind(o){ if (!o.trial) return chLabel(o); var k = o.key.slice(6); return chLabel(trialsOn(k.slice(0, 10)).filter(function(x){ return x.trialDay === k; })[0] || { ch: o.ch, kind: 'trial' }); }
 // what went out: after the asks, newest first; one that failed is urgent and leads the row, with no Done until it is fixed. S.ticked = marked done just now
@@ -936,7 +943,7 @@ function openOut(c){ var o = c.out, body = el('div', 'rv'), rows = el('div', 'oc
   if (o.bad) foot.appendChild(el('p', 'oc-end', 'This card stays until it\u2019s fixed.')); else if (!isUp(o.ig) || o.yt && !isUp(o.yt)) foot.appendChild(el('p', 'oc-end', 'You can mark it done once ' + (isUp(o.ig) ? 'the Short is up.' : 'it\u2019s up.'))); else { var b = el('button', 'btn go', done ? 'Undo' : 'Done'); b.type = 'button'; b.setAttribute('data-act', 'done'); b.addEventListener('click', function(){ closeSheet(); tick(o, !done); }); foot.appendChild(b); }
   openSheet(openHead(c), body, foot); }
 // Done: saved at once for every device; Undo shows for 5 s at the bottom, then the card leaves. Done and Undo are sent one after the other, never crossed
-function tick(o, on){ o = (S.out || []).filter(function(y){ return y.key === o.key; })[0] || o; var k = 'out:' + o.key, T = S.ticked, send = function(){ return sendJson('/api/out', { key: o.key, seen: on }); }, me = {}; delete S.failed[k]; o.seen = on; clearTimeout((T[o.key] || {}).t); if (on) T[o.key] = me; else delete T[o.key]; draw(); if (on) toast('Marked as done', false, 5000, function(){ tick(o, false); });
+function tick(o, on){ o = (S.out || []).filter(function(y){ return y.key === o.key; })[0] || o; if (!on && S.out && S.out.indexOf(o) < 0) S.out.push(o); var k = 'out:' + o.key, T = S.ticked, send = function(){ return sendJson('/api/out', { key: o.key, seen: on }); }, me = {}; delete S.failed[k]; o.seen = on; clearTimeout((T[o.key] || {}).t); if (on) T[o.key] = me; else delete T[o.key]; draw(); if (on) toast('Marked as done', false, 5000, function(){ tick(o, false); });
   var p = tick.last = (tick.last || Promise.resolve()).then(send); tick.last = p.catch(function(){});
   p.then(function(){ if (on && T[o.key] === me) me.t = setTimeout(function(){ leave(k, function(){ delete T[o.key]; }); }, 5000); },
     function(e){ if (on && T[o.key] !== me) return; o.seen = !on; delete T[o.key]; S.failed[k] = 1; draw(); toast('Not saved: ' + ((e && e.message) || 'no answer') + '. Try again.', true, 6000); }); }
@@ -945,30 +952,26 @@ function dueTxt(c){ if (c.ask && c.ask.kind === 'read') return { cls: '', small:
   if (ms <= 0) return { cls: 'now', small: d === today() ? 'Overdue' : 'Since ' + relDay(d).toLowerCase(), big: hm };
   if (ms <= 72e5) return { cls: 'now', small: m < 60 ? m + ' min left' : Math.floor(m / 60) + ' h' + (m % 60 ? ' ' + m % 60 + ' min' : '') + ' left', big: hm };
   return { cls: d === today() ? 'today' : '', small: relDay(d), big: hm }; }
-function needRow(box){ if (needErr()) { box.appendChild(el('p', 'need-err', 'Couldn\u2019t check what needs you' + (S.reviewAt ? ' since ' + istTime(new Date(Math.min(S.reviewAt, S.asksAt || S.reviewAt)).toISOString()) : '') + '. Nothing uploads without your approval.')); }
-  if (S.outErr) box.appendChild(el('p', 'need-err', 'Couldn\u2019t check what went out.'));
-  var reds = critCard().concat(outCards().filter(function(c){ return c.out.bad; })), wait = needErr() ? [] : needCards().filter(function(c){ return !c.note; }), reels = wait.filter(function(c){ return c.x; }), soon = reels.filter(function(c){ return !isLater(c); }), qs = wait.filter(function(c){ return c.ask && !isRead(c); }), news = {}, nn = 0, rows = [];
-  if (reels.length) { var f = reels[0], w = dueTxt(f), more = reels.length - soon.length, miss = reels.some(function(c){ return S.failed[c.key]; });
-    rows.push({ k: 'reels', n: (soon.length ? soon : reels).length, you: !!soon.length, t: 'Approve reel' + ((soon.length ? soon : reels).length === 1 ? '' : 's'), hot: miss || w.cls === 'now', s: miss ? 'Not saved, please try again' : w.cls === 'now' ? w.small + ', ' + w.big : (reels.length > 1 ? 'First ' : 'Goes out ') + dayLow(w.small) + ', ' + w.big + (soon.length && more ? ' \u00b7 ' + more + ' more later' : ''), due: f.due, go: openReels }); }
-  if (qs.length) { var q = qs[0], qw = dueTxt(q), one = qs.length === 1, qm = qs.some(function(c){ return S.failed[c.key]; }); rows.push({ k: 'asks', n: one ? '?' : qs.length, you: qs.some(function(c){ return !isLater(c); }), t: one ? q.title : 'Questions', q: one, hot: qm || qw.cls === 'now', s: qm ? 'Not saved, please try again' : (one ? '' : q.title + '. ') + (qw.small ? (one ? 'Needed by ' + qw.big + ', ' + dayLow(qw.small) : qw.small + ', ' + qw.big) : 'Any time'), due: q.due, go: one ? function(){ openAsk(q); } : openAsks }); }
-  rows.sort(function(a, b){ return a.due === b.due ? 0 : a.due - b.due; });
-  Object.keys(CM.news || {}).forEach(function(k){ var ch = k.split(':')[1]; news[ch] = (news[ch] || 0) + CM.news[k]; nn += CM.news[k]; });
-  if (nn) rows.push({ k: 'comments', n: nn, t: 'Comment' + (nn === 1 ? '' : 's') + ' to answer', s: ORDER.filter(function(k){ return news[k]; }).map(function(k){ return chName(k) + ' ' + news[k]; }).join(', '), go: function(){ LIB.ch = 'all'; LIB.on = 'both'; CM.on = true; go('library'); cmLoad('all', 'all').then(draw); } });
-  var mc = ORDER.filter(function(k){ return MS.news[k]; }), mn = mc.reduce(function(a, k){ return a + MS.news[k]; }, 0);
-  if (mn) rows.push({ k: 'messages', n: mn, t: 'New Instagram message' + (mn === 1 ? '' : 's'), s: mc.map(function(k){ return chName(k) + ' ' + MS.news[k]; }).join(', '), go: function(){ LIB.ch = 'all'; LIB.on = 'ig'; CM.on = false; MS.on = true; go('library'); } });
-  if (!reds.length && !rows.length) return; var sec = el('section', 'need'); sec.setAttribute('aria-label', 'For you');
-  if (reds.length) { var rd = el('div', 'need-red'); reds.forEach(function(c){ rd.appendChild(c.crit ? critEl(c) : outEl(c)); }); sec.appendChild(rd); }
-  if (rows.length) { sec.appendChild(el('h2', null, 'For you')); var li = el('div', 'fy'); rows.forEach(function(x){ var b = el('button', 'fy-r' + (x.you ? ' you' : '')), t = el('span', 'fy-x'); b.type = 'button'; b.setAttribute('data-kind', x.k); b.appendChild(el('span', 'fy-n', String(x.n))); t.appendChild(el('b', x.q ? 'q' : null, x.t)); if (x.s) t.appendChild(el('small', x.hot ? 'now' : null, x.s)); b.appendChild(t); b.appendChild(svg(I.right)); b.addEventListener('click', x.go); li.appendChild(b); }); sec.appendChild(li); }
-  box.appendChild(sec); }
+function needErrs(box){ if (needErr()) { box.appendChild(el('p', 'need-err', 'Couldn\u2019t check what needs you' + (S.reviewAt ? ' since ' + istTime(new Date(Math.min(S.reviewAt, S.asksAt || S.reviewAt)).toISOString()) : '') + '. Nothing uploads without your approval.')); }
+  if (S.outErr) box.appendChild(el('p', 'need-err', 'Couldn\u2019t check what went out.')); }
+// THE MAIN PAGE KEEPS ONE LINE (client 28 Dec 2026: "move for you section as well there on the top, not on the main page"), and only for what can't wait: a limit, a failed
+// upload, a reel whose time comes within 6 hours without his OK, a question due within 2 hours. The most urgent one is named; a tap opens the page behind the bell.
+// A channel on the queue is never late: its next approved piece simply goes next.
+function urgent(){ var l = critCard().map(function(c){ return c.title; }), now = Date.now(); outCards().forEach(function(c){ if (c.out.bad) l.push(outKind(c.out) + ': ' + outState(c.out).replace(/^On Instagram, not/, 'not').replace(/^Not/, 'not')); });
+  if (!needErr()) needCards().forEach(function(c){ if (c.note) return; var ms = c.due - now, w = dueTxt(c); if (c.x ? inQueue(c.x) || ms > 216e5 || ms < -864e5 : isRead(c) || w.cls !== 'now') return;
+    l.push(S.failed[c.key] ? (c.x ? chLabel(c.x) : 'Your answer') + ': not saved, please try again' : c.x ? chLabel(c.x) + (ms <= 0 ? ' missed ' + w.big + ' without your OK' : ' needs your OK by ' + w.big) : ms <= 0 ? 'A question waited for you until ' + w.big : 'A question needs you by ' + w.big); });
+  return l; }
+function slimLine(box){ needErrs(box); var l = urgent(); if (!l.length) return; var b = el('button', 'slim'); b.type = 'button'; b.appendChild(svg('<path d="M12 4.5v9.5"/><path d="M12 19.2v.1"/>', '2.8')); b.appendChild(el('span', null, l[0])); if (l.length > 1) b.appendChild(el('small', null, '+' + (l.length - 1) + ' more')); b.appendChild(svg(I.right)); b.addEventListener('click', function(){ go('inbox'); }); box.appendChild(b); }
 // one question or thing to read, as a card in a list
 function askEl(c){ var b = el('button', 'nc'), w = dueTxt(c), t = el('span', 'nc-t'), mid = el('span', 'nc-x'), ic; b.type = 'button'; b.setAttribute('data-key', c.key);
-  if (c.img) { ic = new Image(); ic.alt = ''; ic.src = c.img; ic.addEventListener('error', function(){ ic.style.visibility = 'hidden'; }); } else { ic = el('span', 'nc-ic'); if ((c.ask.options || []).some(function(o){ return o.audio; })) for (var k = 0; k < 5; k++) ic.appendChild(el('i')); else ic.appendChild(svg(c.ask.kind === 'done' ? I.check : I.right)); }
+  if (c.img) { ic = new Image(); ic.alt = ''; ic.src = c.img; ic.addEventListener('error', function(){ ic.style.visibility = 'hidden'; }); } else { ic = el('span', 'nc-ic'); if ((c.ask.options || []).some(function(o){ return o.audio; })) for (var k = 0; k < 5; k++) ic.appendChild(el('i')); else if (c.ask.kind === 'done') ic.appendChild(svg(I.check)); else ic.appendChild(el('b', null, c.ask.kind === 'read' ? 'i' : '?')); }
   b.appendChild(ic); mid.appendChild(c.pill); mid.appendChild(el('b', null, c.title)); b.appendChild(mid); if (w.cls) b.classList.add(w.cls);
   if (isRead(c)) t.appendChild(el('em', null, S.failed[c.key] ? 'Not saved' : 'To read')); else { t.appendChild(el('strong', null, w.big)); t.appendChild(S.failed[c.key] ? el('small', 'bad', 'Not saved') : el('small', null, w.small)); }
   b.appendChild(t); b.addEventListener('click', function(){ openAsk(c); }); return b; }
-// NOTIFICATIONS, the bell on every tab (client 26 Dec 2026: "notifications can be for anything that's not needing immediate attention, and we clean up as we
-// go"): suggestions, things to read, what went out. A small dot when something is new since it was last opened, never a number. An upload leaves after 2 days,
-// a suggestion on Done or Skip. Nothing urgent may ever be put here: a failed upload and a limit stay red on Today.
+// NOTIFICATIONS, the page behind the bell on every tab (client 28 Dec 2026: "give notification bell a page of its own ... because as soon as I do something or acknowledge
+// something on that, it goes away"): red cards, For you (what needs him, soonest first), suggestions, things to read, what went out, what was sent back. One item sits in one
+// place only. What he deals with stays in its row, marked done with a way back, until he leaves the page. The bell's number = reels due by tomorrow and questions;
+// a small dot without a number = something new to look at. An upload leaves after 2 days, a suggestion on Done or Skip.
 function sugLive(){ var st = S.sugSt; return !st ? [] : shareReady().concat(S.sug || []).filter(function(x){ return x && x.id && x.title && !st[x.id]; }).sort(function(a, b){ return (b.kind === 'recommended') - (a.kind === 'recommended'); }).slice(0, 3); }
 // READY TO SHARE (client 26 Dec 2026 13:30 IST: "when it's ready to be shared, you just give me the link and I share it from there"): a new-idea trial with a full
 // day behind it, at least a usual main reel's views after a day, in no running test and not shared yet (Instagram's own answer, m.shared). Never a repost: its
@@ -985,40 +988,69 @@ function postTitle(p){ return p.name ? titleOf(p.name) : p.title || firstLine(p.
 function bellCards(){ return { sug: sugLive(), read: needErr() ? [] : needCards().filter(function(c){ return isRead(c) && !c.note; }), out: outCards().filter(function(c){ return !c.out.bad && !S.ticked[c.out.key]; }), sent: S.caps ? sentBack() : [] }; }
 function bellKeys(){ var c = bellCards(); return c.sug.map(function(x){ return 'sug:' + x.id; }).concat(c.read.map(function(x){ return x.key; }), c.out.map(function(x){ return x.key; })); }
 function bellSeen(){ try { return JSON.parse(localStorage.getItem('bell-seen') || '[]'); } catch (e) { return []; } }
-function bellDot(){ var d = document.getElementById('bell-dot'); if (!d) return; var seen = bellSeen(), n = S.caps ? bellKeys().filter(function(k){ return seen.indexOf(k) < 0; }).length : 0; d.hidden = !n; document.getElementById('bell').setAttribute('aria-label', n ? 'Notifications, something new' : 'Notifications'); }
+function bellDot(){ var d = document.getElementById('bell-dot'); if (!d) return; var seen = bellSeen(), n = S.caps && !needErr() ? soonCards().filter(function(c){ return !c.note && !isRead(c); }).length : 0, fresh = S.caps ? bellKeys().some(function(k){ return seen.indexOf(k) < 0; }) : false;
+  d.hidden = !n && !fresh; d.className = n ? 'n' : ''; d.textContent = n || ''; document.getElementById('bell').setAttribute('aria-label', 'Notifications' + (n ? ', ' + n + (n === 1 ? ' needs you' : ' need you') : fresh ? ', something new' : '')); }
 function sugEl(x){ var w = el('div', 'sg'), b = el('div', 'sg-b'), a = el('a', 'btn', 'Open on ' + (x.platform === 'youtube' ? 'YouTube' : 'Instagram')); w.setAttribute('data-sug', x.id); w.appendChild(el('em', x.kind === 'recommended' ? 'rec' : null, (x.kind === 'recommended' ? 'Recommended' : 'Good to do') + (x.channel ? ' \u00b7 ' + chName(x.channel) : ''))); w.appendChild(el('b', null, x.title)); if (x.why) w.appendChild(el('p', null, x.why));
   if ((x.steps || []).length) { var d = el('details'), ol = el('ol'); d.appendChild(el('summary', null, 'How to do it')); x.steps.forEach(function(t){ ol.appendChild(el('li', null, t)); }); d.appendChild(ol); w.appendChild(d); }
   if (/^https:\/\//.test(x.link || '')) { a.href = x.link; a.target = '_blank'; a.rel = 'noopener'; b.appendChild(a); }
   [['done', 'Done'], ['skip', 'Skip']].forEach(function(o){ var q = el('button', 'btn', o[1]); q.type = 'button'; q.setAttribute('data-as', o[0]); q.addEventListener('click', function(){ if (o[0] === 'done' && /^share-\d+$/.test(x.id)) sugCheck(x, q); else sugSet(x, o[0]); }); b.appendChild(q); }); w.appendChild(b); return w; }
 // Done on a shared trial is checked on Instagram first; anything the app can't look up says so (client 26 Dec 2026: check what he marks done)
-function sugCheck(x, b){ b.disabled = true; b.textContent = 'Checking\u2026'; sendJson('/api/suggest', { id: x.id, as: 'done' }).then(function(){ S.sugSt[x.id] = 'done'; allPosts().forEach(function(p){ if ('share-' + p.m.ig_id === x.id) p.m.shared = 1; }); openBell(); bellDot(); draw(); toast('Checked: it\u2019s shared with everyone'); }, function(e){ b.disabled = false; b.textContent = 'Done'; toast((e && e.message) || 'Not checked. Try again.', true, 7000); }); }
-function sugSet(x, as){ var was = S.sugSt[x.id]; if (as) S.sugSt[x.id] = as; else delete S.sugSt[x.id]; openBell(); bellDot();
-  sendJson('/api/suggest', { id: x.id, as: as || null }).then(function(){ if (as) toast(as === 'done' ? 'Marked as done, not checked yet' : 'Skipped', false, 5000, function(){ sugSet(x, null); }); }, function(e){ if (was) S.sugSt[x.id] = was; else delete S.sugSt[x.id]; openBell(); bellDot(); toast('Not saved: ' + ((e && e.message) || 'no answer') + '. Try again.', true, 6000); }); }
+function sugCheck(x, b){ b.disabled = true; b.textContent = 'Checking\u2026'; sendJson('/api/suggest', { id: x.id, as: 'done' }).then(function(){ S.sugSt[x.id] = 'done'; allPosts().forEach(function(p){ if ('share-' + p.m.ig_id === x.id) p.m.shared = 1; }); draw(); toast('Checked: it\u2019s shared with everyone'); }, function(e){ b.disabled = false; b.textContent = 'Done'; toast((e && e.message) || 'Not checked. Try again.', true, 7000); }); }
+function sugSet(x, as){ var was = S.sugSt[x.id]; if (as) S.sugSt[x.id] = as; else delete S.sugSt[x.id]; draw();
+  sendJson('/api/suggest', { id: x.id, as: as || null }).then(function(){ if (as) toast(as === 'done' ? 'Marked as done, not checked yet' : 'Skipped', false, 5000, function(){ sugSet(x, null); }); }, function(e){ if (was) S.sugSt[x.id] = was; else delete S.sugSt[x.id]; draw(); toast('Not saved: ' + ((e && e.message) || 'no answer') + '. Try again.', true, 6000); }); }
 function outUp(o){ return !o.bad && isUp(o.ig) && (!o.yt || isUp(o.yt)); }
-function clearOut(){ var l = outCards().filter(function(c){ return outUp(c.out); }), bad = 0; l.forEach(function(c){ c.out.seen = true; }); openBell(); bellDot();
-  l.reduce(function(p, c){ return p.then(function(){ return sendJson('/api/out', { key: c.out.key, seen: true }).catch(function(){ bad++; c.out.seen = false; }); }); }, Promise.resolve()).then(function(){ if (bad) { openBell(); bellDot(); toast(bad + ' could not be cleared. Try again.', true, 6000); } else toast('Cleared'); }); }
-function openBell(){ var hd = el('div'), body = el('div', 'kind'), c = bellCards(), any = c.sug.length + c.read.length + c.out.length + c.sent.length, sec = function(t, l, f, btn){ if (!l.length) return; var h = el('h3', null, t), g = el('div', 'kind-l'); if (btn) h.appendChild(btn); body.appendChild(h); l.forEach(function(x){ g.appendChild(f(x)); }); body.appendChild(g); }, cl = null;
-  hd.appendChild(el('h2', null, 'Notifications')); if (any) hd.appendChild(el('p', 'sh-meta', 'Nothing here is urgent'));
-  sec('Suggestions', c.sug, sugEl); sec('To read', c.read, askEl); if (c.out.some(function(x){ return outUp(x.out); })) { cl = el('button', null, 'Clear all'); cl.type = 'button'; cl.addEventListener('click', clearOut); } sec('Sent back', c.sent, sentEl); sec('Went out', c.out, outEl, cl);
-  if (!any) body.appendChild(el('p', 'oc-end', S.outErr || needErr() || !S.sugSt ? 'Couldn\u2019t check everything right now.' : 'Nothing new. What goes out and what could help shows here.'));
-  var keys = bellKeys(); try { localStorage.setItem('bell-seen', JSON.stringify(keys)); } catch (e) {} bellDot(); openSheet(hd, body, el('div')); }
-document.getElementById('bell').addEventListener('click', openBell);
+function clearOut(){ var l = outCards().filter(function(c){ return outUp(c.out); }), bad = 0; l.forEach(function(c){ c.out.seen = true; }); draw();
+  l.reduce(function(p, c){ return p.then(function(){ return sendJson('/api/out', { key: c.out.key, seen: true }).catch(function(){ bad++; c.out.seen = false; }); }); }, Promise.resolve()).then(function(){ if (bad) { draw(); toast(bad + ' could not be cleared. Try again.', true, 6000); } else toast('All marked as done'); }); }
+// one reel that waits for him, as a row: a tap opens its own page, where he approves
+function reelEl(c){ var b = el('button', 'nc'), im = new Image(), m = el('span', 'nc-x'), w = dueTxt(c), t = el('span', 'nc-t'); b.type = 'button'; b.setAttribute('data-key', c.key); im.alt = ''; im.src = c.img; im.addEventListener('error', function(){ im.style.visibility = 'hidden'; }); b.appendChild(im); if (w.cls) b.classList.add(w.cls);
+  m.appendChild(c.pill); m.appendChild(el('b', null, c.title)); b.appendChild(m); var lg = w.big.length > 9; t.appendChild(el('strong', null, lg ? w.small : w.big)); t.appendChild(S.failed[c.key] ? el('small', 'bad', 'Not saved') : el('small', null, lg ? w.big : w.small)); b.appendChild(t); b.addEventListener('click', function(){ openReview(c.x); }); return b; }
+function itemOf(key){ for (var k = -1; k < AHEAD; k++) { var x = dayItems(addDays(today(), k)).filter(function(y){ return y.name && rkey(y) === key; })[0]; if (x) return x; } return null; }
+// what became of a row that was on the page and no longer waits: [word, button, what it does], or null when it left for another reason (then the row goes too)
+S.did = {};
+function fate(c){ c = S.pend[c.key] || c; if (c.x) { var x = itemOf(c.key), ed = function(){ openReview(x); }; return !x ? null : x.st === 'ready' ? ['Approved for ' + dayLow(relDay(x.day)) + ', ' + clock(x.at), 'Change', ed] : x.st === 'posted' ? ['Posted'] : x.st === 'rework' ? ['Sent back', 'Change', ed] : null; }
+  if (c.ask) return S.pend[c.key] ? [c.note, c.undo ? 'Undo' : null, c.undo] : S.did[c.key] ? [S.did[c.key]] : null;
+  if (c.out) { var o = (S.out || []).filter(function(y){ return y.key === c.out.key; })[0] || c.out; return o.seen || c.out.seen || S.ticked[o.key] ? ['Done', 'Undo', function(){ c.out.seen = false; tick(o, false); }] : null; }
+  var as = (S.sugSt || {})[c.id]; return !as ? null : as === 'done' && /^share-/.test(c.id) ? ['Shared with everyone'] : [as === 'done' ? 'Done' : 'Skipped', 'Undo', function(){ sugSet(c, null); }]; }
+function didEl(c, f){ var off = /^(Skipped|Sent back)/.test(f[0]), w = el('div', 'nc did'), ic, m = el('span', 'nc-x'), s = el('span', 'nc-s', f[0]); w.setAttribute('data-did', c.key || c.id); if (c.img) { ic = new Image(); ic.alt = ''; ic.src = c.img; ic.addEventListener('error', function(){ ic.style.visibility = 'hidden'; }); } else { ic = el('span', 'nc-ic'); ic.appendChild(off ? el('b', null, '\u2013') : svg(I.check)); } w.appendChild(ic);
+  if (c.pill) m.appendChild(c.pill); m.appendChild(el('b', null, c.title)); if (!off) s.insertBefore(svg(I.check, '2.6'), s.firstChild); m.appendChild(s); w.appendChild(m); if (f[1]) { var b = el('button', 'btn', f[1]); b.type = 'button'; b.addEventListener('click', f[2]); w.appendChild(b); } return w; }
+// the rows of one group in the order they had when he came in; a new one joins at the end, so nothing moves under his finger
+function stay(k, live, id){ var by = {}, was = IN.rows[k] || [], had = {}, out = []; live.forEach(function(c){ by[c[id]] = c; }); was.forEach(function(c){ var n = by[c[id]]; had[c[id]] = 1; if (n) return out.push([n]); var f = fate(c); if (f) out.push([c, f]); }); live.forEach(function(c){ if (!had[c[id]]) out.push([c]); }); IN.rows[k] = out.map(function(r){ return r[0]; }); return out; }
+function drawInbox(box){ if (!dataIn(box)) return; if (!IN) IN = { rows: {} }; var w = el('div', 'inb'), c = bellCards(), up = function(x){ return !(x.out.seen || S.ticked[x.out.key]); }; box.appendChild(w); needErrs(w);
+  var put = function(t, els, cls, btn){ if (!els.length) return; var h = el('h2', null, t), g = el('div', cls || 'inb-l'); if (btn) h.appendChild(btn); els.forEach(function(e){ g.appendChild(e); }); w.appendChild(h); w.appendChild(g); };
+  var reds = critCard().concat(outCards().filter(function(x){ return x.out.bad; })); if (reds.length) { var rd = el('div', 'need-red'); reds.forEach(function(x){ rd.appendChild(x.crit ? critEl(x) : outEl(x)); }); w.appendChild(rd); }
+  // For you: reels due by tomorrow and every question, soonest first; the later reels, comments and messages are one line each
+  var wait = needErr() ? [] : needCards().filter(function(x){ return !x.note; }), later = wait.filter(isLater), you = stay('you', wait.filter(function(x){ return !isRead(x) && !isLater(x); }), 'key'), els = you.map(function(r){ return r[1] ? didEl(r[0], r[1]) : r[0].x ? reelEl(r[0]) : askEl(r[0]); });
+  var line = function(k, n, t, s, f){ var b = el('button', 'fy-r'), x = el('span', 'fy-x'); b.type = 'button'; b.setAttribute('data-kind', k); b.appendChild(el('span', 'fy-n', String(n))); x.appendChild(el('b', null, t)); if (s) x.appendChild(el('small', null, s)); b.appendChild(x); b.appendChild(svg(I.right)); b.addEventListener('click', f); els.push(b); }, news = {}, nn = 0;
+  if (later.length) { var lw = dueTxt(later[0]); line('later', later.length, (you.length ? 'More reels' : 'Reels') + ' to approve', 'First one for ' + dayLow(lw.small) + ', ' + lw.big, openReels); }
+  Object.keys(CM.news || {}).forEach(function(k){ var ch = k.split(':')[1]; news[ch] = (news[ch] || 0) + CM.news[k]; nn += CM.news[k]; });
+  if (nn) line('comments', nn, 'Comment' + (nn === 1 ? '' : 's') + ' to answer', ORDER.filter(function(k){ return news[k]; }).map(function(k){ return chName(k) + ' ' + news[k]; }).join(', '), function(){ LIB.ch = 'all'; LIB.on = 'both'; go('library'); CM.on = true; MS.on = false; draw(); cmLoad('all', 'all').then(draw); });
+  var mc = ORDER.filter(function(k){ return MS.news[k]; }), mn = mc.reduce(function(a, k){ return a + MS.news[k]; }, 0);
+  if (mn) line('messages', mn, 'New Instagram message' + (mn === 1 ? '' : 's'), mc.map(function(k){ return chName(k) + ' ' + MS.news[k]; }).join(', '), function(){ LIB.ch = 'all'; LIB.on = 'ig'; go('library'); CM.on = false; MS.on = true; draw(); });
+  put('For you', els);
+  put('Suggestions', stay('sug', c.sug, 'id').map(function(r){ return r[1] ? didEl(r[0], r[1]) : sugEl(r[0]); }), 'inb-s');
+  put('To read', stay('read', c.read, 'key').map(function(r){ return r[1] ? didEl(r[0], r[1]) : askEl(r[0]); }));
+  var cl = null; if (c.out.some(function(x){ return outUp(x.out) && up(x); })) { cl = el('button', null, 'Mark all done'); cl.type = 'button'; cl.setAttribute('data-act', 'all-done'); cl.addEventListener('click', clearOut); }
+  put('Went out', stay('out', c.out, 'key').map(function(r){ return r[1] ? didEl(r[0], r[1]) : outEl(r[0]); }), null, cl);
+  put('Sent back', c.sent.filter(function(x){ return !you.some(function(r){ return r[0].key === rkey(x); }); }).map(sentEl));
+  if (!w.querySelector('.inb-l, .inb-s, .need-red')) w.appendChild(el('p', 'inb-0', S.outErr || needErr() || !S.sugSt ? 'Couldn\u2019t check everything right now.' : 'Nothing needs you. What goes out and what could help shows here.'));
+  try { localStorage.setItem('bell-seen', JSON.stringify(bellKeys())); } catch (e) {} }
+document.getElementById('bell').addEventListener('click', function(){ go('inbox'); });
 // his decision shows at once on the card, then the card leaves; a save that fails brings the card back and says so. body = the request, now = the state to show meanwhile
 function settle(card, send, words, now, back){ var k = card.key; delete S.failed[k]; if (card.wait) S.pend[k] = card; card.note = 'Saving\u2026'; now(); if (card.after) card.after(null); else closeSheet(); draw();
   return send().then(function(){ card.note = words[0]; card.sub = words[1]; draw(); if (!card.after || !card.after(true)) toast(words.join(' ')); setTimeout(function(){ leave(k); }, 1300); return true; },
     function(e){ delete S.pend[k]; card.note = card.sub = null; S.failed[k] = 1; back(); if (card.after) card.after(false); draw(); toast('Not saved: ' + ((e && e.message) || 'no answer') + '. Nothing changed, try again.', true, 6000); return false; }); }
-function leave(k, after){ var b = document.querySelector('.nc[data-key="' + k + '"]'), end = function(){ delete S.pend[k]; if (after) after(); draw(); }; if (!b) return end();
+function leave(k, after){ var b = document.querySelector('.nc[data-key="' + k + '"]'), end = function(){ delete S.pend[k]; if (after) after(); draw(); }; if (!b || SCREEN === 'inbox') return end();
   b.classList.add('gone'); setTimeout(end, 250); }
 function sendJson(u, body){ return fetch(u, { method: 'POST', credentials: 'same-origin', keepalive: true, headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'reel' }, body: JSON.stringify(body) }).then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ if (!r.ok) throw new Error(j.why || 'HTTP ' + r.status); return j; }); }); }
 // Done and Mark as read end an ask with one tap, so they wait 5 s for an Undo before they are sent (at once if he leaves the app)
-function hold(c, send){ var k = c.key, over = false, end = function(){ over = true; clearTimeout(t); document.removeEventListener('visibilitychange', go); }, go = function(){ if (over) return; end(); toast('Sent'); send().then(function(){ leave(k); }, function(e){ delete S.pend[k]; c.note = null; S.failed[k] = 1; draw(); toast('Not saved: ' + ((e && e.message) || 'no answer') + '. Try again.', true, 6000); }); }, t = setTimeout(go, 5000);
-  delete S.failed[k]; c.note = c.ask.kind === 'read' ? 'Read' : 'Done'; S.pend[k] = c; document.addEventListener('visibilitychange', go); closeSheet(); draw(); toast(c.ask.kind === 'read' ? 'Marked as read' : 'Marked as done', false, 5000, function(){ if (over) return; end(); delete S.pend[k]; c.note = null; draw(); }); }
+function hold(c, send){ var k = c.key, over = false, end = function(){ over = true; c.undo = null; clearTimeout(t); document.removeEventListener('visibilitychange', go); }, go = function(){ if (over) return; end(); toast('Sent'); send().then(function(){ leave(k); }, function(e){ delete S.pend[k]; c.note = null; S.failed[k] = 1; draw(); toast('Not saved: ' + ((e && e.message) || 'no answer') + '. Try again.', true, 6000); }); }, t = setTimeout(go, 5000);
+  delete S.failed[k]; c.note = c.ask.kind === 'read' ? 'Read' : 'Done'; S.pend[k] = c; document.addEventListener('visibilitychange', go); closeSheet(); draw(); c.undo = function(){ if (over) return; end(); delete S.pend[k]; c.note = null; document.getElementById('toast').className = 'toast'; draw(); }; toast(c.ask.kind === 'read' ? 'Marked as read' : 'Marked as done', false, 5000, c.undo); }
 // an ask's page: what is asked and why, its reel, the options with their players, one way to answer
 function openAsk(c){ var a = c.ask, body = el('div', 'rv'), foot = el('div', 'sh-foot'), w = dueTxt(c), pick = null, hd = el('div'), pl = c.pill.cloneNode(true);
   hd.appendChild(pl); hd.appendChild(el('h2', null, a.question)); if (w.small) hd.appendChild(el('p', 'sh-meta', w.small + ' \u00b7 needed by ' + w.big));
   if (a.why) body.appendChild(el('p', null, a.why)); if (a.reel) body.appendChild(player(a.reel));
   if (a.link) { var ln = el('a', 'btn full', a.linkText || 'Open'); ln.href = a.link; if (/^https/.test(a.link)) { ln.target = '_blank'; ln.rel = 'noopener'; } body.appendChild(ln); }
-  var go = function(ans, b){ if (b) b.disabled = true; if (a.kind === 'done' || a.kind === 'read') return hold(c, function(){ return sendJson('/api/asks/' + a.id + '/answer', { answer: ans }).then(function(){ S.asks = (S.asks || []).filter(function(y){ return y.id !== a.id; }); }); }); S.keepNote[c.key] = ta ? ta.value : ''; c.wait = true; settle(c, function(){ return sendJson('/api/asks/' + a.id + '/answer', { answer: ans }); }, ['Sent'], function(){ }, function(){ }).then(function(ok){ if (ok) { delete S.keepNote[c.key]; S.asks = (S.asks || []).filter(function(y){ return y.id !== a.id; }); } }); };
+  var go = function(ans, b){ if (b) b.disabled = true; if (a.kind === 'done' || a.kind === 'read') return hold(c, function(){ return sendJson('/api/asks/' + a.id + '/answer', { answer: ans }).then(function(){ S.did[c.key] = a.kind === 'read' ? 'Read' : 'Done'; S.asks = (S.asks || []).filter(function(y){ return y.id !== a.id; }); }); }); S.keepNote[c.key] = ta ? ta.value : ''; c.wait = true; settle(c, function(){ return sendJson('/api/asks/' + a.id + '/answer', { answer: ans }); }, ['Sent'], function(){ }, function(){ }).then(function(ok){ if (ok) { S.did[c.key] = 'Answered'; delete S.keepNote[c.key]; S.asks = (S.asks || []).filter(function(y){ return y.id !== a.id; }); } }); };
   var send = el('button', 'btn go', a.kind === 'done' ? 'Done' : a.kind === 'read' ? 'Mark as read' : a.kind === 'choice' ? 'Pick one first' : 'Send'), ta = null; send.type = 'button';
   if (a.kind === 'choice') { send.disabled = true; (a.options || []).forEach(function(o){ var d = el('div', 'ask-opt'), b = el('button', null, o.label); b.type = 'button'; b.setAttribute('aria-pressed', 'false'); if (o.audio || o.video) { var m = document.createElement(o.audio ? 'audio' : 'video'); m.controls = true; m.preload = 'metadata'; m.playsInline = true; m.src = o.audio || o.video;
       m.addEventListener('play', function(){ Array.prototype.forEach.call(body.querySelectorAll('audio, video'), function(y){ if (y !== m) y.pause(); }); }); d.appendChild(m); } d.insertBefore(b, d.firstChild);
@@ -1032,7 +1064,7 @@ function readAt(){ return S.reviewAt && S.asksAt ? Math.min(S.reviewAt, S.asksAt
 function stampTxt(){ var t = readAt(); return S.checking && Date.now() - t > 9e4 ? 'Checking\u2026' : needErr() ? (t ? 'Last checked ' + istTime(new Date(t).toISOString()) : 'Not checked') : t ? 'Updated ' + istTime(new Date(t).toISOString()) : ''; }
 function stamp(){ var u = document.getElementById('upd'); if (u) u.textContent = stampTxt(); }
 // what Today shows of the two reads; the page is redrawn only when this changes, so nothing moves under his finger
-function needSig(){ return JSON.stringify([S.crit, S.review, S.asks, S.out, S.outErr ? 1 : 0, needErr() ? 1 : 0, today(), needCards().map(function(c){ var w = dueTxt(c); return [c.key, w.cls, w.small]; })]); }
+function needSig(){ return JSON.stringify([urgent(), S.crit, S.review, S.asks, S.out, S.outErr ? 1 : 0, needErr() ? 1 : 0, today(), needCards().map(function(c){ var w = dueTxt(c); return [c.key, w.cls, w.small]; })]); }
 function quick(){ if (S.checking || Object.keys(S.pend).length || Object.keys(S.ticked).length) return Promise.resolve(); S.checking = true; stamp(); var was = S.caps ? needSig() : '', ups = JSON.stringify(S.out); return Promise.all([reviewLoad(), asksLoad(), outLoad(), critLoad()]).then(function(){ S.checking = false; if (ups !== JSON.stringify(S.out) && !busy()) load(); if (S.caps && !typing() && !playing() && needSig() !== was) draw(); stamp(); }); }
 // ONE ROW AT A TIME (client 24 Dec 2026 22:20 IST: "select web main, web trial ... if I want to approve one particular segment"): the chips over the days, each
 // with how many wait. The pick is kept on this phone; while one is on, a line says so with the way back, and Next stays inside it.
@@ -1057,10 +1089,11 @@ function dayStart(){ return S.dayPick === addDays(today(), 1) ? 1 : 0; }
 function dayHead(row){ var h = el('div', 'dayv-h first'), tabs = el('div', 'daytabs'), k0 = dayStart(); tabs.setAttribute('role', 'group'); tabs.setAttribute('aria-label', 'Day');
   ['Today', 'Tomorrow'].forEach(function(n, k){ var b = el('button', null, n); b.type = 'button'; b.setAttribute('data-off', k); b.setAttribute('aria-pressed', String(k === k0)); b.addEventListener('click', function(){ if (k === dayStart()) return; S.dayPick = addDays(today(), k); var y = window.scrollY; paint(); window.scrollTo(0, y); }); tabs.appendChild(b); });
   h.appendChild(tabs); var up = el('span', 'upd', stampTxt()), sub = el('span', 'day-sub'); up.id = 'upd'; if (k0) sub.appendChild(document.createTextNode(niceDay(addDays(today(), 1)) + ' \u00b7 ')); sub.appendChild(up); h.appendChild(sub); if (!row) h.appendChild(sortBox()); return h; }
+function dataIn(box){ if (S.caps && S.trial && (S.reviewAt || S.reviewErr) && (S.asksAt || S.asksErr) && (S.outAt || S.outErr)) return true; var sk = el('div', 'skel'); sk.style.height = '320px'; box.appendChild(sk); return false; }
 function drawToday(box){
   // the page waits for the approvals and asks too, so the row on top never pops in or out after the rest is drawn
-  if (!S.caps || !S.trial || !(S.reviewAt || S.reviewErr) || !(S.asksAt || S.asksErr) || !(S.outAt || S.outErr)) { var sk = el('div', 'skel'); sk.style.height = '320px'; box.appendChild(sk); return; }
-  pauseRow(box, true); needRow(box); usageCard(box); var row = rowBar(box);
+  if (!dataIn(box)) return;
+  pauseRow(box, true); slimLine(box); usageCard(box); var row = rowBar(box);
   var t = today(), days = el('div', 'days'), nextKey = nextUp(), nextOld = nextShort(nextKey), k0 = dayStart(); box.appendChild(dayHead(row)); box.appendChild(days);
   for (var k = k0; k < (row ? AHEAD : k0 + 7); k++) { var d = addDays(t, k), sec = el('section', 'dayv' + (k < 2 ? ' near' : '')); sec.setAttribute('data-day', d);
     if (k > k0) { var dh = el('div', 'dayv-h'); dh.appendChild(el('h2', null, k === 1 ? 'Tomorrow' : niceDay(d))); if (k === 1) dh.appendChild(el('span', null, niceDay(d))); sec.appendChild(dh); }
@@ -1088,25 +1121,6 @@ function drawToday(box){
       w.appendChild(dl); w.addEventListener('click', function(){ openPostDetail(p); }); st2.appendChild(w); }); }
 }
 function secH(box, t, more, fn){ var h = el('div', 'sec-h'); h.appendChild(el('h2', null, t)); if (more) { var b = el('button', 'more', more + ' \u203a'); b.addEventListener('click', fn); h.appendChild(b); } box.appendChild(h); }
-function tonightCard(x, i){ var c = el('div', 'card'), cv = cover(x.name, { ch: x.ch, eager: true, stripe: true }), body = el('div', 'body');
-  if (x.st === 'posted') { var pm = x.kind === 'trial' ? null : postOf(x.name); badge(cv, 'check', 'Posted' + (pm && pm.views != null ? ' \u00b7 ' + fmt(pm.views) : '')); }
-  c.appendChild(cv); var n = el('div', 'num', String(i)); c.appendChild(n);
-  body.appendChild(pill(x)); body.appendChild(el('h3', null, itemTitle(x)));
-  var meta = el('div', 'meta'); meta.appendChild(el('b', null, clock(x.at))); meta.appendChild(el('span', null, x.kind === 'trial' ? 'non-followers' : (prof(x.ch) && prof(x.ch).username) || '')); body.appendChild(meta);
-  var act = el('div', 'act');
-  if (x.st === 'posted') { var when = x.kind === 'trial' ? (x.row && x.row.at) : S.ticks[x.name]; act.appendChild(el('div', 'state posted', '\u2713 Posted' + (when ? ' ' + istTime(when) : ''))); }
-  else { var b = el('button', 'btn go'); b.appendChild(el('span', null, 'Post')); b.addEventListener('click', function(){ openPost(x); }); act.appendChild(b); }
-  body.appendChild(act); c.appendChild(body);
-  cv.style.cursor = 'pointer'; cv.addEventListener('click', function(){ openPost(x); });
-  return c; }
-function remakeCover(x){ var c = el('div', 'cover held'); c.setAttribute('data-ch', x.ch); return c; }
-function remakeRow(x){ var r = el('div', 'line-card'); r.setAttribute('data-ch', x.ch); var t = el('div'); t.appendChild(pill(x)); t.appendChild(el('b', null, x.note || 'New version coming'));
-  t.appendChild(el('span', null, 'Old version taken down. It shows here when the new one is ready.')); r.appendChild(t); return r; }
-function reviewRow(x){ var r = el('button', 'line-card review-row'); r.type = 'button'; r.setAttribute('data-ch', x.ch); r.setAttribute('data-review', x.name); var t = el('div'); t.appendChild(pill(x)); t.appendChild(el('b', null, itemTitle(x)));
-  t.appendChild(el('span', null, x.st === 'rework' ? 'Sent back: being reworked' : x.rv && x.rv.state === 'changed' ? 'Changed since you approved it: review again' : 'Waiting for your review · tap to watch and approve')); r.appendChild(t);
-  if (x.st === 'review') r.appendChild(el('span', 'rv-go', 'Review')); r.addEventListener('click', function(){ openReview(x); }); return r; }
-function comingRow(x){ var r = el('div', 'line-card'); r.setAttribute('data-ch', x.ch); var t = el('div'); t.appendChild(pill(x)); t.appendChild(el('b', null, clock(x.at) + ' \u00b7 not ready yet'));
-  t.appendChild(el('span', null, 'It shows here with its Post button once its video is final.')); r.appendChild(t); return r; }
 
 // morning usage question (05:00-11:00 IST until answered; same answer store as the old app)
 function usageCard(box){ var now = istNow(), d = now.toISOString().slice(0, 10), h = now.getUTCHours(), saved = null; try { saved = JSON.parse(localStorage.getItem('studio-usage') || 'null'); } catch (e) {}
@@ -1418,7 +1432,7 @@ function drawTrials(box){ var i = trialInfo(), g = el('div', 'tv-3'); if (!i.row
     if (i.usual && r.v != null) { var m = el('div', 'tv-m'), f = el('i'); f.style.width = Math.min(100, r.v / i.usual * 50) + '%'; m.appendChild(f); m.appendChild(el('u')); x.appendChild(m); }
     var n = el('p'); if (r.v == null) n.textContent = 'No numbers yet'; else { n.appendChild(el('b', null, fmtN(r.v))); n.appendChild(document.createTextNode(' views ' + (r.full ? 'after a day' : r.h < 22 ? 'so far' : 'in all') + (r.full && +p.m.views > r.v * 1.1 ? ', ' + fmtN(p.m.views) + ' now' : ''))); } x.appendChild(n);
     var say = r.shared ? ['ok', 'Shared with everyone'] : p.again ? null : r.test ? ['wt', 'Being tested until ' + niceDay(r.test)] : !r.full && r.h < 40 && !up ? ['', 'Too early to say'] : null; if (say) x.appendChild(el('small', 'tv-s ' + say[0], say[1]));
-    if (r.ready && !((S.sugSt || {})['share-' + p.m.ig_id])) { var s = el('button', 'btn', 'Share with everyone'); s.type = 'button'; s.addEventListener('click', openBell); x.appendChild(s); } w.appendChild(x); box.appendChild(w); });
+    if (r.ready && !((S.sugSt || {})['share-' + p.m.ig_id])) { var s = el('button', 'btn', 'Share with everyone'); s.type = 'button'; s.addEventListener('click', function(){ go('inbox'); }); x.appendChild(s); } w.appendChild(x); box.appendChild(w); });
   box.appendChild(el('p', 'asof', readTxt(LIB.ch))); }
 function drawLibrary(box){
   var yt = LIB.on === 'yt', both = LIB.on === 'both', have = yt ? S.ytv !== undefined : ORDER.some(function(k){ return S.perf[k]; }), sw = el('div', 'sort plat');
@@ -1497,7 +1511,6 @@ function openGrowth(k){ var st = gStats(k) || {}, body = el('div'), n = (S.cfg.g
   var hd = el('div'); hd.appendChild(pill(x)); hd.appendChild(el('h2', null, chName(k))); openSheet(hd, body); }
 function kpi(box, big, small, delta){ var d = el('div', 'kpi'); d.appendChild(el('b', null, big)); d.appendChild(el('small', null, small)); if (delta) d.appendChild(delta); box.appendChild(d); }
 function diffTxt(n, tail){ return el('span', 'delta ' + (n > 0 ? 'up' : n < 0 ? 'down' : 'flat'), (n > 0 ? '+' : '') + n + tail); }
-function pctTxt(r){ var p = Math.round((r - 1) * 100); return el('span', 'delta ' + (p >= 10 ? 'up' : p <= -10 ? 'down' : 'flat'), (p > 0 ? '+' : '') + p + '% vs week before'); }
 function spark(vals){ var w = 300, h = 54, mn = Math.min.apply(null, vals), mx = Math.max.apply(null, vals), sp = mx - mn || 1, pts = vals.map(function(v, i){ return [i / Math.max(1, vals.length - 1) * w, h - 4 - (v - mn) / sp * (h - 10)]; });
   var s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 ' + w + ' ' + h); s.setAttribute('preserveAspectRatio', 'none'); s.setAttribute('class', 'spark');
   var line = pts.map(function(p, i){ return (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join(' ');
@@ -1549,7 +1562,6 @@ function drawArchive(box){ box.appendChild(el('div', 'kicker', 'Archive'));
   box.appendChild(el('p', 'sub', 'Old notes, tool reports, references and stage records moved out of the main screens. Nothing was deleted: they open in the classic app.'));
   var l = el('div', 'archive-list'); [['/classic/#today', 'Classic app', 'The previous app, as it was'], ['/classic/#growth', 'Detailed numbers', 'Every chart and table from the old Growth view'], ['/classic/#inbox', 'Inbox, references and tool reports', 'Reference reels, tools tried, notes'], ['/classic/#reels', 'All reels by channel', 'Every reel file, with versions']].forEach(function(a){ var x = el('a'); x.href = a[0]; var t = el('div'); t.appendChild(document.createTextNode(a[1])); t.appendChild(el('small', null, a[2])); x.appendChild(t); x.appendChild(svg(I.chev)); l.appendChild(x); });
   box.appendChild(l); }
-function previewNote(){}   // the preview line went when the new app became the home page (23 Dec 2026)
 
 // ---------- Add reference (client 24 Dec 2026: "Yes" to a button in the new app that alerts the studio and shows what was taken from each one) ----------
 // Same store as the classic Inbox (/api/refs: link, /upload under 50 MB, /mp/* in parts up to 1 GB). What is typed or uploading survives closing the sheet.

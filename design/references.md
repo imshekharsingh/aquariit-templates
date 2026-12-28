@@ -177,6 +177,14 @@ Ref 73 (28 Dec 2026, owner upload 13:02 IST, no note: a scroll through one accou
 - RS-73-4 not a channel: the pictures are made-up buildings, one post carries the AI label, and the studio makes films
 - Not taken: thin plan drawings and spaced-out titles over the sky (too small to read on a phone), a known song
 
+Ref 74 (28 Dec 2026, owner upload 14:30 IST, note "These visuals are crazy. and it's design is awesome"; 14:33 IST he added that it is for re.toggle: an elegant finish and colours). A dark smart home screen that switches on card by card, 15 s, labelled AI content; 705 likes, 1,393 saves, 198 sends. LOOKED at 1 frame a second, 13 full-size stills; colours measured on 4 of them (screen recording, so approximate):
+- RS-74-1 elegant = restraint: 83 to 94 % of the picture is one dark slate (page #282a36, cards #373948 fading to #2b2d39); strong colour covers 2 to 9 % and only marks what is ON (violet #b77afc, a tiny cyan for "cooling" and "secure")
+- RS-74-2 finish: soft light from the top left, a hairline lighter top edge on every card, wide soft shadows, pressed-in grooves, glow kept tight; one satin surface, one corner radius, one typeface
+- RS-74-3 motion: all grey first; the card in use is sharp and lit, the rest dimmed and blurred; at the end everything is lit in one wide view
+- RS-74-4 ours: in 12 of 35 re.toggle films (one frame each at 2.5 s) strong colour covers 55 % or more. Dark alone earned no reach (Airplane 37, Do not disturb 108, One day 581), so take the restraint, not the purple
+- RS-74-5 proposed, not chosen: one re.toggle piece with a quiet ground and one accent on the active part, read against One day at the same age
+- Not taken: ten controls in one film, small grey labels, the whole screen blurred for long (the owner found our blur too much on 24 Dec)
+
 ## R-ref 6 Dec 2026 · ids 31, 32, 34-38 (owner uploads 5-6 Dec; asks refs run 47633251742, 8-frame sheets only, not lab-measured; report design/archive/refs-report-2026-12-06b.md)
 Fit by theme (client rule 6 Dec, we pick the channel): web 31, 34, 36, 37, 38; tech 32; Turns Out 35 (web second). Pattern refs for the 7 Dec reels: web 37 (one component through its states, one headline a beat, dark), tech 32 (chapter rail with a sliding pill, look-alike cards edge to edge at 0 s, compare table that loops back), Turns Out 35 (one beam under the object that tips per beat with a mono readout; on Turns Out the red pencil line is the beam). Refs 34, 36, 38 carry "AI content" or AI-profile labels: motion ideas only. Ref 34 (client): toggle animations as transition elements, a later kit test. Not lab-measured yet: run refs-study on 32, 35, 37 when a number is needed.
 
