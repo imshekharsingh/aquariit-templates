@@ -1,5 +1,7 @@
 # showreel-135-popcornpick (main web reel Nº 95, post Wed 6 Jan 14:00 IST)
 
+HELD 29 Dec 00:18 IST: the client saw the bright sheet of objects: "these do not go with web's dark theme". Don't render, unhide or store this version; it gets the dark object picture and a new cover after a yes to the dark samples.
+
 ## REEL CARD (studio-handover)
 IDEA: a picked card gets a border, a border is part of the box, so the card grows and shoves the rest. Fix: an outline.
   Takes the slot of 111-ringstart: with the words covered that one is just a working timer.
