@@ -141,7 +141,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     var gone = io(P(t, A.leave, A.leave + .35));
     [].forEach.call($('hook').querySelectorAll('.ln > span'), function(sp, i){
       var s = WORDS[i] ? WORDS[i].s - LEAD : 0, k = out(P(t, s, s + .22));
-      sp.style.opacity = (mix(.62, 1, k) * (1 - gone)).toFixed(3); sp.style.transform = 'translateY(' + ((1 - k) * 6 - gone * 24).toFixed(1) + 'px)'; });
+      sp.style.opacity = (1 - gone).toFixed(3); sp.style.transform = 'translateY(' + ((1 - k) * 6 - gone * 24).toFixed(1) + 'px)'; });
     var rise = io(P(t, A.leave + .25, A.leave + .7)), fixed = t >= A.now - .3, codeK = io(P(t, A.fix - .35, A.fix + .15)) * (1 - io(P(t, A.now - .45, A.now - .1)));
     var one = DECK === 'one', codeIn = io(P(t, A.fix - .35, A.fix + .15)) * (1 - io(P(t, A.now - .45, A.now - .1))), endIn = io(P(t, A.works - .35, A.works - .05)), H = one ? 420 - 134 * codeIn - 86 * endIn : 286;
     if (one) { $('scr').style.height = $('rw').style.height = H.toFixed(1) + 'px'; $('zm').style.height = '420px'; $('zm').style.transformOrigin = '50% 0'; $('zm').style.transform = 'scale(' + (H / 420).toFixed(4) + ')'; }   // one big part: the card gives way only to the code
