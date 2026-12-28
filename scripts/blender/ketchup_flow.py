@@ -1,11 +1,11 @@
 """The sauce of ketchup.py, worked out once per shot and kept as one skin per picture (BL_KEEP folder).   python ketchup_flow.py flood|neck|shake|pour <folder>"""
 import sys,json,os; from pathlib import Path; HERE=Path(__file__).resolve().parent; sys.path.insert(0,str(HERE))
 import numpy as np
-FLOWS={'flood':dict(slow=3.,secs=3.3,skip=6),'neck':dict(slow=3.7,secs=3.85,skip=0),'shake':dict(slow=1.25,secs=2.1,skip=0),'pour':dict(slow=1.9,secs=5.8,skip=2)}
+FLOWS={'flood':dict(slow=3.,secs=3.3,skip=6),'neck':dict(slow=3.7,secs=3.85,skip=0),'shake':dict(slow=1.25,secs=2.1,skip=0),'pour':dict(slow=1.9,secs=7.5,skip=2)}
 MOUTH={'flood':((-4.0,-.6,10.4),(.66,.03,-.75)),'neck':((0,0,0),(.74,.0,-.673)),'shake':((0,0,19.5),(0,0,1))}      # where the bottle's opening is, and which way it points
 SHAKE0=2.2      # seconds into the shake shot: until then the bottle stands still
-GIVE=4.75      # seconds into the neck shot: it gives way
-KNOCK=[.55,1.7,3.05]      # and before that: three pushes, each a little harder
+GIVE=3.4      # seconds into the neck shot: it gives way
+KNOCK=[.45,1.4,2.35,3.3]      # four knocks, each a little harder: three hold, the last one does it
 def pour_at(t):
     "the neat pour: the mouth goes to and fro over the chips -> place, way it points, how open (0..1)"
     e=lambda a,b: (lambda x:x*x*(3-2*x))(min(1,max(0,(t-a)/(b-a)))); w=e(.2,3.05); x=-4.7+5.4*w; y=-1.5+1.35*np.sin(w*4.*np.pi)*(.4+.6*e(.2,.9)); up=e(2.85,3.6); out=e(2.9,3.75); return np.array([x-1.5*up-17.*out,y,8.7+1.6*up]),np.array([.80-.02*up,0,-.60+.65*up]),e(-.3,.35)*(1-e(2.6,2.9))
@@ -58,6 +58,7 @@ def flow(name,out):
         S=Sauce((-9.4,-5.4,-.8),(7.,4.6,12.),.17,sound=280.); S.eta[None]=30.; S.ys[None]=520.; S.g[None]=[0,0,-700.]; S.wall((plate,1.),(chips,.8),(heap,.8))
         def each(s,t,dt):
             u=(t-F['skip']/24/F['slow'])*F['slow']; m,d,op=pour_at(u); d,a,b=frame_(d)
+            slow=min(1,max(0,(u-3.3)/.8)); s.ys[None]=520.-400.*slow; s.eta[None]=30.+170.*slow      # at rest it keeps creeping over the chips
             if op<.03: return
             R=.42*(.4+.6*op); v=34.*(.6+.4*op); k=rg.poisson(np.pi*R*R*v*dt/s.vol); t_=rg.random(k)*6.2832; q=R*np.sqrt(rg.random(k)); vm=(pour_at(u+.02)[0]-pour_at(u-.02)[0])/.04*F['slow']; lip=m-np.array([0,0,.42]); s.fill(lip+np.outer(v*dt*rg.random(k),d)+np.outer(q*np.cos(t_),a)+np.outer(q*np.sin(t_),b),v*d+vm*.5)
         S.run(F['secs']/F['slow'],24*F['slow'],out,each)
