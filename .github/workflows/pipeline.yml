@@ -28,7 +28,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: pip install numpy==2.2.6   # scripts/qa tests (pop, ref-lab, mixer) import numpy; owner chat 5 Dec
+      - run: pip install numpy==2.2.6 pyyaml==6.0.3   # scripts/qa tests (pop, ref-lab, mixer) import numpy; owner chat 5 Dec
       - run: npm ci
       - run: npm run check
 
@@ -43,6 +43,18 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      # an approved upload is close: wait here, before main changes, because the upload job reads its scripts from main (27 Dec 2026, scripts/release-gate.mjs).
+      # "[release now]" in the commit message skips it. A gate that cannot run never blocks a release; one that says "stuck" does.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Wait for an upload that is close
+        timeout-minutes: 75
+        env:
+          BASIC_AUTH_USER: ${{ secrets.BASIC_AUTH_USER }}
+          BASIC_AUTH_PASS: ${{ secrets.BASIC_AUTH_PASS }}
+          COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
+        run: node scripts/release-gate.mjs wait
       - name: Open PR if needed, then merge
         run: |
           # Only an OPEN pull request counts: a merged one from an earlier push of the same branch name must never be reused.
@@ -100,7 +112,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: pip install numpy==2.2.6   # scripts/qa tests (pop, ref-lab, mixer) import numpy; owner chat 5 Dec
+      - run: pip install numpy==2.2.6 pyyaml==6.0.3   # scripts/qa tests (pop, ref-lab, mixer) import numpy; owner chat 5 Dec
       - run: npm ci
       - run: npm run check
       - name: Require basic-auth secrets
@@ -181,6 +193,13 @@ jobs:
         if: always()
         run: |
           if [ "${{ steps.r2.outcome }}" = "success" ]; then echo "R2 reel store: ON"; else echo "::warning::R2 reel store is OFF (could not ensure the bucket; check the token has R2 Edit). The site deployed without reels."; fi
+      # Until 27 Dec 2026 a release went live without its database or video store when Cloudflare did not answer for a moment: no approvals, no uploads, no
+      # pushes, and a green run. Now the version that works stays up.
+      - name: Never release without the database and the video store
+        if: steps.d1.outcome != 'success' || steps.r2.outcome != 'success'
+        run: |
+          echo "::error::Not released: the database (${{ steps.d1.outcome }}) or the video store (${{ steps.r2.outcome }}) could not be connected. The version before this one stays live. Run this job again."
+          exit 1
       - uses: cloudflare/wrangler-action@v3
         env:
           BASIC_AUTH_USER: ${{ secrets.BASIC_AUTH_USER }}
@@ -200,6 +219,23 @@ jobs:
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           secrets: ${{ steps.sec.outputs.names }}
           command: deploy
+      - name: Can the app still do an upload?
+        id: core
+        env:
+          BASIC_AUTH_USER: ${{ secrets.BASIC_AUTH_USER }}
+          BASIC_AUTH_PASS: ${{ secrets.BASIC_AUTH_PASS }}
+        run: node scripts/release-gate.mjs core
+      # only when the core check says no: the longer checks below look at pages too, and would have undone 9 good releases since 23 Dec
+      - name: Put the previous version back
+        if: failure() && steps.core.outcome == 'failure'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          BASIC_AUTH_USER: ${{ secrets.BASIC_AUTH_USER }}
+          BASIC_AUTH_PASS: ${{ secrets.BASIC_AUTH_PASS }}
+        run: |
+          npx wrangler rollback --yes --message "core check failed after run ${{ github.run_id }}" >/dev/null 2>&1 || { echo "::error::The previous version could not be put back."; exit 1; }
+          node scripts/release-gate.mjs core && echo "The previous version is live again. main still holds the faulty change: fix or revert it."
       - name: Smoke test live site
         env:
           BASIC_AUTH_USER: ${{ secrets.BASIC_AUTH_USER }}
@@ -253,7 +289,7 @@ jobs:
             curl -sf -b "$J" -H 'X-Requested-With: reel' -H 'Content-Type: application/json' -X PUT -d '{"on":false}' "$B/api/uploaded/$T" >/dev/null
             echo "OK reel-tick API round-trip (D1 live)"
           else
-            echo "Reel-tick API answered $code (no database bound): checkboxes show 'tracking unavailable'"
+            echo "Reel-tick API answered $code: the database is not connected"; exit 1
           fi
           [ "$(curl -s -o /dev/null -w '%{http_code}' "$B/api/uploaded")" = "401" ] || { echo "API must be closed to signed-out requests"; exit 1; }
       - name: Smoke test performance API
