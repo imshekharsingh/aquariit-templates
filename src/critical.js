@@ -54,6 +54,26 @@ export async function dbBlocked(env, send, now = Date.now()) {
   try { await env.DB.prepare('SELECT name FROM sqlite_master LIMIT 1').first(); return null; } catch (e) { if (!/exceed|limit|quota/i.test(String(e && e.message || e))) return null; }
   return markCritical(env, 'limit', 'limit-rows-read', { level: 90, title: 'The app\u2019s daily reading limit is used up', text: 'It starts again at 5:30 AM.' }, send, now);
 }
+// the nightly clean-up of the video store: a card when it has not finished for 36 hours, and one for a film that could be dropped before its post. Read here, not by
+// the hourly job, so it also shows when GitHub starts nothing. scripts/store-cleanup.mjs writes the note after every good run
+export const CLEAN_LATE = 36 * 36e5;
+export async function cleanupTick(env, send, now = Date.now()) {
+  const m = new Date(now).getUTCMinutes(); if (!env.REELS || m < 40 || m > 41) return null;
+  const n = await load(env, 'critical/cleanup.json'), at = n && Date.parse(n.at || n.since), old = (n && n.old) || [];
+  if (!at) { await env.REELS.put('critical/cleanup.json', JSON.stringify({ since: new Date(now).toISOString() })); return null; }   // no record yet: count from here, no alarm
+  await markCritical(env, 'security', 'store-cleanup', now - at < CLEAN_LATE ? null : { level: 90, title: 'The nightly storage clean-up has stopped', text: n.at ? `It last finished ${Math.round((now - at) / 36e5)} hours ago, so old videos pile up.` : 'It has not finished once in 36 hours, so old videos pile up.' }, send, now);
+  return markCritical(env, 'security', 'film-old', old.length ? { level: 70, title: `${old.length === 1 ? 'A film has' : old.length + ' films have'} waited over 22 days to post`, text: 'After 30 days storage deletes it, and a new upload needs your approval again.' } : null, send, now);
+}
+// GET /api/store: what is in the video store, for the Storage view. One small file the nightly clean-up writes, so opening the view reads no database
+export async function storeApi(env) { return Response.json((env.REELS && await load(env, 'critical/store.json')) || { at: null }, { headers: { 'Cache-Control': 'no-store' } }); }
+// every limit with how much of it is used, for the Limits list on Growth (26 Dec 2026): the hourly check sends it beside the cards. One small file, no database
+const LIMITS_KEY = 'critical/limits.json';
+export async function saveLimits(env, all, now = Date.now()) {
+  if (!Array.isArray(all) || !all.length || all.length > 20) return false;
+  const l = all.map((x) => x && ID.test(x.id || '') && words(x.text, 240) ? { id: x.id, p: Number.isFinite(x.p) ? Math.max(0, Math.round(x.p)) : null, text: words(x.text, 240) } : null); if (l.includes(null)) return false;
+  await save(env, LIMITS_KEY, { at: new Date(now).toISOString(), all: l }); return true;
+}
+export async function limitsApi(env) { return Response.json((env.REELS && await load(env, LIMITS_KEY)) || { at: null, all: [] }, { headers: { 'Cache-Control': 'no-store' } }); }
 // the hourly limit check, started here because GitHub's own timer runs hours late (scripts/cf-limits.mjs)
 export async function limitsTick(token, repo, now = Date.now(), fetchFn = fetch) {
   const m = new Date(now).getUTCMinutes(); if (!token || m < 50 || m > 51) return null;

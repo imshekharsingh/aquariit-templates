@@ -5,6 +5,7 @@ node_modules/
 templates/social-kits.json
 .dev.vars
 out/
+upload-list/
 templates/reels/
 __pycache__/
 

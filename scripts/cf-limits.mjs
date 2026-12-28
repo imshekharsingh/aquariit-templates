@@ -18,6 +18,42 @@ export function judge(u) {
 // what the app shows first and sends to the phone: level 70 or 90; the same id and level is sent to the phone once
 const IDS = ['requests', 'rows-read', 'rows-written', 'store-size', 'store-writes', 'store-reads'];
 export const cards = (rows) => rows.map((r, i) => ({ id: 'limit-' + IDS[i], level: r.p >= 90 ? 90 : 70, title: `${r.name.replace(/,.*/, '')}: ${r.p}% of the free limit`, text: i < 3 ? `${r.text}. It starts again at 5:30 AM.` : `${r.text}.`, p: r.p })).filter((c) => c.p >= (/^limit-store/.test(c.id) ? 100 : WARN));   // the store only when it would cost money (coordinator, 25 Dec 2026)
+// every limit for the app's Limits list (26 Dec 2026), worst first; p null = no share to show: the limit is per run or has no number, so it never makes a card
+export const everything = (rows, more = []) => [...rows.map((r, i) => ({ id: 'limit-' + IDS[i], p: r.p, text: r.text })).sort((a, b) => b.p - a.p), ...more];
+// ms: processor time of each timer run in the last day; jobs: [start, end] of every render part in the last day. Unknown = left out, never shown as 0
+export function extras({ ms, jobs }) {
+  const out = [];
+  if (ms?.length) { const s = [...ms].sort((a, b) => a - b); out.push({ id: 'limit-timer', p: null, text: `App timer, processor time per run: ${Math.round(s[s.length >> 1])} ms typical, ${Math.round(s.at(-1))} ms highest (the free plan lists 10)` }); }
+  if (jobs) out.push({ id: 'limit-renders', p: null, text: `GitHub, 3D film renders: ${Math.round(jobs.reduce((n, [a, b]) => n + (b - a) / 6e4, 0))} machine minutes in the last 24 hours (no limit is given)` });
+  return out;
+}
+// both reads are extras: when one fails, the free limits above still go to the app
+// runs Cloudflare cut off for using too much processor time in the last 3 hours (26 Dec 2026: 10 between 1:50 and 3:18 PM). One is made up for 2 minutes later; many in a row delay an upload
+export const cutCard = (runs, now) => { const n = (runs || []).filter((r) => r.status === 'exceededResources' && now - Date.parse(r.datetime) < 3 * 36e5).length;
+  return n >= 3 ? [{ id: 'limit-timer-cut', level: n >= 10 ? 90 : 70, title: `The app\u2019s timer was cut off ${n} times`, text: 'In the last 3 hours. Uploads can start a few minutes late; the studio is on it.' }] : []; };
+async function timerRuns(now) {
+  try {
+    const H = { Authorization: 'Bearer ' + process.env.CLOUDFLARE_API_TOKEN, 'Content-Type': 'application/json' }, API = 'https://api.cloudflare.com/client/v4';
+    const acct = (process.env.CLOUDFLARE_ACCOUNT_ID || '').trim() || (await (await fetch(API + '/accounts', { headers: H })).json()).result?.[0]?.id;
+    const query = `{viewer{accounts(filter:{accountTag:"${acct}"}){s:workersInvocationsScheduled(limit:2000,filter:{datetime_geq:"${new Date(now - 864e5).toISOString()}"}){cpuTimeUs datetime status}}}}`;
+    const j = await (await fetch(API + '/graphql', { method: 'POST', headers: H, body: JSON.stringify({ query }) })).json(); return (j.data?.viewer?.accounts?.[0]?.s || []);
+  } catch { return null; }
+}
+async function renderJobs(now) {
+  if (!process.env.GH_TOKEN || !process.env.GITHUB_REPOSITORY) return null;
+  const get = async (p) => { const r = await fetch(`https://api.github.com/repos/${process.env.GITHUB_REPOSITORY}/${p}`, { headers: { Authorization: 'Bearer ' + process.env.GH_TOKEN, Accept: 'application/vnd.github+json', 'User-Agent': 'studio-limits' } }); if (!r.ok) throw new Error(r.status); return r.json(); };
+  try {   // a render can take 5 hours, so runs from 30 hours back are looked at and each part is cut to the last 24
+    const from = now - 864e5, runs = (await get('actions/workflows/blender.yml/runs?per_page=100')).workflow_runs.filter((x) => Date.parse(x.created_at) > now - 30 * 36e5), out = [];
+    for (const x of runs) for (const j of (await get(`actions/runs/${x.id}/jobs?per_page=100&filter=all`)).jobs) {
+      if (j.conclusion === 'skipped' || !j.started_at || j.status === 'queued') continue;
+      const a = Math.max(from, Date.parse(j.started_at)), b = j.completed_at ? Date.parse(j.completed_at) : now; if (b > a) out.push([a, b]);
+    }
+    return out;
+  } catch { return null; }
+}
+// how big the store is right now (scripts/store-cleanup.mjs guard, just before this): the free limit is a month's average, but we keep every day under it (client, 26 Dec 2026)
+export const storeCard = (gb) => (gb >= 9 ? [{ id: 'limit-store-now', level: gb >= LIMITS.storeGB ? 90 : 70, title: `Our video storage: ${gb.toFixed(1)} of 10 GB`,
+  text: gb >= LIMITS.storeGB ? 'Older test versions are cleared and new tests of posted reels wait. Approved and waiting reels are safe.' : 'At 10 GB the studio clears older test versions by itself.' }] : []);
 const WRITE_OPS = /^(List|Put|Copy|Complete|Create|Upload|Lifecycle)/, FREE_OPS = /^(Delete|Abort)/;
 async function figures(now) {
   const API = 'https://api.cloudflare.com/client/v4', H = { Authorization: 'Bearer ' + process.env.CLOUDFLARE_API_TOKEN, 'Content-Type': 'application/json' }, day = (n) => new Date(now - n * 864e5).toISOString().slice(0, 10);
@@ -37,8 +73,9 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const u = await figures(Date.now()), rows = judge(u), top = (o) => Math.max(0, ...Object.values(o));
   if (process.argv[2] === 'week') { console.log(`WEEK busiest day: ${top(u.days.req)} app requests of 100,000; ${(top(u.days.rd) / 1e6).toFixed(2)} million database rows read of 5; ${top(u.days.wr)} written of 100,000`); console.log(`WEEK video store: ${u.storeGB.toFixed(1)} GB now; this month's average ends near ${u.month.end.toFixed(1)} of 10 GB`); return; }
   for (const r of rows) console.log('LIMIT ' + r.text); const hot = rows.filter((r) => r.p >= WARN); for (const r of hot) console.log('ALERT ' + r.text); console.log(hot.length ? '' : 'LIMITS OK');
+  const runs = await timerRuns(Date.now()), all = everything(rows, extras({ ms: runs && runs.map((x) => x.cpuTimeUs / 1000), jobs: await renderJobs(Date.now()) })); for (const x of all.filter((y) => y.p === null)) console.log('ALSO ' + x.text);
   if (process.env.STAGE_KEY) {   // always sent, an empty list too: that is what takes the card away again
-    const r = await fetch((process.env.SITE_BASE || 'https://templates.aquariit.com') + '/api/critical', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Stage-Key': process.env.STAGE_KEY }, body: JSON.stringify({ kind: 'limit', items: cards(rows) }) }).catch((e) => ({ ok: false, status: e.message }));
+    const r = await fetch((process.env.SITE_BASE || 'https://templates.aquariit.com') + '/api/critical', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Stage-Key': process.env.STAGE_KEY }, body: JSON.stringify({ kind: 'limit', items: [...cards(rows), ...cutCard(runs, Date.now()), ...storeCard(+process.env.STORE_NOW_GB || 0)], all }) }).catch((e) => ({ ok: false, status: e.message }));
     console.log(`CRITICAL CARD: ${r.ok ? `sent, ${hot.length} item(s)` : `not taken (${r.status})`}`); if (hot.length && !r.ok) throw new Error('a limit is close and the app did not take the card');   // the failed run is mailed by GitHub
   }
 })().catch((e) => { console.log('::error::' + e.message); process.exit(1); });

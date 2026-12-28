@@ -72,7 +72,7 @@ Channel briefs: web design/archive/rules-web.md, tech design/archive/rules-tech.
   goes to the GitHub releases, which stay empty; scripts/r2.sh, Worker binding REELS, only the signed-in app serves it). The Showreels page
   lists them. The contact sheet is also the run's "review" artifact for 2 days (scripts/reel-status.mjs reads it).
 - Versions and status (owner, 4 Dec 2026): every full render of a name is the next version (c/versions/<name>.json in R2, scripts/showreel/versions.mjs;
-  older MP4s stay playable at v/ver/<name>-v<N>.mp4 for 15 days). The app shows "v3 · 5 Dec, 06:40 IST", plays the newest and lists older ones
+  a replaced MP4 stays playable at v/ver/<name>-v<N>.mp4 for 1 day; what the store keeps and for how long: top of scripts/store-cleanup.mjs). The app shows "v3 · 5 Dec, 06:40 IST", plays the newest and lists older ones
   as replaced. Each reel has ONE status with its next action (src/journey.js reelState): Checks failed — being fixed (top 3 reasons), Checks
   running, Waiting for review, Ready to post at 14:00 IST, Held — not posting (not clear by 21:00 IST), Posted. The public issue is
   "Showreel rendered: <name> vN (checks pending)", retitled "(checks passed)" or "(checks failed)" when Output QA and the owner checks finish;
@@ -136,7 +136,7 @@ Channel briefs: web design/archive/rules-web.md, tech design/archive/rules-tech.
 ## Archiving
 - A reel marked uploaded leaves the main list at once for its channel's compact "Posted" list (cover, title, posted date, its numbers once
   the collector has them; no video) (owner, 1 Nov 2026).
-- An R2 lifecycle rule deletes every file under v/ (MP4, review/contact-sheet PNG) 15 days after upload (owner, 3 Nov 2026); caption/post
+- Files under v/ (MP4, review/contact-sheet PNG) go 15 days after upload (owner, 3 Nov 2026), a finished film only once it has posted (scripts/store-cleanup.mjs, 26 Dec 2026; an R2 rule drops what is left at 30 days, and the app warns at 22). Never upload a film again just to keep it: that cancels his approval; caption/post
   text, sources, cover (c/), config json, scene code and numbers stay.
 - Replaced code moves to attic/ in the change that replaces it. `attic/` holds retired tooling; nothing in it runs or deploys; don't build on it.
 - The app's GitHub minutes meter comes from the same workflow; set the repo variable ACTIONS_MINUTES_ALLOWANCE for Pro (3000).

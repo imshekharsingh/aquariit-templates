@@ -54,6 +54,10 @@ steps 4 and 7, autoTwice in src/worker.js. Test: scripts/qa/post-once-test.mjs (
   ("Posted by the studio") + push with the link. Any failure = push with the plain reason at once.
 - A timer run cut off between its claim and GitHub's yes leaves the line "Starting (studio)"; after 4 min the next run starts the job again (no push, no try
   used). Once GitHub accepts, the line is "Started (studio)". If both jobs do run, "Never twice" lets one through.
+- Two timers (26 Dec 2026), one set of rules (src/upload-core.js) and one claim. The small one (src/uploads.js, its own Worker "aquarii-uploads", odd minutes) only
+  starts uploads. The app's timer (even minutes) sends the pushes, and starts uploads only when the small one gave no sign of life for 5 min, runs dry, has
+  another release, or could not get a start past GitHub (mode "failed", e.g. a bad key: it lets its claim go, uncounted). Cloudflare had cut the app's timer off for processor time. MODE in wrangler.uploads.jsonc: "dry" writes what it would start, "live" starts.
+  re.toggle's queue (queueOf in src/upload-core.js) is worked out by both from the same code; the small one reads the channel's reels from upload-list/queue.json. GET /api/auto "timer" shows both signs of life and the last starts of each. Back to one timer: MODE "dry". Test: scripts/qa/uploads-test.mjs.
 - A job silent for 30 min is marked failed (push); a retry starts 10 min after a failure, at most 2 tries, and always checks Instagram first.
 - The app does not answer (a 503, a timeout, a database fault): never read as "not approved" or "not posted yet". The Worker's tick ends and the next one
   starts over; ig-publish asks 6 times over about a minute, then stops with nothing sent, that try is not counted, he gets one "upload delayed" push.

@@ -9,7 +9,7 @@
 //     account   Instagram: our username, without @. YouTube: our channel id (UC...).
 //     posts     [{ id, count }]: media or video ids; count = the platform's own number of comments (leave it out if unknown)
 //     own       more of our @names to keep in the text (YouTube handles)
-//     row       { id, parentId (null for a top-level comment), at (ISO, UTC), likes, text, ours, who }, oldest first
+//     row       { id, parentId (null for a top-level comment), at (ISO, UTC), likes, text, ours, who }, oldest first; Instagram adds hidden: true | false when it says so
 //               who = 1, 2, 3 ... for the different viewers of one conversation (never a name; null for us, or when the platform did not say)
 //     error     null, or 'token' | 'permission' | 'limit' | 'gone' | 'hidden' | 'network' | 'too-long' | 'other'
 //   'token', 'permission' and 'limit' concern the whole account: the posts after it are returned incomplete with the same code, without being asked for.
@@ -59,13 +59,17 @@ async function igRest(fetcher, token, path, params, first) {
   return out;
 }
 async function igPost(fetcher, token, account, post) {
-  const F = 'id,text,username,timestamp,like_count', path = `/${encodeURIComponent(post.id)}/comments`, params = { fields: `${F},replies.limit(50){${F}}`, limit: '50' };
+  try { return await igRows(fetcher, token, account, post, 'id,text,username,timestamp,like_count,hidden'); }
+  catch (e) { if (e instanceof ReadError && e.code === 'other') return igRows(fetcher, token, account, post, 'id,text,username,timestamp,like_count'); throw e; }   // the comments matter more than the hidden mark
+}
+async function igRows(fetcher, token, account, post, F) {
+  const path = `/${encodeURIComponent(post.id)}/comments`, params = { fields: `${F},replies.limit(50){${F}}`, limit: '50' };
   const top = await igRest(fetcher, token, path, params, await igGet(fetcher, token, path, params)), seen = new Map(), us = account.toLowerCase();
   // Instagram lists a reply twice, once on its own and once under its comment, and each copy can miss the username: both copies are merged
   const add = (c, parentId) => {
     const old = seen.get(c.id) || { id: String(c.id), parentId: null, at: null, likes: 0, text: '', ours: false, by: '' };
     seen.set(c.id, { ...old, parentId: parentId || old.parentId, at: old.at || iso(c.timestamp), likes: Math.max(old.likes, +c.like_count || 0), text: old.text || String(c.text || ''),
-      ours: old.ours || String(c.username || '').toLowerCase() === us, by: old.by || String(c.username || '') });
+      ours: old.ours || String(c.username || '').toLowerCase() === us, by: old.by || String(c.username || ''), ...(typeof c.hidden === 'boolean' || 'hidden' in old ? { hidden: c.hidden === true || old.hidden === true } : {}) });
   };
   for (const c of top) {
     add(c, null);
