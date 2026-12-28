@@ -326,6 +326,14 @@
      "kind": "experiment",
      "first_line": "Menu icon turns into a crooked X? 🪴 You tap the three lines, and the X lands lopsided and off to the left, every time.",
      "why": "New previous-style trial in the slot of the 46-tabwiggle repost (coordinator 26 Dec: a fault you can see moving, clear within 1.5 s with the words covered, like the ticker and the toggle); read against 96-ticker (1,200) and 97-toggle (1,286)"
+    },
+    {
+     "day": "2027-01-02",
+     "at": "12:00",
+     "reel": "showreel-129-clockhand",
+     "kind": "experiment",
+     "first_line": "Clock hand swings all the way back at 12? 🕛 For a moment the clock runs backwards, once a lap, every lap.",
+     "why": "Experiment one-part (morning audit 28 Dec, kit K19): one big part repeats its fault until the fix; read Mon 4 Jan at 48 h: 55 %+ watched and 35 % or fewer leaving in 3 s = a normal shape (open-items 95)"
     }
   ]
 }

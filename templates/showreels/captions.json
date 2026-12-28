@@ -13111,6 +13111,53 @@
    "at": "2026-12-27T11:54:01Z"
   }
  },
+ "showreel-129-clockhand": {
+  "channel": "web",
+  "postOn": "2027-01-02",
+  "postAt": "12:00",
+  "hidden": false,
+  "caption": "Clock hand swings all the way back at 12? 🕛 For a moment the clock runs backwards, once a lap, every lap.\n\nIt's the number you give it. At twelve your count starts again at 0, so the angle goes from 330deg to 0deg. The browser animates between those two numbers, and that means backwards.\n\nNever start again, just keep counting:\n\nticks += 1\nhand.style.rotate = ticks * 30 + \"deg\"\n\nAfter 330deg comes 360deg: the same place on the dial as 0, but one step further on.\n\nUse 6 instead of 30 for a hand that moves every second.\n\nSource: MDN, rotate.\n\nFollow for a one-line fix every day.\nWhat should we fix next? Tell us what bugs you on your phone 👇",
+  "aiLabel": false,
+  "about": "Previous-style web trial for Sat 2 Jan: a clock hand swings all the way back at twelve because the count starts again at 0; keep counting and it moves on.",
+  "concept": "Web trial Sat 2 Jan, the November look with one big part (kit K19): a very large clock whose hand swings back at every twelve until the rule is in.",
+  "hashtags": [
+   "#cssanimation",
+   "#javascript",
+   "#analogclock",
+   "#css",
+   "#webdev"
+  ],
+  "keywords": [
+   "css clock animation",
+   "css rotate transition",
+   "clock hand goes backwards",
+   "css rotate 360 to 0",
+   "analog clock javascript",
+   "css animation"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a very large clock hand that swings all the way back at twelve, then moves on",
+   "hookType": "question",
+   "lengthS": 21,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.5
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-129-clockhand.jpg"
+  },
+  "looked": {
+   "ok": true,
+   "line": "Looked at in frames: the hand clearly swings backwards from the first moment, and the fix is easy to follow. Nobody has listened to it yet, so please play it with sound.",
+   "by": "coordinator 28 Dec 11:05 IST (frames)",
+   "at": "2026-12-28T05:35:41Z"
+  },
+  "askNote": "New reel. Please play it with sound. The studio checked the picture and the cover, but nobody has listened to the sound."
+ },
  "showreel-128-crookedx": {
   "channel": "web",
   "postOn": "2026-12-31",
