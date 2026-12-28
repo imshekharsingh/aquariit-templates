@@ -5775,3 +5775,5 @@ showreel-c3-why-escalator-brushes (Blender finish run 51511564870, 26.0 s, 38,63
 - 28 Dec 08:55 IST (app thread): calmer messages from Wed 30 Dec 00:00 (src/calm.js; client 24 Dec "keep it in moderation"): an approval wakes nobody; not fit, references and answers wait 10 quiet minutes, then one comment (BATCH) on one inbox; within 2 h of its time at once; re.toggle joins 4 Jan. Off: CALM_FROM.
 - 28 Dec 08:50 IST (app thread): the storage card is red only from 10 GB, after the clearing has run (it showed at 9.0 this morning).
 - 28 Dec 2026 ~11:20 IST (web trial thread): showreel-129-clockhand, the one-big-part web trial for Sat 2 Jan 12:00 (scene, words, cover, plan row); the 10:51 build stopped early, so this thread built it. Its film is stored and it is up for approval. The November starter now shows the whole question at full strength from frame 0 (coordinator, 28 Dec).
+- 28 Dec 12:19 IST (app thread): re.toggle Typing (showreel-toggle-23-typing), 2026-12-29 21:00, for approval.
+- 28 Dec 12:21 IST (app thread): re.toggle Not yet (showreel-toggle-33-cup), 2026-12-29 23:00, for approval.
