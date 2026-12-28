@@ -37,7 +37,7 @@ SCRIPT: Why is your menu stuck under the card? Its z-index is huge, but it only 
 10. Facts: PASS: MDN stacking context, tested in Chromium
 11. Post data: PASS: captions.json showreel-110-menuunder, channel web, postOn 2026-12-31 14:00, hidden true until the finish render; series Nº 89
 12. Review file: PASS: this file
-13. After the render: PASS: rendered with the new opening as a preview (run 52204118359), sound gate -14 LUFS, every word heard; every frame compared with a clean capture, no wrong patch; promoted to v/showreel-110-menuunder.mp4
+13. After the render: PASS: rendered again with its new number (run 52295847824), sound gate -14.0 LUFS, every word heard; frames compared with a clean capture; promoted to v/showreel-110-menuunder.mp4 (run 52298836681)
 14. Cuts: PASS: AUTO FLOW: cuts 0
 15. Dead runs: PASS: AUTO FLOW: dead runs none
 16. Continuity: PASS: one card from 0 to the end
