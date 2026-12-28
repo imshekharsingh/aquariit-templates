@@ -11,6 +11,10 @@ Format (at most 6 lines):
 ## 28 Dec 2026 ~20:55 IST · claude/project-thread-oy02ej · 130-biketen up for approval on Tue 5 January
 - Rendered in about 7 minutes, like a flat reel, and stored. 120-samewait keeps that day until 130 is approved (standsInFor), then moves to Fri 8 Jan as Nº 97 with a new film and cover.
 - Web from 7 January: 131-noask Thu 7 (Nº 96), 120 Fri 8 (97), 132-mapglide Sat 9 (98), 97-listsort Sun 10 (99), 133-easyslide Mon 11 (100), 106 Tue 12 (101), 107 Wed 13 (102). 131 to 133 are made by thread "Make web reels people send".
+## 28 Dec 2026 ~21:15 IST · claude/project-thread-hz8qq0 · Web films made to be sent: 131-noask for Sat 2 January, 133-easyslide as a draft
+- Three small motions again (the format that was sent most), each on one real object made in Blender (scripts/blender/webobjects.py: camera, thermostat, car screen; one picture each). Only the screen, its light and the finger move.
+- 131-noask "Why do good apps skip Are you sure?" (Nº 91) renders now, hidden until the film is stored; 113-typecut stays in the app as the fallback for that day.
+- 133-easyslide (Mon 11 Jan, Nº 100) stays hidden and is not queued: it renders only if 127-goodtap does well (read Fri 1 Jan after 2 PM). 132-mapglide is not in the repo yet (calm check to be decided).
 
 ## 28 Dec 2026 ~20:20 IST · claude/project-thread-oy02ej · Web reel with one real 3D object: 130-biketen for Tue 5 January
 - The bike speed reel again, but the flat card is a bike computer modelled and lit in Blender (scripts/blender/bikecomputer.py, about 1 minute, one picture). Only its screen, the light on its case and the road move, so it renders as fast as a flat reel. Hidden until the film is stored; the client approves it in the app.
