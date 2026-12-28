@@ -11,6 +11,9 @@ Format (at most 6 lines):
 ## 28 Dec 2026 ~23:20 IST · claude/project-thread-oy02ej · 130 approved for Tue 5 January; 120 moves to Fri 8 January
 - The client approved 130-biketen at 22:48 IST and called the look "good to start with". 120-samewait gets Nº 97 in film and cover and renders again, hidden until stored.
 
+## 29 Dec 2026 ~00:20 IST · claude/project-thread-hubgp9 · 134 and 135 out of the render queue
+- The client saw the sheet of twelve objects (29 Dec 00:18 IST): "these do not go with web's dark theme". 134-glasssheet and 135-popcornpick are not rendered and stay hidden; 126 and 119 keep their days. Don't use the coloured backgrounds of objectset.py on web.
+
 ## 29 Dec 2026 ~00:15 IST · claude/project-thread-hubgp9 · Two web films on real objects: 134-glasssheet and 135-popcornpick
 - 134-glasssheet is 126-glasswords on a real sheet of glass (Mon 4 Jan, Nº 93); 135-popcornpick is 119-picknudge on a cinema snack counter (Wed 6 Jan, Nº 95). Same words, voice and length. Hidden until each film is stored and looked at; 126 and 119 stay in the app as the fallback until the client approves the new one.
 - The glass film renders first; the popcorn film waits in the queue ("ready": false) until that one is done.
