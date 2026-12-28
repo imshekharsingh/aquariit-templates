@@ -5768,3 +5768,6 @@ showreel-c3-why-escalator-brushes (Blender finish run 51511564870, 26.0 s, 38,63
 - 28 Dec 07:45 IST (app thread): 110-menuunder shown for approval again, Sun 3 Jan 14:00.
 - 28 Dec 08:00 IST (app thread): a small upload timer of its own (Worker aquarii-uploads), in DRY mode: it starts nothing. Compare a full day, then the uploads and access threads decide on live.
 - 28 Dec 08:10 IST (app thread): the store stays under 10 GB by itself (films go only once posted; Prashant's yes 26 Dec 4:50 PM), studied references become small copies, Growth shows "Limits and storage".
+- 28 Dec 08:25 IST (app thread): Library comments: hide and bring back a viewer's comment, correct our own YouTube reply. Only on the client's tap; privacy page says so.
+- 27 Dec 12:22 IST (app thread): new showreel-toggle-15-bass (re.toggle, 2027-01-02 13:30) unhidden for approval, passed on frames by the coordinator; only the date of showreel-toggle-10-undo moves, to 2027-01-06 (not approved).
+- 27 Dec 07:00 IST (app thread): Library > Web has Main reels | Trials; a trial that is ready to share shows behind the bell with its link, and Done is checked on Instagram first (ig_media.shared).

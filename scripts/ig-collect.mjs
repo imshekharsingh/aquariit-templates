@@ -133,7 +133,9 @@ if (has('--if-stale') && cookie) { const j = await fetch(SITE + '/api/perf?days=
   if (h < +opt('--if-stale', 7)) { say(`Numbers of @${A.username} were read ${h.toFixed(1)} h ago: nothing to do.`); process.exit(0); } }
 
 // 2. recent media (--all: every post, page by page; Instagram gives 50 at a time)
-const FIELDS = 'id,caption,media_type,media_product_type,permalink,timestamp,like_count,comments_count', list = await ig('/me/media', { fields: FIELDS, limit: String(RECENT ? 25 : POST_CHECK ? 5 : Math.min(LIMIT, 50)) });
+const BASE_FIELDS = 'id,caption,media_type,media_product_type,permalink,timestamp,like_count,comments_count', first = (fields) => ig('/me/media', { fields, limit: String(RECENT ? 25 : POST_CHECK ? 5 : Math.min(LIMIT, 50)) });
+let FIELDS = BASE_FIELDS + ',is_shared_to_feed', list = await first(FIELDS);
+if (!list.ok) { FIELDS = BASE_FIELDS; list = await first(FIELDS); if (list.ok) say('\u26a0 Instagram refused "is it shared": numbers are read without it.'); }   // the numbers never depend on it
 if (!list.ok) await die(`Could not list posts: ${errText(list.error)}`);
 const items = (list.json.data || []).filter((m) => m && m.id && (!RECENT || Date.now() - Date.parse(m.timestamp) < RECENT * 36e5));
 if (RECENT && !items.length) { say(`Nothing posted by @${A.username} in the last ${RECENT} h: nothing to refresh.`); process.exit(0); }
@@ -204,6 +206,7 @@ for (const m of POST_CHECK ? items.slice().reverse() : items) {   // post check:
   const x = await insightsFor(m);
   media.push({
     ig_id: m.id, template_id: templateFor(m), trial: m.id === trialId || undefined, repost: m.id === repostId || undefined, permalink: m.permalink || null, posted_at: m.timestamp || null, caption: m.caption || null, kind: m.media_product_type || m.media_type || null, duration_s: lengths[m.id],
+    shared: m.media_product_type === 'REELS' && typeof m.is_shared_to_feed === 'boolean' ? m.is_shared_to_feed : undefined,   // false = a trial only strangers see (checked 26 Dec 2026 on 30 posts)
     metrics: { views: x.views ?? null, reach: x.reach ?? null, likes: x.likes ?? m.like_count ?? null, comments: x.comments ?? m.comments_count ?? null, saves: x.saved ?? null, shares: x.shares ?? null,
       watch_avg_ms: x.ig_reels_avg_watch_time ?? null, watch_total_ms: x.ig_reels_video_view_total_time ?? null,
       follows: x.follows ?? null, profile_visits: x.profile_visits ?? null, profile_activity: x.profile_activity ?? null,
