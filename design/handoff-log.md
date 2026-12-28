@@ -8,6 +8,13 @@ Format (at most 6 lines):
 
 
 
+## 28 Dec 2026 ~16:00 IST · claude/project-thread-oy02ej · Web reels for 6, 9 and 10 January
+- 113-typecut (Wed 6 Jan) reworked: one big word, its edge slices it until the fix; hidden until the new film is stored. New: 122-barhide (Sat 9 Jan, Nº 98) and 126-glasswords (Sun 10 Jan, Nº 99), hidden until their films are stored.
+- All three keep the fault coming back until the fix (a hint from two reels); if the clock trial or the 4 January review says otherwise, 9 and 10 January change then.
+## 28 Dec 2026 ~16:20 IST · claude/project-thread-bauu45 · One Last Thing: "Papa never waits up" goes to the render queue
+- New story in the deeper look (scripts/blender/story_papa.py, 756 frames), with Papa from "Dad learns to text". people.py builds him so that he can come back. The coordinator passed the rough cut. Meant for Sun 10 Jan 13:00; nothing in the app until the film is stored and looked at.
+- Lesson: BL_FAST=1 (Blender's persistent data) is for single stills only. Over many frames it dropped thin parts (his glasses) and left loose sleeves in the picture. Full renders never use it.
+
 ## 28 Dec 2026 ~06:45 IST · claude/project-thread-oosmfb · Morning audit and Monday review
 - 28 Dec ~11:15 IST (Turns Out): oil fire film (Nº 17) finished and shown for approval, Sun 3 Jan 13:00; the wobbling table moves to Fri 8 Jan; the zip's closing line now offers ketchup, not the oil fire. Lesson: put the words on every shot before the render and look for props under them (a lid's knob was behind one line).
 - Numbers, review outcome and next reads: design/archive/grade-ledger.md, core-proposals.md, open-items 85 / 90 / 94 / 95. No new reference.

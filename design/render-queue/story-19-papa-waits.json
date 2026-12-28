@@ -1,0 +1,19 @@
+{
+  "workflow": "blender.yml",
+  "posts": "2027-01-10T13:00",
+  "since": "2026-12-28T16:20",
+  "inputs": {
+    "scene": "story_papa",
+    "name": "story-19-papa-waits",
+    "frames": "756",
+    "samples": "16",
+    "parts": "16",
+    "at_once": "8",
+    "preview": "false"
+  },
+  "finish": {
+    "name": "story-19-papa-waits",
+    "captions": "story_papa.captions.json",
+    "sound": "snd_story_papa.py"
+  }
+}
