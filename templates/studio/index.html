@@ -196,8 +196,7 @@ main { position: relative; }
 .setup-row { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); font-size: 14px; } .setup-row span { flex: 1; } .setup-row small { color: var(--mut); } .setup-row .cell-add { margin: 0; }
 .rv-foot { display: grid; gap: 10px; } .rv-foot .rv-when { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 13px; color: var(--mut); } .rv-foot .rv-when input, .rv-foot .rv-when select { font: 600 15px/1 var(--ui); color: var(--tx); background: var(--s2); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; }
 .rv-foot .rv-two { display: grid; grid-template-columns: 1fr 2fr; gap: 10px; } .rv-foot .rv-two .btn { width: 100%; } .rv-back[hidden] { display: none; }
-}
-.lane-go { height: 40px; } .dayv:not(.near) .lane { padding: 10px; } .dayv:not(.near) .cell span { display: none; }
+.dayv:not(.near) .lane { padding: 10px; } .dayv:not(.near) .cell span { display: none; }
 .rv-head { display: grid; gap: 6px; margin: 4px 0 14px; padding: 14px 16px; border-radius: 18px; background: var(--s2); border: 1px solid var(--line); }
 .rv-head b { font-size: 16px; } .rv-head span { color: var(--mut); font-size: 13px; } .rv-head .btn { margin-top: 6px; }
 .cover.rv-wait { outline: 2px solid var(--tx); outline-offset: -2px; }
@@ -459,6 +458,8 @@ button.caption { text-align: left; width: 100%; font: inherit; font-size: 13.5px
 .toast.on { opacity: 1; transform: translate(-50%, 0); }
 .toast.bad { background: #ff8a73; }
 .toast.act { pointer-events: auto; padding: 4px 6px 4px 18px; } .toast button { height: 44px; padding: 0 14px; margin-left: 8px; font-weight: 700; font-size: 14px; color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.no-load { padding: 22px; border: 1px solid var(--line); border-radius: var(--r); } .no-load b { font-size: 17px; } .no-load p { margin: 6px 0 14px; color: var(--mut); font-size: 14px; }
+.rv-step { display: none; }
 .skel { background: linear-gradient(90deg, var(--s1), var(--s2), var(--s1)); background-size: 200% 100%; animation: sk 1.2s infinite; border-radius: var(--r); }
 @keyframes sk { to { background-position: -200% 0; } }
 .err { color: #ff8a73; font-size: 13px; margin: 10px 0; }
@@ -521,6 +522,8 @@ button.caption { text-align: left; width: 100%; font: inherit; font-size: 13.5px
   .weeknav { margin-top: 0; } .cal-row, .cal-day.today .cal-row { flex-wrap: wrap; overflow: visible; margin: 0; padding: 0; } .cal-reel .mono { display: none; }
   .cal-reel { width: 220px; display: grid; grid-template-columns: 58px minmax(0, 1fr); grid-template-rows: auto auto 1fr; gap: 2px 10px; } .cal-reel .cover { grid-row: 1 / 4; border-radius: 8px; } .cal-reel .pill { margin: 1px 0 0; font-size: 13px; } .cal-reel p { margin: 0; font-size: 13px; }
   .cal-row:not(.small) .cover .badge { display: none; } .cal-row:not(.small) .cover.done::after { display: none; } .cal-row.small .cal-reel { display: block; }
+  .cal-row:not(.small) { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); } .cal-row:not(.small) .cal-reel { width: auto; } .cal-row.small .cover .badge { padding: 3px 5px; } .cal-row.small .cover .badge svg { display: none; }
+  .rv-step { display: flex; gap: 6px; position: absolute; right: 68px; top: 20px; } .sheet .sh-top .rv-step .icon-btn { margin: 0; } .rv-step .icon-btn:disabled { opacity: .35; }
   .cal-st { font-size: 12.5px !important; line-height: 1.3; } .cal-st span { margin-left: 4px; } .cal-st.review { color: var(--tx) !important; font-weight: 600; } .cal-st.rework { color: var(--warn) !important; }
   /* Library: the platforms and the channels on one line, then as many covers as fit */
   main[data-s=library] .screen { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 14px 28px; } main[data-s=library] .screen > * { flex: 0 0 100%; margin: 0; min-width: 0; }
@@ -552,7 +555,7 @@ button.caption { text-align: left; width: 100%; font: inherit; font-size: 13.5px
   main[data-s=calendar] .screen { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 12px 10px; align-items: stretch; } main[data-s=calendar] .screen > * { grid-column: 1 / -1; margin: 0; }
   main[data-s=calendar] .screen > .cal-day { grid-column: auto; min-height: 320px; padding: 14px 10px; border: 1px solid var(--s2); border-radius: 16px; } main[data-s=calendar] .screen > .cal-day.today { border-color: var(--mut); }
   .cal-dh, .cal-day.past .cal-dh { justify-content: space-between; } .cal-dh b, .cal-day.past .cal-dh b { font-size: 17px; } .cal-dh { gap: 6px; } .cal-dh span { font-size: 11px; letter-spacing: 0; white-space: nowrap; }
-  .cal-row { gap: 14px; } .cal-row:not(.small) .cal-reel { width: 100%; grid-template-columns: 46px minmax(0, 1fr); gap: 3px 8px; } .cal-row:not(.small) .cal-reel .pill { grid-area: 1 / 1 / 2 / 3; margin: 0; } .cal-row:not(.small) .cal-reel .cover { grid-row: 2 / 5; } .cal-st span { display: block; margin: 0; } .cal-row:not(.small) .cal-reel p { -webkit-line-clamp: 3; font-size: 12.5px; } .cal-row.small { gap: 6px; }
+  .cal-row { gap: 14px; } .cal-row:not(.small) { grid-template-columns: minmax(0, 1fr); } .cal-row:not(.small) .cal-reel { width: 100%; grid-template-columns: 46px minmax(0, 1fr); gap: 3px 8px; } .cal-row:not(.small) .cal-reel .pill { grid-area: 1 / 1 / 2 / 3; margin: 0; } .cal-row:not(.small) .cal-reel .cover { grid-row: 2 / 5; } .cal-st span { display: block; margin: 0; } .cal-row:not(.small) .cal-reel p { -webkit-line-clamp: 3; font-size: 12.5px; } .cal-row.small { gap: 6px; }
 }
 </style>
 </head>
@@ -629,7 +632,7 @@ var perfAt = 0, PERF_GAP = 15 * 6e4;
 var LOADING = null, SHOWN = false;
 function load(quiet){ if (LOADING && (quiet || !LOADING.quiet) && performance.now() - LOADING.at < 8000) return LOADING.p;
   var me = LOADING = { quiet: !!quiet, at: performance.now(), p: null }, done = function(){ if (LOADING === me) LOADING = null; }; me.p = loadAll(quiet); me.p.then(done, done); return me.p; }
-function loadAll(quiet){ var withPerf = !quiet || Date.now() - perfAt >= PERF_GAP; if (withPerf) perfAt = Date.now(); if (SCREEN === 'library' ? !quiet : SCREEN === 'today' || SCREEN === 'inbox') cmNews();
+function loadAll(quiet){ S.tried = false; var withPerf = !quiet || Date.now() - perfAt >= PERF_GAP; if (withPerf) perfAt = Date.now(); if (SCREEN === 'library' ? !quiet : SCREEN === 'today' || SCREEN === 'inbox') cmNews();
   var cfgP = get('/studio/studio.json').then(function(j){ S.cfg = j || {}; setChannels(S.cfg.channels); if (S.cfg.defaultAt) DEFAULT_AT = S.cfg.defaultAt; }).catch(function(){}),
     profP = get('/channels/channels.json').then(function(j){ S.prof = j || {}; });
   var jobs = [
@@ -653,7 +656,7 @@ function loadAll(quiet){ var withPerf = !quiet || Date.now() - perfAt >= PERF_GA
   var all = jobs.map(function(p, i){ return p.then(function(){ openWanted(); }, function(e){ S.err[i] = String(e && e.message || e); }); }), main = [0, 1, 2, 3, 4, 5, 6, 7, jobs.indexOf(cfgP)], over = false;
   var late = setTimeout(function(){ if (!over && S.caps) { SHOWN = true; calm(); } }, 2500);
   if (!SHOWN) Promise.all(main.map(function(i){ return all[i]; })).then(function(){ if (!over) { SHOWN = true; calm(); } });
-  return Promise.all(all).then(function(){ over = true; SHOWN = true; clearTimeout(late); calm(); });
+  return Promise.all(all).then(function(){ S.tried = over = true; SHOWN = true; clearTimeout(late); calm(); });
 }
 
 // ---------- the reel model ----------
@@ -1157,7 +1160,10 @@ function dayStart(){ return !desk() && S.dayPick === addDays(today(), 1) ? 1 : 0
 function dayHead(row){ var h = el('div', 'dayv-h first'), tabs = el('div', 'daytabs'), k0 = dayStart(); tabs.setAttribute('role', 'group'); tabs.setAttribute('aria-label', 'Day');
   ['Today', 'Tomorrow'].forEach(function(n, k){ var b = el('button', null, n); b.type = 'button'; b.setAttribute('data-off', k); b.setAttribute('aria-pressed', String(k === k0)); b.addEventListener('click', function(){ if (k === dayStart()) return; S.dayPick = addDays(today(), k); var y = window.scrollY; paint(); window.scrollTo(0, y); }); tabs.appendChild(b); });
   if (!desk()) h.appendChild(tabs); var up = el('span', 'upd', stampTxt()), sub = el('span', 'day-sub'); up.id = 'upd'; if (k0) sub.appendChild(document.createTextNode(niceDay(addDays(today(), 1)) + ' \u00b7 ')); sub.appendChild(up); h.appendChild(sub); if (!row) h.appendChild(sortBox()); return h; }
-function dataIn(box){ if (S.caps && S.trial && (S.reviewAt || S.reviewErr) && (S.asksAt || S.asksErr) && (S.outAt || S.outErr)) return true; var sk = el('div', 'skel'); sk.style.height = '320px'; box.appendChild(sk); return false; }
+// what a screen shows until its data is in; once everything has answered and it still isn't there: one plain line and a button (not a grey block for ever)
+function waitFor(box, h){ if (!S.tried) { var sk = el('div', 'skel'); sk.style.height = h + 'px'; box.appendChild(sk); return; }
+  var c = el('div', 'no-load'), b = el('button', 'btn', 'Try again'); c.setAttribute('role', 'status'); c.appendChild(el('b', null, 'This couldn\u2019t load')); c.appendChild(el('p', null, 'The app got no answer. Nothing you approved is lost.')); b.type = 'button'; b.addEventListener('click', function(){ S.tried = false; load(); draw(); }); c.appendChild(b); box.appendChild(c); }
+function dataIn(box){ if (S.caps && S.trial && (S.reviewAt || S.reviewErr) && (S.asksAt || S.asksErr) && (S.outAt || S.outErr)) return true; waitFor(box, 320); return false; }
 // what is up on both sides leaves the list for one thin row (client yes, 28 Dec 2026: a shorter Today); a tap opens it. Up on Instagram but not yet on Shorts = it keeps its own row
 function bothUp(L, x, d){ if (!x || x.st !== 'posted') return false; return L.kind === 'short' || /^(posted|setup)$/.test(shortsCell(L, x, igCell(L, x, d)).st); }
 function upRow(l){ var w = document.createElement('details'), h = document.createElement('summary'), pics = el('span', 'went-pics'); w.className = 'went'; w.open = !!S.upOpen; w.addEventListener('toggle', function(){ S.upOpen = w.open; });
@@ -1208,6 +1214,7 @@ function usageCard(box){ var now = istNow(), d = now.toISOString().slice(0, 10),
   var no = el('button', 'usage-x', '\u00d7'); no.type = 'button'; no.setAttribute('aria-label', 'Skip it today'); no.addEventListener('click', function(){ try { localStorage.setItem('studio-usage', JSON.stringify({ day: d, skip: true })); } catch (e) {} c.remove(); toast('Skipped for today'); }); c.appendChild(no);
   var row = el('div', 'row'), inp = document.createElement('input'), b = el('button', 'btn', 'Send'); inp.type = 'number'; inp.inputMode = 'numeric'; inp.placeholder = '72'; inp.min = 0; inp.max = 100; inp.setAttribute('aria-label', 'Weekly usage in percent'); b.disabled = true;
   inp.addEventListener('input', function(){ var v = +inp.value; b.disabled = !(inp.value !== '' && v >= 0 && v <= 100); });
+  inp.addEventListener('keydown', function(e){ if (e.key === 'Enter' && !b.disabled) b.click(); });
   b.addEventListener('click', function(){ var v = Math.round(+inp.value); b.disabled = true;
     fetch('/api/feedback', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'reel' }, body: JSON.stringify({ text: 'USAGE ' + v + '% (' + niceDay(d) + ')' }) })
       .then(function(r){ if (!r.ok) throw 0; try { localStorage.setItem('studio-usage', JSON.stringify({ day: d, n: v })); } catch (e) {} toast('Saved \u2713'); c.remove(); }, function(){ b.disabled = false; toast('Not sent. Try again.', true); }); });
@@ -1245,7 +1252,7 @@ function labSub(r){ if (r.sub) return r.sub; var s = labState(r), x = s.x, w = x
 function labNow(r){ var s = labState(r), x = s.x; return s.posted ? 'Posted' : x && x.st === 'ready' ? 'Approved' : x && x.st === 'review' ? 'In the app now' : 'Being improved'; }
 function labPic(r, v){ return v.file ? '/reels/lab/' + v.file + '.jpg' : coverUrl(v.reel || r.reel); }
 function drawLab(box){
-  if (!S.caps || S.labRows === undefined || S.tests === undefined) { var sk = el('div', 'skel'); sk.style.height = '320px'; box.appendChild(sk); return; }
+  if (!S.caps || S.labRows === undefined || S.tests === undefined) { waitFor(box, 320); return; }
   box.appendChild(el('p', 'lab-sub', 'How each idea changed, oldest to newest'));
   if (S.labRows === false) box.appendChild(el('p', 'err', 'The versions could not load right now.'));
   (S.labRows || []).filter(labShows).forEach(function(r){ var sec = el('section', 'lab-row'), h = el('h2'), row = el('div', 'lab-vs' + (r.versions.length > 2 ? ' four' : '')), nm = el('span', null, chName(r.ch)); sec.setAttribute('data-lab', r.id); nm.setAttribute('data-ch', r.ch); h.appendChild(nm); h.appendChild(document.createTextNode(': ' + r.title)); sec.appendChild(h); sec.appendChild(el('p', 'lab-d', labSub(r)));
@@ -1279,7 +1286,7 @@ function openTest(t){ var hd = el('div'), p = el('span', 'pill huge', tName(t)),
 // CALENDAR: the week, one row per day; each channel's slots in posting order (perDay per channel, from studio.json), empty slots dashed
 function cadence(c, d){ if (c.pausedUntil && d < c.pausedUntil) return false; if (c.home === 'lab' && !c.cadence) return false; var k = c.cadence; if (!k || k === 'daily') return true; return k.indexOf(WD[dow(d)]) >= 0; }
 function drawCalendar(box){
-  if (!S.caps || !S.trial) { var sk = el('div', 'skel'); sk.style.height = '400px'; box.appendChild(sk); return; }
+  if (!S.caps || !S.trial) { waitFor(box, 400); return; }
   var t = today(), mon = addDays(t, -((dow(t) + 6) % 7) + WEEK * 7), sun = addDays(mon, 6);
   var nav = el('div', 'weeknav'), hh = el('div'), h = el('h2', null, WEEK === 0 ? 'This week' : WEEK === 1 ? 'Next week' : WEEK === -1 ? 'Last week' : 'Week of ' + niceDay(mon).slice(4)); hh.appendChild(h); hh.appendChild(el('p', 'sh-meta', niceDay(mon).slice(4) + ' \u2013 ' + niceDay(sun).slice(4)));
   var ar = el('div', 'arrows'), pv = el('button', 'icon-btn'), nx = el('button', 'icon-btn'); pv.type = nx.type = 'button'; pv.appendChild(svg(I.left)); nx.appendChild(svg(I.right)); pv.setAttribute('aria-label', 'Previous week'); nx.setAttribute('aria-label', 'Next week');
@@ -1518,7 +1525,7 @@ function drawTrials(box){ var i = trialInfo(), g = el('div', 'tv-3'); if (!i.row
 function drawLibrary(box){
   var yt = LIB.on === 'yt', both = LIB.on === 'both', have = yt ? S.ytv !== undefined : ORDER.some(function(k){ return S.perf[k]; }), sw = el('div', 'sort plat');
   sw.setAttribute('role', 'group'); sw.setAttribute('aria-label', 'Platform'); [['both', 'Both'], ['ig', 'Instagram'], ['yt', 'YouTube']].forEach(function(o){ var b = el('button', null, o[1]); b.type = 'button'; b.setAttribute('data-on', o[0]); b.setAttribute('aria-pressed', String(LIB.on === o[0])); b.addEventListener('click', function(){ if (LIB.on === o[0]) return; LIB.on = o[0]; LIB.max = 60; draw(); }); sw.appendChild(b); }); box.appendChild(sw);
-  if (!have) { var sk = el('div', 'skel'); sk.style.height = '400px'; box.appendChild(sk); if (!yt && S.err.perf) box.appendChild(el('p', 'err', 'Numbers could not load right now.')); return; }
+  if (!have) { if (S.tried && !S.err.perf) box.appendChild(el('p', 'sub', 'No numbers yet.')); else waitFor(box, 400); return; }
   if (yt && !S.ytv) { box.appendChild(el('p', 'err', 'The YouTube numbers could not load right now.')); return; }
   libFol(box);
   if (libTr() && !CM.on && !MS.on) { var ts = el('div', 'sort plat'); ts.id = 'lib-tr'; ts.setAttribute('role', 'group'); ts.setAttribute('aria-label', 'Which posts'); [[false, 'Main reels'], [true, 'Trials']].forEach(function(o){ var b = el('button', null, o[1]); b.type = 'button'; b.setAttribute('aria-pressed', String(!!LIB.tv === o[0])); b.addEventListener('click', function(){ if (!!LIB.tv === o[0]) return; LIB.tv = o[0]; draw(); }); ts.appendChild(b); }); box.appendChild(ts); if (LIB.tv) { drawTrials(box); return; } }
@@ -1570,13 +1577,13 @@ function openAudit(c){ var hd = el('div'), body = el('div', 'aud'), ul = functio
   ORDER.forEach(function(k){ var a = (c.channels || {})[k]; if (!a || !a.length) return; var h = el('h3', null, chName(k)); h.setAttribute('data-ch', k); body.appendChild(h); body.appendChild(ul(a)); }); openSheet(hd, body); }
 function drawGrowth(box){
   box.appendChild(el('div', 'kicker', 'Growth'));
-  var tf = 0, tw = 0; ORDER.forEach(function(k){ var g = gStats(k); if (g && g.last) { tf += +g.last.followers; if (g.wk) tw += g.last.followers - g.wk.followers; } });
-  var h = el('h2', 'hero'); h.appendChild(document.createTextNode(fmt(tf) + ' ')); h.appendChild(el('em', null, 'followers')); box.appendChild(h);
-  var dl = el('p', 'sub hero-d'); dl.appendChild(diffTxt(tw, ' this week, all channels')); box.appendChild(dl);
+  var tf = 0, tw = 0, any = false; ORDER.forEach(function(k){ var g = gStats(k); if (g && g.last) { any = true; tf += +g.last.followers; if (g.wk) tw += g.last.followers - g.wk.followers; } });
+  var h = el('h2', 'hero'); h.appendChild(document.createTextNode((any ? fmt(tf) : '\u2013') + ' ')); h.appendChild(el('em', null, 'followers')); box.appendChild(h);
+  var dl = el('p', 'sub hero-d'); dl.appendChild(any ? diffTxt(tw, ' this week, all channels') : document.createTextNode(S.tried ? 'The numbers couldn\u2019t load right now' : 'Reading the numbers\u2026')); box.appendChild(dl);
   audRow(box); profRow(box);
   var notes = S.cfg.growth || {};
   ORDER.forEach(function(k){ var g = el('button', 'gcard'); g.type = 'button'; g.setAttribute('data-ch', k); box.appendChild(g); g.appendChild(gTop(k)); var st = gStats(k);
-    if (!st) { var sk = el('div', 'skel'); sk.style.height = '90px'; sk.style.marginTop = '14px'; g.appendChild(sk); return; }
+    if (!st) { if (S.tried) { g.appendChild(el('p', 'sub', 'No numbers right now')); return; } var sk = el('div', 'skel'); sk.style.height = '90px'; sk.style.marginTop = '14px'; g.appendChild(sk); return; }
     var big = el('div', 'gbig'); big.appendChild(el('b', null, st.last ? fmt(st.last.followers) : '\u2013')); big.appendChild(el('small', null, 'followers')); if (st.last && st.wk) big.appendChild(diffTxt(st.last.followers - st.wk.followers, ' this week'));
     g.appendChild(big);
     if (st.acc.length > 2) g.appendChild(spark(st.acc.slice(-30).map(function(a){ return +a.followers; })));
@@ -1592,10 +1599,10 @@ function openGrowth(k){ var st = gStats(k) || {}, body = el('div'), n = (S.cfg.g
   var hd = el('div'); hd.appendChild(pill(x)); hd.appendChild(el('h2', null, chName(k))); openSheet(hd, body); }
 function kpi(box, big, small, delta){ var d = el('div', 'kpi'); d.appendChild(el('b', null, big)); d.appendChild(el('small', null, small)); if (delta) d.appendChild(delta); box.appendChild(d); }
 function diffTxt(n, tail){ return el('span', 'delta ' + (n > 0 ? 'up' : n < 0 ? 'down' : 'flat'), (n > 0 ? '+' : '') + n + tail); }
-function spark(vals){ var w = 300, h = 54, mn = Math.min.apply(null, vals), mx = Math.max.apply(null, vals), sp = mx - mn || 1, pts = vals.map(function(v, i){ return [i / Math.max(1, vals.length - 1) * w, h - 4 - (v - mn) / sp * (h - 10)]; });
+var SPARKS = 0; function spark(vals){ var id = 'spark-' + (++SPARKS), w = 300, h = 54, mn = Math.min.apply(null, vals), mx = Math.max.apply(null, vals), sp = mx - mn || 1, pts = vals.map(function(v, i){ return [i / Math.max(1, vals.length - 1) * w, h - 4 - (v - mn) / sp * (h - 10)]; });
   var s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 ' + w + ' ' + h); s.setAttribute('preserveAspectRatio', 'none'); s.setAttribute('class', 'spark');
   var line = pts.map(function(p, i){ return (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join(' ');
-  s.innerHTML = '<defs><linearGradient id="sg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".28"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs><path d="' + line + ' L' + w + ' ' + h + ' L0 ' + h + 'Z" fill="url(#sg)"/><path d="' + line + '" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/>';
+  s.innerHTML = '<defs><linearGradient id="' + id + '" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".28"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs><path d="' + line + ' L' + w + ' ' + h + ' L0 ' + h + 'Z" fill="url(#' + id + ')"/><path d="' + line + '" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/>';
   s.style.color = 'var(--c)'; return s; }
 
 // CHANNEL DETAILS (client 24 Dec 2026: "Keep profile specific things like these somewhere in the app ... so that we know where goes what is it for"):
@@ -1713,12 +1720,13 @@ var LASTF = null; document.addEventListener('focusin', function(e){ if (!sheet.c
 function unsent(){ return Array.prototype.some.call(sheet.querySelectorAll('.rv-back textarea, .ask-note'), function(t){ return t.offsetParent && t.value.trim() && t.value !== t.defaultValue; }); }
 function leaveSheet(){ if (desk() && unsent()) { toast('Your note isn\u2019t sent yet. Send it, or use the cross to drop it.', true, 4000); return; } closeSheet(); }
 DQ.addEventListener('change', function(){ if (sheet.classList.contains('on')) { sheet.classList.add('turn'); filmSide(); sheet.classList.remove('turn'); modal(true); } if (!typing()) draw(); });
-// the keys of a desktop: Esc closes, Space plays and pauses, 1 to 5 open the tabs, the arrows turn the calendar's week. No key approves or sends anything
+// the keys of a desktop: Esc closes, Space plays and pauses, 1 to 5 open the tabs, the arrows turn the calendar's week or, in a reel's window, go to the reel before or after that waits. No key approves or sends anything
 document.addEventListener('keydown', function(e){ if (!desk() || e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || e.repeat || e.isComposing || document.fullscreenElement) return;
   var t = e.target.closest ? e.target : document.body, field = t.closest('input, textarea, select'), view = document.querySelector('.viewer'), on = sheet.classList.contains('on');
   if (e.key === 'Escape') { if (view) view.querySelector('.vx').click(); else if (on) leaveSheet(); else if (SCREEN === 'inbox') inboxBack(); else return; e.preventDefault(); return; }
   if (field) return;
   if (e.key === ' ') { var v = view ? view.querySelector('video') : on ? sheet.querySelector('.player video') : null; if (!v || t === v || !view && t.closest('button, a, summary, audio')) return; e.preventDefault(); if (v.paused) { var p = v.play(); if (p && p.catch) p.catch(function(){}); } else v.pause(); return; }
+  if (on && !view && /^Arrow(Left|Right)$/.test(e.key) && t.tagName !== 'VIDEO') { var sb = sheet.querySelector('[data-step="' + (e.key === 'ArrowLeft' ? -1 : 1) + '"]'); if (sb && !sb.disabled) { e.preventDefault(); sb.click(); } return; }
   if (view || on) return;
   if (/^[1-5]$/.test(e.key)) go(TABS[e.key - 1]); else if (SCREEN === 'calendar' && /^Arrow(Left|Right)$/.test(e.key)) document.querySelectorAll('.weeknav .icon-btn')[e.key === 'ArrowLeft' ? 0 : 1].click(); });
 (function(){ var y0 = null, dy = 0, zone = sheet.querySelector('.grab').parentNode; function start(e){ var t = e.target; if (!t.closest('.grab, .sh-top') || t.closest('button')) return; y0 = e.touches[0].clientY; dy = 0; sheet.style.transition = 'none'; }
@@ -1785,7 +1793,7 @@ function placeOf(x){ var row = rowOf(x), l = []; for (var k = 0; k < (row ? AHEA
 // and then I realize that I just approved web trial, now I'm at turns out"). after(null) = saving, after(true) = saved, after(false) = not saved
 function afterSheet(x, words){ var row = rowOf(x), list = waiting(row), k = rkey(x), rest = list.filter(function(y){ return rkey(y) !== k; }), nx = rest.filter(function(y){ return y.day > x.day || (y.day === x.day && inOrder(y, x) > 0); })[0] || rest[0], mine = null;
   return function(ok){ var here = mine && mine.isConnected && sheet.classList.contains('on'); if (ok !== null && !here) return false; if (ok === false) { openReview(x); return true; }
-    if (ok === true) { mine.classList.add('ok'); mine.querySelector('small').textContent = words[0] === 'Approved' && /^for /.test(words[1]) ? 'For ' + relDay(x.day).replace(/^To/, 'to') + ', ' + words[1].replace(/^for /, '') : words[1].charAt(0).toUpperCase() + words[1].slice(1); mine.querySelector('b').lastChild.textContent = ' ' + words[0].toLowerCase(); Array.prototype.forEach.call(document.querySelectorAll('#sh-foot .btn'), function(b){ b.disabled = false; }); return true; }
+    if (ok === true) { mine.classList.add('ok'); mine.querySelector('small').textContent = words[0] === 'Approved' && /^for /.test(words[1]) ? 'For ' + relDay(x.day).replace(/^To/, 'to') + ', ' + words[1].replace(/^for /, '') : words[1].charAt(0).toUpperCase() + words[1].slice(1); mine.querySelector('b').lastChild.textContent = ' ' + words[0].toLowerCase(); Array.prototype.forEach.call(document.querySelectorAll('#sh-foot .btn'), function(b){ b.disabled = false; }); var nf = desk() && document.querySelector('#sh-foot .aft-next'); if (nf) nf.focus({ preventScroll: true }); return true; }
     var body = mine = el('div', 'aft'), ic = el('span', 'aft-ic'), b = el('b'), nmx = el('span', null, chLabel(x)), foot = el('div', 'sh-foot'), hd = el('div'); body.setAttribute('role', 'status'); nmx.setAttribute('data-ch', x.ch); ic.appendChild(svg(I.check, '2.6')); body.appendChild(ic); b.appendChild(nmx); b.appendChild(document.createTextNode(': saving\u2026')); body.appendChild(b); body.appendChild(el('small', null, itemTitle(x)));
     var same = rest.filter(function(y){ return y.day === x.day; }).length; body.appendChild(el('p', null, !rest.length ? (row ? 'Nothing else to approve in this row.' : 'Nothing else is waiting for you.') : row ? rest.length + ' more to approve in this row' : same ? same + ' more to approve for ' + relDay(x.day).toLowerCase().replace(/^(mon|tue|wed|thu|fri|sat|sun) .*/, function(){ return niceDay(x.day); }) : 'All done for ' + (relDay(x.day) === niceDay(x.day) ? niceDay(x.day) : relDay(x.day).toLowerCase()) + '. ' + rest.length + ' wait for later days'));
     if (nx) { var nb = el('button', 'btn go big next aft-next'), nt = el('span'); nb.type = 'button'; nb.setAttribute('data-act', 'next'); nb.appendChild(cover(nx.name, { ch: nx.ch })); nt.appendChild(el('b', null, 'Next: ' + chLabel(nx))); nt.appendChild(el('small', null, itemTitle(nx))); nt.appendChild(el('small', null, relDay(nx.day) + ', ' + clock(nx.at))); nb.appendChild(nt); nb.disabled = true; nb.addEventListener('click', function(){ openReview(waiting().filter(function(y){ return rkey(y) === rkey(nx); })[0] || nx); }); foot.appendChild(nb); }
@@ -1837,6 +1845,8 @@ function openReview(x){ var name = x.name, key = rkey(x), body = el('div', 'rv')
   if (appr && how === 'hand' && ((S.auto || {}).held || []).indexOf(key) >= 0) { var lb = el('button', 'btn full', 'Let the studio post it'); lb.type = 'button'; lb.setAttribute('data-act', 'studio'); lb.addEventListener('click', function(){ holdReel(x, false, lb).then(function(ok){ if (ok) { openReview(x); toast('The studio posts it'); } }); }); body.appendChild(lb); }
   if (appr && how === 'hand') { var pp = el('button', 'btn full', 'Open the post steps'); pp.type = 'button'; pp.addEventListener('click', function(){ openPost(x); }); body.appendChild(pp); }
   var hd = el('div'), nm = pill(x), where = placeOf(x); nm.classList.add('huge'); hd.appendChild(nm); hd.appendChild(el('p', 'rv-place', where)); hd.appendChild(el('h2', 'rv-title', itemTitle(x))); hd.appendChild(el('p', 'sh-meta', (appr ? 'Approved, ' + clock(r.time) : x.st === 'rework' ? 'Being reworked' : x.st === 'checking' ? 'Studio check' : x.st === 'unknown' ? 'Can\u2019t check right now' : 'Waiting for your review')));
+  if (desk() && x.st === 'review') { var wl = waiting(rowOf(x)), wi = wl.map(rkey).indexOf(key); if (wi >= 0 && wl.length > 1) { var sb = el('div', 'rv-step'); [[-1, 'Reel before', '<path d="M15 5l-7 7 7 7"/>'], [1, 'Reel after', '<path d="M9 5l7 7-7 7"/>']].forEach(function(o){ var to = wl[wi + o[0]], a = el('button', 'icon-btn'); a.type = 'button'; a.title = o[1] + ' that waits for you (arrow key)'; a.setAttribute('aria-label', o[1] + ' that waits for you'); a.setAttribute('data-step', o[0]); a.appendChild(svg(o[2])); a.disabled = !to;
+    a.addEventListener('click', function(){ if (unsent()) { leaveSheet(); return; } openReview(waiting().filter(function(y){ return rkey(y) === rkey(to); })[0] || to); }); sb.appendChild(a); }); hd.appendChild(sb); } }
   openSheet(hd, body, foot); }
 function openPost(x){ var body = el('div'), name = x.name, k = 0, foot = el('div', 'sh-foot');
   var dl = queueOf(x).filter(function(y){ return y.st === 'ready' || y.st === 'posted'; }), pos = dl.map(function(y){ return y.name + y.kind; }).indexOf(name + x.kind);
