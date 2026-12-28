@@ -9,6 +9,7 @@ Format (at most 6 lines):
 
 
 ## 28 Dec 2026 ~06:45 IST · claude/project-thread-oosmfb · Morning audit and Monday review
+- 28 Dec ~11:15 IST (Turns Out): oil fire film (Nº 17) finished and shown for approval, Sun 3 Jan 13:00; the wobbling table moves to Fri 8 Jan; the zip's closing line now offers ketchup, not the oil fire. Lesson: put the words on every shot before the render and look for props under them (a lid's knob was behind one line).
 - Numbers, review outcome and next reads: design/archive/grade-ledger.md, core-proposals.md, open-items 85 / 90 / 94 / 95. No new reference.
 - Kit K19: `node scripts/starter.mjs web <slug> --nov --one` (one big part repeats its fault until the fix). First use: clock hand web trial for Sat 2 Jan 12:00 IST, built by today's 10:51 web build.
 

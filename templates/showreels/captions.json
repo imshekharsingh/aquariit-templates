@@ -11470,7 +11470,7 @@
   "engine": "blender",
   "concept": "Turns Out · Why is it like that? Nº 12: why does a table wobble? A small table rocks on a cut-out piece of uneven floor and its coffee spills; three legs always stand, the fourth hangs; turned less than a quarter it lands on all four, and a tower of sugar cubes stays up on it.",
   "note": "24 Dec 2026: made by thread 'Build the jar pop Turns Out reel' in Blender (scripts/blender/wobble_table.py, words in wobble_table.captions.json, sound by snd_wobble_table.py, real recordings only). Uploads only on the client's approval in the app.",
-  "postOn": "2027-01-03",
+  "postOn": "2027-01-08",
   "postAt": "13:00",
   "hidden": false,
   "aiLabel": false,
@@ -11530,7 +11530,7 @@
   "postAt": "13:00",
   "hidden": false,
   "aiLabel": false,
-  "caption": "Zipper splits open after you zip it up? 🧥\n\nDon't blame the teeth. Often it's the slider. Inside it, two walls press the teeth together. With wear it opens up a little, and the teeth pass through without locking.\n\nThe fix: with pliers, gently squeeze one side of the slider, then the other. Test the zip, and repeat only if it still splits.\n\nMetal sliders only, a plastic one can crack. And go gently: squeeze too hard and it jams.\n\nSources: Nike's zip repair guide, iFixit and HowStuffWorks.\n\nFollow for the reason behind everyday things.\nWhich one first: the gaps in bridges, or why water makes an oil fire explode? 👇",
+  "caption": "Zipper splits open after you zip it up? 🧥\n\nDon't blame the teeth. Often it's the slider. Inside it, two walls press the teeth together. With wear it opens up a little, and the teeth pass through without locking.\n\nThe fix: with pliers, gently squeeze one side of the slider, then the other. Test the zip, and repeat only if it still splits.\n\nMetal sliders only, a plastic one can crack. And go gently: squeeze too hard and it jams.\n\nSources: Nike's zip repair guide, iFixit and HowStuffWorks.\n\nFollow for the reason behind everyday things.\nWhich one first: the gaps in bridges, or why ketchup comes out all at once? 👇",
   "keywords": [
    "how to fix a zipper that splits",
    "broken zipper fix",
@@ -13250,8 +13250,7 @@
   "note": "27 Dec 2026: made by thread 'Run Turns Out (ongoing)' in Blender (scripts/blender/oil_fire.py, the fire worked out by gas.py, words in oil_fire.captions.json, sound by snd_oil_fire.py, real recordings only). First film with real moving fire. AI label on: the fire could pass for real footage. Uploads only on the client's approval in the app.",
   "postOn": "2027-01-03",
   "postAt": "13:00",
-  "hidden": true,
-  "status": "finishing",
+  "hidden": false,
   "aiLabel": true,
   "caption": "Why does water make a pan fire explode? 🔥\n\nWater is heavier than oil, so it sinks to the hot bottom of the pan. There it flashes into steam, over a thousand times bigger, and throws the burning oil into the air.\n\nIf the fire is small:\n1. Slide a lid on from the side.\n2. Turn off the heat.\n3. Leave it covered until the pan is cold.\nNever pour water on it, and never carry the pan. If the fire is bigger than the pan, get everyone out, close the door and call the fire service from outside.\n\nThis film is computer-made. Nobody burned a kitchen.\n\nSources: US Fire Administration and Cambridge Fire Department.\n\nFollow for the next everyday why.\nDo you keep a lid near the stove, yes or no? 👇",
   "keywords": [
@@ -13299,7 +13298,8 @@
   },
   "cover": {
    "image": "scripts/cover/art/showreel-c3-why-oil-fire.jpg"
-  }
+  },
+  "askNote": "Play this one with sound. The studio checked the picture and the cover, but nobody has listened to the sound."
  },
  "showreel-toggle-16-dark-mode": {
   "channel": "toggle",
