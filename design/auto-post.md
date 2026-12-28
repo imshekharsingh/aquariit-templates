@@ -52,6 +52,8 @@ steps 4 and 7, autoTwice in src/worker.js. Test: scripts/qa/post-once-test.mjs (
   no push, no try used, no Short; the cron starts it again when it should. Moved to an earlier time: it goes up at the next question.
 - ig-publish: approval again -> not already on Instagram -> container -> processed -> publish once -> **live check** -> app marked Posted
   ("Posted by the studio") + push with the link. Any failure = push with the plain reason at once.
+- A timer run cut off between its claim and GitHub's yes leaves the line "Starting (studio)"; after 4 min the next run starts the job again (no push, no try
+  used). Once GitHub accepts, the line is "Started (studio)". If both jobs do run, "Never twice" lets one through.
 - A job silent for 30 min is marked failed (push); a retry starts 10 min after a failure, at most 2 tries, and always checks Instagram first.
 - The app does not answer (a 503, a timeout, a database fault): never read as "not approved" or "not posted yet". The Worker's tick ends and the next one
   starts over; ig-publish asks 6 times over about a minute, then stops with nothing sent, that try is not counted, he gets one "upload delayed" push.
@@ -73,6 +75,21 @@ stopped: Web, Tech". No answer, a limit or a server error is not a refusal and s
 - When he reports the push: run the token check above for each channel first (the uploader also tries the GitHub secret). Ask him for a new token only if it fails.
 - By hand: upload-watch.yml mode=now (every channel's real keys) or mode=test (made-up keys must be refused and must make one alert per site; nothing is sent).
 
+## When something fails, a thread is woken (client, 27 Dec 2026)
+.github/workflows/studio-alert.yml starts by itself when "Instagram publish", "YouTube Short" or "Template pipeline" finishes, so it works while the app is broken. A failed
+upload, a Short that did not go up, a failed release or the same reel twice on an account = one comment on the standing pull request inbox/uploads. The uploads thread
+subscribes to it (`node scripts/app-inbox.mjs open uploads` prints it). Quiet: good uploads, dry runs, key checks, a branch that fails its own checks, and what the client stopped
+himself. The same alert is written once in two hours. Rules: scripts/studio-alert.mjs. Test: scripts/qa/studio-alert-test.mjs.
+- Missed reels: every 10 minutes the app's timer looks for an approved reel 6 to 26 minutes past its time with nothing uploading it (LATE), or one whose approval lapsed within
+  the hour before its time (LAPSED), and starts the same workflow (src/upload-late.js).
+- Try it: ig-publish.yml reel=showreel-alert-test channel=tech auto=1 dry=1. It fails on purpose, posts nothing, and the comment says TEST.
+- Not covered: all of Cloudflare down. Then no timer runs, and only the upload jobs already started can tell.
+
+## Releases and uploads stay apart (27 Dec 2026)
+The pipeline waits by itself before it merges, from 13 min before to 5 min after an approved upload, so nobody has to hold a release back (scripts/release-gate.mjs;
+"[release now]" in the commit message skips the wait). A release without its database or video store is refused. Right after a release the app is asked for its approvals and upload list; if
+it cannot answer, the previous version is put back and the run goes red, which wakes the uploads thread. Measured 23-27 Dec: 436 releases, 3 during a real upload, no harm.
+
 ## Off switches
 - Studio: set the channel `"on": false` in design/auto-post.json (deploys in a few minutes).
 - Client, any time: the channel button in the app, or Hold on one reel. Both are read by the Worker at his time.
@@ -90,3 +107,10 @@ new key is in. New key: same GitHub secret, then ig-publish.yml auto=1 dry=check
 ## Storytelling channel (One Last Thing)
 Channel key `story`, @onelastthing.stories, slot 4, secret `INSTAGRAM_TOKEN_4`. Before it is switched on: token check, a dry run of its first reel, that
 reel's approval row in the app. Every token must open its own channel's account (ig-publish compares the username), or nothing is posted.
+
+## The queue: re.toggle (client, 27 Dec 2026 20:44 IST)
+A channel with `queue_gap_min` in design/auto-post.json has no clock times. The next approved piece goes up that many minutes (120) after the channel's last upload, day or night. Nothing approved = nothing goes up, and it carries on with his next yes.
+- src/worker.js `queueOf` works out each approved piece's time and gives it to `listApprovals`, `reviewOf` and GET /api/review, so the timer, the last question before publishing, the 24-hour window and the app agree. The stored approvals are never changed.
+- Order: first approved, first out. captions.json `onlyOn` = that day only, and first on it; `queueFrom` ("YYYY-MM-DD HH:MM") = not before.
+- The two hours count from the last real upload: a post, one he posted by hand, one running now, or the last try of a piece that failed twice (it may have reached Instagram).
+- Back to approved times: remove `queue_gap_min`. Test: scripts/qa/queue-test.mjs.

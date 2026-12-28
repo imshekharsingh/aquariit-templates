@@ -1,1 +1,1 @@
--crf 21 -preset slow -aq-mode 3
+-crf 16 -preset slow -aq-mode 3

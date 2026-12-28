@@ -7618,7 +7618,7 @@
  },
  "showreel-92-kbcover": {
   "channel": "web",
-  "postOn": "2027-01-07",
+  "postOn": "2027-01-09",
   "postAt": "14:00",
   "caption": "Phone keyboard covers the button on your website? ⌨️ On Android, Chrome stopped shrinking the page when the keyboard opens, so a button fixed to the bottom of the screen ends up under it.\n\nAdd interactive-widget=resizes-content to your viewport tag. The page now ends at the top of the keyboard, and the button rides right above it.\n\n(Chrome on Android, since version 108. iPhone Safari doesn't read this setting.)\n\nLet the keyboard resize the page.\n\nSend this to whoever built your checkout.\nFollow for a one-line fix every day.\nWhat should we fix next? Tell us what bugs you on your phone 👇",
   "aiLabel": false,
@@ -7659,7 +7659,8 @@
    "by": "coordinator 25 Dec 10:52 IST (frames)",
    "at": "2026-12-25T05:22:52Z"
   },
-  "changed": "Moved from 25 Dec to Thu 7 Jan, because you approved the timer reel for 25 Dec. The number in the top tag and the last lines of the caption changed; picture, words and sound are the same. It needs your yes for the new day."
+  "changed": "Moved from 25 Dec to Sat 9 Jan, because you approved the timer reel for 25 Dec. The number in the top tag and the last lines of the caption changed; picture, words and sound are the same. It needs your yes for the new day.",
+  "hidden": true
  },
  "showreel-tech-power-bank": {
   "channel": "tech",
@@ -9214,7 +9215,7 @@
   "engine": "blender",
   "concept": "Turns Out · Why is it like that? Nº 9: why does popcorn pop? A kernel bursts, the pan follows and it all runs back; the kernel is sliced open: water in the starch turns to steam, the shell holds until it can't, and the starch puffs out; one kernel with a cracked shell never pops.",
   "note": "24 Dec 2026: made by thread 'Build the jar pop Turns Out reel' in Blender (scripts/blender/popcorn.py, words in popcorn.captions.json, sound by snd_popcorn.py, real recordings only). Uploads only on the client's approval in the app.",
-  "postOn": "2026-12-31",
+  "postOn": "2027-01-07",
   "postAt": "13:00",
   "hidden": false,
   "aiLabel": false,
@@ -9808,7 +9809,7 @@
   "channel": "web",
   "postOn": "2027-01-01",
   "postAt": "14:00",
-  "hidden": false,
+  "hidden": true,
   "caption": "CSS flip card shows its text backwards? 🔄 The front should be on top, but you get the back, mirrored.\n\nEvery element can be seen from behind, like print on glass. The back is turned away, it comes last in the HTML, so it covers the front and reads in reverse.\n\nHide whichever side faces away:\n\n.front, .back {\n  backface-visibility: hidden;\n}\n\nThe parent still needs transform-style: preserve-3d, or the card is flat and nothing turns.\n\nWorks on flashcards, menus and price cards.\n\nSource: MDN, backface-visibility.\n\nSend this to whoever built your cards.\n\nFollow for a one-line fix every day.\nWhich should we fix first: the Send button you tap twice, or FAQ answers that pile up? 👇",
   "aiLabel": false,
   "about": "A flip card shows its back, mirrored, where the front should be: every element is painted from behind too, and the back comes last. Fix: backface-visibility: hidden on both sides. Main web reel for Fri 1 Jan.",
@@ -9906,7 +9907,7 @@
   "caption": "z-index not working? 😤 The menu opens under the card, even at z-index: 9999. You add another 9 and nothing moves.\n\nA sticky header is its own little stack. The menu's 9999 only competes with things inside that header. Outside, the page compares the header with the card, and the header has no number. The card comes later, so it wins.\n\nNumber the header, not the menu:\n\nheader {\n  position: sticky;\n  z-index: 1;\n}\n\nThe header goes one step up and the menu goes with it. If your card has its own z-index, give the header a higher one.\n\nWorks on popups, tooltips and dropdowns.\n\nSource: MDN, stacking context.\n\nSend this to whoever typed 9999.\n\nFollow for a one-line fix every day.\nWhat's the highest z-index you've ever typed? 👇",
   "aiLabel": false,
   "about": "A menu with z-index 9999 still opens under the card, because the number only counts inside its sticky header and the header has none. Fix: z-index: 1 on the header. Main web reel for Sun 3 Jan.",
-  "concept": "Main web reel Sun 3 Jan, the November look (design/nov-look.md, house web-nov-classic). A shop page as four paper sheets: the menu opens under a card although its z-index is 9999; the page tilts apart to show the menu only counts inside the header; z-index: 1 on the header lifts both above the card.",
+  "concept": "Main web reel Sun 3 Jan, the November look (design/nov-look.md, house web-nov-classic). One flat shop page: the menu opens under a card again and again although its z-index climbs to 9999, a red dashed line marks the hidden part; z-index: 1 on the header and the same menu opens on top.",
   "hashtags": [
    "#css",
    "#webdesign",
@@ -9925,7 +9926,7 @@
   "palette": "black",
   "style": {
    "firstSecondTension": "yes",
-   "hero": "a shop page as four paper sheets that tilts apart to show which sheet lies on which; the header rises above the card and takes the menu along",
+   "hero": "a shop page whose menu keeps opening under the card; once the header has a number the same menu opens on top",
    "hookType": "question",
    "lengthS": 25,
    "look": "dark",
@@ -9939,11 +9940,11 @@
   },
   "looked": {
    "ok": true,
-   "line": "The number climbing to 9999 while the menu stays hidden is funny and clear, and the layers show the reason.",
-   "by": "coordinator 25 Dec 00:02 IST (frames)",
-   "at": "2026-12-24T18:32:00Z"
+   "line": "Looked at in frames: the menu is clearly stuck under the card from the first moment, the fix reads easily, and the menu ends up on top. Nobody has listened to it yet, so please play it with sound.",
+   "by": "coordinator 28 Dec 07:31 IST (frames)",
+   "at": "2026-12-28T02:01:51Z"
   },
-  "askNote": "New reel. Please play it with sound. The studio checked the picture and the cover, but nobody has listened to the sound."
+  "askNote": "Reworked film for this day: the menu now keeps getting stuck until the fix, on one flat page. The words and caption are the same as before. Please play it with sound: the studio checked the picture, but nobody has listened to it."
  },
  "showreel-111-ringstart": {
   "channel": "web",
@@ -9990,7 +9991,7 @@
   "channel": "web",
   "postOn": "2027-01-05",
   "postAt": "14:00",
-  "hidden": false,
+  "hidden": true,
   "caption": "Small gap under your image that no margin explains? 🖼️ You set everything to 0 and it's still there.\n\nA photo is inline by default, so the browser stands it on a line of text, like a letter. The line keeps room below for the tails of g and y, even when nobody typed any. At normal text size that's about 4 px.\n\nTake the photo off the line:\n\nimg {\n  display: block;\n}\n\nNo line, no tails, no gap. If the photo has to stay inside a sentence, use vertical-align: bottom instead.\n\nWorks on pictures, videos and icons.\n\nSource: MDN, img and vertical-align.\n\nSend this to whoever built your cards.\n\nFollow for a one-line fix every day.\nWhat should we fix next? Tell us what bugs you on your phone 👇",
   "aiLabel": false,
   "about": "A thin gap under a photo in a card: an image is inline, so it stands on a text line that keeps room for the tails of letters. Fix: display: block. Main web reel for Tue 5 Jan.",
@@ -10349,7 +10350,7 @@
   "hidden": false,
   "aiLabel": false,
   "caption": "This key kept getting heavier. Every time she came home, something new hung on it.\n\nA short animated story about a daughter and a spare key.\n\nSend this to someone with a spare key to your place.\n\nFollow for more stories like this one.\nWhose story should we tell next? Tell us in the comments.",
-  "concept": "One Last Thing Nº 5: a house key leaves its hook and comes back with more of her life on it each time, until one wet night she stands at the door with a bag, and the key has a note on it.",
+  "concept": "One Last Thing Nº 5: a house key leaves its hook and comes back with more of her life on it each time, until one wet night she stands at the door with a bag, and the key has a note on it. Three short lines tell it in her parents' voice.",
   "hashtags": [
    "#animatedshort",
    "#shortstory",
@@ -10370,11 +10371,12 @@
   },
   "looked": {
    "ok": true,
-   "line": "New opening: the key leaves sooner, and the first line is on screen from the start",
+   "line": "Three short lines now tell the story on screen, in her parents' voice",
    "by": "coordinator",
-   "at": "2026-12-25T09:19:23Z"
+   "at": "2026-12-27T10:52:21Z"
   },
-  "askNote": "Please play it with sound: it has a soft real piano now, and the studio could only check it on meters."
+  "askNote": "Please play it with sound: it has a soft real piano now, and the studio could only check it on meters.",
+  "changed": "Three short lines on screen now tell the story: she moved out but kept visiting, then stopped coming, until the night she had nowhere else to go. Picture and sound are the same."
  },
  "showreel-story-6-button": {
   "channel": "story",
@@ -10406,11 +10408,12 @@
   },
   "looked": {
    "ok": true,
-   "line": "Passed on the picture, with a soft real piano",
-   "by": "coordinator 25 Dec 9:25 AM IST",
-   "at": "2026-12-25T03:55:00Z"
+   "line": "Two short lines now say why he kept it and when the film goes back in time",
+   "by": "coordinator",
+   "at": "2026-12-27T10:52:58Z"
   },
-  "askNote": "Please play it with sound: it has a soft real piano now, and the studio could only check it on meters."
+  "askNote": "Please play it with sound: it has a soft real piano now, and the studio could only check it on meters.",
+  "changed": "Two short lines on screen now help the story along: \"He always said no.\" and \"Years earlier, he lost a button.\" Picture and sound are the same."
  },
  "showreel-story-9-door-frame": {
   "channel": "story",
@@ -10490,8 +10493,7 @@
   "note": "27 Dec 2026: made by thread 'Run One Last Thing', which sends the video, cover and words. Uploads only on the client's approval in the app.",
   "postOn": "2027-01-02",
   "postAt": "13:00",
-  "hidden": true,
-  "status": "finishing",
+  "hidden": false,
   "aiLabel": false,
   "caption": "He never finished the crossword.\nEvery morning, somebody else had.\n\nA short animated story about two strangers on a train.\n\nSend this to someone you'd sit opposite.\n\nFollow for another small story.\nWould you have written back?",
   "concept": "One Last Thing Nº 17: every morning a man leaves half a crossword on his train seat, and every next morning it is finished in green. So he draws a puzzle of his own, eight squares and one question: \"Where do you sit?\" The answer sends the green pen, and us, across the aisle.",
@@ -10513,13 +10515,19 @@
   "cover": {
    "image": "scripts/cover/art/showreel-story-17-green-pen.jpg"
   },
+  "looked": {
+   "ok": true,
+   "line": "Frames of the stored final passed; judged on frames, not on sound",
+   "by": "coordinator",
+   "at": "2026-12-27T16:06:15Z"
+  },
   "askNote": "Please play this one with sound. All its sounds are real recordings, and the studio could only check them on meters."
  },
  "showreel-story-10-eaten": {
   "channel": "story",
   "title": "Eaten?",
   "note": "24 Dec 2026: made by thread 'Launch a storytelling channel', which sends the video, cover and words. Uploads only on the client's approval in the app.",
-  "postOn": "2027-01-02",
+  "postOn": "2027-01-10",
   "postAt": "13:00",
   "hidden": false,
   "aiLabel": false,
@@ -10662,8 +10670,7 @@
   "note": "24 Dec 2026, thread 'Build the power bank Tech reel': made in Blender (scripts/blender/wifispot.py, artwork in gear/, words in wifispot.captions.json). Uploads only on the client's approval in the app.",
   "postOn": "2027-01-06",
   "postAt": "14:00",
-  "hidden": true,
-  "status": "finishing",
+  "hidden": false,
   "aiLabel": false,
   "caption": "Best place for your Wi-Fi router? Move it before you buy a new one. 📶\n\nWi-Fi spreads out like light, and every wall takes some away. So don't hide the router in a corner or behind the TV. Put it in the middle of your home, up high, out in the open.\n\nTest it: run a speed test next to the router, then one in the bad room.\nFast here, slow there: move it first.\nSlow right beside it: it's your plan, or an old router. Plug a laptop in by cable; if that is slow too, it's the plan. Routers from before 2019 can struggle with fast plans.\nCan't move it, or thick walls all round? A mesh system or an extra access point is the next step.\n\nThe speeds in the video are examples, not a measurement.\n\nSources: nbn, Sky, Netgear. Not sponsored. The router in the video is our own model.\n\nSend this to whoever hid the router behind the TV.\n\nFollow for more straight gadget answers.\nWhich gadget should we check next? Tell us in the comments 👇",
   "about": "New router or a better spot: Wi-Fi weakens with every wall, so a router in the middle, up high and in the open reaches more rooms. Run a speed test beside it and in the bad room before you buy anything.",
@@ -10705,7 +10712,7 @@
    "image": "scripts/cover/art/showreel-tech-router-spot.jpg"
   },
   "style": {
-   "lengthS": 30,
+   "lengthS": 27.6,
    "wordsPerS": 2.8,
    "shotChanges": 5,
    "hookType": "question",
@@ -10713,7 +10720,16 @@
    "hero": "a small open house lit by Wi-Fi",
    "firstSecondTension": "yes",
    "payoff": "verdict"
-  }
+  },
+  "looked": {
+   "ok": true,
+   "line": "The little house explains Wi-Fi at a glance, and the two speed tests give people something useful to do",
+   "by": "coordinator 27 Dec 6:04 PM IST (pictures, not sound)",
+   "at": "2026-12-27T12:35:36Z"
+  },
+  "askNote": "Play it with sound: the studio can check levels and words, but can't hear it.",
+  "format": "showdown",
+  "device": "home"
  },
  "showreel-114-nightlogo": {
   "channel": "web",
@@ -11207,7 +11223,13 @@
    "by": "coordinator 25 Dec 8:24 AM IST",
    "at": "2026-12-25T02:54:00Z"
   },
-  "askNote": "Play it with sound: please judge the piano by ear. The studio can only measure sound, not hear it."
+  "askNote": "Play it with sound: please judge the piano by ear. The studio can only measure sound, not hear it.",
+  "newSlot": {
+   "day": "2026-12-28",
+   "at": "16:00",
+   "since": "2026-12-27T10:20:00Z"
+  },
+  "igAiLabel": true
  },
  "showreel-toggle-6-brightness": {
   "channel": "toggle",
@@ -11250,7 +11272,13 @@
    "by": "coordinator 26 Dec 7:08 AM IST (frames and cover, not sound)",
    "at": "2026-12-26T01:38:07Z"
   },
-  "askNote": "The finish is reworked: thicker glass, a night-blue wall that turns to day, and sun through leaves. Play it with sound; the studio can only measure sound, not hear it."
+  "askNote": "The finish is reworked: thicker glass, a night-blue wall that turns to day, and sun through leaves. Play it with sound; the studio can only measure sound, not hear it.",
+  "newSlot": {
+   "day": "2026-12-28",
+   "at": "14:00",
+   "since": "2026-12-27T10:20:00Z"
+  },
+  "igAiLabel": true
  },
  "showreel-toggle-7-focus": {
   "channel": "toggle",
@@ -11294,7 +11322,12 @@
    "by": "coordinator 24 Dec 19:24 IST",
    "at": "2026-12-24T13:54:00Z"
   },
-  "askNote": "Play it with sound at least once. The studio checked the sound only on meters; nobody has heard it yet."
+  "askNote": "Play it with sound at least once. The studio checked the sound only on meters; nobody has heard it yet.",
+  "newSlot": {
+   "day": "2026-12-28",
+   "at": "22:00",
+   "since": "2026-12-27T10:20:00Z"
+  }
  },
  "showreel-toggle-8-snooze": {
   "channel": "toggle",
@@ -11338,7 +11371,9 @@
    "by": "coordinator 24 Dec 20:11 IST",
    "at": "2026-12-24T14:41:00Z"
   },
-  "askNote": "Play it with sound at least once: it opens on a short, soft alarm beep. The studio checked the sound only on meters; nobody has heard it yet."
+  "askNote": "Play it with sound at least once: it opens on a short, soft alarm beep. The studio checked the sound only on meters; nobody has heard it yet.",
+  "onlyOn": "2026-12-31",
+  "queueFrom": "2026-12-31 12:00"
  },
  "showreel-toggle-9-lock": {
   "channel": "toggle",
@@ -11382,7 +11417,9 @@
    "at": "2026-12-24T15:01:00Z"
   },
   "askNote": "Play it with sound at least once. The studio checked the sound only on meters; nobody has heard it yet.",
-  "igAiLabel": true
+  "igAiLabel": true,
+  "onlyOn": "2027-01-01",
+  "queueFrom": "2027-01-01 12:00"
  },
  "showreel-toggle-10-undo": {
   "channel": "toggle",
@@ -11667,7 +11704,7 @@
   "engine": "blender",
   "title": "Is a 4K TV worth it?",
   "note": "24 Dec 2026, thread 'Rethink the Tech channel': made in Blender. Uploads only on the client's approval in the app.",
-  "postOn": "2026-12-31",
+  "postOn": "2027-01-08",
   "postAt": "14:00",
   "hidden": false,
   "aiLabel": false,
@@ -11722,7 +11759,7 @@
   "engine": "blender",
   "title": "Can a soundbar sound like it's behind you?",
   "note": "24 Dec 2026, thread 'Rethink the Tech channel': made in Blender. Uploads only on the client's approval in the app.",
-  "postOn": "2027-01-02",
+  "postOn": "2027-01-09",
   "postAt": "14:00",
   "hidden": false,
   "aiLabel": false,
@@ -12209,7 +12246,7 @@
   "engine": "blender",
   "concept": "Turns Out · Why is it like that? Nº 8: why is the bottom of a can dented? A bead rolls in the dent of a full can; with a flat bottom the fizz bulges it out and the can rocks; the dent works like a dam and holds the pressure back.",
   "note": "24 Dec 2026: made by thread 'Rethink the Turns Out channel' in Blender (scripts/blender/can_dent.py, words in can_dent.captions.json, sound by snd_can_dent.py, real recordings only). Uploads only on the client's approval in the app.",
-  "postOn": "2026-12-30",
+  "postOn": "2026-12-31",
   "postAt": "13:00",
   "hidden": false,
   "aiLabel": false,
@@ -12486,8 +12523,7 @@
   "note": "27 Dec 2026, thread 'Rethink the Tech channel': made in Blender. Uploads only on the client's approval in the app.",
   "postOn": "2026-12-31",
   "postAt": "14:00",
-  "hidden": true,
-  "status": "finishing",
+  "hidden": false,
   "aiLabel": false,
   "caption": "What size air purifier do you need? Match it to your room. 🛋️\n\nLook on the box for CADR, the clean air delivery rate. It tells you how much clean air the machine makes.\n\nThe quick sum: take about two thirds of your floor area in square feet.\n1. 100 sq ft (about 9 m²): CADR 65 cfm\n2. 200 sq ft (about 19 m²): CADR 130 cfm\n3. 300 sq ft (about 28 m²): CADR 195 cfm\n\ncfm means cubic feet a minute. This holds for a normal ceiling of about 8 feet (2.4 m). Higher ceiling? Go bigger.\n\nGood to know:\nCADR is about particles in the air, such as dust and smoke. Smells and gases need a different filter, such as activated carbon.\nDust that has already landed stays where it is until you wipe it.\nA higher fan speed and more hours clean more air.\n\nThe room in the video is a model: one hour is shown in a few seconds, and there is more dust in the air than you would normally see.\n\nNot sponsored. Sources: US Environmental Protection Agency, read 27 Dec 2026.\n\nSend this to someone who sneezes at home.\n\nFollow for more straight gadget answers.\nHow big is the room yours has to clean? 👇",
   "about": "How to match an air purifier to a room with the CADR number on the box, and what to do with one that is too small.",
@@ -12526,7 +12562,14 @@
    "payoff": "check"
   },
   "format": "quickmyth",
-  "device": "home"
+  "device": "home",
+  "askNote": "Please play it with the sound on. The studio could only measure the sound, not hear it.",
+  "looked": {
+   "ok": true,
+   "line": "Finished film passed on the picture, with more space before the first captions",
+   "by": "the coordinator, 27 Dec (picture)",
+   "at": "2026-12-28T00:37:00Z"
+  }
  },
  "showreel-tech-laptop-lid": {
   "channel": "tech",
@@ -12730,18 +12773,18 @@
   "channel": "toggle",
   "title": "Tuning",
   "note": "27 Dec 2026: made by thread 'Run re.toggle (ongoing)'. Film made by toggle-film.yml. Uploads only on the client's approval in the app.",
-  "postOn": "2026-12-27",
-  "postAt": "18:30",
+  "postOn": "2026-12-28",
+  "postAt": "20:00",
   "hidden": false,
   "aiLabel": false,
   "igAiLabel": true,
-  "caption": "Turn the dial until the noise turns into something.\n\nA radio dial, loose sand and real recorded sounds.\n\nWhere would you stop: 91.5, 97.3 or 104.9?\n\nSound on. Follow for more everyday controls, made beautiful.",
-  "concept": "re.toggle No 14: Gold sand lies in a perfect net on a metal plate. The radio dial turns, the sand bursts into the air, and at each station it falls into a new pattern.",
-  "about": "Gold sand lies in a perfect net on a metal plate. The radio dial turns, the sand bursts into the air, and at each station it falls into a new pattern.",
+  "caption": "Somewhere in all that noise, there's a station.\n\nA radio dial, one smooth surface and real recorded sounds.\n\nWhat would be playing on your station?\n\nSound on. Follow for more everyday controls, made beautiful.",
+  "concept": "re.toggle No 14: A radio scale sits on one smooth surface. Off the station, ripples cross and blur; the dial turns slowly, they slide together into perfect rings, and warm orange runs out over the blue.",
+  "about": "A radio scale sits on one smooth surface. Off the station, ripples cross and blur; the dial turns slowly, they slide together into perfect rings, and warm orange runs out over the blue.",
   "hashtags": [
    "#uianimation",
    "#satisfying",
-   "#cymatics",
+   "#radio",
    "#uidesign",
    "#motiondesign"
   ],
@@ -12749,14 +12792,14 @@
    "satisfying animation",
    "ui animation",
    "radio dial",
-   "sand patterns",
-   "cymatics",
+   "radio tuning",
+   "satisfying ripples",
    "ui design"
   ],
   "style": {
-   "lengthS": 8.0,
-   "hero": "radio tuning dial with a glowing needle under a plate of loose sand",
-   "look": "dark metal, gold sand; cold blue between stations"
+   "lengthS": 7.0,
+   "hero": "white radio scale with an orange needle",
+   "look": "periwinkle blue turning to warm orange, one satin surface"
   },
   "sources": [],
   "cover": {
@@ -12764,43 +12807,46 @@
   },
   "looked": {
    "ok": true,
-   "line": "Turn the dial and a million grains of gold sand leap up and settle into a new pattern",
-   "by": "coordinator 27 Dec 11:19 AM IST (frames, not sound)",
-   "at": "2026-12-27T05:49:00Z"
+   "line": "The dial finds its station and blurred ripples settle into perfect rings",
+   "by": "coordinator 27 Dec 3:40 PM IST (frames, not sound)",
+   "at": "2026-12-27T10:12:00Z"
   },
-  "askNote": "Play it with sound. The studio can only measure sound, not hear it."
+  "askNote": "Play it with sound. The studio can only measure sound, not hear it.",
+  "slotNote": "27 Dec 2026: seven re.toggle pieces on Mon 28 Dec, every two hours (client, 27 Dec 15:26 IST). The studio uploads it, so no push reminder.",
+  "noReminder": true,
+  "changed": "A new film: no sand, one smooth surface, slower and calmer."
  },
  "showreel-toggle-15-bass": {
   "channel": "toggle",
   "title": "Bass",
   "note": "27 Dec 2026: made by thread 'Run re.toggle (ongoing)'. Film made by toggle-film.yml. Uploads only on the client's approval in the app.",
-  "postOn": "2026-12-28",
-  "postAt": "17:30",
+  "postOn": "2026-12-29",
+  "postAt": "14:00",
   "hidden": false,
   "aiLabel": false,
   "igAiLabel": true,
-  "caption": "Turn it up until the liquid can't sit still.\n\nA bass dial, black liquid and a real drum.\n\nWhich song would you play through it?\n\nSound on. Follow for more everyday controls, made beautiful.",
-  "concept": "re.toggle No 15: A pool of black liquid sits inside a dial. Every drum hit makes it leap into a crown of spikes. Turn the bass to zero and it is a calm mirror; turn it up and the spikes climb back.",
-  "about": "A pool of black liquid sits inside a dial. Every drum hit makes it leap into a crown of spikes. Turn the bass to zero and it is a calm mirror; turn it up and the spikes climb back.",
+  "caption": "One deep note, and the liquid stands up.\n\nA 3D animation of black liquid, like ferrofluid, moving to a real bass guitar.\n\nWhich song would you play through it?\n\nSound on. Follow for more everyday controls, made beautiful.",
+  "concept": "re.toggle No 15: A pool of black liquid sits inside a dial. A deep bass note lifts it into a crown of soft peaks. Turn the bass down and it sinks to a still, silent mirror; turn it up and the note swells and the crown rises again.",
+  "about": "A pool of black liquid sits inside a dial. A deep bass note lifts it into a crown of soft peaks. Turn the bass down and it sinks to a still, silent mirror; turn it up and the note swells and the crown rises again.",
   "hashtags": [
-   "#uianimation",
-   "#satisfying",
    "#ferrofluid",
+   "#satisfying",
+   "#3danimation",
    "#uidesign",
    "#motiondesign"
   ],
   "keywords": [
-   "satisfying animation",
-   "ui animation",
    "ferrofluid",
-   "bass boost",
-   "drum sound",
+   "bass boosted",
+   "bass guitar sound",
+   "satisfying 3d animation",
+   "music visualizer",
    "ui design"
   ],
   "style": {
-   "lengthS": 7.67,
-   "hero": "round bass dial with a pool of black spiked liquid inside",
-   "look": "coral at full, through pink to pale blue at zero; glossy black liquid"
+   "lengthS": 8.0,
+   "hero": "round bass dial with a crown of black liquid inside",
+   "look": "glossy black on orange, turning pink, lilac and pale blue"
   },
   "sources": [],
   "cover": {
@@ -12808,11 +12854,14 @@
   },
   "looked": {
    "ok": true,
-   "line": "Every drum hit makes a pool of black liquid leap into a crown of spikes",
-   "by": "coordinator 27 Dec 12:18 PM IST (frames, not sound)",
-   "at": "2026-12-27T06:48:00Z"
+   "line": "One deep bass note lifts black liquid into a crown; turned down, it sinks to a still mirror",
+   "by": "the coordinator, 27 Dec (picture)",
+   "at": "2026-12-27T12:00:47Z"
   },
-  "askNote": "Play it with sound. The studio can only measure sound, not hear it."
+  "askNote": "Listen once with headphones and once on the phone speaker: the deepest part of the note only comes through on headphones. The studio can only measure sound, not hear it.",
+  "changed": "New film and new sound: a real bass guitar now lifts the liquid.",
+  "slotNote": "27 Dec 2026: re.toggle runs at least five pieces a day from Tue 29 Dec, every two hours (client, 27 Dec 19:36 IST). The studio uploads it, so no push reminder.",
+  "noReminder": true
  },
  "showreel-121-tenjump": {
   "channel": "web",
@@ -12866,7 +12915,7 @@
   "channel": "web",
   "postOn": "2027-01-01",
   "postAt": "14:00",
-  "hidden": true,
+  "hidden": false,
   "caption": "Popup fades in but vanishes when you close it? 🍜 Your fade is there, it just never gets seen.\n\nThe moment a popup closes, the browser sets it to display: none. It's gone in the first frame, so there is nothing left to fade.\n\nLet display wait for the fade:\n\n.popup {\n  opacity: 0;\n  transition: .4s allow-discrete;\n}\n.popup[open] {\n  opacity: 1;\n}\n\nNow it stays on the page until the fade is done. Works on dialogs, menus and messages that open and close with display.\n\nWant it to fade in too? Add @starting-style with opacity: 0, as in our earlier popup reel.\n\nWorks in Chrome, Edge and Safari 18. In Firefox it still closes at once, nothing breaks.\n\nSource: MDN, transition-behavior.\n\nSend this to whoever builds your popups.\n\nFollow for a one-line fix every day.\nWhat should we fix next? Tell us what bugs you on your phone 👇",
   "aiLabel": false,
   "about": "Popup that fades in but vanishes on close: display none hides the fade; transition allow-discrete keeps it until the fade is over. Main web reel for Fri 1 Jan.",
@@ -12901,13 +12950,20 @@
   },
   "cover": {
    "image": "scripts/cover/art/showreel-124-popvanish.jpg"
-  }
+  },
+  "looked": {
+   "ok": true,
+   "line": "Frames pass. The red dashed outline shows the abrupt close at once, the 0.0 s against 0.4 s comparison is easy to read, and the fix is clear.",
+   "by": "coordinator 27 Dec 15:12 IST (frames)",
+   "at": "2026-12-27T09:42:52Z"
+  },
+  "askNote": "New reel, made to replace the older Fri 1 Jan one (flip card), so please approve only this one for that day. Please play it with sound: the studio checked the picture, but nobody has listened to it."
  },
  "showreel-125-darkhalf": {
   "channel": "web",
   "postOn": "2027-01-07",
   "postAt": "14:00",
-  "hidden": true,
+  "hidden": false,
   "caption": "Dark mode done, but your form fields are still white? 🌙 You painted the background. You didn't paint the date, the list, the tick box or the scroll bar.\n\nThe browser draws those, and it thinks your page is light until you say otherwise:\n\n:root {\n  color-scheme: dark;\n}\n\nNow it draws them dark too, with no extra styling. Anything you gave your own colours stays as you made it.\n\nPage has a light and a dark version? Use color-scheme: light dark, and it follows the visitor's setting.\n\nWorks in every major browser.\n\nSource: MDN, color-scheme.\n\nSend this to whoever built your dark mode.\n\nFollow for a one-line fix every day.\nWhat should we fix next? Tell us what bugs you on your phone 👇",
   "aiLabel": false,
   "about": "Dark page with white fields: the browser draws the date, list, tick box and scroll bar and thinks the page is light; color-scheme: dark. Main web reel for Thu 7 Jan, second result-first opening.",
@@ -12942,13 +12998,20 @@
   },
   "cover": {
    "image": "scripts/cover/art/showreel-125-darkhalf.jpg"
-  }
+  },
+  "looked": {
+   "ok": true,
+   "line": "Frames pass. The fault shows within the first second, and the fields turning dark one by one is a clear payoff.",
+   "by": "coordinator 27 Dec 15:12 IST (frames)",
+   "at": "2026-12-27T09:42:52Z"
+  },
+  "askNote": "New reel, made to replace the older Thu 7 Jan one (keyboard covering the button), so please approve only this one for that day. Please play it with sound: the studio checked the picture, but nobody has listened to it."
  },
  "showreel-127-goodtap": {
   "channel": "web",
   "postOn": "2027-01-05",
   "postAt": "14:00",
-  "hidden": true,
+  "hidden": false,
   "caption": "Three CSS animations that make an app feel good to tap 👆 Each one is a few lines, so save this for your next build.\n\n1. The button gives, then springs back\n.button { transition: scale .4s cubic-bezier(.34, 1.56, .64, 1); }\n.button:active { scale: .92; transition-duration: .08s; }\n\n2. A wrong code shakes\n.wrong { animation: shake .35s; }\n@keyframes shake {\n  20% { translate: -12px; }\n  40% { translate: 10px; }\n  60% { translate: -7px; }\n  80% { translate: 4px; }\n}\n\n3. Cards arrive one by one\n.card {\n  animation: arrive .4s cubic-bezier(.2, 0, 0, 1) backwards;\n  animation-delay: calc(var(--i) * 70ms);\n}\n@keyframes arrive { from { opacity: 0; translate: 0 28px; } }\nGive each card its number in the HTML: style=\"--i: 0\", then 1, 2, 3.\n\niPhone: Safari only shows :active if the page listens for touch. Add it once: <body ontouchstart=\"\">\n\nSome people get dizzy from motion, so switch it off for them:\n@media (prefers-reduced-motion: reduce) {\n  .button, .wrong, .card { animation: none; transition: none; }\n}\n\nWorks in Chrome, Edge, Firefox and Safari.\n\nSend these to whoever builds your app.\n\nFollow for a one-line fix every day.\nWhich motion should we slow down next? 👇",
   "aiLabel": false,
   "about": "Three small motions in slow motion with their CSS: a button that gives, a wrong code that shakes, cards that arrive one by one. Main web reel for Tue 5 Jan.",
@@ -12983,7 +13046,14 @@
   },
   "cover": {
    "image": "scripts/cover/art/showreel-127-goodtap.jpg"
-  }
+  },
+  "looked": {
+   "ok": true,
+   "line": "Frames pass. Each motion is easy to follow, real speed and slowed are labelled, and the last part shows all three together.",
+   "by": "coordinator 27 Dec 15:12 IST (frames)",
+   "at": "2026-12-27T09:42:52Z"
+  },
+  "askNote": "New reel, made to replace the older Tue 5 Jan one (gap under the photo), so please approve only this one for that day. Please play it with sound: the studio checked the picture, but nobody has listened to it."
  },
  "showreel-c3-why-laces-undone": {
   "channel": "c3",
@@ -12992,8 +13062,7 @@
   "note": "27 Dec 2026: made by thread 'Run Turns Out (ongoing)' in Blender (scripts/blender/laces_undone.py, words in laces_undone.captions.json, sound by snd_laces_undone.py, real recordings only). First film with the woven, stitched look and a lace that moves by itself. Uploads only on the client's approval in the app.",
   "postOn": "2026-12-30",
   "postAt": "13:00",
-  "hidden": true,
-  "status": "finishing",
+  "hidden": false,
   "aiLabel": false,
   "caption": "Why do shoelaces come undone, even when you tied them? 👟\n\nEvery time your foot lands, the knot stretches and relaxes, so it loosens a little. Then your leg swings and the loose ends tug at it. Once it starts, it can open within a few strides.\n\nCheck your bow. If it lies across the shoe, that's the stronger knot. If it points along the shoe, wrap the lace round the loop the other way next time. Even the stronger bow can come undone in time, just not as easily.\n\nSources: a 2017 study from the University of California, Berkeley, and NPR.\n\nFollow for the next everyday why.\nLook down: is your bow across or along? 👇",
   "keywords": [
@@ -13033,7 +13102,8 @@
   },
   "cover": {
    "image": "scripts/cover/art/showreel-c3-why-laces-undone.jpg"
-  }
+  },
+  "askNote": "Play this one with sound. The studio checked the picture and the cover, but nobody has listened to the sound."
  },
  "showreel-128-crookedx": {
   "channel": "web",
@@ -13088,8 +13158,7 @@
   "note": "27 Dec 2026: made by thread 'Run One Last Thing', which sends the video, cover and words. Uploads only on the client's approval in the app.",
   "postOn": "2027-01-09",
   "postAt": "13:00",
-  "hidden": true,
-  "status": "finishing",
+  "hidden": false,
   "aiLabel": false,
   "caption": "Every evening, the lift stops at floor four.\nNobody ever gets in.\n\nA short animated story about neighbours, and the ones we don't notice.\n\nSend this to a neighbour you should say hello to.\n\nFollow for another small story.\nWho do you always wave to?",
   "concept": "One Last Thing Nº 18: a small boy presses floor four for his neighbour every evening, and the man never looks up from his phone to see who is waving there. The evening the lift doesn't stop, he presses four himself. He is the man from The green pen.",
@@ -13111,6 +13180,12 @@
   "cover": {
    "image": "scripts/cover/art/showreel-story-18-look-up.jpg"
   },
+  "looked": {
+   "ok": true,
+   "line": "Frames of the stored final passed; judged on frames, not on sound",
+   "by": "coordinator",
+   "at": "2026-12-28T01:30:00Z"
+  },
   "askNote": "Please play this one with sound. It has a soft live piano at the end, and all its sounds are real recordings. The studio could only check them on meters."
  },
  "showreel-tech-night-photos": {
@@ -13120,8 +13195,7 @@
   "note": "27 Dec 2026, thread 'Rethink the Tech channel': made in Blender. Uploads only on the client's approval in the app.",
   "postOn": "2027-01-02",
   "postAt": "14:00",
-  "hidden": true,
-  "status": "finishing",
+  "hidden": false,
   "aiLabel": false,
   "caption": "Dark, grainy night photos? Try night mode before you buy a new phone. 🌙\n\nHow to use it:\n1. It turns on by itself when the light is low. iPhone: 11 and most later models. Pixel: it is called Night Sight.\n2. Lean the phone on something steady, like a cup.\n3. Tap once and wait until it has finished.\n4. Still too dark on an iPhone? Open the night mode button and slide the timer to Max. It then collects light for longer.\n\nGood to know:\nPeople who move will still look blurry, so ask them to hold still too.\nCandle flames can turn out plain white.\nThe iPhone SE models have no night mode, and neither do many older phones.\n\nThe photos in the video are drawn to show the difference. Your results depend on your phone and the light.\n\nNot sponsored. Sources: Apple Support and Google Pixel Camera Help.\n\nSend this to whoever takes the blurry birthday photos.\n\nFollow for more straight gadget answers.\nWhich phone do you take night photos with? 👇",
   "about": "How night mode makes dark photos clear, how to hold the phone still for it, and when a newer phone is worth it.",
@@ -13160,7 +13234,14 @@
    "payoff": "check"
   },
   "format": "quickmyth",
-  "device": "phone"
+  "device": "phone",
+  "askNote": "Please play it with the sound on. The studio could only measure the sound, not hear it.",
+  "looked": {
+   "ok": true,
+   "line": "Finished film passed on the picture",
+   "by": "the coordinator, 28 Dec (picture)",
+   "at": "2026-12-28T01:05:00Z"
+  }
  },
  "showreel-c3-why-oil-fire": {
   "channel": "c3",
@@ -13219,5 +13300,794 @@
   "cover": {
    "image": "scripts/cover/art/showreel-c3-why-oil-fire.jpg"
   }
+ },
+ "showreel-toggle-16-dark-mode": {
+  "channel": "toggle",
+  "title": "Dark mode",
+  "note": "27 Dec 2026: made by thread 'Run re.toggle (ongoing)'. Film made by toggle-film.yml. Uploads only on the client's approval in the app.",
+  "postOn": "2026-12-28",
+  "postAt": "18:00",
+  "hidden": false,
+  "aiLabel": false,
+  "igAiLabel": true,
+  "caption": "Everything looks better after dark.\n\nA dark mode switch, a wall of tiles and real recorded sounds.\n\nLight or dark: which one are you?\n\nSound on. Follow for more everyday controls, made beautiful.",
+  "concept": "re.toggle No 16: A big switch sits on a wall of small ivory tiles. It flips, and the tiles turn over in a wave until the wall is midnight blue and the word Light has become Dark; then it flips back.",
+  "about": "A big switch sits on a wall of small ivory tiles. It flips, and the tiles turn over in a wave until the wall is midnight blue and the word Light has become Dark; then it flips back.",
+  "hashtags": [
+   "#uianimation",
+   "#satisfying",
+   "#darkmode",
+   "#uidesign",
+   "#motiondesign"
+  ],
+  "keywords": [
+   "satisfying animation",
+   "ui animation",
+   "dark mode",
+   "light or dark mode",
+   "toggle switch",
+   "ui design"
+  ],
+  "style": {
+   "lengthS": 6.0,
+   "hero": "large pill switch on a wall of turning tiles",
+   "look": "ivory turning to midnight blue, coral edges while the tiles turn"
+  },
+  "sources": [],
+  "cover": {
+   "image": "scripts/cover/art/showreel-toggle-16-dark-mode.jpg"
+  },
+  "looked": {
+   "ok": true,
+   "line": "One flip and the wall of tiles turns over from ivory to midnight blue",
+   "by": "coordinator 27 Dec 2:42 PM IST",
+   "at": "2026-12-27T09:12:00Z"
+  },
+  "askNote": "Play it with sound. The studio can only measure sound, not hear it.",
+  "slotNote": "27 Dec 2026: seven re.toggle pieces on Mon 28 Dec, every two hours (client, 27 Dec 15:26 IST). The studio uploads it, so no push reminder.",
+  "noReminder": true,
+  "newSlot": {
+   "day": "2026-12-28",
+   "at": "18:00",
+   "since": "2026-12-27T10:46:16Z"
+  }
+ },
+ "showreel-toggle-17-shuffle": {
+  "channel": "toggle",
+  "title": "Shuffle",
+  "note": "27 Dec 2026: made by thread 'Run re.toggle (ongoing)'. Film made by toggle-film.yml. Uploads only on the client's approval in the app.",
+  "postOn": "2026-12-28",
+  "postAt": "12:00",
+  "hidden": false,
+  "aiLabel": false,
+  "igAiLabel": true,
+  "caption": "Everything in its place. Then one tap.\n\nA shuffle button, rings of candy-coloured balls and real recorded sounds.\n\nMixed or sorted: which one feels better?\n\nSound on. Follow for more everyday controls, made beautiful.",
+  "concept": "re.toggle No 17: The shuffle button from a music app sits in rings of glossy balls sorted by colour. One press and every ring glides round by its own amount until the colours are mixed; one more and they all glide back into order.",
+  "about": "The shuffle button from a music app sits in rings of glossy balls sorted by colour. One press and every ring glides round by its own amount until the colours are mixed; one more and they all glide back into order.",
+  "hashtags": [
+   "#uianimation",
+   "#satisfying",
+   "#coloursorting",
+   "#uidesign",
+   "#motiondesign"
+  ],
+  "keywords": [
+   "satisfying animation",
+   "ui animation",
+   "shuffle button",
+   "colour sorting",
+   "satisfying balls",
+   "ui design"
+  ],
+  "style": {
+   "lengthS": 7.6,
+   "hero": "large pill-shaped shuffle button ringed by balls",
+   "look": "violet, pink, orange and cream balls on a pale board"
+  },
+  "sources": [],
+  "cover": {
+   "image": "scripts/cover/art/showreel-toggle-17-shuffle.jpg"
+  },
+  "looked": {
+   "ok": true,
+   "line": "One press and rings of glossy balls glide round until every colour is mixed",
+   "by": "coordinator 27 Dec 4:12 PM IST (frames, not sound)",
+   "at": "2026-12-27T10:46:50Z"
+  },
+  "askNote": "Play it with sound. The studio can only measure sound, not hear it.",
+  "slotNote": "27 Dec 2026: seven re.toggle pieces on Mon 28 Dec, every two hours (client, 27 Dec 15:26 IST). The studio uploads it, so no push reminder.",
+  "noReminder": true
+ },
+ "showreel-toggle-18-timer": {
+  "channel": "toggle",
+  "title": "Timer",
+  "note": "27 Dec 2026: made by thread 'Run re.toggle (ongoing)'. Film made by toggle-film.yml. Uploads only on the client's approval in the app.",
+  "postOn": "2026-12-29",
+  "postAt": "12:00",
+  "hidden": false,
+  "aiLabel": false,
+  "igAiLabel": true,
+  "caption": "Five seconds, folded away.\n\nA satisfying 3D paper fan that counts down like a timer. Every sound is a real recording.\n\nWhat do you set a timer for most?\n\nSound on. Follow for more everyday controls, made beautiful.",
+  "concept": "re.toggle No 18: A round timer button sits in the middle of one big paper fan. As five real seconds run out the fan folds away; at nought a small bell rings, and the fan sweeps open again.",
+  "about": "A round timer button sits in the middle of one big paper fan. As five real seconds run out the fan folds away; at nought a small bell rings, and the fan sweeps open again.",
+  "hashtags": [
+   "#timer",
+   "#satisfying",
+   "#3danimation",
+   "#uidesign",
+   "#motiondesign"
+  ],
+  "keywords": [
+   "countdown timer animation",
+   "satisfying paper folding",
+   "paper fan",
+   "satisfying 3d animation",
+   "5 second timer",
+   "ui design"
+  ],
+  "style": {
+   "lengthS": 7.7,
+   "hero": "round white timer button on a pleated paper fan",
+   "look": "cream, coral and red paper on plain blush"
+  },
+  "sources": [],
+  "cover": {
+   "image": "scripts/cover/art/showreel-toggle-18-timer.jpg"
+  },
+  "looked": {
+   "ok": true,
+   "line": "A round white button on a pleated paper fan; the fan folds away as five seconds run out, a bell, and it sweeps open again",
+   "by": "the coordinator",
+   "at": "2026-12-27T11:46:25Z"
+  },
+  "askNote": "Play it with sound. The studio can only measure sound, not hear it.",
+  "slotNote": "27 Dec 2026: re.toggle runs at least five pieces a day from Tue 29 Dec, every two hours (client, 27 Dec 19:36 IST). The studio uploads it, so no push reminder.",
+  "noReminder": true
+ },
+ "showreel-toggle-19-private": {
+  "channel": "toggle",
+  "title": "Private",
+  "note": "27 Dec 2026: parked. The client didn't like the curtain (27 Dec 23:03 IST), also in the reworked film. Files kept; not for approval.",
+  "postOn": "2026-12-29",
+  "postAt": "17:00",
+  "hidden": true,
+  "aiLabel": false,
+  "igAiLabel": true,
+  "caption": "Close the curtain. The rest can wait.\n\nA satin curtain opens and closes with one switch. A satisfying 3D animation with real recorded sounds.\n\nWould you leave it open or closed?\n\nSound on. Follow for more everyday controls, made beautiful.",
+  "concept": "re.toggle No 19: A white switch slides and a yellow satin curtain glides across a plain blue wall. The soft light behind it glows through the cloth. The switch slides back and the curtain draws open again.",
+  "about": "A white switch slides and a yellow satin curtain glides across a plain blue wall. The soft light behind it glows through the cloth. The switch slides back and the curtain draws open again.",
+  "hashtags": [
+   "#curtain",
+   "#satisfying",
+   "#3danimation",
+   "#uidesign",
+   "#motiondesign"
+  ],
+  "keywords": [
+   "satisfying curtain",
+   "curtain opening",
+   "curtain sound",
+   "toggle switch animation",
+   "satisfying 3d animation",
+   "satin cloth simulation"
+  ],
+  "style": {
+   "lengthS": 8.0,
+   "hero": "large white switch in front of a yellow satin curtain",
+   "look": "butter yellow satin on one plain blue wall"
+  },
+  "sources": [],
+  "cover": {
+   "image": "scripts/cover/art/showreel-toggle-19-private.jpg"
+  },
+  "looked": {
+   "ok": true,
+   "line": "private, passed by the coordinator",
+   "by": "the coordinator, 27 Dec (film)",
+   "at": "2026-12-27T16:56:27Z"
+  },
+  "askNote": "Reworked from your note: the garden view is gone. Only the curtain, the switch and a plain blue wall.",
+  "slotNote": "27 Dec 2026: re.toggle runs at least five pieces a day from Tue 29 Dec, every two hours (client, 27 Dec 19:36 IST). The studio uploads it, so no push reminder.",
+  "noReminder": true
+ },
+ "showreel-toggle-20-refresh": {
+  "channel": "toggle",
+  "title": "Refresh",
+  "note": "27 Dec 2026: made by thread 'Run re.toggle (ongoing)'. Film made by toggle-film.yml. Uploads only on the client's approval in the app.",
+  "postOn": "2026-12-29",
+  "postAt": "18:00",
+  "hidden": false,
+  "aiLabel": false,
+  "igAiLabel": true,
+  "caption": "Some days just need a fresh colour.\n\nA satisfying 3D animation of pull to refresh, made of soft jelly. Every sound is a real recording.\n\nWhich colour should come next?\n\nSound on. Follow for more everyday screens, made beautiful.",
+  "concept": "re.toggle No 20: Soft pink jelly is pulled down into a drop. Let go, it settles back, and a new colour runs out through the whole scene. The next pull brings the pink back.",
+  "about": "Soft pink jelly is pulled down into a drop. Let go, it settles back, and a new colour runs out through the whole scene. The next pull brings the pink back.",
+  "hashtags": [
+   "#jelly",
+   "#satisfying",
+   "#3danimation",
+   "#uidesign",
+   "#motiondesign"
+  ],
+  "keywords": [
+   "satisfying 3d animation",
+   "satisfying jelly",
+   "pull to refresh animation",
+   "jelly animation",
+   "satisfying sounds",
+   "ui design"
+  ],
+  "style": {
+   "lengthS": 10.0,
+   "hero": "a drop of soft jelly with a refresh arrow in it",
+   "look": "glossy pink jelly that turns sky blue"
+  },
+  "sources": [],
+  "cover": {
+   "image": "scripts/cover/art/showreel-toggle-20-refresh.jpg"
+  },
+  "looked": {
+   "ok": true,
+   "line": "Soft pink jelly is pulled down into a drop, lets go, and a new colour runs through the whole scene",
+   "by": "the coordinator, 27 Dec (picture)",
+   "at": "2026-12-27T15:51:29Z"
+  },
+  "askNote": "Play it with sound. The studio can only measure sound, not hear it.",
+  "slotNote": "27 Dec 2026: re.toggle runs at least five pieces a day from Tue 29 Dec, every two hours (client, 27 Dec 19:36 IST). The studio uploads it, so no push reminder.",
+  "noReminder": true
+ },
+ "showreel-toggle-25-charging": {
+  "channel": "toggle",
+  "title": "Charging",
+  "note": "27 Dec 2026: made by thread 'Run re.toggle (ongoing)'. Film made by toggle-film.yml. Uploads only on the client's approval in the app.",
+  "postOn": "2026-12-29",
+  "postAt": "20:00",
+  "hidden": false,
+  "aiLabel": false,
+  "igAiLabel": false,
+  "caption": "Slowly, and then all at once: full.\n\nA glass battery charging with honey instead of power. A satisfying 3D animation with real recorded sounds.\n\nWhat charges you up?\n\nSound on. Follow for more everyday screens, made beautiful.",
+  "concept": "re.toggle No 25: Honey runs down into a glass battery. As it fills, the room goes from night blue through rose to gold.",
+  "about": "Honey runs down into a glass battery. As it fills, the room goes from night blue through rose to gold.",
+  "hashtags": [
+   "#honey",
+   "#satisfying",
+   "#3danimation",
+   "#uidesign",
+   "#motiondesign"
+  ],
+  "keywords": [
+   "battery charging animation",
+   "satisfying honey",
+   "liquid battery",
+   "satisfying 3d animation",
+   "pouring sounds",
+   "ui design"
+  ],
+  "style": {
+   "lengthS": 10.0,
+   "hero": "a glass battery filling with honey",
+   "look": "night blue that turns to gold"
+  },
+  "sources": [],
+  "cover": {
+   "image": "scripts/cover/art/showreel-toggle-25-charging.jpg"
+  },
+  "looked": {
+   "ok": true,
+   "line": "Honey fills a glass battery and the whole room turns gold",
+   "by": "the coordinator, 27 Dec (picture)",
+   "at": "2026-12-27T15:51:31Z"
+  },
+  "askNote": "Play it with sound. The studio can only measure sound, not hear it.",
+  "slotNote": "27 Dec 2026: re.toggle runs at least five pieces a day from Tue 29 Dec, every two hours (client, 27 Dec 19:36 IST). The studio uploads it, so no push reminder.",
+  "noReminder": true
+ },
+ "showreel-toggle-27-newyear": {
+  "channel": "toggle",
+  "title": "New year",
+  "note": "27 Dec 2026: made by thread 'Run re.toggle (ongoing)'. Film made by toggle-film.yml. Uploads only on the client's approval in the app.",
+  "postOn": "2026-12-31",
+  "postAt": "23:00",
+  "hidden": false,
+  "aiLabel": false,
+  "igAiLabel": false,
+  "caption": "One minute to go.\n\nA flip clock counts the last minute down to midnight, with real recorded sounds.\n\nWhat's the first thing you'll do in the new year?\n\nSound on. Follow for more everyday screens, made beautiful.",
+  "concept": "re.toggle No 27: A flip clock turns from 23:59 to 00:00, card by card. As the last one lands, the night blue fills with warm orange and a few distant fireworks go off.",
+  "about": "A flip clock turns from 23:59 to 00:00, card by card. As the last one lands, the night blue fills with warm orange and a few distant fireworks go off.",
+  "hashtags": [
+   "#newyear",
+   "#satisfying",
+   "#3danimation",
+   "#uidesign",
+   "#motiondesign"
+  ],
+  "keywords": [
+   "new year countdown",
+   "flip clock",
+   "new year clock",
+   "flip clock animation",
+   "new year 2027",
+   "satisfying 3d animation"
+  ],
+  "style": {
+   "lengthS": 8.0,
+   "hero": "a big flip clock at 23:59",
+   "look": "midnight blue that turns to warm orange"
+  },
+  "sources": [],
+  "cover": {
+   "image": "scripts/cover/art/showreel-toggle-27-newyear.jpg"
+  },
+  "looked": {
+   "ok": true,
+   "line": "newyear, reworked from his notes, passed by the coordinator",
+   "by": "the coordinator, 27 Dec (film)",
+   "at": "2026-12-27T18:58:09Z"
+  },
+  "askNote": "New sound that no other reel uses: a real catch for each falling number, an old clock at midnight and distant fireworks. The picture is the same.",
+  "slotNote": "27 Dec 2026: re.toggle runs at least five pieces a day from Tue 29 Dec, every two hours (client, 27 Dec 19:36 IST). The studio uploads it, so no push reminder.",
+  "noReminder": true,
+  "onlyOn": "2026-12-31",
+  "queueFrom": "2026-12-31 21:30"
+ },
+ "showreel-toggle-26-zoom": {
+  "channel": "toggle",
+  "title": "Zoom",
+  "note": "27 Dec 2026: made by thread 'Run re.toggle (ongoing)'. Film made by toggle-film.yml. Uploads only on the client's approval in the app.",
+  "postOn": "2026-12-30",
+  "postAt": "12:00",
+  "hidden": false,
+  "aiLabel": false,
+  "igAiLabel": true,
+  "caption": "Slow down. Come closer.\n\nA water drop slides down a page and magnifies every line. A satisfying 3D animation with real recorded sounds.\n\nWhich small thing made your day today?\n\nSound on. Follow for more everyday screens, made beautiful.",
+  "concept": "re.toggle No 26: A drop of water rests on a printed page and slides down it slowly. Each short line grows as it passes under the drop; then it slips off the page and the next one arrives.",
+  "about": "A drop of water rests on a printed page and slides down it slowly. Each short line grows as it passes under the drop; then it slips off the page and the next one arrives.",
+  "hashtags": [
+   "#waterdrop",
+   "#satisfying",
+   "#3danimation",
+   "#uidesign",
+   "#motiondesign"
+  ],
+  "keywords": [
+   "satisfying 3d animation",
+   "water drop magnifying glass",
+   "water drop animation",
+   "macro water drop",
+   "water sounds",
+   "ui design"
+  ],
+  "style": {
+   "lengthS": 10.0,
+   "hero": "one large clear drop of water on a page",
+   "look": "white paper, black letters, clear water"
+  },
+  "sources": [],
+  "cover": {
+   "image": "scripts/cover/art/showreel-toggle-26-zoom.jpg"
+  },
+  "looked": {
+   "ok": true,
+   "line": "Zoom, passed by the coordinator",
+   "by": "the coordinator, 27 Dec (film)",
+   "at": "2026-12-27T16:00:58Z"
+  },
+  "askNote": "Play it with sound. The studio can only measure sound, not hear it.",
+  "slotNote": "27 Dec 2026: re.toggle runs at least five pieces a day from Tue 29 Dec, every two hours (client, 27 Dec 19:36 IST). The studio uploads it, so no push reminder.",
+  "noReminder": true
+ },
+ "showreel-toggle-28-read": {
+  "channel": "toggle",
+  "title": "Mark all as read",
+  "note": "27 Dec 2026: made by thread 'Run re.toggle (ongoing)'. Film made by toggle-film.yml. Uploads only on the client's approval in the app.",
+  "postOn": "2026-12-29",
+  "postAt": "22:00",
+  "hidden": false,
+  "aiLabel": false,
+  "igAiLabel": false,
+  "caption": "Clear them all before the year ends.\n\nNine notification badges you can pop like bubble wrap, with real recorded sounds.\n\nHow many unread messages do you have right now?\n\nSound on. Follow for more everyday screens, made beautiful.",
+  "concept": "re.toggle No 28: Nine glossy red blisters are pressed flat one after another until nothing red is left. A quiet moment, then they fill up again.",
+  "about": "Nine glossy red blisters are pressed flat one after another until nothing red is left. A quiet moment, then they fill up again.",
+  "hashtags": [
+   "#bubblewrap",
+   "#satisfying",
+   "#3danimation",
+   "#uidesign",
+   "#motiondesign"
+  ],
+  "keywords": [
+   "bubble wrap popping",
+   "satisfying pop sounds",
+   "notification badge",
+   "satisfying 3d animation",
+   "unread messages",
+   "ui design"
+  ],
+  "style": {
+   "lengthS": 8.0,
+   "hero": "nine glossy red blisters on a pale sheet",
+   "look": "glossy red on warm white"
+  },
+  "sources": [],
+  "cover": {
+   "image": "scripts/cover/art/showreel-toggle-28-read.jpg"
+  },
+  "looked": {
+   "ok": true,
+   "line": "Mark all as read, passed by the coordinator",
+   "by": "the coordinator, 27 Dec (film)",
+   "at": "2026-12-27T16:10:29Z"
+  },
+  "askNote": "Play it with sound. The studio can only measure sound, not hear it.",
+  "slotNote": "27 Dec 2026: re.toggle runs at least five pieces a day from Tue 29 Dec, every two hours (client, 27 Dec 19:36 IST). The studio uploads it, so no push reminder.",
+  "noReminder": true
+ },
+ "showreel-toggle-24-like": {
+  "channel": "toggle",
+  "title": "Like",
+  "note": "27 Dec 2026: made by thread 'Run re.toggle (ongoing)'. Film made by toggle-film.yml. Uploads only on the client's approval in the app.",
+  "postOn": "2026-12-30",
+  "postAt": "16:00",
+  "hidden": false,
+  "aiLabel": false,
+  "igAiLabel": false,
+  "caption": "Take one deep breath for someone you like.\n\nA flat red heart blows up like a balloon. A satisfying 3D animation of the like button, with real recorded sounds.\n\nWho gets this one?\n\nSound on. Follow for more everyday screens, made beautiful.",
+  "concept": "re.toggle No 24: A flat, pale heart fills with one long breath until it is a tight red balloon and the whole page warms with it. It rests, then breathes out.",
+  "about": "A flat, pale heart fills with one long breath until it is a tight red balloon and the whole page warms with it. It rests, then breathes out.",
+  "hashtags": [
+   "#heart",
+   "#satisfying",
+   "#3danimation",
+   "#uidesign",
+   "#motiondesign"
+  ],
+  "keywords": [
+   "heart balloon",
+   "like button animation",
+   "satisfying 3d animation",
+   "heart animation",
+   "satisfying sounds",
+   "ui design"
+  ],
+  "style": {
+   "lengthS": 8.0,
+   "hero": "a flat heart that fills into a glossy red balloon",
+   "look": "cream that warms to coral, glossy red"
+  },
+  "sources": [],
+  "cover": {
+   "image": "scripts/cover/art/showreel-toggle-24-like.jpg"
+  },
+  "looked": {
+   "ok": true,
+   "line": "Like, passed by the coordinator",
+   "by": "the coordinator, 27 Dec (film)",
+   "at": "2026-12-27T16:10:37Z"
+  },
+  "askNote": "Play it with sound. The studio can only measure sound, not hear it.",
+  "slotNote": "27 Dec 2026: re.toggle runs at least five pieces a day from Tue 29 Dec, every two hours (client, 27 Dec 19:36 IST). The studio uploads it, so no push reminder.",
+  "noReminder": true
+ },
+ "showreel-toggle-23-typing": {
+  "channel": "toggle",
+  "title": "Typing",
+  "note": "27 Dec 2026: made by thread 'Run re.toggle (ongoing)'. Film made by toggle-film.yml. Uploads only on the client's approval in the app.",
+  "postOn": "2026-12-29",
+  "postAt": "21:00",
+  "hidden": false,
+  "aiLabel": false,
+  "igAiLabel": false,
+  "caption": "Someone is about to say something nice.\n\nThe three typing dots from your chat, as a soft satisfying 3D animation with real recorded sounds.\n\nWho do you hope it is?\n\nSound on. Follow for more everyday screens, made beautiful.",
+  "concept": "re.toggle No 23: Three violet dots swell out of a soft white speech bubble one after another, and sink back in.",
+  "about": "Three violet dots swell out of a soft white speech bubble one after another, and sink back in.",
+  "hashtags": [
+   "#typing",
+   "#satisfying",
+   "#3danimation",
+   "#uidesign",
+   "#motiondesign"
+  ],
+  "keywords": [
+   "typing dots animation",
+   "satisfying 3d animation",
+   "typing indicator",
+   "chat bubble animation",
+   "keyboard typing sounds",
+   "ui design"
+  ],
+  "style": {
+   "lengthS": 7.2,
+   "hero": "a soft speech bubble with three violet dots",
+   "look": "lilac wall, pearl white bubble"
+  },
+  "sources": [],
+  "cover": {
+   "image": "scripts/cover/art/showreel-toggle-23-typing.jpg"
+  },
+  "looked": {
+   "ok": true,
+   "line": "typing, reworked from his notes, passed by the coordinator",
+   "by": "the coordinator, 27 Dec (film)",
+   "at": "2026-12-27T18:57:46Z"
+  },
+  "askNote": "From your note: the drops and marimba it shared with other reels are gone. Each dot now sounds like one real keyboard key. The picture is the same.",
+  "slotNote": "27 Dec 2026: re.toggle runs at least five pieces a day from Tue 29 Dec, every two hours (client, 27 Dec 19:36 IST). The studio uploads it, so no push reminder.",
+  "noReminder": true
+ },
+ "showreel-toggle-21-weather": {
+  "channel": "toggle",
+  "title": "Sunny soon",
+  "note": "27 Dec 2026: made by thread 'Run re.toggle (ongoing)'. Film made by toggle-film.yml. Uploads only on the client's approval in the app.",
+  "postOn": "2026-12-29",
+  "postAt": "18:00",
+  "hidden": false,
+  "aiLabel": false,
+  "igAiLabel": true,
+  "caption": "Give it a minute, the sun is on its way.\n\nA cloud slides off the sun in a little weather app, with a real breeze and a real blackbird.\n\nWhat's the weather where you are?\n\nSound on. Follow for more everyday screens, made beautiful.",
+  "concept": "re.toggle No 21: A soft cloud drifts off the sun behind a pane of glass. The light spreads from the sun across the whole wall, the degrees roll up from 18 to 24 and a blackbird sings; then the next cloud comes along.",
+  "about": "A soft cloud drifts off the sun behind a pane of glass. The light spreads from the sun across the whole wall, the degrees roll up from 18 to 24 and a blackbird sings; then the next cloud comes along.",
+  "hashtags": [
+   "#weather",
+   "#satisfying",
+   "#3danimation",
+   "#uidesign",
+   "#motiondesign"
+  ],
+  "keywords": [
+   "satisfying 3d animation",
+   "weather app animation",
+   "sun and clouds animation",
+   "weather widget design",
+   "birdsong",
+   "ui design"
+  ],
+  "style": {
+   "lengthS": 11.0,
+   "hero": "a small soft cloud and the sun in a pane of glass",
+   "look": "night blue wall that warms to apricot, clean blue sky"
+  },
+  "sources": [],
+  "cover": {
+   "image": "scripts/cover/art/showreel-toggle-21-weather.jpg"
+  },
+  "looked": {
+   "ok": true,
+   "line": "weather, reworked from his notes, passed by the coordinator",
+   "by": "the coordinator, 27 Dec (film)",
+   "at": "2026-12-27T18:57:24Z"
+  },
+  "askNote": "From your note: when the sun comes out, its light now spreads over the whole wall, from night blue to warm apricot, and the degrees roll up. New sound too: one breeze and one blackbird, used in no other reel.",
+  "slotNote": "27 Dec 2026: re.toggle runs at least five pieces a day from Tue 29 Dec, every two hours (client, 27 Dec 19:36 IST). The studio uploads it, so no push reminder.",
+  "noReminder": true
+ },
+ "showreel-toggle-30-cradle": {
+  "channel": "toggle",
+  "title": "Syncing",
+  "note": "27 Dec 2026: made by thread 'Run re.toggle (ongoing)'. Film made by toggle-film.yml. Uploads only on the client's approval in the app.",
+  "postOn": "2026-12-29",
+  "postAt": "19:00",
+  "hidden": false,
+  "aiLabel": false,
+  "igAiLabel": false,
+  "caption": "Back and forth, until everything matches.\n\nA Newton's cradle where the colour jumps with every knock. Every sound is a real recording.\n\nWhich two things in your life need to sync?\n\nSound on. Follow for more everyday screens, made beautiful.",
+  "concept": "re.toggle No 30: Four white china balls hang in a row. An orange one swings in, its colour runs through the row, and the last ball swings out in orange. Then it all comes back.",
+  "about": "Four white china balls hang in a row. An orange one swings in, its colour runs through the row, and the last ball swings out in orange. Then it all comes back.",
+  "hashtags": [
+   "#newtonscradle",
+   "#satisfying",
+   "#3danimation",
+   "#uidesign",
+   "#motiondesign"
+  ],
+  "keywords": [
+   "newton's cradle",
+   "satisfying 3d animation",
+   "satisfying loop",
+   "sync animation",
+   "newtons cradle sound",
+   "ui design"
+  ],
+  "style": {
+   "lengthS": 8.4,
+   "hero": "four hanging china balls, one of them orange",
+   "look": "warm cream wall, white porcelain and orange"
+  },
+  "sources": [],
+  "cover": {
+   "image": "scripts/cover/art/showreel-toggle-30-cradle.jpg"
+  },
+  "looked": {
+   "ok": true,
+   "line": "cradle, reworked from his notes, passed by the coordinator",
+   "by": "the coordinator, 27 Dec (film)",
+   "at": "2026-12-27T18:57:32Z"
+  },
+  "askNote": "From your note: a plain light wall, softer balls and a slower swing. The sound is now one soft knock at each touch.",
+  "slotNote": "27 Dec 2026: re.toggle runs at least five pieces a day from Tue 29 Dec, every two hours (client, 27 Dec 19:36 IST). The studio uploads it, so no push reminder.",
+  "noReminder": true
+ },
+ "showreel-toggle-31-pairing": {
+  "channel": "toggle",
+  "title": "Pairing",
+  "note": "27 Dec 2026: made by thread 'Run re.toggle (ongoing)'. Film made by toggle-film.yml. Uploads only on the client's approval in the app.",
+  "postOn": "2026-12-29",
+  "postAt": "17:00",
+  "hidden": false,
+  "aiLabel": false,
+  "igAiLabel": false,
+  "caption": "Some things only come clear when you're close.\n\nTwo milky drops of liquid touch and turn clear, with real recorded sounds.\n\nWho would you pair with right now?\n\nSound on. Follow for more everyday screens, made beautiful.",
+  "concept": "re.toggle No 31: Two milk-white drops drift together and melt into one. They turn clear from the join outwards, show a phone and headphones underneath, and warm orange light fills the scene. Then they part and turn milky again.",
+  "about": "Two milk-white drops drift together and melt into one. They turn clear from the join outwards, show a phone and headphones underneath, and warm orange light fills the scene. Then they part and turn milky again.",
+  "hashtags": [
+   "#liquid",
+   "#satisfying",
+   "#3danimation",
+   "#uidesign",
+   "#motiondesign"
+  ],
+  "keywords": [
+   "satisfying liquid",
+   "liquid animation",
+   "satisfying 3d animation",
+   "bluetooth pairing",
+   "water drops merging",
+   "ui design"
+  ],
+  "style": {
+   "lengthS": 8.0,
+   "hero": "two soft milky drops on a lilac surface",
+   "look": "lilac that warms to coral, orange liquid"
+  },
+  "sources": [],
+  "cover": {
+   "image": "scripts/cover/art/showreel-toggle-31-pairing.jpg"
+  },
+  "looked": {
+   "ok": true,
+   "line": "pairing, reworked from his notes, passed by the coordinator",
+   "by": "the coordinator, 27 Dec (film)",
+   "at": "2026-12-27T18:57:16Z"
+  },
+  "askNote": "From your note: the music notes and squelch are gone. One real plop when the drops touch, a smaller one when they part. The picture is the same.",
+  "slotNote": "27 Dec 2026: re.toggle runs at least five pieces a day from Tue 29 Dec, every two hours (client, 27 Dec 19:36 IST). The studio uploads it, so no push reminder.",
+  "noReminder": true
+ },
+ "showreel-toggle-29-marble": {
+  "channel": "toggle",
+  "title": "Downloading",
+  "note": "27 Dec 2026: made by thread 'Run re.toggle (ongoing)'. Film made by toggle-film.yml. Uploads only on the client's approval in the app.",
+  "postOn": "2026-12-30",
+  "postAt": "12:00",
+  "hidden": false,
+  "aiLabel": false,
+  "igAiLabel": false,
+  "caption": "Let it roll. It'll get there.\n\nA little marble run that paints its own way down. Every sound is a real recording.\n\nWhat are you waiting for right now?\n\nSound on. Follow for more everyday screens, made beautiful.",
+  "concept": "re.toggle No 29: A white china ball rolls down one long groove and paints it orange as it goes. The full colour rests for a moment, slides away, and the next ball comes in.",
+  "about": "A white china ball rolls down one long groove and paints it orange as it goes. The full colour rests for a moment, slides away, and the next ball comes in.",
+  "hashtags": [
+   "#marblerun",
+   "#satisfying",
+   "#3danimation",
+   "#uidesign",
+   "#motiondesign"
+  ],
+  "keywords": [
+   "marble run",
+   "satisfying marble run",
+   "satisfying 3d animation",
+   "download animation",
+   "ball rolling sound",
+   "ui design"
+  ],
+  "style": {
+   "lengthS": 9.0,
+   "hero": "a white china ball in a deep groove",
+   "look": "sky blue wall, orange paint"
+  },
+  "sources": [],
+  "cover": {
+   "image": "scripts/cover/art/showreel-toggle-29-marble.jpg"
+  },
+  "looked": {
+   "ok": true,
+   "line": "marble, reworked from his notes, passed by the coordinator",
+   "by": "the coordinator, 27 Dec (film)",
+   "at": "2026-12-27T18:58:01Z"
+  },
+  "askNote": "New sound that no other reel uses: only a real rolling coin, as the ball rolls. The picture is the same.",
+  "slotNote": "27 Dec 2026: re.toggle runs at least five pieces a day from Tue 29 Dec, every two hours (client, 27 Dec 19:36 IST). The studio uploads it, so no push reminder.",
+  "noReminder": true
+ },
+ "showreel-toggle-22-loading": {
+  "channel": "toggle",
+  "title": "Loading",
+  "note": "27 Dec 2026: made by thread 'Run re.toggle (ongoing)'. Film made by toggle-film.yml. Uploads only on the client's approval in the app.",
+  "postOn": "2026-12-29",
+  "postAt": "20:00",
+  "hidden": false,
+  "aiLabel": false,
+  "igAiLabel": true,
+  "caption": "Almost there. Stay for the last bit.\n\nA loading circle drawn in thick blue paint. A satisfying 3D animation with real recorded sounds.\n\nDid you wait for the 100%?\n\nSound on. Follow for more everyday screens, made beautiful.",
+  "concept": "re.toggle No 22: A bead of thick blue paint runs round a groove until its two ends meet and melt into one ring. It rests, then its tail runs after its head.",
+  "about": "A bead of thick blue paint runs round a groove until its two ends meet and melt into one ring. It rests, then its tail runs after its head.",
+  "hashtags": [
+   "#loading",
+   "#satisfying",
+   "#3danimation",
+   "#uidesign",
+   "#motiondesign"
+  ],
+  "keywords": [
+   "loading animation",
+   "satisfying paint",
+   "loading circle",
+   "satisfying 3d animation",
+   "satisfying loop",
+   "ui design"
+  ],
+  "style": {
+   "lengthS": 9.0,
+   "hero": "a ring of thick blue paint in a groove",
+   "look": "cobalt blue on yellow"
+  },
+  "sources": [],
+  "cover": {
+   "image": "scripts/cover/art/showreel-toggle-22-loading.jpg"
+  },
+  "looked": {
+   "ok": true,
+   "line": "loading, reworked from his notes, passed by the coordinator",
+   "by": "the coordinator, 27 Dec (film)",
+   "at": "2026-12-27T18:57:39Z"
+  },
+  "askNote": "New sound that no other reel uses: a real paint brush on canvas that follows the paint. The picture is the same.",
+  "slotNote": "27 Dec 2026: re.toggle runs at least five pieces a day from Tue 29 Dec, every two hours (client, 27 Dec 19:36 IST). The studio uploads it, so no push reminder.",
+  "noReminder": true
+ },
+ "showreel-toggle-32-domino": {
+  "channel": "toggle",
+  "title": "Delivered",
+  "note": "27 Dec 2026: made by thread 'Run re.toggle (ongoing)'. Film made by toggle-film.yml. Uploads only on the client's approval in the app.",
+  "postOn": "2026-12-29",
+  "postAt": "22:00",
+  "hidden": false,
+  "aiLabel": false,
+  "igAiLabel": false,
+  "caption": "One small push, all the way to you.\n\nFalling dominoes that turn into a message. Every sound is a real recording.\n\nWhat are you waiting to hear back about?\n\nSound on. Follow for more everyday screens, made beautiful.",
+  "concept": "re.toggle No 32: Seventeen ivory dominoes stand in a wide S. The first one leans, and the row falls towards you, each tile landing blue side up. The last, larger one lands with a white tick. Then they all stand up again, last to first.",
+  "about": "Seventeen ivory dominoes stand in a wide S. The first one leans, and the row falls towards you, each tile landing blue side up. The last, larger one lands with a white tick. Then they all stand up again, last to first.",
+  "hashtags": [
+   "#dominoes",
+   "#satisfying",
+   "#3danimation",
+   "#uidesign",
+   "#motiondesign"
+  ],
+  "keywords": [
+   "domino effect",
+   "falling dominoes",
+   "satisfying dominoes",
+   "satisfying 3d animation",
+   "message delivered",
+   "ui design"
+  ],
+  "style": {
+   "lengthS": 8.2,
+   "hero": "a wide S of ivory dominoes with blue backs",
+   "look": "ivory and cobalt blue on coral"
+  },
+  "sources": [],
+  "cover": {
+   "image": "scripts/cover/art/showreel-toggle-32-domino.jpg"
+  },
+  "looked": {
+   "ok": true,
+   "line": "domino, reworked from his notes, passed by the coordinator",
+   "by": "the coordinator, 27 Dec (film)",
+   "at": "2026-12-27T18:57:54Z"
+  },
+  "askNote": "The music notes are gone. Only real wooden hits, one for each tile. The picture is the same.",
+  "slotNote": "27 Dec 2026: re.toggle runs at least five pieces a day from Tue 29 Dec, every two hours (client, 27 Dec 19:36 IST). The studio uploads it, so no push reminder.",
+  "noReminder": true
  }
 }

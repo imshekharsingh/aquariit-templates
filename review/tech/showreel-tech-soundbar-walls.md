@@ -1,4 +1,4 @@
-# Review: showreel-tech-soundbar-walls (tech, postOn 2027-01-02 postAt 14:00 IST)
+# Review: showreel-tech-soundbar-walls (tech, postOn 2027-01-09 postAt 14:00 IST)
 
 IDEA: One soundbar can sound like speakers behind you by bouncing sound off walls and ceiling. Before buying, look up for a flat, hard ceiling, then left and right for bare walls. No wall there, and the sound just leaves.
 STEP: Made in Blender (24 Dec) by thread "Rethink the Tech channel". The coordinator passed the small cut. Final render and finish done 26 Dec.

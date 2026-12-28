@@ -117,6 +117,8 @@ if (caps) {
     if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(j.postAt || '')) { err(`captions.json ${name}: add "postAt" (HH:MM IST, the exact slot: 13:00 for every channel from 8 Nov 2026)`); continue; }
     // posting window (owner, 20 Nov 2026): any slot from 12:00 (client, 24 Dec 2026: 12 to 2 PM) to 21:00 IST is fine without a note; a reel that fails is fixed and posted inside it
     const inWindow = j.postAt >= '12:00' && j.postAt <= '21:00';
+    if (j.onlyOn != null && !/^\d{4}-\d{2}-\d{2}$/.test(j.onlyOn)) err(`captions.json ${name}: onlyOn is a day, YYYY-MM-DD`);
+    if (j.queueFrom != null && !(/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/.test(j.queueFrom) && (!j.onlyOn || j.queueFrom.startsWith(j.onlyOn)))) err(`captions.json ${name}: queueFrom is "YYYY-MM-DD HH:MM", on its onlyOn day`);
     if (j.postOn >= '2026-11-08' && j.postAt !== '13:00' && !inWindow && !j.slotNote) err(`captions.json ${name}: postAt ${j.postAt}: every channel posts at 13:00 IST from 8 Nov 2026 (owner); a deliberate one-off slot needs "slotNote" with the reason`);
     const [h, m] = j.postAt.split(':').map(Number), utc = (((h * 60 + m - 10 - 330) % 1440) + 1440) % 1440;
     // a one-off late slot may skip the push reminder: "noReminder": true next to its "slotNote" (owner, 18 Nov 2026: Turns Out at 14:00, no new cron)

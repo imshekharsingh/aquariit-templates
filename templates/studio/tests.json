@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25",
+ "updated": "2026-12-28",
  "states": [
   "running",
   "worked",
@@ -110,13 +110,13 @@
    "question": "Does the calmer opening, with a small question and a big card, stop more people leaving?",
    "with": [
     {
-     "reel": "showreel-92-kbcover",
-     "name": "Keyboard covers the button",
+     "reel": "showreel-93-tabmono",
+     "name": "Timer wiggles",
      "day": "2026-12-25"
     },
     {
-     "reel": "showreel-93-tabmono",
-     "name": "Timer wiggles",
+     "reel": "showreel-109-glowbox",
+     "name": "Icon glows in a square",
      "day": "2026-12-26"
     },
     {
@@ -168,7 +168,7 @@
     {
      "reel": "showreel-c3-why-can-dent",
      "name": "Drink can",
-     "day": "2026-12-30"
+     "day": "2026-12-31"
     },
     {
      "reel": "showreel-c3-why-jeans-rivets",
@@ -188,11 +188,6 @@
      "day": "2026-12-27"
     },
     {
-     "reel": "showreel-c3-why-popcorn-pops",
-     "name": "Popcorn",
-     "day": "2026-12-31"
-    },
-    {
      "reel": "showreel-c3-why-toast-falls",
      "name": "Toast",
      "day": "2027-01-02"
@@ -201,7 +196,7 @@
    "start": "2026-12-26",
    "answer": "2027-01-05",
    "measure": "Who leaves in the first 3 seconds, 3 days after each post. It worked if that is at least 8 points lower, and 42% or less",
-   "note": "Only a hint: three reels against four, and each has its own topic.",
+   "note": "Only a hint: three reels against three, and each has its own topic.",
    "state": "running",
    "result": "",
    "change": ""

@@ -1,0 +1,12 @@
+# Review: showreel-toggle-19-private (toggle, postOn 2026-12-29 postAt 17:00 IST)
+
+IDEA: A white switch slides and a yellow satin curtain glides across a plain blue wall. The soft light behind it glows through the cloth. The switch slides back and the curtain draws open again.
+
+3. Safe zone: PASS: SAFE ZONE: ok (switch y 800 to 1120 and x 210 to 870, label to y 1310, above Instagram's caption)
+4. No overlap: PASS: OVERLAP: none (frames looked at full size)
+6. Subtitles: PASS: no narration; the title is on screen
+7. Voice: PASS: VOICE: none. No narrator: fits, nothing to pace
+8. Sound: PASS: 5 real recordings, all CC0 (a door sliding on its rail, cloth brushing, curtain rings, a small switch, a distant street hush), placed on the frames they belong to. -18.5 LUFS, peak -3.1 dBFS. Read on meters; nobody in the studio has heard it
+10. Facts: PASS: no claims; an invented control, no real product or brand
+11. Post data: PASS: caption, concept, 6 keywords, 5 hashtags, cover and Shorts words in app.json
+17. Strobes: PASS: FLOW: strobes 0 (the curtain closes once and opens once, each in about two seconds; nothing flashes; the loop's join is no bigger than an ordinary frame step)

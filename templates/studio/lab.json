@@ -45,7 +45,7 @@
     },
     {
      "v": "V5",
-     "reel": "showreel-92-kbcover",
+     "reel": "showreel-93-tabmono",
      "when": "new",
      "span": "from 25 Dec",
      "reach": null,
@@ -68,24 +68,6 @@
     {
      "v": "V2",
      "what": "Small title, big card"
-    }
-   ]
-  },
-  {
-   "id": "web-kbcover",
-   "kind": "reel",
-   "ch": "web",
-   "reel": "showreel-92-kbcover",
-   "title": "keyboard covers button",
-   "versions": [
-    {
-     "v": "V1",
-     "file": "showreel-92-kbcover-v1",
-     "what": "Form cut off"
-    },
-    {
-     "v": "V2",
-     "what": "Whole form visible"
     }
    ]
   }

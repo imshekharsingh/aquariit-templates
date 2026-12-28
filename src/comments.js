@@ -196,7 +196,8 @@ export function comments(env, deps) {
     for (const s of SITES) { const seen = new Set();
       for (const c of await all(db.prepare("SELECT c.id, c.ch, c.text, r.state FROM (SELECT site, COALESCE(parent, id) AS talk, at FROM comment_row WHERE site = ?1 AND ours = 1 ORDER BY at DESC LIMIT 40) o CROSS JOIN comment_row c INDEXED BY comment_row_parent ON c.site = o.site AND c.parent = o.talk AND c.ours = 0 AND c.at > o.at LEFT JOIN comment_reply r ON r.site = c.site AND r.id = c.id WHERE NOT EXISTS (SELECT 1 FROM comment_row x INDEXED BY comment_row_parent WHERE x.site = c.site AND x.parent = c.parent AND x.ours = 1 AND x.at >= c.at) LIMIT 200").bind(s)))
         if (!seen.has(c.id) && !onlyEmoji(c.text) && !['posted', 'skipped'].includes(c.state)) { seen.add(c.id); n[s + ':' + c.ch] = (n[s + ':' + c.ch] || 0) + 1; } }
-    return { n };
+    let m = {}; if (deps.messages) try { m = await deps.messages(); } catch { /* the comments still count */ }   // new direct messages per channel, on the same question
+    return { n, m };
   }
 
   async function remove(b) {   // b.id = our reply's own id
