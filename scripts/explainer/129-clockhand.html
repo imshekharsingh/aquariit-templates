@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=540, initial-scale=1">
+<title>Why does your clock hand swing backwards?</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Inter:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* THE NOVEMBER OPENING (design/nov-look.md, house web-nov-classic). Made by: node scripts/starter.mjs web <slug> --nov
+   What is ready: the whole question dim at frame 0 and lit word by word, the small card under it already doing the fault, the card rising when the
+   question leaves, the deck, the rule typing itself, captions, sound cues, and every time taken from the spoken words (window.setVoice).
+   What is yours: the object, the fault and the fix. The object here (a price that loads late and shoves the button) is only an example.
+   Every frame is a pure function of t. */
+:root{--ink:#121110;--paper:#f2efe8;--dim:#8d877c;--surface:#1c1a1f;--rule:#34303c;--row:#24222a;--acc:#ffb547;--red:#ff5a4a;--f:'Bricolage Grotesque',system-ui,sans-serif;--m:'JetBrains Mono',ui-monospace,monospace;--u:'Inter',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:var(--paper);font-family:var(--f);-webkit-font-smoothing:antialiased}
+.a{position:absolute}
+#lbl{left:36px;top:130px;font:700 18px/1 var(--m);letter-spacing:.14em;color:var(--dim);white-space:nowrap}
+#hud{right:62px;top:130px;font:700 18px/1 var(--m);letter-spacing:.06em;white-space:nowrap;color:var(--dim);text-align:right}
+#hud b{font-weight:700;color:var(--paper)}#hud .r{color:var(--red)}#hud .y{color:var(--acc)}
+#tag{left:36px;top:170px;font:700 18px/1 var(--m);letter-spacing:.14em;white-space:nowrap;color:var(--dim)}
+#hook{left:35px;top:146px;font-weight:800;font-size:48px;line-height:1.04;letter-spacing:-.03em;font-variation-settings:'wdth' 92,'opsz' 96}
+#hook .ln{display:block;white-space:nowrap}
+#hook .ln > span{display:inline-block;transform-origin:0 80%}
+#hook .acc{color:var(--acc)}
+#scr{left:36px;top:206px;width:468px;height:286px;border-radius:30px;background:var(--surface);overflow:hidden;transform-origin:50% 0}
+#zm{left:0;top:0;width:468px;height:286px;transform-origin:0 0}
+#rw{left:0;top:0;width:468px;height:286px;opacity:0;background:repeating-linear-gradient(0deg,rgba(242,239,232,0) 0 18px,rgba(242,239,232,.16) 18px 21px,rgba(242,239,232,0) 21px 46px)}
+/* the object: a clock face, its hand turned by the real CSS numbers */
+#clk{left:69px;top:45px;width:330px;height:330px}
+/* the deck under the card, one big figure or broken beside fixed (DECK below). Pick the one the last two web reels did not use */
+#deck{left:36px;width:468px;border-radius:20px;background:var(--surface);overflow:hidden;box-shadow:inset 0 0 0 1px var(--rule)}
+#deck > .lay{position:absolute;left:0;top:0;right:0;bottom:0}
+#big{position:absolute;left:28px;top:16px;font:700 78px/1 var(--u);letter-spacing:-.03em;white-space:nowrap}
+#br{position:absolute;left:28px;top:100px;height:10px;border:2.5px solid var(--red);border-top:0;border-radius:0 0 4px 4px}
+#bw{position:absolute;top:40px;font:600 20px/1.25 var(--u);white-space:pre}
+#sp .half{position:absolute;top:0;bottom:0;width:234px;padding:22px 24px}
+#sp .half + .half{left:234px;border-left:1px solid var(--rule)}
+#sp .half b{display:block;font:700 48px/1 var(--u);letter-spacing:-.02em}
+#sp .half i{display:block;margin-top:14px;font:600 18px/1.2 var(--u);font-style:normal;color:var(--dim)}
+#cd{padding:22px 22px;font:500 20px/1.42 var(--m);white-space:pre;color:var(--paper)}
+#cd b{font-weight:500;color:var(--acc)}#cd .dim{color:var(--dim)}
+#uses{display:flex;gap:12px;align-items:center;padding:0 22px}
+#uses span{height:40px;padding:0 16px;border-radius:20px;background:rgba(255,181,71,.12);color:var(--acc);font:600 18px/40px var(--u);white-space:nowrap}
+#deckL{left:36px;font:700 18px/1 var(--m);letter-spacing:.12em;white-space:nowrap}
+#cap{left:36px;right:60px;top:698px;font:700 34px/1.05 var(--f);font-variation-settings:'opsz' 36;letter-spacing:-.015em}
+#cap span{display:inline-block;margin-right:.24em}
+</style>
+</head>
+<body>
+<div id="lbl" class="a">MOTION</div>
+<div id="hud" class="a"></div>
+<div id="tag" class="a"></div>
+<div id="hook" class="a" data-hook><span class="ln"><span>Why</span> <span>does</span> <span>your</span> <span>clock</span></span><span class="ln"><span>hand</span> <span>swing</span> <span class="acc">backwards?</span></span></div>
+<div id="scr" class="a" data-subject data-ui>
+ <div id="zm" class="a">
+    <svg id="clk" class="a" viewBox="-165 -165 330 330"><defs><radialGradient id="face" cx="42%" cy="30%" r="80%"><stop offset="0" stop-color="#35313d"/><stop offset="1" stop-color="#211f26"/></radialGradient><linearGradient id="rim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a5464"/><stop offset="1" stop-color="#2c2932"/></linearGradient><filter id="drop" x="-60%" y="-30%" width="220%" height="170%"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#000" flood-opacity=".45"/></filter></defs><circle r="158" fill="url(#face)" stroke="url(#rim)" stroke-width="6"/><g id="marks"></g><path id="trail" fill="none" stroke="#ff5a4a" stroke-width="16" stroke-linecap="round"/><g filter="url(#drop)"><g id="hand"><path id="needle" d="M0 24V-92" stroke="#f2efe8" stroke-width="14" stroke-linecap="round"/></g><circle id="hub" r="15" fill="#f2efe8"/></g></svg>
+ </div>
+ <div id="rw" class="a"></div>
+</div>
+<div id="deck" class="a"><div id="sp" class="lay"></div><div id="cd" class="lay"></div><div id="uses" class="lay"></div></div>
+<div id="deckL" class="a"></div>
+<div id="cap" class="a" data-subs data-band></div>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var cl = function(v){ return v < 0 ? 0 : v > 1 ? 1 : v; }, P = function(t, a, b){ return cl((t - a) / (b - a)); }, mix = function(a, b, k){ return a + (b - a) * k; };
+  var out = function(k){ return 1 - Math.pow(1 - k, 3); }, io = function(k){ return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; };
+  var win = function(t, a, b, f){ return Math.min(P(t, a - f, a), 1 - P(t, b - f, b)); };
+  // ==== THE TOPIC ============================================================================================================================
+  var TEXT = "Why does your clock hand swing backwards? At twelve, the count starts again at zero. So the browser turns the hand all the way back. Here's the fix: never start again, just keep counting. Now twelve is one more step, and the hand moves on. Works on clocks, dials and arrows.";
+  var RED = /^(zero|back|again)$/i, ACC = /^(keep|counting|step|moves)$/i;
+  // OPEN 'fault': the part is already going wrong at frame 0. 'rewind': the FIXED part for a second, the picture runs back, then it breaks
+  var OPEN = 'fault';
+  var DECK = 'one';                                                                           // the card stays tall; the deck only comes with the code and at the end
+  var FAULT = { label: 'ALL THE WAY BACK' }, FIXED = { label: 'ONE MORE STEP' };
+  var HUD = ['CLOCK · <b>LIVE</b>', 'HAND TURNS <b class="r">BACK</b>', 'JS <b>1 COUNTER</b>', 'HAND TURNS <b class="y">ON</b>'];
+  var TAG = ['WATCH THE HAND', 'THE FIX', 'NO WAY BACK'];
+  var CODE = '<b>ticks += 1</b>  <span class="dim">// never back to 0</span>\nhand.style.rotate =\n  <b>ticks * 30</b> + "deg"';
+  var CODE_WHERE = 'KEEP COUNTING', USES = ['Clocks', 'Dials', 'Arrows'], SEND = 'NEVER START AGAIN AT ZERO';
+  // The hand steps round, and at every time in A.hits it reaches twelve: before the fix it swings all the way back, after it twelve is one more step.
+  // The hits sit on the words ("twelve", "way", "one"), and the steps between two of them share the time evenly
+  var STEP = .16, SWING = .6, REST = .1, PER = 11 * STEP + SWING + REST;
+  function drawObject(k, fixed, t){
+    var H = A.hits, n = 0; while (n + 1 < H.length && t >= H[n + 1]) n++;
+    if (t < H[0]) n = -1;
+    var h = n < 0 ? H[0] - PER : H[n], next = n + 1 < H.length ? H[n + 1] : h + PER, ok = h > A.now, w = cl((t - h) / SWING), a;
+    if (n < 0) a = 330;
+    else if (t < h + SWING) a = ok ? 330 + 30 * out(cl((t - h) / .1)) : 330 * (1 - io(w));
+    else { var st = (next - h - SWING - REST) / 11, p = t - h - SWING, i = Math.min(10, Math.floor(p / st)); a = Math.min(330, (i + out(cl((p - i * st) / .1))) * 30); }
+    var bad = n >= 0 && t < h + SWING && !ok, x = function(d, r){ return (Math.sin(d * Math.PI / 180) * r).toFixed(1) + ' ' + (-Math.cos(d * Math.PI / 180) * r).toFixed(1); };
+    $('hand').setAttribute('transform', 'rotate(' + a.toFixed(2) + ')');
+    $('needle').setAttribute('stroke', bad ? '#ff5a4a' : fixed ? '#ffb547' : '#f2efe8'); $('hub').setAttribute('fill', bad ? '#ff5a4a' : fixed ? '#ffb547' : '#f2efe8');
+    $('trail').setAttribute('d', bad && a < 329 ? 'M' + x(330, 84) + 'A84 84 0 ' + (330 - a > 180 ? 1 : 0) + ' 0 ' + x(a, 84) : ''); $('trail').setAttribute('opacity', bad ? (.5 * (1 - cl((w - .75) / .25))).toFixed(2) : 0);
+    if (!$('marks').childNodes.length) $('marks').innerHTML = Array.from({ length: 12 }, function(_, m){ return m % 3 === 0 ? '' : '<path d="M0-138V-122" transform="rotate(' + m * 30 + ')" stroke="#8d877c" stroke-width="6" stroke-linecap="round"/>'; }).join('')
+      + [[12, 0, -125], [3, 129, 0], [6, 0, 125], [9, -129, 0]].map(function(q){ return '<text x="' + q[1] + '" y="' + (q[2] + 14) + '" text-anchor="middle" font-family="Inter" font-weight="600" font-size="40" fill="' + (q[0] === 12 ? '#f2efe8' : '#8d877c') + '">' + q[0] + '</text>'; }).join('');
+  }
+  // ==== THE GRAMMAR (leave it, or change it knowingly) ==========================================================================================
+  var WORDS = [], DUR = 22, LEAD = .15, HOOK_N = TEXT.slice(0, TEXT.search(/[?.!]/) + 1).split(/\s+/).length;
+  (function(){ var t = .2; TEXT.split(/\s+/).forEach(function(w){ var d = .14 + w.length * .03; WORDS.push({ w: w, s: t, e: t + d }); t += d + (/[.?:,;]$/.test(w) ? .32 : .06); }); })();
+  var norm = function(w){ return w.toLowerCase().replace(/[^a-z0-9]/g, ''); };
+  function at(word, after){ for (var i = HOOK_N; i < WORDS.length; i++) if (norm(WORDS[i].w) === word && WORDS[i].s > (after || 0)) return WORDS[i].s - LEAD; throw new Error('nov starter: the script has no "' + word + '" after the question'); }
+  function align(){ var T = TEXT.split(/\s+/), j = 0;
+    WORDS.forEach(function(w){ w.d = w.w; for (var k = j; k < Math.min(T.length, j + 4); k++) if (norm(T[k]) === norm(w.w)) { w.d = T[k]; j = k + 1; break; } }); }
+  var A = {}, PH = [];
+  function anchors(){
+    align();
+    A = { fix: at('fix'), now: at('now'), works: at('works') };
+    A.hookIn = WORDS[HOOK_N - 1].s - LEAD + .3; A.leave = Math.max(WORDS[HOOK_N].s - LEAD - .3, A.hookIn + .35);
+    A.codeEnd = Math.max(A.fix + .8, A.now - .7);
+    var lastW = WORDS[WORDS.length - 1]; DUR = Math.max(18, lastW.e + 1.9); window.DURATION = DUR;
+    var h1 = at('twelve') - .05, h3 = at('way'), h5 = at('one', A.now); A.hits = [.3, h1, (h1 + h3) / 2, h3, A.fix + 1.1, h5]; for (var q = h5 + 2.46; q < DUR + 1; q += 2.46) A.hits.push(q);
+    window.COVER = +(A.hookIn + .1).toFixed(2);
+    window.HOLDS = [[DUR - 1.2, DUR, 'keep frame: the fault tries again and nothing moves']];
+    PH = []; var cur = [];
+    WORDS.forEach(function(w, i){ cur.push(i); if (/[.?!]$/.test(w.d) || i === WORDS.length - 1) {
+      if (cur.length > 6) { var best = -1; cur.forEach(function(j, k){ if (/[,:;]$/.test(WORDS[j].d) && k > 1 && k < cur.length - 2 && (best < 0 || Math.abs(k - cur.length / 2) < Math.abs(best - cur.length / 2))) best = k; });
+        if (best < 0) best = Math.floor(cur.length / 2) - 1; PH.push(cur.slice(0, best + 1)); PH.push(cur.slice(best + 1)); }
+      else PH.push(cur);
+      cur = []; } });
+    window.CALM = { dur: DUR, beats: [[0, A.fix - .2, 'the fault, again and again'], [A.fix - .2, A.now - .2, 'the rule'], [A.now - .2, DUR, 'the same page, calm']],
+      steps: [[0, A.fix - .3], [A.fix - .3, DUR, 'loop']], moves: [[A.fix - .35, A.fix + .15, 'the rule arrives'], [A.now - .45, A.now - .1, 'back to the object']] };
+    buildCues();
+  }
+  // 'rewind': fixed page 0-1.1 s, runs back until 1.65 s, first fault lands about 2 s. T0 = when the rounds of faults start counting
+  var R = { t0: 1.1, t1: 1.65, mid: 1.375 }, RW = OPEN === 'rewind', T0 = RW ? R.t1 + .24 * PER : 0;
+  // the fault: calm for the first fifth of each round, then it lands and holds. At frame 0 it is already half way in
+  function faultK(t){ t -= T0; var ph = (t % PER + PER) % PER / PER; ph = (ph + .24) % 1; return ph < .2 ? 0 : ph < .27 ? (ph - .2) / .07 : ph < .93 ? 1 : 1 - (ph - .93) / .07; }
+  function typed(src, n){ var o = '', k = 0, open = [];
+    for (var i = 0; i < src.length; i++) { if (src[i] === '<') { var e = src.indexOf('>', i), tag = src.slice(i, e + 1); o += tag; if (tag[1] === '/') open.pop(); else open.push(tag.match(/<(\w+)/)[1]); i = e; continue; }
+      if (k >= n) break; o += src[i]; k++; }
+    while (open.length) o += '</' + open.pop() + '>'; return o; }
+  var CODE_LEN = CODE.replace(/<[^>]+>/g, '').length;
+  function build(){
+    $('uses').innerHTML = USES.map(function(u){ return '<span>' + u + '</span>'; }).join('');
+    $('sp').innerHTML = DECK === 'split' ? '<div class="half"><b style="color:var(--red)">' + FAULT.big + '</b><i>' + FAULT.side + '</i></div><div class="half"><b style="color:var(--acc)">' + FIXED.big + '</b><i>' + FIXED.side + '</i></div>'
+      : '<div id="big"></div><div id="br"></div><div id="bw"></div>';
+  }
+  function seek(t){
+    t = Math.max(0, t);
+    var gone = io(P(t, A.leave, A.leave + .35));
+    [].forEach.call($('hook').querySelectorAll('.ln > span'), function(sp, i){
+      var s = WORDS[i] ? WORDS[i].s - LEAD : 0, k = out(P(t, s, s + .22));
+      sp.style.opacity = (mix(.62, 1, k) * (1 - gone)).toFixed(3); sp.style.transform = 'translateY(' + ((1 - k) * 6 - gone * 24).toFixed(1) + 'px)'; });
+    var rise = io(P(t, A.leave + .25, A.leave + .7)), fixed = t >= A.now - .3, codeK = io(P(t, A.fix - .35, A.fix + .15)) * (1 - io(P(t, A.now - .45, A.now - .1)));
+    var one = DECK === 'one', codeIn = io(P(t, A.fix - .35, A.fix + .15)) * (1 - io(P(t, A.now - .45, A.now - .1))), endIn = io(P(t, A.works - .35, A.works - .05)), H = one ? 420 - 134 * codeIn - 86 * endIn : 286;
+    if (one) { $('scr').style.height = $('rw').style.height = H.toFixed(1) + 'px'; $('zm').style.height = '420px'; $('zm').style.transformOrigin = '50% 0'; $('zm').style.transform = 'scale(' + (H / 420).toFixed(4) + ')'; }   // one big part: the card gives way only to the code
+    $('scr').style.transform = 'translateY(' + ((1 - rise) * (one ? 68 : 131) + Math.sin(t * .9) * 3 * (1 - rise)).toFixed(1) + 'px)';
+    if (RW && t < R.t1) drawObject(t < R.t0 ? out(P(t, .15, .45)) : 1 - P(t, R.t0, R.mid), t < R.mid, t);   // the fixed page: it arrives in its own place, nothing is pushed
+    else drawObject(faultK(t), fixed, t);
+    var rb = RW && t > R.t0 && t < R.t1 ? Math.sin(Math.PI * P(t, R.t0, R.t1)) : 0;
+    $('rw').style.opacity = (rb * .9).toFixed(3); $('rw').style.backgroundPosition = '0 ' + (-((t - R.t0) * 260) % 46).toFixed(1) + 'px';
+    $('scr').style.filter = rb ? 'saturate(' + (1 - .55 * rb).toFixed(3) + ') brightness(' + (1 + .08 * rb).toFixed(3) + ')' : 'none';
+    var dIn = out(P(t, A.leave + .75, A.leave + 1.1)), m4 = io(P(t, A.works - .35, A.works - .05)), dH = 132 + 8 * codeK - 40 * m4, dk = $('deck');
+    dk.style.top = (224 + H) + 'px'; dk.style.height = dH + 'px'; dk.style.opacity = dIn * rise * (one ? P(Math.max(codeIn, endIn), .6, 1) : 1); dk.style.transform = 'translateY(' + ((1 - dIn) * 30) + 'px)';
+    $('sp').style.opacity = Math.max(win(t, A.leave + .75, A.fix - .12, .12), win(t, A.now - .05, A.works - .1, .12));
+    if (one) $('sp').style.opacity = 0;
+    var kept = t >= A.now - .1, S = kept ? FIXED : FAULT, col = kept ? 'var(--acc)' : 'var(--red)';
+    if (DECK === 'split') $('sp').children[1].style.opacity = kept ? 1 : 0;
+    else if (!one) { var bg = $('big'), bk = kept ? out(P(t, A.now, A.now + .4)) : out(P(t, A.leave + .5, A.leave + .8)); bg.textContent = S.big; bg.style.color = col; var bwid = bg.offsetWidth;
+      $('br').style.width = bwid + 'px'; $('br').style.borderColor = col; $('br').style.opacity = bk;
+      $('bw').style.left = (50 + bwid) + 'px'; $('bw').style.color = col; $('bw').style.opacity = bk; $('bw').textContent = S.side; }
+    $('cd').style.opacity = win(t, A.fix, A.now - .15, .12);
+    $('cd').innerHTML = typed(CODE, 4 + Math.floor((CODE_LEN - 4) * P(t, A.fix + .15, A.codeEnd)));
+    $('uses').style.opacity = P(t, A.works - .22, A.works - .1);
+    USES.forEach(function(u, i){ var a = A.works + .25 + i * .5, s = $('uses').children[i], k = out(P(t, a - .05, a + .25)); s.style.opacity = k; s.style.transform = 'translateY(' + (1 - k) * 10 + 'px)'; });
+    var last = t >= DUR - 2.4, dl = $('deckL'); dl.style.top = (one ? 640 + 24 * Math.max(codeIn, endIn) : 510 + dH + 14) + 'px';
+    dl.textContent = t < A.fix - .12 ? FAULT.label : t < A.now - .15 ? CODE_WHERE : last ? SEND : FIXED.label;
+    dl.style.color = t < A.fix - .12 ? '#ff5a4a' : last ? '#f2efe8' : '#ffb547'; dl.style.opacity = dIn * rise * (one ? Math.max(0, 1 - 5 * Math.max(codeIn, endIn), 10 * Math.max(codeIn, endIn) - 9) : 1);   // one big part: the label waits while the deck passes it
+    $('hud').innerHTML = HUD[t < A.leave + .2 ? 0 : t < A.fix - .2 ? 1 : t < A.now - .2 ? 2 : 3]; $('hud').style.opacity = $('lbl').style.opacity = P(t, A.leave + .4, A.leave + .6).toFixed(2);   // the side labels wait for the title to go
+    $('tag').style.opacity = P(t, A.leave + .35, A.leave + .55).toFixed(2); $('tag').textContent = TAG[t < A.fix - .2 ? 0 : t < A.now - .2 ? 1 : 2];
+    var ph0 = null; for (var i = 0; i < PH.length; i++) if (t >= WORDS[PH[i][0]].s - LEAD - .05) ph0 = PH[i];
+    $('cap').innerHTML = ph0 && ph0[0] >= HOOK_N ? ph0.map(function(j){ var w = WORDS[j], k = out(P(t, w.s - LEAD, w.s - LEAD + .2)), n = norm(w.d);
+      return '<span style="opacity:' + (t >= w.s - LEAD ? 1 : 0) + ';transform:translateY(' + (1 - k) * 12 + 'px);color:' + (w.s < A.fix && RED.test(n) ? 'var(--red)' : w.s > A.fix && ACC.test(n) ? 'var(--acc)' : 'var(--paper)') + '">' + w.d.replace(/</g, '') + '</span>'; }).join('') : '';
+  }
+  window.setVoice = function(v){ if (v && v.words && v.words.length) { WORDS = v.words; anchors(); } };
+  function buildCues(){
+    var Q = [{ t: A.leave, k: 'swish', d: .4, g: .25 }, { t: A.fix - .3, k: 'swish', d: .5, g: .3, p: .2 }];
+    A.hits.forEach(function(h){ if (h > DUR - .3) return; if (h < A.now) Q.push({ t: h, k: 'swish', d: SWING, g: .35, p: -.2 }, { t: h + SWING - .04, k: 'tap', g: .3, p: 0 }); else Q.push({ t: h, k: 'tap', g: .24, p: 2 }); });
+    for (var c = 0, t1 = A.fix + .15; t1 + c * .08 < A.codeEnd; c++) Q.push({ t: t1 + c * .08, k: 'tick', g: .1, p: (c * 5) % 7 });
+        Q.sort(function(a, b){ return a.t - b.t; });
+    window.CUES = { dur: DUR, cues: Q, mix: { fx_db: -9.5 } };
+  }
+  window.seek = seek; window.render = seek; window.DURATION = DUR;
+  document.fonts.load("800 74px 'Bricolage Grotesque'").then(function(){ return document.fonts.load("500 22px 'JetBrains Mono'"); }).then(function(){ return document.fonts.ready; })
+    .then(function(){ window.ELEMENT_SOUND = true; [].forEach.call(document.body.children, function(c){ if (!/^(SCRIPT|STYLE)$/.test(c.tagName)) c.setAttribute('data-sfx', 'tree'); });
+      build(); anchors(); seek(+(new URLSearchParams(location.search).get('t') || 0)); document.documentElement.dataset.ready = 1; });
+})();
+</script>
+</body>
+</html>

@@ -5773,3 +5773,4 @@ showreel-c3-why-escalator-brushes (Blender finish run 51511564870, 26.0 s, 38,63
 - 27 Dec 07:00 IST (app thread): Library > Web has Main reels | Trials; a trial that is ready to share shows behind the bell with its link, and Done is checked on Instagram first (ig_media.shared).
 - 28 Dec 08:55 IST (app thread): calmer messages from Wed 30 Dec 00:00 (src/calm.js; client 24 Dec "keep it in moderation"): an approval wakes nobody; not fit, references and answers wait 10 quiet minutes, then one comment (BATCH) on one inbox; within 2 h of its time at once; re.toggle joins 4 Jan. Off: CALM_FROM.
 - 28 Dec 08:50 IST (app thread): the storage card is red only from 10 GB, after the clearing has run (it showed at 9.0 this morning).
+- 28 Dec 2026 ~11:20 IST (web trial thread): showreel-129-clockhand, the one-big-part web trial for Sat 2 Jan 12:00 (scene, words, cover, plan row); the 10:51 build stopped early, so this thread built it.
