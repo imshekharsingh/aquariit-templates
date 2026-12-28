@@ -14521,5 +14521,89 @@
   "noReminder": true,
   "onlyOn": "2026-12-29",
   "queueFrom": "2026-12-29 20:30"
+ },
+ "showreel-131-noask": {
+  "channel": "web",
+  "postOn": "2027-01-02",
+  "postAt": "14:00",
+  "hidden": true,
+  "caption": "Skip the \"Are you sure?\" popup. Offer undo instead 📷 Ask too often and people press Yes without reading, so the question protects nobody.\n\nThree small motions do the job:\n\n1. The photo shrinks, and its place stays empty\n.photo { transition: scale .3s; }\n.photo.gone { scale: 0; }\n\n2. A line shows how long undo is there\n.line { transform-origin: left; animation: shrink 5s linear forwards; }\n@keyframes shrink { to { scale: 0 1; } }\n\n3. Undo takes the class off, and the photo grows back in the same place\nphoto.classList.remove('gone');\n\nDelete it for real only when the line has run out. Stop the line while someone's finger, mouse or keyboard is on the message, and give people longer if they need it.\n\nIt can't be undone, like a payment? Then do ask, and say what will happen.\n\nSource: Nielsen Norman Group, Confirmation Dialogs.\n\nSend this to whoever added that popup.\n\nFollow for a one-line fix every day.\nWhich popup would you delete first? 👇",
+  "aiLabel": false,
+  "about": "Why good apps offer undo instead of asking 'Are you sure?': shrink, a five-second line, undo. On a real camera. Main web reel for Sat 2 Jan.",
+  "concept": "Main web reel Sat 2 Jan, one real 3D object. On the back of a camera a finger taps Yes in the same popup until no photos are left. Then the undo way in three small motions: the photo shrinks into its place, a line runs down for five seconds, undo brings the photo back to the same spot.",
+  "hashtags": [
+   "#uxdesign",
+   "#uidesign",
+   "#microinteractions",
+   "#webdev",
+   "#css"
+  ],
+  "keywords": [
+   "undo instead of confirm",
+   "confirmation dialog ux",
+   "css scale transition",
+   "undo toast css",
+   "ui micro interactions",
+   "web design",
+   "css"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "the back of a real camera: a popup tapped away until the photos are gone, then a photo that shrinks and comes back",
+   "hookType": "question",
+   "lengthS": 21,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.5
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-131-noask.jpg"
+  },
+  "askNote": "New: a real camera instead of a flat card, and a question people argue about at work. Please play it with sound: nobody has listened to it yet."
+ },
+ "showreel-133-easyslide": {
+  "channel": "web",
+  "postOn": "2027-01-11",
+  "postAt": "14:00",
+  "hidden": true,
+  "caption": "Three small motions that make a slider easy to set 🌡️\n\n1. The number rises above your finger, so your finger doesn't hide it\n.value { transition: translate .25s; }\n.slider:active .value { translate: 0 -76px; }\n\n2. The knob clicks into whole steps\n<input type=\"range\" min=\"16\" max=\"26\" step=\"1\">\n\n3. Pull past the end: it gives a little, then springs back when you let go\n.knob { transition: translate .5s cubic-bezier(.3, 1.6, .6, 1); }\nThe pull itself needs a few lines of JavaScript: move the knob less and less, the further the finger goes.\n\nKeep the real input under your own design, so the arrow keys still work.\n\nSource: MDN, input type=\"range\".\n\nSend these to whoever built your slider.\n\nFollow for a one-line fix every day.\nWhich slider annoys you most? 👇",
+  "aiLabel": false,
+  "about": "Three small motions that make a slider easy to set: rise, click, spring back. On a real thermostat. Main web reel for Mon 11 Jan.",
+  "concept": "Main web reel Mon 11 Jan, one real 3D object. A round thermostat on a green wall: the number rises above the finger, the knob clicks from degree to degree, and at the end of the track it gives a little and springs back; the glass and the wall warm up with it.",
+  "hashtags": [
+   "#uidesign",
+   "#microinteractions",
+   "#webdev",
+   "#cssanimation",
+   "#frontend"
+  ],
+  "keywords": [
+   "css range slider",
+   "slider ux",
+   "input type range step",
+   "css spring animation",
+   "ui micro interactions",
+   "web design",
+   "css"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a round thermostat whose number rises above the finger",
+   "hookType": "question",
+   "lengthS": 22,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.5
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-133-easyslide.jpg"
+  },
+  "askNote": "New: a real thermostat instead of a flat card. Please play it with sound: nobody has listened to it yet."
  }
 }
