@@ -22,6 +22,7 @@ import { CH_NAME, chOfReel, POST_REPO, POST_STALE_MS, POST_REEL, wakeToken, REVI
 export { wakeToken, REVIEW_KEY, reviewStale, trialOnly, reviewTarget, capSig, reviewSig, reviewState, reviewValid, autoEntries, autoWindow, autoPostPlan, queueGap, queueOrder };
 import { comments } from './comments.js';
 import { readComments } from './comments-read.js';
+import { calm, soon, hold, drop, calmTick } from './calm.js';
 import { criticalList, setCritical, readItems, phones, triesCritical, keyCritical, dbBlocked, limitsTick, cleanupTick, storeApi, limitsApi, saveLimits } from './critical.js';
 
 const COOKIE = 'aq_session', TTL = 60 * 60 * 24 * 30; // 30 days
@@ -435,7 +436,7 @@ async function asksApi(request, env, p, url, ctx) {
     const answer = b && nStr(b.answer, 1000);
     if (!answer || !answer.trim()) return jres({ error: 'bad-request' }, 400);
     const r = await db.prepare('UPDATE owner_asks SET answer = ?2, answered_at = ?3 WHERE id = ?1 AND answer IS NULL').bind(m[1], answer.trim(), new Date().toISOString()).run();
-    const stored = !!(r.meta && r.meta.changes); if (stored && ctx) ctx.waitUntil(refWake(env, 0, null, null, fetch, 4000, `ASK ${m[1]}`));   // the studio hears it at once (the id only: the repo is public)
+    const stored = !!(r.meta && r.meta.changes); if (stored && ctx) ctx.waitUntil(tellLater(env, 'ask:' + m[1], 'app', `ASK ${m[1]}`, null));   // the studio hears it at once (the id only: the repo is public)
     return jres({ ok: true, stored });
   }
   if (request.method === 'PUT' && !m[2]) {   // a new item (or a rewrite of an open one); kind picks the buttons
@@ -661,6 +662,11 @@ export async function refWake(env, id, ch, kind, fetchFn = fetch, waitMs = 4000,
   let tm; const late = new Promise((r) => { tm = setTimeout(() => r(false), waitMs); });
   try { return await Promise.race([go(), late]); } finally { clearTimeout(tm); }
 }
+// one message after he has been quiet for a while (src/calm.js); at once before CALM_FROM, or when it cannot be kept
+export async function tellLater(env, k, box, text, ch, now = Date.now()) {
+  if (calm(ch, now)) try { return await hold(env.DB, k, box, text, now); } catch { /* told at once instead */ }
+  return refWake(env, 0, null, null, fetch, 4000, text);
+}
 const refKind = (type) => (/^video\//.test(type || '') ? 'clip' : 'screenshot');
 async function refsApi(request, env, p, url) {
   if (!(await isPrimary(request, env))) return request.method === 'GET' ? jres({ refs: [] }) : jres({ error: 'forbidden' }, 403);
@@ -723,7 +729,7 @@ async function refsApi(request, env, p, url) {
     let obj; try { obj = await mp.complete(parts); } catch { return jres({ error: 'store-failed' }, 502); }
     if (obj.size > REF_MAX) { try { await env.REELS.delete(r.file_key); } catch { /* row goes anyway */ } await db.prepare('DELETE FROM owner_refs WHERE id = ?1').bind(Number(m[1])).run(); return jres({ error: 'too-big', max: REF_MAX }, 413); }
     await db.prepare("UPDATE owner_refs SET state = 'new', upload_id = NULL, size = ?2 WHERE id = ?1").bind(Number(m[1]), obj.size).run();
-    return jres({ ok: true, id: Number(m[1]), woke: await refWake(env, Number(m[1]), r.channel, refKind(r.file_type)) });
+    return jres({ ok: true, id: Number(m[1]), woke: await tellLater(env, 'ref:' + m[1], 'references', `REF ${Number(m[1])} ${r.channel || 'any'} ${refKind(r.file_type)}`, r.channel) });
   }
   if (p === '/api/refs/upload') {   // raw file body; channel, note and name in the query
     if (!env.REELS) return jres({ error: 'no-store' }, 503);
@@ -741,7 +747,7 @@ async function refsApi(request, env, p, url) {
     try { await env.REELS.put(key, buf, { httpMetadata: { contentType: type } }); }
     catch { await db.prepare('DELETE FROM owner_refs WHERE id = ?1').bind(id).run(); return jres({ error: 'store-failed' }, 502); }
     await db.prepare('UPDATE owner_refs SET file_key = ?2 WHERE id = ?1').bind(id, key).run();
-    return jres({ ok: true, id, woke: await refWake(env, id, ch(url.searchParams.get('channel')), refKind(type)) });
+    return jres({ ok: true, id, woke: await tellLater(env, 'ref:' + id, 'references', `REF ${id} ${ch(url.searchParams.get('channel')) || 'any'} ${refKind(type)}`, ch(url.searchParams.get('channel'))) });
   }
   let b = null; try { b = await request.json(); } catch { /* handled below */ }
   if (p === '/api/refs') {   // a link, with an optional note
@@ -751,7 +757,7 @@ async function refsApi(request, env, p, url) {
     if (same) return jres({ ok: true, id: same.id, repeat: true, woke: true });   // a second tap on the same link within 15 min is the same reference
     const r = await db.prepare('INSERT INTO owner_refs (created, channel, url, note) VALUES (?1, ?2, ?3, ?4)').bind(now, ch(b.channel), link.trim(), note && note.trim() ? note.trim() : null).run();
     const id = r.meta && r.meta.last_row_id;
-    return jres({ ok: true, id, woke: await refWake(env, id, ch(b.channel), 'link') });
+    return jres({ ok: true, id, woke: await tellLater(env, 'ref:' + id, 'references', `REF ${id} ${ch(b.channel) || 'any'} link`, ch(b.channel)) });
   }
   if (m && m[2] === '/report') {   // a Claude run: the report, a checklist (short lines the owner marks Keep / Skip / Ask) and up to 8 stills (base64 JPEG, 200 KB each)
     const id = Number(m[1]), st = b && REF_ST.includes(b.state) ? b.state : 'studied', note = b && nStr(b.note, 1500);
@@ -1195,6 +1201,17 @@ export function reviewWake(env, reel, text, fetchFn = fetch) {
     body: JSON.stringify({ ref: 'main', inputs: { cmd: 'verdict', reel, text: text.slice(0, 900) } }) }).then((r) => r.status, () => 0);
   return once().then((s) => (s >= 200 && s < 300 ? s : once()));   // a refused start is tried once more (26 Dec 2026)
 }
+// what a decision tells the reel's thread. Before CALM_FROM: everything, at once. After it (src/calm.js): an approval or an undo says nothing, unless that thread
+// already heard "not fit" (it must stop, or its new film would cancel his yes); a reel sent back waits for his quiet 10 minutes, but not within 2 hours of its time
+export async function reviewTell(env, tg, key, ch, text, had, now = Date.now()) {
+  const back = /: SEND BACK/.test(text), k = 'review:' + key;
+  if (!calm(ch, now)) return reviewWake(env, tg.reel, text);
+  try {
+    if (back) { if (soon(tg.postOn, tg.postAt || (!/^trial:/.test(key) && tg.m && tg.m.postAt) || '13:00', now) || had && had.state === 'approved' && (queueGap(ch) || soon(had.day, had.time, now))) { await drop(env.DB, k); return reviewWake(env, tg.reel, text); } return await hold(env.DB, k, ch, text, now); }
+    if (await drop(env.DB, k) || !had || had.state !== 'rework') return null;
+    return await hold(env.DB, k, ch, text, now);
+  } catch { return reviewWake(env, tg.reel, text); }
+}
 // first-time approvals per channel: a reel counts once, by its FIRST decision (approved first = first time)
 export function reviewStats(log, chOf) {
   const first = {}; for (const r of log) if (!first[r.reel]) first[r.reel] = r;
@@ -1234,6 +1251,7 @@ async function reviewApi(request, env, p, ctx) {
   const key = b && typeof b.key === 'string' ? b.key : b && typeof b.reel === 'string' ? b.reel : '', tg = reviewTarget(key, caps);
   if (!tg) return jres({ error: 'bad-request', why: 'unknown reel' }, 400);
   const reel = key, m = tg.m, ch = /^trial:/.test(key) ? 'web' : chOfReel(tg.reel, m), t = new Date().toISOString(), who = /^trial:/.test(key) ? `${tg.reel} (${/-r$/.test(key) ? 'repost' : 'trial'} ${tg.postOn})` : tg.reel;
+  const had = calm(ch, Date.now()) ? await db.prepare('SELECT state, day, time FROM reel_review WHERE reel = ?1').bind(key).first().catch(() => null) : null;   // what the thread may have been told before
   if (b.act === 'approve') {
     if (trialOnly(key)) return jres({ error: 'trial-only', why: 'this reel goes out as a trial: refresh the app and approve it there' }, 409);
     let day = REVIEW_DAY.test(b.day || '') ? b.day : tg.postOn, time = String(b.time || '');
@@ -1245,7 +1263,7 @@ async function reviewApi(request, env, p, ctx) {
     await db.batch([db.prepare('INSERT INTO reel_review (reel, state, day, time, sig, note, at) VALUES (?1, \'approved\', ?2, ?3, ?4, NULL, ?5) ON CONFLICT(reel) DO UPDATE SET state = \'approved\', day = ?2, time = ?3, sig = ?4, note = NULL, at = ?5').bind(reel, day, time, sig, t),
       db.prepare('INSERT INTO review_log (reel, ch, act, note, sig, at) VALUES (?1, ?2, \'approve\', ?3, ?4, ?5)').bind(reel, ch, `${day} ${time}`, sig, t)]);
     if (inQ) { const q = await listApprovals(env, caps).then((l) => l.find((x) => x.key === key && x.queued), () => null); if (q) { day = q.day; time = q.time; } }
-    const w = reviewWake(env, tg.reel, `REVIEW ${who}: APPROVED for ${day} ${time} IST`); if (w && ctx) ctx.waitUntil(w);
+    const w = reviewTell(env, tg, reel, ch, `REVIEW ${who}: APPROVED for ${day} ${time} IST`, had); if (w && ctx) ctx.waitUntil(w);
     return jres({ ok: true, reel, state: 'approved', day, time });
   }
   // "not fit" (client 23 Dec 20:33 IST: "I'm not going to give any feedbacks, just that say that it's not fit"): a note is optional; he says whether the
@@ -1255,12 +1273,12 @@ async function reviewApi(request, env, p, ctx) {
     const seen = await reviewSig(env, tg.reel, m, tg.first);
     await db.batch([db.prepare('INSERT INTO reel_review (reel, state, day, time, sig, note, at) VALUES (?1, \'rework\', ?2, NULL, ?5, ?3, ?4) ON CONFLICT(reel) DO UPDATE SET state = \'rework\', day = ?2, time = NULL, sig = ?5, note = ?3, at = ?4').bind(reel, day, note || null, t, seen),
       db.prepare('INSERT INTO review_log (reel, ch, act, note, sig, at) VALUES (?1, ?2, \'rework\', ?3, NULL, ?4)').bind(reel, ch, `${day}${note ? ' ' + note : ''}`, t)]);
-    const w = reviewWake(env, tg.reel, `REVIEW ${who}: SEND BACK: not fit (${day === tg.postOn ? 'keep ' + day : 'move to ' + day})${note ? ': ' + note : ''}. Find what is wrong yourself and rework it.`); if (w && ctx) ctx.waitUntil(w);
+    const w = reviewTell(env, tg, reel, ch, `REVIEW ${who}: SEND BACK: not fit (${day === tg.postOn ? 'keep ' + day : 'move to ' + day})${note ? ': ' + note : ''}. Find what is wrong yourself and rework it.`, had); if (w && ctx) ctx.waitUntil(w);
     return jres({ ok: true, reel, state: 'rework', day });
   }
   if (b.act === 'undo') {
     await db.batch([db.prepare('DELETE FROM reel_review WHERE reel = ?1').bind(reel), db.prepare('INSERT INTO review_log (reel, ch, act, note, sig, at) VALUES (?1, ?2, \'undo\', NULL, NULL, ?3)').bind(reel, ch, t)]);
-    const w = reviewWake(env, tg.reel, `REVIEW ${who}: decision undone, waiting for review again`); if (w && ctx) ctx.waitUntil(w);
+    const w = reviewTell(env, tg, reel, ch, `REVIEW ${who}: decision undone, waiting for review again`, had); if (w && ctx) ctx.waitUntil(w);
     return jres({ ok: true, reel, state: 'waiting' });
   }
   return jres({ error: 'bad-request' }, 400);
@@ -1595,6 +1613,7 @@ async function runCron(env, cron, scheduled) { tickNo++;
     let cm; try { cm = await commentsOf(env).tick(); } catch { cm = { why: 'failed' }; }
     if (cm) r = { comments: cm, ...r };
     // the render queue every 10 minutes (24 Dec 2026): GitHub's own schedule starts hours late. After everything else, and a failed call never matters: a tick starts nothing twice
+    try { const n = await calmTick(env.DB, scheduled || Date.now(), (box, l) => refWake(env, 0, null, null, fetch, 8000, `BATCH ${box}\n` + l.join('\n'))); if (n) r = { told: n, ...r }; } catch { /* the next tick */ }
     try { await queueTick(env, scheduled || Date.now()); } catch { /* the next one, 10 minutes later */ }
     try { await criticalWake(env, await cleanupTick(env, criticalSend(env), scheduled || Date.now())); } catch { /* the next hour */ }
     try { await limitsTick(wakeToken(env), POST_REPO, scheduled || Date.now()); } catch { /* the next hour */ }
