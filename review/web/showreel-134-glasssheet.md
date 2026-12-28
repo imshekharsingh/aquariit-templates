@@ -1,6 +1,6 @@
 # showreel-134-glasssheet (main web reel Nº 93, post Mon 4 Jan 14:00 IST)
 
-HELD 29 Dec 00:18 IST: the client saw the bright sheet of objects: "these do not go with web's dark theme". Don't render, unhide or store this version; it gets the dark object picture and a new cover after a yes to the dark samples.
+HELD 29 Dec 00:18 IST: the client saw the bright sheet of objects: "these do not go with web's dark theme". The scene and the cover are on the dark ground now (coordinator passed the look 29 Dec 00:37 IST). Not in the render queue and not to be unhidden until the client says yes to the dark samples. The stored preview of 134 is the bright version: never promote it.
 
 ## REEL CARD (studio-handover)
 IDEA: white words on a light glass card vanish when something bright passes behind them. Fix: a darker tint on the glass.
@@ -17,7 +17,7 @@ CLIENT NOTES: 0 of 0 hold (no client notes on this reel)
 OWNER CHAT CALL 2026-12-28: studio decides (design/posting-plan.md 1); the client approves the finished reel in the app
 
 ## SCOUT
-SCOUT (28 Dec): white words against the brightest part behind them in this scene: 1.06:1 on the light glass, 5.32:1 on the darker glass (Chromium). WCAG 2.2 SC 1.4.3 asks 4.5:1 for normal text; that part is almost white, so the darker glass passes whatever goes behind it.
+SCOUT (28 Dec): white words against the brightest part behind them in this scene: 1.07:1 on the light glass, 5.40:1 on the darker glass (Chromium). WCAG 2.2 SC 1.4.3 asks 4.5:1 for normal text; that part is almost white, so the darker glass passes whatever goes behind it.
 DO NOT SAY: that it works for dark words, or that nothing is lost.
 PASS MARKS: keep the idea if at most 44 % leave in the first 3 s and saves are at least 15 per 1,000; drop it over 50 %.
 SCOUT: DONE 28 Dec
@@ -50,20 +50,20 @@ STILLS CHECK: APPROVED (builder, 28 Dec): one still a second across the reel ope
 WAIVED: TEXT-SIZE RENDER-SIZE-SPREAD SPREAD DEMO LOOK (owner chat 23 Dec, client 09:00 IST: November look, design/nov-look.md)
 
 ## LAB lines (2026-12-28, report only: never NOT READY by themselves)
-- LAB keyword jump: largest word 188 px at 1080 wide, 3.2x the median word (50 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
-- LAB still gap: longest stretch with no new action in the picture 2.3 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.35
-- LAB ticks: 0.26 high-band ticks a second against 2.21 picture actions a second; 15 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
-- LAB sound timing: median hit offset +27 ms against its frame (sound LATE; rule: on the frame or up to about 20 ms before; references median -41 ms)
+- LAB keyword jump: largest word 94 px at 1080 wide, 2.0x the median word (59 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
+- LAB still gap: longest stretch with no new action in the picture 2.3 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.33
+- LAB ticks: 0.26 high-band ticks a second against 1.99 picture actions a second; 13 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+- LAB sound timing: median hit offset +21 ms against its frame (sound LATE; rule: on the frame or up to about 20 ms before; references median -41 ms)
 - LAB hits over bed: median hit -15.9 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +10.7 dB, mostly the voice)
 - LAB effects against voice: -19.7 dB (estimate; the Output QA SOUND DETAIL line is the gate; rule: effects level with the voice or quieter)
 - LAB bed under voice: -35 dB (estimate) - more than 14 dB under the rule (8-14 dB under); references about -12 dB
-- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 307 deg, saturation 37 %))
-- OWNERCHECK N7 PASS: median move 0.60 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
-- OWNERCHECK N14 PASS: median hit offset +27 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
-- OWNERCHECK N5 WARN: only 15 % of picture actions have a hit within 80 ms (rule 20 % or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
+- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 225 deg, saturation 24 %))
+- OWNERCHECK N7 PASS: median move 0.45 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
+- OWNERCHECK N14 PASS: median hit offset +21 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
+- OWNERCHECK N5 WARN: only 13 % of picture actions have a hit within 80 ms (rule 20 % or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
 
-LOCAL DRAFT: PASS 98f4cf9e voice 1fe4cb724a0b (showreel-134-glasssheet; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-28T18:38Z, 150 s)
-UI CLEAN: PASS (showreel-134-glasssheet; 2026-12-28T18:36Z)
-SCRIPT CLEAR: PASS (showreel-134-glasssheet; 2026-12-28T18:36Z)
-HERO IDLE: FAIL HERO STILL 14.0-18.5 s
-HERO ACTS: PASS (showreel-134-glasssheet; 2026-12-28T18:37Z)
+LOCAL DRAFT: PASS 967987a5 voice 1fe4cb724a0b (showreel-134-glasssheet; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-28T19:10Z, 138 s)
+UI CLEAN: PASS (showreel-134-glasssheet; 2026-12-28T19:09Z)
+SCRIPT CLEAR: PASS (showreel-134-glasssheet; 2026-12-28T19:09Z)
+HERO IDLE: FAIL HERO STILL 14.0-18.4 s
+HERO ACTS: PASS (showreel-134-glasssheet; 2026-12-28T19:09Z)

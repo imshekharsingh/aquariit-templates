@@ -1,6 +1,6 @@
 # showreel-135-popcornpick (main web reel Nº 95, post Wed 6 Jan 14:00 IST)
 
-HELD 29 Dec 00:18 IST: the client saw the bright sheet of objects: "these do not go with web's dark theme". Don't render, unhide or store this version; it gets the dark object picture and a new cover after a yes to the dark samples.
+HELD 29 Dec 00:18 IST: the client saw the bright sheet of objects: "these do not go with web's dark theme". The scene and the cover are on the dark ground now (coordinator passed the look 29 Dec 00:37 IST). Not in the render queue and not to be unhidden until the client says yes to the dark samples. The stored preview of 134 is the bright version: never promote it.
 
 ## REEL CARD (studio-handover)
 IDEA: a picked card gets a border, a border is part of the box, so the card grows and shoves the rest. Fix: an outline.
@@ -49,20 +49,20 @@ STILLS CHECK: APPROVED (builder, 28 Dec): one still a second across the reel ope
 WAIVED: TEXT-SIZE RENDER-SIZE-SPREAD SPREAD DEMO LOOK (owner chat 23 Dec, client 09:00 IST: November look, design/nov-look.md)
 
 ## LAB lines (2026-12-28, report only: never NOT READY by themselves)
-- LAB keyword jump: largest word 148 px at 1080 wide, 1.8x the median word (82 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
-- LAB still gap: longest stretch with no new action in the picture 2.5 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.45
-- LAB ticks: 0.36 high-band ticks a second against 1.12 picture actions a second; 49 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
-- LAB sound timing: median hit offset -23 ms against its frame (on target; rule: on the frame or up to about 20 ms before; references median -41 ms)
+- LAB keyword jump: largest word 108 px at 1080 wide, 1.5x the median word (71 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
+- LAB still gap: longest stretch with no new action in the picture 2.5 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.39
+- LAB ticks: 0.36 high-band ticks a second against 1.61 picture actions a second; 40 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+- LAB sound timing: median hit offset -16 ms against its frame (on target; rule: on the frame or up to about 20 ms before; references median -41 ms)
 - LAB hits over bed: median hit -13.5 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +9.2 dB, mostly the voice)
 - LAB effects against voice: -0.1 dB (estimate; the Output QA SOUND DETAIL line is the gate; rule: effects level with the voice or quieter)
 - LAB bed under voice: -36 dB (estimate) - more than 14 dB under the rule (8-14 dB under); references about -12 dB
-- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 21 deg, saturation 49 %))
-- OWNERCHECK N7 PASS: median move 0.37 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
-- OWNERCHECK N14 PASS: median hit offset -23 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
-- OWNERCHECK N5 PASS: 49 % of actions have a hit, 0.36 high ticks a second (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
+- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 228 deg, saturation 15 %))
+- OWNERCHECK N7 PASS: median move 0.35 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
+- OWNERCHECK N14 PASS: median hit offset -16 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
+- OWNERCHECK N5 PASS: 40 % of actions have a hit, 0.36 high ticks a second (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
 
-LOCAL DRAFT: PASS aaad684c voice 2391c1e511aa (showreel-135-popcornpick; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-28T18:37Z, 137 s)
-UI CLEAN: FAIL EDGES #dev pieces start 37 / 42 / 551 px in; COVERED 6 text(s) of #dev ("Small", "$3") sit under another card at rest; EDGES #dev pieces start 37 / 41 px in; MONO b "3px solid g" set in mono
-SCRIPT CLEAR: PASS (showreel-135-popcornpick; 2026-12-28T18:36Z)
+LOCAL DRAFT: PASS b51efd6c voice 2391c1e511aa (showreel-135-popcornpick; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-28T19:11Z, 142 s)
+UI CLEAN: FAIL EDGES #dev pieces start 37 / 42 / 551 px in; EDGES #dev pieces start 37 / 41 px in; MONO b "3px solid g" set in mono
+SCRIPT CLEAR: PASS (showreel-135-popcornpick; 2026-12-28T19:09Z)
 HERO IDLE: FAIL HERO STILL 10.3-16.1 s
 HERO ACTS: FAIL HERO ACTS 75 %; HERO STANDS 11.3-15.3 s
