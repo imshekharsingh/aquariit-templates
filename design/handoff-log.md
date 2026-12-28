@@ -11,6 +11,10 @@ Format (at most 6 lines):
 ## 28 Dec 2026 ~23:20 IST · claude/project-thread-oy02ej · 130 approved for Tue 5 January; 120 moves to Fri 8 January
 - The client approved 130-biketen at 22:48 IST and called the look "good to start with". 120-samewait gets Nº 97 in film and cover and renders again, hidden until stored.
 
+## 28 Dec 2026 ~23:50 IST · claude/project-thread-hubgp9 · Twelve real objects for web reels
+- scripts/blender/objectset.py makes popcorn counter, glass sheet, typewriter, ticket machine, till, lift panel, card reader, parking meter, kitchen display, laptop, e-reader and phone: one lit picture each, a flat area for a live page part, light layers. How to use them and which topic each one fits: scripts/blender/OBJECTS.md. Finished pictures: project files, web-objects/.
+- Next: 126 (glass card, Mon 4 Jan) and 119 (cards jump, Wed 6 Jan) again with the glass sheet and the popcorn counter, once their stills are passed. The flat films stay until the client approves the new ones.
+
 ## 28 Dec 2026 ~21:50 IST · claude/project-thread-hz8qq0 · 131-noask up for approval on Sat 2 January
 - Rendered in about 7 minutes and stored. 113-typecut keeps that day until 131 is approved (standsInFor), then "Run web" moves it to Thu 7 Jan as Nº 96.
 - 133-easyslide's draft passes every check; hidden, its render waits for the reading of 127 on Fri 1 Jan. 132-mapglide stays out of the repo until the coordinator decides on the calm check (the car drives the whole time).
