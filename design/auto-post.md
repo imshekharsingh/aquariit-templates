@@ -85,6 +85,11 @@ himself. The same alert is written once in two hours. Rules: scripts/studio-aler
 - Try it: ig-publish.yml reel=showreel-alert-test channel=tech auto=1 dry=1. It fails on purpose, posts nothing, and the comment says TEST.
 - Not covered: all of Cloudflare down. Then no timer runs, and only the upload jobs already started can tell.
 
+## Releases and uploads stay apart (27 Dec 2026)
+The pipeline waits by itself before it merges, from 13 min before to 5 min after an approved upload, so nobody has to hold a release back (scripts/release-gate.mjs;
+"[release now]" in the commit message skips the wait). A release without its database or video store is refused. Right after a release the app is asked for its approvals and upload list; if
+it cannot answer, the previous version is put back and the run goes red, which wakes the uploads thread. Measured 23-27 Dec: 436 releases, 3 during a real upload, no harm.
+
 ## Off switches
 - Studio: set the channel `"on": false` in design/auto-post.json (deploys in a few minutes).
 - Client, any time: the channel button in the app, or Hold on one reel. Both are read by the Worker at his time.

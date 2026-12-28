@@ -1,0 +1,42 @@
+// Release gate (27 Dec 2026): an app release and an upload never meet, and nobody has to remember it. Used by .github/workflows/pipeline.yml.
+//   node scripts/release-gate.mjs wait   before the merge: waits while an approved upload is close (10 min before to 5 min after its time, plus the 3 minutes a merge takes to go live)
+//   node scripts/release-gate.mjs core   after the release: can the app still do an upload? Exit 1 = put the previous version back
+// Asked of the app itself: GET /api/auto (approved reels, their time and state). The app does not answer = no waiting: this release may be the repair.
+// env: BASIC_AUTH_USER, BASIC_AUTH_PASS, SITE_BASE (optional), NOW=1 or "[release now]" in COMMIT_MESSAGE = no waiting. Test: scripts/qa/release-gate-test.mjs
+const MIN = 60e3, BEFORE = 13 * MIN, AFTER = 5 * MIN;
+export const dueOf = (r) => Date.parse(`${r.postOn}T${r.postAt}:00+05:30`);
+// -> the approved uploads a release would meet now: close to their time, or on their way at this moment (a late approval starts at once)
+export const inTheWay = (reels, now) => (reels || []).filter((r) => { if (['held', 'off'].includes(r.state)) return false; const d = dueOf(r);
+  return (now >= d - BEFORE && now < d + AFTER) || (r.state === 'posting' && now < d + 24 * 60 * MIN); });
+export function client(env = process.env, fetchFn = fetch) {
+  const B = env.SITE_BASE || 'https://templates.aquariit.com'; let cookie = '';
+  const signIn = async () => { const l = await fetchFn(B + '/login', { method: 'POST', redirect: 'manual', body: new URLSearchParams({ username: env.BASIC_AUTH_USER || '', password: env.BASIC_AUTH_PASS || '' }), signal: AbortSignal.timeout(20e3) });
+    cookie = (l.headers.getSetCookie() || []).map((c) => c.split(';')[0]).join('; '); if (l.status !== 303 || !cookie) throw new Error('sign-in ' + l.status); };
+  return async (p) => { if (!cookie) await signIn(); const r = await fetchFn(B + p, { headers: { cookie }, redirect: 'manual', signal: AbortSignal.timeout(20e3) }); if (r.status !== 200) throw new Error(p + ' ' + r.status); return r.json(); };
+}
+const nap = (ms) => new Promise((r) => setTimeout(r, ms));
+export async function wait(read, { log = console.log, sleep = nap, clock = Date.now, max = 60 * MIN } = {}) {
+  const from = clock(); let missed = 0;
+  for (;;) {
+    let l; try { const a = await read('/api/auto'); if (!Array.isArray(a.reels)) throw new Error('no list'); l = inTheWay(a.reels, clock()); missed = 0; }
+    catch (e) { if (++missed >= 3) { log('RELEASE GATE: the app does not answer (' + e.message + '), so the release goes on: it may be the repair'); return 'no-answer'; } await sleep(10e3); continue; }
+    if (!l.length) { log(`RELEASE GATE: clear${clock() - from > 1000 ? ' after ' + Math.round((clock() - from) / MIN) + ' min' : ''}`); return 'clear'; }
+    if (clock() - from > max) { log('RELEASE GATE: an upload is still on its way after an hour'); return 'stuck'; }
+    log('RELEASE GATE: waiting for ' + l.map((r) => `${r.key} (${r.postAt} IST, ${r.state})`).join(', ')); await sleep(30e3);
+  }
+}
+// what one upload needs from the app: sign-in, the database (approvals, switches), the list. Not the look of any page: a moved box must never undo a release
+export async function core(read, { log = console.log, sleep = nap } = {}) {
+  let why = ''; for (let i = 0; i < 6; i++) { if (i) await sleep(8e3);
+    try { const a = await read('/api/auto'), v = await read('/api/review'), c = await read('/showreels/captions.json');
+      if (!Array.isArray(a.reels) || !a.channels || !v.reviews || !Object.keys(c).length) throw new Error('an answer without its list');
+      const no = a.reels.filter((r) => r.state === 'problem' && /not in the store/.test(r.why || '')); if (a.reels.length && no.length === a.reels.length) throw new Error('no video of any approved reel is in the store');
+      log(`CORE CHECK: OK (${a.reels.length} approved)`); return true; } catch (e) { why = e.message; log('CORE CHECK: try ' + (i + 1) + ': ' + why); } }
+  return false;
+}
+if (process.argv[1] && process.argv[1].endsWith('release-gate.mjs')) {
+  const cmd = process.argv[2], read = client();
+  if (cmd === 'wait') { if (process.env.NOW === '1' || /\[release now\]/.test(process.env.COMMIT_MESSAGE || '')) console.log('RELEASE GATE: asked not to wait'); else if ((await wait(read)) === 'stuck') { console.log('::error::Not released: an upload is still on its way. Run this again later.'); process.exit(1); } }
+  else if (cmd === 'core') { if (!(await core(read))) { console.log('::error::After this release the app cannot do an upload.'); process.exit(1); } }
+  else { console.log('usage: wait | core'); process.exit(1); }
+}
