@@ -10083,7 +10083,8 @@
    "at": "2026-12-28T14:27:02Z"
   },
   "askNote": "New film for this day: the whole title is bright from the first frame. Please play it with sound: nobody has listened to it yet.",
-  "standsInFor": "showreel-131-noask"
+  "standsInFor": "showreel-131-noask",
+  "title": "A typewriter effect in a few lines of CSS"
  },
  "showreel-tech-refurbished": {
   "channel": "tech",
@@ -13146,7 +13147,8 @@
    "by": "coordinator 28 Dec 18:09 IST (frames)",
    "at": "2026-12-28T12:39:15Z"
   },
-  "askNote": "Meant to replace the list reel you approved for Tuesday. Approve this one and the list reel stays back by itself; only one goes up. If you don't, the list reel goes up as planned. Please play it with sound: nobody has listened to it yet."
+  "askNote": "Meant to replace the list reel you approved for Tuesday. Approve this one and the list reel stays back by itself; only one goes up. If you don't, the list reel goes up as planned. Please play it with sound: nobody has listened to it yet.",
+  "title": "Three CSS animations that make an app feel good to tap"
  },
  "showreel-c3-why-laces-undone": {
   "channel": "c3",
@@ -14651,7 +14653,8 @@
    "line": "Looked at in frames: we tap Yes until every photo is gone, then see the calmer way with undo. It ends with when you should still ask. Nobody has listened to it yet, so please play it with sound.",
    "by": "coordinator 28 Dec 21:38 IST (frames)",
    "at": "2026-12-28T16:17:28Z"
-  }
+  },
+  "title": "Skip the \"Are you sure?\" popup, offer undo instead"
  },
  "showreel-133-easyslide": {
   "channel": "web",
@@ -14693,6 +14696,7 @@
   "cover": {
    "image": "scripts/cover/art/showreel-133-easyslide.jpg"
   },
-  "askNote": "New: a real thermostat instead of a flat card. Please play it with sound: nobody has listened to it yet."
+  "askNote": "New: a real thermostat instead of a flat card. Please play it with sound: nobody has listened to it yet.",
+  "title": "Three small motions that make a slider easy to set"
  }
 }
