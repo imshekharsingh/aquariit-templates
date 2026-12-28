@@ -207,7 +207,8 @@ async function perfDb(env) {
     env.DB.prepare('CREATE TABLE IF NOT EXISTS ig_audience (day TEXT NOT NULL, username TEXT NOT NULL, metric TEXT NOT NULL, breakdown TEXT NOT NULL, k TEXT NOT NULL, value INTEGER, PRIMARY KEY (day, username, metric, breakdown, k))'),
     env.DB.prepare('CREATE TABLE IF NOT EXISTS ig_insights_day (day TEXT NOT NULL, username TEXT NOT NULL, metric TEXT NOT NULL, value INTEGER, PRIMARY KEY (day, username, metric))'),
     env.DB.prepare(READS_SQL), env.DB.prepare(STAMP_SQL),
-  ]).then(() => env.DB.prepare('ALTER TABLE ig_media ADD COLUMN username TEXT').run().catch(() => {}))   // already there after the first run
+  ]).then(() => env.DB.prepare('ALTER TABLE ig_media ADD COLUMN username TEXT').run().catch(() => {}))
+    .then(() => env.DB.prepare('ALTER TABLE ig_media ADD COLUMN shared INTEGER').run().catch(() => {}))   // already there after the first run
     // 25 Dec 2026: the database may read 5 million rows a day, and a scan counts every row it passes. Test: scripts/qa/perf-reads-test.mjs
     .then(() => env.DB.batch([env.DB.prepare('CREATE INDEX IF NOT EXISTS ig_media_user ON ig_media (username, posted_at)'), env.DB.prepare('CREATE INDEX IF NOT EXISTS ig_audience_user ON ig_audience (username, day)'),
       env.DB.prepare('CREATE INDEX IF NOT EXISTS ig_media_posted ON ig_media (posted_at)'), env.DB.prepare('CREATE INDEX IF NOT EXISTS ig_accounts_user ON ig_accounts (username, day)')]));
@@ -224,6 +225,9 @@ export const SKIP_SQL = `SELECT m.ig_id, COALESCE((SELECT CASE WHEN extra LIKE '
 export const RUNS_SQL = 'SELECT r.ig_id, r.at, r.reach, r.views, r.saves, r.shares, r.watch_avg_ms, r.follows, r.profile_visits, r.extra FROM ig_media m CROSS JOIN ig_media_runs r ON r.ig_id = m.ig_id AND r.at >= ?2 WHERE m.username = ?1 ORDER BY r.at';
 // every account's name, one index step each (a plain DISTINCT reads every row of every day)
 export const NAMES_SQL = 'WITH RECURSIVE n(username) AS (SELECT MIN(username) FROM ig_accounts UNION ALL SELECT (SELECT MIN(a.username) FROM ig_accounts a WHERE a.username > n.username) FROM n WHERE n.username IS NOT NULL) SELECT username FROM n WHERE username IS NOT NULL';
+// views after one full day (the first reading 22 to 40 hours after posting): one index step per post, posts of the last 60 days. For the Library's Trials view (26 Dec 2026)
+export const DAY1_SQL = `SELECT m.ig_id, (SELECT r.views FROM ig_media_runs r WHERE r.ig_id = m.ig_id AND r.at >= strftime('%Y-%m-%dT%H:%M:%S', substr(m.posted_at, 1, 19), '+22 hours')
+  AND r.at < strftime('%Y-%m-%dT%H:%M:%S', substr(m.posted_at, 1, 19), '+40 hours') ORDER BY r.at LIMIT 1) AS v FROM ig_media m WHERE m.username = ?1 AND m.posted_at >= ?2`;
 export const DAILY_SQL = 'SELECT x.ig_id, x.day, x.reach FROM ig_media m CROSS JOIN ig_metrics x ON x.ig_id = m.ig_id AND x.day >= ?2 WHERE m.username = ?1 ORDER BY x.day';
 // Ready-made answers (client, 26 Dec 2026: "close the caching part"). The numbers change only when a read is saved, so each answer is built once and kept in
 // the private store under cache/. Every save raises that account's stamp in the same batch as its last rows; a kept answer counts only while its stamp and its
@@ -290,7 +294,7 @@ async function perfApi(request, env, p, url) {
     const acc = who ? await db.prepare('SELECT day, username, followers, follows, media_count FROM ig_accounts WHERE username = ?2 ORDER BY day DESC LIMIT ?1').bind(days, who).all()
       : await db.prepare('SELECT day, username, followers, follows, media_count FROM ig_account ORDER BY day DESC LIMIT ?1').bind(days).all();
     const names = await db.prepare(NAMES_SQL).all();
-    const media = await db.prepare(`SELECT m.ig_id, m.username, m.template_id, m.permalink, m.posted_at, m.caption, m.kind, m.duration_s, x.day AS metrics_day,
+    const media = await db.prepare(`SELECT m.ig_id, m.username, m.template_id, m.permalink, m.posted_at, m.caption, m.kind, m.duration_s, m.shared, x.day AS metrics_day,
       x.views, x.reach, x.likes, x.comments, x.saves, x.shares, x.watch_avg_ms, x.watch_total_ms
       FROM ig_media m LEFT JOIN ig_metrics x ON x.ig_id = m.ig_id AND x.day = (SELECT MAX(day) FROM ig_metrics WHERE ig_id = m.ig_id)
       WHERE ${who ? 'm.username = ?1' : '(m.username IS NULL OR m.username = (SELECT username FROM ig_account ORDER BY day DESC LIMIT 1))'}
@@ -298,7 +302,8 @@ async function perfApi(request, env, p, url) {
     const last = await db.prepare('SELECT MAX(day) AS d FROM ig_metrics').first(), rd = who ? await db.prepare('SELECT at FROM ig_reads WHERE username = ?1').bind(who).first() : null;
     // the share that left in the first 3 seconds, from each post's latest reading that has it (the Library's "Fewest left early", client 25 Dec 2026)
     if (who) { const sk = {}; for (const r of ((await db.prepare(SKIP_SQL).bind(who).all()).results || [])) { try { const v = JSON.parse(r.extra).reels_skip_rate; if (typeof v === 'number') sk[r.ig_id] = Math.round((v <= 1 ? v * 100 : v) * 10) / 10; } catch { /* cut short */ } }
-      for (const m of media.results || []) m.skip_pct = sk[m.ig_id] ?? null; }
+      for (const m of media.results || []) m.skip_pct = sk[m.ig_id] ?? null;
+      const d1 = Object.fromEntries(((await db.prepare(DAY1_SQL).bind(who, new Date(Date.now() - 60 * 864e5).toISOString().slice(0, 10)).all()).results || []).map((r) => [r.ig_id, r.v])); for (const m of media.results || []) m.day1 = d1[m.ig_id] ?? null; }
     const outp = { account: (acc.results || []).reverse(), accounts: (names.results || []).map((r) => r.username), media: media.results || [], updated: (last && last.d) || null, read_at: (rd && rd.at) || null, recent_at: who ? isoOf((await db.prepare('SELECT n FROM num_stamp WHERE k = ?1').bind('recent:ig:' + who).first())?.n) : null };
     if (who && extra) { // for scripts/audit-numbers.mjs: per-run readings (and the older daily rows), latest audience, daily insights
       const since = new Date(Date.now() - days * 864e5).toISOString();
@@ -334,6 +339,7 @@ async function perfApi(request, env, p, url) {
       st.push(db.prepare('INSERT INTO ig_media (ig_id, template_id, permalink, posted_at, caption, kind, duration_s) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7) ON CONFLICT(ig_id) DO UPDATE SET template_id = COALESCE(excluded.template_id, template_id), permalink = COALESCE(excluded.permalink, permalink), posted_at = COALESCE(excluded.posted_at, posted_at), caption = COALESCE(excluded.caption, caption), kind = COALESCE(excluded.kind, kind), duration_s = COALESCE(excluded.duration_s, duration_s)')
         .bind(m.ig_id, tid, nStr(m.permalink, 300), nStr(m.posted_at, 40), nStr(m.caption, 600), nStr(m.kind, 30), Number.isFinite(+m.duration_s) ? +m.duration_s : null));
       if (uname) st.push(db.prepare('UPDATE ig_media SET username = ?2 WHERE ig_id = ?1').bind(m.ig_id, uname));
+      if (typeof m.shared === 'boolean') st.push(db.prepare('UPDATE ig_media SET shared = ?2 WHERE ig_id = ?1').bind(m.ig_id, m.shared ? 1 : 0));
       const x = m.metrics;
       if (x && typeof x === 'object') st.push(db.prepare('INSERT INTO ig_metrics (ig_id, day, views, reach, likes, comments, saves, shares, watch_avg_ms, watch_total_ms) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10) ON CONFLICT(ig_id, day) DO UPDATE SET views = excluded.views, reach = excluded.reach, likes = excluded.likes, comments = excluded.comments, saves = excluded.saves, shares = excluded.shares, watch_avg_ms = excluded.watch_avg_ms, watch_total_ms = excluded.watch_total_ms')
         .bind(m.ig_id, day, nInt(x.views), nInt(x.reach), nInt(x.likes), nInt(x.comments), nInt(x.saves), nInt(x.shares), nInt(x.watch_avg_ms), nInt(x.watch_total_ms)));
@@ -1381,6 +1387,15 @@ async function shortsApi(request, env) {
 // SUGGESTIONS (client, 26 Dec 2026): templates/studio/suggestions.json holds them, this holds what he did with each. One empty file per answer in the private
 // store, suggest/<id>.done or .skip, so nothing reads the database and two taps never overwrite each other. An answered id never comes back.
 // GET /api/suggest -> { state: { id: 'done' | 'skip' } }   POST { id, as: 'done' | 'skip' | null }  (null = undo)
+// Done is checked before it is believed (client 26 Dec 2026 13:33 IST: "run a check on things that you advise me to do, and I mark it done"): a trial he says he
+// shared is looked up on Instagram at that moment. null = Instagram did not answer. One read, only on his tap.
+async function trialShared(env, id) {
+  const m = await env.DB.prepare('SELECT username FROM ig_media WHERE ig_id = ?1').bind(id).first(), ch = m && Object.keys(WATCH_SLOT).find((c) => ((AUTO_CONFIG.channels || {})[c] || {}).account === m.username); if (!ch) return null;
+  const slot = WATCH_SLOT[ch], t = slot === 1 ? await env.DB.prepare('SELECT token FROM ig_token WHERE id = 1').first() : await env.DB.prepare('SELECT token FROM ig_tokens WHERE slot = ?1').bind(slot).first(); if (!t || !t.token) return null;
+  const r = await fetch(`${IG_API}/${id}?fields=is_shared_to_feed`, { headers: { Authorization: 'Bearer ' + t.token }, signal: AbortSignal.timeout(10000) }), j = await r.json().catch(() => null); if (!r.ok || !j || typeof j.is_shared_to_feed !== 'boolean') return null;
+  if (j.is_shared_to_feed) await env.DB.batch([env.DB.prepare('UPDATE ig_media SET shared = 1 WHERE ig_id = ?1').bind(id), bump(env.DB, 'ig:' + m.username)]);
+  return j.is_shared_to_feed;
+}
 async function suggestApi(request, env) {
   if (!env.REELS) return jres({ error: 'no-store' }, 501);
   try {
@@ -1388,9 +1403,13 @@ async function suggestApi(request, env) {
     if (request.method !== 'POST' || request.headers.get('X-Requested-With') !== 'reel' || !(await isPrimary(request, env))) return jres({ error: 'forbidden' }, 403);
     let b = null; try { b = await request.json(); } catch { /* below */ }
     if (!b || !/^[a-z0-9-]{3,60}$/.test(b.id || '') || ![null, 'done', 'skip'].includes(b.as)) return jres({ error: 'bad-request' }, 400);
+    const share = b.as === 'done' && /^share-(\d{5,30})$/.exec(b.id); let checked = false;
+    if (share) { let s = null; try { s = await trialShared(env, share[1]); } catch { /* not checked */ }
+      if (s === null) return jres({ error: 'not-checked', why: 'Instagram didn\u2019t answer, so this isn\u2019t checked yet. Tap Done again in a minute.' }, 502);
+      if (!s) return jres({ error: 'not-shared', why: 'Instagram still shows it as a trial. Tap Share to everyone there, then Done here.' }, 409); checked = true; }
     if (b.as) await env.REELS.put(`suggest/${b.id}.${b.as}`, '');
     for (const k of ['done', 'skip']) if (k !== b.as) await env.REELS.delete(`suggest/${b.id}.${k}`);
-    return jres({ ok: true });
+    return jres({ ok: true, checked });
   } catch { return jres({ error: 'store-unavailable' }, 503); }
 }
 // GET /api/out -> { items: [{ key, reel, ch, trial, first, ig: { st, at, url }, yt: { st, at, url } | null, bad, seen }] } newest first; POST { key, seen }
@@ -1618,7 +1637,7 @@ async function criticalApi(request, env) {
 const criticalTries = (env, ctx) => { const p = triesCritical(env, criticalSend(env)).then((r) => criticalWake(env, r)).catch(() => {}); if (ctx && ctx.waitUntil) ctx.waitUntil(p); };
 
 // ---- Viewers' comments in the Library, with replies the client approves (client, 25 Dec 2026): rules in src/comments.js, reading in src/comments-read.js.
-// It writes to Instagram / YouTube only from POST /api/comments/reply and /delete, which only the client's own sign-in can call.
+// It writes to Instagram / YouTube only from POST /api/comments/reply, /edit, /delete and /hide, which only the client's own sign-in can call.
 async function ytToken(env, ch) {
   await ytDb(env); const row = await env.DB.prepare('SELECT refresh, channel_id FROM yt_conn WHERE ch = ?1').bind(ch).first(); if (!row) return null;
   const r = await fetch('https://oauth2.googleapis.com/token', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ client_id: String(env.YT_CLIENT_ID || '').trim(), client_secret: String(env.YT_CLIENT_SECRET || '').trim(), refresh_token: row.refresh, grant_type: 'refresh_token' }) }), t = await r.json().catch(() => null);

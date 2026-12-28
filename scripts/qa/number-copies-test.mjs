@@ -44,6 +44,11 @@ broken = true; const f = await get(W); broken = false; ok(f.status === 200 && f.
 const before = box.size; await get('/api/perf?account=web&days=33'); await get('/api/perf?account=' + encodeURIComponent('../v/x') + '&days=90'); ok(box.size === before, 'an unusual span or name makes no file');
 ok([...box.keys()].every((q) => /^cache\/(perf-[\w.]+-\d+(-extra)?|yt-videos)\.json$/.test(q)), 'copies stay under cache/');
 ok((await go(W, {})).status === 401, 'signed out: refused');
+// trials (26 Dec 2026): shared with everyone or not, as Instagram says, and the views after one full day (the first reading 22 to 40 hours after posting)
+{ const t0 = Date.now() - 5 * 864e5, at = (h) => new Date(t0 + h * 36e5).toISOString(), tr = (v, x = {}) => ({ ig_id: '77777', posted_at: at(0).slice(0, 19) + '+0000', metrics: { views: v, reach: v }, ...x }), one = async () => JSON.parse((await get(W)).text).media.find((m) => m.ig_id === '77777');
+  await save('web', [tr(50, { shared: false })], { at: at(12) }); const e = await one(); await save('web', [tr(90)], { at: at(25) }); await save('web', [tr(400)], { at: at(31) }); await save('web', [tr(900)], { at: at(90) }); const l = await one();
+  ok(e.shared === 0 && e.day1 === null && l.day1 === 90 && l.views === 900 && l.shared === 0, 'a trial: not shared, no day number before a full day, then the first reading after it (' + JSON.stringify([e.day1, l.day1, l.shared]) + ')');
+  await save('web', [tr(950, { shared: true })], { at: at(96) }); ok((await one()).shared === 1, 'a trial shared on Instagram is known at the next read'); }
 // YouTube
 const yt = (v) => go('/api/yt/videos', { method: 'POST', headers: H, body: JSON.stringify({ ch: 'web', subscribers: 6, from: '2026-12-20T00:00:00Z', videos: [{ id: 'abcdefghijk', publishedAt: '2026-12-24T08:00:00Z', views: v }] }) });
 await yt(10); const y1 = await get('/api/yt/videos'), y2 = await get('/api/yt/videos'); await yt(20); const y3 = await get('/api/yt/videos');

@@ -2,7 +2,7 @@
 // The worker reads them with the keys it already holds, so no comment ever passes through GitHub's logs (the repository is public).
 // Rules: only the signed-in client's tap posts, and only the words he saw; one reply per comment (a reply he deletes frees it again); the post is read
 // again right before anything is sent, so a comment that is gone, changed or already answered stops it; an unclear answer is looked up, never sent twice;
-// only our own replies can be deleted. Both platforms keep replies one level deep, so an answer inside a conversation starts with that viewer's @name:
+// only our own replies can be deleted, and only our own YouTube reply can be corrected; a viewer's comment can be hidden and brought back, never deleted here. Both platforms keep replies one level deep, so an answer inside a conversation starts with that viewer's @name:
 // it is asked for at that moment, sent, and never stored or logged (the app keeps @viewer). Nothing here writes a comment to a log. Reading and masking names: src/comments-read.js. Test: scripts/qa/comments-test.mjs
 import { hideNames } from './comments-read.js';
 const IG = 'https://graph.instagram.com', YT = 'https://www.googleapis.com/youtube/v3';
@@ -29,10 +29,14 @@ export async function commentsDb(env) {
   ].map((q) => env.DB.prepare(q)));
   await env.DB.prepare('ALTER TABLE comment_reply ADD COLUMN note TEXT').run().catch(() => {});   // what the viewer means, in plain words; already there after the first run
   await env.DB.prepare('ALTER TABLE comment_row ADD COLUMN who INTEGER').run().catch(() => {});   // viewer 1, 2, 3 of one conversation, never a name
+  // a comment he hid, kept so he can bring it back: YouTube no longer lists it once it is held for review. No name, like every other copy; gone after 29 days.
+  await env.DB.prepare('CREATE TABLE IF NOT EXISTS comment_hidden (site TEXT NOT NULL, id TEXT NOT NULL, ch TEXT NOT NULL, post TEXT NOT NULL, parent TEXT, at TEXT NOT NULL, likes INTEGER, text TEXT NOT NULL, who INTEGER, hid TEXT NOT NULL, PRIMARY KEY (site, id))').run();
   READY.add(env.DB); return env.DB;
 }
 const all = async (st) => (await st.all()).results || [];
 const linksOf = async (db, site, post) => Object.fromEntries((await all(db.prepare('SELECT r.id, r.reply_id FROM comment_row c JOIN comment_reply r ON r.site = c.site AND r.id = c.id WHERE c.site = ?1 AND c.post = ?2').bind(site, post))).filter((r) => r.reply_id).map((r) => [r.reply_id, r.id]));
+
+const hidIt = (db, c, at) => db.prepare('INSERT INTO comment_hidden (site, id, ch, post, parent, at, likes, text, who, hid) SELECT site, id, ch, post, parent, at, likes, text, who, ?3 FROM comment_row WHERE site = ?1 AND id = ?2 AND ours = 0 ON CONFLICT(site, id) DO NOTHING').bind(c.site, c.id, at);
 
 // one post's rows are replaced only by a complete read (the reader says so); a failed or partial read keeps what we have
 export async function saveRead(db, site, ch, post, r, n, now) {
@@ -40,7 +44,9 @@ export async function saveRead(db, site, ch, post, r, n, now) {
   const put = db.prepare('INSERT INTO comment_row (site, id, ch, post, parent, at, likes, text, ours, who) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10) ON CONFLICT(site, id) DO UPDATE SET ch = ?3, post = ?4, parent = ?5, at = ?6, likes = ?7, text = ?8, ours = ?9, who = ?10');
   await db.batch([db.prepare('DELETE FROM comment_row WHERE site = ?1 AND post = ?2').bind(site, post),
     ...r.rows.map((x) => put.bind(site, String(x.id), ch, post, x.parentId ? String(x.parentId) : null, new Date(x.at).toISOString(), Number.isFinite(x.likes) ? x.likes : 0, String(x.text || '').slice(0, 4000), x.ours ? 1 : 0, Number.isInteger(x.who) ? x.who : null)),
-    db.prepare('INSERT INTO comment_post (site, post, ch, n, at) VALUES (?1, ?2, ?3, ?4, ?5) ON CONFLICT(site, post) DO UPDATE SET n = ?4, at = ?5').bind(site, post, ch, n, new Date(now).toISOString())]);
+    db.prepare('INSERT INTO comment_post (site, post, ch, n, at) VALUES (?1, ?2, ?3, ?4, ?5) ON CONFLICT(site, post) DO UPDATE SET n = ?4, at = ?5').bind(site, post, ch, n, new Date(now).toISOString()),
+    // hidden or shown again in Instagram's own app: the read says so, and the app follows
+    ...r.rows.filter((x) => !x.ours && typeof x.hidden === 'boolean').map((x) => (x.hidden ? hidIt(db, { site, id: String(x.id) }, new Date(now).toISOString()) : db.prepare('DELETE FROM comment_hidden WHERE site = ?1 AND id = ?2').bind(site, String(x.id))))]);
   return true;
 }
 
@@ -70,11 +76,13 @@ export function comments(env, deps) {
     if (!next) return null;
     // YouTube's rules (III.E.4): a copy that could not be read again within 30 days goes; the platform still has the comment
     const old = new Date(now() - 29 * 864e5).toISOString();
-    await db.batch([db.prepare("DELETE FROM comment_row WHERE site = 'yt' AND post IN (SELECT post FROM comment_post WHERE site = 'yt' AND at < ?1)").bind(old), db.prepare("DELETE FROM comment_post WHERE site = 'yt' AND at < ?1").bind(old)]);
+    await db.batch([db.prepare("DELETE FROM comment_row WHERE site = 'yt' AND post IN (SELECT post FROM comment_post WHERE site = 'yt' AND at < ?1)").bind(old), db.prepare("DELETE FROM comment_post WHERE site = 'yt' AND at < ?1").bind(old),
+      ...SITES.map((s) => db.prepare('DELETE FROM comment_hidden WHERE site = ?1 AND hid < ?2 AND NOT EXISTS (SELECT 1 FROM comment_row c WHERE c.site = comment_hidden.site AND c.id = comment_hidden.id)').bind(s, old))]);
     const { site, ch } = next, mark = (ok, why) => db.prepare('INSERT INTO comment_read (site, ch, tried, ok, why) VALUES (?1, ?2, ?3, ?4, ?5) ON CONFLICT(site, ch) DO UPDATE SET tried = ?3, ok = COALESCE(?4, ok), why = ?5').bind(site, ch, iso(), ok ? iso() : null, why || null).run();
     await mark(false, 'reading');   // claimed first: two ticks never read the same channel at once
-    const key = await deps.key(site, ch); if (!key) { await mark(false, 'not-connected'); return { site, ch, why: 'not-connected' }; }
-    const posts = await deps.posts(site, ch, key.token); if (!posts) { await mark(false, 'list'); return { site, ch, why: 'list' }; }
+    let key = null, posts = null; try { key = await deps.key(site, ch); } catch { await mark(false, 'list'); return { site, ch, why: 'list' }; }   // no answer in time: said, never left at "reading"
+    if (!key) { await mark(false, 'not-connected'); return { site, ch, why: 'not-connected' }; }
+    try { posts = await deps.posts(site, ch, key.token); } catch { /* the same as no list */ } if (!posts) { await mark(false, 'list'); return { site, ch, why: 'list' }; }
     const had = Object.fromEntries((await all(db.prepare('SELECT post, n, at FROM comment_post WHERE site = ?1 AND ch = ?2').bind(site, ch))).map((r) => [r.post, r]));
     const due = posts.filter((p) => { const h = had[p.id]; return h ? h.n !== p.count || (p.count > 0 && now() - Date.parse(h.at) > 7 * 864e5) : p.count > 0; }).slice(0, 15);
     // a post that is gone from the channel takes its comments with it (only when the list surely holds every post)
@@ -105,9 +113,12 @@ export function comments(env, deps) {
       // which comment an answer of ours belongs to
       for (const q of chunks(mine().filter((c) => c.ours && c.parent).map((c) => c.id))) for (const k of await all(db.prepare(`SELECT id, reply_id FROM comment_reply INDEXED BY comment_reply_id WHERE site = ?1 AND reply_id IN (${marks(q)})`).bind(s, ...q))) got.get(s + ':' + k.reply_id).to = k.id;
       for (const c of mine()) { const pa = c.parent && got.get(s + ':' + c.parent); if (pa) c.of = pa.text; } }
+    const hid = (await all(db.prepare("SELECT * FROM comment_hidden WHERE site IN ('ig', 'yt') LIMIT 500"))), off = new Set(hid.map((h) => h.site + ':' + h.id));
+    for (const [k, c] of got) if (off.has(k) || off.has(c.site + ':' + root(c))) got.delete(k);   // hidden = out of the list, with everything under it
+    const hidden = hid.filter((h) => (o.posts ? o.posts[h.site] === h.post : h.site === (SITES.includes(o.site) ? o.site : 'ig') && !o.before && (!deps.channels.includes(o.ch) || h.ch === o.ch))).sort((x, y) => (x.hid < y.hid ? 1 : -1));
     const rows = [...got.values()].sort((x, y) => (x.at < y.at ? 1 : -1)), rep = {}, links = { ig: {}, yt: {} };
     for (const r of rows) { if (r.r_state) rep[r.site + ':' + r.id] = { state: r.r_state, draft: r.draft, note: r.note, why: r.why, reply_id: r.reply_id, at: r.r_at }; if (r.ours && r.to) links[r.site][r.id] = r.to; }
-    const info = deps.info ? await deps.info(Object.fromEntries(SITES.map((s) => [s, [...new Set(rows.filter((r) => r.site === s).map((r) => r.post))]]))) : {}, by = {}; for (const r of rows) (by[r.site + ':' + r.post] ||= []).push(r);
+    const info = deps.info ? await deps.info(Object.fromEntries(SITES.map((s) => [s, [...new Set([...rows, ...hidden].filter((r) => r.site === s).map((r) => r.post))]]))) : {}, by = {}; for (const r of rows) (by[r.site + ':' + r.post] ||= []).push(r);
     const items = rows.filter((r) => !r.ours).map((c) => {
       const p = info[c.site + ':' + c.post] || {}, r = rep[c.site + ':' + c.id], mine = ourReply(c, by[c.site + ':' + c.post], links[c.site]);
       let state = mine ? 'replied' : r ? r.state : onlyEmoji(c.text) ? 'emoji' : 'open';
@@ -121,7 +132,8 @@ export function comments(env, deps) {
     });
     const roots = new Set(items.map((c) => c.site + ':' + c.root)), ours = rows.filter((r) => r.ours && roots.has(r.site + ':' + root(r))).map((r) => ({ site: r.site, ch: r.ch, post: r.post, id: r.id, root: root(r), at: r.at, text: r.text }));
     const reads = (await all(db.prepare('SELECT * FROM comment_read'))).filter((r) => SITES.includes(r.site));
-    return { items, ours, more, reads: reads.map((r) => ({ site: r.site, ch: r.ch, ok: r.ok, why: r.why })) };
+    const gone = hidden.map((h) => { const p = info[h.site + ':' + h.post] || {}; return { site: h.site, ch: h.ch, id: h.id, post: h.post, parent: h.parent, root: root(h), at: h.at, text: h.text, reel: p.reel || null, title: p.title || null, url: p.url || null, hid: h.hid }; });
+    return { items, ours, hidden: gone, more, reads: reads.map((r) => ({ site: r.site, ch: r.ch, ok: r.ok, why: r.why })) };
   }
 
   const get = (db, site, id) => db.prepare('SELECT * FROM comment_row WHERE site = ?1 AND id = ?2').bind(site, id).first();
@@ -142,6 +154,7 @@ export function comments(env, deps) {
     if (!text || text.length > MAX_REPLY) return fail('words', text ? 'That reply is too long.' : 'Write a reply first.', 400);
     if (!c) return fail('gone', 'That comment is no longer there.', 404);
     if (c.ours) return fail('ours', 'That is our own comment.', 400);
+    if (await isHidden(db, c)) return fail('hidden', 'That comment is hidden. Bring it back before you reply.');
     if (same(b.seen) !== same(c.text)) return fail('changed', 'The comment changed. Read it again before you reply.');
     const key = await deps.key(c.site, c.ch); if (!key) return fail('not-connected', `${S} is not connected for replies on this channel yet.`);
     // claim it in one statement, so two taps (or two devices) can never both send
@@ -194,7 +207,7 @@ export function comments(env, deps) {
   async function news() {
     const db = await commentsDb(env), n = {};
     for (const s of SITES) { const seen = new Set();
-      for (const c of await all(db.prepare("SELECT c.id, c.ch, c.text, r.state FROM (SELECT site, COALESCE(parent, id) AS talk, at FROM comment_row WHERE site = ?1 AND ours = 1 ORDER BY at DESC LIMIT 40) o CROSS JOIN comment_row c INDEXED BY comment_row_parent ON c.site = o.site AND c.parent = o.talk AND c.ours = 0 AND c.at > o.at LEFT JOIN comment_reply r ON r.site = c.site AND r.id = c.id WHERE NOT EXISTS (SELECT 1 FROM comment_row x INDEXED BY comment_row_parent WHERE x.site = c.site AND x.parent = c.parent AND x.ours = 1 AND x.at >= c.at) LIMIT 200").bind(s)))
+      for (const c of await all(db.prepare("SELECT c.id, c.ch, c.text, r.state FROM (SELECT site, COALESCE(parent, id) AS talk, at FROM comment_row WHERE site = ?1 AND ours = 1 ORDER BY at DESC LIMIT 40) o CROSS JOIN comment_row c INDEXED BY comment_row_parent ON c.site = o.site AND c.parent = o.talk AND c.ours = 0 AND c.at > o.at LEFT JOIN comment_reply r ON r.site = c.site AND r.id = c.id WHERE NOT EXISTS (SELECT 1 FROM comment_row x INDEXED BY comment_row_parent WHERE x.site = c.site AND x.parent = c.parent AND x.ours = 1 AND x.at >= c.at) AND NOT EXISTS (SELECT 1 FROM comment_hidden h WHERE h.site = c.site AND h.id IN (c.id, c.parent)) LIMIT 200").bind(s)))
         if (!seen.has(c.id) && !onlyEmoji(c.text) && !['posted', 'skipped'].includes(c.state)) { seen.add(c.id); n[s + ':' + c.ch] = (n[s + ':' + c.ch] || 0) + 1; } }
     let m = {}; if (deps.messages) try { m = await deps.messages(); } catch { /* the comments still count */ }   // new direct messages per channel, on the same question
     return { n, m };
@@ -214,6 +227,57 @@ export function comments(env, deps) {
     }
     await db.batch([db.prepare('DELETE FROM comment_row WHERE site = ?1 AND id = ?2').bind(r.site, r.id), db.prepare("UPDATE comment_reply SET state = 'deleted', reply_id = NULL, at = ?3 WHERE site = ?1 AND reply_id = ?2").bind(r.site, r.id, iso())]);
     return json({ ok: true });
+  }
+
+  const isHidden = async (db, c) => !!(await db.prepare('SELECT 1 AS n FROM comment_hidden WHERE site = ?1 AND id IN (?2, ?3) LIMIT 1').bind(c.site, c.id, root(c)).first());
+
+  // hide a viewer's comment, or bring it back (b.undo). Instagram: its own hide mark. YouTube: held for review, which can be taken back ("rejected" can't).
+  // Both calls set a state, so a repeated tap or a retry changes nothing; an unclear answer is looked up, and the app shows "hidden" only when the platform says so.
+  async function hide(b) {
+    const db = await commentsDb(env), S = NAME[b.site], on = !b.undo, kept = await db.prepare('SELECT * FROM comment_hidden WHERE site = ?1 AND id = ?2').bind(b.site, b.id).first(), c = await get(db, b.site, b.id) || kept;
+    if (!c) return fail('gone', 'That comment is no longer there.', 404);
+    if (c.ours) return fail('ours', 'That is our own comment. You can delete it instead.', 403);
+    if (on === !!kept) return json({ ok: true, already: true });
+    if (on && same(b.seen) !== same(c.text)) return fail('changed', 'The comment changed. Read it again before you hide it.');
+    const cur = on && await db.prepare('SELECT state, at FROM comment_reply WHERE site = ?1 AND id = ?2').bind(c.site, c.id).first();
+    if (cur && cur.state === 'sending' && now() - Date.parse(cur.at) <= STUCK_MS) return fail('sending', 'A reply to it is on its way. Try again in a minute.');
+    const key = await deps.key(c.site, c.ch); if (!key) return fail('not-connected', `${S} is not connected for comments on this channel yet.`);
+    const H = { Authorization: `Bearer ${key.token}` }; let done = false, gone = false;
+    try { const r = await net(c.site === 'ig' ? `${IG}/${c.id}?hide=${on}` : `${YT}/comments/setModerationStatus?id=${encodeURIComponent(c.id)}&moderationStatus=${on ? 'heldForReview' : 'published'}`, { method: 'POST', headers: H, signal: AbortSignal.timeout(20000) }); done = r.ok && (c.site === 'yt' || (await r.json().catch(() => ({}))).success !== false); } catch { /* looked up below */ }
+    if (!done) try { const r = await net(c.site === 'ig' ? `${IG}/${c.id}?fields=hidden` : `${YT}/comments?part=snippet&id=${encodeURIComponent(c.id)}`, { headers: H, signal: AbortSignal.timeout(10000) }), j = await r.json();
+      if (c.site === 'ig') { done = r.ok && j.hidden === on; gone = !!(j.error && +j.error.code === 100 && +j.error.error_subcode === 33); }
+      else if (r.ok && Array.isArray(j.items)) { gone = !j.items.length; done = !gone && (((j.items[0] || {}).snippet || {}).moderationStatus === 'heldForReview') === on; } } catch { /* not done */ }
+    if (gone && !on) { await db.prepare('DELETE FROM comment_hidden WHERE site = ?1 AND id = ?2').bind(c.site, c.id).run(); return fail('gone', `The comment is no longer on ${S}.`, 404); }
+    if (!done) return fail('refused', `${S} did not ${on ? 'hide it' : 'bring it back'}. Try again, or do it in the ${S} app.`, 502);
+    if (on) await db.batch([hidIt(db, c, iso()), db.prepare('UPDATE comment_post SET n = -1 WHERE site = ?1 AND post = ?2').bind(c.site, c.post)]);   // read again at the next turn
+    // back in the list at once; the post is read again at the next turn, for the replies that were hidden with it
+    else await db.batch([db.prepare('INSERT INTO comment_row (site, id, ch, post, parent, at, likes, text, ours, who) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, 0, ?9) ON CONFLICT(site, id) DO NOTHING').bind(c.site, c.id, c.ch, c.post, c.parent, c.at, c.likes, c.text, c.who),
+      db.prepare('DELETE FROM comment_hidden WHERE site = ?1 AND id = ?2').bind(c.site, c.id), db.prepare('UPDATE comment_post SET n = -1 WHERE site = ?1 AND post = ?2').bind(c.site, c.post)]);
+    return json({ ok: true });
+  }
+
+  // correct our own reply: YouTube only (Instagram has no way to change a comment). b.id = our reply's own id
+  async function edit(b) {
+    const text = String(b.text || '').trim(), db = await commentsDb(env), r = await get(db, b.site, b.id);
+    if (b.site !== 'yt') return fail('no-edit', 'Instagram can\u2019t change a reply. Delete it and write it again.', 400);
+    if (!text || text.length > MAX_REPLY) return fail('words', text ? 'That reply is too long.' : 'Write the reply first.', 400);
+    if (!r) return fail('gone', 'That reply is no longer there.', 404);
+    if (!r.ours || !r.parent) return fail('not-ours', 'Only our own replies can be changed here.', 403);
+    const named = r.text.startsWith('@viewer '), bare = text.replace(/^@viewer\s+/, ''), kept = (named ? '@viewer ' : '') + hideNames(bare);
+    if (same(kept) === same(r.text)) return json({ ok: true, already: true, reply: { id: r.id, text: r.text, at: r.at } });
+    if (same(b.seen) !== same(r.text)) return fail('changed', 'The reply changed. Read it again before you edit it.');
+    if (/@viewer/i.test(bare)) return fail('name', 'The app doesn\u2019t keep viewers\u2019 names. Change this reply in the YouTube app.', 400);
+    const key = await deps.key('yt', r.ch); if (!key) return fail('not-connected', 'YouTube is not connected for replies on this channel yet.');
+    const live = await fresh(db, r, key); if (!live) return fail('unread', 'YouTube did not answer, so nothing was changed. Try again in a minute.', 502);
+    const x = live.find((q) => q.id === r.id); if (!x || !x.ours) return fail('gone', 'That reply is no longer on YouTube.', 404);
+    if (same(x.text) !== same(r.text)) return fail('changed', 'The reply changed on YouTube. Read it again before you edit it.');
+    let words = bare;
+    if (named) { const to = await db.prepare('SELECT id FROM comment_reply INDEXED BY comment_reply_id WHERE site = ?1 AND reply_id = ?2').bind('yt', r.id).first(), name = to && await nameOf({ site: 'yt', id: to.id }, key);
+      if (!name) return fail('no-name', 'YouTube did not say who this is for, so nothing was changed. Change it in the YouTube app.', 502); words = `@${name} ${bare}`; }
+    let done = false; try { done = (await net(`${YT}/comments?part=snippet`, { method: 'PUT', headers: { Authorization: `Bearer ${key.token}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ id: r.id, snippet: { textOriginal: words } }), signal: AbortSignal.timeout(20000) })).ok; } catch { /* looked up below */ }
+    if (!done) { const again = await fresh(db, r, key), y = again && again.find((q) => q.id === r.id); if (!y || same(y.text) !== same(kept)) return fail('refused', 'YouTube did not change it. Try again, or change it in the YouTube app.', 502); }
+    await db.prepare('UPDATE comment_row SET text = ?3 WHERE site = ?1 AND id = ?2').bind('yt', r.id, kept).run();
+    return json({ ok: true, reply: { id: r.id, text: kept, at: r.at } });
   }
 
   async function skip(b) {
@@ -267,7 +331,7 @@ export function comments(env, deps) {
       if (p === '/api/comments/drafts') return await drafts(b);
       if (!SITES.includes(b.site) || !/^[\w.-]{5,120}$/.test(String(b.id || ''))) return fail('bad-request', 'Which comment?', 400);
       b.id = String(b.id);
-      return p === '/api/comments/reply' ? await reply(b) : p === '/api/comments/delete' ? await remove(b) : p === '/api/comments/skip' ? await skip(b) : p === '/api/comments/ask' ? await askDraft(b) : fail('not-found', 'Not found.', 404);
+      return p === '/api/comments/reply' ? await reply(b) : p === '/api/comments/delete' ? await remove(b) : p === '/api/comments/skip' ? await skip(b) : p === '/api/comments/ask' ? await askDraft(b) : p === '/api/comments/hide' ? await hide(b) : p === '/api/comments/edit' ? await edit(b) : fail('not-found', 'Not found.', 404);
     } catch { return fail('unavailable', 'The app could not reach its comments. Try again in a minute.', 503); }
   }
   return { tick, list, api };
