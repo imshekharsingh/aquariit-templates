@@ -297,4 +297,7 @@ if (!live) await refuse(`Instagram said it published (id ${mediaId}) but the pos
 pl = live.permalink ? { ok: true, json: live } : await ig('/' + mediaId, { params: { fields: 'permalink' } });
 if (pl.ok && pl.json.permalink) await once('posted', { id: mine.id, media_id: String(mediaId), permalink: pl.json.permalink });   // the row keeps the link too
 console.log(`LIVE: ${ACCOUNT} ${live.media_product_type || ''} ${live.timestamp || ''} ${pl.ok ? pl.json.permalink : ''}`);
+// 9. only once? (27 Dec 2026) The guards above should make a second one impossible; this looks at the account itself afterwards. It only tells (scripts/studio-alert.mjs)
+try { const l = await ig('/me/media', { params: { fields: 'id,caption,permalink,timestamp', limit: '50' } }), same = ((l.ok && l.json.data) || []).filter((x) => x.caption && sameReel(x.caption) && (!REPOST || Date.now() - Date.parse(x.timestamp) < RECENT_MS));
+  console.log(same.length > 1 ? 'POSTED TWICE: ' + same.map((x) => x.permalink || x.id).join(' and ') : 'ONCE ON THE ACCOUNT: ' + (l.ok ? 'yes' : 'not readable')); } catch { /* the post itself is fine */ }
 await report('posted', { line: AUTO ? 'Posted by the studio' : 'Posted', media_id: String(mediaId), permalink: pl.ok ? pl.json.permalink : undefined });

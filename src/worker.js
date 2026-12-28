@@ -7,6 +7,7 @@ import { onceClaim, onceMark, plannedTrial, isRepost, againFor } from './post-on
 import { uploadWatch, watchList, checkInstagram, checkYouTube } from './upload-watch.js';
 import { numbersTick, recentTick, backlogTick, READS_SQL } from './numbers.js';
 import { journeyApi, versionsOf, verLabel } from './journey.js';
+import { lateTurn, lateRows, lateNotes, sendNotes } from './upload-late.js';
 import { plan, NOTIFY_TYPES, istParts, fill, planToday } from './notify.js';
 import SLOT_CONFIG from '../design/slots.json' with { type: 'json' };
 import NOTIFY_POLICY from '../design/notify-policy.json' with { type: 'json' };
@@ -1656,6 +1657,8 @@ async function runCron(env, cron, scheduled) { tickNo++;
   if (cron !== SPARE_CRON) { let w; try { w = await postWatch(env, scheduled || Date.now()); } catch (e) { w = { error: String(e && e.message || e) }; }
     if (w) r = { watch: w, out: r };
     if (a) r = { auto: a, ...(typeof r === 'object' && r ? r : { out: r }) };
+    // an approved reel that was missed wakes the uploads thread (27 Dec 2026, src/upload-late.js); looked at after the uploads, so it can never hold one back
+    try { const l = await lateTick(env, scheduled || Date.now()); if (l) r = { late: l, ...(typeof r === 'object' && r ? r : { out: r }) }; } catch { /* the next look, 10 minutes later */ }
     // last, so it can never delay or stop an upload: are the Instagram and YouTube keys of the next approved reels still good? (24 Dec 2026, src/upload-watch.js)
     let k; try { k = await accessWatch(env, scheduled || Date.now()); } catch (e) { k = { error: String(e && e.message || e).slice(0, 120) }; }
     if (k) r = { access: k, ...r };
@@ -1945,6 +1948,15 @@ export async function autoPost(env, now = Date.now()) {
     done.push(`${x.key} started (${x.why})`);
   }
   return done.length ? done : null;
+}
+export async function lateTick(env, now = Date.now(), fetchFn = fetch) {
+  if (!lateTurn(now)) return null;
+  // the queue's own times count for a channel in a queue (re.toggle), so listApprovals and not the stored rows
+  const caps = await captionsOf(env), approvals = lateRows((await listApprovals(env, caps, now)).map((a) => ({ ...a, state: 'approved' })), now); if (!approvals.length) return null;
+  const names = [...new Set(approvals.map((a) => a.reel).filter(Boolean))];
+  const st = await autoState(env, await autoDb(env), names, approvals), up = (k) => { const t = /^trial:(.+)$/.exec(k); return t ? (st.trials[t[1]] || {}).state === 'posted' : st.uploaded.has(k) || (st.rows[k] || {}).state === 'posted'; };
+  const notes = lateNotes(now, approvals, autoPostPlan(now, AUTO_CONFIG, caps, st), up); if (!notes.length) return null;
+  return { notes, sent: await sendNotes(wakeToken(env), POST_REPO, notes, fetchFn) };
 }
 // ---- Upload watch (24 Dec 2026): read-only key checks from an hour before each approved reel; the rules and words are in src/upload-watch.js
 async function accessKeys(env) {
