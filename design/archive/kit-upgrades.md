@@ -134,3 +134,9 @@ snapping and one eased, so the fault is in the picture with the words covered; t
 previous-style web reels of 25-26 Dec. That opening was hand-built. `node scripts/starter.mjs web <slug> --nov --rewind [--trial]` now writes it: fixed page 0-1.1 s, rewind until 1.65 s, first fault at about 2 s.
 In an existing copy it is one word, `var OPEN = 'rewind'`. Test in scripts/qa/nov-starter-test.mjs (npm run check). One reel is not proof: the toggle topic may carry some of it, so the second reel decides.
 Stills: project files kit-upgrades/K18-rewind-starter/.
+
+## K19 one big part (28 Dec 2026, morning audit)
+The two web reels people stayed with longest (95-spinwobble 66 % watched, 97-toggle 65 %; the other previous-style web reels of 24-27 Dec 36-46 %) show ONE part that keeps making the same move from frame 0 until
+the rule is in, and then makes it right. The bulb (109) stops being broken at 3 s and turns into a star and a ring; the timer (93) sits in a full card. `node scripts/starter.mjs web <slug> --nov --one [--rewind] [--trial]`
+writes that page: one part fills a tall card, no second card until the code comes, the fault back every ~2.3 s. Example inside: a clock hand that swings back all the way when it passes 12.
+Files scripts/kit/nov-one.html (the part) + nov-one.mjs (puts it into nov-starter.html). Test in scripts/qa/nov-starter-test.mjs. Two reels are a hint: the clock trial is the test. Stills: project files kit-upgrades/K19-one-big-part/.
