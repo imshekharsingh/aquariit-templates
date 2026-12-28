@@ -120,8 +120,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     // ---- the question: holds until it is complete, then leaves ----
     var gone = io(P(t, A.leave, A.leave + .35));
     [].forEach.call($('hook').querySelectorAll('.ln > span'), function(sp, i){
-      var s = WORDS[i] ? WORDS[i].s - LEAD : 0, k = out(P(t, s, s + .26));
-      sp.style.opacity = (.62 + .38 * cl((t - s) * 9)) * (1 - gone); sp.style.transform = 'translateY(' + (-(k * (1 - k)) * 24 - gone * 24) + 'px)'; });   // the whole question stands at frame 0, each word lights as it is said
+      sp.style.opacity = 1 - gone; sp.style.transform = 'translateY(' + (-gone * 24) + 'px)'; });   // the whole question stands still, at full strength, from frame 0
     // ---- the card: under the question first, up to the top when it leaves ----
     var rise = io(P(t, A.leave + .05, A.leave + .5)), fixed = t >= A.fix, dev = $('dev'), top = mix(270, 176, rise), H0 = 364, u = uses(t);
     dev.style.cssText = 'left:36px;width:468px;top:' + top.toFixed(1) + 'px;height:' + H0 + 'px;outline:4px solid rgba(255,181,71,' + win(t, A.bg - .05, A.but - .15, .2).toFixed(2) + ');outline-offset:-4px';

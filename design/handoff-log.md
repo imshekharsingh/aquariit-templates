@@ -8,6 +8,9 @@ Format (at most 6 lines):
 
 
 
+## 28 Dec 2026 ~18:20 IST · claude/project-thread-oy02ej · Titles at full strength from the first frame
+- 127, 125 and 124: the whole question stands still and bright from frame 1 (coordinator, 28 Dec 18:09 IST; it was half grey until each word was said). They render once more. 97, 106, 107, 119, 120 and 121 still have the old title and get the same change with their new numbers.
+
 ## 28 Dec 2026 ~16:45 IST · claude/project-thread-oy02ej · Main web reels: the stronger films move up to tomorrow
 - Client, 28 Dec 16:22 IST: web never waits, rework from the next reel that posts. New 14:00 order: 29 Dec 127, 30 Dec 125, 31 Dec 110, 1 Jan 124 (as before), 2 Jan 113, 3 Jan 122, 4 Jan 126, then 120, 119, 97, 121, 106, 107 (5 to 10 Jan).
 - The number in the corner follows the new order (87 to 93), so 127, 125, 110, 113, 122 and 126 render again. 110 also types only its one new code line. The visible dates change in the next commit, once the films are stored.
@@ -5800,3 +5803,4 @@ showreel-c3-why-escalator-brushes (Blender finish run 51511564870, 26.0 s, 38,63
 - 28 Dec 5:05 PM IST (Studio app thread): client yes to a shorter Today: only today and tomorrow, reels up on both sides in one thin row (bothUp, upRow), one line for later days; that line and the bell's later line open the calendar at the right day (calGo). captions.json `standsInFor`: an approved reel gives its slot to a new one once that is approved, never both (standIns in src/upload-core.js, design/auto-post.md "A stand-in", scripts/qa/queue-test.mjs).
 - 28 Dec 15:38 IST (app thread): re.toggle How many things change? (showreel-toggle-36-howmany), 2026-12-29 21:00, for approval.
 - 28 Dec 3:15 PM IST (references thread): study note 75 added to design/references.md.
+- 28 Dec 6:20 PM IST (app thread): Tech laptop lid moves to Fri 1 Jan and 200 megapixels to Thu 7 Jan, both unapproved, dates only.
