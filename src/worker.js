@@ -19,7 +19,7 @@ import SHORTS_WORDS from '../templates/studio/shorts.json' with { type: 'json' }
 import TRIAL_PLAN from '../design/trial-plan.json' with { type: 'json' };   // the daily trial reel (client 19 Dec 2026): Today > Trial reel, /api/trial   // "Tools we tried" (client 17 Dec 2026): one entry per outside tool or skill trial, kept by the kit thread   // the one notification plan (task 6)
 import { comments } from './comments.js';
 import { readComments } from './comments-read.js';
-import { criticalList, setCritical, readItems, phones, triesCritical, keyCritical, dbBlocked, limitsTick } from './critical.js';
+import { criticalList, setCritical, readItems, phones, triesCritical, keyCritical, dbBlocked, limitsTick, cleanupTick, storeApi, limitsApi, saveLimits } from './critical.js';
 
 const COOKIE = 'aq_session', TTL = 60 * 60 * 24 * 30; // 30 days
 // /tips/ (owner, 27 Oct 2026) is the one public page: the reels' fixes with live demos, static only (no data, no API calls)
@@ -1609,8 +1609,9 @@ async function criticalApi(request, env) {
   try {
     if (request.method === 'GET') return jres({ items: await criticalList(env) });
     if (request.method !== 'POST') return jres({ error: 'not-found' }, 404);
-    const b = readItems(await request.json().catch(() => null)); if (!b) return jres({ error: 'bad-request' }, 400);
-    const r = await setCritical(env, b.kind, b.items, criticalSend(env)); await criticalWake(env, r); return jres({ ok: true, items: r.items, fresh: r.fresh.length });
+    const raw = await request.json().catch(() => null), b = readItems(raw); if (!b) return jres({ error: 'bad-request' }, 400);
+    const r = await setCritical(env, b.kind, b.items, criticalSend(env)); await criticalWake(env, r); if (b.kind === 'limit' && raw.all) await saveLimits(env, raw.all).catch(() => {});   // the list is an extra: the card has gone out already
+    return jres({ ok: true, items: r.items, fresh: r.fresh.length });
   } catch { return jres({ error: 'unavailable' }, 503); }
 }
 // a sign-in that is being slowed down: noted after the answer has gone out
@@ -1676,6 +1677,7 @@ async function runCron(env, cron, scheduled) { tickNo++;
     if (cm) r = { comments: cm, ...r };
     // the render queue every 10 minutes (24 Dec 2026): GitHub's own schedule starts hours late. After everything else, and a failed call never matters: a tick starts nothing twice
     try { await queueTick(env, scheduled || Date.now()); } catch { /* the next one, 10 minutes later */ }
+    try { await criticalWake(env, await cleanupTick(env, criticalSend(env), scheduled || Date.now())); } catch { /* the next hour */ }
     try { await limitsTick(wakeToken(env), POST_REPO, scheduled || Date.now()); } catch { /* the next hour */ }
     // Instagram numbers at 5:45, 12, 6 and 11 PM (src/numbers.js)
     try { const h = await recentTick(env.DB, wakeToken(env), POST_REPO, scheduled || Date.now()); if (h) r = { recent: h, ...(typeof r === 'object' && r ? r : { out: r }) }; } catch { /* the next hour */ }
@@ -2920,6 +2922,8 @@ export default {
     }
     const signedIn = await authed(request, env);
     if (signedIn && mainOnly(request.method, p) && !(await isPrimary(request, env))) return new Response(JSON.stringify({ error: 'forbidden', message: 'Only the main sign-in can do this.' }), { status: 403, headers: { 'Content-Type': 'application/json', ...noStore } });
+    if (p === '/api/limits' && request.method === 'GET') return signedIn ? limitsApi(env) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });   // the Limits list on Growth
+    if (p === '/api/store' && request.method === 'GET') return signedIn ? storeApi(env) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });
     if (p === '/api/critical') return (request.method === 'GET' ? signedIn : await stageKeyOk(request, env)) ? criticalApi(request, env) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });   // the red card: read signed in, written with STAGE_KEY only
     if (p === '/api/probe-feedback') return (await stageKeyOk(request, env)) ? probeFeedbackApi(request, env) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });   // STAGE_KEY only, read-only
     if (p === '/api/probe-log') return (await stageKeyOk(request, env)) ? probeApi(request, env, url) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });   // STAGE_KEY only
