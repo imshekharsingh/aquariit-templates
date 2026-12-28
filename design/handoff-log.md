@@ -8,12 +8,9 @@ Format (at most 6 lines):
 
 
 
-## 27 Dec 2026 ~16:40 IST · claude/project-thread-bauu45 · Two lines on The wrong button
-- "He always said no." and "Years earlier, he lost a button." (story_button.captions.json), so the jump back in time is clear. finish.py has a new "serif" option: the story films' own type, laid on without a new 3D render. The new film needs a fresh approval for Tue 29 Dec 13:00.
+## 28 Dec 2026 ~06:50 IST · claude/project-thread-bauu45 · Look up is ready for approval, Sat 9 Jan
+- The finished film got one more line, "The boy wasn't there to press four." (story_lift.captions.json, finishing step only), so it is clear why the lift didn't stop. The same lesson as The spare key: say what changed at the turn.
 
-## 27 Dec 2026 ~16:30 IST · claude/project-thread-bauu45 · The spare key tells its story on screen
-- Prashant didn't follow the film, so three short lines were added in her parents' voice (story_key.captions.json). Same picture and sound; Blender finish only. The new film needs a fresh approval for Mon 28 Dec 13:00.
-- Lesson: a story told only by objects needs a line at each turn (who, what changed, why). The wrong button gets two lines next; the other films to 8 Jan explain themselves.
 ## 28 Dec 2026 ~06:45 IST · claude/project-thread-oosmfb · Morning audit and Monday review
 - Numbers, review outcome and next reads: design/archive/grade-ledger.md, core-proposals.md, open-items 85 / 90 / 94 / 95. No new reference.
 - Kit K19: `node scripts/starter.mjs web <slug> --nov --one` (one big part repeats its fault until the fix). First use: clock hand web trial for Sat 2 Jan 12:00 IST, built by today's 10:51 web build.

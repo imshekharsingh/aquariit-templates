@@ -13157,8 +13157,7 @@
   "note": "27 Dec 2026: made by thread 'Run One Last Thing', which sends the video, cover and words. Uploads only on the client's approval in the app.",
   "postOn": "2027-01-09",
   "postAt": "13:00",
-  "hidden": true,
-  "status": "finishing",
+  "hidden": false,
   "aiLabel": false,
   "caption": "Every evening, the lift stops at floor four.\nNobody ever gets in.\n\nA short animated story about neighbours, and the ones we don't notice.\n\nSend this to a neighbour you should say hello to.\n\nFollow for another small story.\nWho do you always wave to?",
   "concept": "One Last Thing Nº 18: a small boy presses floor four for his neighbour every evening, and the man never looks up from his phone to see who is waving there. The evening the lift doesn't stop, he presses four himself. He is the man from The green pen.",
@@ -13179,6 +13178,12 @@
   ],
   "cover": {
    "image": "scripts/cover/art/showreel-story-18-look-up.jpg"
+  },
+  "looked": {
+   "ok": true,
+   "line": "Frames of the stored final passed; judged on frames, not on sound",
+   "by": "coordinator",
+   "at": "2026-12-28T01:30:00Z"
   },
   "askNote": "Please play this one with sound. It has a soft live piano at the end, and all its sounds are real recordings. The studio could only check them on meters."
  },
