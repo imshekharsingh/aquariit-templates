@@ -5753,3 +5753,9 @@ showreel-c3-why-escalator-brushes (Blender finish run 51511564870, 26.0 s, 38,63
 - "He always said no." and "Years earlier, he lost a button." (story_button.captions.json), so the jump back in time is clear. finish.py has a new "serif" option: the story films' own type, laid on without a new 3D render. The new film needs a fresh approval for Tue 29 Dec 13:00.
 - The finished film passed the coordinator's look, so it shows in the app and needs the client's approval. "Eaten?" moves from Sat 2 to Tue 12 Jan (date only; it had no approval yet). Look up (Sat 9 Jan) renders next.
 - 28 Dec 06:25 IST (app thread): for approval: Tech air purifier (Thu 31 Dec 14:00; 4K TV moves to Fri 8 Jan, one reel a slot), web 124-popvanish (1 Jan), 127-goodtap (5 Jan), 125-darkhalf (7 Jan). 108-flipback and 112-photogap are hidden and 92-kbcover moves to 2027-01-09, because two approved reels in one slot would both upload; unhide one if its new reel is not approved.
+- 28 Dec 06:40 IST (app thread): the app's timer wakes the uploads thread when an approved reel is missed (alert-2; the re.toggle queue's own times count), ig-publish looks once more that a reel is only once on the account, and private-view refuses to print keys (no-keys-in-logs).
+- 28 Dec 06:40 IST (app thread): Tech night photos for approval, Sat 2 Jan 14:00; the soundbar moves to Sat 9 Jan (one reel a slot).
+- 110-menuunder: no tilt any more; one flat page repeats the fault until the fix. Same voice and caption, new cover. Hidden until its new film is stored; the queue renders it again.
+- 92-kbcover is hidden: its stored film would be deleted about three hours before its Sat 9 Jan slot, and 122-barhide has that day.
+- Lab: the keyboard comparison row is gone with it, and the look row's V5 shows the timer reel (25 Dec, same look).
+- 28 Dec 06:50 IST (app thread): One Last Thing 'Look up' for approval, Sat 9 Jan 13:00.

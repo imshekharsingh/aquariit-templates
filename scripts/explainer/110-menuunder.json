@@ -1,12 +1,12 @@
 {
  "name": "showreel-110-menuunder",
  "seek": "scripts/explainer/110-menuunder.html",
- "style": "Main web reel Sun 3 Jan, the November look (design/nov-look.md, house web-nov-classic). A shop page as four paper sheets: the menu opens under a card although its z-index is 9999; the page tilts apart to show the menu only counts inside the header; z-index: 1 on the header lifts both above the card.",
+ "style": "Main web reel Sun 3 Jan, the November look (design/nov-look.md, house web-nov-classic). One flat shop page: the menu opens under a card again and again although its z-index grows to 9999; z-index: 1 on the header, and the same menu opens on top.",
  "dur": 24.1,
  "fps": 60,
  "grain": 4,
  "vignette": true,
- "cover": 2.6,
+ "cover": 2.05,
  "voice": {
   "text": "Why is your menu stuck under the card? Its z-index is huge, but it only counts inside the header. The header has no number, so the card lands on top. Here's the fix: number the header, not the menu. Now the header goes up one, and takes the menu along. Works on dropdowns, popups and banners.",
   "voice": "af_heart",
@@ -86,59 +86,45 @@
  "max_len": 25,
  "sound": "real",
  "calm": {
-  "dur": 21.75476744186046,
+  "dur": 21.24870930232558,
   "beats": [
    [
     0,
-    10.799348837209305,
-    "the menu opens under the card"
+    10.348441860465119,
+    "the menu opens under the card, again and again"
    ],
    [
-    10.799348837209305,
-    13.593581395348837,
+    10.348441860465119,
+    13.142674418604651,
     "the fix: a number on the header"
    ],
    [
-    13.593581395348837,
-    21.75476744186046,
+    13.142674418604651,
+    21.24870930232558,
     "the header and its menu lie on top"
    ]
   ],
   "steps": [
    [
     0,
-    4.077558139534883
+    10.048441860465118
    ],
    [
-    4.077558139534883,
-    10.699348837209303
-   ],
-   [
-    10.699348837209303,
-    21.75476744186046,
+    10.048441860465118,
+    21.24870930232558,
     "loop"
    ]
   ],
   "moves": [
    [
-    2.3039302325581397,
-    2.85393023255814,
+    2.5839302325581395,
+    3.0539302325581397,
     "the page rises"
    ],
    [
-    4.277558139534883,
-    5.1775581395348835,
-    "the page tilts, its sheets come apart"
-   ],
-   [
-    14.715999999999998,
-    15.415999999999997,
-    "the header goes above the card"
-   ],
-   [
-    15.67720930232558,
-    16.577209302325578,
-    "flat again"
+    10.148441860465118,
+    10.698441860465119,
+    "the page makes room for the rule"
    ]
   ]
  },
