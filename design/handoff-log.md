@@ -5864,3 +5864,4 @@ showreel-c3-why-escalator-brushes (Blender finish run 51511564870, 26.0 s, 38,63
 - 29 Dec 1 AM IST (app thread): Aquarii Technologies in the app: day view, approval, Library, channel details, notices, references and its own inbox (inbox/aquarii). About 25,000 rows a day with one film a day (0.5% of the limit), measured on a copy.
 - 29 Dec 1:55 AM IST (app thread): release gate keeps waiting when the app stops answering near an upload it knows of (before: it went on after three 503s). An approved reel that replaces another says so; titles for web 127, 113, 131, 133 (title only, no caption). Studio shots takes all desktop screens in one opening.
 - 29 Dec 01:47 IST (app thread): re.toggle From sketch to light (showreel-toggle-37-sketch-lamp), 2027-01-02 19:00, for approval.
+- 29 Dec 03:08 IST (app thread): re.toggle From sketch to steam (showreel-toggle-38-sketch-kettle), 2027-01-04 19:00, for approval.
