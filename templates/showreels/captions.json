@@ -14594,12 +14594,12 @@
    "firstSecondTension": "yes",
    "hero": "a round thermostat whose number rises above the finger",
    "hookType": "question",
-   "lengthS": 22,
+   "lengthS": 21,
    "look": "dark",
    "payoff": "tip",
    "shotChanges": 0,
    "source": "plan",
-   "wordsPerS": 2.5
+   "wordsPerS": 2.6
   },
   "cover": {
    "image": "scripts/cover/art/showreel-133-easyslide.jpg"
