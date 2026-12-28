@@ -11,6 +11,10 @@ Format (at most 6 lines):
 ## 28 Dec 2026 ~23:20 IST · claude/project-thread-oy02ej · 130 approved for Tue 5 January; 120 moves to Fri 8 January
 - The client approved 130-biketen at 22:48 IST and called the look "good to start with". 120-samewait gets Nº 97 in film and cover and renders again, hidden until stored.
 
+## 29 Dec 2026 ~00:55 IST · claude/project-thread-hubgp9 · 134 and 135 rebuilt on the dark ground, still on hold
+- New scenes and covers with the dark glass and popcorn pictures; calm plan and local drafts pass. Contrast in 134 measured again: 1.1:1 on the light glass, 5.4:1 on the darker one (screen and caption).
+- Hidden and NOT in the render queue: they render only after the client's yes to the dark samples.
+
 ## 29 Dec 2026 ~00:45 IST · claude/project-thread-hubgp9 · Glass, popcorn and parking meter relit for web's dark look
 - objectset.py: those three now stand on a near-black ground with dark bodies; the lit part is the brightest thing, as in 130-biketen. The other nine keep their bright walls and are marked as not to be used on web (OBJECTS.md).
 - The queue started a render of the bright 134-glasssheet seconds before the hold was merged. That file (study/showreel-134-glasssheet-preview) is hidden and must not be promoted.
