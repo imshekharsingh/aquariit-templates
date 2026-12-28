@@ -8,6 +8,11 @@ Format (at most 6 lines):
 
 
 
+## 28 Dec 2026 ~20:20 IST · claude/project-thread-oy02ej · Web reel with one real 3D object: 130-biketen for Tue 5 January
+- The bike speed reel again, but the flat card is a bike computer modelled and lit in Blender (scripts/blender/bikecomputer.py, about 1 minute, one picture). Only its screen, the light on its case and the road move, so it renders as fast as a flat reel. Hidden until the film is stored; the client approves it in the app.
+- It takes the place of 121-tenjump (same topic, flat), which stays hidden. If it takes Tue 5 Jan (Nº 94), 120 moves to Fri 8 Jan with a new number, film and cover.
+- Only this one film changes until its saves and sends are known. Use it only where the topic has a natural object.
+
 ## 28 Dec 2026 ~20:15 IST · claude/project-thread-oy02ej · Web reels 113, 120 and 119 up for approval on 2, 5 and 6 January
 - New films (numbers 91, 94, 95; full title from frame 1; the follow line keeps its full time) and covers are stored; old films kept as study/<reel>-28dec.
 - Next: a film of the bike speed reel with a real 3D bike computer (130-biketen, one picture made in Blender, only its screen moves), instead of the flat 121. If it takes Tue 5 Jan, 120 is the fallback.
