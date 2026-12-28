@@ -187,7 +187,10 @@ export async function marksOf(db, ids) { const all = [...new Set(ids)], out = []
 // stoodInBy is the same tie seen from the other side (scripts/upload-list.mjs writes it for the small timer, which has one file per reel).
 export const pairOf = (caps, reel) => { const m = caps[reel] || {}; return m.standsInFor ? { other: m.standsInFor, second: true } : m.stoodInBy ? { other: m.stoodInBy } : ((k) => (k ? { other: k } : null))(Object.keys(caps).find((n) => caps[n] && caps[n].standsInFor === reel)); };
 async function standIns(env, l, caps, now, dbOf) {
-  const list = l.filter((x) => x.valid && x.reel === x.key).map((x) => ({ x, p: pairOf(caps, x.key) })).filter((q) => q.p); if (!list.length) return;
+  // one pass over the list, not one per approval: the app's timer has about 10 ms (28 Dec 2026: 1.5 ms a check got it cut off five times)
+  const back = {}; let any = false; for (const n in caps) { const m = caps[n]; if (!m) continue; if (m.standsInFor) { back[m.standsInFor] = n; any = true; } else if (m.stoodInBy) any = true; } if (!any) return;
+  const pair = (k) => { const m = caps[k] || {}; return m.standsInFor ? { other: m.standsInFor, second: true } : m.stoodInBy || back[k] ? { other: m.stoodInBy || back[k] } : null; };
+  const list = l.filter((x) => x.valid && x.reel === x.key).map((x) => ({ x, p: pair(x.key) })).filter((q) => q.p); if (!list.length) return;
   const db = await dbOf(); if (!db) throw new Error('no db');
   const others = list.map((q) => q.p.other), rows = await reviewRows(db, others), marks = Object.fromEntries((await marksOf(db, others)).map((r) => [r.id, r.at]));
   for (const { x, p } of list) {
