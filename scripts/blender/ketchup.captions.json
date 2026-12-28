@@ -1,0 +1,75 @@
+{
+ "series": "c3",
+ "ep": 18,
+ "plain": true,
+ "size": 1.2,
+ "shade": 0.6,
+ "hook": [
+  [
+   "Nothing. Nothing.",
+   "Then all of it."
+  ],
+  0,
+  2.9
+ ],
+ "title": [
+  [],
+  3.3,
+  3.3
+ ],
+ "captions": [
+  [
+   3.45,
+   5.8,
+   "Turns out, ketchup\nacts like a solid,"
+  ],
+  [
+   5.92,
+   7.7,
+   "until you push it\nhard enough."
+  ],
+  [
+   8.15,
+   9.35,
+   "Then it gives way,"
+  ],
+  [
+   9.43,
+   11.7,
+   "and gets about a thousand\ntimes thinner."
+  ],
+  [
+   12.1,
+   13.5,
+   "So wake it up first."
+  ],
+  [
+   13.74,
+   14.42,
+   "Lid on."
+  ],
+  [
+   14.45,
+   15.95,
+   "Shake it hard."
+  ],
+  [
+   16.17,
+   18.3,
+   "Now tilt it, and it pours."
+  ],
+  [
+   19.35,
+   21.8,
+   "Send this to whoever\nalways smacks the bottle."
+  ]
+ ],
+ "end": [
+  [
+   "Shake first.",
+   "Then pour."
+  ],
+  "top",
+  21.9
+ ]
+}

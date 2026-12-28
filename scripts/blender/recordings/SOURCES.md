@@ -55,3 +55,6 @@ All CC0 1.0 (public domain), from Freesound through FSD50K; licence read from it
 - steam_burst: "steam_burst.wav" by pengo_au, https://freesound.org/s/90143/
 - gas_burner: "cooking-gas-burner.wav" by cynthia_1968, https://freesound.org/s/342637/
 - pan_down: "Setting Pan Down.wav" by Kane53126, https://freesound.org/s/257937/
+- splat: "splat2.ogg" by gprosser, https://freesound.org/s/361030/
+- squelch: "Squelch_4.wav" (fruit being squashed) by Adam_N, https://freesound.org/s/148972/
+- bottle_slosh: "Water + glass bottle , sloshing 1" by giddster, https://freesound.org/s/386427/
