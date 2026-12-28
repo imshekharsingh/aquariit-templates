@@ -47,6 +47,16 @@
       "cadence": [],
       "username": "@re.toggle",
       "logo": "/channels/retoggle-logo.png"
+    },
+    {
+      "key": "aquarii",
+      "name": "Aquarii Technologies",
+      "colour": "#4fc3d9",
+      "perDay": 1,
+      "shorts": true,
+      "cadence": [],
+      "username": "@aquariitechnologies",
+      "logo": "/channels/aquarii-logo.png"
     }
   ],
   "growth": {
@@ -128,6 +138,13 @@
       "kind": "main",
       "name": "re.toggle",
       "soon": "Not started yet"
+    },
+    {
+      "id": "aquarii",
+      "ch": "aquarii",
+      "kind": "main",
+      "name": "Aquarii Technologies",
+      "soon": "Not started yet"
     }
   ],
   "youtube": {
@@ -135,7 +152,8 @@
     "tech": "on",
     "c3": "on",
     "story": "on",
-    "toggle": "soon"
+    "toggle": "soon",
+    "aquarii": "soon"
   },
   "stories": {
     "line": "The dog is planned for Fri 25 Dec and the tree for Sat 26 Dec, once you approve them.",
