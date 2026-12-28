@@ -5759,3 +5759,7 @@ showreel-c3-why-escalator-brushes (Blender finish run 51511564870, 26.0 s, 38,63
 - 92-kbcover is hidden: its stored film would be deleted about three hours before its Sat 9 Jan slot, and 122-barhide has that day.
 - Lab: the keyboard comparison row is gone with it, and the look row's V5 shows the timer reel (25 Dec, same look).
 - 28 Dec 06:50 IST (app thread): One Last Thing 'Look up' for approval, Sat 9 Jan 13:00.
+- 28 Dec (messages): src/messages.js: read from Instagram when the client opens them, never stored; the database keeps a count and times per channel (message_mark). Main sign-in only.
+- 28 Dec (messages): Once a day the 6 PM number read knocks on /api/messages/check (scripts/messages-check.mjs); a new message = a line on Today, a number on the button, one phone notice naming the channel only. Nothing on the timer.
+- 28 Dec (messages): Privacy page changed in the same release. Library bar: the reel count gives way to the Messages button, and "Sort: " is dropped beside it.
+- 28 Dec (messages): To check live: the first daily look, a test message, whether "Open in Instagram" (ig.me/m/<name>) opens the chat on an iPhone.

@@ -140,6 +140,13 @@ jobs:
             INSTAGRAM_TOKEN="$INSTAGRAM_TOKEN_5" node scripts/ig-collect.mjs $flags --slot 5 2>&1 | tee -a collect.log || ok=1
           fi
           exit $ok
+      - name: New direct messages, once a day with the 6 PM read (client 27 Dec 2026; scripts/messages-check.mjs) - the app asks Instagram itself, nothing of a message comes here
+        if: success() && inputs.read == 'numbers' && inputs.comments != true && inputs.dry != true && inputs.state_only != true && inputs.profiles != true && inputs.post_check != true
+        continue-on-error: true
+        env:
+          BASIC_AUTH_USER: ${{ secrets.BASIC_AUTH_USER }}
+          BASIC_AUTH_PASS: ${{ secrets.BASIC_AUTH_PASS }}
+        run: h=$(TZ=Asia/Kolkata date +%H); if [ "$h" -ge 18 ] && [ "$h" -lt 22 ]; then node scripts/messages-check.mjs; else echo "MESSAGES: not this read"; fi
       - name: Audit numbers (the daily run reads AUDIT_CHANNELS from this step's log; scripts/audit-numbers.mjs; read-only, so a dry run shows it too)
         if: success() && inputs.comments != true && inputs.state_only != true && env.MODE == 'full'
         continue-on-error: true
