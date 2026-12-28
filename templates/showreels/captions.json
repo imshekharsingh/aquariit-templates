@@ -10082,7 +10082,8 @@
    "by": "coordinator 28 Dec 19:57 IST (frames)",
    "at": "2026-12-28T14:27:02Z"
   },
-  "askNote": "New film for this day: the whole title is bright from the first frame. Please play it with sound: nobody has listened to it yet."
+  "askNote": "New film for this day: the whole title is bright from the first frame. Please play it with sound: nobody has listened to it yet.",
+  "standsInFor": "showreel-131-noask"
  },
  "showreel-tech-refurbished": {
   "channel": "tech",
@@ -14526,7 +14527,7 @@
   "channel": "web",
   "postOn": "2027-01-02",
   "postAt": "14:00",
-  "hidden": true,
+  "hidden": false,
   "caption": "Skip the \"Are you sure?\" popup. Offer undo instead 📷 Ask too often and people press Yes without reading, so the question protects nobody.\n\nThree small motions do the job:\n\n1. The photo shrinks, and its place stays empty\n.photo { transition: scale .3s; }\n.photo.gone { scale: 0; }\n\n2. A line shows how long undo is there\n.line { transform-origin: left; animation: shrink 5s linear forwards; }\n@keyframes shrink { to { scale: 0 1; } }\n\n3. Undo takes the class off, and the photo grows back in the same place\nphoto.classList.remove('gone');\n\nDelete it for real only when the line has run out. Stop the line while someone's finger, mouse or keyboard is on the message, and give people longer if they need it.\n\nIt can't be undone, like a payment? Then do ask, and say what will happen.\n\nSource: Nielsen Norman Group, Confirmation Dialogs.\n\nSend this to whoever added that popup.\n\nFollow for a one-line fix every day.\nWhich popup would you delete first? 👇",
   "aiLabel": false,
   "about": "Why good apps offer undo instead of asking 'Are you sure?': shrink, a five-second line, undo. On a real camera. Main web reel for Sat 2 Jan.",
@@ -14562,7 +14563,13 @@
   "cover": {
    "image": "scripts/cover/art/showreel-131-noask.jpg"
   },
-  "askNote": "New: a real camera instead of a flat card, and a question people argue about at work. Please play it with sound: nobody has listened to it yet."
+  "askNote": "New look: a real camera instead of a flat card, and a question people argue about at work. For Sat 2 Jan it replaces the sliced letters reel, which steps back once you approve this one. Please play it with sound: nobody has listened to it yet.",
+  "looked": {
+   "ok": true,
+   "line": "Looked at in frames: we tap Yes until every photo is gone, then see the calmer way with undo. It ends with when you should still ask. Nobody has listened to it yet, so please play it with sound.",
+   "by": "coordinator 28 Dec 21:38 IST (frames)",
+   "at": "2026-12-28T16:17:28Z"
+  }
  },
  "showreel-133-easyslide": {
   "channel": "web",
