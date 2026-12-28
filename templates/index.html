@@ -2939,7 +2939,7 @@
   }).catch(function(){});
   // one switch per notification type (25 Nov 2026): GET/PUT /api/push/prefs; every type is on until switched off
   // the one plan (task 6, 27 Nov 2026): design/notify-policy.json; today's times in words come from GET /api/push/plan
-  var NP = [['ready', 'A reel is ready to post (2 min before its time)'], ['nudge', 'A gentle nudge if it is not posted (15 min after; 10 min on a slot test day)'], ['late', 'Slot test: a warning 30 min after the time'], ['logged', 'Slot test: the posting time is logged'], ['last', 'A last call at 8:30 PM'], ['posted', 'Posted, with the link'], ['failed', 'Posting failed, and why'], ['digest', 'A morning summary at 8:00 AM'], ['project-done', 'A project is done'], ['draft', 'A draft video is waiting for your Good / Not yet'], ['look', 'A look board or 5 s clip is waiting for your pick']];
+  var NP = [['ready', 'A reel is ready to post (2 min before its time)'], ['nudge', 'A gentle nudge if it is not posted (15 min after; 10 min on a slot test day)'], ['late', 'Slot test: a warning 30 min after the time'], ['logged', 'Slot test: the posting time is logged'], ['last', 'A last call at 8:30 PM'], ['posted', 'Posted, with the link'], ['failed', 'Posting failed, and why'], ['digest', 'A morning summary at 8:00 AM'], ['project-done', 'A project is done'], ['draft', 'A draft video is waiting for your Good / Not yet'], ['look', 'A look board or 5 s clip is waiting for your pick'], ['message', 'A new Instagram message (which channel, never who or what)']];
   function npLoad(){ var box = document.getElementById('np-box');
     fetch('/api/push/prefs', { credentials: 'same-origin' }).then(function(r){ if (!r.ok) throw 0; return r.json(); }).then(function(j){
       box.textContent = ''; var on = 0;
