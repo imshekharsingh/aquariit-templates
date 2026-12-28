@@ -8,6 +8,10 @@ Format (at most 6 lines):
 
 
 
+## 28 Dec 2026 ~21:50 IST · claude/project-thread-hz8qq0 · 131-noask up for approval on Sat 2 January
+- Rendered in about 7 minutes and stored. 113-typecut keeps that day until 131 is approved (standsInFor), then "Run web" moves it to Thu 7 Jan as Nº 96.
+- 133-easyslide's draft passes every check; hidden, its render waits for the reading of 127 on Fri 1 Jan. 132-mapglide stays out of the repo until the coordinator decides on the calm check (the car drives the whole time).
+
 ## 28 Dec 2026 ~20:55 IST · claude/project-thread-oy02ej · 130-biketen up for approval on Tue 5 January
 - Rendered in about 7 minutes, like a flat reel, and stored. 120-samewait keeps that day until 130 is approved (standsInFor), then moves to Fri 8 Jan as Nº 97 with a new film and cover.
 - Web from 7 January: 131-noask Thu 7 (Nº 96), 120 Fri 8 (97), 132-mapglide Sat 9 (98), 97-listsort Sun 10 (99), 133-easyslide Mon 11 (100), 106 Tue 12 (101), 107 Wed 13 (102). 131 to 133 are made by thread "Make web reels people send".

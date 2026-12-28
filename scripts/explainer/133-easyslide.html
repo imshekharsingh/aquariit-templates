@@ -34,7 +34,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
 #dev{border-radius:50%}
 #halo{left:-90px;top:60px;width:720px;height:760px;mix-blend-mode:screen}
 #track{position:absolute;height:18px;border-radius:9px;top:205px;background:rgba(255,255,255,.14);overflow:hidden}
-.kn{position:absolute;width:58px;height:58px;border-radius:50%;background:#f6f2ea;box-shadow:0 5px 16px rgba(0,0,0,.55)}
+.kn{position:absolute;width:58px;height:58px;border-radius:50%;background:#ecd49c;box-shadow:0 5px 16px rgba(0,0,0,.55)}
 .val{position:absolute;text-align:center;font-weight:700;letter-spacing:-.04em;white-space:nowrap}
 .tk{position:absolute;width:4px;border-radius:2px;top:246px}
 .nm{position:absolute;left:0;right:0;top:48px;text-align:center;font:600 21px/1 var(--u);color:#d9d4ca}
@@ -99,11 +99,11 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
   var xOf = function(v){ return X0 + (v - 16) / 10 * (X1 - X0); };
   // the finger: [time, value, down?] ; it slides between them
   function setup(){
-    var e = A.one, w = A.two, h = A.three, s = A.send, g = at('gives'), b = at('springs') - .22; REL = b;
-    KEY = [[0, 18.4, 1], [e * .36, 24, 1], [e - .3, 24, 1], [e - .1, 24, 0], [e + .5, 24, 0], [e + .6, 24, 1], [e + .9, 24, 1], [e + 2, 20, 1], [w - .35, 20, 1], [w - .1, 20, 0], [w + .35, 20, 0], [w + .45, 20, 1], [w + 1.5, 24, 1], [h - .5, 24, 1], [h - .2, 24, 0], [h + .3, 24, 0], [h + .5, 24, 1], [g - .15, 26, 1], [g + .4, 28.4, 1], [b, 28.4, 1], [b + .01, 26, 0], [s, 26, 0], [s + .35, 26, 0], [s + .55, 26, 1], [s + 1.9, 21, 1], [s + 2.1, 21, 0], [99, 21, 0]];
+    var e = A.one, w = A.two, h = A.three, s = A.send, g = at('gives'), b = at('springs') - .37; REL = b;
+    KEY = [[0, 18.4, 1], [e * .36, 24, 1], [e - .3, 24, 1], [e - .1, 24, 0], [e + .5, 24, 0], [e + .6, 24, 1], [e + .9, 24, 1], [e + 2, 20, 1], [w - .35, 20, 1], [w - .1, 20, 0], [w + .35, 20, 0], [w + .45, 20, 1], [w + 1.5, 24, 1], [h - .5, 24, 1], [h - .2, 24, 0], [h + .3, 24, 0], [h + .5, 24, 1], [g - .15, 26, 1], [g + .35, 28.4, 1], [b, 28.4, 1], [b + .01, 26, 0], [s, 26, 0], [s + .35, 26, 0], [s + .55, 26, 1], [s + 1.9, 21, 1], [s + 2.1, 21, 0], [99, 21, 0]];
     MOVES.push([0, e * .36, 'a long drag'], [e + .55, e + 2, 'the number rises'], [w + .45, w + 1.5, 'step by step'], [g - .15, b + .4, 'it gives, then springs back']);
     KEY.forEach(function(k, i){ if (k[2] && (!i || !KEY[i - 1][2])) Q.push({ t: k[0] + .02, k: 'tap', g: .28, p: i % 5 }); });
-    for (var a = 0, last = null; a < DUR; a += 1 / 60) { var f = fing(a), v = Math.round(cl((f.v - 16) / 10) * 10); if (last !== null && v !== last && f.d > .5) Q.push({ t: a, k: 'tick', take: v % 2 ? 'key2' : 'key1', g: .13, p: v % 5 }); last = v; }
+    for (var a = 0, last = null; a < DUR; a += 1 / 60) { var f = fing(a), v = Math.round(cl((f.v - 16) / 10) * 10); if (last !== null && v !== last && f.d > .5) Q.push({ t: Math.max(0, a - .04), k: 'tick', take: v % 2 ? 'key2' : 'key1', g: .13, p: v % 5 }); last = v; }
   }
   function fing(t){ for (var i = 1; i < KEY.length; i++) if (t < KEY[i][0]) { var a = KEY[i - 1], b = KEY[i], k = P(t, a[0], b[0]); return { v: mix(a[1], b[1], b[2] && a[2] ? (1 - Math.cos(Math.PI * k)) / 2 : k > 0 ? 1 : 0), d: mix(a[2], b[2], k), i: i }; } return { v: 21, d: 0, i: 0 }; }
   function lerpC(v){ var k = cl((v - 16) / 10), a = [110, 200, 226], m = [255, 208, 118], b = [255, 112, 48], c = k < .5 ? a.map(function(q, i){ return mix(q, m[i], k * 2); }) : m.map(function(q, i){ return mix(q, b[i], k * 2 - 1); }); return c.map(Math.round).join(','); }

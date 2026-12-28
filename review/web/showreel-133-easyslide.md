@@ -20,7 +20,7 @@ DO NOT SAY: that this is a rule or what users prefer; no numbers about ease of u
 SCOUT: DONE 28 Dec
 
 ## SCRIPT
-SCRIPT: TIMED 28 Dec 50 words, 19.78 s, 2.53 w/s (local voice, same model and settings as the cloud)
+SCRIPT: TIMED 28 Dec 50 words, 18.95 s, 2.64 w/s (local voice, same model and settings as the cloud)
 SCRIPT: Why do some sliders feel so easy to set? One: the number rises above your finger, so you can read it. Two: it clicks into whole steps, never in between. Three: at the end it gives a little, then springs back into place. Send these to whoever built your slider.
 
 ## GATE (18 items)
@@ -45,3 +45,21 @@ SCRIPT: Why do some sliders feel so easy to set? One: the number rises above you
 
 STILLS CHECK: APPROVED (builder, 28 Dec): 24 stills across the reel opened
 
+## LAB lines (2026-12-28, report only: never NOT READY by themselves)
+- LAB keyword jump: largest word 242 px at 1080 wide, 3.5x the median word (75 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
+- LAB still gap: longest stretch with no new action in the picture 2.8 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.45
+- LAB ticks: 0.29 high-band ticks a second against 2.07 picture actions a second; 22 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+- LAB sound timing: median hit offset +63 ms against its frame (sound LATE; rule: on the frame or up to about 20 ms before; references median -41 ms)
+- LAB hits over bed: median hit -17.0 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +11.4 dB, mostly the voice)
+- LAB effects against voice: -6.2 dB (estimate; the Output QA SOUND DETAIL line is the gate; rule: effects level with the voice or quieter)
+- LAB bed under voice: -36 dB (estimate) - more than 14 dB under the rule (8-14 dB under); references about -12 dB
+- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 79 deg, saturation 22 %))
+- OWNERCHECK N7 PASS: median move 0.37 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
+- OWNERCHECK N14 FAIL: hit offset +63 ms (rule -60 to +45; owner 4 Dec: +20 was stricter than viewers notice) (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
+- OWNERCHECK N5 PASS: 22 % of actions have a hit, 0.29 high ticks a second (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
+
+LOCAL DRAFT: PASS 750a352a voice 79d6b11d575e (showreel-133-easyslide; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-28T15:58Z, 300 s)
+UI CLEAN: PASS (showreel-133-easyslide; 2026-12-28T15:57Z)
+SCRIPT CLEAR: PASS (showreel-133-easyslide; 2026-12-28T15:57Z)
+HERO IDLE: PASS (showreel-133-easyslide; 2026-12-28T15:57Z)
+HERO ACTS: PASS (showreel-133-easyslide; 2026-12-28T15:57Z)

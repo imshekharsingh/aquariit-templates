@@ -34,9 +34,9 @@ SCRIPT: Why do good apps skip; are you sure? Because we tap yes without reading.
 8. Sound: PASS: real recorded sounds, no music
 9. Payoff: PASS: "Can't be undone? Then ask. For everything else, undo."; the voice says to send it to whoever added that question
 10. Facts: PASS: NN/g confirmation-dialog article read 28 Dec; MDN scale
-11. Post data: PASS: captions.json showreel-131-noask, channel web, postOn 2027-01-02 14:00, hidden true until the finish render; series Nº 91
+11. Post data: PASS: captions.json showreel-131-noask, channel web, postOn 2027-01-02 14:00, shown once stored; series Nº 91
 12. Review file: PASS: this file
-13. After the render: pending: not rendered yet
+13. After the render: PASS: rendered (run 52330738089, about 7 minutes), sound gate -14.0 LUFS, 46 words of 46 heard; every frame compared with a clean capture; coordinator passed the finished film in frames 21:38 IST; promoted to v/showreel-131-noask.mp4 at 21:47 IST
 14. Cuts: PASS: AUTO FLOW: cuts 0
 15. Dead runs: PASS: AUTO FLOW: dead runs none
 16. Continuity: PASS: the same object from 0 to the end
