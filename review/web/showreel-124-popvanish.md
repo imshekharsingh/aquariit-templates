@@ -46,21 +46,21 @@ SCRIPT: Why does your popup vanish; when you close it? You gave it a fade, and i
 STILLS CHECK: APPROVED (builder, 27 Dec): 24 stills across the reel opened
 WAIVED: TEXT-SIZE RENDER-SIZE-SPREAD SPREAD DEMO LOOK (owner chat 23 Dec, client 09:00 IST: November look, design/nov-look.md)
 
-LOCAL DRAFT: PASS e5a1cd17 voice ba88e404e33a (showreel-124-popvanish; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-27T05:35Z, 105 s)
-UI CLEAN: PASS (showreel-124-popvanish; 2026-12-27T05:34Z)
-SCRIPT CLEAR: PASS (showreel-124-popvanish; 2026-12-27T05:34Z)
-HERO IDLE: PASS (showreel-124-popvanish; 2026-12-27T05:34Z)
-HERO ACTS: PASS (showreel-124-popvanish; 2026-12-27T05:34Z)
+LOCAL DRAFT: PASS cc3bfccf voice ba88e404e33a (showreel-124-popvanish; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-28T12:48Z, 141 s)
+UI CLEAN: PASS (showreel-124-popvanish; 2026-12-28T12:47Z)
+SCRIPT CLEAR: PASS (showreel-124-popvanish; 2026-12-28T12:47Z)
+HERO IDLE: PASS (showreel-124-popvanish; 2026-12-28T12:47Z)
+HERO ACTS: FAIL HERO ACTS 73 %; HERO STANDS 0.0-2.8 s
 
-## LAB lines (2026-12-27, report only: never NOT READY by themselves)
-- LAB keyword jump: largest word 140 px at 1080 wide, 1.9x the median word (72 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
-- LAB still gap: longest stretch with no new action in the picture 4.4 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.35
+## LAB lines (2026-12-28, report only: never NOT READY by themselves)
+- LAB keyword jump: largest word 138 px at 1080 wide, 1.8x the median word (72 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
+- LAB still gap: longest stretch with no new action in the picture 4.4 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.38
 - LAB ticks: 0.17 high-band ticks a second against 1.49 picture actions a second; 11 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
-- LAB sound timing: median hit offset +20 ms against its frame (sound LATE; rule: on the frame or up to about 20 ms before; references median -41 ms)
+- LAB sound timing: median hit offset +48 ms against its frame (sound LATE; rule: on the frame or up to about 20 ms before; references median -41 ms)
 - LAB hits over bed: median hit -18.8 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +7.4 dB, mostly the voice)
 - LAB effects against voice: -6.9 dB (estimate; the Output QA SOUND DETAIL line is the gate; rule: effects level with the voice or quieter)
 - LAB bed under voice: -36 dB (estimate) - more than 14 dB under the rule (8-14 dB under); references about -12 dB
-- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 240 deg, saturation 17 %))
+- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 230 deg, saturation 18 %))
 - OWNERCHECK N7 PASS: median move 0.33 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
-- OWNERCHECK N14 PASS: median hit offset +20 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
-- OWNERCHECK N5 WARN: only 11 % of picture actions have a hit within 80 ms (rule 20 % or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
+- OWNERCHECK N14 FAIL: hit offset +48 ms (rule -60 to +45; owner 4 Dec: +20 was stricter than viewers notice) (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
+- OWNERCHECK N5 FAIL: only 11 % of picture actions have a hit within 80 ms (rule 20 % or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
