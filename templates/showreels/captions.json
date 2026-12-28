@@ -13103,7 +13103,13 @@
   "cover": {
    "image": "scripts/cover/art/showreel-c3-why-laces-undone.jpg"
   },
-  "askNote": "Play this one with sound. The studio checked the picture and the cover, but nobody has listened to the sound."
+  "askNote": "Play this one with sound. The studio checked the picture and the cover, but nobody has listened to the sound.",
+  "looked": {
+   "ok": true,
+   "line": "The cause reads clearly in the swing shot, the retie can be followed step by step, and the bow lying across the shoe is an obvious before and after.",
+   "by": "coordinator 27 Dec 17:24 IST (picture, not sound)",
+   "at": "2026-12-27T11:54:01Z"
+  }
  },
  "showreel-128-crookedx": {
   "channel": "web",
@@ -13299,7 +13305,13 @@
   "cover": {
    "image": "scripts/cover/art/showreel-c3-why-oil-fire.jpg"
   },
-  "askNote": "Play this one with sound. The studio checked the picture and the cover, but nobody has listened to the sound."
+  "askNote": "Play this one with sound. The studio checked the picture and the cover, but nobody has listened to the sound.",
+  "looked": {
+   "ok": true,
+   "line": "Looked at in frames: the fire looks real, the reason water makes it worse is easy to follow, and the safe steps are clear. Nobody has listened to it yet, so please play it with sound.",
+   "by": "coordinator 28 Dec 10:52 IST (frames, not sound)",
+   "at": "2026-12-28T05:22:47Z"
+  }
  },
  "showreel-toggle-16-dark-mode": {
   "channel": "toggle",
