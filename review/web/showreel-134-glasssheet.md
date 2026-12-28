@@ -1,5 +1,7 @@
 # showreel-134-glasssheet (main web reel Nº 93, post Mon 4 Jan 14:00 IST)
 
+HELD 29 Dec 00:18 IST: the client saw the bright sheet of objects: "these do not go with web's dark theme". Don't render, unhide or store this version; it gets the dark object picture and a new cover after a yes to the dark samples.
+
 ## REEL CARD (studio-handover)
 IDEA: white words on a light glass card vanish when something bright passes behind them. Fix: a darker tint on the glass.
   Built 28 Dec instead of after the 4 January review (coordinator, 28 Dec 15:32 IST); if the review says otherwise, it changes then.

@@ -61,6 +61,11 @@ def cam(tilt,pan=0,D=17.,blur=.12,focus=0):
     c=bpy.data.cameras.new('c');o=link(bpy.data.objects.new('c',c));s.camera=o;a,p=math.radians(tilt),math.radians(pan)
     pos=D*Vector((math.sin(p)*math.cos(a),math.sin(a),math.cos(p)*math.cos(a)));o.rotation_mode='QUATERNION';aim(o,pos,Vector((0,0,0)),0,(0,1,0))
     c.sensor_fit='HORIZONTAL';c.sensor_width=36;c.lens=36*D/5.5;c.dof.use_dof=True;c.dof.focus_distance=D-focus;c.dof.aperture_fstop=c.lens/1000/(2*blur)
+NIGHT=(.05,.07,.12)                                                     # the faint blue of the bike film's ground
+def ground(T=None,z=-4.6,k=1.):                                         # near black behind and below, so the lit part is the brightest thing
+    slab('wall',40,40,1,.1,plaster('ink',(.0105*k,.0120*k,.0170*k),.30),0,z=z)
+    if T is not None:
+        m=mat('slate',(.012,.013,.017),.34,coat=.25,coat_r=.3);n=N(m);t=n.n('ShaderNodeTexNoise',{'Scale':3.,'Detail':6.});n.bump(t.outputs[0],.10,.02);table(m,T)
 def shade(o): o.visible_camera=False;o.visible_glossy=False;return o     # only its shadow is seen
 def window(sun,at,w=2.6,h=4.4,nx=2,ny=3,f=.42,turn=0):                 # the shadow of a window's bars, falling on `at`
     k=mat('bars',(0,0,0),1.);sun,at=Vector(sun),Vector(at);c=at+(sun-at)*f;q=(sun-at).to_track_quat('Z','Y')
@@ -209,18 +214,8 @@ def lift():        # a lift panel: counting numbers, pressed buttons, states tha
     cam(-4,7,blur=.10,focus=.2)
 
 def meter():       # a parking meter in the street: clocks that count down, warnings, time limits
-    sky((.46,.68,1.),.75)
-    # the street behind, far out of focus
-    bgm=mat('far',(0,0,0),1.);n=N(bgm);tc=n.n('ShaderNodeTexCoord').outputs['Object'];sep=n.n('ShaderNodeSeparateXYZ',{0:tc});ns=n.n('ShaderNodeTexNoise',{'Vector':tc,'Scale':.35,'Detail':2.})
-    f=n.math('ADD',n.math('MULTIPLY',sep.outputs[1],1/22.),n.math('ADD',.36,n.math('MULTIPLY',ns.outputs[0],.28)));n.l(n.ramp(f,[(.12,(.045,.060,.075)),(.34,(.055,.115,.085)),(.50,(.060,.170,.150)),(.66,(.052,.165,.300)),(.95,(.040,.125,.290))]),n.b.inputs['Emission Color']);n.b.inputs['Emission Strength'].default_value=1.
-    slab('far',60,60,.1,.1,bgm,0,z=-22);G['far']=bgm
-    R=random.Random(3)
-    def far(w,h,x,y,z,c): o=slab('blk',w,h,.02,.05,mat('blk',(0,0,0),1.,emit=1.,ecol=c),0,x,y,z);o.data.materials[0].name='blk';G.setdefault('bokeh',[]).append(o)
-    for x,w,h,c in((-6.6,5.2,8.6,(.155,.085,.060)),(-2.6,3.4,6.4,(.085,.080,.095)),(2.4,4.2,7.2,(.120,.072,.058)),(6.8,4.8,9.4,(.070,.075,.100))): far(w,h,x,-8.6+h/2,-20,c)
-    far(40,6,0,-10.6,-19,(.052,.056,.068))
-    for i in range(26):
-        x=R.uniform(-7,7);far(*((.55,.55) if i%3 else (.8,.8)),x,R.uniform(-7.2,-.6),-18,R.choice([(1.5,.80,.32),(1.4,1.0,.58),(1.2,.36,.22),(.40,.95,.70)]))
-    grey=paint('enamel',(.50,.43,.32),.30,.5);steel=brushed('steel',(.50,.50,.49),.28,True);dk=mat('dk',(.016,.018,.02),.4);g=glassm();org=paint('org',(.60,.20,.025),.32,.5)
+    sky(NIGHT,.42);ground(z=-9,k=1.2)
+    grey=paint('enamel',(.034,.040,.054),.36,.35);steel=brushed('steel',(.17,.18,.20),.28,True);dk=mat('dk',(.016,.018,.02),.4);g=glassm();org=paint('org',(.42,.15,.022),.32,.5)
     # head: a wide body with a domed top
     p=[(-2.42,-1.95),(2.42,-1.95),(2.50,-1.6),(2.50,.75)]+[(2.5*math.cos(a),.75+1.42*math.sin(a)) for a in np.linspace(.0,math.pi,60)[1:-1]]+[(-2.50,.75),(-2.50,-1.6)]
     def plate(name,k,ky,d,z,m,b,dy=0):
@@ -230,8 +225,8 @@ def meter():       # a parking meter in the street: clocks that count down, warn
     la=lampm('dome',(1.,.30,.16),.35);slab('lamp',1.5,.20,.10,.10,la,.04,0,1.52,.17)
     slab('low',4.1,.42,.10,.12,dk,.03,0,-1.48,.15);slab('slot',.9,.09,.06,.04,steel,.01,-1.1,-1.48,.21);cyl('b1',(.6,-1.48,.18),(.6,-1.48,.30),.14,org,.03);cyl('b2',(1.2,-1.48,.18),(1.2,-1.48,.30),.14,steel,.03)
     slab('collar',1.9,.5,1.3,.2,steel,.06,0,-2.12,-.75);cyl('post',(0,-2.2,-.75),(0,-14,-.75),.62,grey,.02)
-    L('key',(-7,7,7),(0,0,0),2.4,2.4,1350,(1,.88,.68));L('sky',(3,9,5),(0,0,0),9,5,420,(.66,.84,1));L('edge',(6,1,-3),(2,0,-.5),1.5,7,420,(1,.80,.55));L('card',(2.6,5.4,11),(.5,.3,0),1.0,3.2,30,(.88,.95,1))
-    cam(3,5,blur=.8,focus=-.1)
+    L('key',(-7,8,6),(0,0,0),2.2,2.2,3000,(1,.88,.74));L('top',(0,8,3),(0,1.4,-.5),7,1.2,760,(.80,.88,1));L('edge',(7,1,-2.5),(2.2,-.4,-.6),1.2,8,1500,(.50,.68,1));L('card',(2.6,5.4,11),(.5,.3,0),1.0,3.2,34,(.70,.82,1));L('wall',(5,8,-2),(1.5,1,-9),5,5,900,(.60,.76,1),False)
+    cam(3,5,blur=.3,focus=-.1)
 
 def ereader():     # a reading tablet on a bed: long text, fonts that load late, pages that jump while reading
     sky((.72,.64,.95),.36)
@@ -248,12 +243,11 @@ def ereader():     # a reading tablet on a bed: long text, fonts that load late,
 
 
 def glass():       # a sheet of glass in a stand; the page draws what is behind it, the glass itself and its words (see OBJECTS.md)
-    sky((.62,.50,.80),.32);T=-1.75
-    slab('wall',40,40,1,.1,plaster('aubergine',(.092,.034,.115),.16),0,z=-4.6);table(wood('smoked',(.050,.022,.016),(.21,.105,.060)),T)
-    br=brushed('brass',(.70,.46,.20),.28,True);slab('foot',3.5,.34,1.0,.12,br,.05,0,T+.17,.02)
+    sky(NIGHT,.40);T=-1.75;ground(T)
+    br=brushed('brass',(.42,.27,.12),.30,True);slab('foot',3.5,.34,1.0,.12,br,.05,0,T+.17,.02)
     for x in(-1.25,1.25): slab('grip',.42,.36,.42,.08,br,.04,x,T+.46,.02);cyl('nut',(x,T+.47,.22),(x,T+.47,.33),.11,br,.02)
     q=slab('sheet',4.72,3.02,.16,.30,mat('clear',(1,1,1),.05,0,trans=1.,ior=1.45),.035,0,.06,0);face(q,4.72,3.02,.08);q.hide_render=True
-    sun=(-8,7.5,9);L('sun',sun,(0,0,-1.5),.5,.5,3300,(1,.76,.50));leaves(sun,(0,0,-4.2),[(3.9,4.9,1.4,1.0,11),(-4.4,-1.2,-2.0,-3.2,8)],.2,4,(1.,1.5));L('fill',(7,3,9),(0,-1,0),6,6,360,(.72,.74,1));L('wall',(3,7,0),(.8,1.2,-4.6),4,2,300,(.95,.66,1));L('low',(0,3,13),(0,-3,1),6,2,150,(1,.86,.72),False)
+    L('key',(-7,8,6),(0,-1,0),2,2,1500,(1,.86,.68));L('edge',(7,4,-1),(0,-1.6,0),1,6,700,(.55,.70,1));L('wall',(4,8,2),(1.6,2.4,-4.6),5,3,700,(.62,.76,1),False)
     cam(7,-4,blur=.12)
 def glass_extra():
     q=bpy.data.objects['sheet'];keep=[q]
@@ -295,10 +289,8 @@ def tub(R,K,x,y,z,h,r0,r1,m,n,k):   # a striped paper tub, heaped
             c=link(bpy.data.objects.new('c',K[R.randrange(5)]));c.location=(x+q*math.cos(a+lay),y+h-.02+up-lay*.16,z+q*math.sin(a+lay));e=k*R.uniform(.82,1.15);c.scale=(e,e,e);c.rotation_euler=[R.uniform(0,6.28) for _ in range(3)];O.append(c)
     return O
 def popcorn():     # a cinema snack counter: sizes, plans, add to order. Its three tubs also come as single pictures for the cards
-    sky((1.,.66,.56),.34);T=-3.45;R=random.Random(2)
-    w=mat('velvet',(.165,.016,.022),.85,sheen=.5);v=grid('curtain',16,16,900,4,lambda x,y:.34*math.sin(x*3.3+.5*math.sin(x*1.1))+.10*math.sin(x*7.7),w);v.location=(0,0,-3.9)
-    table(marble('counter',(.070,.020,.018),(.17,.06,.05)),T)
-    cr=paint('cream',(.56,.47,.33),.32,.5);dk=mat('dk',(.018,.012,.012),.35,coat=.3);g=glassm();br=brushed('brass',(.72,.47,.20),.26);bulb=lampm('bulbs',(1.,.72,.34),.62)
+    sky(NIGHT,.40);T=-3.45;R=random.Random(2);ground(T,-3.9)
+    cr=paint('case',(.050,.020,.022),.34,.45);dk=mat('dk',(.018,.012,.012),.35,coat=.3);g=glassm();br=brushed('brass',(.32,.20,.085),.28);bulb=lampm('bulbs',(1.,.72,.34),.62)
     slab('leg',1.6,2.4,.8,.2,cr,.08,0,-2.2,-1.35);h=slab('case',5.12,3.94,.62,.50,cr,.13,0,.33,-.62);rim=slab('rim',4.56,3.40,.08,.24,br,.03,0,.33,-.29);scr=slab('scr',4.42,3.26,.06,.18,g,.012,0,.33,-.262);face(scr,4.38,3.22,.031)
     X,Y=4.84,3.67;P=[]
     nx,ny=13,10
@@ -306,23 +298,26 @@ def popcorn():     # a cinema snack counter: sizes, plans, add to order. Its thr
     for x,y in P:
         turned('sock',[(0,0),(.085,0),(.085,.03),(0,.03)],br,x,y+.33,-.31);turned('bulb',[(0,.0),(.055,.0),(.062,.05),(.045,.095),(0,.11)],bulb,x,y+.33,-.29)
     st=mat('stripes',(.5,.1,.05),.55,coat=.15);n=N(st);tc=n.n('ShaderNodeTexCoord').outputs['Object'];sp=n.n('ShaderNodeSeparateXYZ',{0:tc});an=n.math('MULTIPLY',n.math('ARCTAN2',sp.outputs[1],sp.outputs[0]),18/math.tau);fr=n.math('FRACT',n.math('ADD',an,40.))
-    q=n.ramp(fr,[(.49,(.50,.030,.026)),(.50,(.60,.52,.39))]);n.l(q,n.b.inputs['Base Color'])
-    pc=mat('corn',(.66,.52,.27),.62,sss=.25);n=N(pc);ns=n.n('ShaderNodeTexNoise',{'Vector':n.n('ShaderNodeTexCoord').outputs['Object'],'Scale':1.6,'Detail':3.});n.l(n.ramp(ns.outputs[0],[(.36,(.52,.27,.055)),(.50,(.66,.50,.23)),(.62,(.70,.60,.40))]),n.b.inputs['Base Color']);K=popped(R,pc)
+    q=n.ramp(fr,[(.49,(.30,.020,.018)),(.50,(.34,.30,.24))]);n.l(q,n.b.inputs['Base Color'])
+    pc=mat('corn',(.66,.52,.27),.62,sss=.25);n=N(pc);ns=n.n('ShaderNodeTexNoise',{'Vector':n.n('ShaderNodeTexCoord').outputs['Object'],'Scale':1.6,'Detail':3.});n.l(n.ramp(ns.outputs[0],[(.36,(.40,.20,.040)),(.50,(.48,.35,.15)),(.62,(.50,.41,.25))]),n.b.inputs['Base Color']);K=popped(R,pc)
     G['tubs']=[]
     for i,(x,h_,r0,r1) in enumerate(((-1.72,.92,.42,.56),(-.22,1.14,.49,.67),(1.50,1.38,.57,.78))): G['tubs'].append((x,h_,r1,tub(R,K,x,T,1.1,h_,r0,r1,st,int(46*r1/.6),.155)))
     for x,z in((-2.45,2.9),(.72,2.6),(-.9,3.2),(2.4,3.3),(-1.0,2.3)): c=link(bpy.data.objects.new('c',K[R.randrange(5)]));c.location=(x,T+.11,z);c.scale=(.155,)*3;c.rotation_euler=(R.random()*6,R.random()*6,0)
-    L('key',(-7,7,9),(0,0,0),1.8,1.8,1500,(1,.82,.60));L('wall',(-3,7.5,1),(-.4,2.2,-3.9),5,1.6,420,(1,.62,.48),False);L('fill',(7,2,9),(0,-1,0),5,7,330,(.86,.80,1));L('rim',(5,3.4,-1.2),(1,-2,1),3,3,340,(1,.62,.40));L('card',(2.4,6.6,11),(.4,.6,0),1.8,1.,22,(1,.94,.86))
+    L('key',(-7,8,6),(0,-1,0),2,2,900,(1,.84,.66));L('top',(0,8,3),(0,1.6,-.6),6,1.2,420,(.80,.86,1));L('edge',(7,3,-1.2),(1.2,-2,.6),1.2,6,620,(.52,.68,1));L('wall',(4,8,1),(1.2,2.4,-3.9),5,3,420,(.62,.76,1),False);L('card',(2.4,6.6,11),(.4,.6,0),1.8,1.,20,(.80,.88,1))
     cam(8,0,blur=.12,focus=.3)
 def popcorn_extra():   # each tub alone, clear background, same light: 3 pictures cut to their edges
     keep=[t_[3] for t_ in G['tubs']];s.render.film_transparent=True;s.render.image_settings.color_mode='RGBA';c=s.camera;c.data.dof.use_dof=False
     for o in bpy.data.objects:
         if o.type=='MESH':o.hide_render=True
     old=(s.render.resolution_x,s.render.resolution_y,c.data.lens,c.location.copy());s.render.resolution_x=s.render.resolution_y=640
+    L('near',(-3,6,12),(0,-3,1),3,3,420,(1,.90,.76))   # small in the cards, so a little brighter
     for q,(x,h_,r1,O) in zip('SML',G['tubs']):
         for o in O:o.hide_render=False
         a=Vector((x,-3.45+(h_+r1*.5)/2,1.1));aim(c,a+Vector((0,2.4,16)),a,0,(0,1,0));c.data.lens=36*16.2/3.1;shot('popcorn-%s.png'%q)
         for o in O:o.hide_render=True
-    for o in bpy.data.objects:o.hide_render=False
+    for o in list(bpy.data.objects):
+        if o.name.startswith('near'):bpy.data.objects.remove(o)
+        else:o.hide_render=False
     s.render.film_transparent=False;s.render.image_settings.color_mode='RGB';s.render.resolution_x,s.render.resolution_y=old[:2]
 EXTRA={'glass':glass_extra,'popcorn':popcorn_extra}
 
