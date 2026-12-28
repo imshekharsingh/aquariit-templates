@@ -36,7 +36,7 @@ SCRIPT: Why do your cards jump; when you pick one? Picking adds a border, and a 
 10. Facts: PASS: MDN outline
 11. Post data: PASS: captions.json showreel-119-picknudge, channel web, postOn 2027-01-06 14:00, hidden true until the finish render; series Nº 95
 12. Review file: PASS: this file
-13. After the render: PASS: rendered with the new opening as a preview (run 51715007698), sound gate -14 LUFS, every word heard; every frame compared with a clean capture, no wrong patch; promoted to v/showreel-119-picknudge.mp4
+13. After the render: PASS: rendered (run 52312740251), sound gate -14.0 LUFS, every word heard ("any one" read as "anyone"); frames compared with a clean capture; promoted to v/showreel-119-picknudge.mp4 (run 52315571859)
 14. Cuts: PASS: AUTO FLOW: cuts 0
 15. Dead runs: PASS: AUTO FLOW: dead runs none
 16. Continuity: PASS: the same cards from 0 to the end

@@ -10041,7 +10041,7 @@
   "channel": "web",
   "postOn": "2027-01-02",
   "postAt": "14:00",
-  "hidden": true,
+  "hidden": false,
   "caption": "A typewriter effect in a few lines of CSS ⌨️ And no letter gets sliced in half.\n\nMost versions widen the box at one smooth speed, so its edge cuts every letter on the way. A typewriter jumps, one letter at a time. So does this one:\n\n.type {\n  font-family: monospace;\n  width: 5ch;\n  overflow: hidden;\n  white-space: nowrap;\n  animation: type 2s steps(5);\n}\n@keyframes type { from { width: 0; } }\n\nsteps(5) is the one that matters: one step for each character of \"Howdy\", and spaces count too. Change the text and you change the number. It needs a monospaced font, where every letter is 1ch wide.\n\nWorks on typing, clocks and pixel art.\n\nSource: MDN, steps() and the ch unit.\n\nSend this to whoever built yours.\n\nFollow for a one-line fix every day.\nWhich bug should we fix next? Tell us in the comments 👇",
   "aiLabel": false,
   "about": "The CSS typing effect uncovers text at a smooth speed, so its edge slices every letter. Fix: steps(5), one step per character. Main web reel for Sat 2 Jan.",
@@ -10078,11 +10078,11 @@
   },
   "looked": {
    "ok": true,
-   "line": "A giant letter gets sliced by the red line right away, and at the end every letter lands whole.",
-   "by": "coordinator 25 Dec 08:45 IST (frames)",
-   "at": "2026-12-25T03:15:00Z"
+   "line": "Looked at in frames: you see the letters sliced in half, then landing whole, one step at a time. Nobody has listened to it yet, so please play it with sound.",
+   "by": "coordinator 28 Dec 19:57 IST (frames)",
+   "at": "2026-12-28T14:27:02Z"
   },
-  "askNote": "Reworked film: one big word, cut by its own edge until the fix. Please play it with sound: the studio checked the picture, but nobody has listened to it."
+  "askNote": "New film for this day: the whole title is bright from the first frame. Please play it with sound: nobody has listened to it yet."
  },
  "showreel-tech-refurbished": {
   "channel": "tech",
@@ -12476,10 +12476,10 @@
   "channel": "web",
   "postOn": "2027-01-06",
   "postAt": "14:00",
-  "hidden": true,
+  "hidden": false,
   "caption": "Layout shifts when you select a card? 🍿 The picked card gets a border, and a border is part of the box. So the card grows, and everything below it moves.\n\nBorder vs outline: use an outline here.\n\n.card.picked {\n  outline: 3px solid gold;\n}\n\nAn outline never takes up space, so nothing has to move. It follows your rounded corners too.\n\nKeep a different outline for keyboard focus, so people can still tell the two apart.\n\nWorks on sizes, plans and photos.\n\nSource: MDN, outline.\n\nSend this to whoever built your shop.\n\nFollow for a one-line fix every day.\nWhich should we fix first: the Send button you tap twice, or FAQ answers that pile up? 👇",
   "aiLabel": false,
-  "about": "The picked card gets a border, so it grows and pushes the cards below. Fix: an outline, which takes no space. Main web reel for Mon 4 Jan.",
+  "about": "The picked card gets a border, so it grows and pushes the cards below. Fix: an outline, which takes no space. Main web reel for Wed 6 Jan.",
   "concept": "Main web reel Wed 6 Jan, the November look (design/nov-look.md, house web-nov-classic). Two sets of popcorn sizes side by side: the same pick shoves one set and leaves the other still; then one set, the border that takes space, and the outline that does not.",
   "hashtags": [
    "#css",
@@ -12513,11 +12513,11 @@
   },
   "looked": {
    "ok": true,
-   "line": "Same popcorn twice, one side jumps on every tap and the other stays put, so you see the fault before the words.",
-   "by": "coordinator 25 Dec 08:55 IST (frames)",
-   "at": "2026-12-25T03:25:00Z"
+   "line": "Looked at in frames: the cards push each other down when you pick one, then stay put. Nobody has listened to it yet, so please play it with sound.",
+   "by": "coordinator 28 Dec 19:57 IST (frames)",
+   "at": "2026-12-28T14:27:02Z"
   },
-  "askNote": "New reel. Please play it with sound. The studio checked the picture and the cover, but nobody has listened to the sound."
+  "askNote": "New film for this day: the whole title is bright from the first frame. Please play it with sound: nobody has listened to it yet."
  },
  "showreel-tech-air-purifier": {
   "channel": "tech",
@@ -12637,10 +12637,10 @@
   "channel": "web",
   "postOn": "2027-01-05",
   "postAt": "14:00",
-  "hidden": true,
+  "hidden": false,
   "caption": "Two loading bars, same wait. Why does one feel shorter? ⏳ Its stripes run backwards, against the fill, and slow down near the end.\n\nIn a small 2010 study with 20 volunteers, a striped progress bar of 5.6 seconds felt as long as a plain bar of 5 seconds. About ten percent, for free.\n\n.bar {\n  background: repeating-linear-gradient(115deg,\n    #c97a17 0 22px, #ffb547 22px 52px);\n  background-size: 200% 100%;\n  animation: stripes 5s ease-out;\n}\n@keyframes stripes {\n  to { background-position: 100% 0; }\n}\n\nMatch the 5s to your usual wait. Nothing loads faster, so fix a slow page first. And switch the stripes off for people who ask for reduced motion.\n\nWorks on uploads, downloads and checkouts.\n\nSource: Harrison, Yeo and Hudson, \"Faster Progress Bars\", CHI 2010 (numbers as reported by SBS and Gizmodo).\n\nSend this to whoever made you wait.\n\nFollow for a one-line fix every day.\nWhich one felt shorter? 👇",
   "aiLabel": false,
-  "about": "Two loading bars take the same time; stripes that run backwards and slow down make one feel about ten percent shorter in a small 2010 study. Main web reel for Sat 2 Jan.",
+  "about": "Two loading bars take the same time; stripes that run backwards and slow down make one feel about ten percent shorter in a small 2010 study. Main web reel for Tue 5 Jan.",
   "concept": "Main web reel Tue 5 Jan, the November look (design/nov-look.md, house web-nov-classic). Two loading bars that start and finish together; on one the stripes run backwards and slow down near the end, and it feels shorter.",
   "hashtags": [
    "#css",
@@ -12674,11 +12674,11 @@
   },
   "looked": {
    "ok": true,
-   "line": "Two bars finish together, yet the striped one feels quicker, and the reel says honestly that it's only a feeling.",
-   "by": "coordinator 25 Dec 08:55 IST (frames)",
-   "at": "2026-12-25T03:25:00Z"
+   "line": "Looked at in frames: two bars finish together, and the striped one is there to feel quicker. It says plainly that this comes from one small study. Nobody has listened to it yet, so please play it with sound.",
+   "by": "coordinator 28 Dec 19:57 IST (frames)",
+   "at": "2026-12-28T14:27:02Z"
   },
-  "askNote": "New reel. Please play it with sound. The studio checked the picture and the cover, but nobody has listened to the sound."
+  "askNote": "New film for this day: the whole title is bright from the first frame. Please play it with sound: nobody has listened to it yet."
  },
  "showreel-toggle-13-lion": {
   "channel": "toggle",
