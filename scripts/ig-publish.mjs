@@ -157,10 +157,11 @@ if (caption.length > 2200) await fail('The post text is longer than Instagram al
 // (src/post-once.js). Neither can be read = nothing is posted. A planned repost of an old winner only looks 36 h back; any other reel goes up once, ever.
 const RUN = (process.env.GITHUB_RUN_ID || 'local-' + process.pid + '-' + Date.now()) + '.' + (process.env.GITHUB_RUN_ATTEMPT || '1'), RECENT_MS = 36 * 3600e3;
 const REPOST = !!TRIAL && isRepost(JSON.parse(readFileSync(new URL('../design/trial-plan.json', import.meta.url), 'utf8')), REEL, TRIAL_DAY);
-const bodyOf = (t) => norm(String(t || '').split('\n').slice(1).join('\n'));
+// every word below the first line (26 Dec 2026: norm() reads one line only, and ours is empty there, so a post with an edited first line was not recognised)
+const words = (t) => norm(String(t || '').replace(/\s+/g, ' ')), bodyOf = (t) => words(String(t || '').split('\n').slice(1).join('\n'));
 function sameReel(c) {   // this reel's post: its first line (as posted, or the reel's own), or the same words below it
   const n = norm(c), mine = [norm(caption), norm(m.caption)], b = bodyOf(m.caption);
-  return mine.some((k) => n === k || (n.length >= 20 && k.length >= 20 && (n.startsWith(k) || k.startsWith(n)))) || (b.length >= 20 && bodyOf(c) === b);
+  return mine.some((k) => n === k || (n.length >= 20 && k.length >= 20 && (n.startsWith(k) || k.startsWith(n)))) || (b.length >= 20 && (bodyOf(c) + ' ').startsWith(b + ' '));
 }
 // -> { read: false } | { read: true, post: the newest post of this reel, or null, old: true when it is older than 36 h }
 async function onAccount() {

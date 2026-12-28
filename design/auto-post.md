@@ -52,6 +52,8 @@ steps 4 and 7, autoTwice in src/worker.js. Test: scripts/qa/post-once-test.mjs (
   no push, no try used, no Short; the cron starts it again when it should. Moved to an earlier time: it goes up at the next question.
 - ig-publish: approval again -> not already on Instagram -> container -> processed -> publish once -> **live check** -> app marked Posted
   ("Posted by the studio") + push with the link. Any failure = push with the plain reason at once.
+- A timer run cut off between its claim and GitHub's yes leaves the line "Starting (studio)"; after 4 min the next run starts the job again (no push, no try
+  used). Once GitHub accepts, the line is "Started (studio)". If both jobs do run, "Never twice" lets one through.
 - A job silent for 30 min is marked failed (push); a retry starts 10 min after a failure, at most 2 tries, and always checks Instagram first.
 - The app does not answer (a 503, a timeout, a database fault): never read as "not approved" or "not posted yet". The Worker's tick ends and the next one
   starts over; ig-publish asks 6 times over about a minute, then stops with nothing sent, that try is not counted, he gets one "upload delayed" push.

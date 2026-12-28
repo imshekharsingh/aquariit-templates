@@ -5745,3 +5745,4 @@ showreel-c3-why-escalator-brushes (Blender finish run 51511564870, 26.0 s, 38,63
 - 28 Dec 00:27 IST (app thread): re.toggle Delivered (showreel-toggle-32-domino), 2026-12-29 22:00, for approval.
 - 28 Dec 00:28 IST (app thread): re.toggle Downloading (showreel-toggle-29-marble), 2026-12-30 12:00, for approval.
 - 28 Dec 00:28 IST (app thread): re.toggle New year (showreel-toggle-27-newyear), 2026-12-31 23:00, for approval.
+- 27 Dec 21:45 IST (app thread): Uploads run first in the 2-minute timer; a start cut off between the claim and GitHub ("Starting (studio)") is started again after 4 min, once; a hand post with an edited first line is recognised by the words below it.

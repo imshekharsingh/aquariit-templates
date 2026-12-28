@@ -1649,10 +1649,12 @@ async function runCron(env, cron, scheduled) { tickNo++;
   // first, because everything below needs the database: is it used up for today?
   try { await criticalWake(env, await dbBlocked(env, criticalSend(env), scheduled || Date.now())); } catch { /* the next tick */ }
   if (cron === SPARE_CRON) { try { const db = await refDb(env); if (db) await purgeClosedRefs(env, db); } catch { /* the list call purges too */ } }
+  // uploads before everything else (26 Dec 2026: Cloudflare cut off runs for processor time, and the end of a run is what is lost). A reel he posted by hand and nobody
+  // marked yet is caught by the job itself: it looks at the account before it sends anything and again right before it publishes
+  let a; if (cron !== SPARE_CRON) try { a = await autoPost(env, scheduled || Date.now()); } catch (e) { a = { error: String(e && e.message || e) }; }
   try { r = cron === SPARE_CRON ? await sparePush(env) : await notifyTick(env, scheduled || Date.now()); } catch (e) { r = { error: String(e && e.message || e) }; }
   if (cron !== SPARE_CRON) { let w; try { w = await postWatch(env, scheduled || Date.now()); } catch (e) { w = { error: String(e && e.message || e) }; }
     if (w) r = { watch: w, out: r };
-    let a; try { a = await autoPost(env, scheduled || Date.now()); } catch (e) { a = { error: String(e && e.message || e) }; }
     if (a) r = { auto: a, ...(typeof r === 'object' && r ? r : { out: r }) };
     // last, so it can never delay or stop an upload: are the Instagram and YouTube keys of the next approved reels still good? (24 Dec 2026, src/upload-watch.js)
     let k; try { k = await accessWatch(env, scheduled || Date.now()); } catch (e) { k = { error: String(e && e.message || e).slice(0, 120) }; }
@@ -1763,7 +1765,7 @@ async function postWatch(env, now = Date.now()) {
 // ig-publish.mjs reads his approval again, checks Instagram does not already show the reel (no double post), publishes, confirms it is live and marks it
 // Posted (or reports why not: a push at once). An hour before his time a reel that would not go out gets one push with the reason.
 // Trials (keys trial:YYYY-MM-DD) are not uploaded by the studio yet. Runbook design/auto-post.md; learning log design/auto-post-log.md.
-const AUTO_PRE_MS = 60 * 60e3, AUTO_EARLY_MS = 10 * 60e3, AUTO_RETRY_MS = 10 * 60e3, AUTO_STOP = 99;   // AUTO_STOP tries = the double-post guard refused it: no more tries, one push
+const AUTO_PRE_MS = 60 * 60e3, AUTO_EARLY_MS = 10 * 60e3, AUTO_LOST_MS = 4 * 60e3, AUTO_RETRY_MS = 10 * 60e3, AUTO_STOP = 99;   // AUTO_STOP tries = the double-post guard refused it: no more tries, one push
 const autoDue = (e) => Date.parse(`${e.postOn}T${e.postAt}:00+05:30`);
 // his approvals -> one line per reel { reel, ch, postOn, postAt, at, key } (trials kept apart: { trial: true })
 export function autoEntries(approvals, caps) {
@@ -1890,16 +1892,21 @@ export async function autoPost(env, now = Date.now()) {
   const db = await autoDb(env); if (!db) return { error: 'no db' };
   const caps = await captionsOf(env), approvals = await autoApprovals(env, caps, now), es = autoEntries(approvals, caps), names = es.map((e) => e.reel);
   // a running studio post silent for 30 min is dead: failed, with a push (a retry checks Instagram first, so it never posts twice)
+  // a timer run cut off between its claim and GitHub's yes ("Starting (studio)" stays): let go after 4 min, so this run starts it again. If the job was started
+  // after all, both runs end at the same guard (post-once), so the reel still goes up once
+  const lost = (r) => r.line === 'Starting (studio)' && now - Date.parse(r.at) > AUTO_LOST_MS;
   for (const r of ((await db.prepare("SELECT * FROM ig_publish WHERE state NOT IN ('posted', 'failed')").all().catch(() => ({}))).results || []))
-    if (names.includes(r.reel) && now - Date.parse(r.at) > POST_STALE_MS) {
+    if (names.includes(r.reel) && lost(r)) await autoQuiet(env, db, r.reel);
+    else if (names.includes(r.reel) && now - Date.parse(r.at) > POST_STALE_MS) {
       await db.prepare("UPDATE ig_publish SET state = 'failed', line = 'Failed', error = ?2, at = ?3 WHERE reel = ?1").bind(r.reel, 'The post job went silent for 30 minutes. The studio checks Instagram before any retry.', new Date(now).toISOString()).run();
-      if (r.line === 'Starting (studio)') await autoUncount(env, db, r.reel, pushWho(r.reel, caps[r.reel]));   // it never got past the start
+      if (r.line === 'Started (studio)') await autoUncount(env, db, r.reel, pushWho(r.reel, caps[r.reel]));   // it never got past the start
       else await notifyPostResult(env, db, r.reel, 'failed', await db.prepare('SELECT * FROM ig_publish WHERE reel = ?1').bind(r.reel).first()); }
   const tdays = es.filter((e) => e.trial).map((e) => e.tday);   // the same for a studio trial post (its row is the day's ig_trial row)
   if (tdays.length) await trialDb(env);
   if (tdays.length) for (const r of ((await db.prepare("SELECT * FROM ig_trial WHERE state NOT IN ('posted', 'failed')").all().catch(() => ({}))).results || []))
-    if (tdays.includes(r.day) && now - Date.parse(r.at) > POST_STALE_MS) { await db.prepare("UPDATE ig_trial SET state = 'failed', line = 'Failed', error = ?2, at = ?3 WHERE day = ?1").bind(r.day, 'The trial post job went silent for 30 minutes. The studio checks Instagram before any retry.', new Date(now).toISOString()).run();
-      if (r.line === 'Starting (studio)') await autoUncount(env, db, 'trial:' + r.day, 'Web \u00b7 Trial reel'); }
+    if (tdays.includes(r.day) && lost(r)) await autoQuiet(env, db, 'trial:' + r.day);
+    else if (tdays.includes(r.day) && now - Date.parse(r.at) > POST_STALE_MS) { await db.prepare("UPDATE ig_trial SET state = 'failed', line = 'Failed', error = ?2, at = ?3 WHERE day = ?1").bind(r.day, 'The trial post job went silent for 30 minutes. The studio checks Instagram before any retry.', new Date(now).toISOString()).run();
+      if (r.line === 'Started (studio)') await autoUncount(env, db, 'trial:' + r.day, 'Web \u00b7 Trial reel'); }
   if (!es.some((e) => { const w = autoWindow(e, AUTO_CONFIG); return now >= w.from && now <= w.to; })) return null;
   const plan = autoPostPlan(now, AUTO_CONFIG, caps, await autoState(env, db, names, approvals)), done = [];
   for (const x of plan) {
@@ -1932,6 +1939,9 @@ export async function autoPost(env, now = Date.now()) {
       else { await db.prepare("UPDATE ig_publish SET state = 'failed', line = 'Failed', error = ?2, at = ?3 WHERE reel = ?1").bind(x.reel, why, new Date().toISOString()).run();
         await notifyPostResult(env, db, x.reel, 'failed', await db.prepare('SELECT * FROM ig_publish WHERE reel = ?1').bind(x.reel).first()); }
       done.push(`${x.key} dispatch failed`); continue; }
+    // GitHub said yes: told apart from a run that was cut off before it asked
+    await (x.trial ? db.prepare("UPDATE ig_trial SET line = 'Started (studio)' WHERE day = ?1 AND state = 'queued' AND line = 'Starting (studio)'").bind(x.tday)
+      : db.prepare("UPDATE ig_publish SET line = 'Started (studio)' WHERE reel = ?1 AND state = 'queued' AND line = 'Starting (studio)'").bind(x.reel)).run();
     done.push(`${x.key} started (${x.why})`);
   }
   return done.length ? done : null;
