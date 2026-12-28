@@ -11,6 +11,10 @@ Format (at most 6 lines):
 ## 28 Dec 2026 ~23:20 IST · claude/project-thread-oy02ej · 130 approved for Tue 5 January; 120 moves to Fri 8 January
 - The client approved 130-biketen at 22:48 IST and called the look "good to start with". 120-samewait gets Nº 97 in film and cover and renders again, hidden until stored.
 
+## 29 Dec 2026 ~00:55 IST · claude/project-thread-hubgp9 · 134 and 135 rebuilt on the dark ground, still on hold
+- New scenes and covers with the dark glass and popcorn pictures; calm plan and local drafts pass. Contrast in 134 measured again: 1.1:1 on the light glass, 5.4:1 on the darker one (screen and caption).
+- Hidden and NOT in the render queue: they render only after the client's yes to the dark samples.
+
 ## 29 Dec 2026 ~00:45 IST · claude/project-thread-hubgp9 · Glass, popcorn and parking meter relit for web's dark look
 - objectset.py: those three now stand on a near-black ground with dark bodies; the lit part is the brightest thing, as in 130-biketen. The other nine keep their bright walls and are marked as not to be used on web (OBJECTS.md).
 - The queue started a render of the bright 134-glasssheet seconds before the hold was merged. That file (study/showreel-134-glasssheet-preview) is hidden and must not be promoted.
@@ -5854,4 +5858,6 @@ showreel-c3-why-escalator-brushes (Blender finish run 51511564870, 26.0 s, 38,63
 - 28 Dec 6:20 PM IST (app thread): Tech laptop lid moves to Fri 1 Jan and 200 megapixels to Thu 7 Jan, both unapproved, dates only.
 - 28 Dec 6:36 PM IST (app thread): the app timer was cut off 5 times after the stand-in release: it walked the whole reel list once per approval (1.3 to 2 ms). Now one pass (standIns in src/upload-core.js).
 - 28 Dec 11:55 PM IST (marble film thread): scene scripts/blender/busyday.py (marbles baked in busyday/marbles.npz so every machine shows the same) and its place in the render queue, behind every film with a post date. No channel or app entry; captions and sound are added outside the repo.
+- 29 Dec 12:30 AM IST (app thread, patch by the uploads thread): public run logs of scripts/yt-publish.mjs name public videos and playlists only; the rest is just counted.
+- 29 Dec 12:50 AM IST (app thread; uploads thread wrote it): sixth channel "aquarii" (@aquariitechnologies, slot 6, INSTAGRAM_TOKEN_6, approved times) in the upload, collect and Shorts parts. Switched off in design/auto-post.json until its keys are tested. The app view follows.
 - 29 Dec 2026 ~1:15 AM IST (desktop thread, client 28 Dec "enhance desktop app experience"): the studio app has a desktop layout of its own: one CSS block at the end of the styles in templates/studio/index.html and desk() in its script, both on the same test (760 wide or more WITH a mouse), so touch never gets it. A reel opens as a window, film at the left, answers in view; Library, Calendar (seven columns from 1200), Growth and Lab use the width; Esc, Space, 1 to 5, the calendar's arrows, Back between tabs; Save downloads. No new request, timer or database read. A new desktop rule goes in that block, never above it. Test: scripts/qa/studio-desktop-test.mjs (15 s, in npm run check).

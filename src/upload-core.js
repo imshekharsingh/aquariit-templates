@@ -10,8 +10,8 @@ export const wakeToken = (env) => [env.GH_WAKE_TOKEN, env.GH_DISPATCH_TOKEN].map
 // every list the rules rest on comes through here: a fault, or an answer without a list, throws. It must never look like "not approved", "not held" or "not posted"
 export async function listOf(st, what) { const r = await st.all(); if (!r || !Array.isArray(r.results)) throw new Error('no answer: ' + what); return r.results; }
 export const STARTING = 'Starting (studio)', STARTED = 'Started (studio)';
-export const CH_NAME = { web: '@webin20sec', tech: '@techin20sec', c3: '@itturns.out', story: '@onelastthing.stories', toggle: '@re.toggle' };
-export const chOfReel = (name, m) => (m && CH_NAME[m.channel] ? m.channel : /^showreel-toggle-/.test(name) ? 'toggle' : /^showreel-(tech-|t\d)/.test(name) ? 'tech' : /^showreel-c3-/.test(name) ? 'c3' : 'web');
+export const CH_NAME = { web: '@webin20sec', tech: '@techin20sec', c3: '@itturns.out', story: '@onelastthing.stories', toggle: '@re.toggle', aquarii: '@aquariitechnologies' };
+export const chOfReel = (name, m) => (m && CH_NAME[m.channel] ? m.channel : /^showreel-toggle-/.test(name) ? 'toggle' : /^showreel-aquarii-/.test(name) ? 'aquarii' : /^showreel-(tech-|t\d)/.test(name) ? 'tech' : /^showreel-c3-/.test(name) ? 'c3' : 'web');
 // what is reviewed: a reel by its name, or a trial post by its day (one reel can go out as a main post and later as a trial repost; agreed with the
 // auto-post thread 23 Dec): "trial:<YYYY-MM-DD>" (the daily trial) and "trial:<YYYY-MM-DD>-r" (a winner repost). -> { key, reel, m, first, postOn } or null
 export const REVIEW_KEY = /^(showreel-[a-z0-9-]{1,60}|trial:\d{4}-\d{2}-\d{2}(?:-r)?)$/;
