@@ -10,7 +10,7 @@ on:
       piece: { description: 'Folder in scripts/toggle, e.g. do-not-disturb', required: true }
       reel: { description: 'Reel name, e.g. showreel-toggle-1-do-not-disturb', required: true }
       parts: { description: 'Blender pieces only: how many machines share the frames (8 leaves room for uploads); 0 = not a Blender piece', default: '0' }
-      frames: { description: 'Blender pieces only: number of frames', default: '0' }
+      frames: { description: 'Blender pieces only: number of drawn frames (f0000.png and on), to see that none is missing', default: '0' }
 
 permissions:
   contents: read
@@ -48,7 +48,6 @@ jobs:
     env:
       PIECE: ${{ inputs.piece }}
       PARTS: ${{ inputs.parts }}
-      FRAMES: ${{ inputs.frames }}
       PART: ${{ matrix.part }}
     steps:
       - uses: actions/checkout@v4
@@ -62,8 +61,8 @@ jobs:
       - name: Draw the frames
         run: |
           set -o pipefail
-          export BL_W=1080 BL_H=1920 BL_OUT="$RUNNER_TEMP/bl"; mkdir -p "$BL_OUT"
-          python "scripts/toggle/$PIECE/film.py" anim 0 "$FRAMES" 8 "$PART" "$PARTS" 2>&1 | grep -E '^FR|Error|line '
+          export BL_OUT="$RUNNER_TEMP/bl"; mkdir -p "$BL_OUT"
+          bash "scripts/toggle/$PIECE/frames.sh" "$PART" "$PARTS" 2>&1 | grep -E '^FR|Error|line '
       - name: Lock them
         env:
           LOCK: ${{ secrets.STAGE_KEY }}
