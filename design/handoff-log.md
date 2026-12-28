@@ -5837,3 +5837,4 @@ showreel-c3-why-escalator-brushes (Blender finish run 51511564870, 26.0 s, 38,63
 - 28 Dec 3:15 PM IST (references thread): study note 75 added to design/references.md.
 - 28 Dec 6:20 PM IST (app thread): Tech laptop lid moves to Fri 1 Jan and 200 megapixels to Thu 7 Jan, both unapproved, dates only.
 - 28 Dec 6:36 PM IST (app thread): the app timer was cut off 5 times after the stand-in release: it walked the whole reel list once per approval (1.3 to 2 ms). Now one pass (standIns in src/upload-core.js).
+- 28 Dec 11:55 PM IST (marble film thread): scene scripts/blender/busyday.py (marbles baked in busyday/marbles.npz so every machine shows the same) and its place in the render queue, behind every film with a post date. No channel or app entry; captions and sound are added outside the repo.
