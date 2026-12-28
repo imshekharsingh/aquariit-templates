@@ -1,0 +1,106 @@
+{
+ "name": "showreel-129-clockhand",
+ "seek": "scripts/explainer/129-clockhand.html",
+ "style": "November look (house web-nov-classic), one big part: a clock hand that swings back all the way every time it passes twelve, until the count stops starting again; then twelve is one more step",
+ "dur": 23,
+ "fps": 60,
+ "grain": 4,
+ "vignette": true,
+ "cover": 2.6,
+ "voice": {
+  "text": "Why does your clock hand swing backwards? At twelve, the count starts again at zero. So the browser turns the hand all the way back. Here's the fix: never start again, just keep counting. Now twelve is one more step, and the hand moves on. Works on clocks, dials and arrows.",
+  "voice": "af_heart",
+  "speed": 0.88,
+  "gap": 0.5
+ },
+ "sound": "real",
+ "caption": "Clock hand swings all the way back at 12? 🕛 For a moment the clock runs backwards, once a lap, every lap.\n\nIt's the number you give it. At twelve your count starts again at 0, so the angle goes from 330deg to 0deg. The browser animates between those two numbers, and that means backwards.\n\nNever start again, just keep counting:\n\nticks += 1\nhand.style.rotate = ticks * 30 + \"deg\"\n\nAfter 330deg comes 360deg: the same place on the dial as 0, but one step further on.\n\nUse 6 instead of 30 for a hand that moves every second.\n\nSource: MDN, rotate.\n\nFollow for a one-line fix every day.\nWhat should we fix next? Tell us what bugs you on your phone 👇",
+ "keywords": [
+  "css clock animation",
+  "css rotate transition",
+  "clock hand goes backwards",
+  "css rotate 360 to 0",
+  "analog clock javascript",
+  "css animation"
+ ],
+ "hashtags": [
+  "#cssanimation",
+  "#javascript",
+  "#analogclock",
+  "#css",
+  "#webdev"
+ ],
+ "sources": [
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/rotate",
+   "note": "MDN rotate. Measured in Chromium 28 Dec with a transition on rotate: 330deg to 0deg passes 165deg half way (backwards), 330deg to 360deg passes 345deg (one step on)."
+  }
+ ],
+ "series": {},
+ "qa": {
+  "subject": [
+   36,
+   206,
+   504,
+   492
+  ],
+  "palette": {
+   "look": "web-nov-classic",
+   "ground": [
+    "#121110"
+   ],
+   "lead": "#ffb547",
+   "support": [
+    "#1c1a1f",
+    "#24222a",
+    "#34303c"
+   ],
+   "text": "#f2efe8",
+   "hot": "#ff5a4a"
+  }
+ },
+ "max_len": 24.5,
+ "calm": {
+  "dur": 19.83631818181818,
+  "beats": [
+   [
+    0,
+    9.116545454545454,
+    "the fault, again and again"
+   ],
+   [
+    9.116545454545454,
+    12.099068181818183,
+    "the rule"
+   ],
+   [
+    12.099068181818183,
+    19.83631818181818,
+    "the same page, calm"
+   ]
+  ],
+  "steps": [
+   [
+    0,
+    9.016545454545453
+   ],
+   [
+    9.016545454545453,
+    19.83631818181818,
+    "loop"
+   ]
+  ],
+  "moves": [
+   [
+    8.966545454545454,
+    9.466545454545454,
+    "the rule arrives"
+   ],
+   [
+    11.849068181818183,
+    12.199068181818182,
+    "back to the object"
+   ]
+  ]
+ }
+}
