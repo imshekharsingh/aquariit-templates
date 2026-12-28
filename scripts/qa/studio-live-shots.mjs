@@ -34,7 +34,7 @@ for (const s of ['today', 'lab', 'calendar', 'library', 'growth']) {
 await page.click('.tab[data-s=today]'); await page.waitForTimeout(800);
 // the review sheet (23 Dec 2026): opened only to look; nothing is approved or sent back from here
 await page.click('#bell'); await page.waitForTimeout(900); console.log('SHOT bell ' + (await page.screenshot({ type: 'jpeg', quality: 75 })).toString('base64')); console.log('BELL:', (await txt('.inb .nc, .inb .fy-r, .inb .sg, .inb h2')).join(' | ').slice(0, 900));
-const rvb = await page.$('.inb .nc[data-key^="showreel-"], .inb .nc[data-key^="trial:"], .fy-r[data-kind=later]'); if (rvb) { await rvb.click(); await page.waitForTimeout(600); const go = await page.$('#sheet .later-r'); if (go) await go.click(); await page.waitForTimeout(2500); console.log('SHOT review-sheet ' + (await page.screenshot({ type: 'jpeg', quality: 70 })).toString('base64')); console.log('REVIEW SHEET:', (await txt('#sheet.on')).join(' ').slice(0, 400)); await page.click('#sh-x').catch(() => {}); await page.waitForTimeout(600); } else console.log('REVIEW SHEET: nothing waits for his OK');
+const rvb = await page.$('.inb .nc[data-key^="showreel-"], .inb .nc[data-key^="trial:"], .fy-r[data-kind=later]'); if (rvb) { await rvb.click(); await page.waitForTimeout(900); const go = await page.$('.cal-reel[data-st=review]'); if (go) await go.click(); await page.waitForTimeout(2500); console.log('SHOT review-sheet ' + (await page.screenshot({ type: 'jpeg', quality: 70 })).toString('base64')); console.log('REVIEW SHEET:', (await txt('#sheet.on')).join(' ').slice(0, 400)); await page.click('#sh-x').catch(() => {}); await page.waitForTimeout(600); } else console.log('REVIEW SHEET: nothing waits for his OK');
 // a card of a reel that went out, opened (24 Dec 2026): both links and Done are only looked at, never pressed
 const outc = await page.$('.inb .nc[data-key^="out:"]'); if (outc) { await outc.click(); await page.waitForTimeout(900); console.log('SHOT out-open ' + (await page.screenshot({ type: 'jpeg', quality: 75 })).toString('base64')); console.log('OUT CARD:', (await txt('#sheet.on')).join(' ').slice(0, 400)); await page.click('#sh-x').catch(() => {}); await page.waitForTimeout(600); } else console.log('OUT CARD: none');
 // a row marked Done keeps him on the page at the same place (client 28 Dec 2026). The write is caught here in this browser: nothing of it reaches the app
@@ -51,7 +51,8 @@ const openName = process.env.OPEN_REEL || '';
 if (openName) {
   let hit = null;
   for (const r of await page.$$('.lane[data-day]')) if ((await r.innerHTML()).includes(openName + '-cover')) { hit = r; break; }
-  if (!hit) console.log('OPEN REEL ' + openName + ': no row in the next 7 days');
+  if (!hit) { await page.click('.tab[data-s=calendar]'); for (let k = 0; k < 3 && !hit; k++) { await page.waitForTimeout(700); hit = await page.$(`.cal-reel[data-reel="${openName}"]`); if (!hit) await page.click('.weeknav [aria-label="Next week"]'); } }   // after tomorrow a reel is in the calendar
+  if (!hit) console.log('OPEN REEL ' + openName + ': not in the next three weeks');
   else {
     console.log('OPEN REEL ' + openName + ' (' + await hit.getAttribute('data-day') + ', ' + await hit.getAttribute('data-lane') + '):', (await hit.textContent()).trim());
     await hit.click(); await page.waitForTimeout(4000);

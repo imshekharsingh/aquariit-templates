@@ -115,6 +115,7 @@ reel's approval row in the app. Every token must open its own channel's account 
 ## The queue: re.toggle (client, 27 Dec 2026 20:44 IST)
 A channel with `queue_gap_min` in design/auto-post.json has no clock times. The next approved piece goes up that many minutes (120) after the channel's last upload, day or night. Nothing approved = nothing goes up, and it carries on with his next yes.
 - src/worker.js `queueOf` works out each approved piece's time and gives it to `listApprovals`, `reviewOf` and GET /api/review, so the timer, the last question before publishing, the 24-hour window and the app agree. The stored approvals are never changed.
+- **A stand-in (28 Dec):** to offer a better reel for a slot whose reel he already approved, put `"standsInFor": "<the new reel>"` on the approved one and give the new one the same `postOn`. The new one goes once he approves it for that day; not approved, sent back, held or changed = the approved one goes as approved. Never both (standIns in src/upload-core.js, also asked right before publishing). Skipped = no alert. Afterwards take the field off and give the reel that stayed behind a new day.
 - Order: first approved, first out. captions.json `onlyOn` = that day only, and first on it; `queueFrom` ("YYYY-MM-DD HH:MM") = not before.
 - The two hours count from the last real upload: a post, one he posted by hand, one running now, or the last try of a piece that failed twice (it may have reached Instagram).
 - Back to approved times: remove `queue_gap_min`. Test: scripts/qa/queue-test.mjs.

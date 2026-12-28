@@ -1,7 +1,7 @@
 {
  "name": "showreel-126-glasswords",
  "seek": "scripts/explainer/126-glasswords.html",
- "style": "Main web reel Sun 10 Jan, the November look (design/nov-look.md, house web-nov-classic). A glass concert ticket on an evening photo: its white words vanish each time a bright balloon drifts behind them; one line slides over the same card, leaves darker glass, and the words stay.",
+ "style": "Main web reel Mon 4 Jan, the November look (design/nov-look.md, house web-nov-classic). A glass concert ticket on an evening photo: its white words vanish each time a bright balloon drifts behind them; one line slides over the same card, leaves darker glass, and the words stay.",
  "dur": 22.7,
  "fps": 60,
  "grain": 4,
@@ -47,7 +47,7 @@
   }
  ],
  "series": {
-  "n": 99
+  "n": 93
  },
  "qa": {
   "subject": [

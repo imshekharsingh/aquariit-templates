@@ -8,7 +8,7 @@ import { say, comments, gh, REPO, istNow } from './app-inbox.mjs';
 const clean = (s, n = 260) => String(s || '').replace(/^\S+Z\s+/, '').replace(/::error::|##\[error\]/g, '').replace(/@/g, '').replace(/[`<>\[\]]/g, '').replace(/\s+/g, ' ').trim().slice(0, n);
 export const TEST_REEL = 'showreel-alert-test';   // a forced failure for trying the whole road: ig-publish.yml reel=showreel-alert-test channel=tech auto=1 dry=1
 // he stopped it himself: no fault, no alert (the words come from autoReady and reviewValid in src/worker.js)
-const HIS = /sent back for rework|not reviewed in the app yet|not approved in the app|held in the app|switched off for this channel in the app|moved it to a later time|his time keeps moving/;
+const HIS = /sent back for rework|not reviewed in the app yet|not approved in the app|held in the app|switched off for this channel in the app|moved it to a later time|his time keeps moving|the new reel has its slot/;
 const HIS_GATE = /✗ Not posted by the studio: (he marked it not fit|he has not approved it yet)\s*$/;   // the job's first look (auto-post-gate.mjs), and nothing else was wrong
 // r: { name, title, result }, log: the run's log text, jobs: [{ name, conclusion }] -> { key, text } or null (nothing to tell)
 export function readRun(r, log = '', jobs = []) {
