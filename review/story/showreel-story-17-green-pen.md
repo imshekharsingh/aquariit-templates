@@ -1,7 +1,8 @@
 # Review: showreel-story-17-green-pen (story, postOn 2027-01-02 postAt 13:00 IST)
 
 IDEA: every morning he leaves half a crossword on his train seat; every next morning it is finished, in green. He draws a puzzle of his own, "Where do you sit?", eight squares. The answer is OPPOSITE, and the green pen crosses the aisle to the ear it lives behind. "Good morning."
-STEP: the first story in the deeper look the client asked for on 27 Dec (real light, cloth, metal, depth). The coordinator passed the still beside the old flat drawing on 27 Dec.
+STEP: finished film stored and looked at second by second; the coordinator passed it (27 Dec, 21:36 IST). It waits for the client's approval for Sat 2 Jan 13:00; "Eaten?" moved to Tue 12 Jan. -15.1 LUFS, peak -2.2 dB.
+BEFORE: the first story in the deeper look the client asked for on 27 Dec (real light, cloth, metal, depth). The coordinator passed the still beside the old flat drawing on 27 Dec.
 Blender film (scripts/blender/story_pen.py, 720 frames); it is rendered by blender.yml and put together by blender-finish.yml.
 
 NOBODY HAS LISTENED TO THIS REEL. Its sound was placed and checked on meters only: please play it with sound on before approving.

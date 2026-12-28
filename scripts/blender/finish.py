@@ -1,14 +1,15 @@
 """Put captions and sound on a silent Blender master.
     python3 finish.py <silent.mp4> <captions.json> <sound file> <out.mp4>
 captions.json: [{"from": s, "to": s, "lines": ["Earbuds can hush", "a {b:plane's roar.}"]}]; {b:..} is blue, {o:..} orange, the rest white.
-A cue may also have "y" (top of the words), "size", "ink" and "shade"; cues may overlap, so a title can stand above the words. A web reel also has {"from": s, "to": s, "pill": "ONE-LINE FIX"} cues: the small series tag at the top (design/follow-fix.md), {o:..} orange. "y" and "size" on a pill make it a title with the reel's question.
+A cue may also have "y" (top of the words), "size", "ink" and "shade"; cues may overlap, so a title can stand above the words. "serif": true sets the story films' own type (Cormorant Garamond, cream) and fades the line softly in and out. A web reel also has {"from": s, "to": s, "pill": "ONE-LINE FIX"} cues: the small series tag at the top (design/follow-fix.md), {o:..} orange. "y" and "size" on a pill make it a title with the reel's question.
 {"cut": [s, s]} leaves that stretch of the silent master out; every other time in the file, and the sound, is in the finished film.
 Needs ffmpeg, Pillow and the Inter Display font (Ubuntu package fonts-inter)."""
-import json, re, subprocess, sys
+import json, os, re, subprocess, sys
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 from c3_titles import Titles
 
 FONT = '/usr/share/fonts/opentype/inter/InterDisplay-ExtraBold.otf'
+SERIF = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'story_button', 'CormorantGaramond_wght.ttf')
 COLOURS = {'b': '#8fb4ff', 'o': '#ffa06a'}
 INK = {'': '#10262b', 'b': '#0b6b5c', 'o': '#c8330a', 'u': '#0a49c2'}      # for bright scenes: "ink": true on a cue
 SIZE, TOP, LEADING = 80, 1385, 94      # px at 1080 x 1920: inside Instagram's safe area, above its buttons and caption
@@ -18,14 +19,16 @@ def probe(path, stream, field):
     return subprocess.check_output(['ffprobe', '-v', 'error', '-select_streams', stream, '-show_entries', field, '-of', 'csv=p=0', path], text=True).strip()
 
 
-def caption(lines, w, h, ink=False, top=TOP, shade=False, size=SIZE):
+def caption(lines, w, h, ink=False, top=TOP, shade=False, size=SIZE, serif=False):
     k = h / 1920
-    font = ImageFont.truetype(FONT, round(size * k))
+    font = ImageFont.truetype(SERIF if serif else FONT, round(size * k))
+    if serif:
+        font.set_variation_by_axes([700])
     text = Image.new('RGBA', (w, h), (0, 0, 0, 0))
     d = ImageDraw.Draw(text)
     y = top * k + (0 if len(lines) > 1 else LEADING / 2 * k)
     for line in lines:
-        runs = [(m[2] or m[3], (INK if ink else COLOURS).get(m[1] or '', '#ffffff')) for m in re.finditer(r'\{(\w):([^}]*)\}|([^{}]+)', line)]
+        runs = [(m[2] or m[3], (INK if ink else COLOURS).get(m[1] or '', '#f7f0e4' if serif else '#ffffff')) for m in re.finditer(r'\{(\w):([^}]*)\}|([^{}]+)', line)]
         x = (w - sum(d.textlength(t, font=font) for t, _ in runs)) / 2
         for t, colour in runs:
             d.text((x, y), t, font=font, fill=colour)
@@ -72,7 +75,7 @@ def main(video, captions, sound, out):
     titles = Titles(rows, w, h) if isinstance(rows, dict) and rows.get('series') == 'c3' else None      # the Turns Out series has its own type (c3_titles.py)
     if titles:
         rows = []
-    tracks = [[(c['from'], c['to'], pill(c['pill'], w, h, c.get('y', 160), c.get('size')) if 'pill' in c else caption(c['lines'], w, h, c.get('ink'), c.get('y', TOP), c.get('shade'), c.get('size', SIZE))) for c in rows if ('pill' in c) == p] for p in (False, True)]
+    tracks = [[(c['from'], c['to'], pill(c['pill'], w, h, c.get('y', 160), c.get('size')) if 'pill' in c else caption(c['lines'], w, h, c.get('ink'), c.get('y', TOP), c.get('shade'), c.get('size', SIZE), c.get('serif', False)), c.get('serif', False)) for c in rows if ('pill' in c) == p] for p in (False, True)]
     src = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', video, '-vf', 'scale=in_color_matrix=bt709', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
     dst = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{w}x{h}', '-r', f'{num}/{den}', '-i', '-', '-i', sound,
                             '-vf', 'scale=out_color_matrix=bt709', '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p',
@@ -90,6 +93,8 @@ def main(video, captions, sound, out):
             frame = Image.frombytes('RGB', (w, h), raw)
             for cue in cues:
                 show = min(1, .35 + (t - cue[0]) / .10) if cue[0] else 1      # a quick fade in, already readable on its first frame
+                if cue[3]:
+                    show = min(1, (t - cue[0]) / .4, (cue[1] - t) / .4)
                 frame.paste(cue[2], (0, 0), cue[2].getchannel('A').point(lambda v: int(v * show)))
             raw = frame.tobytes()
         dst.stdin.write(raw)
