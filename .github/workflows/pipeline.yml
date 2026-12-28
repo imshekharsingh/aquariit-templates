@@ -200,6 +200,12 @@ jobs:
         run: |
           echo "::error::Not released: the database (${{ steps.d1.outcome }}) or the video store (${{ steps.r2.outcome }}) could not be connected. The version before this one stays live. Run this job again."
           exit 1
+      # one version number for the app and the small upload timer, made from what the small one is built of: it changes only when that changes
+      - name: Version of the small upload timer
+        id: small
+        run: |
+          node scripts/upload-list.mjs upload-list
+          echo "release=$( (cd upload-list && find . -type f | LC_ALL=C sort | xargs -d '\n' sha256sum; cd ..; sha256sum src/uploads.js src/upload-core.js src/post-once.js design/auto-post.json design/trial-plan.json wrangler.uploads.jsonc) | sha256sum | cut -c1-16)" >> "$GITHUB_OUTPUT"
       - uses: cloudflare/wrangler-action@v3
         env:
           BASIC_AUTH_USER: ${{ secrets.BASIC_AUTH_USER }}
@@ -218,7 +224,7 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           secrets: ${{ steps.sec.outputs.names }}
-          command: deploy
+          command: deploy --var RELEASE:${{ steps.small.outputs.release }}
       - name: Can the app still do an upload?
         id: core
         env:
@@ -236,6 +242,34 @@ jobs:
         run: |
           npx wrangler rollback --yes --message "core check failed after run ${{ github.run_id }}" >/dev/null 2>&1 || { echo "::error::The previous version could not be put back."; exit 1; }
           node scripts/release-gate.mjs core && echo "The previous version is live again. main still holds the faulty change: fix or revert it."
+      - name: Deploy the small upload timer (never blocks the app)
+        id: uptimer
+        if: steps.d1.outcome == 'success' && steps.r2.outcome == 'success'
+        continue-on-error: true
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          GH_DISPATCH_TOKEN: ${{ secrets.GH_DISPATCH_TOKEN }}
+          GH_WAKE_TOKEN: ${{ secrets.GH_WAKE_TOKEN }}
+          RELEASE: ${{ steps.small.outputs.release }}
+          BASIC_AUTH_USER: ${{ secrets.BASIC_AUTH_USER }}
+          BASIC_AUTH_PASS: ${{ secrets.BASIC_AUTH_PASS }}
+        run: |
+          # src/uploads.js, 26 Dec 2026. Same database, store and release as the app above. If this step fails, the releases differ and the app's own timer
+          # goes on starting uploads (mustStandIn in src/upload-core.js). It gets the GitHub key only once MODE is "live": a dry run starts nothing.
+          set -e
+          # already running exactly this version, with a working key: left alone, so a release that only changes the app never touches it (27 Dec 2026)
+          if node scripts/release-gate.mjs small "$RELEASE"; then exit 0; fi
+          node -e 'const fs=require("fs"),rd=(f)=>JSON.parse(fs.readFileSync(f,"utf8").replace(/^\s*\/\/.*$/gm,""));const a=rd("wrangler.jsonc"),c=rd("wrangler.uploads.jsonc");c.d1_databases=a.d1_databases;c.r2_buckets=a.r2_buckets;c.vars.RELEASE=process.env.RELEASE;fs.writeFileSync("wrangler.uploads.jsonc",JSON.stringify(c,null,2));fs.writeFileSync("uploads-mode.txt",c.vars.MODE)'
+          npx wrangler deploy -c wrangler.uploads.jsonc
+          if [ "$(cat uploads-mode.txt)" = "live" ]; then
+            if [ -n "$GH_WAKE_TOKEN" ]; then printf %s "$GH_WAKE_TOKEN" | npx wrangler secret put GH_WAKE_TOKEN -c wrangler.uploads.jsonc
+            else printf %s "$GH_DISPATCH_TOKEN" | npx wrangler secret put GH_DISPATCH_TOKEN -c wrangler.uploads.jsonc; fi
+          fi
+      - name: Upload timer status
+        if: always()
+        run: |
+          if [ "${{ steps.uptimer.outcome }}" = "success" ]; then echo "Small upload timer: deployed"; else echo "::warning::The small upload timer was not deployed: the app's own timer keeps starting uploads."; fi
       - name: Smoke test live site
         env:
           BASIC_AUTH_USER: ${{ secrets.BASIC_AUTH_USER }}
