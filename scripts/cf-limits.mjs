@@ -52,8 +52,9 @@ async function renderJobs(now) {
   } catch { return null; }
 }
 // how big the store is right now (scripts/store-cleanup.mjs guard, just before this): the free limit is a month's average, but we keep every day under it (client, 26 Dec 2026)
-export const storeCard = (gb) => (gb >= 9 ? [{ id: 'limit-store-now', level: gb >= LIMITS.storeGB ? 90 : 70, title: `Our video storage: ${gb.toFixed(1)} of 10 GB`,
-  text: gb >= LIMITS.storeGB ? 'Older test versions are cleared and new tests of posted reels wait. Approved and waiting reels are safe.' : 'At 10 GB the studio clears older test versions by itself.' }] : []);
+// A red card only when the clearing has already run and it is still full (28 Dec 2026: at 9.0 GB it alarmed him about something that shrinks by itself; the Growth tab shows the size)
+export const storeCard = (gb) => (gb >= LIMITS.storeGB ? [{ id: 'limit-store-now', level: 90, title: `Our video storage: ${gb.toFixed(1)} of 10 GB`,
+  text: 'Older test versions are cleared and new tests of posted reels wait. Approved and waiting reels are safe.' }] : []);
 const WRITE_OPS = /^(List|Put|Copy|Complete|Create|Upload|Lifecycle)/, FREE_OPS = /^(Delete|Abort)/;
 async function figures(now) {
   const API = 'https://api.cloudflare.com/client/v4', H = { Authorization: 'Bearer ' + process.env.CLOUDFLARE_API_TOKEN, 'Content-Type': 'application/json' }, day = (n) => new Date(now - n * 864e5).toISOString().slice(0, 10);
