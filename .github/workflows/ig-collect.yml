@@ -146,7 +146,8 @@ jobs:
         env:
           BASIC_AUTH_USER: ${{ secrets.BASIC_AUTH_USER }}
           BASIC_AUTH_PASS: ${{ secrets.BASIC_AUTH_PASS }}
-        run: h=$(TZ=Asia/Kolkata date +%H); if [ "$h" -ge 18 ] && [ "$h" -lt 22 ]; then node scripts/messages-check.mjs; else echo "MESSAGES: not this read"; fi
+        run: |
+          h=$(TZ=Asia/Kolkata date +%H); if [ "$h" -ge 18 ] && [ "$h" -lt 22 ]; then node scripts/messages-check.mjs; else echo "MESSAGES: not this read"; fi
       - name: Audit numbers (the daily run reads AUDIT_CHANNELS from this step's log; scripts/audit-numbers.mjs; read-only, so a dry run shows it too)
         if: success() && inputs.comments != true && inputs.state_only != true && env.MODE == 'full'
         continue-on-error: true

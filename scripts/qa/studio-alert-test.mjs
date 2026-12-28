@@ -1,6 +1,7 @@
 // Studio alert test (27 Dec 2026): what wakes the uploads thread, and what does not. Part 1: the rules. Part 2: the real script against a stand-in GitHub.
 // Part 3: the app's look for missed reels, the real Worker code on an in-memory database. Nothing is posted. Run: node scripts/qa/studio-alert-test.mjs
 import http from 'node:http';
+import { readFileSync } from 'node:fs';
 import { spawn } from 'node:child_process';
 import { readRun, readNote, isRepeat, TEST_REEL } from '../studio-alert.mjs';
 import { lateRows, lateNotes } from '../../src/upload-late.js';
@@ -28,6 +29,7 @@ ok('a branch that fails its checks: quiet', run(P, '', [{ name: 'checks', conclu
 ok('a release that fails: told, with the step', /Smoke test live site/.test(run(P, '', [{ name: 'deploy', conclusion: 'failure', steps: [{ name: 'x', conclusion: 'success' }, { name: 'Smoke test live site', conclusion: 'failure' }] }]).text));
 ok('no @ reaches GitHub (it would notify a stranger)', !run({}, F('✗ not on @webin20sec')).text.includes('@'));
 ok('notes: only our two shapes', readNote('LATE showreel-a 14:00') && readNote('LAPSED trial:2026-12-28-r 12:00') && !readNote('LATE x 14:00') && !readNote('hello'));
+{ const y = readFileSync(new URL('../../.github/workflows/studio-alert.yml', import.meta.url), 'utf8'); ok('the workflow asks for the workflow\'s name, not the run\'s title', !/github\.event\.workflow_run\.name/.test(y) && /github\.event\.workflow\.name == 'Instagram publish'/.test(y) && /RUN_NAME: \$\{\{ github\.event\.workflow\.name \}\}/.test(y)); }
 const NOW = Date.now(), c = (k, m) => ({ body: `x <!-- alert: ${k} -->`, created_at: new Date(NOW - m * 60e3).toISOString() });
 ok('the same alert again within two hours: a repeat, later or another one: not', isRepeat([c('a', 60)], 'a', NOW) && !isRepeat([c('a', 130)], 'a', NOW) && !isRepeat([c('b', 1)], 'a', NOW));
 
