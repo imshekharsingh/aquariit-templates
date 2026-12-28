@@ -1,0 +1,14 @@
+{
+  "workflow": "showreel.yml",
+  "posts": "2027-01-09T14:00",
+  "since": "2026-12-28T16:00",
+  "order": 43,
+  "machines": 3,
+  "minutes": 20,
+  "inputs": {
+    "config": "scripts/explainer/122-barhide.json",
+    "seconds": "24.9",
+    "parts": "3",
+    "finish": "no"
+  }
+}
