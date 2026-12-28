@@ -1,9 +1,9 @@
 [
  {
   "from": 0.0,
-  "to": 5.2,
+  "to": 5.37,
   "pill": "Is your air purifier {o:big enough?}",
-  "y": 112,
+  "y": 106,
   "size": 46
  },
  {
@@ -13,7 +13,7 @@
    "Your air purifier",
    "is {o:on.}"
   ],
-  "y": 196
+  "y": 232
  },
  {
   "from": 1.54,
@@ -22,7 +22,7 @@
    "So why is the air",
    "{o:still dusty?}"
   ],
-  "y": 196
+  "y": 232
  },
  {
   "from": 3.75,
@@ -31,7 +31,7 @@
    "It may be {o:too small}",
    "for the room."
   ],
-  "y": 196
+  "y": 232
  },
  {
   "from": 5.37,
