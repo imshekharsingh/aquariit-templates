@@ -11,6 +11,11 @@ Format (at most 6 lines):
 ## 28 Dec 2026 ~23:20 IST · claude/project-thread-oy02ej · 130 approved for Tue 5 January; 120 moves to Fri 8 January
 - The client approved 130-biketen at 22:48 IST and called the look "good to start with". 120-samewait gets Nº 97 in film and cover and renders again, hidden until stored.
 
+## 29 Dec 2026 ~00:15 IST · claude/project-thread-hubgp9 · Two web films on real objects: 134-glasssheet and 135-popcornpick
+- 134-glasssheet is 126-glasswords on a real sheet of glass (Mon 4 Jan, Nº 93); 135-popcornpick is 119-picknudge on a cinema snack counter (Wed 6 Jan, Nº 95). Same words, voice and length. Hidden until each film is stored and looked at; 126 and 119 stay in the app as the fallback until the client approves the new one.
+- The glass film renders first; the popcorn film waits in the queue ("ready": false) until that one is done.
+- Lessons: `backdrop-filter` shows no blur at double size, so blur a copy of the picture instead. A plain white balloon fails the near-white check; a pale lemon one passes and still hides the words (1.06:1).
+
 ## 28 Dec 2026 ~23:50 IST · claude/project-thread-hubgp9 · Twelve real objects for web reels
 - scripts/blender/objectset.py makes popcorn counter, glass sheet, typewriter, ticket machine, till, lift panel, card reader, parking meter, kitchen display, laptop, e-reader and phone: one lit picture each, a flat area for a live page part, light layers. How to use them and which topic each one fits: scripts/blender/OBJECTS.md. Finished pictures: project files, web-objects/.
 - Next: 126 (glass card, Mon 4 Jan) and 119 (cards jump, Wed 6 Jan) again with the glass sheet and the popcorn counter, once their stills are passed. The flat films stay until the client approves the new ones.

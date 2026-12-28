@@ -1,0 +1,14 @@
+{
+  "workflow": "showreel.yml",
+  "posts": "2027-01-04T14:00",
+  "since": "2026-12-29T00:05",
+  "order": 30,
+  "machines": 3,
+  "minutes": 20,
+  "inputs": {
+    "config": "scripts/explainer/134-glasssheet.json",
+    "seconds": "22.7",
+    "parts": "3",
+    "finish": "no"
+  }
+}
