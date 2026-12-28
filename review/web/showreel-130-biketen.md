@@ -35,9 +35,9 @@ SCRIPT: Why does your number still jump; at 10? Tabular nums made every digit th
 8. Sound: PASS: real recorded sounds, no music
 9. Payoff: PASS: room for the longest
 10. Facts: PASS: MDN min-width and ch; the fault and the fix measured in Chromium 25 Dec: tabular digits, the unit moves 31 px at 48 px type from 9.9 to 10.1; with min-width 4ch and text-align right it moves 0
-11. Post data: PASS: captions.json showreel-130-biketen, channel web, postOn 2027-01-05 14:00, hidden true until the finish render; series Nº 94
+11. Post data: PASS: captions.json showreel-130-biketen, channel web, postOn 2027-01-05 14:00, shown once stored; series Nº 94
 12. Review file: PASS: this file
-13. After the render: pending: not rendered yet
+13. After the render: PASS: rendered (run 52319713816, about 7 minutes), sound gate -14.0 LUFS, 56 words of 56 heard; every frame compared with a clean capture; promoted to v/showreel-130-biketen.mp4 at 20:44 IST
 14. Cuts: PASS: AUTO FLOW: cuts 0
 15. Dead runs: PASS: AUTO FLOW: dead runs none
 16. Continuity: PASS: the same bike computer from 0 to the end

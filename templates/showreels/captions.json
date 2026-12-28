@@ -12678,7 +12678,8 @@
    "by": "coordinator 28 Dec 19:57 IST (frames)",
    "at": "2026-12-28T14:27:02Z"
   },
-  "askNote": "New film for this day: the whole title is bright from the first frame. Please play it with sound: nobody has listened to it yet."
+  "askNote": "New film for this day: the whole title is bright from the first frame. Please play it with sound: nobody has listened to it yet.",
+  "standsInFor": "showreel-130-biketen"
  },
  "showreel-toggle-13-lion": {
   "channel": "toggle",
@@ -12918,7 +12919,7 @@
   "channel": "web",
   "postOn": "2027-01-05",
   "postAt": "14:00",
-  "hidden": true,
+  "hidden": false,
   "caption": "Your number still jumps at 10? 🚲 tabular-nums isn't enough: it gives every digit the same width, but 10.1 has one digit more than 9.9. So whatever stands beside it moves.\n\nKeep room for the longest number, and line it up on the right:\n\n.speed {\n  display: inline-block;\n  font-variant-numeric: tabular-nums;\n  min-width: 4ch;\n  text-align: right;\n}\n\nKeep the inline-block: min-width does nothing on a plain span.\n\n1ch is as wide as a zero, so count the characters: 10.1 is four. Expecting 100.0? Use 5ch.\n\nWorks on speeds, prices and scores.\n\nSource: MDN, min-width and the ch unit.\n\nYou asked for this one under our number wiggle reel. Thank you!\n\nSend this to whoever built your app.\n\nFollow for a one-line fix every day.\nWhat should we fix next? Tell us what bugs you on your phone 👇",
   "aiLabel": false,
   "about": "Sequel to the number wiggle: tabular-nums gives digits one width, but 9.9 to 10.1 adds a digit and pushes the unit; min-width in ch plus text-align right keeps it still. Main web reel for Tue 5 Jan.",
@@ -12954,7 +12955,13 @@
   "cover": {
    "image": "scripts/cover/art/showreel-130-biketen.jpg"
   },
-  "askNote": "New look: a real bike computer instead of a flat card. Please play it with sound: nobody has listened to it yet."
+  "askNote": "New look: a real bike computer instead of a flat card. For Tue 5 Jan it replaces the loading bars reel, which steps back once you approve this one. Please play it with sound: nobody has listened to it yet.",
+  "looked": {
+   "ok": true,
+   "line": "Looked at in frames: this is web's first film in the richer look. The bike computer turns red when the number jumps and stays calm once it's fixed. Nobody has listened to it yet, so please play it with sound.",
+   "by": "coordinator 28 Dec 20:44 IST (frames)",
+   "at": "2026-12-28T15:14:20Z"
+  }
  },
  "showreel-124-popvanish": {
   "channel": "web",
