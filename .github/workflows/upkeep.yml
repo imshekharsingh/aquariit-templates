@@ -36,7 +36,7 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-        with: { ref: main }
+        with: { ref: claude/look-503-29dec }
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - name: Keep the video store under the free 10 GB
