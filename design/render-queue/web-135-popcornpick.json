@@ -1,0 +1,15 @@
+{
+  "ready": false,
+  "workflow": "showreel.yml",
+  "posts": "2027-01-06T14:00",
+  "since": "2026-12-29T00:05",
+  "order": 34,
+  "machines": 3,
+  "minutes": 20,
+  "inputs": {
+    "config": "scripts/explainer/135-popcornpick.json",
+    "seconds": "24.9",
+    "parts": "3",
+    "finish": "no"
+  }
+}

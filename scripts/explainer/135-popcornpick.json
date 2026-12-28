@@ -1,0 +1,162 @@
+{
+ "name": "showreel-135-popcornpick",
+ "seek": "scripts/explainer/135-popcornpick.html",
+ "style": "Main web reel Wed 6 Jan, one real 3D object: a cinema snack counter. The picked popcorn size gets a border, shoves the sizes below it and the bulbs turn red; with an outline nothing moves and they stay warm.",
+ "dur": 24.9,
+ "fps": 60,
+ "grain": 4,
+ "vignette": true,
+ "cover": 1.7,
+ "voice": {
+  "text": "Why do your cards jump; when you pick one? Picking adds a border, and a border takes up space. So the card gets taller, and pushes the ones below. Here's the fix: use an outline instead. It's drawn around the card, and takes no space at all. Now pick any one, and the rest stay put. Works on sizes, plans and photos.",
+  "voice": "af_heart",
+  "speed": 0.85,
+  "gap": [
+   0.4,
+   0.55,
+   0.55,
+   0.5,
+   0.55,
+   0.6
+  ]
+ },
+ "caption": "Layout shifts when you select a card? 🍿 The picked card gets a border, and a border is part of the box. So the card grows, and everything below it moves.\n\nBorder vs outline: use an outline here.\n\n.card.picked {\n  outline: 3px solid gold;\n}\n\nAn outline never takes up space, so nothing has to move. It follows your rounded corners too.\n\nKeep a different outline for keyboard focus, so people can still tell the two apart.\n\nWorks on sizes, plans and photos.\n\nSource: MDN, outline.\n\nSend this to whoever built your shop.\n\nFollow for a one-line fix every day.\nWhich should we fix first: the Send button you tap twice, or FAQ answers that pile up? 👇",
+ "keywords": [
+  "css outline vs border",
+  "border causes layout shift",
+  "selected card css",
+  "card jumps on select",
+  "css layout shift",
+  "web design",
+  "css"
+ ],
+ "hashtags": [
+  "#css",
+  "#webdev",
+  "#frontend",
+  "#uidesign",
+  "#csstips"
+ ],
+ "sources": [
+  {
+   "url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/outline",
+   "note": "MDN outline"
+  }
+ ],
+ "series": {
+  "n": 95,
+  "hot": "#ffb547"
+ },
+ "qa": {
+  "subject": [
+   30,
+   250,
+   512,
+   612
+  ],
+  "palette": {
+   "look": "none",
+   "ground": [
+    "#8e1c1c",
+    "#2a0c0e"
+   ],
+   "lead": "#ffb547",
+   "support": [
+    "#20242f",
+    "#161922",
+    "#e6d3ae"
+   ],
+   "text": "#f6f2ea",
+   "hot": "#ff6656"
+  },
+  "focus": {
+   "demo": [
+    30,
+    250,
+    512,
+    612
+   ],
+   "subject": [
+    30,
+    250,
+    512,
+    612
+   ],
+   "from": 2.6,
+   "to": 8.6
+  },
+  "edges_ok": [
+   {
+    "from": 0,
+    "to": 25,
+    "sides": [
+     "left",
+     "right"
+    ],
+    "why": "one real place: curtain, counter and popcorn run out of the picture; no words near the edge"
+   }
+  ]
+ },
+ "max_len": 25,
+ "sound": "real",
+ "capture": {
+  "noGpu": true
+ },
+ "calm": {
+  "dur": 23.1362,
+  "beats": [
+   [
+    0,
+    10.155999999999999,
+    "the picked card shoves the rest"
+   ],
+   [
+    10.155999999999999,
+    16.051399999999997,
+    "the fix: outline, not border"
+   ],
+   [
+    16.051399999999997,
+    23.1362,
+    "any pick, nothing moves"
+   ]
+  ],
+  "steps": [
+   [
+    0,
+    6.227600000000001
+   ],
+   [
+    6.227600000000001,
+    10.056
+   ],
+   [
+    10.056,
+    23.1362,
+    "loop"
+   ]
+  ],
+  "moves": [
+   [
+    2.5482,
+    3.0482,
+    "the caption takes the title's place"
+   ],
+   [
+    7.293,
+    7.893,
+    "the card grows"
+   ],
+   [
+    11.432999999999998,
+    12.032999999999998,
+    "the border becomes an outline"
+   ],
+   [
+    16.3788,
+    17.8788,
+    "picks go round"
+   ]
+  ]
+ }
+}
