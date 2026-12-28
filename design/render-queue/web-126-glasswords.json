@@ -1,8 +1,8 @@
 {
   "workflow": "showreel.yml",
-  "posts": "2027-01-10T14:00",
-  "since": "2026-12-28T16:00",
-  "order": 44,
+  "posts": "2027-01-04T14:00",
+  "since": "2026-12-28T17:00",
+  "order": 36,
   "machines": 3,
   "minutes": 20,
   "inputs": {

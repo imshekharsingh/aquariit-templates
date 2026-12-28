@@ -36,7 +36,7 @@ for (const n of tm) { const g = await call('/api/review/' + n); console.log(`TOM
 waiting.forEach((k) => ok(!listed.includes(k), `${k} (${after.j.reviews[k].state}) is not in the uploader list`));
 // the sheet: open the first reel waiting for his OK, open Not fit and cancel it, never press Approve or Send back
 await page.click('#bell'); await page.waitForTimeout(900); const rv = await page.$('.inb .nc[data-key^="showreel-"], .inb .nc[data-key^="trial:"], .fy-r[data-kind=later]');
-if (rv) { await rv.click(); await page.waitForTimeout(600); const go = await page.$('#sheet .later-r'); if (go) { ok(!(await page.$('#sheet [data-act=approve]')), 'the list holds no Approve, only the way to the reel'); await go.click(); } await page.waitForTimeout(2500);
+if (rv) { await rv.click(); await page.waitForTimeout(900); const go = await page.$('.cal-reel[data-st=review]'); if (go) await go.click(); await page.waitForTimeout(2500);
   ok(!!(await page.$('#sheet [data-act=notfit]')) && !!(await page.$('#sheet [data-act=approve]')) && !!(await page.$('#sheet input[type=time], #sheet [data-queue]')), 'review sheet: time, Not fit and Approve together');
   await page.click('#sheet [data-act=notfit]'); await page.waitForTimeout(500);
   ok(!(await page.$eval('#sheet .rv-back', (x) => x.hidden)) && /Send back/.test(await page.textContent('#sheet [data-act=notfit]')), 'Not fit opens keep/move day + note, then Send back');

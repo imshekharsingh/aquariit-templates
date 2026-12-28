@@ -1,4 +1,4 @@
-# showreel-113-typecut (main web reel Nº 95, post Wed 6 Jan 14:00 IST)
+# showreel-113-typecut (main web reel Nº 91, post Sat 2 Jan 14:00 IST)
 
 ## REEL CARD (studio-handover)
 IDEA: the CSS typing effect slices letters, because its box widens at a smooth speed. Fix: steps(5), one step per character.
@@ -35,7 +35,7 @@ SCRIPT: Why does your typing effect cut letters in half? / The box opens at one 
 8. Sound: PASS: real recorded sounds, no music
 9. Payoff: PASS: every letter lands whole
 10. Facts: PASS: MDN steps() and ch
-11. Post data: PASS: captions.json showreel-113-typecut, channel web, postOn 2027-01-06 14:00, hidden true until the finish render; series Nº 95
+11. Post data: PASS: captions.json showreel-113-typecut, channel web, postOn 2027-01-02 14:00, hidden true until the finish render; series Nº 91
 12. Review file: PASS: this file
 13. After the render: pending: the 28 Dec film is not rendered yet
 14. Cuts: PASS: AUTO FLOW: cuts 0
@@ -55,13 +55,13 @@ WAIVED: TEXT-SIZE RENDER-SIZE-SPREAD SPREAD DEMO LOOK (owner chat 23 Dec, client
 - LAB hits over bed: median hit -14.6 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +9.6 dB, mostly the voice)
 - LAB effects against voice: not measured (speech covers the track so the lab cannot separate effects; read SOUND DETAIL in the Output QA log)
 - LAB bed under voice: -36 dB (estimate) - more than 14 dB under the rule (8-14 dB under); references about -12 dB
-- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 330 deg, saturation 10 %))
+- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 20 deg, saturation 17 %))
 - OWNERCHECK N7 PASS: median move 0.33 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
 - OWNERCHECK N14 PASS: median hit offset -22 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
 - OWNERCHECK N5 PASS: 24 % of actions have a hit, 0.29 high ticks a second (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
 
-LOCAL DRAFT: PASS ccc6b80f voice 71c443dea5af (showreel-113-typecut; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-28T10:17Z, 153 s)
+LOCAL DRAFT: PASS 5da3d804 voice 71c443dea5af (showreel-113-typecut; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-28T11:01Z, 124 s)
 UI CLEAN: FAIL 
-SCRIPT CLEAR: PASS (showreel-113-typecut; 2026-12-28T10:15Z)
-HERO IDLE: PASS (showreel-113-typecut; 2026-12-28T10:15Z)
-HERO ACTS: PASS (showreel-113-typecut; 2026-12-28T10:15Z)
+SCRIPT CLEAR: PASS (showreel-113-typecut; 2026-12-28T11:00Z)
+HERO IDLE: PASS (showreel-113-typecut; 2026-12-28T11:00Z)
+HERO ACTS: PASS (showreel-113-typecut; 2026-12-28T11:00Z)

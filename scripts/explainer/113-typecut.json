@@ -1,7 +1,7 @@
 {
  "name": "showreel-113-typecut",
  "seek": "scripts/explainer/113-typecut.html",
- "style": "Main web reel Wed 6 Jan, the November look (design/nov-look.md, house web-nov-classic). One big word on a sheet: the CSS typing effect's edge slices through its letters again and again; steps(5), and every letter lands whole.",
+ "style": "Main web reel Sat 2 Jan, the November look (design/nov-look.md, house web-nov-classic). One big word on a sheet: the CSS typing effect's edge slices through its letters again and again; steps(5), and every letter lands whole.",
  "dur": 24.9,
  "fps": 60,
  "grain": 4,
@@ -47,7 +47,7 @@
   }
  ],
  "series": {
-  "n": 95
+  "n": 91
  },
  "qa": {
   "subject": [

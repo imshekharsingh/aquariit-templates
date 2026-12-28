@@ -71,7 +71,7 @@ export function autoEntries(approvals, caps) {
     const trial = /^trial:/.test(String(a.key || '')), reel = a.reel || (trial ? null : a.key);
     if (!reel || !POST_REEL.test(reel)) continue;
     const m = caps[reel] || null;
-    out.push({ key: a.key || reel, reel, ch: trial ? 'web' : (m && m.channel) || chOfReel(reel, m || {}), postOn: a.day, postAt: a.time, at: a.at || null, trial, tday: trial ? String(a.key).slice(6) : null });
+    out.push({ key: a.key || reel, reel, ch: trial ? 'web' : (m && m.channel) || chOfReel(reel, m || {}), postOn: a.day, postAt: a.time, at: a.at || null, trial, tday: trial ? String(a.key).slice(6) : null, stand: a.stand || null });
   }
   return out;
 }
@@ -151,6 +151,7 @@ export function autoPostPlan(now, cfg, caps, state) {
     const again = e.trial ? againFor(cfg.again, e.key, e.reel, row) : null; if (again) row = null;   // he deleted that post and asked for it again (once)
     const say = (act, why) => out.push({ reel: e.reel, key: e.key, ch: e.ch, due: w.due, act, why, trial: e.trial, tday: e.tday });
     if ((!e.trial && state.uploaded.has(e.reel)) || (row && row.state === 'posted')) { say('skip', 'already posted'); continue; }
+    if (e.stand) { say(e.stand.act, e.stand.why); continue; }   // the other one of the pair has the slot (standIns)
     if (!c) { say('skip', 'this channel has no studio upload'); continue; }
     if (!c.on) { say('skip', 'studio upload is off for this channel (he posts it by hand)'); continue; }
     if (e.trial && !cfg.trials) { say('skip', 'the studio does not upload trials yet (he posts them by hand)'); continue; }
@@ -180,13 +181,31 @@ export async function marksOf(db, ids) { const all = [...new Set(ids)], out = []
     const r = await db.prepare(`SELECT id, at FROM reel_uploaded WHERE id IN (${l.map((_, k) => '?' + (k + 1)).join(',')})`).bind(...l).all();
     if (!r || !Array.isArray(r.results)) throw new Error('no posted marks'); out.push(...r.results); }
   return out; }
+// THE STAND-IN (28 Dec 2026): a slot whose reel is already approved can be offered to a better one. captions.json `standsInFor: "<the new reel>"` on the approved one: the
+// new one goes once he approves it for that day; if it is not approved, sent back, held or changed, the approved one goes as he approved it. Never both: the stand-in
+// gives way whenever the other is approved, on its way or up, also in the last question before publishing; the other never follows a stand-in that is up that day.
+// stoodInBy is the same tie seen from the other side (scripts/upload-list.mjs writes it for the small timer, which has one file per reel).
+export const pairOf = (caps, reel) => { const m = caps[reel] || {}; return m.standsInFor ? { other: m.standsInFor, second: true } : m.stoodInBy ? { other: m.stoodInBy } : ((k) => (k ? { other: k } : null))(Object.keys(caps).find((n) => caps[n] && caps[n].standsInFor === reel)); };
+async function standIns(env, l, caps, now, dbOf) {
+  const list = l.filter((x) => x.valid && x.reel === x.key).map((x) => ({ x, p: pairOf(caps, x.key) })).filter((q) => q.p); if (!list.length) return;
+  const db = await dbOf(); if (!db) throw new Error('no db');
+  const others = list.map((q) => q.p.other), rows = await reviewRows(db, others), marks = Object.fromEntries((await marksOf(db, others)).map((r) => [r.id, r.at]));
+  for (const { x, p } of list) {
+    const o = p.other, up = await db.prepare('SELECT state, at FROM ig_publish WHERE reel = ?1').bind(o).first(), posted = marks[o] || (up && up.state === 'posted' && up.at), live = !!up && up.state !== 'posted' && up.state !== 'failed' && now - Date.parse(up.at) < POST_STALE_MS;
+    if (!p.second) { x.stand = posted && istAt(Date.parse(posted)).day === x.day ? { act: 'warn', why: 'the reel it was to replace already went up that day: give it a new day', up: true } : live ? { act: 'wait', why: 'the reel it replaces is just stepping back' } : null; continue; }
+    if (posted || live) { x.stand = { act: 'skip', why: STOOD }; continue; }
+    const r = rows[o], tg = r && r.day === x.day ? reviewTarget(o, caps) : null; if (!tg || tg.m.hidden) continue;
+    if (reviewValid(r, await reviewSig(env, tg.reel, tg.m, tg.first)).ok && !(await db.prepare('SELECT reel FROM auto_hold WHERE reel = ?1').bind(o).first())) x.stand = { act: 'skip', why: STOOD };
+  }
+}
+export const STOOD = 'the new reel has its slot';
 // the approvals (rows of reel_review) checked against the files now
 export async function approvalsOf(env, rows, caps, now, dbOf, known = null) {
   const l = await Promise.all(rows.map(async (r) => { const tg = reviewTarget(r.reel, caps), sig = tg ? await reviewSig(env, tg.reel, tg.m, tg.first) : null, v = reviewValid(r, sig);
     return { key: r.reel, reel: tg ? tg.reel : null, state: v.ok ? 'approved' : 'changed', day: r.day, time: r.time, at: r.at, valid: v.ok, why: v.ok ? '' : v.why }; }));
   const q = await queueOf(dbOf, caps, l.filter((x) => x.valid), now, false, known);
   for (const x of l) { if (q.times[x.key]) Object.assign(x, q.times[x.key], { queued: true }); else if (q.over.includes(x.key)) Object.assign(x, { valid: false, why: OVER }); }
-  return l;
+  await standIns(env, l, caps, now, dbOf); return l;
 }
 // what autoPostPlan needs to know about these reels. Read fresh every time, and strict: a fault throws, so it never looks like "not posted" or "not held"
 export async function uploadState(env, db, names, approvals = []) {
