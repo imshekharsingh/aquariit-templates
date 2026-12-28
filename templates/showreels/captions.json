@@ -12636,13 +12636,13 @@
  },
  "showreel-120-samewait": {
   "channel": "web",
-  "postOn": "2027-01-05",
+  "postOn": "2027-01-08",
   "postAt": "14:00",
-  "hidden": false,
+  "hidden": true,
   "caption": "Two loading bars, same wait. Why does one feel shorter? ⏳ Its stripes run backwards, against the fill, and slow down near the end.\n\nIn a small 2010 study with 20 volunteers, a striped progress bar of 5.6 seconds felt as long as a plain bar of 5 seconds. About ten percent, for free.\n\n.bar {\n  background: repeating-linear-gradient(115deg,\n    #c97a17 0 22px, #ffb547 22px 52px);\n  background-size: 200% 100%;\n  animation: stripes 5s ease-out;\n}\n@keyframes stripes {\n  to { background-position: 100% 0; }\n}\n\nMatch the 5s to your usual wait. Nothing loads faster, so fix a slow page first. And switch the stripes off for people who ask for reduced motion.\n\nWorks on uploads, downloads and checkouts.\n\nSource: Harrison, Yeo and Hudson, \"Faster Progress Bars\", CHI 2010 (numbers as reported by SBS and Gizmodo).\n\nSend this to whoever made you wait.\n\nFollow for a one-line fix every day.\nWhich one felt shorter? 👇",
   "aiLabel": false,
-  "about": "Two loading bars take the same time; stripes that run backwards and slow down make one feel about ten percent shorter in a small 2010 study. Main web reel for Tue 5 Jan.",
-  "concept": "Main web reel Tue 5 Jan, the November look (design/nov-look.md, house web-nov-classic). Two loading bars that start and finish together; on one the stripes run backwards and slow down near the end, and it feels shorter.",
+  "about": "Two loading bars take the same time; stripes that run backwards and slow down make one feel about ten percent shorter in a small 2010 study. Main web reel for Fri 8 Jan.",
+  "concept": "Main web reel Fri 8 Jan, the November look (design/nov-look.md, house web-nov-classic). Two loading bars that start and finish together; on one the stripes run backwards and slow down near the end, and it feels shorter.",
   "hashtags": [
    "#css",
    "#cssanimation",
@@ -12679,8 +12679,7 @@
    "by": "coordinator 28 Dec 19:57 IST (frames)",
    "at": "2026-12-28T14:27:02Z"
   },
-  "askNote": "New film for this day: the whole title is bright from the first frame. Please play it with sound: nobody has listened to it yet.",
-  "standsInFor": "showreel-130-biketen"
+  "askNote": "New film for this day: the whole title is bright from the first frame. Please play it with sound: nobody has listened to it yet."
  },
  "showreel-toggle-13-lion": {
   "channel": "toggle",
