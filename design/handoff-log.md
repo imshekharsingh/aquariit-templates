@@ -5782,3 +5782,5 @@ showreel-c3-why-escalator-brushes (Blender finish run 51511564870, 26.0 s, 38,63
 - 28 Dec 1:05 PM IST (references thread): study note 73 (snowy houses clip) added to design/references.md.
 - 28 Dec 2:45 PM IST (Studio app thread): Notifications is a page behind the bell (#inbox, own address, back step returns to the same place), "For you" lives there; a row he deals with stays in place, marked, with Undo or Change until he leaves (S.did, stay(), fate() in templates/studio/index.html). Today keeps one slim line only for a limit, a failed upload, a reel within 6 h without his OK or a question within 2 h (urgent()). The number of what needs him is on the bell only. Eight unused functions removed.
 - 28 Dec 2:35 PM IST (references thread): study note 74 added to design/references.md.
+- 28 Dec 14:57 IST (app thread): re.toggle Stop it at your time (showreel-toggle-35-clock), 2026-12-28 21:00, for approval.
+- 28 Dec 14:58 IST (app thread): re.toggle New year (showreel-toggle-27-newyear), 2026-12-31 23:00, for approval.
