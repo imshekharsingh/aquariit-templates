@@ -13851,7 +13851,7 @@
    "satisfying 3d animation",
    "typing indicator",
    "chat bubble animation",
-   "keyboard typing sounds",
+   "water drop sounds",
    "ui design"
   ],
   "style": {
@@ -13865,11 +13865,11 @@
   },
   "looked": {
    "ok": true,
-   "line": "typing, reworked from his notes, passed by the coordinator",
-   "by": "the coordinator, 27 Dec (film)",
-   "at": "2026-12-27T18:57:46Z"
+   "line": "Same picture. The keyboard and its thud are gone; each dot now comes up with one soft, wobbly drop of water. Nobody has listened to it yet, so please play it with sound.",
+   "by": "the coordinator, 27 Dec (picture, not sound)",
+   "at": "2026-12-28T06:49:40Z"
   },
-  "askNote": "From your note: the drops and marimba it shared with other reels are gone. Each dot now sounds like one real keyboard key. The picture is the same.",
+  "askNote": "From your note: the keyboard and its thud are gone. Each dot now comes up with one soft, wobbly drop of water. The picture is the same.",
   "slotNote": "27 Dec 2026: re.toggle runs at least five pieces a day from Tue 29 Dec, every two hours (client, 27 Dec 19:36 IST). The studio uploads it, so no push reminder.",
   "noReminder": true
  },
@@ -14146,6 +14146,52 @@
    "at": "2026-12-27T18:57:54Z"
   },
   "askNote": "The music notes are gone. Only real wooden hits, one for each tile. The picture is the same.",
+  "slotNote": "27 Dec 2026: re.toggle runs at least five pieces a day from Tue 29 Dec, every two hours (client, 27 Dec 19:36 IST). The studio uploads it, so no push reminder.",
+  "noReminder": true
+ },
+ "showreel-toggle-33-cup": {
+  "channel": "toggle",
+  "title": "Not yet",
+  "note": "27 Dec 2026: made by thread 'Run re.toggle (ongoing)'. Film made by toggle-film.yml. Uploads only on the client's approval in the app.",
+  "postOn": "2026-12-29",
+  "postAt": "23:00",
+  "hidden": false,
+  "aiLabel": false,
+  "igAiLabel": true,
+  "caption": "Not yet. Not yet. Good morning.\n\nOne coffee cup and one whole day, in 13 seconds. The shadow turns like a sundial, and every sound is a real recording.\n\nWhat time is your first cup?\n\nSound on. Follow for more everyday moments, made beautiful.",
+  "concept": "re.toggle No 33: A white cup stands on a plain ground while a whole day passes over it. Coffee is poured at dawn, the sun crosses, the shadow turns, the last sip goes at dusk, and the empty cup waits in the moonlight.",
+  "about": "A white cup stands on a plain ground while a whole day passes over it. Coffee is poured at dawn, the sun crosses, the shadow turns, the last sip goes at dusk, and the empty cup waits in the moonlight.",
+  "hashtags": [
+   "#coffee",
+   "#satisfying",
+   "#3danimation",
+   "#uidesign",
+   "#motiondesign"
+  ],
+  "keywords": [
+   "coffee animation",
+   "satisfying coffee pour",
+   "day to night animation",
+   "good morning coffee",
+   "satisfying 3d animation",
+   "ui design"
+  ],
+  "style": {
+   "lengthS": 13.4,
+   "hero": "a white coffee cup with a turning shadow",
+   "look": "plum, orange, sky blue, coral and moonlit blue"
+  },
+  "sources": [],
+  "cover": {
+   "image": "scripts/cover/art/showreel-toggle-33-cup.jpg"
+  },
+  "looked": {
+   "ok": true,
+   "line": "Looked at in frames: one coffee cup through a whole day, with the light, shadow and colour changing all the way. Nobody has listened to it yet, so please play it with sound.",
+   "by": "the coordinator, 28 Dec (picture, not sound)",
+   "at": "2026-12-28T06:51:33Z"
+  },
+  "askNote": "Looked at in frames: one coffee cup through a whole day, with the light, shadow and colour changing all the way. Nobody has listened to it yet, so please play it with sound.",
   "slotNote": "27 Dec 2026: re.toggle runs at least five pieces a day from Tue 29 Dec, every two hours (client, 27 Dec 19:36 IST). The studio uploads it, so no push reminder.",
   "noReminder": true
  }
