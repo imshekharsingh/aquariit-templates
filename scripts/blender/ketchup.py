@@ -8,9 +8,9 @@ SAGE=mat('sage',(.27,.40,.27),.78,sheen=.2); bpy.data.objects['table'].data.mate
 k=N(CREAM); tc=k.n('ShaderNodeTexCoord').outputs['Object']; n_=k.n('ShaderNodeTexNoise',{'Vector':tc,'Scale':4.5,'Detail':2.}).outputs[0]; w_=k.n('ShaderNodeTexNoise',{'Vector':tc,'Scale':.7,'Detail':2.}).outputs[0]
 k.l(k.ramp(k.math('ADD',n_,k.math('MULTIPLY',w_,.06)),[(.0,(.88,.82,.70)),(.70,(.82,.75,.61)),(.73,(.36,.23,.12)),(1.,(.30,.18,.08))]),k.b.inputs['Base Color']); k.bump(w_,.08,.12)
 def sauce_mat():
-    "tomato: deep red where thick, light comes through the thin edges, a wet shine over a very fine pulp"
-    m=mat('sauce',(.50,.012,.003),.23,coat=.85,coat_r=.07,sss=.35); b=m.node_tree.nodes['Principled BSDF']; b.inputs['Subsurface Radius'].default_value=(1.,.12,.05); b.inputs['Subsurface Scale'].default_value=.25; b.inputs['IOR'].default_value=1.40
-    k=N(m); tc=k.n('ShaderNodeTexCoord').outputs['Object']; f=k.n('ShaderNodeTexNoise',{'Vector':tc,'Scale':13.,'Detail':3.}).outputs[0]; k.l(k.ramp(f,[(.35,(.40,.008,.002)),(.62,(.56,.016,.004))]),b.inputs['Base Color']); k.bump(f,.10,.02); return m
+    "tomato: deep red where thick, light comes through the thin edges, a smooth wet shine"
+    m=mat('sauce',(.50,.012,.003),.17,coat=1.,coat_r=.05,sss=.35); b=m.node_tree.nodes['Principled BSDF']; b.inputs['Subsurface Radius'].default_value=(1.,.12,.05); b.inputs['Subsurface Scale'].default_value=.25; b.inputs['IOR'].default_value=1.40
+    k=N(m); tc=k.n('ShaderNodeTexCoord').outputs['Object']; f=k.n('ShaderNodeTexNoise',{'Vector':tc,'Scale':13.,'Detail':3.}).outputs[0]; k.l(k.ramp(f,[(.3,(.47,.010,.002)),(.7,(.53,.014,.003))]),b.inputs['Base Color']); return m
 SAUCE=sauce_mat(); GL=mat('glass',(.95,.985,.97),.02,trans=1.,ior=1.46); clear(GL)
 INSIDE=mat('inside',(.54,.012,.003),.55,sss=.15,ecol=(.8,.02,.004),emit=.07); INSIDE.node_tree.nodes['Principled BSDF'].inputs['Subsurface Scale'].default_value=.25      # behind glass it would look brown: no second shine, a little lift
 def chip_mat():
