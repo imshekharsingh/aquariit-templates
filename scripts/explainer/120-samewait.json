@@ -1,7 +1,7 @@
 {
  "name": "showreel-120-samewait",
  "seek": "scripts/explainer/120-samewait.html",
- "style": "Main web reel Sat 2 Jan, the November look (design/nov-look.md, house web-nov-classic). Two loading bars that start and finish together; on one the stripes run backwards and slow down near the end, and it feels shorter.",
+ "style": "Main web reel Tue 5 Jan, the November look (design/nov-look.md, house web-nov-classic). Two loading bars that start and finish together; on one the stripes run backwards and slow down near the end, and it feels shorter.",
  "dur": 24.9,
  "fps": 60,
  "grain": 4,
@@ -48,7 +48,7 @@
   }
  ],
  "series": {
-  "n": 91
+  "n": 94
  },
  "qa": {
   "subject": [

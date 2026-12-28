@@ -1,4 +1,6 @@
-# Review: showreel-story-10-eaten (story, postOn 2027-01-10 postAt 13:00 IST)
+# Review: showreel-story-10-eaten (story, a spare: no date)
+
+SPARE since 28 Dec 2026: "Papa never waits up" took its day (Sun 10 Jan). Its stored film is cleared 30 days after storing; film it again from its source if it is needed later.
 
 IDEA: every evening at eight his mother texts one word, "Eaten?", and his answers shrink. The camera steps back: it is her phone, on her table, and her own dinner waits under its lid until he writes that he has eaten.
 STEP: the coordinator passed the cut (24 Dec) with three fixes, all in: a glass lid shows the dinner and its steam fades as the hours pass, the closing line has its own room between phone and plate, Tuesday to Thursday run quicker.

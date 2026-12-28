@@ -37,7 +37,7 @@ SCRIPT: Why can't you read the words on your glass card? White words look fine, 
 10. Facts: PASS: measured in this scene; WCAG 2.2 SC 1.4.3; MDN backdrop-filter
 11. Post data: PASS: captions.json showreel-126-glasswords, channel web, postOn 2027-01-04 14:00, hidden true until the finish render; series Nº 93
 12. Review file: PASS: this file
-13. After the render: pending
+13. After the render: PASS: rendered (run 52299095173), sound gate -13.9 LUFS, every word heard; frames compared with a clean capture; promoted to v/showreel-126-glasswords.mp4 (run 52309283139)
 14. Cuts: PASS: AUTO FLOW: cuts 0
 15. Dead runs: PASS: AUTO FLOW: dead runs none
 16. Continuity: PASS: one card from start to end
