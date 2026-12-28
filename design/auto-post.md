@@ -52,6 +52,8 @@ steps 4 and 7, autoTwice in src/worker.js. Test: scripts/qa/post-once-test.mjs (
   no push, no try used, no Short; the cron starts it again when it should. Moved to an earlier time: it goes up at the next question.
 - ig-publish: approval again -> not already on Instagram -> container -> processed -> publish once -> **live check** -> app marked Posted
   ("Posted by the studio") + push with the link. Any failure = push with the plain reason at once.
+- A timer run cut off between its claim and GitHub's yes leaves the line "Starting (studio)"; after 4 min the next run starts the job again (no push, no try
+  used). Once GitHub accepts, the line is "Started (studio)". If both jobs do run, "Never twice" lets one through.
 - A job silent for 30 min is marked failed (push); a retry starts 10 min after a failure, at most 2 tries, and always checks Instagram first.
 - The app does not answer (a 503, a timeout, a database fault): never read as "not approved" or "not posted yet". The Worker's tick ends and the next one
   starts over; ig-publish asks 6 times over about a minute, then stops with nothing sent, that try is not counted, he gets one "upload delayed" push.
@@ -100,3 +102,10 @@ new key is in. New key: same GitHub secret, then ig-publish.yml auto=1 dry=check
 ## Storytelling channel (One Last Thing)
 Channel key `story`, @onelastthing.stories, slot 4, secret `INSTAGRAM_TOKEN_4`. Before it is switched on: token check, a dry run of its first reel, that
 reel's approval row in the app. Every token must open its own channel's account (ig-publish compares the username), or nothing is posted.
+
+## The queue: re.toggle (client, 27 Dec 2026 20:44 IST)
+A channel with `queue_gap_min` in design/auto-post.json has no clock times. The next approved piece goes up that many minutes (120) after the channel's last upload, day or night. Nothing approved = nothing goes up, and it carries on with his next yes.
+- src/worker.js `queueOf` works out each approved piece's time and gives it to `listApprovals`, `reviewOf` and GET /api/review, so the timer, the last question before publishing, the 24-hour window and the app agree. The stored approvals are never changed.
+- Order: first approved, first out. captions.json `onlyOn` = that day only, and first on it; `queueFrom` ("YYYY-MM-DD HH:MM") = not before.
+- The two hours count from the last real upload: a post, one he posted by hand, one running now, or the last try of a piece that failed twice (it may have reached Instagram).
+- Back to approved times: remove `queue_gap_min`. Test: scripts/qa/queue-test.mjs.

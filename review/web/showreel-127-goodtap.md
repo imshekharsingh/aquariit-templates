@@ -37,7 +37,7 @@ SCRIPT: Why do some apps feel so good; to tap? Three small motions. One: the but
 10. Facts: PASS: MDN scale and animation-delay, web.dev for :active on iOS; all three run in Chromium 159, 27 Dec
 11. Post data: PASS: captions.json showreel-127-goodtap, channel web, postOn 2027-01-05 14:00, hidden true until the finish render; series Nº 94
 12. Review file: PASS: this file
-13. After the render: pending
+13. After the render: PASS: rendered with the new opening as a preview (run 52085099606), sound gate -14 LUFS, every word heard; every frame compared with a clean capture, no wrong patch; promoted to v/showreel-127-goodtap.mp4
 14. Cuts: PASS: AUTO FLOW: cuts 0
 15. Dead runs: PASS: AUTO FLOW: dead runs none
 16. Continuity: PASS: one card holds all three objects
@@ -66,4 +66,4 @@ SCRIPT CLEAR: PASS (showreel-127-goodtap; 2026-12-27T06:13Z)
 HERO IDLE: PASS (showreel-127-goodtap; 2026-12-27T06:14Z)
 HERO ACTS: PASS (showreel-127-goodtap; 2026-12-27T06:14Z)
 CALM CHECK EXEMPT: "Coordinator's decision, 27 December 2026: 127-goodtap only. Each step shows one motion twice, at real speed and then slowed down. Measured rests after the slow passes are 1.6, 1.7 and 2.0 s. Not a precedent for other reels." This is the coordinator's decision, not the client's approval: on 27 Dec the client left how the reels look to the studio, has said nothing about this check, and on 24 Dec asked for calmer reels.
-CALM CHECK BY HAND (27 Dec, draft, real voice eb831b604272): story parts 3 PASS, at most 1 thing moving PASS, rests 2.48 / 1.58 / 1.69 / 1.98 s PASS (1.5 s needed), moves per step 2 in each of the three motion steps FAIL (limit 1, the exempted point). To be run again on the full render.
+CALM CHECK BY HAND (27 Dec, draft, real voice eb831b604272): story parts 3 PASS, at most 1 thing moving PASS, rests 2.48 / 1.58 / 1.69 / 1.98 s PASS (1.5 s needed), moves per step 2 in each of the three motion steps FAIL (limit 1, the exempted point). On the full render (27 Dec, run 52085099606): same timing as the clean copy; measured still 1.60 s after the button and 1.73 s after the wrong code; after the cards the plan gives 1.98 s and 8 full-size frames there are still, not timed exactly. Only the exempted point fails.

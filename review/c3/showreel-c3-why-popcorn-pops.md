@@ -1,4 +1,4 @@
-# Review: showreel-c3-why-popcorn-pops (c3, postOn 2026-12-31 postAt 13:00 IST)
+# Review: showreel-c3-why-popcorn-pops (c3, postOn 2027-01-07 postAt 13:00 IST)
 
 IDEA: Why does popcorn pop? One kernel bursts and runs back to a seed. Cut-away: water beads turn to steam, press on the shell, and the soft starch bursts out in slow motion. The twist: the ones that never pop often have a leaky shell, shown steaming quietly while its neighbours burst.
 STEP: Full-size render done (576 frames, run 51790357106) and finished (run 51806288377). Checked on small frames (three a second, the rewind closer) and four full-size frames.
@@ -18,5 +18,5 @@ CURRENT DRAFT: #1
 7. Voice: PASS: Kokoro, voice run 51522893339; every line fits its scene
 8. Sound: PASS: 9 CC0 recordings, no music; effects 13.1 dB or more under the voice; -13.9 LUFS, peak -2.8 dB. Measured, not listened to by a person yet
 10. Facts: PASS: Virot & Ponomarenko 2015 (PMC4345489); Purdue via EurekAlert 516139 (leaky hulls). Voice says "often", because some are simply too dry; sources named in the caption
-11. Post data: PASS: captions.json row (2026-12-31 13:00, caption, keywords, sources, cover)
+11. Post data: PASS: captions.json row (2027-01-07 13:00, caption, keywords, sources, cover)
 17. Strobes: PASS: FLOW: strobes 0, measured from the brightness of every small frame

@@ -1,0 +1,8 @@
+const {chromium}=require('playwright');const fs=require('fs');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1920}});const F=w=>fs.readFileSync(`/tmp/w/node_modules/@fontsource/inter/files/inter-latin-${w}-normal.woff2`).toString('base64');
+const st=`<style>${[400,500,600].map(w=>`@font-face{font-family:I;font-weight:${w};src:url(data:font/woff2;base64,${F(w)})}`).join('')}body{margin:0;background:#000;color:#fff;font-family:I}div{position:absolute;white-space:nowrap}.c{left:0;width:1080px;text-align:center}</style>`;
+const S={loading:`<div class=c style="top:1395px;font-size:84px;font-weight:600;letter-spacing:-2px;line-height:110px">Loading</div>`,
+refresh:`<div class=c style="top:1385px;font-size:84px;font-weight:600;letter-spacing:-2px;line-height:110px">Refresh</div><div class=c style="top:1500px;font-size:44px;font-weight:500;line-height:60px;opacity:.8">Let go</div>`,
+weather:`<div class=c style="top:1400px;font-size:84px;font-weight:600;letter-spacing:-2px;line-height:110px">Sunny soon</div>`};
+for(const k in S){await p.setContent(st+S[k]);await p.evaluate(()=>document.fonts.ready);await p.screenshot({path:k+'.png'})}
+await p.setViewportSize({width:1000,height:400});await p.setContent(st+`<div style="width:1000px;text-align:center;top:0;line-height:400px;font-size:300px;font-weight:500;letter-spacing:-12px">72%</div>`);await p.evaluate(()=>document.fonts.ready);await p.screenshot({path:'num.png'});
+await p.setContent(st+`<div style="width:1000px;text-align:center;top:0;line-height:400px;font-size:320px;font-weight:500;letter-spacing:-12px">24°</div>`);await p.screenshot({path:'deg.png'});await b.close()})()
