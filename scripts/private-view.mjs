@@ -24,7 +24,10 @@ export const keyId = (pub) => createHash('sha256').update(pub).digest('hex').sli
 export const goodKey = (pub) => /^[A-Za-z0-9_-]{43}$/.test(pub || '');
 const secret = (priv, pub, salt) => Buffer.from(hkdfSync('sha256', diffieHellman({ privateKey: priv, publicKey: pub }), salt, 'studio-view', 32));
 export function newKey() { const { publicKey, privateKey } = generateKeyPairSync('x25519'); return { pub: rawOf(publicKey).toString('base64url'), pem: privateKey.export({ format: 'pem', type: 'pkcs8' }) }; }
+// an access key never goes into anything printed, locked or not: Instagram puts it in the "next" link of a list (27 Dec 2026)
+export const noKeys = (text) => String(text).replace(/((?:access|refresh)_token(?:=|%3D|\\?"\s*:\s*\\?"))[^&"'\s\\<>]+/gi, '$1***');
 export function lock(text, pub) {
+  if (typeof text === 'string') text = noKeys(text);
   const { publicKey, privateKey } = generateKeyPairSync('x25519'), me = rawOf(publicKey), iv = randomBytes(12), c = createCipheriv('aes-256-gcm', secret(privateKey, pubObj(Buffer.from(pub, 'base64url')), me), iv);
   const body = Buffer.concat([c.update(text, 'utf8'), c.final()]); return Buffer.concat([me, iv, c.getAuthTag(), body]);
 }
@@ -35,6 +38,7 @@ export function unlock(buf, pem) {
 const HOLDS = /[A-Za-z0-9+/_-]{300}/;
 // one output line -> the lines that may be printed: itself, or LOCK <key id> <line id>.<part>/<parts> <text>, or a note that it was left out
 export function guard(line, pub) {
+  line = noKeys(line);
   if (!HOLDS.test(line)) return [line];
   if (!goodKey(pub)) return ['NOT SHOWN: a picture or sound (no key was sent; use scripts/private-view.mjs)'];
   const b = lock(line, pub).toString('base64'), parts = b.match(/.{1,30000}/g), n = randomBytes(5).toString('hex'); return parts.map((p, i) => `LOCK ${keyId(pub)} ${n}.${i + 1}/${parts.length} ${p}`);

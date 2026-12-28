@@ -1,0 +1,252 @@
+// The rules for starting an approved upload, in one place (26 Dec 2026). Two timers use this file: the app's own (src/worker.js) and the small upload
+// timer (src/uploads.js), which loads nothing else, so Cloudflare's processor limit on the big one cannot hold back a post. Keep it small: no app code here.
+import AUTO_CONFIG from '../design/auto-post.json' with { type: 'json' };
+import TRIAL_PLAN from '../design/trial-plan.json' with { type: 'json' };
+import { plannedTrial, isRepost, againFor } from './post-once.js';
+export const POST_REPO = 'imshekharsingh/aquariit-templates', POST_STALE_MS = 30 * 60e3, POST_REEL = /^showreel-[a-z0-9-]{1,60}$/;
+export const wakeToken = (env) => [env.GH_WAKE_TOKEN, env.GH_DISPATCH_TOKEN].map((t) => (typeof t === 'string' ? t.trim() : '')).find(Boolean) || '';
+// a claim says "Starting (studio)" until GitHub has taken the job, then "Started (studio)". One that still says Starting after 4 minutes belongs to a run
+// that was cut off in between: dropLost lets it go, so the reel can be claimed again. Such a run never counts as a try.
+// every list the rules rest on comes through here: a fault, or an answer without a list, throws. It must never look like "not approved", "not held" or "not posted"
+export async function listOf(st, what) { const r = await st.all(); if (!r || !Array.isArray(r.results)) throw new Error('no answer: ' + what); return r.results; }
+export const STARTING = 'Starting (studio)', STARTED = 'Started (studio)';
+export const CH_NAME = { web: '@webin20sec', tech: '@techin20sec', c3: '@itturns.out', story: '@onelastthing.stories', toggle: '@re.toggle' };
+export const chOfReel = (name, m) => (m && CH_NAME[m.channel] ? m.channel : /^showreel-toggle-/.test(name) ? 'toggle' : /^showreel-(tech-|t\d)/.test(name) ? 'tech' : /^showreel-c3-/.test(name) ? 'c3' : 'web');
+// what is reviewed: a reel by its name, or a trial post by its day (one reel can go out as a main post and later as a trial repost; agreed with the
+// auto-post thread 23 Dec): "trial:<YYYY-MM-DD>" (the daily trial) and "trial:<YYYY-MM-DD>-r" (a winner repost). -> { key, reel, m, first, postOn } or null
+export const REVIEW_KEY = /^(showreel-[a-z0-9-]{1,60}|trial:\d{4}-\d{2}-\d{2}(?:-r)?)$/;
+// a trial slot that a different reel took over (the plan entry's "since", an ISO time): an approval made before then was for the old reel, so it never
+// counts and never shows (24 Dec 2026: the button jump's 6 PM on the day the Pay button took)
+export function reviewStale(row, plan = TRIAL_PLAN) {
+  const t = /^trial:(\d{4}-\d{2}-\d{2})(-r)?$/.exec((row && row.reel) || ''); if (!t) return false;
+  const q = ((t[2] ? plan.reposts : plan.queue) || []).find((x) => x && x.day === t[1] && x.reel), s = Date.parse((q && q.since) || '');
+  return Number.isFinite(s) && Date.parse(row.at || '') < s;
+}
+// a new reel waiting for its trial slot is approved only as that trial ("trial:<day>" or "-r"): under its own name it could go out a second time as a
+// normal post (24 Dec 2026). -> the trial's key, or null
+export function trialOnly(name, plan = TRIAL_PLAN, now = Date.now()) {
+  const day = new Date(now + 5.5 * 3600e3).toISOString().slice(0, 10);
+  for (const [l, x] of [[plan.queue, ''], [plan.reposts, '-r']]) { const q = (l || []).find((y) => y && y.reel === name && y.kind === 'experiment' && y.day >= day); if (q) return 'trial:' + q.day + x; }
+  return null;
+}
+export function reviewTarget(key, caps, plan = TRIAL_PLAN) {
+  if (!REVIEW_KEY.test(key || '')) return null;
+  const t = /^trial:(\d{4}-\d{2}-\d{2})(-r)?$/.exec(key);
+  if (!t) return caps[key] ? { key, reel: key, m: caps[key], first: '', postOn: caps[key].postOn } : null;
+  const q = (((t[2] ? plan.reposts : plan.queue) || []).find((x) => x && x.day === t[1] && x.reel));
+  return q && caps[q.reel] ? { key, reel: q.reel, m: caps[q.reel], first: q.first_line || '', postOn: t[1] } : null;
+}
+export function capSig(m, first = '') { const t = String(first || '') + '\n' + String((m && m.caption) || '') + '\n' + ((m && m.hashtags) || []).join(' '); let h = 2166136261; for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return h.toString(36); }
+// what he approves: "v<video upload ms>.c<cover upload ms>.t<caption hash>"; null when there is no video yet
+export async function reviewSig(env, reel, m, first = '') {
+  if (!env.REELS) return null;
+  const [v, c] = await Promise.all([env.REELS.head('v/' + reel + '.mp4'), env.REELS.head('c/' + reel + '-cover.jpg')]);   // a store fault throws: it must never look like a changed file
+  if (!v) return null;
+  return `v${v.uploaded ? new Date(v.uploaded).getTime() : 0}.c${c && c.uploaded ? new Date(c.uploaded).getTime() : 0}.t${capSig(m, first)}`;
+}
+// { reel: { state, day, time, note, at, sig } } for the given reels (all when names is null)
+export async function reviewRows(db, names) {
+  const results = await listOf(db.prepare('SELECT * FROM reel_review'), 'reel_review');   // a read fault throws (503 / next tick): it must never look like "not approved"
+  const out = {}; for (const r of results) if ((!names || names.includes(r.reel)) && !reviewStale(r) && !trialOnly(r.reel)) out[r.reel] = r; return out;
+}
+// the state he sees: an approval whose files changed is 'changed'; a reel sent back whose video, cover or caption has since been
+// replaced (a new upload) is 'back' = reworked, waiting for his OK again on its day
+export function reviewState(row, sig) { if (!row) return 'waiting'; if (row.state === 'approved') return reviewValid(row, sig).ok ? 'approved' : 'changed';
+  if (row.state === 'rework' && sig && row.sig && sig !== row.sig) return 'back'; return row.state; }
+// an approval that still matches the files: { ok, day, time, why }
+export function reviewValid(row, sig) {
+  if (!row) return { ok: false, why: 'not reviewed in the app yet' };
+  if (row.state !== 'approved') return { ok: false, why: row.state === 'rework' ? 'sent back for rework in the app' : 'not approved in the app' };
+  if (!sig) return { ok: false, why: 'the video is not in the store' };
+  if (row.sig !== sig) return { ok: false, why: 'the video, cover or caption changed after it was approved: approve it again' };
+  return { ok: true, day: row.day, time: row.time };
+}
+export const AUTO_PRE_MS = 60 * 60e3, AUTO_EARLY_MS = 10 * 60e3, AUTO_LOST_MS = 4 * 60e3, AUTO_RETRY_MS = 10 * 60e3, AUTO_STOP = 99;   // AUTO_STOP tries = the double-post guard refused it: no more tries, one push
+export const autoDue = (e) => Date.parse(`${e.postOn}T${e.postAt}:00+05:30`);
+// his approvals -> one line per reel { reel, ch, postOn, postAt, at, key } (trials kept apart: { trial: true })
+export function autoEntries(approvals, caps) {
+  const out = [];
+  for (const a of approvals || []) {
+    if (!a || a.state !== 'approved' || !a.valid || !/^\d{4}-\d{2}-\d{2}$/.test(a.day || '') || !/^\d{2}:\d{2}$/.test(a.time || '')) continue;
+    const trial = /^trial:/.test(String(a.key || '')), reel = a.reel || (trial ? null : a.key);
+    if (!reel || !POST_REEL.test(reel)) continue;
+    const m = caps[reel] || null;
+    out.push({ key: a.key || reel, reel, ch: trial ? 'web' : (m && m.channel) || chOfReel(reel, m || {}), postOn: a.day, postAt: a.time, at: a.at || null, trial, tday: trial ? String(a.key).slice(6) : null });
+  }
+  return out;
+}
+// [due - 1 h, end]: end = late_hours after his time, or after his approval when he approved after his time
+export const autoWindow = (e, cfg) => { const due = autoDue(e), at = Date.parse(e.at || '') || 0, late = (cfg.late_hours || 24) * 3600e3;
+  return { due, from: due - AUTO_PRE_MS, to: (at > due ? at : due) + late }; };
+// one decision per approved reel near its time. state: { approvals: [...], uploaded: Set, holds: Set, off: Set (channels switched off in the app),
+// rows: {reel: ig_publish row}, tries: {reel: n}, video: {reel: bool} }. -> [{ reel, ch, due, act: 'post' | 'wait' | 'skip' | 'warn', why }]
+// one reel goes up once (24 Dec 2026: the app showed the same reel as a main reel and as a trial, and each card has its own approval). This is the
+// first look; the firm one is src/post-once.js, asked by ig-publish.mjs right before Instagram publishes. -> '' or [act, why]
+function autoTwice(e, now, state, taken) {
+  const plan = state.plan || TRIAL_PLAN || {}, repost = e.trial && isRepost(plan, e.reel, e.tday);
+  if (!e.trial && plannedTrial(plan, e.reel)) return ['warn', 'it is planned as a trial, so it only goes up from its trial card'];
+  const live = (r) => !!r && r.state !== 'failed' && (!repost || now - Date.parse(r.at) < 36 * 3600e3);
+  if (e.trial && live(state.rows[e.reel])) return ['skip', 'the same reel already went up as a normal post'];
+  if (e.trial && !repost && state.uploaded.has(e.reel)) return ['skip', 'this reel is already posted'];
+  if (taken.has(e.reel) || Object.entries(state.trials || {}).some(([d, r]) => d !== e.tday && r && r.reel === e.reel && live(r))) return ['skip', 'the same reel already goes up from another trial slot'];
+  return '';
+}
+// THE QUEUE (client 27 Dec 2026, 20:44 IST, re.toggle: "Just look at the approval and make sure that the previous upload was 2 hours before the next one ... if it's not
+// approved, then you pause"). A channel with queue_gap_min in design/auto-post.json has no clock times: an approved piece goes up that long after the channel's last upload,
+// day or night. First approved, first out, so a new yes never moves an earlier one back. His stored approval is never touched. captions.json: `onlyOn` (a day) = it goes that day only, and first; `queueFrom`
+// ("YYYY-MM-DD HH:MM") = not before. The timer, the last question before publishing and the app all get the time from here (listApprovals, reviewOf, GET /api/review).
+export const queueGap = (ch, cfg = AUTO_CONFIG) => { const n = Number(((cfg.channels || {})[ch] || {}).queue_gap_min); return n > 0 ? n * 60e3 : 0; };
+const istMs = (d, t) => Date.parse(`${d}T${t}:00+05:30`), istAt = (ms) => { const i = new Date(ms + 5.5 * 36e5).toISOString(); return { day: i.slice(0, 10), time: i.slice(11, 16) }; };
+// items: [{ key, plan, at, from, only, running }] (ms), last = the channel's last upload (ms) or 0. -> [{ key, due }] in order; one whose own day is over is left out
+export function queueOrder(items, last, gap, now) {
+  const left = items.slice().sort((a, b) => a.at - b.at || a.plan - b.plan || (a.key < b.key ? -1 : 1)), out = [];
+  let t = last ? Math.round(last / 3e5) * 3e5 + gap : 0;
+  while (left.length) {
+    const go = (x) => Math.max(t, Math.floor(x.at / 6e4) * 6e4, x.from || 0), first = Math.min(...left.map(go));
+    let i = left.findIndex((x) => x.running); if (i < 0) i = left.findIndex((x) => x.only && go(x) === first); if (i < 0) i = left.findIndex((x) => go(x) === first);
+    const x = left.splice(i, 1)[0], due = Math.max(go(x), now - 12 * 36e5);   // a slot missed long ago (paused, a dead key) never runs out of its 24 h, which would block the whole queue
+    if (x.only && !x.running && istAt(Math.max(due, now)).day > x.only) continue;
+    out.push({ key: x.key, due }); t = Math.max(due, x.running ? 0 : Math.ceil(now / 3e5) * 3e5) + gap; }
+  return out; }
+// list: approvals that are valid now [{ key, day, time, at }]. -> { times: { key: { day, time } }, over: [keys whose own day is over], ch: { toggle: { gap, last, free, next } } }.
+// A read fault throws, like every read the uploader decides on.
+export async function queueOf(dbOf, caps, list, now = Date.now(), always = false, known = null) {   // known: these channels' posted marks, when the caller has just read them
+    // always: the app also wants the next free time when nothing is approved
+  const out = { times: {}, over: [], ch: {} };
+  for (const ch of Object.keys(AUTO_CONFIG.channels || {})) {
+    const gap = queueGap(ch); if (!gap) continue;
+    const names = Object.keys(caps).filter((n) => caps[n] && caps[n].channel === ch && !caps[n].sample), mine = list.filter((v) => names.includes(v.key) && !caps[v.key].hidden && v.day && v.time); if (!mine.length && !always) continue;
+    const db = await dbOf(); if (!db) throw new Error('no db');
+    const all = async (q, l) => { const r = []; for (let i = 0; i < l.length; i += 90) { const c = l.slice(i, i + 90), a = await db.prepare(q + ` IN (${c.map((_, k) => '?' + (k + 1)).join(',')})`).bind(...c).all(); if (!a || !Array.isArray(a.results)) throw new Error('no queue read'); r.push(...a.results); } return r; };
+    const { results: recent } = await db.prepare('SELECT reel, state, at FROM ig_publish WHERE ch = ?1 ORDER BY at DESC LIMIT 20').bind(ch).all(); if (!Array.isArray(recent)) throw new Error('no queue read');
+    const rows = Object.fromEntries(recent.map((r) => [r.reel, r])), marks = Object.fromEntries((known ? known.filter((r) => names.includes(r.id)) : await marksOf(db, names)).map((r) => [r.id, r.at]));
+    const open = mine.filter((v) => !marks[v.key] && !(rows[v.key] && rows[v.key].state === 'posted')), keys = open.map((v) => v.key), miss = keys.filter((k) => !rows[k]);
+    for (const r of await all('SELECT reel, state, at FROM ig_publish WHERE reel', miss)) rows[r.reel] = r;
+    const held = new Set((await all('SELECT reel FROM auto_hold WHERE reel', keys)).map((r) => r.reel)), tries = Object.fromEntries((await all('SELECT reel, n FROM auto_try WHERE reel', [...new Set([...keys, ...recent.filter((r) => r.state === 'failed').map((r) => r.reel)])])).map((r) => [r.reel, r.n]));
+    // the last upload: a real post, one he marked by hand, one running now, or a piece out of tries (its last try may still have reached Instagram)
+    const max = AUTO_CONFIG.max_attempts || 2, live = (r) => r.state !== 'posted' && r.state !== 'failed' && now - Date.parse(r.at) < POST_STALE_MS;
+    const spent = (k) => (tries[k] || 0) >= max && !(rows[k] && live(rows[k]));
+    const items = open.filter((v) => !held.has(v.key) && !spent(v.key) && rows[v.key]?.state !== 'posted').map((v) => { const m = caps[v.key]; return { key: v.key, plan: istMs(v.day, v.time), at: Date.parse(v.at) || 0, only: m.onlyOn || null,
+      from: m.queueFrom ? istMs(...String(m.queueFrom).split(' ')) : m.onlyOn ? istMs(m.onlyOn, '00:00') : 0, running: !!(rows[v.key] && live(rows[v.key])) }; });
+    const run = new Set(items.filter((x) => x.running).map((x) => x.key));
+    const last = Math.max(0, ...Object.values(marks).map((a) => Date.parse(a) || 0), ...Object.values(rows).filter((r) => r.state === 'posted' || (live(r) && !run.has(r.reel)) || (r.state === 'failed' && (spent(r.reel) || (tries[r.reel] > 0 && !items.some((x) => x.key === r.reel))))).map((r) => Date.parse(r.at) || 0));
+    const l = queueOrder(items.filter((x) => Number.isFinite(x.from) && (!x.only || Number.isFinite(istMs(x.only, '00:00')))), last, gap, now);   // a mistyped day never stops the others
+    for (const x of l) out.times[x.key] = istAt(x.due);
+    out.over.push(...items.filter((x) => !l.some((y) => y.key === x.key)).map((x) => x.key));
+    const end = l.length ? Math.max(l[l.length - 1].due, now) + gap : last ? Math.round(last / 3e5) * 3e5 + gap : 0;
+    out.ch[ch] = { gap: gap / 60e3, last: last ? new Date(last).toISOString() : null, next: l.length ? l[0].key : null, free: new Date(Math.max(end, now)).toISOString(), order: l.map((x) => x.key) };
+  }
+  return out;
+}
+export const OVER = 'its own day is over: give it a new day';
+// channels with several a day (client 27 Dec 2026, re.toggle): their pieces keep a gap (freeSlot and lateSlot in src/worker.js choose the times)
+export const SPACED = { toggle: 1 };
+export function autoPostPlan(now, cfg, caps, state) {
+  const out = [], max = cfg.max_attempts || 2, taken = new Set(), spaced = new Set();
+  for (const e of autoEntries(state.approvals, caps)) {
+    const w = autoWindow(e, cfg); if (!(now >= w.from && now <= w.to)) continue;
+    // a trial (web, posted as an Instagram trial reel, off the grid) has its own row per day (ig_trial) and its own tries: the reel itself may be Posted long ago
+    const pre = now < w.due - AUTO_EARLY_MS, m = caps[e.reel], c = (cfg.channels || {})[e.ch], id = e.trial ? e.key : e.reel;
+    let row = e.trial ? (state.trials || {})[e.tday] : state.rows[e.reel];
+    const again = e.trial ? againFor(cfg.again, e.key, e.reel, row) : null; if (again) row = null;   // he deleted that post and asked for it again (once)
+    const say = (act, why) => out.push({ reel: e.reel, key: e.key, ch: e.ch, due: w.due, act, why, trial: e.trial, tday: e.tday });
+    if ((!e.trial && state.uploaded.has(e.reel)) || (row && row.state === 'posted')) { say('skip', 'already posted'); continue; }
+    if (!c) { say('skip', 'this channel has no studio upload'); continue; }
+    if (!c.on) { say('skip', 'studio upload is off for this channel (he posts it by hand)'); continue; }
+    if (e.trial && !cfg.trials) { say('skip', 'the studio does not upload trials yet (he posts them by hand)'); continue; }
+    if (!m || m.channel !== e.ch) { say('warn', 'its post entry is missing or on another channel'); continue; }
+    if (state.off.has(e.ch)) { say('skip', 'studio upload is switched off for this channel in the app'); continue; }
+    if (state.holds.has(id)) { say('skip', 'held in the app'); continue; }
+    if (!e.trial && (m.hidden || m.sample)) { say('warn', 'not released (hidden)'); continue; }
+    if (!state.video[e.reel]) { say('warn', 'the video is not in the store'); continue; }
+    const twice = autoTwice(e, now, state, taken); if (twice) { say(...twice); continue; }
+    if (e.trial) taken.add(e.reel);
+    if (pre) { say('wait', 'all set'); continue; }
+    if (row && row.state !== 'failed' && now - Date.parse(row.at) < POST_STALE_MS) { say('wait', 'posting now (' + row.state + ')'); continue; }
+    const n = state.tries[id] || 0;
+    if (n >= AUTO_STOP) { say('skip', 'stopped: it could be a second post of the same reel'); continue; }
+    if (!again && n >= max + ((cfg.again || []).some((a) => a.key === e.key) ? 3 : 0)) { say('warn', `did not post after ${n} tries`); continue; }
+    if (row && row.state === 'failed' && now - Date.parse(row.at) < AUTO_RETRY_MS) { say('wait', 'waiting to try again'); continue; }
+    // several a day (re.toggle): never beside another piece of the channel, also when paused uploads start again with several due (27 Dec 2026)
+    if (SPACED[e.ch] && !e.trial) { const near = Object.values(state.rows).some((x) => x && x.reel !== e.reel && x.ch === e.ch && x.state !== 'failed' && now - Date.parse(x.at) < (queueGap(e.ch, cfg) ? 100 : 80) * 60e3);
+      if (near || spaced.has(e.ch)) { say('wait', 'another one just went up: it keeps two hours between them'); continue; } spaced.add(e.ch); }
+    say('post', again ? 'he deleted the post and asked for it again' : n ? `try ${n + 1}` : now < w.due ? 'getting it ready before his time' : Date.parse(e.at || '') > w.due ? 'approved after its time: as soon as possible' : 'his time reached');
+  }
+  return out;
+}
+// the posted marks of these reels only, looked up by key (90 at a time: D1 takes 100 values a question). A read fault throws.
+export async function marksOf(db, ids) { const all = [...new Set(ids)], out = [];
+  for (let i = 0; i < all.length; i += 90) { const l = all.slice(i, i + 90);
+    const r = await db.prepare(`SELECT id, at FROM reel_uploaded WHERE id IN (${l.map((_, k) => '?' + (k + 1)).join(',')})`).bind(...l).all();
+    if (!r || !Array.isArray(r.results)) throw new Error('no posted marks'); out.push(...r.results); }
+  return out; }
+// the approvals (rows of reel_review) checked against the files now
+export async function approvalsOf(env, rows, caps, now, dbOf, known = null) {
+  const l = await Promise.all(rows.map(async (r) => { const tg = reviewTarget(r.reel, caps), sig = tg ? await reviewSig(env, tg.reel, tg.m, tg.first) : null, v = reviewValid(r, sig);
+    return { key: r.reel, reel: tg ? tg.reel : null, state: v.ok ? 'approved' : 'changed', day: r.day, time: r.time, at: r.at, valid: v.ok, why: v.ok ? '' : v.why }; }));
+  const q = await queueOf(dbOf, caps, l.filter((x) => x.valid), now, false, known);
+  for (const x of l) { if (q.times[x.key]) Object.assign(x, q.times[x.key], { queued: true }); else if (q.over.includes(x.key)) Object.assign(x, { valid: false, why: OVER }); }
+  return l;
+}
+// what autoPostPlan needs to know about these reels. Read fresh every time, and strict: a fault throws, so it never looks like "not posted" or "not held"
+export async function uploadState(env, db, names, approvals = []) {
+  const all = (q) => listOf(db.prepare(q), q);
+  // every post, also of reels whose approval has lapsed since: the gap between two re.toggle pieces must still see them (27 Dec 2026)
+  const rows = {}; for (const r of await all('SELECT * FROM ig_publish')) rows[r.reel] = r;
+  const tries = {}; for (const r of await all('SELECT reel, n FROM auto_try')) tries[r.reel] = r.n;   // a trial's tries are kept under its key (trial:<day>)
+  const trials = {}; for (const r of await all('SELECT * FROM ig_trial')) trials[r.day] = r;
+  const video = {}; for (const n of names) video[n] = !!(env.REELS && (await env.REELS.head('v/' + n + '.mp4')));
+  // only these reels' own marks (25 Dec 2026): the whole list was read three times every 2 minutes
+  return { uploaded: new Set((await marksOf(db, names)).map((r) => r.id)), holds: new Set((await all('SELECT reel FROM auto_hold')).map((r) => r.reel)),
+    off: new Map((await all('SELECT ch, at FROM auto_switch WHERE off = 1')).map((r) => [r.ch, r.at])), rows, tries, video, approvals, trials };
+}
+// lets go of claims whose run was cut off before GitHub had the job. Tied to the very claim it read (its time), so of two timers doing this in the same
+// second neither can remove the claim the other has just made. If the job did start after all, both jobs end at the same guard (post-once): one post
+export async function dropLost(db, now) {
+  for (const [table, id] of [['ig_publish', 'reel'], ['ig_trial', 'day']])
+    for (const r of await listOf(db.prepare(`SELECT ${id} AS id, at FROM ${table} WHERE state = 'queued' AND line = '${STARTING}'`), table))
+      if (now - Date.parse(r.at) > AUTO_LOST_MS) await db.prepare(`DELETE FROM ${table} WHERE ${id} = ?1 AND at = ?2 AND state = 'queued' AND line = '${STARTING}'`).bind(r.id, r.at).run();
+}
+// starts one upload that autoPostPlan said to post. The claim is one database write, and only the timer whose write changed the row starts the job.
+// The claim carries the real time (clock), not the run's scheduled one: a run that starts late would otherwise make a claim that already looks cut off.
+// handOver (the small timer): a start GitHub did not take is let go again, uncounted, for the app's timer; its own failed start is the one that counts and warns.
+// -> { code: 'started' | 'busy' | 'no-line' | 'failed', why }
+export async function startUpload(env, db, x, caps, now, { fetchFn = fetch, clock = () => now, handOver = false } = {}) {
+  const token = wakeToken(env), t = new Date(clock()).toISOString(), stale = new Date(now - POST_STALE_MS).toISOString();
+  let inputs, claim;
+  if (x.trial) {   // a trial: claim the day's ig_trial row (the lock), then ig-publish posts it as an Instagram TRIAL reel (never a normal post)
+    const tg = reviewTarget(x.key, caps), q = ((/-r$/.test(x.tday) ? TRIAL_PLAN.reposts : TRIAL_PLAN.queue) || []).find((y) => y && y.day === x.tday.slice(0, 10)) || {};
+    if (!tg || tg.reel !== x.reel || !tg.first) return { code: 'no-line', why: 'no first line in the trial plan' };
+    claim = await db.prepare(`INSERT INTO ig_trial (day, ch, reel, first_line, kind, why, state, line, error, media_id, permalink, at, started) VALUES (?1, 'web', ?2, ?3, ?4, ?5, 'queued', '${STARTING}', NULL, NULL, NULL, ?6, ?6) ON CONFLICT(day) DO UPDATE SET reel = excluded.reel, first_line = excluded.first_line, kind = excluded.kind, why = excluded.why, state = 'queued', line = '${STARTING}', error = NULL, media_id = NULL, permalink = NULL, at = ?6, started = ?6 WHERE ig_trial.state = 'failed' OR (ig_trial.state <> 'posted' AND ig_trial.at < ?7) OR (ig_trial.state = 'posted' AND ig_trial.at < ?8)`)
+      .bind(x.tday, x.reel, tg.first.slice(0, 300), String(q.kind || '').slice(0, 20) || null, String(q.why || '').slice(0, 300) || null, t, stale, ((AUTO_CONFIG.again || []).find((a) => a.key === x.key && a.reel === x.reel) || {}).before || '').run();
+    inputs = { reel: x.reel, channel: 'web', auto: '1', trial: TRIAL_PLAN.graduation === 'SS_PERFORMANCE' ? 'SS_PERFORMANCE' : 'MANUAL', first_line: tg.first, trial_day: x.tday };
+  } else {
+    claim = await db.prepare(`INSERT INTO ig_publish (reel, ch, state, line, error, media_id, permalink, at, started) VALUES (?1, ?2, 'queued', '${STARTING}', NULL, NULL, NULL, ?3, ?3) ON CONFLICT(reel) DO UPDATE SET state = 'queued', line = '${STARTING}', error = NULL, media_id = NULL, permalink = NULL, at = ?3, started = ?3 WHERE ig_publish.state = 'failed' OR (ig_publish.state <> 'posted' AND ig_publish.at < ?4)`)
+      .bind(x.reel, x.ch, t, stale).run();
+    inputs = { reel: x.reel, channel: x.ch, auto: '1' };
+  }
+  if (!claim || !claim.meta || claim.meta.changes !== 1) return { code: 'busy', why: '' };
+  let res = null;
+  if (token) { try { res = await fetchFn(`https://api.github.com/repos/${POST_REPO}/actions/workflows/ig-publish.yml/dispatches`, { method: 'POST',
+    headers: { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json', 'User-Agent': 'studio-app', 'X-GitHub-Api-Version': '2022-11-28', 'Content-Type': 'application/json' },
+    body: JSON.stringify({ ref: 'main', inputs }), signal: AbortSignal.timeout(20e3) }); } catch { /* below */ } }
+  const why = !token ? 'The studio has no GitHub key to start the post job.' : !res ? 'GitHub did not answer.' : res.status !== 204 ? 'GitHub refused to start the post job (HTTP ' + res.status + ').' : '';
+  // the answer and the counted try are saved together, and only while the row is still this claim's own (the job may already have reported its first step)
+  const [table, id, val] = x.trial ? ['ig_trial', 'day', x.tday] : ['ig_publish', 'reel', x.reel];
+  if (why && handOver) { await db.prepare(`DELETE FROM ${table} WHERE ${id} = ?1 AND started = ?2 AND state = 'queued' AND line = '${STARTING}'`).bind(val, t).run(); return { code: 'failed', why }; }
+  await db.batch([db.prepare('INSERT INTO auto_try (reel, n, at, why) VALUES (?1, 1, ?2, ?3) ON CONFLICT(reel) DO UPDATE SET n = auto_try.n + 1, at = excluded.at, why = excluded.why').bind(x.trial ? x.key : x.reel, t, x.why),
+    why ? db.prepare(`UPDATE ${table} SET state = 'failed', line = 'Failed', error = ?2, at = ?3 WHERE ${id} = ?1 AND started = ?4 AND line = '${STARTING}'`).bind(val, why, t, t)
+      : db.prepare(`UPDATE ${table} SET line = '${STARTED}' WHERE ${id} = ?1 AND started = ?2 AND line = '${STARTING}'`).bind(val, t)]);
+  return why ? { code: 'failed', why } : { code: 'started', why: x.why };
+}
+// ---- which timer starts uploads. The small one leaves a sign of life (upload_beat) after every run that could read everything. The app's timer steps in
+// when that sign is over 5 minutes old (a job starts 10 minutes before his time, so a post is still on time), is not "live" ("dry", or "failed": GitHub did not
+// take a start of its own, e.g. a bad key), or comes from another
+// release than its own. The small one starts nothing while its release differs from the app's: its list of captions could be out of date.
+export const BEAT_MS = 5 * 60e3;
+export const UPLOAD_DDL = ['CREATE TABLE IF NOT EXISTS upload_beat (id TEXT PRIMARY KEY, at TEXT NOT NULL, release TEXT, mode TEXT NOT NULL)',
+  'CREATE TABLE IF NOT EXISTS upload_log (key TEXT NOT NULL, due TEXT NOT NULL, who TEXT NOT NULL, at TEXT NOT NULL, act TEXT NOT NULL, PRIMARY KEY (key, due, who, act))'];
+export const beatsOf = async (db) => Object.fromEntries((await listOf(db.prepare('SELECT id, at, release, mode FROM upload_beat'), 'upload_beat')).map((r) => [r.id, r]));
+export const beat = (db, id, release, mode, now) => db.prepare('INSERT INTO upload_beat (id, at, release, mode) VALUES (?1, ?2, ?3, ?4) ON CONFLICT(id) DO UPDATE SET at = excluded.at, release = excluded.release, mode = excluded.mode').bind(id, new Date(now).toISOString(), release || '', mode).run();
+export const mustStandIn = (b, release, now) => !b || b.mode !== 'live' || !release || b.release !== release || !(now - Date.parse(b.at) < BEAT_MS);
+export const logStart = (db, who, x, act, now) => db.prepare('INSERT OR IGNORE INTO upload_log (key, due, who, at, act) VALUES (?1, ?2, ?3, ?4, ?5)').bind(x.key, new Date(x.due).toISOString(), who, new Date(now).toISOString(), act).run();

@@ -72,6 +72,13 @@ async function verdict(r, t) {
     if (lost.length) throw new Error('sent back, but not told: ' + lost.join(', ')); }
   console.log(pr ? `VERDICT -> inbox PR #${target}: ${t}` : `VERDICT -> no inbox for ${r}; App verdicts issue #${target}: ${t}`);
 }
+export function batchComment(box, t, when = istNow()) {
+  const l = t.split(/\n(?=(?:REVIEW|REF|ASK) )/), has = (w) => l.some((x) => x.startsWith(w));
+  return `**${l.length === 1 ? 'One answer' : l.length + ' answers'} from the client, in the app (sent together, ${when})**\n\n` + l.map((x) => '- `' + x.replace(/`/g, "'").replace(/\s*\n\s*/g, ' ') + '`').join('\n') + '\n\n'
+    + [has('REVIEW') && 'SEND BACK: start from his words, then look for anything else a viewer would feel; the new version goes up under the same name and waits for his review again. Tell the coordinator in one line. APPROVED or undone after that: stop, and leave the film as it is.',
+      has('REF') && 'References: read them with asks.yml (action refs), mark them at once with refs-done, state new, note "Being studied", study them into design/references.md, then refs-done with state studied and one or two plain lines he can read.',
+      has('ASK') && 'Asks: read them with asks.yml (action read), pass each on to the thread that asked, then clear it (action clear).'].filter(Boolean).join('\n\n');
+}
 // the morning usage answer (client 21 Dec 2026): one comment a day on the open "Weekly usage" issue (label usage-log); the 06:00 audit and each 11:00 build read the newest
 async function usage(t) {
   const m = /^USAGE (\d{1,3})%/.exec(t); if (!m) throw new Error('usage needs "USAGE <n>%"');
@@ -98,6 +105,9 @@ async function ref(t) {
   const ask = /^ASK ([a-z0-9-]{1,60})$/.exec(t || '');   // an ask answered in the "Needs you" row (24 Dec 2026): the id only, the answer stays in the app
   if (ask) { const p = await findPr('app') || await open('app'), k = await gh('POST', `/repos/${REPO}/issues/${p.number}/comments`, { body: `**Ask answered: ${ask[1]}** (the client, in the app, ${istNow()})\n\nRead it with the "Owner answers" workflow (asks.yml, action read: ANSWER ${ask[1]}), pass it on to the thread that asked, then clear it (action clear, ["${ask[1]}"]).` });
     if (k.s !== 201) throw new Error('comment: HTTP ' + k.s); console.log(`ASK ${ask[1]} -> inbox PR #${p.number}`); return; }
+  // several answers in one message, after he has been quiet for 10 minutes (src/calm.js, from 30 Dec 2026): one comment on one inbox
+  const bt = /^BATCH ([a-z0-9]+)\n([\s\S]+)$/.exec(t || '');
+  if (bt) { if (!STANDING.includes(bt[1])) throw new Error('no such inbox: ' + bt[1]); await say(bt[1], batchComment(bt[1], bt[2])); return; }
   if (/^STUDIO CARD: /.test(t || '')) { await say('app', `**${t}** (${istNow()})\n\nApp thread: look at the red card in the app and tell the coordinator. No details here: this is public.`); return; }
   // "Ask Claude to draft" in the Library's comments (client 25 Dec 2026): its own standing pull request, inbox/comments. Never a comment's words, id or writer.
   if (t === 'COMMENTS draft') { const p = await findPr('comments') || await open('comments'), k = await gh('POST', `/repos/${REPO}/issues/${p.number}/comments`, { body: `**The client asked for drafted replies** (in the app, ${istNow()})\n\nComments thread: run \`node scripts/comments.mjs todo\`, draft the ones marked "asked", and send them back with \`draft\` (scripts/comments.mjs). Never write a comment here: this is public.` });

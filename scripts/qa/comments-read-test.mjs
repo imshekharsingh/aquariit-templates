@@ -45,6 +45,8 @@ r = await ig((p) => p.startsWith('/gone') ? err(400, 100, 33) : p.startsWith('/n
 ok('one bad post does not stop the others', r.map((x) => x.error).join() === 'gone,network,network,' && r[3].complete);
 ok('no answer carries the token', !JSON.stringify(r).includes(TOKEN));
 
+{ const h = (await ig((p, q) => ({ data: [{ id: 'c1', text: 'x', username: 'fan', timestamp: T, hidden: true }, { id: 'c2', text: 'y', username: 'fan', timestamp: T, hidden: false }] }), [{ id: 'm1', count: 2 }]))[0].rows; ok('Instagram: hidden comments are marked', h[0].hidden === true && h[1].hidden === false);
+  const o = (await ig((p, q) => (/hidden/.test(q.get('fields')) ? err(400, 100) : { data: [{ id: 'c1', text: 'x', username: 'fan', timestamp: T }] }), [{ id: 'm1', count: 1 }]))[0]; ok('Instagram: without the hidden mark the comments are still read', o.complete && o.rows.length === 1 && !('hidden' in o.rows[0])); }
 // ---------- YouTube ----------
 const yc = (id, who, text, at) => ({ id, snippet: { textDisplay: text, authorDisplayName: '@Fan', authorChannelId: { value: who }, likeCount: 2, publishedAt: at } });
 const thread = (id, n, replies, at) => ({ id, snippet: { totalReplyCount: n, topLevelComment: yc(id, 'UCfan', 'Why @Fan-1?', at) }, replies: replies && { comments: replies } });

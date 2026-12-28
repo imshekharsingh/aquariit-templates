@@ -1,0 +1,35 @@
+<!-- ONE BIG PART (28 Dec 2026, morning audit): what `node scripts/starter.mjs web <slug> --nov --one` puts into scripts/kit/nov-starter.html.
+     One thing fills the card from frame 0 and repeats the same fault until the rule is in, then makes the same move right. No second card until the code
+     comes. Example: a clock hand that swings backwards when it passes 12. A section runs from its @@ line to the next. -->
+@@css
+#clk{left:69px;top:45px;width:330px;height:330px}
+@@object
+  <svg id="clk" class="a" viewBox="-165 -165 330 330"><circle r="158" fill="#24222a" stroke="#34303c" stroke-width="4"/><g id="marks"></g><path id="trail" fill="none" stroke="#ff5a4a" stroke-width="16" stroke-linecap="round"/><g id="hand"><path id="needle" d="M0 26V-116" stroke="#f2efe8" stroke-width="14" stroke-linecap="round"/></g><circle id="hub" r="15" fill="#f2efe8"/></svg>
+@@topic
+  // CHANGE: TEXT = the config's voice.text, word for word. The opening sentence is the question; the scene keys on the words "fix", "now" and "works".
+  var TEXT = "Why does your clock hand swing backwards? At twelve, the count starts again at zero. So the browser turns the hand all the way back. Here's the fix: never start again, just keep counting. Now twelve is one more step, and the hand moves on. Works on clocks, dials and arrows.";
+  // CHANGE: words of the captions that light up (red = the fault, before the fix; accent = the fix, after it)
+  var RED = /^(zero|back|again)$/i, ACC = /^(keep|counting|step|moves)$/i;
+  // OPEN 'fault': the part is already going wrong at frame 0. 'rewind': the FIXED part for a second, the picture runs back, then it breaks
+  var OPEN = 'fault';                                                                         // CHANGE: 'fault' or 'rewind' (starter flag --rewind)
+  var DECK = 'one';                                                                           // the card stays tall; the deck only comes with the code and at the end
+  var FAULT = { label: 'ALL THE WAY BACK' }, FIXED = { label: 'ONE MORE STEP' };                 // CHANGE
+  var HUD = ['CLOCK · <b>LIVE</b>', 'HAND TURNS <b class="r">BACK</b>', 'JS <b>1 COUNTER</b>', 'HAND TURNS <b class="y">ON</b>'];                               // CHANGE
+  var TAG = ['WATCH THE HAND', 'THE FIX', 'NO WAY BACK'];                                        // CHANGE
+  var CODE = '<b>ticks += 1</b>  <span class="dim">// never back to 0</span>\nhand.style.rotate =\n  <b>ticks * 30</b> + "deg"';   // CHANGE: the rule, 3 lines or fewer
+  var CODE_WHERE = 'KEEP COUNTING', USES = ['Clocks', 'Dials', 'Arrows'], SEND = 'NEVER START AGAIN AT ZERO';                              // CHANGE
+  var STEP = .16, SWING = .46, REST = .1, PER = 11 * STEP + SWING + REST, HIT = PER - SWING - REST;   // one lap: 11 steps, then the move that goes wrong. HIT = when it is heard
+  // CHANGE: the part. A pure function of t. It repeats the same move all the way; the one move that was wrong is right from the first lap that ends after the rule is in
+  function drawObject(k, fixed, t){
+    var u = t + (RW ? 0 : HIT - .3), n = Math.floor(u / PER), p = u - n * PER, i = Math.min(10, Math.floor(p / STEP)), w = cl((p - HIT) / SWING);
+    var ok = RW && t < R.mid || n * PER + HIT - (RW ? 0 : HIT - .3) >= A.now - .3 || RW && t < R.t1, a = (i + out(cl((p - i * STEP) / .1))) * 30, s = io(w);   // u starts just before the wrong move: it is on screen by 0.5 s
+    if (p >= HIT) a = ok ? 330 + 30 * out(cl((p - HIT) / .1)) : 330 * (1 - s);
+    var bad = p >= HIT && !ok, x = function(d, r){ return (Math.sin(d * Math.PI / 180) * r).toFixed(1) + ' ' + (-Math.cos(d * Math.PI / 180) * r).toFixed(1); };
+    $('hand').setAttribute('transform', 'rotate(' + a.toFixed(2) + ')');
+    $('needle').setAttribute('stroke', bad ? '#ff5a4a' : fixed ? '#ffb547' : '#f2efe8'); $('hub').setAttribute('fill', bad ? '#ff5a4a' : fixed ? '#ffb547' : '#f2efe8');
+    $('trail').setAttribute('d', bad && a < 329 ? 'M' + x(330, 92) + 'A92 92 0 ' + (330 - a > 180 ? 1 : 0) + ' 0 ' + x(a, 92) : ''); $('trail').setAttribute('opacity', bad ? (.5 * (1 - cl((w - .75) / .25))).toFixed(2) : 0);
+    if (!$('marks').childNodes.length) $('marks').innerHTML = Array.from({ length: 12 }, function(_, m){ return '<path d="M0-138V' + (m % 3 ? -126 : -116) + '" transform="rotate(' + m * 30 + ')" stroke="' + (m ? '#8d877c' : '#f2efe8') + '" stroke-width="' + (m % 3 ? 5 : 9) + '" stroke-linecap="round"/>'; }).join('');
+  }
+@@hook
+<span class="ln"><span>Why</span> <span>does</span> <span>your</span> <span>clock</span></span><span class="ln"><span>hand</span> <span>swing</span> <span class="acc">backwards?</span></span>
+@@end

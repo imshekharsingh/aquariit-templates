@@ -285,13 +285,16 @@ jobs:
           cp "$CFG" "out/$NAME.json"
           # the app plays this full-quality file (owner, 11 Nov 2026; the 720p -play copy is no longer made): its moov atom must come first
           node scripts/showreel/mp4boxes.mjs "out/$NAME.mp4" --need-moov-first
-          for f in "$NAME.mp4" "$NAME-review.png" "$NAME-cover.jpg" "$NAME.json"; do bash scripts/r2.sh put "out/$f" || exit 1; done
-          # the render's version (owner, 4 Dec 2026): c/versions/<name>.json counts every render of this name; a copy of the MP4 stays playable
-          # as v/ver/<name>-v<N>.mp4 after the next render replaces <name>.mp4 (scripts/showreel/versions.mjs)
+          # the render's version (owner, 4 Dec 2026): c/versions/<name>.json counts every render of this name. The film it replaces is kept first as
+          # v/ver/<name>-v<N-1>.mp4, so it stays playable; the new film is stored once, not twice (26 Dec 2026; scripts/showreel/versions.mjs)
           bash scripts/r2.sh get "c/versions/$NAME.json" versions.json >/dev/null 2>&1 || rm -f versions.json
           VER=$(node scripts/showreel/versions.mjs add versions.json "$NAME" "$GITHUB_RUN_ID") || exit 1
+          OLD="v/ver/$NAME-v$((VER-1)).mp4"
+          if [ "$VER" -gt 1 ] && ! bash scripts/r2.sh get "$OLD" kept.mp4 >/dev/null 2>&1 && bash scripts/r2.sh get "v/$NAME.mp4" old.mp4 >/dev/null 2>&1; then
+            bash scripts/r2.sh put old.mp4 "$OLD" || echo "::warning::v$((VER-1)) was not kept"; fi
+          rm -f kept.mp4 old.mp4
+          for f in "$NAME.mp4" "$NAME-review.png" "$NAME-cover.jpg" "$NAME.json"; do bash scripts/r2.sh put "out/$f" || exit 1; done
           bash scripts/r2.sh put versions.json "c/versions/$NAME.json" || exit 1
-          bash scripts/r2.sh put "out/$NAME.mp4" "v/ver/$NAME-v$VER.mp4" || echo "::warning::the v$VER copy was not kept; the newest still plays"
           # a swapped film: a small copy of the one before it lasts past the 15-day clean-up, for the Lab's version rows (client 24 Dec 2026)
           if [ "$VER" -gt 1 ]; then bash scripts/r2.sh lab "v/ver/$NAME-v$((VER-1)).mp4" "$NAME-v$((VER-1))" || echo "::warning::no lasting copy of v$((VER-1))"; fi
           echo "VER=$VER" >> "$GITHUB_ENV"

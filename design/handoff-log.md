@@ -8,6 +8,10 @@ Format (at most 6 lines):
 
 
 
+## 28 Dec 2026 ~06:45 IST · claude/project-thread-oosmfb · Morning audit and Monday review
+- Numbers, review outcome and next reads: design/archive/grade-ledger.md, core-proposals.md, open-items 85 / 90 / 94 / 95. No new reference.
+- Kit K19: `node scripts/starter.mjs web <slug> --nov --one` (one big part repeats its fault until the fix). First use: clock hand web trial for Sat 2 Jan 12:00 IST, built by today's 10:51 web build.
+
 ## 27 Dec 2026 ~23:50 IST · claude/night-photos-render-fix · Night photo film: the render that failed twice
 - Cause: nit.py loaded ui_zoom.png, which is git-ignored and only existed on the builder's machine. The scene no longer needs it; checked in a clean checkout. A newer "since" in its queue entry starts the render again.
 - Before queuing a scene, render one small frame from a clean checkout (git worktree), not from the working folder.
@@ -5737,3 +5741,35 @@ showreel-c3-why-escalator-brushes (Blender finish run 51511564870, 26.0 s, 38,63
 - 27 Dec 22:26 IST (app thread): re.toggle Loading (showreel-toggle-22-loading), 2026-12-30 20:00, for approval.
 - 27 Dec 22:34 IST (app thread): re.toggle Delivered (showreel-toggle-32-domino), 2026-12-30 21:00, for approval.
 - 27 Dec 23:06 IST (app thread): re.toggle Private is parked and hidden (client: the curtain doesn't look good). Files stay.
+- 28 Dec 00:27 IST (app thread): re.toggle Pairing (showreel-toggle-31-pairing), 2026-12-29 17:00, for approval.
+- 28 Dec 00:27 IST (app thread): re.toggle Sunny soon (showreel-toggle-21-weather), 2026-12-29 18:00, for approval.
+- 28 Dec 00:27 IST (app thread): re.toggle Syncing (showreel-toggle-30-cradle), 2026-12-29 19:00, for approval.
+- 28 Dec 00:27 IST (app thread): re.toggle Loading (showreel-toggle-22-loading), 2026-12-29 20:00, for approval.
+- 28 Dec 00:27 IST (app thread): re.toggle Typing (showreel-toggle-23-typing), 2026-12-29 21:00, for approval.
+- 28 Dec 00:27 IST (app thread): re.toggle Delivered (showreel-toggle-32-domino), 2026-12-29 22:00, for approval.
+- 28 Dec 00:28 IST (app thread): re.toggle Downloading (showreel-toggle-29-marble), 2026-12-30 12:00, for approval.
+- 28 Dec 00:28 IST (app thread): re.toggle New year (showreel-toggle-27-newyear), 2026-12-31 23:00, for approval.
+- 27 Dec 21:45 IST (app thread): Uploads run first in the 2-minute timer; a start cut off between the claim and GitHub ("Starting (studio)") is started again after 4 min, once; a hand post with an edited first line is recognised by the words below it.
+- "He always said no." and "Years earlier, he lost a button." (story_button.captions.json), so the jump back in time is clear. finish.py has a new "serif" option: the story films' own type, laid on without a new 3D render. The new film needs a fresh approval for Tue 29 Dec 13:00.
+- The finished film passed the coordinator's look, so it shows in the app and needs the client's approval. "Eaten?" moves from Sat 2 to Tue 12 Jan (date only; it had no approval yet). Look up (Sat 9 Jan) renders next.
+- 28 Dec 06:25 IST (app thread): for approval: Tech air purifier (Thu 31 Dec 14:00; 4K TV moves to Fri 8 Jan, one reel a slot), web 124-popvanish (1 Jan), 127-goodtap (5 Jan), 125-darkhalf (7 Jan). 108-flipback and 112-photogap are hidden and 92-kbcover moves to 2027-01-09, because two approved reels in one slot would both upload; unhide one if its new reel is not approved.
+- 28 Dec 06:40 IST (app thread): the app's timer wakes the uploads thread when an approved reel is missed (alert-2; the re.toggle queue's own times count), ig-publish looks once more that a reel is only once on the account, and private-view refuses to print keys (no-keys-in-logs).
+- 28 Dec 06:40 IST (app thread): Tech night photos for approval, Sat 2 Jan 14:00; the soundbar moves to Sat 9 Jan (one reel a slot).
+- 110-menuunder: no tilt any more; one flat page repeats the fault until the fix. Same voice and caption, new cover. Hidden until its new film is stored; the queue renders it again.
+- 92-kbcover is hidden: its stored film would be deleted about three hours before its Sat 9 Jan slot, and 122-barhide has that day.
+- Lab: the keyboard comparison row is gone with it, and the look row's V5 shows the timer reel (25 Dec, same look).
+- 28 Dec 06:50 IST (app thread): One Last Thing 'Look up' for approval, Sat 9 Jan 13:00.
+- 28 Dec (messages): src/messages.js: read from Instagram when the client opens them, never stored; the database keeps a count and times per channel (message_mark). Main sign-in only.
+- 28 Dec (messages): Once a day the 6 PM number read knocks on /api/messages/check (scripts/messages-check.mjs); a new message = a line on Today, a number on the button, one phone notice naming the channel only. Nothing on the timer.
+- 28 Dec (messages): Privacy page changed in the same release. Library bar: the reel count gives way to the Messages button, and "Sort: " is dropped beside it.
+- 28 Dec (messages): To check live: the first daily look, a test message, whether "Open in Instagram" (ig.me/m/<name>) opens the chat on an iPhone.
+- 28 Dec 07:20 IST (app thread): ig-collect.yml did not load after #5070 (a ": " in a one-line run:); fixed, and npm run check now reads every workflow file (scripts/qa/workflows-parse-test.mjs). The alert now really looks at every finished upload.
+- 28 Dec 07:25 IST (app thread): a release now waits by itself for an upload that is close, never goes out without the database or the video store, and steps back when the app can't do an upload (scripts/release-gate.mjs).
+- 28 Dec 07:45 IST (app thread): 110-menuunder shown for approval again, Sun 3 Jan 14:00.
+- 28 Dec 08:00 IST (app thread): a small upload timer of its own (Worker aquarii-uploads), in DRY mode: it starts nothing. Compare a full day, then the uploads and access threads decide on live.
+- 28 Dec 08:10 IST (app thread): the store stays under 10 GB by itself (films go only once posted; Prashant's yes 26 Dec 4:50 PM), studied references become small copies, Growth shows "Limits and storage".
+- 28 Dec 08:25 IST (app thread): Library comments: hide and bring back a viewer's comment, correct our own YouTube reply. Only on the client's tap; privacy page says so.
+- 27 Dec 12:22 IST (app thread): new showreel-toggle-15-bass (re.toggle, 2027-01-02 13:30) unhidden for approval, passed on frames by the coordinator; only the date of showreel-toggle-10-undo moves, to 2027-01-06 (not approved).
+- 27 Dec 07:00 IST (app thread): Library > Web has Main reels | Trials; a trial that is ready to share shows behind the bell with its link, and Done is checked on Instagram first (ig_media.shared).
+- 28 Dec 08:55 IST (app thread): calmer messages from Wed 30 Dec 00:00 (src/calm.js; client 24 Dec "keep it in moderation"): an approval wakes nobody; not fit, references and answers wait 10 quiet minutes, then one comment (BATCH) on one inbox; within 2 h of its time at once; re.toggle joins 4 Jan. Off: CALM_FROM.
+- 28 Dec 08:50 IST (app thread): the storage card is red only from 10 GB, after the clearing has run (it showed at 9.0 this morning).

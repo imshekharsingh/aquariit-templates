@@ -10,7 +10,8 @@
    web-nov-classic; type and layout from 106-headshake.html, its own scene).
    The fault: a sticky header is a stacking context of its own, so z-index: 9999 on the menu inside it only counts inside the header. The header has
    no z-index, the card is positioned and comes later in the HTML, so the card is painted on top of both. Fix: header { z-index: 1; }.
-   Four sheets in one 3D space: seen flat they are the page; tilted, you see which sheet lies on which. Every frame a pure function of t. */
+   One flat page, one move (28 Dec audit, kit K19): the menu opens under the card again and again, its number growing, a dashed line where the hidden part
+   should be, until the header has a number; the same move then lands on top. Every frame a pure function of t. */
 :root{--ink:#121110;--paper:#f2efe8;--dim:#8d877c;--surface:#1c1a1f;--rule:#34303c;--row:#24222a;--acc:#ffb547;--red:#ff5a4a;--f:'Bricolage Grotesque',system-ui,sans-serif;--m:'JetBrains Mono',ui-monospace,monospace;--u:'Inter',system-ui,sans-serif}
 *{box-sizing:border-box;margin:0}
 html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:var(--paper);font-family:var(--f);-webkit-font-smoothing:antialiased}
@@ -23,9 +24,9 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
 #hook .ln > span{display:inline-block;transform-origin:0 80%}
 #hook .acc{color:var(--acc)}
 /* the page as four sheets (canvases) in one 3D space */
-#scr{left:36px;top:240px;width:468px;height:306px;transform-origin:50% 0;perspective:1500px;perspective-origin:50% 40%}
-#w3{position:absolute;left:0;top:0;width:468px;height:306px;transform-style:preserve-3d}
-#w3 canvas{position:absolute;left:0;top:0;width:468px;height:306px}
+#scr{left:36px;top:240px;width:468px;height:370px;transform-origin:50% 0;perspective:1500px;perspective-origin:50% 40%}
+#w3{position:absolute;left:0;top:0;width:468px;height:370px;transform-style:preserve-3d}
+#w3 canvas{position:absolute;left:0;top:0;width:468px;height:370px}
 /* the deck: the scroll line and where you are -> the rule -> once, and it stays -> where it applies */
 #deck{left:36px;width:468px;border-radius:20px;background:var(--surface);overflow:hidden;box-shadow:inset 0 0 0 1px var(--rule)}
 #deck > .lay{position:absolute;left:0;top:0;right:0;bottom:0}
@@ -36,17 +37,17 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
 #rule{display:flex;align-items:center;padding:0 24px;font:700 36px/1 var(--u);letter-spacing:-.02em;color:var(--acc);opacity:0;white-space:nowrap}
 #uses{display:flex;gap:12px;align-items:center;padding:0 22px}
 #uses span{height:40px;padding:0 16px;border-radius:20px;background:rgba(255,181,71,.12);color:var(--acc);font:600 18px/40px var(--u);white-space:nowrap}
-#deckL{left:36px;font:700 18px/1 var(--m);letter-spacing:.12em;white-space:nowrap}
+#deckL{left:36px;font:700 34px/1.05 var(--f);font-variation-settings:'opsz' 36;letter-spacing:-.015em;white-space:nowrap}
 #cap{left:36px;right:60px;top:712px;font:700 34px/1.05 var(--f);font-variation-settings:'opsz' 36;letter-spacing:-.015em}
 #cap span{display:inline-block;margin-right:.24em}
 </style>
 </head>
 <body>
-<div id="lbl" class="a">LAYERS</div>
+<div id="lbl" class="a">SHOP PAGE</div>
 <div id="hud" class="a"></div>
 
 <div id="hook" class="a" data-hook><span class="ln"><span>Why</span> <span>is</span> <span>your</span> <span>menu</span></span><span class="ln"><span class="acc">stuck</span> <span>under</span> <span>the</span> <span>card?</span></span></div>
-<div id="scr" class="a" data-subject data-ui><div id="w3"><canvas id="q0" width="1404" height="918"></canvas><canvas id="q1" width="1404" height="918"></canvas><canvas id="q2" width="1404" height="918"></canvas><canvas id="q3" width="1404" height="918"></canvas></div></div>
+<div id="scr" class="a" data-subject data-ui><div id="w3"><canvas id="q0" width="1404" height="1110"></canvas><canvas id="q1" width="1404" height="1110"></canvas><canvas id="q2" width="1404" height="1110"></canvas><canvas id="q3" width="1404" height="1110"></canvas></div></div>
 <div id="deck" class="a">
   <div id="sp" class="lay"><div class="n1" id="nA" style="left:26px"></div><div class="n2" id="lA" style="left:30px"></div><div class="n1" id="nB" style="left:236px"></div><div class="n2" id="lB" style="left:240px"></div></div>
   <div id="cd" class="lay"></div>
@@ -70,7 +71,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     WORDS.forEach(function(w){ w.d = w.w; for (var k = j; k < Math.min(T.length, j + 4); k++) if (norm(T[k]) === norm(w.w)) { w.d = T[k]; j = k + 1; break; } }); }
   // the sheets, drawn at 3x; a sheet is only drawn again when what is on it changes
   var KEY = {};
-  function sheet(i, key, fn){ if (KEY[i] === key) return; KEY[i] = key; var c = $('q' + i).getContext('2d'); c.setTransform(3, 0, 0, 3, 0, 0); c.clearRect(0, 0, 468, 306); fn(c); }
+  function sheet(i, key, fn){ if (KEY[i] === key) return; KEY[i] = key; var c = $('q' + i).getContext('2d'); c.setTransform(3, 0, 0, 3, 0, 0); c.clearRect(0, 0, 468, 370); fn(c); }
   function box(c, x, y, w, h, q, f, st, lw){ c.beginPath(); c.roundRect(x, y, w, h, q); if (f) { c.fillStyle = f; c.fill(); } if (st) { c.strokeStyle = st; c.lineWidth = lw || 1.5; c.stroke(); } }
   function txt(c, t, x, y, f, col, al){ c.font = f; c.fillStyle = col; c.textAlign = al || 'left'; c.fillText(t, x, y); c.textAlign = 'left'; }
   function chip(c, x, y, t, f, col){ c.font = "700 20px 'JetBrains Mono'"; var w = c.measureText(t).width + 22; box(c, x - w, y, w, 32, 16, f); txt(c, t, x - w / 2, y + 23, "700 20px 'JetBrains Mono'", col, 'center'); }
@@ -81,9 +82,11 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     A = { its: at('its'), huge: at('huge'), only: at('only'), counts: at('counts'), inside: at('inside'), header: at('header'), h2: at('header', 2), no: at('no'), number: at('number'), lands: at('lands'), top: at('top'), both: at('top'),
       fix: at('fix'), num2: at('number', 2), h3: at('header', 3), not: at('not'), now: at('now'), up: at('up'), one: at('one'), takes: at('takes'), along: at('along'), works: at('works'), popups: at('dropdowns'), tooltips: at('popups'), drops: at('banners') };
     A.hookIn = (WORDS[HOOK_N - 1] ? WORDS[HOOK_N - 1].s - LEAD : 2) + .3; A.leave = Math.max(A.its - .5, A.hookIn + .2);
-    A.codeEnd = A.now - .7;
+    A.codeEnd = A.now - .7; A.turn = A.now - .05;   // the number is on the header and the menu opens on top, in one moment
     var lastW = WORDS[WORDS.length - 1]; DUR = Math.min(24.9, Math.max(20, lastW.e + 1.9)); window.DURATION = DUR;
-    SW = [[.1, 1], [.95, 1], [1.8, 1]]; for (var q = A.popups; q < DUR - 1.2; q += 2.6) SW.push([q, 2]);
+    // the menu opens every 2 s or so, wrong until the header goes up, right from then on
+    SW = [[.7, 1]]; var n = Math.max(1, Math.round((A.turn - .7) / 1.95)); for (var i = 1; i < n; i++) SW.push([.7 + (A.turn - .7) * i / n, 1]); SW.push([A.turn, 2]);
+    for (var q = A.turn + 2.4; q < DUR - 1.2; q += 2.4) SW.push([q, 2]);
     window.COVER = +(A.hookIn + .1).toFixed(2);
     window.HOLDS = [[DUR - 1.7, DUR, 'keep frame: the menu keeps opening on top of the card']];
     PH = []; var cur = [];
@@ -92,9 +95,9 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
       if (cur.length > 8) { var part = []; cur.forEach(function(j, kk){ part.push(j); if (/[,;]$/.test(WORDS[j].d) && part.length > 2 && kk < cur.length - 2) { PH.push(part); part = []; } }); PH.push(part); }
       else PH.push(cur);
       cur = []; } });
-    window.CALM = { dur: DUR, beats: [[0, A.fix - .2, 'the menu opens under the card'], [A.fix - .2, A.now - .1, 'the fix: a number on the header'], [A.now - .1, DUR, 'the header and its menu lie on top']],
-      steps: [[0, A.only - .2], [A.only - .2, A.fix - .3], [A.fix - .3, DUR, 'loop']],
-      moves: [[A.leave, A.leave + .55, 'the page rises'], [A.only, A.only + .9, 'the page tilts, its sheets come apart'], [A.up - .1, A.up + .6, 'the header goes above the card'], [A.takes, A.takes + .9, 'flat again']] };
+    window.CALM = { dur: DUR, beats: [[0, A.fix - .2, 'the menu opens under the card, again and again'], [A.fix - .2, A.now - .1, 'the fix: a number on the header'], [A.now - .1, DUR, 'the header and its menu lie on top']],
+      steps: [[0, A.fix - .5], [A.fix - .5, DUR, 'loop']],
+      moves: [[A.leave + .28, A.leave + .75, 'the page rises'], [A.fix - .4, A.fix + .15, 'the page makes room for the rule']] };
     buildCues();
   }
   // how far the menu is open: it opens again and again under the question and at the end
@@ -112,35 +115,33 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     var gone = io(P(t, A.leave, A.leave + .35));
     [].forEach.call($('hook').querySelectorAll('.ln > span'), function(sp, i){
       var s = WORDS[i] ? WORDS[i].s - LEAD : 0, k = out(P(t, s, s + .26));
-      sp.style.opacity = (.62 + .38 * cl((t - s) * 9)) * (1 - gone); sp.style.transform = 'translateY(' + (-(k * (1 - k)) * 24 - gone * 24) + 'px)'; });   // the whole question stands at frame 0, each word lights as it is said
+      sp.style.opacity = 1 - gone; sp.style.transform = 'translateY(' + (-(k * (1 - k)) * 24 - gone * 24) + 'px)'; });   // the whole question stands at full strength from frame 0, each word lifts as it is said
     // ---- the card: small under the question, full width from the tap on ----
-    var rise = io(P(t, A.leave + .1, A.leave + .55)), drift = Math.sin(t * .9) * 3 * (1 - rise);
-    show($('scr'), 1, (1 - rise) * 87 + drift, 1);
-    var ap = io(P(t, A.only - .1, A.only + .8)) * (1 - io(P(t, A.takes + .1, A.takes + .95))), up = io(P(t, A.up - .1, A.up + .55)), bad = up < .5, sway = Math.sin((t - A.only) * 1.2);
-    $('w3').style.transform = 'translateY(' + (68 * ap).toFixed(1) + 'px) rotateX(' + (57 * ap).toFixed(2) + 'deg) rotateZ(' + ((-24 + 2.2 * sway) * ap).toFixed(2) + 'deg) scale(' + (1 - .33 * ap).toFixed(3) + ')';
-    // height of each sheet above the page: the card (later in the HTML) over the header, until the header has a number
-    var hop = 12 * Math.sin(Math.PI * P(t, A.lands - .3, A.lands + .12)) * ap;
-    var zH = mix(1, 3, up) + ap * mix(26, 176, up), zM = zH + .5 + ap * 34, zC = 2 + ap * mix(200, 34, up) + hop;
-    var op = open(t), tilt = ap > .02, tray = Math.round(10 * win(t, A.inside, A.takes, .25)) / 10, lit = t >= A.num2;
-    var tries = t < A.leave ? ['1', '99', '999', '9999'][t < .95 ? 1 : t < 1.8 ? 2 : 3] : '9999';
-    [0, zH, zM, zC].forEach(function(z, i){ $('q' + i).style.transform = 'translateZ(' + z.toFixed(2) + 'px)'; });
-    var S1 = "600 20px Inter", S2 = "700 22px Inter";
-    sheet(0, 'a', function(c){ box(c, 1, 1, 466, 304, 26, '#1c1a1f', '#34303c', 2); });
+    var rise = io(P(t, A.leave + .28, A.leave + .75)), up4 = io(P(t, A.fix - .4, A.fix + .05));
+    show($('scr'), 1, mix(mix(40, -14, rise), -64, up4), 1);
+    var up = t >= A.turn - .02 ? 1 : 0, bad = !up;   // the menu is shut at that moment, so nothing jumps
+    var zH = up ? 3 : 1, zM = zH + .5, zC = 2;
+    var op = open(t), tray = Math.round(10 * win(t, A.inside, A.works - .4, .25)) / 10, lit = t >= A.turn - .16;
+    var turn = 0; SW.forEach(function(g){ if (t >= g[0]) turn++; }); var tries = ['99', '999', '9999', '9999'][Math.min(3, turn)];
+    [0, zH, zM, zC].forEach(function(z, i){ $('q' + i).style.zIndex = Math.round(z * 2); });
+    var S1 = "600 21px Inter", S2 = "700 24px Inter";
+    sheet(0, 'a', function(c){ box(c, 1, 1, 466, 368, 26, '#1c1a1f', '#34303c', 2); });
     sheet(1, 'h' + tray + lit + (t >= A.h2 && t < A.fix), function(c){
-      if (tray) { c.globalAlpha = tray; c.setLineDash([10, 8]); box(c, 8, 8, 452, 262, 22, null, up > .5 || lit ? '#ffb547' : '#ff5a4a', 3); c.setLineDash([]); c.globalAlpha = 1; }
-      box(c, 16, 16, 436, 62, 18, '#3a3446', '#544d63'); cup(c, 46, 47, 12, '#f2efe8'); txt(c, 'Juniper', 70, 55, "800 26px 'Bricolage Grotesque'", '#f2efe8'); txt(c, 'Menu', 362, 54, S2, '#f2efe8'); c.strokeStyle = '#f2efe8'; c.lineWidth = 2.6; c.beginPath(); c.moveTo(432, 43); c.lineTo(438, 50); c.lineTo(444, 43); c.stroke();
-      if (t >= A.h2) chip(c, 250, 31, lit ? '1' : 'none', lit ? '#ffb547' : '#ff5a4a', '#1c1a1f'); });
-    sheet(2, 'm' + op.toFixed(3) + tries, function(c){ if (op <= .01) return; var h = 178 * op; c.save(); c.beginPath(); c.rect(230, 84, 222, h + 2); c.clip();
-      box(c, 232, 86 - 178 * (1 - op), 218, 176, 18, '#55496b', '#7a6b93', 2); ['Coffee', 'Bakes', 'Gift cards'].forEach(function(n, i){ var y = 86 - 178 * (1 - op) + 44 + i * 50; txt(c, n, 254, y, S2, '#f2efe8'); if (i) { c.fillStyle = 'rgba(242,239,232,.14)'; c.fillRect(250, y - 34, 182, 1.5); } });
-      chip(c, 440, 96 - 178 * (1 - op), tries, '#1c1a1f', '#ffb547'); c.restore(); });
-    sheet(3, 'c', function(c){ var g = c.createLinearGradient(16, 132, 452, 270); g.addColorStop(0, '#ffc268'); g.addColorStop(1, '#f5a531'); c.fillStyle = g; c.beginPath(); c.roundRect(16, 132, 436, 132, 20); c.fill(); txt(c, 'Winter roast', 40, 186, "800 40px 'Bricolage Grotesque'", '#1c1a1f'); txt(c, 'Plum, cocoa, rye', 42, 218, S1, '#1c1a1f'); cup(c, 392, 196, 27, '#1c1a1f'); });
+      box(c, 16, 16, 436, 70, 20, '#3a3446', tray ? (lit ? '#ffb547' : '#ff5a4a') : '#544d63', tray ? 1.5 + 2 * tray : 1.5); cup(c, 48, 51, 13, '#f2efe8'); txt(c, 'Juniper', 74, 60, "800 28px 'Bricolage Grotesque'", '#f2efe8'); txt(c, 'Menu', 350, 59, S2, '#f2efe8'); c.strokeStyle = '#f2efe8'; c.lineWidth = 2.6; c.beginPath(); c.moveTo(424, 47); c.lineTo(430, 54); c.lineTo(436, 47); c.stroke();
+      if (t >= A.h2) chip(c, lit ? 245 : 266, 35, lit ? '1' : 'none', lit ? '#ffb547' : '#ff5a4a', '#1c1a1f'); });
+    sheet(2, 'm' + op.toFixed(3) + tries, function(c){ if (op <= .01) return; var h = 214 * op, y0 = 94 - 214 * (1 - op); c.save(); c.beginPath(); c.rect(210, 92, 244, h + 4); c.clip();
+      box(c, 220, y0, 231, 210, 20, '#55496b', '#7a6b93', 2); ['Coffee', 'Bakes', 'Gift cards'].forEach(function(n, i){ var y = y0 + 44 + i * 66; txt(c, n, 242, y, S2, '#f2efe8'); if (i) { c.fillStyle = 'rgba(242,239,232,.14)'; c.fillRect(238, y - 42, 194, 1.5); } });
+      chip(c, 440, y0 + 14, tries, '#1c1a1f', '#ffb547'); c.restore(); });
+    sheet(3, 'c' + (bad ? op.toFixed(3) : 'ok'), function(c){ var g = c.createLinearGradient(16, 160, 452, 354); g.addColorStop(0, '#ffc268'); g.addColorStop(1, '#f5a531'); c.fillStyle = g; c.beginPath(); c.roundRect(16, 160, 436, 194, 22); c.fill();
+      txt(c, 'Winter', 40, 218, "800 46px 'Bricolage Grotesque'", '#1c1a1f'); txt(c, 'roast', 40, 262, "800 46px 'Bricolage Grotesque'", '#1c1a1f'); txt(c, 'Plum, cocoa, rye', 42, 320, S1, '#1c1a1f'); cup(c, 326, 250, 40, '#1c1a1f');
+      var b = 94 + 210 * op; if (bad && b > 176) { c.save(); c.beginPath(); c.rect(200, 160, 260, 200); c.clip(); c.setLineDash([11, 8]); box(c, 220, 100, 231, b - 100, 20, null, '#d6301f', 4); c.restore(); } });
     // the part of the menu you cannot see, marked while it is under the card
     // ---- the deck: the line and where you are, the rule, once, uses ----
-    var dIn = out(P(t, A.leave + .35, A.leave + .7)), m1 = io(P(t, A.fix - .35, A.fix + .15)), m2 = io(P(t, A.now - .4, A.now - .05)), codeK = m1 * (1 - m2);
+    var dIn = out(P(t, A.fix - .3, A.fix + .05)), m1 = io(P(t, A.fix - .35, A.fix + .15)), m2 = io(P(t, A.now - .4, A.now - .05)), codeK = m1 * (1 - m2);
     var m4 = io(P(t, A.works - .35, A.works - .05));
     var dTop = 560, dH = 128 + 10 * codeK - 38 * m4, dk2 = $('deck');
     dk2.style.top = dTop + 'px'; dk2.style.height = dH + 'px'; dk2.style.opacity = dIn * rise; dk2.style.transform = 'translateY(' + ((1 - dIn) * 30) + 'px)';
-    $('sp').style.opacity = Math.max(win(t, A.leave + .3, A.fix - .12, .12), win(t, A.now - .1, A.works - .34, .12));
+    $('sp').style.opacity = win(t, A.now - .1, A.works - .34, .12);
     var ph = t < A.fix ? 0 : 1, k0 = P(t, A.its - .05, A.its + .2), k1 = P(t, A.no - .1, A.no + .15);
     $('nA').textContent = ph ? '1' : '9999'; $('nB').textContent = ph ? '9999' : 'None'; $('lA').textContent = ph ? 'Header' : 'Menu'; $('lB').textContent = ph ? 'Menu, inside it' : 'Header';
     $('nA').style.opacity = $('lA').style.opacity = k0.toFixed(2); $('nB').style.opacity = $('lB').style.opacity = (ph ? 1 : k1).toFixed(2);
@@ -149,8 +150,8 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     $('cd').innerHTML = typed(CODE, 8 + Math.floor((CODE_TXT.length - 8) * P(t, A.fix + .15, A.codeEnd)));
     $('uses').style.opacity = (P(t, A.works - .3, A.works - .15) * (1 - P(t, A.drops + .8 - .15, A.drops + .8))).toFixed(2); var rk = out(P(t, A.drops + .8 + .05, A.drops + .8 + .4)); $('rule').style.opacity = rk.toFixed(2); $('rule').style.transform = 'translateY(' + ((1 - rk) * 14).toFixed(1) + 'px)';
     [A.popups, A.tooltips, A.drops].forEach(function(a, i){ var s = $('uses').children[i], k = out(P(t, a - .05, a + .25)); s.style.opacity = k; s.style.transform = 'translateY(' + (1 - k) * 10 + 'px)'; });
-    var dl2 = $('deckL'); dl2.style.top = (dTop + dH + 14) + 'px';
-    dl2.textContent = 'SEND TO WHOEVER TYPED 9999'; dl2.style.color = '#f2efe8'; dl2.style.opacity = P(t, A.drops + .8 + .05, A.drops + .8 + .4);   // one label under the deck, and only at the end
+    var dl2 = $('deckL'); dl2.style.top = '712px';
+    dl2.textContent = 'Send to whoever typed 9999'; dl2.style.color = '#f2efe8'; dl2.style.opacity = P(t, A.drops + 1.0, A.drops + 1.2);   // takes the caption's place once the last word is said
     // ---- the readout top right ----
     var H;
     if (t < A.fix - .2 || t >= A.now - .2) H = 'MENU ' + (bad ? '<b class="r">UNDER</b>' : '<b class="y">ON TOP</b>');
@@ -164,16 +165,16 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
       ph0.forEach(function(j){ var w = WORDS[j], on = t >= w.s - LEAD, k = out(P(t, w.s - LEAD, w.s - LEAD + .2));
         var col = /^(header,|up|one)/i.test(w.d) ? 'var(--acc)' : /^(inside|no|top)$/i.test(w.d) && t < A.fix ? 'var(--red)' : 'var(--paper)';
         html += '<span style="opacity:' + (on ? 1 : 0) + ';transform:translateY(' + (1 - k) * 12 + 'px);color:' + col + '">' + w.d.replace(/</g, '') + '</span>'; });
-    $('cap').innerHTML = html;
+    $('cap').innerHTML = html; $('cap').style.opacity = 1 - P(t, A.drops + .85, A.drops + 1.0);
   }
   window.setVoice = function(v){ if (v && v.words && v.words.length) { WORDS = v.words; anchors(); } };
   // sound: sheets of card on a table: the menu slides open, the page comes apart, the card lands; keys while the rule types
   function buildCues(){
     var Q = [{ t: A.leave, k: 'swish', d: .4, g: .35 }];
     SW.forEach(function(g, i){ if (g[0] < DUR - .5) Q.push({ t: g[0], k: 'swish', take: i % 2 ? 'paper_slide2' : 'paper_slide1', d: .4, g: .34, p: i % 3 - 1 }, { t: g[0] + .22, k: 'tick', take: i % 2 ? 'paper_touch2' : 'paper_touch1', g: .26, p: i % 4 }); });
-    Q.push({ t: A.huge, k: 'tap', g: .3, p: 2 }, { t: A.only - .05, k: 'swish', take: 'paper_open', d: .8, g: .42 }, { t: A.inside, k: 'tick', take: 'paper_touch1', g: .3, p: 2 }, { t: A.no, k: 'tap', g: .32, p: -1 }, { t: A.lands - .25, k: 'swish', d: .3, g: .28 }, { t: A.lands + .12, k: 'thud', g: .42 }, { t: A.fix - .2, k: 'swish', d: .4, g: .3 });
+    Q.push({ t: A.huge, k: 'tap', g: .3, p: 2 }, { t: A.inside, k: 'tick', take: 'paper_touch1', g: .3, p: 2 }, { t: A.no, k: 'tap', g: .32, p: -1 }, { t: A.fix - .2, k: 'swish', d: .4, g: .3 });
     for (var c = 0, t1 = A.fix + .15; t1 + c * .09 < A.codeEnd; c++) Q.push({ t: t1 + c * .09, k: 'tick', take: c % 2 ? 'key2' : 'key1', g: .1, p: (c * 5) % 7 });
-    Q.push({ t: A.num2, k: 'tap', g: .34, p: 4 }, { t: A.up - .05, k: 'swish', take: 'paper_slide1', d: .5, g: .4, p: 1 }, { t: A.up + .5, k: 'tap', take: 'paper_snap', g: .4 }, { t: A.takes + .1, k: 'swish', take: 'paper_open', d: .8, g: .34, p: -1 }, { t: A.takes + .9, k: 'thud', g: .34 });
+    Q.push({ t: A.turn - .16, k: 'tap', g: .34, p: 4 }, { t: A.turn + .28, k: 'tap', take: 'paper_snap', g: .4 });
     [A.tooltips, A.drops].forEach(function(a, i){ Q.push({ t: a, k: 'tap', g: .3, p: 3 + i * 2 }); });
     Q.forEach(function(q){ q.t = Math.max(0, q.t - .035); });   // each sound a frame early, so it is heard with its move
     Q.sort(function(a, b){ return a.t - b.t; });

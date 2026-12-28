@@ -7618,7 +7618,7 @@
  },
  "showreel-92-kbcover": {
   "channel": "web",
-  "postOn": "2027-01-07",
+  "postOn": "2027-01-09",
   "postAt": "14:00",
   "caption": "Phone keyboard covers the button on your website? ⌨️ On Android, Chrome stopped shrinking the page when the keyboard opens, so a button fixed to the bottom of the screen ends up under it.\n\nAdd interactive-widget=resizes-content to your viewport tag. The page now ends at the top of the keyboard, and the button rides right above it.\n\n(Chrome on Android, since version 108. iPhone Safari doesn't read this setting.)\n\nLet the keyboard resize the page.\n\nSend this to whoever built your checkout.\nFollow for a one-line fix every day.\nWhat should we fix next? Tell us what bugs you on your phone 👇",
   "aiLabel": false,
@@ -7659,7 +7659,8 @@
    "by": "coordinator 25 Dec 10:52 IST (frames)",
    "at": "2026-12-25T05:22:52Z"
   },
-  "changed": "Moved from 25 Dec to Thu 7 Jan, because you approved the timer reel for 25 Dec. The number in the top tag and the last lines of the caption changed; picture, words and sound are the same. It needs your yes for the new day."
+  "changed": "Moved from 25 Dec to Sat 9 Jan, because you approved the timer reel for 25 Dec. The number in the top tag and the last lines of the caption changed; picture, words and sound are the same. It needs your yes for the new day.",
+  "hidden": true
  },
  "showreel-tech-power-bank": {
   "channel": "tech",
@@ -9808,7 +9809,7 @@
   "channel": "web",
   "postOn": "2027-01-01",
   "postAt": "14:00",
-  "hidden": false,
+  "hidden": true,
   "caption": "CSS flip card shows its text backwards? 🔄 The front should be on top, but you get the back, mirrored.\n\nEvery element can be seen from behind, like print on glass. The back is turned away, it comes last in the HTML, so it covers the front and reads in reverse.\n\nHide whichever side faces away:\n\n.front, .back {\n  backface-visibility: hidden;\n}\n\nThe parent still needs transform-style: preserve-3d, or the card is flat and nothing turns.\n\nWorks on flashcards, menus and price cards.\n\nSource: MDN, backface-visibility.\n\nSend this to whoever built your cards.\n\nFollow for a one-line fix every day.\nWhich should we fix first: the Send button you tap twice, or FAQ answers that pile up? 👇",
   "aiLabel": false,
   "about": "A flip card shows its back, mirrored, where the front should be: every element is painted from behind too, and the back comes last. Fix: backface-visibility: hidden on both sides. Main web reel for Fri 1 Jan.",
@@ -9906,7 +9907,7 @@
   "caption": "z-index not working? 😤 The menu opens under the card, even at z-index: 9999. You add another 9 and nothing moves.\n\nA sticky header is its own little stack. The menu's 9999 only competes with things inside that header. Outside, the page compares the header with the card, and the header has no number. The card comes later, so it wins.\n\nNumber the header, not the menu:\n\nheader {\n  position: sticky;\n  z-index: 1;\n}\n\nThe header goes one step up and the menu goes with it. If your card has its own z-index, give the header a higher one.\n\nWorks on popups, tooltips and dropdowns.\n\nSource: MDN, stacking context.\n\nSend this to whoever typed 9999.\n\nFollow for a one-line fix every day.\nWhat's the highest z-index you've ever typed? 👇",
   "aiLabel": false,
   "about": "A menu with z-index 9999 still opens under the card, because the number only counts inside its sticky header and the header has none. Fix: z-index: 1 on the header. Main web reel for Sun 3 Jan.",
-  "concept": "Main web reel Sun 3 Jan, the November look (design/nov-look.md, house web-nov-classic). A shop page as four paper sheets: the menu opens under a card although its z-index is 9999; the page tilts apart to show the menu only counts inside the header; z-index: 1 on the header lifts both above the card.",
+  "concept": "Main web reel Sun 3 Jan, the November look (design/nov-look.md, house web-nov-classic). One flat shop page: the menu opens under a card again and again although its z-index climbs to 9999, a red dashed line marks the hidden part; z-index: 1 on the header and the same menu opens on top.",
   "hashtags": [
    "#css",
    "#webdesign",
@@ -9925,7 +9926,7 @@
   "palette": "black",
   "style": {
    "firstSecondTension": "yes",
-   "hero": "a shop page as four paper sheets that tilts apart to show which sheet lies on which; the header rises above the card and takes the menu along",
+   "hero": "a shop page whose menu keeps opening under the card; once the header has a number the same menu opens on top",
    "hookType": "question",
    "lengthS": 25,
    "look": "dark",
@@ -9939,11 +9940,11 @@
   },
   "looked": {
    "ok": true,
-   "line": "The number climbing to 9999 while the menu stays hidden is funny and clear, and the layers show the reason.",
-   "by": "coordinator 25 Dec 00:02 IST (frames)",
-   "at": "2026-12-24T18:32:00Z"
+   "line": "Looked at in frames: the menu is clearly stuck under the card from the first moment, the fix reads easily, and the menu ends up on top. Nobody has listened to it yet, so please play it with sound.",
+   "by": "coordinator 28 Dec 07:31 IST (frames)",
+   "at": "2026-12-28T02:01:51Z"
   },
-  "askNote": "New reel. Please play it with sound. The studio checked the picture and the cover, but nobody has listened to the sound."
+  "askNote": "Reworked film for this day: the menu now keeps getting stuck until the fix, on one flat page. The words and caption are the same as before. Please play it with sound: the studio checked the picture, but nobody has listened to it."
  },
  "showreel-111-ringstart": {
   "channel": "web",
@@ -9990,7 +9991,7 @@
   "channel": "web",
   "postOn": "2027-01-05",
   "postAt": "14:00",
-  "hidden": false,
+  "hidden": true,
   "caption": "Small gap under your image that no margin explains? 🖼️ You set everything to 0 and it's still there.\n\nA photo is inline by default, so the browser stands it on a line of text, like a letter. The line keeps room below for the tails of g and y, even when nobody typed any. At normal text size that's about 4 px.\n\nTake the photo off the line:\n\nimg {\n  display: block;\n}\n\nNo line, no tails, no gap. If the photo has to stay inside a sentence, use vertical-align: bottom instead.\n\nWorks on pictures, videos and icons.\n\nSource: MDN, img and vertical-align.\n\nSend this to whoever built your cards.\n\nFollow for a one-line fix every day.\nWhat should we fix next? Tell us what bugs you on your phone 👇",
   "aiLabel": false,
   "about": "A thin gap under a photo in a card: an image is inline, so it stands on a text line that keeps room for the tails of letters. Fix: display: block. Main web reel for Tue 5 Jan.",
@@ -10407,11 +10408,12 @@
   },
   "looked": {
    "ok": true,
-   "line": "Passed on the picture, with a soft real piano",
-   "by": "coordinator 25 Dec 9:25 AM IST",
-   "at": "2026-12-25T03:55:00Z"
+   "line": "Two short lines now say why he kept it and when the film goes back in time",
+   "by": "coordinator",
+   "at": "2026-12-27T10:52:58Z"
   },
-  "askNote": "Please play it with sound: it has a soft real piano now, and the studio could only check it on meters."
+  "askNote": "Please play it with sound: it has a soft real piano now, and the studio could only check it on meters.",
+  "changed": "Two short lines on screen now help the story along: \"He always said no.\" and \"Years earlier, he lost a button.\" Picture and sound are the same."
  },
  "showreel-story-9-door-frame": {
   "channel": "story",
@@ -10491,8 +10493,7 @@
   "note": "27 Dec 2026: made by thread 'Run One Last Thing', which sends the video, cover and words. Uploads only on the client's approval in the app.",
   "postOn": "2027-01-02",
   "postAt": "13:00",
-  "hidden": true,
-  "status": "finishing",
+  "hidden": false,
   "aiLabel": false,
   "caption": "He never finished the crossword.\nEvery morning, somebody else had.\n\nA short animated story about two strangers on a train.\n\nSend this to someone you'd sit opposite.\n\nFollow for another small story.\nWould you have written back?",
   "concept": "One Last Thing Nº 17: every morning a man leaves half a crossword on his train seat, and every next morning it is finished in green. So he draws a puzzle of his own, eight squares and one question: \"Where do you sit?\" The answer sends the green pen, and us, across the aisle.",
@@ -10514,13 +10515,19 @@
   "cover": {
    "image": "scripts/cover/art/showreel-story-17-green-pen.jpg"
   },
+  "looked": {
+   "ok": true,
+   "line": "Frames of the stored final passed; judged on frames, not on sound",
+   "by": "coordinator",
+   "at": "2026-12-27T16:06:15Z"
+  },
   "askNote": "Please play this one with sound. All its sounds are real recordings, and the studio could only check them on meters."
  },
  "showreel-story-10-eaten": {
   "channel": "story",
   "title": "Eaten?",
   "note": "24 Dec 2026: made by thread 'Launch a storytelling channel', which sends the video, cover and words. Uploads only on the client's approval in the app.",
-  "postOn": "2027-01-02",
+  "postOn": "2027-01-10",
   "postAt": "13:00",
   "hidden": false,
   "aiLabel": false,
@@ -11697,7 +11704,7 @@
   "engine": "blender",
   "title": "Is a 4K TV worth it?",
   "note": "24 Dec 2026, thread 'Rethink the Tech channel': made in Blender. Uploads only on the client's approval in the app.",
-  "postOn": "2026-12-31",
+  "postOn": "2027-01-08",
   "postAt": "14:00",
   "hidden": false,
   "aiLabel": false,
@@ -11752,7 +11759,7 @@
   "engine": "blender",
   "title": "Can a soundbar sound like it's behind you?",
   "note": "24 Dec 2026, thread 'Rethink the Tech channel': made in Blender. Uploads only on the client's approval in the app.",
-  "postOn": "2027-01-02",
+  "postOn": "2027-01-09",
   "postAt": "14:00",
   "hidden": false,
   "aiLabel": false,
@@ -12516,8 +12523,7 @@
   "note": "27 Dec 2026, thread 'Rethink the Tech channel': made in Blender. Uploads only on the client's approval in the app.",
   "postOn": "2026-12-31",
   "postAt": "14:00",
-  "hidden": true,
-  "status": "finishing",
+  "hidden": false,
   "aiLabel": false,
   "caption": "What size air purifier do you need? Match it to your room. 🛋️\n\nLook on the box for CADR, the clean air delivery rate. It tells you how much clean air the machine makes.\n\nThe quick sum: take about two thirds of your floor area in square feet.\n1. 100 sq ft (about 9 m²): CADR 65 cfm\n2. 200 sq ft (about 19 m²): CADR 130 cfm\n3. 300 sq ft (about 28 m²): CADR 195 cfm\n\ncfm means cubic feet a minute. This holds for a normal ceiling of about 8 feet (2.4 m). Higher ceiling? Go bigger.\n\nGood to know:\nCADR is about particles in the air, such as dust and smoke. Smells and gases need a different filter, such as activated carbon.\nDust that has already landed stays where it is until you wipe it.\nA higher fan speed and more hours clean more air.\n\nThe room in the video is a model: one hour is shown in a few seconds, and there is more dust in the air than you would normally see.\n\nNot sponsored. Sources: US Environmental Protection Agency, read 27 Dec 2026.\n\nSend this to someone who sneezes at home.\n\nFollow for more straight gadget answers.\nHow big is the room yours has to clean? 👇",
   "about": "How to match an air purifier to a room with the CADR number on the box, and what to do with one that is too small.",
@@ -12556,7 +12562,14 @@
    "payoff": "check"
   },
   "format": "quickmyth",
-  "device": "home"
+  "device": "home",
+  "askNote": "Please play it with the sound on. The studio could only measure the sound, not hear it.",
+  "looked": {
+   "ok": true,
+   "line": "Finished film passed on the picture, with more space before the first captions",
+   "by": "the coordinator, 27 Dec (picture)",
+   "at": "2026-12-28T00:37:00Z"
+  }
  },
  "showreel-tech-laptop-lid": {
   "channel": "tech",
@@ -12902,7 +12915,7 @@
   "channel": "web",
   "postOn": "2027-01-01",
   "postAt": "14:00",
-  "hidden": true,
+  "hidden": false,
   "caption": "Popup fades in but vanishes when you close it? 🍜 Your fade is there, it just never gets seen.\n\nThe moment a popup closes, the browser sets it to display: none. It's gone in the first frame, so there is nothing left to fade.\n\nLet display wait for the fade:\n\n.popup {\n  opacity: 0;\n  transition: .4s allow-discrete;\n}\n.popup[open] {\n  opacity: 1;\n}\n\nNow it stays on the page until the fade is done. Works on dialogs, menus and messages that open and close with display.\n\nWant it to fade in too? Add @starting-style with opacity: 0, as in our earlier popup reel.\n\nWorks in Chrome, Edge and Safari 18. In Firefox it still closes at once, nothing breaks.\n\nSource: MDN, transition-behavior.\n\nSend this to whoever builds your popups.\n\nFollow for a one-line fix every day.\nWhat should we fix next? Tell us what bugs you on your phone 👇",
   "aiLabel": false,
   "about": "Popup that fades in but vanishes on close: display none hides the fade; transition allow-discrete keeps it until the fade is over. Main web reel for Fri 1 Jan.",
@@ -12937,13 +12950,20 @@
   },
   "cover": {
    "image": "scripts/cover/art/showreel-124-popvanish.jpg"
-  }
+  },
+  "looked": {
+   "ok": true,
+   "line": "Frames pass. The red dashed outline shows the abrupt close at once, the 0.0 s against 0.4 s comparison is easy to read, and the fix is clear.",
+   "by": "coordinator 27 Dec 15:12 IST (frames)",
+   "at": "2026-12-27T09:42:52Z"
+  },
+  "askNote": "New reel, made to replace the older Fri 1 Jan one (flip card), so please approve only this one for that day. Please play it with sound: the studio checked the picture, but nobody has listened to it."
  },
  "showreel-125-darkhalf": {
   "channel": "web",
   "postOn": "2027-01-07",
   "postAt": "14:00",
-  "hidden": true,
+  "hidden": false,
   "caption": "Dark mode done, but your form fields are still white? 🌙 You painted the background. You didn't paint the date, the list, the tick box or the scroll bar.\n\nThe browser draws those, and it thinks your page is light until you say otherwise:\n\n:root {\n  color-scheme: dark;\n}\n\nNow it draws them dark too, with no extra styling. Anything you gave your own colours stays as you made it.\n\nPage has a light and a dark version? Use color-scheme: light dark, and it follows the visitor's setting.\n\nWorks in every major browser.\n\nSource: MDN, color-scheme.\n\nSend this to whoever built your dark mode.\n\nFollow for a one-line fix every day.\nWhat should we fix next? Tell us what bugs you on your phone 👇",
   "aiLabel": false,
   "about": "Dark page with white fields: the browser draws the date, list, tick box and scroll bar and thinks the page is light; color-scheme: dark. Main web reel for Thu 7 Jan, second result-first opening.",
@@ -12978,13 +12998,20 @@
   },
   "cover": {
    "image": "scripts/cover/art/showreel-125-darkhalf.jpg"
-  }
+  },
+  "looked": {
+   "ok": true,
+   "line": "Frames pass. The fault shows within the first second, and the fields turning dark one by one is a clear payoff.",
+   "by": "coordinator 27 Dec 15:12 IST (frames)",
+   "at": "2026-12-27T09:42:52Z"
+  },
+  "askNote": "New reel, made to replace the older Thu 7 Jan one (keyboard covering the button), so please approve only this one for that day. Please play it with sound: the studio checked the picture, but nobody has listened to it."
  },
  "showreel-127-goodtap": {
   "channel": "web",
   "postOn": "2027-01-05",
   "postAt": "14:00",
-  "hidden": true,
+  "hidden": false,
   "caption": "Three CSS animations that make an app feel good to tap 👆 Each one is a few lines, so save this for your next build.\n\n1. The button gives, then springs back\n.button { transition: scale .4s cubic-bezier(.34, 1.56, .64, 1); }\n.button:active { scale: .92; transition-duration: .08s; }\n\n2. A wrong code shakes\n.wrong { animation: shake .35s; }\n@keyframes shake {\n  20% { translate: -12px; }\n  40% { translate: 10px; }\n  60% { translate: -7px; }\n  80% { translate: 4px; }\n}\n\n3. Cards arrive one by one\n.card {\n  animation: arrive .4s cubic-bezier(.2, 0, 0, 1) backwards;\n  animation-delay: calc(var(--i) * 70ms);\n}\n@keyframes arrive { from { opacity: 0; translate: 0 28px; } }\nGive each card its number in the HTML: style=\"--i: 0\", then 1, 2, 3.\n\niPhone: Safari only shows :active if the page listens for touch. Add it once: <body ontouchstart=\"\">\n\nSome people get dizzy from motion, so switch it off for them:\n@media (prefers-reduced-motion: reduce) {\n  .button, .wrong, .card { animation: none; transition: none; }\n}\n\nWorks in Chrome, Edge, Firefox and Safari.\n\nSend these to whoever builds your app.\n\nFollow for a one-line fix every day.\nWhich motion should we slow down next? 👇",
   "aiLabel": false,
   "about": "Three small motions in slow motion with their CSS: a button that gives, a wrong code that shakes, cards that arrive one by one. Main web reel for Tue 5 Jan.",
@@ -13019,7 +13046,14 @@
   },
   "cover": {
    "image": "scripts/cover/art/showreel-127-goodtap.jpg"
-  }
+  },
+  "looked": {
+   "ok": true,
+   "line": "Frames pass. Each motion is easy to follow, real speed and slowed are labelled, and the last part shows all three together.",
+   "by": "coordinator 27 Dec 15:12 IST (frames)",
+   "at": "2026-12-27T09:42:52Z"
+  },
+  "askNote": "New reel, made to replace the older Tue 5 Jan one (gap under the photo), so please approve only this one for that day. Please play it with sound: the studio checked the picture, but nobody has listened to it."
  },
  "showreel-c3-why-laces-undone": {
   "channel": "c3",
@@ -13124,8 +13158,7 @@
   "note": "27 Dec 2026: made by thread 'Run One Last Thing', which sends the video, cover and words. Uploads only on the client's approval in the app.",
   "postOn": "2027-01-09",
   "postAt": "13:00",
-  "hidden": true,
-  "status": "finishing",
+  "hidden": false,
   "aiLabel": false,
   "caption": "Every evening, the lift stops at floor four.\nNobody ever gets in.\n\nA short animated story about neighbours, and the ones we don't notice.\n\nSend this to a neighbour you should say hello to.\n\nFollow for another small story.\nWho do you always wave to?",
   "concept": "One Last Thing Nº 18: a small boy presses floor four for his neighbour every evening, and the man never looks up from his phone to see who is waving there. The evening the lift doesn't stop, he presses four himself. He is the man from The green pen.",
@@ -13147,6 +13180,12 @@
   "cover": {
    "image": "scripts/cover/art/showreel-story-18-look-up.jpg"
   },
+  "looked": {
+   "ok": true,
+   "line": "Frames of the stored final passed; judged on frames, not on sound",
+   "by": "coordinator",
+   "at": "2026-12-28T01:30:00Z"
+  },
   "askNote": "Please play this one with sound. It has a soft live piano at the end, and all its sounds are real recordings. The studio could only check them on meters."
  },
  "showreel-tech-night-photos": {
@@ -13156,8 +13195,7 @@
   "note": "27 Dec 2026, thread 'Rethink the Tech channel': made in Blender. Uploads only on the client's approval in the app.",
   "postOn": "2027-01-02",
   "postAt": "14:00",
-  "hidden": true,
-  "status": "finishing",
+  "hidden": false,
   "aiLabel": false,
   "caption": "Dark, grainy night photos? Try night mode before you buy a new phone. 🌙\n\nHow to use it:\n1. It turns on by itself when the light is low. iPhone: 11 and most later models. Pixel: it is called Night Sight.\n2. Lean the phone on something steady, like a cup.\n3. Tap once and wait until it has finished.\n4. Still too dark on an iPhone? Open the night mode button and slide the timer to Max. It then collects light for longer.\n\nGood to know:\nPeople who move will still look blurry, so ask them to hold still too.\nCandle flames can turn out plain white.\nThe iPhone SE models have no night mode, and neither do many older phones.\n\nThe photos in the video are drawn to show the difference. Your results depend on your phone and the light.\n\nNot sponsored. Sources: Apple Support and Google Pixel Camera Help.\n\nSend this to whoever takes the blurry birthday photos.\n\nFollow for more straight gadget answers.\nWhich phone do you take night photos with? 👇",
   "about": "How night mode makes dark photos clear, how to hold the phone still for it, and when a newer phone is worth it.",
@@ -13196,7 +13234,14 @@
    "payoff": "check"
   },
   "format": "quickmyth",
-  "device": "phone"
+  "device": "phone",
+  "askNote": "Please play it with the sound on. The studio could only measure the sound, not hear it.",
+  "looked": {
+   "ok": true,
+   "line": "Finished film passed on the picture",
+   "by": "the coordinator, 28 Dec (picture)",
+   "at": "2026-12-28T01:05:00Z"
+  }
  },
  "showreel-c3-why-oil-fire": {
   "channel": "c3",
@@ -13575,11 +13620,11 @@
   },
   "looked": {
    "ok": true,
-   "line": "A flip clock counts the last minute of the year down to midnight",
-   "by": "the coordinator, 27 Dec (picture)",
-   "at": "2026-12-27T15:51:32Z"
+   "line": "newyear, reworked from his notes, passed by the coordinator",
+   "by": "the coordinator, 27 Dec (film)",
+   "at": "2026-12-27T18:58:09Z"
   },
-  "askNote": "Play it with sound. The studio can only measure sound, not hear it.",
+  "askNote": "New sound that no other reel uses: a real catch for each falling number, an old clock at midnight and distant fireworks. The picture is the same.",
   "slotNote": "27 Dec 2026: re.toggle runs at least five pieces a day from Tue 29 Dec, every two hours (client, 27 Dec 19:36 IST). The studio uploads it, so no push reminder.",
   "noReminder": true,
   "onlyOn": "2026-12-31",
@@ -13727,8 +13772,8 @@
   "channel": "toggle",
   "title": "Typing",
   "note": "27 Dec 2026: made by thread 'Run re.toggle (ongoing)'. Film made by toggle-film.yml. Uploads only on the client's approval in the app.",
-  "postOn": "2026-12-30",
-  "postAt": "18:00",
+  "postOn": "2026-12-29",
+  "postAt": "21:00",
   "hidden": false,
   "aiLabel": false,
   "igAiLabel": false,
@@ -13747,7 +13792,7 @@
    "satisfying 3d animation",
    "typing indicator",
    "chat bubble animation",
-   "satisfying pop sounds",
+   "keyboard typing sounds",
    "ui design"
   ],
   "style": {
@@ -13761,11 +13806,11 @@
   },
   "looked": {
    "ok": true,
-   "line": "Typing, passed by the coordinator",
+   "line": "typing, reworked from his notes, passed by the coordinator",
    "by": "the coordinator, 27 Dec (film)",
-   "at": "2026-12-27T16:10:44Z"
+   "at": "2026-12-27T18:57:46Z"
   },
-  "askNote": "Play it with sound. The studio can only measure sound, not hear it.",
+  "askNote": "From your note: the drops and marimba it shared with other reels are gone. Each dot now sounds like one real keyboard key. The picture is the same.",
   "slotNote": "27 Dec 2026: re.toggle runs at least five pieces a day from Tue 29 Dec, every two hours (client, 27 Dec 19:36 IST). The studio uploads it, so no push reminder.",
   "noReminder": true
  },
@@ -13773,14 +13818,14 @@
   "channel": "toggle",
   "title": "Sunny soon",
   "note": "27 Dec 2026: made by thread 'Run re.toggle (ongoing)'. Film made by toggle-film.yml. Uploads only on the client's approval in the app.",
-  "postOn": "2026-12-30",
-  "postAt": "14:00",
+  "postOn": "2026-12-29",
+  "postAt": "18:00",
   "hidden": false,
   "aiLabel": false,
   "igAiLabel": true,
-  "caption": "Give it a minute, the sun is on its way.\n\nA cloud slides off the sun in a little weather app, with real wind and birdsong.\n\nWhat's the weather where you are?\n\nSound on. Follow for more everyday screens, made beautiful.",
-  "concept": "re.toggle No 21: A soft cloud drifts off the sun behind a pane of glass. The sky warms, the degrees climb from 18 to 24 and the birds start; then the next cloud comes along.",
-  "about": "A soft cloud drifts off the sun behind a pane of glass. The sky warms, the degrees climb from 18 to 24 and the birds start; then the next cloud comes along.",
+  "caption": "Give it a minute, the sun is on its way.\n\nA cloud slides off the sun in a little weather app, with a real breeze and a real blackbird.\n\nWhat's the weather where you are?\n\nSound on. Follow for more everyday screens, made beautiful.",
+  "concept": "re.toggle No 21: A soft cloud drifts off the sun behind a pane of glass. The light spreads from the sun across the whole wall, the degrees roll up from 18 to 24 and a blackbird sings; then the next cloud comes along.",
+  "about": "A soft cloud drifts off the sun behind a pane of glass. The light spreads from the sun across the whole wall, the degrees roll up from 18 to 24 and a blackbird sings; then the next cloud comes along.",
   "hashtags": [
    "#weather",
    "#satisfying",
@@ -13799,7 +13844,7 @@
   "style": {
    "lengthS": 11.0,
    "hero": "a small soft cloud and the sun in a pane of glass",
-   "look": "blue glass that warms to peach"
+   "look": "night blue wall that warms to apricot, clean blue sky"
   },
   "sources": [],
   "cover": {
@@ -13807,11 +13852,11 @@
   },
   "looked": {
    "ok": true,
-   "line": "Weather, passed by the coordinator",
+   "line": "weather, reworked from his notes, passed by the coordinator",
    "by": "the coordinator, 27 Dec (film)",
-   "at": "2026-12-27T16:26:03Z"
+   "at": "2026-12-27T18:57:24Z"
   },
-  "askNote": "Play it with sound. The studio can only measure sound, not hear it.",
+  "askNote": "From your note: when the sun comes out, its light now spreads over the whole wall, from night blue to warm apricot, and the degrees roll up. New sound too: one breeze and one blackbird, used in no other reel.",
   "slotNote": "27 Dec 2026: re.toggle runs at least five pieces a day from Tue 29 Dec, every two hours (client, 27 Dec 19:36 IST). The studio uploads it, so no push reminder.",
   "noReminder": true
  },
@@ -13819,8 +13864,8 @@
   "channel": "toggle",
   "title": "Syncing",
   "note": "27 Dec 2026: made by thread 'Run re.toggle (ongoing)'. Film made by toggle-film.yml. Uploads only on the client's approval in the app.",
-  "postOn": "2026-12-30",
-  "postAt": "15:00",
+  "postOn": "2026-12-29",
+  "postAt": "19:00",
   "hidden": false,
   "aiLabel": false,
   "igAiLabel": false,
@@ -13839,13 +13884,13 @@
    "satisfying 3d animation",
    "satisfying loop",
    "sync animation",
-   "asmr clicking sound",
+   "newtons cradle sound",
    "ui design"
   ],
   "style": {
-   "lengthS": 8.8,
+   "lengthS": 8.4,
    "hero": "four hanging china balls, one of them orange",
-   "look": "deep violet, white and orange"
+   "look": "warm cream wall, white porcelain and orange"
   },
   "sources": [],
   "cover": {
@@ -13853,11 +13898,11 @@
   },
   "looked": {
    "ok": true,
-   "line": "Syncing, passed by the coordinator",
+   "line": "cradle, reworked from his notes, passed by the coordinator",
    "by": "the coordinator, 27 Dec (film)",
-   "at": "2026-12-27T16:31:23Z"
+   "at": "2026-12-27T18:57:32Z"
   },
-  "askNote": "Play it with sound. The studio can only measure sound, not hear it.",
+  "askNote": "From your note: a plain light wall, softer balls and a slower swing. The sound is now one soft knock at each touch.",
   "slotNote": "27 Dec 2026: re.toggle runs at least five pieces a day from Tue 29 Dec, every two hours (client, 27 Dec 19:36 IST). The studio uploads it, so no push reminder.",
   "noReminder": true
  },
@@ -13865,8 +13910,8 @@
   "channel": "toggle",
   "title": "Pairing",
   "note": "27 Dec 2026: made by thread 'Run re.toggle (ongoing)'. Film made by toggle-film.yml. Uploads only on the client's approval in the app.",
-  "postOn": "2026-12-30",
-  "postAt": "13:00",
+  "postOn": "2026-12-29",
+  "postAt": "17:00",
   "hidden": false,
   "aiLabel": false,
   "igAiLabel": false,
@@ -13899,11 +13944,11 @@
   },
   "looked": {
    "ok": true,
-   "line": "Pairing, passed by the coordinator",
+   "line": "pairing, reworked from his notes, passed by the coordinator",
    "by": "the coordinator, 27 Dec (film)",
-   "at": "2026-12-27T16:31:30Z"
+   "at": "2026-12-27T18:57:16Z"
   },
-  "askNote": "Play it with sound. The studio can only measure sound, not hear it.",
+  "askNote": "From your note: the music notes and squelch are gone. One real plop when the drops touch, a smaller one when they part. The picture is the same.",
   "slotNote": "27 Dec 2026: re.toggle runs at least five pieces a day from Tue 29 Dec, every two hours (client, 27 Dec 19:36 IST). The studio uploads it, so no push reminder.",
   "noReminder": true
  },
@@ -13912,7 +13957,7 @@
   "title": "Downloading",
   "note": "27 Dec 2026: made by thread 'Run re.toggle (ongoing)'. Film made by toggle-film.yml. Uploads only on the client's approval in the app.",
   "postOn": "2026-12-30",
-  "postAt": "19:00",
+  "postAt": "12:00",
   "hidden": false,
   "aiLabel": false,
   "igAiLabel": false,
@@ -13945,11 +13990,11 @@
   },
   "looked": {
    "ok": true,
-   "line": "marble, passed by the coordinator",
+   "line": "marble, reworked from his notes, passed by the coordinator",
    "by": "the coordinator, 27 Dec (film)",
-   "at": "2026-12-27T16:56:35Z"
+   "at": "2026-12-27T18:58:01Z"
   },
-  "askNote": "Play it with sound. The studio can only measure sound, not hear it.",
+  "askNote": "New sound that no other reel uses: only a real rolling coin, as the ball rolls. The picture is the same.",
   "slotNote": "27 Dec 2026: re.toggle runs at least five pieces a day from Tue 29 Dec, every two hours (client, 27 Dec 19:36 IST). The studio uploads it, so no push reminder.",
   "noReminder": true
  },
@@ -13957,7 +14002,7 @@
   "channel": "toggle",
   "title": "Loading",
   "note": "27 Dec 2026: made by thread 'Run re.toggle (ongoing)'. Film made by toggle-film.yml. Uploads only on the client's approval in the app.",
-  "postOn": "2026-12-30",
+  "postOn": "2026-12-29",
   "postAt": "20:00",
   "hidden": false,
   "aiLabel": false,
@@ -13991,11 +14036,11 @@
   },
   "looked": {
    "ok": true,
-   "line": "loading, passed by the coordinator",
+   "line": "loading, reworked from his notes, passed by the coordinator",
    "by": "the coordinator, 27 Dec (film)",
-   "at": "2026-12-27T16:56:43Z"
+   "at": "2026-12-27T18:57:39Z"
   },
-  "askNote": "Play it with sound. The studio can only measure sound, not hear it.",
+  "askNote": "New sound that no other reel uses: a real paint brush on canvas that follows the paint. The picture is the same.",
   "slotNote": "27 Dec 2026: re.toggle runs at least five pieces a day from Tue 29 Dec, every two hours (client, 27 Dec 19:36 IST). The studio uploads it, so no push reminder.",
   "noReminder": true
  },
@@ -14003,8 +14048,8 @@
   "channel": "toggle",
   "title": "Delivered",
   "note": "27 Dec 2026: made by thread 'Run re.toggle (ongoing)'. Film made by toggle-film.yml. Uploads only on the client's approval in the app.",
-  "postOn": "2026-12-30",
-  "postAt": "21:00",
+  "postOn": "2026-12-29",
+  "postAt": "22:00",
   "hidden": false,
   "aiLabel": false,
   "igAiLabel": false,
@@ -14037,11 +14082,11 @@
   },
   "looked": {
    "ok": true,
-   "line": "Delivered, passed by the coordinator",
+   "line": "domino, reworked from his notes, passed by the coordinator",
    "by": "the coordinator, 27 Dec (film)",
-   "at": "2026-12-27T17:04:40Z"
+   "at": "2026-12-27T18:57:54Z"
   },
-  "askNote": "Play it with sound. The studio can only measure sound, not hear it.",
+  "askNote": "The music notes are gone. Only real wooden hits, one for each tile. The picture is the same.",
   "slotNote": "27 Dec 2026: re.toggle runs at least five pieces a day from Tue 29 Dec, every two hours (client, 27 Dec 19:36 IST). The studio uploads it, so no push reminder.",
   "noReminder": true
  }

@@ -26,15 +26,16 @@ concurrency:
 
 jobs:
   tell:
+    # workflow.name, not workflow_run.name: GitHub puts a run's own title there, so no upload matched (28 Dec 2026)
     # a good release or Short needs no look; every Instagram upload gets one, to see that the reel is there only once
-    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.name == 'Instagram publish' || !contains(fromJSON('["success", "skipped", "neutral", "cancelled"]'), github.event.workflow_run.conclusion)
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow.name == 'Instagram publish' || !contains(fromJSON('["success", "skipped", "neutral", "cancelled"]'), github.event.workflow_run.conclusion)
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       TEXT: ${{ inputs.text }}
       RUN_ID: ${{ github.event.workflow_run.id }}
-      RUN_NAME: ${{ github.event.workflow_run.name }}
+      RUN_NAME: ${{ github.event.workflow.name }}
       RUN_TITLE: ${{ github.event.workflow_run.display_title }}
       RUN_RESULT: ${{ github.event.workflow_run.conclusion }}
       RUN_URL: ${{ github.event.workflow_run.html_url }}

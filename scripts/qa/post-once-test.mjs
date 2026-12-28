@@ -132,7 +132,7 @@ const { readFileSync } = await import('node:fs'), { reviewSig } = await import('
 const planned = new Set([...(TP.queue || []), ...(TP.reposts || [])].map((q) => q.reel)), MAIN = Object.keys(CAPS).find((k) => /^showreel-c3-/.test(k) && CAPS[k].channel === 'c3' && CAPS[k].caption && !CAPS[k].hidden && !CAPS[k].sample && !planned.has(k));
 const ist = (t) => { const z = new Date(t + 5.5 * H).toISOString(); return [z.slice(0, 10), z.slice(11, 16)]; }, MIN = 60e3;
 const TQ = (TP.queue || []).filter((q) => q.reel && CAPS[q.reel] && q.first_line).at(-1) || null;
-async function studio({ mins = 1, during = null, extra = {}, trial = null } = {}) {
+async function studio({ mins = 1, during = null, extra = {}, trial = null, hand = null } = {}) {
   const AR = trial ? trial.reel : MAIN, KEY = trial ? 'trial:' + trial.day : AR, first = trial ? trial.first_line : '';
   const d = mkDb(), files = { up: new Date('2026-12-20T10:00:00Z') }, w = { sql: d.sql, posts: [], publishes: [], status: [], asks: 0, sent: 0 };
   const env = { BASIC_AUTH_USER: 'u', BASIC_AUTH_PASS: 'p', DB: d.DB, REELS: { head: async (k) => (k === `v/${AR}.mp4` ? { size: 3, etag: 'E1', uploaded: files.up } : null) },
@@ -146,6 +146,7 @@ async function studio({ mins = 1, during = null, extra = {}, trial = null } = {}
   if (trial) d.sql.prepare("INSERT INTO ig_trial (day, ch, reel, first_line, state, line, at, started) VALUES (?1, 'web', ?2, ?3, 'queued', 'Starting (studio)', ?4, ?4)").run(trial.day, AR, first, iso(Date.now()));
   else d.sql.prepare("INSERT INTO ig_publish (reel, ch, state, line, at, started) VALUES (?1, 'c3', 'queued', 'Starting (studio)', ?2, ?2)").run(AR, iso(Date.now()));
   d.sql.prepare("INSERT INTO auto_try (reel, n, at) VALUES (?1, 1, 'x')").run(KEY);
+  if (hand) w.posts.push({ id: 'H1', caption: hand(CAPS[AR].caption, first), permalink: 'https://www.instagram.com/reel/H1/', timestamp: new Date(real() - 60e3).toISOString() });
   const ig = await serve(async (q, s) => { const u = new URL(q.url, 'http://x'); const b = new URLSearchParams(await read(q)); const send = (o, k = 200) => { s.writeHead(k, { 'Content-Type': 'application/json' }); s.end(JSON.stringify(o)); };
     if (u.pathname === '/me') return send({ user_id: '1', username: trial ? 'webin20sec' : 'itturns.out' });
     if (u.pathname === '/me/media' && q.method === 'GET') return send({ data: w.posts });
@@ -184,4 +185,22 @@ w = await studio({ extra: { gap: 3000, down: 'ready' } }); ok('early: the app st
 w = await studio({ extra: { gap: 600, down: 'claim' } }); ok('early: the app does not answer the last question: nothing goes out, it tries again later', silent(w));
 w = await studio({ trial: TQ, extra: { gap: 2500 } }); ok('early: a trial waits for its time too and goes up once, as a trial', w.publishes.length === 1 && w.publishes[0] >= w.at && /graduation_strategy/.test(w.form.get('trial_params') || '') && w.row.state === 'posted');
 w = await studio({ trial: TQ, during: away, extra: { gap: 60000 } }); ok('early: Not fit on a waiting trial: stops, nothing goes out', stopped(w));
+
+// ---------- part 5: uploads first in the timer (26 Dec 2026): posted by hand, not marked yet, the job is started all the same ----------
+const handOk = (y) => y.publishes.length === 0 && y.sent === 0 && y.code === 0 && y.row.state === 'posted';   // nothing sent, the app learns it is up
+w = await studio({ hand: (c) => c }); ok('by hand, not marked: the job finds it on the account and sends nothing', handOk(w));
+w = await studio({ hand: (c) => 'My own first line\n' + c.split('\n').slice(1).join('\n') + '\n\nkeyword · words\n\n#tag #two' }); ok('by hand with another first line: found by the words below it', handOk(w));
+w = await studio({ trial: TQ, hand: (c, f) => [f, ...c.split('\n').slice(1)].join('\n') }); ok('a trial by hand, not marked: found, nothing sent', handOk(w));
+// ---------- part 6: a timer run cut off between its claim and the start of the job ----------
+{ const { autoPost } = await import('../../src/worker.js'), d = mkDb(), due = Date.parse('2027-02-01T14:00:00+05:30'), cp = { 'showreel-c3-cut': { channel: 'c3', caption: 'Why x?\nbody', hashtags: [] } }, K = 'showreel-c3-cut', head = async () => ({ uploaded: new Date('2027-01-20T10:00:00Z') });
+  d.sql.exec('CREATE TABLE IF NOT EXISTS reel_review (reel TEXT PRIMARY KEY, state TEXT NOT NULL, day TEXT, time TEXT, sig TEXT, note TEXT, at TEXT NOT NULL); CREATE TABLE IF NOT EXISTS auto_hold (reel TEXT PRIMARY KEY, at TEXT NOT NULL); CREATE TABLE IF NOT EXISTS auto_switch (ch TEXT PRIMARY KEY, off INTEGER NOT NULL, at TEXT NOT NULL); CREATE TABLE IF NOT EXISTS auto_try (reel TEXT PRIMARY KEY, n INTEGER NOT NULL, at TEXT NOT NULL, why TEXT)');
+  d.sql.prepare("INSERT INTO reel_review (reel, state, day, time, sig, at) VALUES (?1, 'approved', '2027-02-01', '14:00', ?2, '2027-01-31T10:00:00Z')").run(K, await reviewSig({ REELS: { head } }, K, cp[K]));
+  const env = { GH_WAKE_TOKEN: 'x', DB: d.DB, REELS: { head }, ASSETS: { fetch: async () => new Response(JSON.stringify(cp)) } }, real = globalThis.fetch, row = () => d.sql.prepare('SELECT state, line FROM ig_publish').get(), n = () => d.sql.prepare('SELECT n FROM auto_try').get().n;
+  let sent = 0, cut = true; globalThis.fetch = () => { if (cut) return new Promise(() => {}); sent++; return Promise.resolve({ status: 204, ok: true }); };
+  const tick = (m) => Promise.race([autoPost(env, due + m * 60e3), new Promise((res) => setTimeout(res, 150))]);
+  await tick(-10); ok('cut off after the claim: no job, the row says Starting', sent === 0 && row().line === 'Starting (studio)'); cut = false;
+  await tick(-8); ok('2 min later: another run leaves it alone', sent === 0);
+  await tick(-5); ok('5 min later: started, still before his time, one try, no failed mark', sent === 1 && row().line === 'Started (studio)' && row().state === 'queued' && n() === 1);
+  await tick(0); await tick(5); ok('a job GitHub accepted is not started twice while it waits for a machine', sent === 1);
+  await Promise.all([tick(5), tick(5)]); ok('two timers in the same second: still one', sent === 1); globalThis.fetch = real; }
 console.log(bad ? `POST ONCE TEST: ${bad} FAILED` : 'POST ONCE TEST: all passed'); process.exit(bad ? 1 : 0);
