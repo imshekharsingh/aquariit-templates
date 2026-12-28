@@ -1,5 +1,6 @@
 // Release gate (27 Dec 2026): an app release and an upload never meet, and nobody has to remember it. Used by .github/workflows/pipeline.yml.
 //   node scripts/release-gate.mjs wait   before the merge: waits while an approved upload is close (10 min before to 5 min after its time, plus the 3 minutes a merge takes to go live)
+//   node scripts/release-gate.mjs small <version>   is the small upload timer already running this version? Exit 0 = yes, leave it alone
 //   node scripts/release-gate.mjs core   after the release: can the app still do an upload? Exit 1 = put the previous version back
 // Asked of the app itself: GET /api/auto (approved reels, their time and state). The app does not answer = no waiting: this release may be the repair.
 // env: BASIC_AUTH_USER, BASIC_AUTH_PASS, SITE_BASE (optional), NOW=1 or "[release now]" in COMMIT_MESSAGE = no waiting. Test: scripts/qa/release-gate-test.mjs
@@ -34,9 +35,12 @@ export async function core(read, { log = console.log, sleep = nap } = {}) {
       log(`CORE CHECK: OK (${a.reels.length} approved)`); return true; } catch (e) { why = e.message; log('CORE CHECK: try ' + (i + 1) + ': ' + why); } }
   return false;
 }
+// the small timer leaves a sign of life every 2 minutes (upload_beat); "failed" = its GitHub key does not work, so it must be put out again
+export const smallIsLive = (a, version, now = Date.now()) => { const b = a && a.timer && a.timer.small; return !!b && !!version && b.release === version && b.mode !== 'failed' && now - Date.parse(b.at) < 6 * MIN; };
 if (process.argv[1] && process.argv[1].endsWith('release-gate.mjs')) {
   const cmd = process.argv[2], read = client();
   if (cmd === 'wait') { if (process.env.NOW === '1' || /\[release now\]/.test(process.env.COMMIT_MESSAGE || '')) console.log('RELEASE GATE: asked not to wait'); else if ((await wait(read)) === 'stuck') { console.log('::error::Not released: an upload is still on its way. Run this again later.'); process.exit(1); } }
   else if (cmd === 'core') { if (!(await core(read))) { console.log('::error::After this release the app cannot do an upload.'); process.exit(1); } }
-  else { console.log('usage: wait | core'); process.exit(1); }
+  else if (cmd === 'small') { const yes = await read('/api/auto').then((a) => smallIsLive(a, process.argv[3]), () => false); console.log('SMALL UPLOAD TIMER: ' + (yes ? 'already this version, left alone' : 'to be put out')); process.exit(yes ? 0 : 1); }
+  else { console.log('usage: wait | core | small <version>'); process.exit(1); }
 }
