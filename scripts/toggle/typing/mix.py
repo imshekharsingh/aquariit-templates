@@ -31,13 +31,18 @@ def start(x):
 def warp(x,r):
     q=np.cumsum(r);q=q[q<len(x)-1];return np.stack([np.interp(q,np.arange(len(x)),x[:,c])for c in(0,1)],1)
 
-# a real computer keyboard: one key for each dot as it comes up, never the same key twice
-k=flt(load('417549'),140,7000)
-A=[1.12,2.08,3.39,5.75,6.84,9.37]
+# one real drop of water, played slower and rounder; each dot has its own size, bends as the jelly gives, and bobs once more, softer
+k=flt(load('166952'),180,5200);k=k[int(.115*SR):int(.325*SR)];k/=abs(k).max()
+u=np.arange(len(k))/SR;k*=np.minimum(np.exp(np.clip(u-.045,0,1)*16),6)[:,None]
+def drop(semi,dep,ph):
+    v=np.arange(int(.5*SR))/SR;x=warp(k,2**(semi/12)*(1+dep*np.sin(2*np.pi*13*v+ph)*np.exp(-v/.16)));u=np.arange(len(x))/SR;L=len(x)/SR
+    x*=(ss(0,.004,u)*(1-ss(L-.07,L,u)))[:,None];return x/abs(x).max()
+S=[-6.2,-3.9,-1.4,-5.3,-4.4,-.6];P=[0,.5,1.0,.7,.2,1.3]
 for c in(0,1):
     for i in range(3):
-        a=A[c*3+i];x=k[int((a-.04)*SR):int((a+.31)*SR)].copy();x=np.tanh(2.2*x/abs(x).max());x=x[max(0,int(np.argmax(abs(x).max(1)>.3*abs(x).max()))-int(.006*SR)):];u=np.arange(len(x))/SR;x*=(ss(0,.003,u)*(1-ss(.16,.27,u)))[:,None];x/=abs(x).max()
-        add('key',x*db([-6,-7,-5][i])*np.array([[1.15,.85],[1,1],[.85,1.15]][i]),(-1.25+.55*i+3.6*c+.40)%7.2)
+        n=c*3+i;t0=(-1.25+.55*i+3.6*c+.36)%7.2;pan=np.array([[1.12,.88],[1,1],[.88,1.12]][i])
+        add('drop',drop(S[n],.13,P[n])*db([-6,-6.5,-5.5][i])*pan,t0)
+        add('bob',flt(drop(S[n]+2.2,.10,P[n]+1),180,2600)*db([-16,-17,-15][i])*pan,t0+.19)
 m=sum(lay.values());G=10**(float(open('gain').read())/20)
 e=maximum_filter1d(abs(m*G).max(1),int(.060*SR),mode='wrap');q=uniform_filter1d(np.minimum(1,.70/np.maximum(e,1e-9)),int(.060*SR),mode='wrap');m=np.clip(m*G*q[:,None],-.76,.76)
 assert np.isfinite(m).all();print('limiter',round(20*np.log10(q.min()),1),'seam',abs(m[0]-m[-1]).max());wavfile.write('mix.wav',SR,(m*32767).astype('int16'))
