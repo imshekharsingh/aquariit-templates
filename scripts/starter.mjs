@@ -11,7 +11,8 @@
 //   node scripts/starter.mjs web <slug> --nov [--trial]
 //                                          the November opening (24 Dec 2026, design/nov-look.md): scripts/kit/nov-starter.html -> scripts/explainer/<slug>.html
 //                                          + its config; --trial = no series number; --rewind = opens on the fixed page, then rewinds to the fault
-//                                          (27 Dec 2026, from 97-toggle). Test: scripts/qa/nov-starter-test.mjs
+//                                          (27 Dec 2026, from 97-toggle); --one = one big part fills the card and repeats its fault until the fix
+//                                          (28 Dec 2026, scripts/kit/nov-one.mjs). Test: scripts/qa/nov-starter-test.mjs
 //   node scripts/starter.mjs web <slug> --slowmo [--trial] [--world jade|saffron|berry]
 //                                          three small motions, real speed then slowed down with the curve and the CSS (26 Dec 2026): the four reels made this way in
 //                                          November are our most sent and among our most saved. scripts/explainer/starterdetails.html -> scripts/explainer/<slug>.html
@@ -28,6 +29,7 @@
 // Then: the captions.json entry, the review file, stills (tech: KIT_Q=0.5 python3 techkit/make.py <slug> --fake-vo --stills ...; web and
 // Turns Out: node scripts/showreel/stills.mjs <config>), ONE render, Output QA (LOOK vs gold), python3 scripts/qa/side-by-side.py for the critic.
 import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
+import { onePart } from './kit/nov-one.mjs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
@@ -71,7 +73,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2), force = args.includes('--force');
 const [ch, slug] = args.filter((a, i) => !a.startsWith('--') && args[i - 1] !== '--world');
 if (!['tech', 'tech3d', 'web', 'c3'].includes(ch) || !/^[a-z0-9-]{2,40}$/.test(slug || '')) {
-  console.error('usage: node scripts/starter.mjs tech|tech3d|web|c3 <slug> [--force] [--nov [--rewind] [--trial]: web in the November look] [--slowmo [--trial] [--world jade|saffron|berry]: web, three motions in slow motion] [--gold46: web from the old 25 Nov gold, not the bar reel]'); process.exit(1);
+  console.error('usage: node scripts/starter.mjs tech|tech3d|web|c3 <slug> [--force] [--nov [--one] [--rewind] [--trial]: web in the November look] [--slowmo [--trial] [--world jade|saffron|berry]: web, three motions in slow motion] [--gold46: web from the old 25 Nov gold, not the bar reel]'); process.exit(1);
 }
 const rd = (p) => readFileSync(join(root, p), 'utf8');
 const put = (p, s) => {
@@ -160,8 +162,9 @@ if (ch === 'tech3d') {
 // THE NOVEMBER OPENING (24 Dec 2026, morning audit): the reels that went back to it held their first 3 s (88-pinchzoom 48 % skipped, 92-textjump 43 %)
 // against 58-69 % on the four before them; until now each builder rebuilt it from a finished reel. Written out as its own page, topic parts marked CHANGE:.
 if (ch === 'web' && args.includes('--nov')) {
-  put(`scripts/explainer/${slug}.html`, rd('scripts/kit/nov-starter.html').replace("var OPEN = 'fault'", `var OPEN = '${args.includes('--rewind') ? 'rewind' : 'fault'}'`));
-  const c = JSON.parse(rd('scripts/explainer/96-popjump.json')), text = rd('scripts/kit/nov-starter.html').match(/var TEXT = "([^"]+)"/)[1];
+  const page = args.includes('--one') ? onePart(rd('scripts/kit/nov-starter.html'), rd('scripts/kit/nov-one.html')) : rd('scripts/kit/nov-starter.html');
+  put(`scripts/explainer/${slug}.html`, page.replace("var OPEN = 'fault'", `var OPEN = '${args.includes('--rewind') ? 'rewind' : 'fault'}'`));
+  const c = JSON.parse(rd('scripts/explainer/96-popjump.json')), text = page.match(/var TEXT = "([^"]+)"/)[1];
   let hi = 81; for (const f of readdirSync(join(root, 'scripts/explainer'))) if (f.endsWith('.json')) { const n = JSON.parse(rd('scripts/explainer/' + f)).series?.n; if (n > hi) hi = n; }
   put(`scripts/explainer/${slug}.json`, JSON.stringify({ name: `showreel-NN-${slug}`, seek: `scripts/explainer/${slug}.html`,
     _starter: { from: ['scripts/kit/nov-starter.html'], change: ['name (next Nº)', 'style', 'voice.text (= TEXT in the scene; the question first, then the words fix, now and works)', 'caption, keywords, hashtags, sources', 'the CHANGE: places in the scene',
