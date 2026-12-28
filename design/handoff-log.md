@@ -8,6 +8,9 @@ Format (at most 6 lines):
 
 
 
+## 28 Dec 2026 ~22:50 IST · claude/project-thread-hz8qq0 · 133-easyslide draft: the finger stays on the glass
+- The slider sits a little further left, so the finger ring is whole when the knob is pulled past the end; caption code matches the film (.4s, scale). Still hidden, render waits for Fri 1 Jan. Pushed without a release.
+
 ## 28 Dec 2026 ~21:50 IST · claude/project-thread-hz8qq0 · 131-noask up for approval on Sat 2 January
 - Rendered in about 7 minutes and stored. 113-typecut keeps that day until 131 is approved (standsInFor), then "Run web" moves it to Thu 7 Jan as Nº 96.
 - 133-easyslide's draft passes every check; hidden, its render waits for the reading of 127 on Fri 1 Jan. 132-mapglide stays out of the repo until the coordinator decides on the calm check (the car drives the whole time).

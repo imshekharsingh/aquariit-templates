@@ -93,7 +93,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     while (open.length) o += '</' + open.pop() + '>'; return o; }
 
   // ---- a thermostat: 16 to 26 degrees ----
-  var X0 = 56, X1 = 262, KEY = [], REL = 0;
+  var X0 = 50, X1 = 246, KEY = [], REL = 0;
   function ready(){ return Promise.resolve(); }
   function paint(){ var x = $('world').getContext('2d'); x.fillStyle = '#22392f'; x.fillRect(0, 0, 1080, 1920); }
   var xOf = function(v){ return X0 + (v - 16) / 10 * (X1 - X0); };
@@ -117,7 +117,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     var x = xOf(v) + over, C = lerpC(v), h = '<div style="position:absolute;inset:0;background:radial-gradient(circle at 50% 108%,rgba(' + C + ',.62),rgba(' + C + ',.20) 46%,rgba(' + C + ',0) 74%)"></div><div class="nm" style="opacity:' + (1 - up).toFixed(2) + '">Living room</div>';
     h += '<div id="track" style="left:' + (X0 - 9) + 'px;width:' + (X1 - X0 + 18 + Math.max(0, over)).toFixed(1) + 'px"><div style="position:absolute;left:0;top:0;bottom:0;width:' + (x - X0 + 9).toFixed(1) + 'px;background:rgb(' + C + ')"></div></div>';
     for (i = 0; i <= 10; i++) { var on = Math.round(v) === 16 + i; h += '<div class="tk" style="left:' + (xOf(16 + i) - 2).toFixed(1) + 'px;height:' + (on ? 17 : 11) + 'px;background:' + (on ? '#fff' : 'rgba(255,255,255,.38)') + '"></div>'; }
-    h += '<div class="kn" style="left:' + (x - 29).toFixed(1) + 'px;top:185px"></div>' + finger(x + (f.v > 26 ? (f.v - 26) * 7 : 0), 220, f.d);
+    h += '<div class="kn" style="left:' + (x - 29).toFixed(1) + 'px;top:185px"></div>' + finger(x + (f.v > 26 ? (f.v - 26) * 2 : 0), 220, f.d);
     var n = Math.round(v), sz = mix(27, 92, up), vx = mix(x, Math.min(222, Math.max(102, x)), up);
     h += '<div class="val" style="left:' + (vx - 80).toFixed(1) + 'px;width:160px;top:' + (214 - sz * .5 - 118 * up).toFixed(1) + 'px;font-size:' + sz.toFixed(1) + 'px;line-height:1;color:' + (up > .3 ? '#fff' : '#1d1a17') + '">' + n + '°</div>';
     $('dev').innerHTML = h;
