@@ -5784,3 +5784,4 @@ showreel-c3-why-escalator-brushes (Blender finish run 51511564870, 26.0 s, 38,63
 - 28 Dec 2:35 PM IST (references thread): study note 74 added to design/references.md.
 - 28 Dec 14:57 IST (app thread): re.toggle Stop it at your time (showreel-toggle-35-clock), 2026-12-28 21:00, for approval.
 - 28 Dec 14:58 IST (app thread): re.toggle New year (showreel-toggle-27-newyear), 2026-12-31 23:00, for approval.
+- 28 Dec 3:18 PM IST (app thread): re.toggle: the clock (35) approved 3:14 PM, goes 9 PM today; Mark all as read (28) waits until Tue 29 Dec 8:30 PM (queueFrom), its approval kept, so it follows Wind.
