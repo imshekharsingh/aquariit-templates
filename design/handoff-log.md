@@ -8,6 +8,10 @@ Format (at most 6 lines):
 
 
 
+## 28 Dec 2026 ~20:15 IST · claude/project-thread-oy02ej · Web reels 113, 120 and 119 up for approval on 2, 5 and 6 January
+- New films (numbers 91, 94, 95; full title from frame 1; the follow line keeps its full time) and covers are stored; old films kept as study/<reel>-28dec.
+- Next: a film of the bike speed reel with a real 3D bike computer (130-biketen, one picture made in Blender, only its screen moves), instead of the flat 121. If it takes Tue 5 Jan, 120 is the fallback.
+
 ## 28 Dec 2026 ~19:35 IST · claude/project-thread-oy02ej · Web reels for 1 to 8 January
 - Up for approval: 124 (Fri 1 Jan, new film), 122-barhide (Sun 3, Nº 92), 126-glasswords (Mon 4, Nº 93).
 - Rendering again, hidden until stored: 113 (Sat 2, Nº 91; its length was a second too long, so the follow line was cut), 120 (Tue 5, Nº 94), 119 (Wed 6, Nº 95), 121 (Fri 8, Nº 97). Thu 7 is for one of 97, 106, 107: whichever stayed back, with Nº 96 and the bright title.

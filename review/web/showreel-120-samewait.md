@@ -36,7 +36,7 @@ SCRIPT: Same wait, why does this one feel shorter? Both bars finish together. He
 10. Facts: PASS: Harrison, Yeo, Hudson, CHI 2010, as reported by SBS and Gizmodo; said as "in one small study", "about"
 11. Post data: PASS: captions.json showreel-120-samewait, channel web, postOn 2027-01-05 14:00, hidden true until the finish render; series Nº 94
 12. Review file: PASS: this file
-13. After the render: PASS: rendered with the new opening as a preview (run 51714995883), sound gate -14 LUFS, every word heard; every frame compared with a clean capture, no wrong patch; promoted to v/showreel-120-samewait.mp4
+13. After the render: PASS: rendered (run 52312723131), sound gate -14.0 LUFS, 59 words of 59 heard; frames compared with a clean capture; promoted to v/showreel-120-samewait.mp4 (run 52315335753)
 14. Cuts: PASS: AUTO FLOW: cuts 0
 15. Dead runs: PASS: AUTO FLOW: dead runs none
 16. Continuity: PASS: the same two bars from 0 to the end
