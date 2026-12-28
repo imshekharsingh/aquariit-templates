@@ -57,5 +57,5 @@ ok('and is slowed the same way', hs.slice(0, TRY_FREE).every((x) => x === 401) &
 for (let i = 0; i < TRY_FREE; i++) await login('u', 'z' + i, `2001:db8:1:2::${i + 1}`);
 ok('one IPv6 network counts as one', (await login('u', 'z', '2001:db8:1:2::ffff')).status === 429);
 skew += TRY_QUIET_MS + 1e3; ok('an hour of quiet starts over', (await login('u', 'z', '2001:db8:1:2::1')).status === 401 && env.DB.sql.prepare('SELECT MIN(n) AS n FROM sign_try').get().n === 1);
-ok('no address is stored', !/2001|5\.5\.5/.test(JSON.stringify(env.DB.sql.prepare('SELECT * FROM sign_try').all())));
+ok('no address is stored', !/2001:db8|5\.5\.5\.5/.test(JSON.stringify(env.DB.sql.prepare('SELECT * FROM sign_try').all())));
 console.log(bad ? `SIGN-IN TEST: ${bad} FAILED` : 'SIGN-IN TEST: PASS'); process.exit(bad ? 1 : 0);

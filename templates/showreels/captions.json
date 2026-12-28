@@ -9903,7 +9903,7 @@
   "channel": "web",
   "postOn": "2027-01-03",
   "postAt": "14:00",
-  "hidden": true,
+  "hidden": false,
   "caption": "z-index not working? 😤 The menu opens under the card, even at z-index: 9999. You add another 9 and nothing moves.\n\nA sticky header is its own little stack. The menu's 9999 only competes with things inside that header. Outside, the page compares the header with the card, and the header has no number. The card comes later, so it wins.\n\nNumber the header, not the menu:\n\nheader {\n  position: sticky;\n  z-index: 1;\n}\n\nThe header goes one step up and the menu goes with it. If your card has its own z-index, give the header a higher one.\n\nWorks on popups, tooltips and dropdowns.\n\nSource: MDN, stacking context.\n\nSend this to whoever typed 9999.\n\nFollow for a one-line fix every day.\nWhat's the highest z-index you've ever typed? 👇",
   "aiLabel": false,
   "about": "A menu with z-index 9999 still opens under the card, because the number only counts inside its sticky header and the header has none. Fix: z-index: 1 on the header. Main web reel for Sun 3 Jan.",
@@ -9940,11 +9940,11 @@
   },
   "looked": {
    "ok": true,
-   "line": "The number climbing to 9999 while the menu stays hidden is funny and clear, and the layers show the reason.",
-   "by": "coordinator 25 Dec 00:02 IST (frames)",
-   "at": "2026-12-24T18:32:00Z"
+   "line": "Looked at in frames: the menu is clearly stuck under the card from the first moment, the fix reads easily, and the menu ends up on top. Nobody has listened to it yet, so please play it with sound.",
+   "by": "coordinator 28 Dec 07:31 IST (frames)",
+   "at": "2026-12-28T02:01:51Z"
   },
-  "askNote": "New reel. Please play it with sound. The studio checked the picture and the cover, but nobody has listened to the sound."
+  "askNote": "Reworked film for this day: the menu now keeps getting stuck until the fix, on one flat page. The words and caption are the same as before. Please play it with sound: the studio checked the picture, but nobody has listened to it."
  },
  "showreel-111-ringstart": {
   "channel": "web",
