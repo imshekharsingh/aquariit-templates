@@ -170,6 +170,13 @@ Ref 72 (27 Dec 2026, owner upload 21:05 IST, no note: a switch and a slider seen
 - RS-72-4 don't expect reach from it: re.toggle pieces reach about 100 people whatever the kind (27 Dec). Not for web: glass as a look did worse there, and a button that answers the press is already in the Send twice trial
 - Not taken: the white-and-green switch itself (it looks like the one on new iPhones), the finger (it hides the control), a song
 
+Ref 73 (28 Dec 2026, owner upload 13:02 IST, no note: a scroll through one account's picture posts of made-up buildings, 28 s recording; the account is a studio that designs and teaches such pictures). Picture posts to swipe, not films. LOOKED at 1 frame a second and 13 full-size stills:
+- RS-73-1 the same maker and nearly the same layout six times in 5 days, very different results: stone houses in snow at dusk 42.6K likes and 10.6K sends, a snowy railway station at dusk 8.6K and 574; the four others (daylight, grey sea, white paper, sunflower field) 1.5-3.4K and 106-219. What the two best share: a cold blue-green evening, snow, and one warm lit place. Two posts only, ages differ (13 hours to 5 days), and the best one also has a well-known song, so a hint, not proof
+- RS-73-2 each post is one place seen from outside first, then closer, then from inside; the light stays the same the whole way
+- RS-73-3 where: One Last Thing "One move a year" (planned Tue 12 Jan). The room goes dim and blue with snow outside, and the lamp over the chess board is the only warm light. Its first still has a warm purple room, so the board doesn't stand out yet. Goes together with the board that never moves (Ref 68)
+- RS-73-4 not a channel: the pictures are made-up buildings, one post carries the AI label, and the studio makes films
+- Not taken: thin plan drawings and spaced-out titles over the sky (too small to read on a phone), a known song
+
 ## R-ref 6 Dec 2026 · ids 31, 32, 34-38 (owner uploads 5-6 Dec; asks refs run 47633251742, 8-frame sheets only, not lab-measured; report design/archive/refs-report-2026-12-06b.md)
 Fit by theme (client rule 6 Dec, we pick the channel): web 31, 34, 36, 37, 38; tech 32; Turns Out 35 (web second). Pattern refs for the 7 Dec reels: web 37 (one component through its states, one headline a beat, dark), tech 32 (chapter rail with a sliding pill, look-alike cards edge to edge at 0 s, compare table that loops back), Turns Out 35 (one beam under the object that tips per beat with a mono readout; on Turns Out the red pencil line is the beam). Refs 34, 36, 38 carry "AI content" or AI-profile labels: motion ideas only. Ref 34 (client): toggle animations as transition elements, a later kit test. Not lab-measured yet: run refs-study on 32, 35, 37 when a number is needed.
 

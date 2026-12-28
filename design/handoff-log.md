@@ -5777,3 +5777,6 @@ showreel-c3-why-escalator-brushes (Blender finish run 51511564870, 26.0 s, 38,63
 - 28 Dec 2026 ~11:20 IST (web trial thread): showreel-129-clockhand, the one-big-part web trial for Sat 2 Jan 12:00 (scene, words, cover, plan row); the 10:51 build stopped early, so this thread built it. Its film is stored and it is up for approval. The November starter now shows the whole question at full strength from frame 0 (coordinator, 28 Dec).
 - 28 Dec 12:19 IST (app thread): re.toggle Typing (showreel-toggle-23-typing), 2026-12-29 21:00, for approval.
 - 28 Dec 12:21 IST (app thread): re.toggle Not yet (showreel-toggle-33-cup), 2026-12-29 23:00, for approval.
+- 28 Dec 12:45 IST (uploads thread): the posted check knows the re.toggle queue: a waiting piece is never overdue.
+- 28 Dec 12:46 IST (app thread): re.toggle Wind (showreel-toggle-34-wind), 2026-12-30 19:00, for approval.
+- 28 Dec 1:05 PM IST (references thread): study note 73 (snowy houses clip) added to design/references.md.
