@@ -196,8 +196,7 @@ main { position: relative; }
 .setup-row { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); font-size: 14px; } .setup-row span { flex: 1; } .setup-row small { color: var(--mut); } .setup-row .cell-add { margin: 0; }
 .rv-foot { display: grid; gap: 10px; } .rv-foot .rv-when { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 13px; color: var(--mut); } .rv-foot .rv-when input, .rv-foot .rv-when select { font: 600 15px/1 var(--ui); color: var(--tx); background: var(--s2); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; }
 .rv-foot .rv-two { display: grid; grid-template-columns: 1fr 2fr; gap: 10px; } .rv-foot .rv-two .btn { width: 100%; } .rv-back[hidden] { display: none; }
-}
-.lane-go { height: 40px; } .dayv:not(.near) .lane { padding: 10px; } .dayv:not(.near) .cell span { display: none; }
+.dayv:not(.near) .lane { padding: 10px; } .dayv:not(.near) .cell span { display: none; }
 .rv-head { display: grid; gap: 6px; margin: 4px 0 14px; padding: 14px 16px; border-radius: 18px; background: var(--s2); border: 1px solid var(--line); }
 .rv-head b { font-size: 16px; } .rv-head span { color: var(--mut); font-size: 13px; } .rv-head .btn { margin-top: 6px; }
 .cover.rv-wait { outline: 2px solid var(--tx); outline-offset: -2px; }
@@ -459,6 +458,8 @@ button.caption { text-align: left; width: 100%; font: inherit; font-size: 13.5px
 .toast.on { opacity: 1; transform: translate(-50%, 0); }
 .toast.bad { background: #ff8a73; }
 .toast.act { pointer-events: auto; padding: 4px 6px 4px 18px; } .toast button { height: 44px; padding: 0 14px; margin-left: 8px; font-weight: 700; font-size: 14px; color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.no-load { padding: 22px; border: 1px solid var(--line); border-radius: var(--r); } .no-load b { font-size: 17px; } .no-load p { margin: 6px 0 14px; color: var(--mut); font-size: 14px; }
+.rv-step { display: none; }
 .skel { background: linear-gradient(90deg, var(--s1), var(--s2), var(--s1)); background-size: 200% 100%; animation: sk 1.2s infinite; border-radius: var(--r); }
 @keyframes sk { to { background-position: -200% 0; } }
 .err { color: #ff8a73; font-size: 13px; margin: 10px 0; }
@@ -486,6 +487,76 @@ button.caption { text-align: left; width: 100%; font: inherit; font-size: 13.5px
 .tv { display: grid; grid-template-columns: 66px 1fr; gap: 14px; padding: 14px 0; border-top: 1px solid var(--line); align-items: start; } .tv-t { display: block; width: 100%; text-align: left; font-size: 16px; line-height: 1.3; font-weight: 600; padding: 0 0 3px; } .tv small { display: block; color: var(--tx2); font-size: 13.5px; line-height: 1.4; } .tv p { margin: 0; font-size: 14px; color: var(--tx2); } .tv p b { color: var(--tx); font-weight: 650; font-size: 16px; }
 .tv-m { position: relative; height: 8px; border-radius: 4px; background: var(--s2); margin: 12px 0 7px; } .tv-m i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; background: var(--mut); } .tv.up .tv-m i { background: var(--good); } .tv-m u { position: absolute; top: -4px; bottom: -4px; left: 50%; width: 2px; background: var(--tx); } .tv .tv-s { margin-top: 5px; } .tv .wt { color: #f0c267; } .tv .ok { color: var(--good); } .tv .btn { margin-top: 10px; height: 44px; padding: 0 16px; }
 .srt { gap: 22px !important; } .srt-g h3 { margin: 0 0 10px; font: 650 16px/1.2 var(--disp); } .srt-o { display: flex; flex-wrap: wrap; gap: 8px; } .srt-o .chip { height: 44px; padding: 0 16px; font-size: 15px; background: var(--s2); } .srt-o .chip[aria-pressed=true] { background: var(--tx); }
+/* DESKTOP (28 Dec 2026, client: "enhance desktop app experience"): a window from 760 wide with a mouse or trackpad. The same test as desk() in the script.
+   Phones, also held sideways, and tablets by touch never match, so nothing below reaches them. Test: scripts/qa/studio-desktop-test.mjs */
+@media (min-width: 760px) and (hover: hover) and (pointer: fine) {
+  :root { --rail: 92px; --side: max(32px, calc((100vw - var(--rail) - 1480px) / 2)); }
+  html { scrollbar-gutter: stable; scrollbar-color: var(--s3) var(--bg); color-scheme: dark; } html:has(.sheet.on), html:has(.viewer) { overflow: hidden; }
+  body { padding: 0 0 24px var(--rail); }
+  .top { padding: 14px var(--side) 12px; }
+  main, main[data-s=today] { max-width: none; padding: 6px var(--side) 32px; }
+  .tabs { top: 0; bottom: 0; right: auto; width: var(--rail); grid-template-columns: 1fr; grid-auto-rows: 72px; align-content: start; padding: 72px 0 0; border-top: 0; border-right: 1px solid rgba(255,255,255,.06); }
+  .tab { padding: 10px 0; justify-content: center; font-size: 12px; color: var(--mut); border-radius: 14px; margin: 3px 8px; } .tab[aria-selected=true] { background: var(--s2); } .tab::after { display: none; } .lab-dock { left: var(--rail); bottom: 0; }
+  .toast { left: calc(50% + var(--rail) / 2); bottom: 32px; } .burst { left: calc(50% + var(--rail) / 2); }
+  /* what can be clicked answers the pointer; the keyboard's place is always visible */
+  .lane.tap:hover, .gcard:hover, .aud-row:hover, .pf-row:hover, .up-row:not(.off):hover, .test:hover, .fy-r:hover, button.nc:not(.crit-c):hover, .archive-list a:hover { background-color: var(--s2); }
+  .chip:not([aria-pressed=true]):hover, .refresh:hover, .icon-btn:hover, .ref-add:hover, .sort button:not([aria-pressed=true]):hover, .cell-add:hover, .pn-o:hover, .save-row:hover { background-color: #303036; }
+  .btn:not(.go):not([aria-pressed=true]):hover { filter: brightness(1.25); } .btn.go:hover, .row-c[aria-pressed=true]:hover { filter: brightness(.9); } .row-c:not([aria-pressed=true]):hover { background: var(--s3); } .tab:hover, .sec-h .more:hover, .lim-row:hover, .arch-row:hover { color: var(--tx); }
+  .wall button, .mini, .cal-reel, .lab-v, .thumb { transition: filter .15s; } .wall button:hover, .mini:hover, .cal-reel:hover, .lab-v:hover, .thumb:hover { filter: brightness(1.18); }
+  :focus-visible { outline: 2px solid var(--tx); outline-offset: 2px; } .sheet:focus, main input:focus-visible, .sheet input:focus-visible, .sheet textarea:focus-visible { outline: none; } .sheet input:focus-visible, .sheet textarea:focus-visible, .sheet select:focus-visible { border-color: var(--tx); }
+  .rv-foot input[type=time]::-webkit-calendar-picker-indicator { filter: none; }
+  /* side-scrolling rows have no swipe here: they wrap */
+  .rows { position: static; margin: 0 0 8px; } .rows-in { flex-wrap: wrap; overflow: visible; padding: 8px 0; } .row-c { height: 38px; padding: 0 14px; font-size: 14px; cursor: pointer; }
+  .chips { flex-wrap: wrap; overflow: visible; margin: 12px 0 16px; padding: 0; } .strip, .lab-vs { flex-wrap: wrap; overflow: visible; margin-left: 0; margin-right: 0; padding-left: 0; padding-right: 0; } .strip { gap: 16px; } .strip.stories { margin-bottom: 20px; }
+  .mini { text-align: left; }
+  .usage { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 24px; align-items: center; padding: 12px 56px 12px 16px; } .usage > * { grid-column: 1; } .usage p { margin: 0; } .usage .row { grid-area: 1 / 2 / 3 / 3; } .usage .err { margin: 6px 0 0; }
+  /* Today: both days beside each other, the button on the card's right, so more reels fit */
+  .days { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 430px), 1fr)); gap: 0 24px; align-items: start; }
+  .dayv, .dayv:not(.near) { min-width: 0; } .dayv-h, .dayv:not(.near) .dayv-h { margin-bottom: 10px; } .dayv:not(.near) .dayv-h h2 { font-size: 20px; } .dayv-h.first { margin: -2px 0 4px; } .dayv-h.first .day-sub, .dayv-h.first .sort { grid-row: 1; align-self: center; } .dayv-h .sort button { height: 32px; }
+  .lane { position: relative; } .lane .lane-go { position: absolute; right: 12px; bottom: 12px; width: auto; min-width: 112px; height: 40px; padding: 0 22px; } .lane:has(.lane-go) .lane-l, .lane:has(.lane-go) .lane-q { padding-right: 130px; }
+  .fy-r.far, .setup, .slim { max-width: none; }
+  /* the page behind the bell, Channel details and Archive are for reading: one column, in line with the title */
+  main[data-s=inbox] .screen, main[data-s=profiles] .screen, main[data-s=archive] .screen { max-width: 760px; }
+  /* Calendar: the week as seven columns when it fits, else a list whose reels wrap */
+  .rv-head { grid-template-columns: 1fr auto; align-items: center; gap: 2px 20px; } .rv-head > b, .rv-head > span { grid-column: 1; } .rv-head .btn { grid-area: 1 / 2 / 3 / 3; width: auto; margin: 0; padding: 0 24px; }
+  .weeknav { margin-top: 0; } .cal-row, .cal-day.today .cal-row { flex-wrap: wrap; overflow: visible; margin: 0; padding: 0; } .cal-reel .mono { display: none; }
+  .cal-reel { width: 220px; display: grid; grid-template-columns: 58px minmax(0, 1fr); grid-template-rows: auto auto 1fr; gap: 2px 10px; } .cal-reel .cover { grid-row: 1 / 4; border-radius: 8px; } .cal-reel .pill { margin: 1px 0 0; font-size: 13px; } .cal-reel p { margin: 0; font-size: 13px; }
+  .cal-row:not(.small) .cover .badge { display: none; } .cal-row:not(.small) .cover.done::after { display: none; } .cal-row.small .cal-reel { display: block; }
+  .cal-row:not(.small) { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); } .cal-row:not(.small) .cal-reel { width: auto; } .cal-row.small .cover .badge { padding: 3px 5px; } .cal-row.small .cover .badge svg { display: none; }
+  .rv-step { display: flex; gap: 6px; position: absolute; right: 68px; top: 20px; } .sheet .sh-top .rv-step .icon-btn { margin: 0; } .rv-step .icon-btn:disabled { opacity: .35; }
+  .cal-st { font-size: 12.5px !important; line-height: 1.3; } .cal-st span { margin-left: 4px; } .cal-st.review { color: var(--tx) !important; font-weight: 600; } .cal-st.rework { color: var(--warn) !important; }
+  /* Library: the platforms and the channels on one line, then as many covers as fit */
+  main[data-s=library] .screen { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 14px 28px; } main[data-s=library] .screen > * { flex: 0 0 100%; margin: 0; min-width: 0; }
+  main[data-s=library] .screen > .plat { flex: 0 0 340px; margin-top: 10px; } main[data-s=library] .screen > #lib-tr { flex-basis: 260px; margin-right: 60%; } main[data-s=library] .screen > .fol { flex: 1 1 320px; justify-content: flex-start; gap: 8px; }
+  .fol button { flex: 0 0 84px; } .fol button:hover { opacity: 1; } main[data-s=library] .screen > .fdrop { flex-basis: 460px; margin-right: 40%; } .fdrop-l { justify-content: flex-start; gap: 40px; }
+  .lib-bar, .lib-bar.three { justify-content: flex-start !important; gap: 8px; } .lib-bar.three .btn { padding: 0 14px; } .lib-bar > .lib-n { text-align: left; margin-left: 6px; }
+  .wall { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; } .wall .cover { border-radius: 10px; }
+  main[data-s=library] .screen > .cm, main[data-s=library] .screen > .ms { flex: 0 1 max(380px, calc((100% - 57px) / 3)); } main[data-s=library] .screen > .tv, main[data-s=library] .screen > .tv-3, main[data-s=library] .screen > .tv-n { flex-basis: min(100%, 720px); margin-right: 20%; } main[data-s=library] .screen > #lib-more { flex: 0 0 auto; width: auto; margin: 0 auto; padding: 0 40px; }
+  /* Growth: the channels beside each other */
+  main[data-s=growth] .screen { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; align-items: stretch; } main[data-s=growth] .screen > * { grid-column: 1 / -1; margin: 0; } main[data-s=growth] .screen > .sub { margin: -8px 0 4px; }
+  main[data-s=growth] .screen > .gcard { grid-column: auto; } main[data-s=growth] .screen > .aud-row { grid-column: 1 / -2; align-content: start; } main[data-s=growth] .screen > .pf-row { grid-column: -2 / -1; } .gcard { display: flex; flex-direction: column; } .gcard .gstatus { margin-top: auto; } .gcard .spark { margin-bottom: 12px; }
+  main[data-s=growth] .screen > .arch-row { margin-top: -14px; }
+  /* Lab: two ideas in a row, the tests as cards */
+  main[data-s=lab] .screen { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 560px), 1fr)); gap: 30px 32px; align-items: start; } main[data-s=lab] .screen > * { grid-column: 1 / -1; margin: 0; } main[data-s=lab] .screen > .lab-row { grid-column: auto; min-width: 0; }
+  .lab-vs.four .lab-v, .lab-v { flex: 0 0 104px; } .lab-tests { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; } .lab-tests h2 { grid-column: 1 / -1; margin: 0; } .lab-tests .test { margin: 0; align-content: start; }
+  /* a sheet becomes a window in the middle; with a film it has two sides, and the answers stay in view */
+  .scrim { background: rgba(0,0,0,.66); }
+  .sheet { left: var(--rail); right: 0; top: 0; bottom: 0; margin: auto; width: min(600px, calc(100vw - var(--rail) - 48px)); max-width: none; height: fit-content; max-height: calc(100vh - 48px); border-radius: 22px; border: 1px solid var(--line); opacity: 0; transform: translateY(10px) scale(.985); transition: transform .22s cubic-bezier(.2,.8,.2,1), opacity .18s; box-shadow: 0 30px 90px rgba(0,0,0,.6); }
+  .sheet.on { opacity: 1; transform: none; } .sheet .grab { display: none; } .sheet .sh-top { padding: 20px 24px 14px; } .sheet .sh-body { padding: 0 24px 24px; } .sh-footer { padding: 14px 24px 18px; border-radius: 0 0 22px 22px; }
+  .sheet.film { --h: min(860px, calc(100vh - 48px)); height: var(--h); width: min(1040px, calc(100vw - var(--rail) - 48px)); display: grid; grid-template-columns: min(calc((var(--h) - 34px) * 9 / 16 + 16px), 46%) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; } .sheet.film[hidden] { display: none; }
+  .sh-media { display: none; } .sheet.film .sh-media { grid-area: 1 / 1 / 4 / 2; display: grid; place-items: center; min-height: 0; padding: 16px 0 16px 16px; } .sheet .sh-media .player { width: auto; height: auto; max-width: 100%; max-height: 100%; aspect-ratio: 9 / 16; margin: 0; } .sh-media .player video, .sh-media .player img { max-height: calc(var(--h) - 34px); }
+  .sheet.film .sh-top, .sheet.film .sh-body, .sheet.film .sh-footer { grid-column: 2; } .sheet.film .sh-top { grid-row: 1; } .sheet.film .sh-body { grid-row: 2; } .sheet.film .sh-footer { grid-row: 3; border-radius: 0 0 22px 0; }
+  .sheet.film .rv-cap p { max-height: none; } .sheet.film .rv-two .btn { padding: 0 8px; white-space: nowrap; } .best { text-align: left; }
+  /* the full-window film keeps its own shape, so its controls sit under the film and a click beside it closes */
+  .viewer { background: rgba(0,0,0,.92); } .viewer video { width: auto; height: 100vh; aspect-ratio: 9 / 16; max-width: 100vw; }
+}
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+  .rows { position: sticky; top: 58px; }
+  main[data-s=calendar] .screen { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 12px 10px; align-items: stretch; } main[data-s=calendar] .screen > * { grid-column: 1 / -1; margin: 0; }
+  main[data-s=calendar] .screen > .cal-day { grid-column: auto; min-height: 320px; padding: 14px 10px; border: 1px solid var(--s2); border-radius: 16px; } main[data-s=calendar] .screen > .cal-day.today { border-color: var(--mut); }
+  .cal-dh, .cal-day.past .cal-dh { justify-content: space-between; } .cal-dh b, .cal-day.past .cal-dh b { font-size: 17px; } .cal-dh { gap: 6px; } .cal-dh span { font-size: 11px; letter-spacing: 0; white-space: nowrap; }
+  .cal-row { gap: 14px; } .cal-row:not(.small) { grid-template-columns: minmax(0, 1fr); } .cal-row:not(.small) .cal-reel { width: 100%; grid-template-columns: 46px minmax(0, 1fr); gap: 3px 8px; } .cal-row:not(.small) .cal-reel .pill { grid-area: 1 / 1 / 2 / 3; margin: 0; } .cal-row:not(.small) .cal-reel .cover { grid-row: 2 / 5; } .cal-st span { display: block; margin: 0; } .cal-row:not(.small) .cal-reel p { -webkit-line-clamp: 3; font-size: 12.5px; } .cal-row.small { gap: 6px; }
+}
 </style>
 </head>
 <body>
@@ -510,6 +581,7 @@ button.caption { text-align: left; width: 100%; font: inherit; font-size: 13.5px
 <div class="scrim" id="scrim" hidden></div>
 <section class="sheet" id="sheet" role="dialog" aria-modal="true" hidden>
   <div class="grab"></div>
+  <div class="sh-media" id="sh-media"></div>
   <div class="sh-top"><div id="sh-head"></div><button type="button" class="icon-btn" id="sh-x" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div class="sh-body" id="sh-body"></div>
   <div class="sh-footer" id="sh-foot" hidden></div>
@@ -519,6 +591,8 @@ button.caption { text-align: left; width: 100%; font: inherit; font-size: 13.5px
 (function(){
 'use strict';
 // ---------- basics ----------
+// DESKTOP = a window at least 760 wide with a mouse or trackpad (28 Dec 2026). A phone, also held sideways, and a tablet by touch never match, so nothing here changes them
+var DQ = window.matchMedia('(min-width: 760px) and (hover: hover) and (pointer: fine)'); function desk(){ return DQ.matches; }
 // Channels come from /studio/studio.json "channels" (key, name, colour, cadence, perDay, trial, shorts, pausedUntil): adding or renaming a
 // channel is one line there. The list order is the posting order (design/posting-plan.md 2). These three are the fallback until it loads.
 var CHLIST = [{ key: 'web', name: 'Web', colour: '#ff5b3a', cadence: 'daily', perDay: 1, trial: true }, { key: 'c3', name: 'Turns Out', colour: '#f2be4a', shorts: true }, { key: 'tech', name: 'Tech', colour: '#6b93ff' }];
@@ -558,7 +632,7 @@ var perfAt = 0, PERF_GAP = 15 * 6e4;
 var LOADING = null, SHOWN = false;
 function load(quiet){ if (LOADING && (quiet || !LOADING.quiet) && performance.now() - LOADING.at < 8000) return LOADING.p;
   var me = LOADING = { quiet: !!quiet, at: performance.now(), p: null }, done = function(){ if (LOADING === me) LOADING = null; }; me.p = loadAll(quiet); me.p.then(done, done); return me.p; }
-function loadAll(quiet){ var withPerf = !quiet || Date.now() - perfAt >= PERF_GAP; if (withPerf) perfAt = Date.now(); if (SCREEN === 'library' ? !quiet : SCREEN === 'today' || SCREEN === 'inbox') cmNews();
+function loadAll(quiet){ S.tried = false; var withPerf = !quiet || Date.now() - perfAt >= PERF_GAP; if (withPerf) perfAt = Date.now(); if (SCREEN === 'library' ? !quiet : SCREEN === 'today' || SCREEN === 'inbox') cmNews();
   var cfgP = get('/studio/studio.json').then(function(j){ S.cfg = j || {}; setChannels(S.cfg.channels); if (S.cfg.defaultAt) DEFAULT_AT = S.cfg.defaultAt; }).catch(function(){}),
     profP = get('/channels/channels.json').then(function(j){ S.prof = j || {}; });
   var jobs = [
@@ -582,7 +656,7 @@ function loadAll(quiet){ var withPerf = !quiet || Date.now() - perfAt >= PERF_GA
   var all = jobs.map(function(p, i){ return p.then(function(){ openWanted(); }, function(e){ S.err[i] = String(e && e.message || e); }); }), main = [0, 1, 2, 3, 4, 5, 6, 7, jobs.indexOf(cfgP)], over = false;
   var late = setTimeout(function(){ if (!over && S.caps) { SHOWN = true; calm(); } }, 2500);
   if (!SHOWN) Promise.all(main.map(function(i){ return all[i]; })).then(function(){ if (!over) { SHOWN = true; calm(); } });
-  return Promise.all(all).then(function(){ over = true; SHOWN = true; clearTimeout(late); calm(); });
+  return Promise.all(all).then(function(){ S.tried = over = true; SHOWN = true; clearTimeout(late); calm(); });
 }
 
 // ---------- the reel model ----------
@@ -772,10 +846,11 @@ var NAMES = { today: 'Today', lab: 'Lab', calendar: 'Calendar', library: 'Librar
 var TABS = ['today', 'lab', 'calendar', 'library', 'growth', 'archive', 'profiles', 'inbox'], ENTER = 'enter';
 function go(s, back){ if (s === SCREEN) { window.scrollTo({ top: 0, behavior: 'smooth' }); return; } var a = TABS.indexOf(SCREEN), b = TABS.indexOf(s), was = SCREEN, y = window.scrollY; ENTER = 'enter ' + (b > a ? 'from-r' : 'from-l'); SCREEN = s; if (/^(library|today|inbox)$/.test(s)) cmNews();
   if (s === 'inbox') IN = { from: was, y: y, rows: {} }; else if (s !== 'library') { CM.on = MS.on = false; MS.v = {}; }
-  try { if (!back) history[s === 'inbox' ? 'pushState' : 'replaceState'](null, '', '#' + s); } catch (e) {} y = back && was === 'inbox' && IN && IN.from === s ? IN.y : null; if (was === 'inbox') IN = null; window.scrollTo(0, 0); paint(); if (y != null) { window.scrollTo(0, y); requestAnimationFrame(function(){ window.scrollTo(0, y); }); } }   // again after the calendar has jumped to today
+  try { if (!back) history[s === 'inbox' || desk() ? 'pushState' : 'replaceState'](null, '', '#' + s); } catch (e) {} y = back && was === 'inbox' && IN && IN.from === s ? IN.y : null; if (was === 'inbox') IN = null; window.scrollTo(0, 0); paint(); if (y != null) { window.scrollTo(0, y); requestAnimationFrame(function(){ window.scrollTo(0, y); }); } }   // again after the calendar has jumped to today
 // the page behind the bell has its own address: the phone's back step, the arrow on top and a swipe all lead to where he was, at the same place
 function inboxBack(){ if (IN && IN.from) { try { history.back(); return; } catch (e) {} } go('today'); }
-window.addEventListener('popstate', function(){ var h = (location.hash || '').slice(1); if (SCREEN === 'inbox' && h !== 'inbox') { if (sheet.classList.contains('on')) { closeSheet(); try { history.pushState(null, '', '#inbox'); } catch (e) {} return; } if (!wantReel()) go(NAMES[h] ? h : 'today', true); } else if (h === 'inbox' && SCREEN !== 'inbox') { closeSheet(); go('inbox', true); } });
+window.addEventListener('popstate', function(){ var h = (location.hash || '').slice(1); if (SCREEN === 'inbox' && h !== 'inbox') { if (sheet.classList.contains('on')) { closeSheet(); try { history.pushState(null, '', '#inbox'); } catch (e) {} return; } if (!wantReel()) go(NAMES[h] ? h : 'today', true); } else if (h === 'inbox' && SCREEN !== 'inbox') { closeSheet(); go('inbox', true); }
+  else if (desk()) { var vx = document.querySelector('.viewer .vx'); if (vx || sheet.classList.contains('on')) { vx ? vx.click() : closeSheet(); try { history.pushState(null, '', '#' + SCREEN); } catch (e) {} } else if (!wantReel() && (NAMES[h] ? h : 'today') !== SCREEN) go(NAMES[h] ? h : 'today', true); } });   // the browser's Back closes what is open, then goes to the tab before
 document.getElementById('inb-back').addEventListener('click', inboxBack);
 // a redraw because data came in waits until the screen has finished sliding in; one because he tapped something never waits
 var IN_TILL = 0, calmT = 0; function calm(){ var w = IN_TILL - performance.now(); if (w <= 0) return draw(); clearTimeout(calmT); calmT = setTimeout(draw, w); }
@@ -1081,11 +1156,14 @@ function sortBox(){ var s = el('div', 'sort'), t = byTime(); s.setAttribute('rol
   [['channel', 'Channel', !t], ['time', 'Time', t]].forEach(function(o){ var b = el('button', null, o[1]); b.type = 'button'; b.setAttribute('data-sort', o[0]); b.setAttribute('aria-pressed', String(o[2])); b.addEventListener('click', function(){ if (o[2]) return; try { localStorage.setItem('today-sort', o[0]); } catch (e) {} var y = window.scrollY; paint(); window.scrollTo(0, y); }); s.appendChild(b); }); return s; }
 // today or tomorrow first (client 25 Dec 2026 23:26 IST: "a next day filter here"). The days are all loaded already, so nothing is read again. S.dayPick is the
 // picked date, not "tomorrow": after midnight that date is today and the page starts there by itself.
-function dayStart(){ return S.dayPick === addDays(today(), 1) ? 1 : 0; }
+function dayStart(){ return !desk() && S.dayPick === addDays(today(), 1) ? 1 : 0; }
 function dayHead(row){ var h = el('div', 'dayv-h first'), tabs = el('div', 'daytabs'), k0 = dayStart(); tabs.setAttribute('role', 'group'); tabs.setAttribute('aria-label', 'Day');
   ['Today', 'Tomorrow'].forEach(function(n, k){ var b = el('button', null, n); b.type = 'button'; b.setAttribute('data-off', k); b.setAttribute('aria-pressed', String(k === k0)); b.addEventListener('click', function(){ if (k === dayStart()) return; S.dayPick = addDays(today(), k); var y = window.scrollY; paint(); window.scrollTo(0, y); }); tabs.appendChild(b); });
-  h.appendChild(tabs); var up = el('span', 'upd', stampTxt()), sub = el('span', 'day-sub'); up.id = 'upd'; if (k0) sub.appendChild(document.createTextNode(niceDay(addDays(today(), 1)) + ' \u00b7 ')); sub.appendChild(up); h.appendChild(sub); if (!row) h.appendChild(sortBox()); return h; }
-function dataIn(box){ if (S.caps && S.trial && (S.reviewAt || S.reviewErr) && (S.asksAt || S.asksErr) && (S.outAt || S.outErr)) return true; var sk = el('div', 'skel'); sk.style.height = '320px'; box.appendChild(sk); return false; }
+  if (!desk()) h.appendChild(tabs); var up = el('span', 'upd', stampTxt()), sub = el('span', 'day-sub'); up.id = 'upd'; if (k0) sub.appendChild(document.createTextNode(niceDay(addDays(today(), 1)) + ' \u00b7 ')); sub.appendChild(up); h.appendChild(sub); if (!row) h.appendChild(sortBox()); return h; }
+// what a screen shows until its data is in; once everything has answered and it still isn't there: one plain line and a button (not a grey block for ever)
+function waitFor(box, h){ if (!S.tried) { var sk = el('div', 'skel'); sk.style.height = h + 'px'; box.appendChild(sk); return; }
+  var c = el('div', 'no-load'), b = el('button', 'btn', 'Try again'); c.setAttribute('role', 'status'); c.appendChild(el('b', null, 'This couldn\u2019t load')); c.appendChild(el('p', null, 'The app got no answer. Nothing you approved is lost.')); b.type = 'button'; b.addEventListener('click', function(){ S.tried = false; load(); draw(); }); c.appendChild(b); box.appendChild(c); }
+function dataIn(box){ if (S.caps && S.trial && (S.reviewAt || S.reviewErr) && (S.asksAt || S.asksErr) && (S.outAt || S.outErr)) return true; waitFor(box, 320); return false; }
 // what is up on both sides leaves the list for one thin row (client yes, 28 Dec 2026: a shorter Today); a tap opens it. Up on Instagram but not yet on Shorts = it keeps its own row
 function bothUp(L, x, d){ if (!x || x.st !== 'posted') return false; return L.kind === 'short' || /^(posted|setup)$/.test(shortsCell(L, x, igCell(L, x, d)).st); }
 function upRow(l){ var w = document.createElement('details'), h = document.createElement('summary'), pics = el('span', 'went-pics'); w.className = 'went'; w.open = !!S.upOpen; w.addEventListener('toggle', function(){ S.upOpen = w.open; });
@@ -1099,7 +1177,7 @@ function drawToday(box){
   pauseRow(box, true); slimLine(box); usageCard(box); var row = rowBar(box);
   var t = today(), days = el('div', 'days'), nextKey = nextUp(), nextOld = nextShort(nextKey), k0 = dayStart(); box.appendChild(dayHead(row)); box.appendChild(days);
   for (var k = k0; k < (row ? AHEAD : 2); k++) { var d = addDays(t, k), sec = el('section', 'dayv' + (k < 2 ? ' near' : '')); sec.setAttribute('data-day', d);
-    if (k > k0) { var dh = el('div', 'dayv-h'); dh.appendChild(el('h2', null, k === 1 ? 'Tomorrow' : niceDay(d))); if (k === 1) dh.appendChild(el('span', null, niceDay(d))); sec.appendChild(dh); }
+    if (k > k0 || desk()) { var dh = el('div', 'dayv-h'); dh.appendChild(el('h2', null, k < 2 ? ['Today', 'Tomorrow'][k] : niceDay(d))); if (k < 2) dh.appendChild(el('span', null, niceDay(d))); sec.appendChild(dh); }
     // the lanes in their fixed order, then the ones with nothing, one line each
     var empty = [], none = [], soon = [];   // soon: a channel that has not started says so once, on today, and is no gap
       // none: the lanes with nothing chosen share one line
@@ -1136,6 +1214,7 @@ function usageCard(box){ var now = istNow(), d = now.toISOString().slice(0, 10),
   var no = el('button', 'usage-x', '\u00d7'); no.type = 'button'; no.setAttribute('aria-label', 'Skip it today'); no.addEventListener('click', function(){ try { localStorage.setItem('studio-usage', JSON.stringify({ day: d, skip: true })); } catch (e) {} c.remove(); toast('Skipped for today'); }); c.appendChild(no);
   var row = el('div', 'row'), inp = document.createElement('input'), b = el('button', 'btn', 'Send'); inp.type = 'number'; inp.inputMode = 'numeric'; inp.placeholder = '72'; inp.min = 0; inp.max = 100; inp.setAttribute('aria-label', 'Weekly usage in percent'); b.disabled = true;
   inp.addEventListener('input', function(){ var v = +inp.value; b.disabled = !(inp.value !== '' && v >= 0 && v <= 100); });
+  inp.addEventListener('keydown', function(e){ if (e.key === 'Enter' && !b.disabled) b.click(); });
   b.addEventListener('click', function(){ var v = Math.round(+inp.value); b.disabled = true;
     fetch('/api/feedback', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'reel' }, body: JSON.stringify({ text: 'USAGE ' + v + '% (' + niceDay(d) + ')' }) })
       .then(function(r){ if (!r.ok) throw 0; try { localStorage.setItem('studio-usage', JSON.stringify({ day: d, n: v })); } catch (e) {} toast('Saved \u2713'); c.remove(); }, function(){ b.disabled = false; toast('Not sent. Try again.', true); }); });
@@ -1173,7 +1252,7 @@ function labSub(r){ if (r.sub) return r.sub; var s = labState(r), x = s.x, w = x
 function labNow(r){ var s = labState(r), x = s.x; return s.posted ? 'Posted' : x && x.st === 'ready' ? 'Approved' : x && x.st === 'review' ? 'In the app now' : 'Being improved'; }
 function labPic(r, v){ return v.file ? '/reels/lab/' + v.file + '.jpg' : coverUrl(v.reel || r.reel); }
 function drawLab(box){
-  if (!S.caps || S.labRows === undefined || S.tests === undefined) { var sk = el('div', 'skel'); sk.style.height = '320px'; box.appendChild(sk); return; }
+  if (!S.caps || S.labRows === undefined || S.tests === undefined) { waitFor(box, 320); return; }
   box.appendChild(el('p', 'lab-sub', 'How each idea changed, oldest to newest'));
   if (S.labRows === false) box.appendChild(el('p', 'err', 'The versions could not load right now.'));
   (S.labRows || []).filter(labShows).forEach(function(r){ var sec = el('section', 'lab-row'), h = el('h2'), row = el('div', 'lab-vs' + (r.versions.length > 2 ? ' four' : '')), nm = el('span', null, chName(r.ch)); sec.setAttribute('data-lab', r.id); nm.setAttribute('data-ch', r.ch); h.appendChild(nm); h.appendChild(document.createTextNode(': ' + r.title)); sec.appendChild(h); sec.appendChild(el('p', 'lab-d', labSub(r)));
@@ -1207,7 +1286,7 @@ function openTest(t){ var hd = el('div'), p = el('span', 'pill huge', tName(t)),
 // CALENDAR: the week, one row per day; each channel's slots in posting order (perDay per channel, from studio.json), empty slots dashed
 function cadence(c, d){ if (c.pausedUntil && d < c.pausedUntil) return false; if (c.home === 'lab' && !c.cadence) return false; var k = c.cadence; if (!k || k === 'daily') return true; return k.indexOf(WD[dow(d)]) >= 0; }
 function drawCalendar(box){
-  if (!S.caps || !S.trial) { var sk = el('div', 'skel'); sk.style.height = '400px'; box.appendChild(sk); return; }
+  if (!S.caps || !S.trial) { waitFor(box, 400); return; }
   var t = today(), mon = addDays(t, -((dow(t) + 6) % 7) + WEEK * 7), sun = addDays(mon, 6);
   var nav = el('div', 'weeknav'), hh = el('div'), h = el('h2', null, WEEK === 0 ? 'This week' : WEEK === 1 ? 'Next week' : WEEK === -1 ? 'Last week' : 'Week of ' + niceDay(mon).slice(4)); hh.appendChild(h); hh.appendChild(el('p', 'sh-meta', niceDay(mon).slice(4) + ' \u2013 ' + niceDay(sun).slice(4)));
   var ar = el('div', 'arrows'), pv = el('button', 'icon-btn'), nx = el('button', 'icon-btn'); pv.type = nx.type = 'button'; pv.appendChild(svg(I.left)); nx.appendChild(svg(I.right)); pv.setAttribute('aria-label', 'Previous week'); nx.setAttribute('aria-label', 'Next week');
@@ -1221,13 +1300,16 @@ function drawCalendar(box){
         if (x.st === 'posted') { var pm = x.kind === 'main' ? postOf(x.name) : null; badge(c, 'check', pm && pm.views != null ? fmt(pm.views) : 'Posted'); }
         else if (x.st === 'review') { c.classList.add('rv-wait'); badge(c, 'eye', x.rv && x.rv.state === 'changed' ? 'Changed: review' : 'Review'); } else if (x.st === 'rework') badge(c, 'back', 'Sent back'); else if (x.st === 'ready') badge(c, 'check', 'OK ' + clock(x.at));
         b.setAttribute('data-reel', x.name); b.setAttribute('data-st', x.st); b.appendChild(c);
-        if (!past) { b.appendChild(pill(x)); b.appendChild(el('p', null, itemTitle(x))); if (x.at !== DEFAULT_AT) b.appendChild(el('small', 'mono', clock(x.at))); }
+        if (!past) { b.appendChild(pill(x)); b.appendChild(el('p', null, itemTitle(x))); if (x.at !== DEFAULT_AT) b.appendChild(el('small', 'mono', clock(x.at)));
+          if (desk()) { var cs = el('small', 'cal-st ' + x.st, clock(x.at) + ' '); cs.appendChild(el('span', null, { posted: 'Posted', review: 'Needs your OK', rework: 'Sent back', ready: 'Approved' }[x.st])); b.appendChild(cs); } }
+        if (desk()) b.title = itemTitle(x);
         b.addEventListener('click', function(){ if (x.st === 'ready' || x.st === 'review' || x.st === 'rework') openReview(x); else { var p = allPosts().filter(function(q){ return q.name === x.name; })[0]; if (p) openPostDetail(p); else openPost(x); } }); st.appendChild(b); }); row.appendChild(st); }
     if (!past) { var want = []; CHLIST.forEach(function(c){ if (!cadence(c, d)) return; var have = items.filter(function(y){ return y.ch === c.key && y.kind === 'main' && /^(ready|posted|review|rework)$/.test(y.st); }).length; if (have < (c.perDay || 1)) want.push(c.name); if (c.trial && !items.some(function(y){ return y.ch === c.key && y.kind === 'trial' && /^(ready|posted|review|rework)$/.test(y.st); })) want.push(c.name + ' trial'); });
       if (want.length) row.appendChild(el('p', 'cal-quiet', (shown.length ? 'Still being made: ' : 'Being made: ') + want.join(', '))); }
     else if (!shown.length) row.appendChild(el('p', 'cal-quiet', 'Nothing posted'));
     box.appendChild(row); }
-  if (CALDAY || WEEK === 0 && box.classList.contains('enter')) { var td = box.querySelector(CALDAY ? '.cal-day[data-day="' + CALDAY + '"]' : '.cal-day.today'); CALDAY = null; if (td) requestAnimationFrame(function(){ window.scrollTo(0, Math.max(0, td.getBoundingClientRect().top + window.scrollY - 70)); }); } }
+  if (desk() && innerWidth >= 1200) CALDAY = null;   // the whole week is in view, nothing to jump to
+  if (CALDAY || WEEK === 0 && box.classList.contains('enter') && !(desk() && innerWidth >= 1200)) { var td = box.querySelector(CALDAY ? '.cal-day[data-day="' + CALDAY + '"]' : '.cal-day.today'); CALDAY = null; if (td) requestAnimationFrame(function(){ window.scrollTo(0, Math.max(0, td.getBoundingClientRect().top + window.scrollY - 70)); }); } }
 
 // MESSAGES: Instagram's direct messages, to read only (client 27 Dec 2026; server and rules: src/messages.js). They come straight from Instagram when he opens them and
 // live in this page's memory only: never in localStorage, gone when he leaves the Library. A text is only text: no link in it can be tapped. What is new is counted as seen once it is on screen.
@@ -1443,7 +1525,7 @@ function drawTrials(box){ var i = trialInfo(), g = el('div', 'tv-3'); if (!i.row
 function drawLibrary(box){
   var yt = LIB.on === 'yt', both = LIB.on === 'both', have = yt ? S.ytv !== undefined : ORDER.some(function(k){ return S.perf[k]; }), sw = el('div', 'sort plat');
   sw.setAttribute('role', 'group'); sw.setAttribute('aria-label', 'Platform'); [['both', 'Both'], ['ig', 'Instagram'], ['yt', 'YouTube']].forEach(function(o){ var b = el('button', null, o[1]); b.type = 'button'; b.setAttribute('data-on', o[0]); b.setAttribute('aria-pressed', String(LIB.on === o[0])); b.addEventListener('click', function(){ if (LIB.on === o[0]) return; LIB.on = o[0]; LIB.max = 60; draw(); }); sw.appendChild(b); }); box.appendChild(sw);
-  if (!have) { var sk = el('div', 'skel'); sk.style.height = '400px'; box.appendChild(sk); if (!yt && S.err.perf) box.appendChild(el('p', 'err', 'Numbers could not load right now.')); return; }
+  if (!have) { if (S.tried && !S.err.perf) box.appendChild(el('p', 'sub', 'No numbers yet.')); else waitFor(box, 400); return; }
   if (yt && !S.ytv) { box.appendChild(el('p', 'err', 'The YouTube numbers could not load right now.')); return; }
   libFol(box);
   if (libTr() && !CM.on && !MS.on) { var ts = el('div', 'sort plat'); ts.id = 'lib-tr'; ts.setAttribute('role', 'group'); ts.setAttribute('aria-label', 'Which posts'); [[false, 'Main reels'], [true, 'Trials']].forEach(function(o){ var b = el('button', null, o[1]); b.type = 'button'; b.setAttribute('aria-pressed', String(!!LIB.tv === o[0])); b.addEventListener('click', function(){ if (!!LIB.tv === o[0]) return; LIB.tv = o[0]; draw(); }); ts.appendChild(b); }); box.appendChild(ts); if (LIB.tv) { drawTrials(box); return; } }
@@ -1454,7 +1536,7 @@ function drawLibrary(box){
   if (CM.on || MS.on) { bar.lastChild.remove(); var bk = el('button', 'btn', MS.on ? 'Posts' : 'Back to posts'); bk.type = 'button'; bk.addEventListener('click', function(){ CM.on = MS.on = false; ENTER = 'enter'; draw(); }); sb.replaceWith(bk); if (MS.on) { var mb = bar.querySelector('.ms-chip'); if (mb) { mb.setAttribute('aria-pressed', 'true'); } bar.style.justifyContent = 'flex-start'; msList(box, LIB.ch); return; } cmList(box, LIB.on === 'both' ? 'all' : LIB.on, LIB.ch); return; }
   var k = libSort()[0], strip = both || k === 'new', wall = el('div', strip ? 'wall' : 'wall sorted'); box.appendChild(wall);
   posts.slice(0, LIB.max).forEach(function(p){ var c = p.name ? cover(p.name, { ch: p.ch }) : cover(null, { ch: p.ch, ph: p.title || firstLine(p.m.caption) || 'Post' }); if (both && p.n > 1) c.appendChild(el('div', 'two', p.n + ' posts')); if (LIB.ch === 'all') c.appendChild(el('div', 'stripe'));
-    if (strip) libStrip(c, p, both, yt); else { badge(c, null, libTxt(p)); var un = libUnit(p); if (un) c.querySelector('.badge').appendChild(el('small', null, ' ' + un)); else c.querySelector('.badge').classList.add('none'); } var b = el('button'); b.type = 'button'; b.setAttribute('data-post', p.name || ''); b.appendChild(c); b.addEventListener('click', function(){ openPostDetail(p); }); wall.appendChild(b); });
+    if (strip) libStrip(c, p, both, yt); else { badge(c, null, libTxt(p)); var un = libUnit(p); if (un) c.querySelector('.badge').appendChild(el('small', null, ' ' + un)); else c.querySelector('.badge').classList.add('none'); } var b = el('button'); b.type = 'button'; b.setAttribute('data-post', p.name || ''); b.appendChild(c); b.addEventListener('click', function(){ openPostDetail(p); }); if (desk()) b.title = postTitle(p); wall.appendChild(b); });
   if (posts.length > LIB.max) { var mo = el('button', 'btn full', 'Show more'); mo.type = 'button'; mo.id = 'lib-more'; mo.addEventListener('click', function(){ LIB.max += 60; draw(); }); box.appendChild(mo); }
   if (!posts.length) box.appendChild(el('div', 'allset', extra ? 'No posts match this filter.' : 'No posts here yet.'));
   if (libRate()) box.appendChild(el('p', 'asof', 'Too few: under ' + FEW + (yt ? ' views' : ' people reached') + ', so a rate would mislead.'));
@@ -1495,13 +1577,13 @@ function openAudit(c){ var hd = el('div'), body = el('div', 'aud'), ul = functio
   ORDER.forEach(function(k){ var a = (c.channels || {})[k]; if (!a || !a.length) return; var h = el('h3', null, chName(k)); h.setAttribute('data-ch', k); body.appendChild(h); body.appendChild(ul(a)); }); openSheet(hd, body); }
 function drawGrowth(box){
   box.appendChild(el('div', 'kicker', 'Growth'));
-  var tf = 0, tw = 0; ORDER.forEach(function(k){ var g = gStats(k); if (g && g.last) { tf += +g.last.followers; if (g.wk) tw += g.last.followers - g.wk.followers; } });
-  var h = el('h2', 'hero'); h.appendChild(document.createTextNode(fmt(tf) + ' ')); h.appendChild(el('em', null, 'followers')); box.appendChild(h);
-  var dl = el('p', 'sub hero-d'); dl.appendChild(diffTxt(tw, ' this week, all channels')); box.appendChild(dl);
+  var tf = 0, tw = 0, any = false; ORDER.forEach(function(k){ var g = gStats(k); if (g && g.last) { any = true; tf += +g.last.followers; if (g.wk) tw += g.last.followers - g.wk.followers; } });
+  var h = el('h2', 'hero'); h.appendChild(document.createTextNode((any ? fmt(tf) : '\u2013') + ' ')); h.appendChild(el('em', null, 'followers')); box.appendChild(h);
+  var dl = el('p', 'sub hero-d'); dl.appendChild(any ? diffTxt(tw, ' this week, all channels') : document.createTextNode(S.tried ? 'The numbers couldn\u2019t load right now' : 'Reading the numbers\u2026')); box.appendChild(dl);
   audRow(box); profRow(box);
   var notes = S.cfg.growth || {};
   ORDER.forEach(function(k){ var g = el('button', 'gcard'); g.type = 'button'; g.setAttribute('data-ch', k); box.appendChild(g); g.appendChild(gTop(k)); var st = gStats(k);
-    if (!st) { var sk = el('div', 'skel'); sk.style.height = '90px'; sk.style.marginTop = '14px'; g.appendChild(sk); return; }
+    if (!st) { if (S.tried) { g.appendChild(el('p', 'sub', 'No numbers right now')); return; } var sk = el('div', 'skel'); sk.style.height = '90px'; sk.style.marginTop = '14px'; g.appendChild(sk); return; }
     var big = el('div', 'gbig'); big.appendChild(el('b', null, st.last ? fmt(st.last.followers) : '\u2013')); big.appendChild(el('small', null, 'followers')); if (st.last && st.wk) big.appendChild(diffTxt(st.last.followers - st.wk.followers, ' this week'));
     g.appendChild(big);
     if (st.acc.length > 2) g.appendChild(spark(st.acc.slice(-30).map(function(a){ return +a.followers; })));
@@ -1517,10 +1599,10 @@ function openGrowth(k){ var st = gStats(k) || {}, body = el('div'), n = (S.cfg.g
   var hd = el('div'); hd.appendChild(pill(x)); hd.appendChild(el('h2', null, chName(k))); openSheet(hd, body); }
 function kpi(box, big, small, delta){ var d = el('div', 'kpi'); d.appendChild(el('b', null, big)); d.appendChild(el('small', null, small)); if (delta) d.appendChild(delta); box.appendChild(d); }
 function diffTxt(n, tail){ return el('span', 'delta ' + (n > 0 ? 'up' : n < 0 ? 'down' : 'flat'), (n > 0 ? '+' : '') + n + tail); }
-function spark(vals){ var w = 300, h = 54, mn = Math.min.apply(null, vals), mx = Math.max.apply(null, vals), sp = mx - mn || 1, pts = vals.map(function(v, i){ return [i / Math.max(1, vals.length - 1) * w, h - 4 - (v - mn) / sp * (h - 10)]; });
+var SPARKS = 0; function spark(vals){ var id = 'spark-' + (++SPARKS), w = 300, h = 54, mn = Math.min.apply(null, vals), mx = Math.max.apply(null, vals), sp = mx - mn || 1, pts = vals.map(function(v, i){ return [i / Math.max(1, vals.length - 1) * w, h - 4 - (v - mn) / sp * (h - 10)]; });
   var s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 ' + w + ' ' + h); s.setAttribute('preserveAspectRatio', 'none'); s.setAttribute('class', 'spark');
   var line = pts.map(function(p, i){ return (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join(' ');
-  s.innerHTML = '<defs><linearGradient id="sg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".28"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs><path d="' + line + ' L' + w + ' ' + h + ' L0 ' + h + 'Z" fill="url(#sg)"/><path d="' + line + '" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/>';
+  s.innerHTML = '<defs><linearGradient id="' + id + '" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".28"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs><path d="' + line + ' L' + w + ' ' + h + ' L0 ' + h + 'Z" fill="url(#' + id + ')"/><path d="' + line + '" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/>';
   s.style.color = 'var(--c)'; return s; }
 
 // CHANNEL DETAILS (client 24 Dec 2026: "Keep profile specific things like these somewhere in the app ... so that we know where goes what is it for"):
@@ -1624,11 +1706,29 @@ document.getElementById('ref-add').addEventListener('click', openRef);
 
 // ---------- sheets ----------
 var sheet = document.getElementById('sheet'), scrim = document.getElementById('scrim');
-function openSheet(head, body, foot){ var h = document.getElementById('sh-head'), b = document.getElementById('sh-body'), f = document.getElementById('sh-foot'), was = sheet.classList.contains('on'); h.textContent = ''; b.textContent = ''; f.textContent = ''; h.appendChild(head); b.appendChild(body); if (foot) f.appendChild(foot); f.hidden = !foot; b.scrollTop = 0;
+function openSheet(head, body, foot){ var h = document.getElementById('sh-head'), b = document.getElementById('sh-body'), f = document.getElementById('sh-foot'), was = sheet.classList.contains('on'); h.textContent = ''; b.textContent = ''; f.textContent = ''; h.appendChild(head); b.appendChild(body); if (foot) f.appendChild(foot); f.hidden = !foot; b.scrollTop = 0; filmSide(); modal(true);
   if (was) { sheet.classList.remove('swap'); void sheet.offsetWidth; sheet.classList.add('swap'); }
   sheet.hidden = false; scrim.hidden = false; requestAnimationFrame(function(){ sheet.classList.add('on'); scrim.classList.add('on'); }); document.body.style.overflow = 'hidden'; }
-function closeSheet(){ sheet.classList.remove('on'); scrim.classList.remove('on'); document.body.style.overflow = ''; Array.prototype.forEach.call(sheet.querySelectorAll('video, audio'), function(v){ v.pause(); }); setTimeout(function(){ if (sheet.classList.contains('on')) return; sheet.hidden = true; scrim.hidden = true; document.getElementById('sh-body').textContent = ''; }, 300); }
-scrim.addEventListener('click', closeSheet);
+function closeSheet(){ sheet.classList.remove('on'); scrim.classList.remove('on'); document.body.style.overflow = ''; Array.prototype.forEach.call(sheet.querySelectorAll('video, audio'), function(v){ v.pause(); }); modal(false); setTimeout(function(){ if (sheet.classList.contains('on')) return; sheet.hidden = true; scrim.hidden = true; document.getElementById('sh-body').textContent = document.getElementById('sh-media').textContent = ''; }, 300); }
+scrim.addEventListener('click', leaveSheet);
+// On a desktop the film stands at the left of its window at full height, everything else beside it
+function filmSide(){ var m = document.getElementById('sh-media'), b = document.getElementById('sh-body'), p = b.querySelector('.player'); if (desk()) { if (p) { m.textContent = ''; m.appendChild(p); } else if (!sheet.classList.contains('turn')) m.textContent = ''; } else if (m.firstChild) { if (sheet.classList.contains('turn')) b.firstChild.insertBefore(m.firstChild, b.firstChild.firstChild); m.textContent = ''; } sheet.classList.toggle('film', !!m.firstChild); }
+// while a window is open on a desktop the page behind it can't be reached with Tab, and the keys go to the window; closing gives the focus back
+var FROM = null; function modal(on){ var d = on && desk(); ['.top', '#main', '.tabs'].forEach(function(q){ document.querySelector(q).inert = d; }); if (d) { if (!sheet.contains(document.activeElement)) { FROM = FROM || LASTF; sheet.tabIndex = -1; requestAnimationFrame(function(){ if (!sheet.contains(document.activeElement)) sheet.focus({ preventScroll: true }); }); } } else if (!on && FROM) { if (FROM.isConnected) FROM.focus({ preventScroll: true }); FROM = null; } }
+var LASTF = null; document.addEventListener('focusin', function(e){ if (!sheet.contains(e.target)) LASTF = e.target; });
+// a click beside the window or Esc never throws away a note that was typed but not sent (a reference and a reply keep their own draft)
+function unsent(){ return Array.prototype.some.call(sheet.querySelectorAll('.rv-back textarea, .ask-note'), function(t){ return t.offsetParent && t.value.trim() && t.value !== t.defaultValue; }); }
+function leaveSheet(){ if (desk() && unsent()) { toast('Your note isn\u2019t sent yet. Send it, or use the cross to drop it.', true, 4000); return; } closeSheet(); }
+DQ.addEventListener('change', function(){ if (sheet.classList.contains('on')) { sheet.classList.add('turn'); filmSide(); sheet.classList.remove('turn'); modal(true); } if (!typing()) draw(); });
+// the keys of a desktop: Esc closes, Space plays and pauses, 1 to 5 open the tabs, the arrows turn the calendar's week or, in a reel's window, go to the reel before or after that waits. No key approves or sends anything
+document.addEventListener('keydown', function(e){ if (!desk() || e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || e.repeat || e.isComposing || document.fullscreenElement) return;
+  var t = e.target.closest ? e.target : document.body, field = t.closest('input, textarea, select'), view = document.querySelector('.viewer'), on = sheet.classList.contains('on');
+  if (e.key === 'Escape') { if (view) view.querySelector('.vx').click(); else if (on) leaveSheet(); else if (SCREEN === 'inbox') inboxBack(); else return; e.preventDefault(); return; }
+  if (field) return;
+  if (e.key === ' ') { var v = view ? view.querySelector('video') : on ? sheet.querySelector('.player video') : null; if (!v || t === v || !view && t.closest('button, a, summary, audio')) return; e.preventDefault(); if (v.paused) { var p = v.play(); if (p && p.catch) p.catch(function(){}); } else v.pause(); return; }
+  if (on && !view && /^Arrow(Left|Right)$/.test(e.key) && t.tagName !== 'VIDEO') { var sb = sheet.querySelector('[data-step="' + (e.key === 'ArrowLeft' ? -1 : 1) + '"]'); if (sb && !sb.disabled) { e.preventDefault(); sb.click(); } return; }
+  if (view || on) return;
+  if (/^[1-5]$/.test(e.key)) go(TABS[e.key - 1]); else if (SCREEN === 'calendar' && /^Arrow(Left|Right)$/.test(e.key)) document.querySelectorAll('.weeknav .icon-btn')[e.key === 'ArrowLeft' ? 0 : 1].click(); });
 (function(){ var y0 = null, dy = 0, zone = sheet.querySelector('.grab').parentNode; function start(e){ var t = e.target; if (!t.closest('.grab, .sh-top') || t.closest('button')) return; y0 = e.touches[0].clientY; dy = 0; sheet.style.transition = 'none'; }
   sheet.addEventListener('touchstart', start, { passive: true });
   sheet.addEventListener('touchmove', function(e){ if (y0 == null) return; dy = Math.max(0, e.touches[0].clientY - y0); sheet.style.transform = 'translateY(' + dy + 'px)'; scrim.style.opacity = String(Math.max(0, 1 - dy / 400)); }, { passive: true });
@@ -1656,7 +1756,7 @@ function prepFile(url, fname, type, btn){ var e = getFile(url, fname, type);
 function saveFile(url, fname, type, btn){ var e = btn._e && !btn._e.err && FILES[url] === btn._e ? btn._e : prepFile(url, fname, type, btn);
   if (!e.file) { btn._want = true; return; }   // still coming in: the row shows the %, then "Ready: tap to save"
   btn._want = false; var f = e.file;
-  if (navigator.canShare && navigator.canShare({ files: [f] })) return navigator.share({ files: [f] }).then(function(){ doneStep(btn); fileSay(btn, 'Saved'); },
+  if (!desk() && navigator.canShare && navigator.canShare({ files: [f] })) return navigator.share({ files: [f] }).then(function(){ doneStep(btn); fileSay(btn, 'Saved'); },
     function(er){ fileSay(btn, er && er.name === 'AbortError' ? null : 'Ready: tap to save'); });
   var u = URL.createObjectURL(f), a = document.createElement('a'); a.href = u; a.download = fname; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(u); }, 60000); doneStep(btn); fileSay(btn, 'Downloaded'); }
 // the way out if saving still fails: the video in its own page (iOS: share button > Save Video)
@@ -1693,7 +1793,7 @@ function placeOf(x){ var row = rowOf(x), l = []; for (var k = 0; k < (row ? AHEA
 // and then I realize that I just approved web trial, now I'm at turns out"). after(null) = saving, after(true) = saved, after(false) = not saved
 function afterSheet(x, words){ var row = rowOf(x), list = waiting(row), k = rkey(x), rest = list.filter(function(y){ return rkey(y) !== k; }), nx = rest.filter(function(y){ return y.day > x.day || (y.day === x.day && inOrder(y, x) > 0); })[0] || rest[0], mine = null;
   return function(ok){ var here = mine && mine.isConnected && sheet.classList.contains('on'); if (ok !== null && !here) return false; if (ok === false) { openReview(x); return true; }
-    if (ok === true) { mine.classList.add('ok'); mine.querySelector('small').textContent = words[0] === 'Approved' && /^for /.test(words[1]) ? 'For ' + relDay(x.day).replace(/^To/, 'to') + ', ' + words[1].replace(/^for /, '') : words[1].charAt(0).toUpperCase() + words[1].slice(1); mine.querySelector('b').lastChild.textContent = ' ' + words[0].toLowerCase(); Array.prototype.forEach.call(document.querySelectorAll('#sh-foot .btn'), function(b){ b.disabled = false; }); return true; }
+    if (ok === true) { mine.classList.add('ok'); mine.querySelector('small').textContent = words[0] === 'Approved' && /^for /.test(words[1]) ? 'For ' + relDay(x.day).replace(/^To/, 'to') + ', ' + words[1].replace(/^for /, '') : words[1].charAt(0).toUpperCase() + words[1].slice(1); mine.querySelector('b').lastChild.textContent = ' ' + words[0].toLowerCase(); Array.prototype.forEach.call(document.querySelectorAll('#sh-foot .btn'), function(b){ b.disabled = false; }); var nf = desk() && document.querySelector('#sh-foot .aft-next'); if (nf) nf.focus({ preventScroll: true }); return true; }
     var body = mine = el('div', 'aft'), ic = el('span', 'aft-ic'), b = el('b'), nmx = el('span', null, chLabel(x)), foot = el('div', 'sh-foot'), hd = el('div'); body.setAttribute('role', 'status'); nmx.setAttribute('data-ch', x.ch); ic.appendChild(svg(I.check, '2.6')); body.appendChild(ic); b.appendChild(nmx); b.appendChild(document.createTextNode(': saving\u2026')); body.appendChild(b); body.appendChild(el('small', null, itemTitle(x)));
     var same = rest.filter(function(y){ return y.day === x.day; }).length; body.appendChild(el('p', null, !rest.length ? (row ? 'Nothing else to approve in this row.' : 'Nothing else is waiting for you.') : row ? rest.length + ' more to approve in this row' : same ? same + ' more to approve for ' + relDay(x.day).toLowerCase().replace(/^(mon|tue|wed|thu|fri|sat|sun) .*/, function(){ return niceDay(x.day); }) : 'All done for ' + (relDay(x.day) === niceDay(x.day) ? niceDay(x.day) : relDay(x.day).toLowerCase()) + '. ' + rest.length + ' wait for later days'));
     if (nx) { var nb = el('button', 'btn go big next aft-next'), nt = el('span'); nb.type = 'button'; nb.setAttribute('data-act', 'next'); nb.appendChild(cover(nx.name, { ch: nx.ch })); nt.appendChild(el('b', null, 'Next: ' + chLabel(nx))); nt.appendChild(el('small', null, itemTitle(nx))); nt.appendChild(el('small', null, relDay(nx.day) + ', ' + clock(nx.at))); nb.appendChild(nt); nb.disabled = true; nb.addEventListener('click', function(){ openReview(waiting().filter(function(y){ return rkey(y) === rkey(nx); })[0] || nx); }); foot.appendChild(nb); }
@@ -1745,6 +1845,8 @@ function openReview(x){ var name = x.name, key = rkey(x), body = el('div', 'rv')
   if (appr && how === 'hand' && ((S.auto || {}).held || []).indexOf(key) >= 0) { var lb = el('button', 'btn full', 'Let the studio post it'); lb.type = 'button'; lb.setAttribute('data-act', 'studio'); lb.addEventListener('click', function(){ holdReel(x, false, lb).then(function(ok){ if (ok) { openReview(x); toast('The studio posts it'); } }); }); body.appendChild(lb); }
   if (appr && how === 'hand') { var pp = el('button', 'btn full', 'Open the post steps'); pp.type = 'button'; pp.addEventListener('click', function(){ openPost(x); }); body.appendChild(pp); }
   var hd = el('div'), nm = pill(x), where = placeOf(x); nm.classList.add('huge'); hd.appendChild(nm); hd.appendChild(el('p', 'rv-place', where)); hd.appendChild(el('h2', 'rv-title', itemTitle(x))); hd.appendChild(el('p', 'sh-meta', (appr ? 'Approved, ' + clock(r.time) : x.st === 'rework' ? 'Being reworked' : x.st === 'checking' ? 'Studio check' : x.st === 'unknown' ? 'Can\u2019t check right now' : 'Waiting for your review')));
+  if (desk() && x.st === 'review') { var wl = waiting(rowOf(x)), wi = wl.map(rkey).indexOf(key); if (wi >= 0 && wl.length > 1) { var sb = el('div', 'rv-step'); [[-1, 'Reel before', '<path d="M15 5l-7 7 7 7"/>'], [1, 'Reel after', '<path d="M9 5l7 7-7 7"/>']].forEach(function(o){ var to = wl[wi + o[0]], a = el('button', 'icon-btn'); a.type = 'button'; a.title = o[1] + ' that waits for you (arrow key)'; a.setAttribute('aria-label', o[1] + ' that waits for you'); a.setAttribute('data-step', o[0]); a.appendChild(svg(o[2])); a.disabled = !to;
+    a.addEventListener('click', function(){ if (unsent()) { leaveSheet(); return; } openReview(waiting().filter(function(y){ return rkey(y) === rkey(to); })[0] || to); }); sb.appendChild(a); }); hd.appendChild(sb); } }
   openSheet(hd, body, foot); }
 function openPost(x){ var body = el('div'), name = x.name, k = 0, foot = el('div', 'sh-foot');
   var dl = queueOf(x).filter(function(y){ return y.st === 'ready' || y.st === 'posted'; }), pos = dl.map(function(y){ return y.name + y.kind; }).indexOf(name + x.kind);
