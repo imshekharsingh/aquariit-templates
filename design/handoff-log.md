@@ -8,6 +8,10 @@ Format (at most 6 lines):
 
 
 
+## 28 Dec 2026 ~06:45 IST · claude/project-thread-oosmfb · Morning audit and Monday review
+- Numbers, review outcome and next reads: design/archive/grade-ledger.md, core-proposals.md, open-items 85 / 90 / 94 / 95. No new reference.
+- Kit K19: `node scripts/starter.mjs web <slug> --nov --one` (one big part repeats its fault until the fix). First use: clock hand web trial for Sat 2 Jan 12:00 IST, built by today's 10:51 web build.
+
 ## 27 Dec 2026 ~23:50 IST · claude/night-photos-render-fix · Night photo film: the render that failed twice
 - Cause: nit.py loaded ui_zoom.png, which is git-ignored and only existed on the builder's machine. The scene no longer needs it; checked in a clean checkout. A newer "since" in its queue entry starts the render again.
 - Before queuing a scene, render one small frame from a clean checkout (git worktree), not from the working folder.
