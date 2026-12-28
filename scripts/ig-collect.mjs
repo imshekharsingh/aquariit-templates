@@ -395,7 +395,14 @@ if (POST_CHECK) {
       lines.push(`POSTED repost: ${repostToday.reel} at ${hm(m.posted_at)} IST (${repostMarked ? 'marked' : 'NOT marked'})`); continue; }
     lines.push(`POSTED ${CHANNEL}: ${m.template_id || 'unmatched post (' + (m.permalink || m.ig_id) + ')'} at ${hm(m.posted_at)} IST (${m.template_id ? (markedOk ? 'marked' : 'NOT marked') : 'no reel matched'})`);
   }
-  for (const r of Object.values(cat).filter((x) => x.channel === CHANNEL && x.postOn === today && !x.hidden && !seen.has(x.name)).sort((a, b) => String(a.postAt).localeCompare(String(b.postAt)))) {
+  const left = Object.values(cat).filter((x) => x.channel === CHANNEL && x.postOn === today && !x.hidden && !seen.has(x.name)).sort((a, b) => String(a.postAt).localeCompare(String(b.postAt)));
+  // up already, on another day or before the latest posts read here: the app's own mark says so (28 Dec 2026: two queued re.toggle pieces went up in the night and read as overdue)
+  let marks = {}; if (left.length) try { marks = (await (await fetch(SITE + '/api/uploaded', { headers: { Cookie: cookie } })).json()).ids || {}; } catch { /* no marks: the lines below as before */ }
+  // a channel in a queue (queue_gap_min in design/auto-post.json) has no set times, so nothing there is ever overdue
+  const queued = ((JSON.parse(readFileSync('design/auto-post.json', 'utf8')).channels || {})[CHANNEL] || {}).queue_gap_min > 0;
+  for (const r of left) {
+    if (marks[r.name]) { lines.push(`POSTED ${CHANNEL}: ${r.name} at ${istDay(marks[r.name])} ${hm(marks[r.name])} IST (marked)`); continue; }
+    if (queued) { lines.push(`NOT POSTED ${CHANNEL} queue: ${r.name} (goes up in its turn once approved)`); continue; }
     const late = NOW > Date.parse(`${today}T${r.postAt || '23:59'}:00+05:30`) + 30 * 60e3;
     lines.push(`NOT POSTED ${CHANNEL} ${r.postAt || '?'}: ${r.name}${late ? ' (overdue)' : ' (not due yet)'}`);
   }
