@@ -1642,7 +1642,7 @@ export function postWatchDue(now, items, last, count) {
   return { due: true, why: near ? 'near a slot' : 'window' };
 }
 export const capKey = (c) => String(c || '').split('\n')[0].normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();   // = norm in scripts/reel-match.mjs
-const WATCH_SLOT = { web: 1, tech: 2, c3: 3, story: 4, toggle: 5 }, IG_API = 'https://graph.instagram.com';
+const WATCH_SLOT = { web: 1, tech: 2, c3: 3, story: 4, toggle: 5, aquarii: 6 }, IG_API = 'https://graph.instagram.com';
 async function postWatch(env, now = Date.now()) {
   const db = await postDb(env);
   if (!db) return { checked: false, why: 'no db' };
@@ -1899,7 +1899,7 @@ async function autoApi(request, env) {
 }
 // ---- YouTube Shorts for every channel (client, 23 Dec 2026 20:36 IST: "each reel starting today uploads on their Instagram as well as Shorts channel";
 // web main + web trials share one Shorts channel). One Google sign-in per studio channel, all under one Google account. Only the signed-in app can
-// start or finish a connect: GET /yt/connect?ch=<web|tech|c3|story|toggle> makes a one-time state (D1 + an HttpOnly cookie, 15 min) and sends him to Google's consent
+// start or finish a connect: GET /yt/connect?ch=<web|tech|c3|story|toggle|aquarii> makes a one-time state (D1 + an HttpOnly cookie, 15 min) and sends him to Google's consent
 // for upload, read-only and youtube (adding a Short to a playlist needs it, client 23 Dec 22:31 IST; Google has no narrower one. Our code never deletes); GET /yt/callback checks the state, swaps the code, reads the channel he picked and
 // keeps the refresh token in D1 for that studio channel. A YouTube channel can serve one studio channel only, and Turns Out must match youtube.match.
 // The token is never shown or logged. POST /api/yt/access?ch=<ch> gives a GitHub job (signed in like the collector) a 1-hour access token; GET /api/yt
@@ -1909,7 +1909,7 @@ async function autoApi(request, env) {
 export const YT_SCOPES = ['youtube.upload', 'youtube.readonly', 'youtube', 'youtube.force-ssl', 'yt-analytics.readonly'].map((s) => 'https://www.googleapis.com/auth/' + s).join(' ');
 export const ytAllGranted = (granted) => { const g = String(granted || '').split(/\s+/); return YT_SCOPES.split(' ').every((s) => g.includes(s)); };
 const YT_STATE_MS = 15 * 60e3;
-export const YT_CHANNELS = ['web', 'tech', 'c3', 'story', 'toggle'];
+export const YT_CHANNELS = ['web', 'tech', 'c3', 'story', 'toggle', 'aquarii'];
 const ytCh = (v) => (YT_CHANNELS.includes(String(v || '')) ? String(v) : null);
 async function ytDb(env) {
   if (!env.DB) return null;
@@ -1922,7 +1922,7 @@ async function ytDb(env) {
 }
 const ytPage = (title, line) => html(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escHtml(title)}</title></head><body style="font:17px/1.5 system-ui,sans-serif;max-width:32rem;margin:3rem auto;padding:0 1rem"><h1 style="font-size:1.3rem">${escHtml(title)}</h1><p>${escHtml(line)}</p><p><a href="/">Back to the app</a></p></body></html>`);
 const escHtml = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const YT_NAME = { web: 'web (@webin20sec)', tech: 'Tech (@techin20sec)', c3: 'Turns Out', story: 'storytelling', toggle: 're.toggle' };
+const YT_NAME = { web: 'web (@webin20sec)', tech: 'Tech (@techin20sec)', c3: 'Turns Out', story: 'storytelling', toggle: 're.toggle', aquarii: 'Aquarii Technologies' };
 export const ytChannelOk = (ch, match) => !!ch && new RegExp(match || 'turns ?out|itturns', 'i').test(`${ch.title || ''} ${ch.customUrl || ''}`);
 // the channel as Google's own list names it: he picks from that list, and it also holds old channels that are not ours (26 Dec 2026)
 const ytListed = (k) => { const c = ((AUTO_CONFIG.youtube || {}).channels || {})[k] || {}; return c.name ? `the channel called "${c.name}"` : `the ${YT_NAME[k]} channel`; };
@@ -1946,7 +1946,7 @@ async function ytConnect(request, env, p, url) {
   const secure = url.protocol === 'https:' ? '; Secure' : '';
   if (p === '/yt/connect') {
     const want = ytCh(url.searchParams.get('ch'));
-    if (!want) return ytPage('Which channel?', 'Open the connect link from the app: it says which channel (web, Tech, Turns Out, One Last Thing or re.toggle) to connect.');
+    if (!want) return ytPage('Which channel?', 'Open the connect link from the app: it says which channel (web, Tech, Turns Out, One Last Thing, re.toggle or Aquarii Technologies) to connect.');
     const state = b64u(crypto.getRandomValues(new Uint8Array(24))), now = new Date();
     await db.batch([db.prepare('DELETE FROM yt_state2 WHERE at < ?1').bind(new Date(now - YT_STATE_MS).toISOString()), db.prepare('INSERT INTO yt_state2 (state, ch, at) VALUES (?1, ?2, ?3)').bind(state, want, now.toISOString())]);
     const u = new URL('https://accounts.google.com/o/oauth2/v2/auth');
@@ -2016,7 +2016,7 @@ async function ytApi(request, env, p, url) {
   }
   if (p === '/api/yt/access' && request.method === 'POST' && request.headers.get('X-Requested-With') === 'reel') {
     const want = ytCh(url.searchParams.get('ch') || 'c3'), row = want ? rows[want] : null;
-    if (!want) return jres({ error: 'bad-request', message: 'ch is web, tech, c3, story or toggle.' }, 400);
+    if (!want) return jres({ error: 'bad-request', message: 'ch is web, tech, c3, story, toggle or aquarii.' }, 400);
     if (!row) return jres({ error: 'not-connected', message: `YouTube is not connected for ${YT_NAME[want]}: open /yt/connect?ch=${want} in the app.` }, 409);
     let t = null;
     try { const r = await fetch('https://oauth2.googleapis.com/token', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ client_id: String(env.YT_CLIENT_ID || '').trim(), client_secret: String(env.YT_CLIENT_SECRET || '').trim(), refresh_token: row.refresh, grant_type: 'refresh_token' }) }); t = await r.json().catch(() => null); } catch { /* below */ }

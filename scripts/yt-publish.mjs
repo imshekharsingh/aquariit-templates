@@ -11,7 +11,7 @@
 //              channel's playlist (design/auto-post.json youtube.channels.<ch>.playlist). A post does the same by itself after the upload.
 //   MODE=retitle REEL=<reel> VIDEO=<id>      no upload: gives a Short already up the title written in templates/studio/shorts.json and changes nothing else.
 //              Prints the old title first. Only with the client's yes: it changes what is public.
-//   MODE=check REEL=<web|tech|c3|story|toggle>     no upload, no change: names the connected channel, its newest 50 uploads with their views, whether its playlist exists and the permissions given. For a new channel
+//   MODE=check REEL=<web|tech|c3|story|toggle|aquarii>     no upload, no change: names the connected channel, its newest 50 uploads with their views, whether its playlist exists and the permissions given. For a new channel
 //              that has no reel yet.
 //   KEY (optional): the app key (reel name, or trial:YYYY-MM-DD); default = templates/studio/shorts.json reels.<reel>.key, else the reel name.
 //   CHAIN=1 (the Instagram post job, right after an approved reel went up): a channel whose Shorts switch is off is a quiet skip, not a failure.
@@ -97,10 +97,10 @@ const dress = async (id) => {
       console.log(r.ok ? `COVER: set (${((j.items || [])[0] && Object.entries(j.items[0]).map(([k, v]) => `${k} ${v.width || '?'}x${v.height || '?'}`).join(', ')) || 'ok'}).` : `COVER: YouTube refused it (HTTP ${r.status}): ${String((j.error && j.error.message) || '').replace(/<[^>]*>/g, '').slice(0, 200)}`); }
   } catch (e) { console.log('COVER: ' + String(e.message || e).slice(0, 160)); }
   if (!ycfg.playlist) return;
-  try { const want = ycfg.playlist.trim().toLowerCase(), pls = await api('/youtube/v3/playlists?part=snippet&mine=true&maxResults=50');
+  try { const want = ycfg.playlist.trim().toLowerCase(), pls = await api('/youtube/v3/playlists?part=snippet,status&mine=true&maxResults=50');
     const hit = pls.ok ? (pls.j.items || []).find((x) => x.snippet.title.trim().toLowerCase() === want) : null;
     if (!pls.ok) { console.log(`PLAYLIST: could not read the playlists (HTTP ${pls.status}).`); return; }
-    if (!hit) { console.log(`PLAYLIST: none called "${ycfg.playlist}" on the channel (there: ${(pls.j.items || []).map((x) => '"' + x.snippet.title + '"').join(', ') || 'none'}).`); return; }
+    if (!hit) { console.log(`PLAYLIST: none called "${ycfg.playlist}" on the channel (there: ${(pls.j.items || []).filter((x) => x.status && x.status.privacyStatus === 'public').map((x) => '"' + x.snippet.title + '"').join(', ') || 'none'}).`); return; }
     const there = await api(`/youtube/v3/playlistItems?part=id&playlistId=${hit.id}&videoId=${id}`);
     if (there.ok && (there.j.items || []).length) { console.log(`PLAYLIST: already in "${hit.snippet.title}".`); return; }
     const put = () => api('/youtube/v3/playlistItems?part=snippet', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ snippet: { playlistId: hit.id, resourceId: { kind: 'youtube#video', videoId: id } } }) });
@@ -115,9 +115,13 @@ if (CHECK) {
   const l5 = await api(`/youtube/v3/playlistItems?part=snippet,status&maxResults=50&playlistId=${u}`), up5 = (l5.ok && l5.j.items) || [];
   const st5 = up5.length ? await api(`/youtube/v3/videos?part=statistics&id=${up5.map((x) => x.snippet.resourceId.videoId).join(',')}`) : null, by = Object.fromEntries(((st5 && st5.ok && st5.j.items) || []).map((x) => [x.id, x.statistics || {}]));
   if (!up5.length) console.log(`On the channel: ${l5.ok || l5.status === 404 ? 'nothing yet' : `could not read (HTTP ${l5.status})`}`);
-  for (const x of up5) { const id = x.snippet.resourceId.videoId, v = by[id] || {}; console.log(`On the channel: ${x.snippet.publishedAt.slice(0, 16)} ${id} views ${v.viewCount ?? '?'} likes ${v.likeCount ?? '?'} comments ${v.commentCount ?? '?'} "${x.snippet.title}" (${(x.status && x.status.privacyStatus) || '?'})`); }
+  // run logs are public: a private or unlisted video, or a playlist that isn't public, is counted and never named (29 Dec 2026)
+  const open = (x) => !!x.status && x.status.privacyStatus === 'public', shut = up5.filter((x) => !open(x)).length;
+  for (const x of up5.filter(open)) { const id = x.snippet.resourceId.videoId, v = by[id] || {}; console.log(`On the channel: ${x.snippet.publishedAt.slice(0, 16)} ${id} views ${v.viewCount ?? '?'} likes ${v.likeCount ?? '?'} comments ${v.commentCount ?? '?'} "${x.snippet.title}" (${(x.status && x.status.privacyStatus) || '?'})`); }
   const pls = await api('/youtube/v3/playlists?part=snippet,status&mine=true&maxResults=50');
-  console.log(`PLAYLIST: ${pls.ok ? (pls.j.items || []).map((x) => `"${x.snippet.title}" (${(x.status && x.status.privacyStatus) || '?'})`).join(', ') || 'none' : `could not read the playlists (HTTP ${pls.status})`}. Set for uploads: ${ycfg.playlist ? `"${ycfg.playlist}"` : 'none'}.`);
+  if (shut) console.log(`On the channel: ${shut} more, not public`);
+  const lists = (pls.ok && pls.j.items) || [];
+  console.log(`PLAYLIST: ${pls.ok ? lists.filter(open).map((x) => `"${x.snippet.title}" (${(x.status && x.status.privacyStatus) || '?'})`).join(', ') || 'none public' : `could not read the playlists (HTTP ${pls.status})`}${lists.some((x) => !open(x)) ? `, ${lists.filter((x) => !open(x)).length} more not public` : ''}. Set for uploads: ${ycfg.playlist ? `"${ycfg.playlist}"` : 'none'}.`);
   const ti = await fetch('https://oauth2.googleapis.com/tokeninfo', { method: 'POST', body: new URLSearchParams({ access_token: acc.access_token }) }).then((x) => x.json(), () => null);   // names only; the key is never printed
   console.log(`PERMISSIONS: ${ti && ti.scope ? ti.scope.split(' ').map((x) => x.split('/').pop()).join(', ') : 'could not read'}`);
   process.exit(0);
@@ -178,7 +182,7 @@ const already = async (hit) => { console.log(`YT ALREADY: "${hit.title}" is alre
 if (MODE === 'post') {
   const list = await channelVideos();
   if (!list) await halt('Could not read the channel to make sure this is not a double. Nothing was uploaded.');
-  console.log(`On the channel: ${list.length} videos read${list.length ? ', newest "' + list[0].title + '"' : ''}`);
+  console.log(`On the channel: ${list.length} videos read${list.length && list[0].privacy === 'public' ? ', newest "' + list[0].title + '"' : ''}`);
   const hit = onChannel(ours, list); if (hit) await already(hit);
 }
 

@@ -2,7 +2,7 @@
 // video and on realistic-sounding audio, and names a reel with a realistic AI voiceover as an example. YouTube is separate: scripts/yt-publish.mjs reads "aiLabel".
 //   wantsLabel(ch, m)   captions.json "igAiLabel" (true / false) wins; else true for the channels that speak with our computer voice, or when "aiLabel" is true
 //   labelOn(cfg)        the switch, design/auto-post.json "instagram_ai_label": while it is off, only a dry run sends the label (or a reel with "aiLabel": true)
-export const VOICED = ['web', 'tech', 'c3'];
+export const VOICED = ['web', 'tech', 'c3', 'aquarii'];
 export const wantsLabel = (ch, m) => (typeof (m || {}).igAiLabel === 'boolean' ? m.igAiLabel : VOICED.includes(ch) || (m || {}).aiLabel === true);
 export const labelOn = (cfg) => !!((cfg || {}).instagram_ai_label || {}).on;
 // problems with the settings, for scripts/check.mjs: page = templates/index.html (its own copy of the switch must say the same)

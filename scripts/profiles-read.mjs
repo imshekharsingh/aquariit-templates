@@ -4,7 +4,7 @@
 import { readFileSync } from 'node:fs';
 const IG = (process.env.IG_API_BASE || 'https://graph.instagram.com').replace(/\/$/, '');
 let bad = 0;
-for (const s of [1, 2, 3, 4, 5]) {
+for (const s of [1, 2, 3, 4, 5, 6]) {
   const t = process.env[s === 1 ? 'INSTAGRAM_TOKEN' : 'INSTAGRAM_TOKEN_' + s]; if (!t) continue;
   try {
     const r = await fetch(`${IG}/me?fields=username,name,biography,website&access_token=${encodeURIComponent(t)}`), j = await r.json();

@@ -14,7 +14,7 @@ const SITE = (process.env.SITE_BASE || 'https://templates.aquariit.com').replace
 const fx = process.argv.indexOf('--fixture'), DAY = 864e5, IST = 5.5 * 36e5;
 const CH = JSON.parse(readFileSync(new URL('../templates/channels/channels.json', import.meta.url), 'utf8'));
 // the two channels started 24 Dec 2026 are read too; they have no targets yet, so they raise no alarm, and AUDIT_CHANNELS (the app's audit card) keeps the first three
-const ALL = { ...CH, story: { username: '@onelastthing.stories' }, toggle: { username: '@re.toggle' } };
+const ALL = { ...CH, story: { username: '@onelastthing.stories' }, toggle: { username: '@re.toggle' }, aquarii: { username: '@aquariitechnologies' } };
 const CAPS = JSON.parse(readFileSync(new URL('../templates/showreels/captions.json', import.meta.url), 'utf8'));
 const istDay = (iso) => new Date(Date.parse(iso) + IST).toISOString().slice(0, 10);
 const dm = (d) => new Date(d.slice(0, 10) + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
