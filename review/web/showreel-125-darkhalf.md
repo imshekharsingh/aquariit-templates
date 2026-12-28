@@ -36,7 +36,7 @@ SCRIPT: Why is half of your dark page; still white? You painted the background. 
 10. Facts: PASS: MDN color-scheme; both states seen in Chromium 159, 27 Dec
 11. Post data: PASS: captions.json showreel-125-darkhalf, channel web, postOn 2026-12-30 14:00, hidden true until the finish render; series Nº 88
 12. Review file: PASS: this file
-13. After the render: PASS: rendered with the new opening as a preview (run 52085089433), sound gate -14 LUFS, every word heard; every frame compared with a clean capture, no wrong patch; promoted to v/showreel-125-darkhalf.mp4
+13. After the render: PASS: rendered again with its new number (run 52300735409), sound gate -14.0 LUFS, every word heard; frames compared with a clean capture; promoted to v/showreel-125-darkhalf.mp4 (run 52306033048)
 14. Cuts: PASS: AUTO FLOW: cuts 0
 15. Dead runs: PASS: AUTO FLOW: dead runs none
 16. Continuity: PASS: the same cabin page from 0 to the end

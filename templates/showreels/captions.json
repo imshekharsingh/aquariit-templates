@@ -8193,7 +8193,8 @@
    "by": "coordinator 25 Dec 08:04 IST (frames)",
    "at": "2026-12-25T02:34:00Z"
   },
-  "askNote": "New opening: big rows fill the screen and swap places from the first moment. The voice is the same. Please play it with sound."
+  "askNote": "New opening: big rows fill the screen and swap places from the first moment. The voice is the same. Please play it with sound.",
+  "standsInFor": "showreel-127-goodtap"
  },
  "showreel-96-popjump": {
   "channel": "web",
@@ -9756,7 +9757,8 @@
    "by": "coordinator 24 Dec 21:23 IST (frames)",
    "at": "2026-12-24T15:53:00Z"
   },
-  "askNote": "New reel. Please play it with sound. The studio checked the picture and the cover, but nobody has listened to the sound."
+  "askNote": "New reel. Please play it with sound. The studio checked the picture and the cover, but nobody has listened to the sound.",
+  "standsInFor": "showreel-125-darkhalf"
  },
  "showreel-107-innerradius": {
   "channel": "web",
@@ -9803,7 +9805,8 @@
    "by": "coordinator 25 Dec 00:02 IST (frames)",
    "at": "2026-12-24T18:32:00Z"
   },
-  "askNote": "New reel. Please play it with sound. The studio checked the picture and the cover, but nobody has listened to the sound."
+  "askNote": "New reel. Please play it with sound. The studio checked the picture and the cover, but nobody has listened to the sound.",
+  "standsInFor": "showreel-110-menuunder"
  },
  "showreel-108-flipback": {
   "channel": "web",
@@ -9901,13 +9904,13 @@
  },
  "showreel-110-menuunder": {
   "channel": "web",
-  "postOn": "2027-01-03",
+  "postOn": "2026-12-31",
   "postAt": "14:00",
   "hidden": false,
   "caption": "z-index not working? 😤 The menu opens under the card, even at z-index: 9999. You add another 9 and nothing moves.\n\nA sticky header is its own little stack. The menu's 9999 only competes with things inside that header. Outside, the page compares the header with the card, and the header has no number. The card comes later, so it wins.\n\nNumber the header, not the menu:\n\nheader {\n  position: sticky;\n  z-index: 1;\n}\n\nThe header goes one step up and the menu goes with it. If your card has its own z-index, give the header a higher one.\n\nWorks on popups, tooltips and dropdowns.\n\nSource: MDN, stacking context.\n\nSend this to whoever typed 9999.\n\nFollow for a one-line fix every day.\nWhat's the highest z-index you've ever typed? 👇",
   "aiLabel": false,
   "about": "A menu with z-index 9999 still opens under the card, because the number only counts inside its sticky header and the header has none. Fix: z-index: 1 on the header. Main web reel for Sun 3 Jan.",
-  "concept": "Main web reel Sun 3 Jan, the November look (design/nov-look.md, house web-nov-classic). One flat shop page: the menu opens under a card again and again although its z-index climbs to 9999, a red dashed line marks the hidden part; z-index: 1 on the header and the same menu opens on top.",
+  "concept": "Main web reel Thu 31 Dec, the November look (design/nov-look.md, house web-nov-classic). One flat shop page: the menu opens under a card again and again although its z-index climbs to 9999, a red dashed line marks the hidden part; z-index: 1 on the header and the same menu opens on top.",
   "hashtags": [
    "#css",
    "#webdesign",
@@ -9940,11 +9943,11 @@
   },
   "looked": {
    "ok": true,
-   "line": "Looked at in frames: the menu is clearly stuck under the card from the first moment, the fix reads easily, and the menu ends up on top. Nobody has listened to it yet, so please play it with sound.",
-   "by": "coordinator 28 Dec 07:31 IST (frames)",
-   "at": "2026-12-28T02:01:51Z"
+   "line": "Looked at in frames: the menu is stuck under the card from the first moment, the fix is one line, and the menu then opens on top. Nobody has listened to it yet, so please play it with sound.",
+   "by": "coordinator 28 Dec 18:23 IST (frames)",
+   "at": "2026-12-28T12:53:52Z"
   },
-  "askNote": "Reworked film for this day: the menu now keeps getting stuck until the fix, on one flat page. The words and caption are the same as before. Please play it with sound: the studio checked the picture, but nobody has listened to it."
+  "askNote": "Meant to replace the rounded corners reel you approved for Thursday. Approve this one and the rounded corners reel stays back by itself; only one goes up. If you don't, the rounded corners reel goes up as planned. Please play it with sound: nobody has listened to it yet."
  },
  "showreel-111-ringstart": {
   "channel": "web",
@@ -12961,13 +12964,13 @@
  },
  "showreel-125-darkhalf": {
   "channel": "web",
-  "postOn": "2027-01-07",
+  "postOn": "2026-12-30",
   "postAt": "14:00",
   "hidden": false,
   "caption": "Dark mode done, but your form fields are still white? 🌙 You painted the background. You didn't paint the date, the list, the tick box or the scroll bar.\n\nThe browser draws those, and it thinks your page is light until you say otherwise:\n\n:root {\n  color-scheme: dark;\n}\n\nNow it draws them dark too, with no extra styling. Anything you gave your own colours stays as you made it.\n\nPage has a light and a dark version? Use color-scheme: light dark, and it follows the visitor's setting.\n\nWorks in every major browser.\n\nSource: MDN, color-scheme.\n\nSend this to whoever built your dark mode.\n\nFollow for a one-line fix every day.\nWhat should we fix next? Tell us what bugs you on your phone 👇",
   "aiLabel": false,
   "about": "Dark page with white fields: the browser draws the date, list, tick box and scroll bar and thinks the page is light; color-scheme: dark. Main web reel for Thu 7 Jan, second result-first opening.",
-  "concept": "Main web reel Thu 7 Jan, the November look (design/nov-look.md, house web-nov-classic). A dark cabin booking page, fine for a second; the picture runs back and the date, the list, the tick box and the note turn white; color-scheme: dark turns them dark again.",
+  "concept": "Main web reel Wed 30 Dec, the November look (design/nov-look.md, house web-nov-classic). A dark cabin booking page, fine for a second; the picture runs back and the date, the list, the tick box and the note turn white; color-scheme: dark turns them dark again.",
   "hashtags": [
    "#css",
    "#darkmode",
@@ -13001,21 +13004,21 @@
   },
   "looked": {
    "ok": true,
-   "line": "Frames pass. The fault shows within the first second, and the fields turning dark one by one is a clear payoff.",
-   "by": "coordinator 27 Dec 15:12 IST (frames)",
-   "at": "2026-12-27T09:42:52Z"
+   "line": "Looked at in frames: four parts of a dark page flash white within the first second, one line fixes it, and they turn dark one by one. Nobody has listened to it yet, so please play it with sound.",
+   "by": "coordinator 28 Dec 19:06 IST (frames)",
+   "at": "2026-12-28T13:36:40Z"
   },
-  "askNote": "New reel, made to replace the older Thu 7 Jan one (keyboard covering the button), so please approve only this one for that day. Please play it with sound: the studio checked the picture, but nobody has listened to it."
+  "askNote": "Meant to replace the shaking header reel you approved for Wednesday. Approve this one and the shaking header reel stays back by itself; only one goes up. If you don't, the shaking header reel goes up as planned. Please play it with sound: nobody has listened to it yet."
  },
  "showreel-127-goodtap": {
   "channel": "web",
-  "postOn": "2027-01-05",
+  "postOn": "2026-12-29",
   "postAt": "14:00",
   "hidden": false,
   "caption": "Three CSS animations that make an app feel good to tap 👆 Each one is a few lines, so save this for your next build.\n\n1. The button gives, then springs back\n.button { transition: scale .4s cubic-bezier(.34, 1.56, .64, 1); }\n.button:active { scale: .92; transition-duration: .08s; }\n\n2. A wrong code shakes\n.wrong { animation: shake .35s; }\n@keyframes shake {\n  20% { translate: -12px; }\n  40% { translate: 10px; }\n  60% { translate: -7px; }\n  80% { translate: 4px; }\n}\n\n3. Cards arrive one by one\n.card {\n  animation: arrive .4s cubic-bezier(.2, 0, 0, 1) backwards;\n  animation-delay: calc(var(--i) * 70ms);\n}\n@keyframes arrive { from { opacity: 0; translate: 0 28px; } }\nGive each card its number in the HTML: style=\"--i: 0\", then 1, 2, 3.\n\niPhone: Safari only shows :active if the page listens for touch. Add it once: <body ontouchstart=\"\">\n\nSome people get dizzy from motion, so switch it off for them:\n@media (prefers-reduced-motion: reduce) {\n  .button, .wrong, .card { animation: none; transition: none; }\n}\n\nWorks in Chrome, Edge, Firefox and Safari.\n\nSend these to whoever builds your app.\n\nFollow for a one-line fix every day.\nWhich motion should we slow down next? 👇",
   "aiLabel": false,
   "about": "Three small motions in slow motion with their CSS: a button that gives, a wrong code that shakes, cards that arrive one by one. Main web reel for Tue 5 Jan.",
-  "concept": "Main web reel Tue 5 Jan, the November look (design/nov-look.md, house web-nov-classic). Three small motions, each at real speed and then four times slower: a button that gives, a wrong code that shakes, cards that arrive one by one.",
+  "concept": "Main web reel Tue 29 Dec, the November look (design/nov-look.md, house web-nov-classic). Three small motions, each at real speed and then four times slower: a button that gives, a wrong code that shakes, cards that arrive one by one.",
   "hashtags": [
    "#cssanimation",
    "#microinteractions",
@@ -13049,11 +13052,11 @@
   },
   "looked": {
    "ok": true,
-   "line": "Frames pass. Each motion is easy to follow, real speed and slowed are labelled, and the last part shows all three together.",
-   "by": "coordinator 27 Dec 15:12 IST (frames)",
-   "at": "2026-12-27T09:42:52Z"
+   "line": "Looked at in frames: each motion is easy to follow, first at real speed, then slowed down, and the end shows all three together. Nobody has listened to it yet, so please play it with sound.",
+   "by": "coordinator 28 Dec 18:09 IST (frames)",
+   "at": "2026-12-28T12:39:15Z"
   },
-  "askNote": "New reel, made to replace the older Tue 5 Jan one (gap under the photo), so please approve only this one for that day. Please play it with sound: the studio checked the picture, but nobody has listened to it."
+  "askNote": "Meant to replace the list reel you approved for Tuesday. Approve this one and the list reel stays back by itself; only one goes up. If you don't, the list reel goes up as planned. Please play it with sound: nobody has listened to it yet."
  },
  "showreel-c3-why-laces-undone": {
   "channel": "c3",

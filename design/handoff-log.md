@@ -8,6 +8,9 @@ Format (at most 6 lines):
 
 
 
+## 28 Dec 2026 ~19:10 IST · claude/project-thread-oy02ej · 127, 125 and 110 up for approval on 29, 30 and 31 December
+- New films (own numbers 87, 88, 89; full title from frame 1) and covers are stored; old films kept as study/<reel>-28dec and -28dec-b. 97, 106 and 107 are approved for those days and stand in until the new one is approved.
+
 ## 28 Dec 2026 ~18:20 IST · claude/project-thread-oy02ej · Titles at full strength from the first frame
 - 127, 125 and 124: the whole question stands still and bright from frame 1 (coordinator, 28 Dec 18:09 IST; it was half grey until each word was said). They render once more. 97, 106, 107, 119, 120 and 121 still have the old title and get the same change with their new numbers.
 

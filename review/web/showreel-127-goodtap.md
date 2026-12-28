@@ -37,7 +37,7 @@ SCRIPT: Why do some apps feel so good; to tap? Three small motions. One: the but
 10. Facts: PASS: MDN scale and animation-delay, web.dev for :active on iOS; all three run in Chromium 159, 27 Dec
 11. Post data: PASS: captions.json showreel-127-goodtap, channel web, postOn 2026-12-29 14:00, hidden true until the finish render; series Nº 87
 12. Review file: PASS: this file
-13. After the render: PASS: rendered with the new opening as a preview (run 52085099606), sound gate -14 LUFS, every word heard; every frame compared with a clean capture, no wrong patch; promoted to v/showreel-127-goodtap.mp4
+13. After the render: PASS: rendered again with its new number (run 52300720704), sound gate -14.0 LUFS, every word heard; frames compared with a clean capture; promoted to v/showreel-127-goodtap.mp4 (run 52305782904)
 14. Cuts: PASS: AUTO FLOW: cuts 0
 15. Dead runs: PASS: AUTO FLOW: dead runs none
 16. Continuity: PASS: one card holds all three objects
