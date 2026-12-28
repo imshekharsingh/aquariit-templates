@@ -3,13 +3,15 @@
 Client, 23 Dec 2026 20:27 IST: "I look at the reel first, I give a quick feedback, and I decide the time when it needs to be uploaded. You take care
 of the upload." This replaces the 15:29 IST arrangement (an `armed` list in this repo plus a studio review line). **The only release is his approval
 in the app** (Approve with his day and time, kept in the app's reel_review table; any change to the video, cover or caption voids it). Every channel is
-covered: web, Tech, Turns Out, the storytelling channel and re.toggle. Each channel also has a studio switch in design/auto-post.json:
+covered: web, Tech, Turns Out, the storytelling channel, re.toggle and Aquarii Technologies. Each channel also has a studio switch in design/auto-post.json:
 - web: ON from 23 Dec 21:10 IST (approval path live; token check and a dry run of 91-iconwords-nov passed). Web trials are still posted by hand.
 - tech: ON (coordinator, 23 Dec: his approval is the guard; a held Tech reel is simply never approved).
 - c3 (Turns Out): ON.
 - story (One Last Thing, @onelastthing.stories; slot 4, secret INSTAGRAM_TOKEN_4): account connected 24 Dec; ON from 24 Dec (token check and dry run OK).
 - toggle (re.toggle, @re.toggle; slot 5, secret INSTAGRAM_TOKEN_5; reels named showreel-toggle-<n>-<name>): account made 24 Dec; ON from 24 Dec evening
   (client: first piece today; key check OK), Instagram and Shorts.
+- aquarii (Aquarii Technologies, @aquariitechnologies; slot 6, secret INSTAGRAM_TOKEN_6; reels named showreel-aquarii-<n>-<name>): account made 29 Dec;
+  OFF until its key check, YouTube connection and a dry run pass. Approved times, no queue.
 Web trials: `"trials"` in design/auto-post.json. When true, an approved trial key (trial:YYYY-MM-DD = the daily trial, trial:YYYY-MM-DD-r = a
 winner repost; reel and first line from design/trial-plan.json) is posted as an Instagram TRIAL reel (trial_params, graduation from the plan, MANUAL):
 shown to non-followers, off the grid. Its lock and state are the day's ig_trial row (not the reel's own Posted mark, which may be weeks old); its tries
