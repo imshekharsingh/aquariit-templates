@@ -22,6 +22,19 @@ def pencil(name='pencil line',a=.9,col=(.085,.085,.095)):
     m=mat(name,col,.6); n=N(m); f=n.n('ShaderNodeTexNoise',{'Vector':n.n('ShaderNodeTexCoord').outputs['Object'],'Scale':26.,'Detail':2.}).outputs[0]
     v=m.node_tree.nodes.new('ShaderNodeValue'); v.name='a'; v.outputs[0].default_value=a
     n.l(n.math('MULTIPLY',n.ramp(f,[(.35,(.72,)*3),(.55,(1,)*3)]),v.outputs[0]),n.b.inputs['Alpha']); return m
+def flat(parts,y,m):
+    "parts of a mark joined into one flat printed shape: ('line',points,half widths) or ('area',points)"
+    from shapely.geometry import Polygon,Point,LineString; from shapely.ops import unary_union
+    G_=[]
+    for p in parts:
+        if p[0]=='area': G_.append(Polygon(p[1]).buffer(0)); continue
+        q=p[1]; r=p[2] if hasattr(p[2],'__len__') else [p[2]]*len(q)
+        G_+=[unary_union([LineString(q[i:i+2]).buffer((r[i]+r[i+1])/2,cap_style='flat'),*([Point(q[i]).buffer(r[i],32)] if i else [])]) for i in range(len(q)-1)]
+    u=unary_union(G_).simplify(.002); u=list(u.geoms) if hasattr(u,'geoms') else [u]; c=bpy.data.curves.new('mk','CURVE'); c.dimensions='2D'; c.fill_mode='BOTH'; c.extrude=.012; c.materials.append(m)
+    for g in u:
+        for R_ in(g.exterior,*g.interiors):
+            v=list(R_.coords)[:-1]; s=c.splines.new('POLY'); s.points.add(len(v)-1); s.points.foreach_set('co',[a for x,z in v for a in(x,z,0,1)]); s.use_cyclic_u=True
+    o=bpy.data.objects.new('mk',c); bpy.context.collection.objects.link(o); o.rotation_euler=(math.pi/2,0,0); o.location=(0,y,0); return o
 def text(s,size,at,m,font='InterDisplay-Medium.otf',sp=.97):
     c=bpy.data.curves.new(s,'FONT'); c.body=s; c.size=size; c.align_x='CENTER'; c.font=bpy.data.fonts.load(INTER+font); c.space_character=sp; c.extrude=.012; c.materials.append(m)
     o=link(bpy.data.objects.new(s,c)); o.location=at; o.rotation_euler=(math.radians(90),0,0); return o
