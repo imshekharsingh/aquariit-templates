@@ -37,7 +37,7 @@ SCRIPT: Why does a hundred dvh make your page jump? You scroll, the bar shrinks,
 10. Facts: PASS: our own iPhone test 26 Dec; MDN length
 11. Post data: PASS: captions.json showreel-122-barhide, channel web, postOn 2027-01-03 14:00, hidden true until the finish render; series Nº 92
 12. Review file: PASS: this file
-13. After the render: pending
+13. After the render: PASS: rendered (run 52299080244), sound gate -13.9 LUFS, every word heard; frames compared with a clean capture; promoted to v/showreel-122-barhide.mp4 (run 52309055627)
 14. Cuts: PASS: AUTO FLOW: cuts 0
 15. Dead runs: PASS: AUTO FLOW: dead runs none
 16. Continuity: PASS: one page from start to end

@@ -8,6 +8,10 @@ Format (at most 6 lines):
 
 
 
+## 28 Dec 2026 ~19:35 IST · claude/project-thread-oy02ej · Web reels for 1 to 8 January
+- Up for approval: 124 (Fri 1 Jan, new film), 122-barhide (Sun 3, Nº 92), 126-glasswords (Mon 4, Nº 93).
+- Rendering again, hidden until stored: 113 (Sat 2, Nº 91; its length was a second too long, so the follow line was cut), 120 (Tue 5, Nº 94), 119 (Wed 6, Nº 95), 121 (Fri 8, Nº 97). Thu 7 is for one of 97, 106, 107: whichever stayed back, with Nº 96 and the bright title.
+
 ## 28 Dec 2026 ~19:10 IST · claude/project-thread-oy02ej · 127, 125 and 110 up for approval on 29, 30 and 31 December
 - New films (own numbers 87, 88, 89; full title from frame 1) and covers are stored; old films kept as study/<reel>-28dec and -28dec-b. 97, 106 and 107 are approved for those days and stand in until the new one is approved.
 
@@ -24,6 +28,7 @@ Format (at most 6 lines):
 - All three keep the fault coming back until the fix (a hint from two reels); if the clock trial or the 4 January review says otherwise, 9 and 10 January change then.
 ## 28 Dec 2026 ~16:20 IST · claude/project-thread-bauu45 · One Last Thing: "Papa never waits up" goes to the render queue
 - New story in the deeper look (scripts/blender/story_papa.py, 756 frames), with Papa from "Dad learns to text". people.py builds him so that he can come back. The coordinator passed the rough cut. Meant for Sun 10 Jan 13:00; nothing in the app until the film is stored and looked at.
+- With the finished film: "Eaten?" becomes a spare (hidden, no date), its words, cover and Shorts text stay.
 - Lesson: BL_FAST=1 (Blender's persistent data) is for single stills only. Over many frames it dropped thin parts (his glasses) and left loose sleeves in the picture. Full renders never use it.
 
 ## 28 Dec 2026 ~06:45 IST · claude/project-thread-oosmfb · Morning audit and Monday review

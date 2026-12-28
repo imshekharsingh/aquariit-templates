@@ -6,7 +6,7 @@
 <title>Same wait. Why does this one feel shorter?</title>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Inter:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
-/* @webin20sec main web reel Nº 91 (Sat 2 Jan 2027): "Same wait. Why does this one feel shorter?" in the November look (design/nov-look.md, house
+/* @webin20sec main web reel Nº 94 (Tue 5 Jan 2027): "Same wait. Why does this one feel shorter?" in the November look (design/nov-look.md, house
    web-nov-classic; type from 106-headshake.html, its own scene).
    Not a fault but a feel: two loading bars start and finish together; on one the stripes run against the fill and slow down near the end. In a small
    study (Harrison, Yeo, Hudson, CHI 2010) a striped bar of 5.61 s felt as long as a plain one of 5 s, about ten percent. Every frame a pure function
@@ -113,8 +113,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     // ---- the question: holds until it is complete, then leaves ----
     var gone = io(P(t, A.leave, A.leave + .35));
     [].forEach.call($('hook').querySelectorAll('.ln > span'), function(sp, i){
-      var s = WORDS[i] ? WORDS[i].s - LEAD : 0, k = out(P(t, s, s + .26));
-      sp.style.opacity = (.62 + .38 * cl((t - s) * 9)) * (1 - gone); sp.style.transform = 'translateY(' + (-(k * (1 - k)) * 24 - gone * 24) + 'px)'; });   // the whole question stands at frame 0, each word lights as it is said
+      sp.style.opacity = 1 - gone; sp.style.transform = 'translateY(' + (-gone * 24) + 'px)'; });   // the whole question stands still, at full strength, from frame 0
     // ---- the card: small under the question, full width from the tap on ----
     var rise = io(P(t, A.leave + .05, A.leave + .5)), R = runAt(t), p = R.p, pop = R.done >= 0 ? (1 - out(P(R.done, 0, .28))) : 0;
     // both lanes read the same p; the plain one steps back while the stripes are explained

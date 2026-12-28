@@ -36,7 +36,7 @@ SCRIPT: Why does your popup vanish; when you close it? You gave it a fade, and i
 10. Facts: PASS: MDN transition-behavior and dialog; both states measured in Chromium 159, 27 Dec
 11. Post data: PASS: captions.json showreel-124-popvanish, channel web, postOn 2027-01-01 14:00, hidden true until the finish render; series Nº 90
 12. Review file: PASS: this file
-13. After the render: PASS: rendered with the new opening as a preview (run 52085079355), sound gate -14 LUFS, every word heard; every frame compared with a clean capture, no wrong patch; promoted to v/showreel-124-popvanish.mp4
+13. After the render: PASS: rendered (run 52300750767), sound gate -14.0 LUFS, every word heard; frames compared with a clean capture; promoted to v/showreel-124-popvanish.mp4 (run 52309520275)
 14. Cuts: PASS: AUTO FLOW: cuts 0
 15. Dead runs: PASS: AUTO FLOW: dead runs none
 16. Continuity: PASS: the same map and popup from 0 to the end

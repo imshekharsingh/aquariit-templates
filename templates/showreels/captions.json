@@ -10529,10 +10529,10 @@
  "showreel-story-10-eaten": {
   "channel": "story",
   "title": "Eaten?",
-  "note": "24 Dec 2026: made by thread 'Launch a storytelling channel', which sends the video, cover and words. Uploads only on the client's approval in the app.",
-  "postOn": "2027-01-10",
-  "postAt": "13:00",
-  "hidden": false,
+  "note": "24 Dec 2026: made by thread 'Launch a storytelling channel', which sends the video, cover and words. Uploads only on the client's approval in the app. 28 Dec 2026: kept as a spare without a date; Papa never waits up took Sun 10 Jan.",
+  "postOn": null,
+  "postAt": null,
+  "hidden": true,
   "aiLabel": false,
   "caption": "Every night at eight, Mum sends one word.\nHis answers keep getting shorter.\n\nA short animated story about a mother and son.\n\nSend this to whoever always asks if you've eaten.\n\nFollow for another small story.\nWho asks you?",
   "concept": "One Last Thing Nº 10: every evening at eight a mother texts one word, and her son's answers shrink to a thumb, then nothing. The camera steps back to her table, where her own dinner is waiting under its lid.",
@@ -12474,13 +12474,13 @@
  },
  "showreel-119-picknudge": {
   "channel": "web",
-  "postOn": "2027-01-04",
+  "postOn": "2027-01-06",
   "postAt": "14:00",
-  "hidden": false,
+  "hidden": true,
   "caption": "Layout shifts when you select a card? 🍿 The picked card gets a border, and a border is part of the box. So the card grows, and everything below it moves.\n\nBorder vs outline: use an outline here.\n\n.card.picked {\n  outline: 3px solid gold;\n}\n\nAn outline never takes up space, so nothing has to move. It follows your rounded corners too.\n\nKeep a different outline for keyboard focus, so people can still tell the two apart.\n\nWorks on sizes, plans and photos.\n\nSource: MDN, outline.\n\nSend this to whoever built your shop.\n\nFollow for a one-line fix every day.\nWhich should we fix first: the Send button you tap twice, or FAQ answers that pile up? 👇",
   "aiLabel": false,
   "about": "The picked card gets a border, so it grows and pushes the cards below. Fix: an outline, which takes no space. Main web reel for Mon 4 Jan.",
-  "concept": "Main web reel Mon 4 Jan, the November look (design/nov-look.md, house web-nov-classic). Two sets of popcorn sizes side by side: the same pick shoves one set and leaves the other still; then one set, the border that takes space, and the outline that does not.",
+  "concept": "Main web reel Wed 6 Jan, the November look (design/nov-look.md, house web-nov-classic). Two sets of popcorn sizes side by side: the same pick shoves one set and leaves the other still; then one set, the border that takes space, and the outline that does not.",
   "hashtags": [
    "#css",
    "#uidesign",
@@ -12635,13 +12635,13 @@
  },
  "showreel-120-samewait": {
   "channel": "web",
-  "postOn": "2027-01-02",
+  "postOn": "2027-01-05",
   "postAt": "14:00",
-  "hidden": false,
+  "hidden": true,
   "caption": "Two loading bars, same wait. Why does one feel shorter? ⏳ Its stripes run backwards, against the fill, and slow down near the end.\n\nIn a small 2010 study with 20 volunteers, a striped progress bar of 5.6 seconds felt as long as a plain bar of 5 seconds. About ten percent, for free.\n\n.bar {\n  background: repeating-linear-gradient(115deg,\n    #c97a17 0 22px, #ffb547 22px 52px);\n  background-size: 200% 100%;\n  animation: stripes 5s ease-out;\n}\n@keyframes stripes {\n  to { background-position: 100% 0; }\n}\n\nMatch the 5s to your usual wait. Nothing loads faster, so fix a slow page first. And switch the stripes off for people who ask for reduced motion.\n\nWorks on uploads, downloads and checkouts.\n\nSource: Harrison, Yeo and Hudson, \"Faster Progress Bars\", CHI 2010 (numbers as reported by SBS and Gizmodo).\n\nSend this to whoever made you wait.\n\nFollow for a one-line fix every day.\nWhich one felt shorter? 👇",
   "aiLabel": false,
   "about": "Two loading bars take the same time; stripes that run backwards and slow down make one feel about ten percent shorter in a small 2010 study. Main web reel for Sat 2 Jan.",
-  "concept": "Main web reel Sat 2 Jan, the November look (design/nov-look.md, house web-nov-classic). Two loading bars that start and finish together; on one the stripes run backwards and slow down near the end, and it feels shorter.",
+  "concept": "Main web reel Tue 5 Jan, the November look (design/nov-look.md, house web-nov-classic). Two loading bars that start and finish together; on one the stripes run backwards and slow down near the end, and it feels shorter.",
   "hashtags": [
    "#css",
    "#cssanimation",
@@ -12870,7 +12870,7 @@
   "channel": "web",
   "postOn": "2027-01-08",
   "postAt": "14:00",
-  "hidden": false,
+  "hidden": true,
   "caption": "Your number still jumps at 10? 🚲 tabular-nums isn't enough: it gives every digit the same width, but 10.1 has one digit more than 9.9. So whatever stands beside it moves.\n\nKeep room for the longest number, and line it up on the right:\n\n.speed {\n  display: inline-block;\n  font-variant-numeric: tabular-nums;\n  min-width: 4ch;\n  text-align: right;\n}\n\nKeep the inline-block: min-width does nothing on a plain span.\n\n1ch is as wide as a zero, so count the characters: 10.1 is four. Expecting 100.0? Use 5ch.\n\nWorks on speeds, prices and scores.\n\nSource: MDN, min-width and the ch unit.\n\nYou asked for this one under our number wiggle reel. Thank you!\n\nSend this to whoever built your timer.\n\nFollow for a one-line fix every day.\nWhat should we fix next? Tell us what bugs you on your phone 👇",
   "aiLabel": false,
   "about": "Sequel to the number wiggle: tabular-nums gives digits one width, but 9.9 to 10.1 adds a digit and pushes the unit; min-width in ch plus text-align right keeps it still. Main web reel for Fri 8 Jan.",
@@ -12956,11 +12956,11 @@
   },
   "looked": {
    "ok": true,
-   "line": "Frames pass. The red dashed outline shows the abrupt close at once, the 0.0 s against 0.4 s comparison is easy to read, and the fix is clear.",
-   "by": "coordinator 27 Dec 15:12 IST (frames)",
-   "at": "2026-12-27T09:42:52Z"
+   "line": "Looked at in frames: you see the popup cut off, then fade, with the two times side by side. Nobody has listened to it yet, so please play it with sound.",
+   "by": "coordinator 28 Dec 19:20 IST (frames)",
+   "at": "2026-12-28T13:50:29Z"
   },
-  "askNote": "New reel, made to replace the older Fri 1 Jan one (flip card), so please approve only this one for that day. Please play it with sound: the studio checked the picture, but nobody has listened to it."
+  "askNote": "New film for this day: the whole title is bright from the first frame. Please play it with sound: nobody has listened to it yet."
  },
  "showreel-125-darkhalf": {
   "channel": "web",
@@ -13243,6 +13243,42 @@
    "at": "2026-12-28T01:30:00Z"
   },
   "askNote": "Please play this one with sound. It has a soft live piano at the end, and all its sounds are real recordings. The studio could only check them on meters."
+ },
+ "showreel-story-19-papa-waits": {
+  "channel": "story",
+  "title": "Papa never waits up",
+  "note": "28 Dec 2026: made by thread 'Run One Last Thing', which sends the video, cover and words. Uploads only on the client's approval in the app.",
+  "postOn": "2027-01-10",
+  "postAt": "13:00",
+  "hidden": false,
+  "aiLabel": false,
+  "caption": "Papa never waits up.\nHe just happens to be reading at 1:20 in the morning.\n\nA short animated story about a father and his grown-up daughter.\n\nSend this to the one who listens for your key in the door.\n\nFollow for another small story. Should Papa come back?\nTell us what he should deny next.",
+  "concept": "One Last Thing Nº 19: a father waits for his daughter until 1:20 and hides behind a newspaper that is upside down. Then he goes out one night, and finds her behind the same paper. He is the father from Dad learns to text.",
+  "hashtags": [
+   "#animatedshort",
+   "#shortstory",
+   "#fatherdaughter",
+   "#animation",
+   "#shortfilm"
+  ],
+  "keywords": [
+   "animated short film",
+   "short animated story",
+   "father and daughter",
+   "dad waiting up",
+   "heartwarming short film",
+   "3d animation short"
+  ],
+  "cover": {
+   "image": "scripts/cover/art/showreel-story-19-papa-waits.jpg"
+  },
+  "askNote": "Looked at in frames: the upside-down newspaper tells the joke, and the daughter doing the same thing for Papa makes the ending. Nobody has listened to it yet, so please play it with sound.",
+  "looked": {
+   "ok": true,
+   "line": "Frames of the stored final passed; judged on frames, not on sound",
+   "by": "coordinator",
+   "at": "2026-12-28T13:48:00Z"
+  }
  },
  "showreel-tech-night-photos": {
   "channel": "tech",
@@ -14297,7 +14333,7 @@
   "channel": "web",
   "postOn": "2027-01-03",
   "postAt": "14:00",
-  "hidden": true,
+  "hidden": false,
   "caption": "100dvh jumps while you scroll? 📱 On a phone, the browser's bar shrinks as you scroll down. 100dvh follows it, so your photo grows at that moment and everything on it moves.\n\nOn the iPhone we tested, the button slipped 40 px in one jump.\n\nUse the height with the bar showing:\n\n.photo {\n  height: 100svh;\n}\n\nIt never changes, so nothing moves: 0 px in the same test. The trade: once the bar is small, a strip of the next section shows below your photo.\n\nIn November we told you to use 100dvh. It fits the screen, but it moves while people scroll, so for a photo with a button on it, we'd pick svh.\n\nWorks on heroes, popups and menus.\n\nSource: MDN, viewport units.\n\nSend this to whoever uses 100dvh.\n\nFollow for a one-line fix every day.\nWhich bug should we fix next? Tell us in the comments 👇",
   "aiLabel": false,
   "about": "A photo of 100dvh grows when the phone browser's bar shrinks, so the button on it jumps while you scroll (40 px on our iPhone). Fix: 100svh. Main web reel for Sun 3 Jan.",
@@ -14332,13 +14368,20 @@
   },
   "cover": {
    "image": "scripts/cover/art/showreel-122-barhide.jpg"
-  }
+  },
+  "looked": {
+   "ok": true,
+   "line": "Looked at in frames: the button slips away from the thumb, then stays under it, so the fix is clear without the words. Nobody has listened to it yet, so please play it with sound.",
+   "by": "coordinator 28 Dec 19:20 IST (frames)",
+   "at": "2026-12-28T13:50:29Z"
+  },
+  "askNote": "New reel. It corrects our November tip, and the caption says so. The 40 px comes from the test on your iPhone. Please play it with sound: nobody has listened to it yet."
  },
  "showreel-126-glasswords": {
   "channel": "web",
   "postOn": "2027-01-04",
   "postAt": "14:00",
-  "hidden": true,
+  "hidden": false,
   "caption": "Can't read the words on your glass card? 🎈 White text on light glass looks fine on a dark photo. Then something bright passes behind it, and the words are gone.\n\nMore blur doesn't fix that: bright stays bright. A darker tint does.\n\n.card {\n  color: white;\n  background: rgb(10 12 24 / 62%);\n  backdrop-filter: blur(14px);\n}\n\nIn our test the words went from 1.2:1 to 6.2:1 contrast. 4.5:1 is the minimum for normal text. The trade: the glass looks darker and hides more of the photo.\n\nWorks on players, tickets and maps.\n\nSource: WCAG 2.2, contrast (minimum), and MDN, backdrop-filter.\n\nSend this to whoever loves glass.\n\nFollow for a one-line fix every day.\nWhich bug should we fix next? Tell us in the comments 👇",
   "aiLabel": false,
   "about": "White words on a light glass card vanish when something bright passes behind them. Fix: a darker tint, rgb(10 12 24 / 62%). Main web reel for Mon 4 Jan.",
@@ -14373,7 +14416,14 @@
   },
   "cover": {
    "image": "scripts/cover/art/showreel-126-glasswords.jpg"
-  }
+  },
+  "looked": {
+   "ok": true,
+   "line": "Looked at in frames: the words disappear over the bright balloon, then stay readable. It also says what the fix costs. Nobody has listened to it yet, so please play it with sound.",
+   "by": "coordinator 28 Dec 19:20 IST (frames)",
+   "at": "2026-12-28T13:50:29Z"
+  },
+  "askNote": "New reel: the glass card you said yes to on 27 December. Please play it with sound: nobody has listened to it yet."
  },
  "showreel-toggle-36-howmany": {
   "channel": "toggle",
