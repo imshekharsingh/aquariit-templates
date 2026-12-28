@@ -5763,3 +5763,4 @@ showreel-c3-why-escalator-brushes (Blender finish run 51511564870, 26.0 s, 38,63
 - 28 Dec (messages): Once a day the 6 PM number read knocks on /api/messages/check (scripts/messages-check.mjs); a new message = a line on Today, a number on the button, one phone notice naming the channel only. Nothing on the timer.
 - 28 Dec (messages): Privacy page changed in the same release. Library bar: the reel count gives way to the Messages button, and "Sort: " is dropped beside it.
 - 28 Dec (messages): To check live: the first daily look, a test message, whether "Open in Instagram" (ig.me/m/<name>) opens the chat on an iPhone.
+- 28 Dec 07:20 IST (app thread): ig-collect.yml did not load after #5070 (a ": " in a one-line run:); fixed, and npm run check now reads every workflow file (scripts/qa/workflows-parse-test.mjs). The alert now really looks at every finished upload.
