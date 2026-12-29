@@ -23,6 +23,7 @@ import { loadCfg, loadCaps } from './auto-post-gate.mjs';
 import { createHash } from 'node:crypto';
 import { ytWords } from './yt-words.mjs';
 import { onChannel, reelTag, mp4Seconds, isoSeconds } from './yt-guard.mjs';
+import { isPics } from '../src/upload-core.js';
 const MODE = String(process.env.MODE || '').trim(), REEL = String(process.env.REEL || '').trim(), DRY = process.env.DRY === '1', CHAIN = process.env.CHAIN === '1', VIDEO = String(process.env.VIDEO || '').trim();
 const SITE = (process.env.SITE_BASE || 'https://templates.aquariit.com').replace(/\/$/, ''), API = (process.env.YT_API || 'https://www.googleapis.com').replace(/\/$/, '');
 const RUN = `${String(process.env.RUN || '').trim() || 'hand'}-${process.pid}-${Date.now()}`, LAST = process.env.LAST !== '0', wait = (ms) => new Promise((r) => setTimeout(r, ms * Number(process.env.WAIT_SCALE || 1)));
@@ -39,6 +40,7 @@ const CH = m.channel, ycfg = (yt.channels || {})[CH];
 if (!ycfg) die(`Channel "${CH}" has no Shorts channel in design/auto-post.json (youtube.channels). Nothing was uploaded.`);
 if (!CHECK && !/^(showreel-[a-z0-9-]{1,60}|trial:\d{4}-\d{2}-\d{2}(?:-r)?)$/.test(KEY)) die(`KEY "${KEY}" is not an app key. Nothing was uploaded.`);
 if (/^trial:/.test(KEY) && CH !== 'web') die('Trial keys are web only. Nothing was uploaded.');
+if (isPics(REEL)) { if (MODE === 'post' && CHAIN) { console.log(`SKIP: ${KEY} is a picture post, so it has no Short.`); process.exit(0); } die('This is a picture post, so it has no Short. Nothing was uploaded.'); }
 if (MODE === 'post' && !ycfg.on && CHAIN) { console.log(`SKIP: Shorts for ${CH} are not switched on yet. ${KEY} needs a catch-up once they are.`); process.exit(0); }
 if (MODE === 'post' && !ycfg.on) die(`Shorts uploads for ${CH} are switched off in design/auto-post.json (youtube.channels.${CH}.on). Nothing was uploaded.`);
 if (MODE === 'post' && m.hidden && !/^trial:/.test(KEY)) die('This reel is not released (hidden). Nothing was uploaded.');

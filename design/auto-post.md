@@ -10,9 +10,10 @@ covered: web, Tech, Turns Out, the storytelling channel, re.toggle and Aquarii T
 - story (One Last Thing, @onelastthing.stories; slot 4, secret INSTAGRAM_TOKEN_4): account connected 24 Dec; ON from 24 Dec (token check and dry run OK).
 - toggle (re.toggle, @re.toggle; slot 5, secret INSTAGRAM_TOKEN_5; reels named showreel-toggle-<n>-<name>): account made 24 Dec; ON from 24 Dec evening
   (client: first piece today; key check OK), Instagram and Shorts.
-- re.toggle, ONE A DAY (client 29 Dec 2026 11:08 IST): "queue_at": "19:00" beside queue_gap_min in design/auto-post.json (dailyOrder in src/upload-core.js, test scripts/qa/queue-test.mjs).
-  One approved piece a day at 7 PM IST; a day with an upload is used, whatever else waits. captions.json: queueNo = the studio's order, onlyOn = its own day (goes before the
-  others), queueFrom = not before; an onlyOn piece with a queueFrom after 7 PM is that day's planned second one (New Year, 31 Dec 11 PM). 7 PM missed: it still goes until 10 PM.
+- re.toggle, ONE A DAY (client 29 Dec 2026 11:08 IST): "queue_at": "13:00" (1 PM since 29 Dec 12:31 IST, before that 7 PM) beside queue_gap_min in design/auto-post.json (dailyOrder in src/upload-core.js, test scripts/qa/queue-test.mjs).
+  One approved piece a day at 1 PM IST; a day with an upload is used, whatever else waits. captions.json: queueNo = the studio's order, onlyOn = its own day (goes before the
+  others), queueFrom = not before; an onlyOn piece with a queueFrom after queue_at is that day's planned second one (New Year, 31 Dec 11 PM). 1 PM missed: it still goes until 4 PM.
+  Extras (client 29 Dec 12:03 IST): "queueExtra": true + onlyOn = the sketch films, at "queue_extra_at" (4 PM) on their day, on top of the daily piece. Not approved = empty slot. Move them all: change queue_extra_at.
 - aquarii (Aquarii Technologies, @aquariitechnologies; slot 6, secret INSTAGRAM_TOKEN_6; reels named showreel-aquarii-<n>-<name>): account made 29 Dec;
   ON from 29 Dec for Instagram and Shorts (key check, YouTube check and dry run passed). Approved times, no queue.
 Web trials: `"trials"` in design/auto-post.json. When true, an approved trial key (trial:YYYY-MM-DD = the daily trial, trial:YYYY-MM-DD-r = a
@@ -35,6 +36,11 @@ then checks 6. `npm run check` checks only the config (scripts/auto-post-gate.mj
 ## Never twice (client, 24 Dec 2026)
 One reel goes up once on an account, ever, however it was approved. Code: src/post-once.js (table ig_once, POST /api/post/claim), scripts/ig-publish.mjs
 steps 4 and 7, autoTwice in src/worker.js. Test: scripts/qa/post-once-test.mjs (runs the real job against a mock Instagram).
+- Picture posts (client 29 Dec 2026, Aquarii Technologies; scripts/pictures.mjs, test scripts/qa/pictures-test.mjs): a row named showreel-<channel>-post-<n>-<name> with
+  "pictures": <2 to 10> in captions.json goes up as one Instagram carousel, no Short, never a trial. Store: pics/<reel>.json (the ordered list) and pics/<20 hex>.jpg (named by
+  their bytes; JPEG, 4:5, 1080 x 1350 or larger, up to 8 MB). His OK covers the list and the caption: a changed, added or moved picture needs a new one. The job checks every
+  picture against its name before it sends anything. Into the store: `node scripts/pictures.mjs lock <reel> <folder>`,
+  release the .bin, then `node scripts/pictures.mjs store <reel>` (.github/workflows/pictures.yml); a set already approved needs a new OK after that. YouTube picture posts: its API is a pilot for approved partners only (Google, 16 Nov 2026), so by hand.
 - Before the upload and again right before publishing: the account's latest 50 posts, then our record. Refused if the same reel is posted, or going up,
   under any other entry, date or trial slot, or if the same video file is under another reel name. The record is one row per account and reel, so of two
   jobs in the same second one gets it.

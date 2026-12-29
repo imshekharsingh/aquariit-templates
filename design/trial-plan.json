@@ -2,7 +2,7 @@
   "note": "Daily trial reel (client, 19 Dec 2026). One past web reel a day is lined up as an Instagram TRIAL reel (shown to non-followers first, off the grid). THE CLIENT POSTS IT HIMSELF (client 19 Dec 13:12 IST: no permission for the studio to post by itself): the app shows it in the Web block under its day with the video, cover, post text (fresh first line), Save buttons and 'I posted the trial'. .github/workflows/trial-daily.yml only PREPARES (09:30 IST: videos + covers of today's and the next 2 days' trials back in the store) and lists candidates; its post mode runs only on the client's explicit go. The morning audit keeps 'queue' 3+ days ahead with a FRESH first line per entry. 'history' lists trials posted before the app slot. 'unavailable' lists reels whose video can no longer be fetched; the picker never picks them.",
   "channel": "web",
   "clock": "17:30",
-  "slots": "Client 24 Dec 2026: each day has one main reel, one PREVIOUS-STYLE trial and one NEW-LOOK trial. 'queue' = the new-look trial at 'clock' (17:30 IST up to Sun 27 Dec); a queue entry's own 'at' wins over 'clock', and every queue entry from Mon 28 Dec takes \"at\": \"13:00\" (client 24 Dec: uploads between 12 and 2 PM on every channel; 17:30 is only for the first days), app key trial:<day>. 'reposts' = the previous-style trial at its own 'at' (12:00 IST from Fri 25 Dec; Thu 24 Dec 13:00 by his approval), app key trial:<day>-r: a winner repost (kind winner) or a new reel in the previous style (kind experiment). At most one entry per day in each list. Both go out as Instagram trials, each only on his approval in the app. New-look entries come from the thread 'Make daily new-look web trials' when their final is done: Fri 25 timetable, Sat 26 dropdown, Sun 27 and Mon 28 still to be picked; no good enough reel = that day's new-look slot stays empty. 'since' (ISO time) on an entry = the moment this reel took over a slot that held another one: the app ignores any approval on that slot from before it. Set it for the queue entries of 25, 26, 27 and 28 Dec too (those slots held other trials).",
+  "slots": "FROM WED 30 DEC (client 29 Dec 2026, wins over the rest of this note): ONE web trial a day at 12:00 IST, previous style and new look on alternate days. New look ('queue'): Wed 30 105-menugap (13:00, approved for that time), Thu 31 106, Sat 2 Jan 114, Mon 4 115, Wed 6 107, Fri 8 116, Sun 10 118. Previous style ('reposts'): Fri 1 Jan 136-badgespill, Sun 3 129-clockhand, Tue 5 108-flipback, Thu 7 111-ringstart, Sat 9 112-photogap; the last three get their rows when their films are ready. 'Why do people tap Send twice?' (client yes 27 Dec) waits until the TV menu film 138 is out. A day has a row in ONE of the two lists only. Reserve, off the calendar with the films kept: 117-textswell, 128-crookedx (client could not follow it). No new trials are built until this list runs short. OLDER: Client 24 Dec 2026: each day has one main reel, one PREVIOUS-STYLE trial and one NEW-LOOK trial. 'queue' = the new-look trial at 'clock' (17:30 IST up to Sun 27 Dec); a queue entry's own 'at' wins over 'clock', and every queue entry from Mon 28 Dec takes \"at\": \"13:00\" (client 24 Dec: uploads between 12 and 2 PM on every channel; 17:30 is only for the first days), app key trial:<day>. 'reposts' = the previous-style trial at its own 'at' (12:00 IST from Fri 25 Dec; Thu 24 Dec 13:00 by his approval), app key trial:<day>-r: a winner repost (kind winner) or a new reel in the previous style (kind experiment). At most one entry per day in each list. Both go out as Instagram trials, each only on his approval in the app. New-look entries come from the thread 'Make daily new-look web trials' when their final is done: Fri 25 timetable, Sat 26 dropdown, Sun 27 and Mon 28 still to be picked; no good enough reel = that day's new-look slot stays empty. 'since' (ISO time) on an entry = the moment this reel took over a slot that held another one: the app ignores any approval on that slot from before it. Set it for the queue entries of 25, 26, 27 and 28 Dec too (those slots held other trials).",
   "graduation": "MANUAL",
   "minAgeDays": 14,
   "repeatAfterDays": 45,
@@ -111,63 +111,54 @@
       "reel": "showreel-106-photoburst",
       "kind": "experiment",
       "first_line": "Image spills out of its card on hover? 🎈 You point at it, it grows, and it covers the corners and the words.",
-      "why": "Experiment 17: the paper look (client 24 Dec: one new-look trial a day). A photo that grows on hover spills over its card's corners and words; with overflow: clip on its box it grows behind the edge. Judge at 48 h against the previous-style trial of the same day (design/new-look-test.md)",
-      "at": "13:00",
-      "since": "2026-12-26T02:40:00Z"
-    },
-    {
-      "day": "2027-01-01",
-      "reel": "showreel-107-lineup",
-      "kind": "experiment",
-      "first_line": "Why don't the buttons on your cards line up? 🪜 One card has more to say, and its button ends up lower than the rest.",
-      "why": "Experiment 18: the paper look (client 24 Dec: one new-look trial a day). Lines of words drop onto three plan cards and knock their buttons to different heights; with margin-top: auto all three drop to the bottom and land in one line. Judge at 48 h against the previous-style trial of the same day (design/new-look-test.md)",
-      "at": "13:00",
-      "since": "2026-12-26T02:40:00Z"
+      "why": "Experiment 17: the paper look (client 24 Dec: one new-look trial a day). A photo that grows on hover spills over its card's corners and words; with overflow: clip on its box it grows behind the edge. Judge at 48 h against the previous-style trials of the days beside it (design/new-look-test.md)",
+      "at": "12:00",
+      "since": "2026-12-29T06:40:00Z"
     },
     {
       "day": "2027-01-02",
       "reel": "showreel-114-nightlogo",
       "kind": "experiment",
       "first_line": "Logo disappears in dark mode? 🦋 You tap dark mode, the page turns, and the name of the shop is gone.",
-      "why": "Experiment 19: the paper look (client 24 Dec: one new-look trial a day). The light page peels off into night and its black logo is gone; with fill: currentColor the logo turns over to white. Judge at 48 h against the previous-style trial of the same day (design/new-look-test.md)",
-      "at": "13:00",
-      "since": "2026-12-26T02:40:00Z"
-    },
-    {
-      "day": "2027-01-03",
-      "reel": "showreel-115-chatup",
-      "kind": "experiment",
-      "first_line": "Chat opens on the oldest message? 🐟 You drag, and drag, and drag, just to read what came in a minute ago.",
-      "why": "Experiment 20: the paper look (client 24 Dec: one new-look trial a day). A chat is one long paper strip wound on two rolls; it opens on last Monday and has to be dragged down to today; with column-reverse it opens on the newest message. Judge at 48 h against the previous-style trial of the same day (design/new-look-test.md)",
-      "at": "13:00",
-      "since": "2026-12-26T02:40:00Z"
+      "why": "Experiment 19: the paper look (client 24 Dec: one new-look trial a day). The light page peels off into night and its black logo is gone; with fill: currentColor the logo turns over to white. Judge at 48 h against the previous-style trials of the days beside it (design/new-look-test.md)",
+      "at": "12:00",
+      "since": "2026-12-29T06:40:00Z"
     },
     {
       "day": "2027-01-04",
-      "reel": "showreel-116-popupx",
+      "reel": "showreel-115-chatup",
       "kind": "experiment",
-      "first_line": "Popup too tall for the phone screen? 🍞 You tap where the X should be, and there is nothing there.",
-      "why": "Experiment 21: the paper look (client 24 Dec: one new-look trial a day). A popup is taller than the phone and its X is stuck under the top bar; with a max-height it rolls up at the bottom until the X is back. Judge at 48 h against the previous-style trial of the same day (design/new-look-test.md)",
-      "at": "13:00",
-      "since": "2026-12-26T02:40:00Z"
-    },
-    {
-      "day": "2027-01-05",
-      "reel": "showreel-117-textswell",
-      "kind": "experiment",
-      "first_line": "Website text gets bigger when you turn your phone? 🍚 Upright the recipe fits. Sideways the words swell and the last step falls off the screen.",
-      "why": "Experiment 22: the paper look (client 24 Dec: one new-look trial a day). A phone with a recipe is turned sideways and its words swell until the last one hangs off the screen; text-size-adjust: 100% keeps them as they were. Judge at 48 h against the previous-style trial of the same day (design/new-look-test.md)",
-      "at": "13:00",
-      "since": "2026-12-26T02:40:00Z"
+      "first_line": "Chat opens on the oldest message? 🐟 You drag, and drag, and drag, just to read what came in a minute ago.",
+      "why": "Experiment 20: the paper look (client 24 Dec: one new-look trial a day). A chat is one long paper strip wound on two rolls; it opens on last Monday and has to be dragged down to today; with column-reverse it opens on the newest message. Judge at 48 h against the previous-style trials of the days beside it (design/new-look-test.md)",
+      "at": "12:00",
+      "since": "2026-12-29T06:40:00Z"
     },
     {
       "day": "2027-01-06",
+      "reel": "showreel-107-lineup",
+      "kind": "experiment",
+      "first_line": "Why don't the buttons on your cards line up? 🪜 One card has more to say, and its button ends up lower than the rest.",
+      "why": "Experiment 18: the paper look (client 24 Dec: one new-look trial a day). Lines of words drop onto three plan cards and knock their buttons to different heights; with margin-top: auto all three drop to the bottom and land in one line. Judge at 48 h against the previous-style trials of the days beside it (design/new-look-test.md)",
+      "at": "12:00",
+      "since": "2026-12-29T06:40:00Z"
+    },
+    {
+      "day": "2027-01-08",
+      "reel": "showreel-116-popupx",
+      "kind": "experiment",
+      "first_line": "Popup too tall for the phone screen? 🍞 You tap where the X should be, and there is nothing there.",
+      "why": "Experiment 21: the paper look (client 24 Dec: one new-look trial a day). A popup is taller than the phone and its X is stuck under the top bar; with a max-height it rolls up at the bottom until the X is back. Judge at 48 h against the previous-style trials of the days beside it (design/new-look-test.md)",
+      "at": "12:00",
+      "since": "2026-12-29T06:40:00Z"
+    },
+    {
+      "day": "2027-01-10",
       "reel": "showreel-118-pricetear",
       "kind": "experiment",
       "first_line": "Why does your price break onto two lines? 💶 The number stays on one line and the euro sign lands on the next.",
-      "why": "Experiment 23: the paper look (client 24 Dec: one new-look trial a day). A neighbouring card squeezes the line and the price tears between the number and the euro; with white-space: nowrap it stays in one piece and moves to the next line. Judge at 48 h against the previous-style trial of the same day (design/new-look-test.md)",
-      "at": "13:00",
-      "since": "2026-12-26T10:39:00Z"
+      "why": "Experiment 23: the paper look (client 24 Dec: one new-look trial a day). A neighbouring card squeezes the line and the price tears between the number and the euro; with white-space: nowrap it stays in one piece and moves to the next line. Judge at 48 h against the previous-style trials of the days beside it (design/new-look-test.md)",
+      "at": "12:00",
+      "since": "2026-12-29T06:40:00Z"
     }
   ],
   "history": [
@@ -320,28 +311,21 @@
       "why": "Experiment 7: sound = voice + soft UI clicks, no music bed (Ref 49 RS-49-7), November look; topic from the web study's Thu 7 Jan slot; judge skip < 50 % and reach > 1,140 against 96-ticker and 97-toggle. Moved from Sun 27 to Tue 29 Dec (client 24 Dec plan)"
     },
     {
-     "day": "2026-12-31",
-     "at": "12:00",
-     "reel": "showreel-128-crookedx",
-     "kind": "experiment",
-     "first_line": "Menu icon turns into a crooked X? 🪴 You tap the three lines, and the X lands lopsided and off to the left, every time.",
-     "why": "New previous-style trial in the slot of the 46-tabwiggle repost (coordinator 26 Dec: a fault you can see moving, clear within 1.5 s with the words covered, like the ticker and the toggle); read against 96-ticker (1,200) and 97-toggle (1,286)"
+      "day": "2027-01-01",
+      "at": "12:00",
+      "reel": "showreel-136-badgespill",
+      "kind": "experiment",
+      "first_line": "Number spills out of your notification badge? 🔔 9 fits, 42 just fits, and at 128 the digits hang over both sides of the red circle.",
+      "why": "Experiment one-part, second film (morning audit 29 Dec): a fault builders meet in most projects on one big part; read Tue 5 Jan beside the clock hand: 55 %+ watched, 35 % or fewer leaving in 3 s, and saves beside 7-10 per 1,000 (open-items 95)"
     },
     {
-     "day": "2027-01-01",
-     "at": "12:00",
-     "reel": "showreel-136-badgespill",
-     "kind": "experiment",
-     "first_line": "Number spills out of your notification badge? 🔔 9 fits, 42 just fits, and at 128 the digits hang over both sides of the red circle.",
-     "why": "Experiment one-part, second film (morning audit 29 Dec): a fault builders meet in most projects on one big part; read Mon 4 Jan beside the clock hand: 55 %+ watched, 35 % or fewer leaving in 3 s, and saves beside 7-10 per 1,000 (open-items 95)"
-    },
-    {
-     "day": "2027-01-02",
-     "at": "12:00",
-     "reel": "showreel-129-clockhand",
-     "kind": "experiment",
-     "first_line": "Clock hand swings all the way back at 12? 🕛 For a moment the clock runs backwards, once a lap, every lap.",
-     "why": "Experiment one-part (morning audit 28 Dec, kit K19): one big part repeats its fault until the fix; read Mon 4 Jan at 48 h: 55 %+ watched and 35 % or fewer leaving in 3 s = a normal shape (open-items 95)"
+      "day": "2027-01-03",
+      "at": "12:00",
+      "reel": "showreel-129-clockhand",
+      "kind": "experiment",
+      "first_line": "Clock widget hand swings all the way back at 12? 🕛 For a moment the clock runs backwards, once a lap, every lap.",
+      "why": "Experiment one-part (morning audit 28 Dec, kit K19): one big part repeats its fault until the fix; read Tue 5 Jan at 48 h: 55 %+ watched and 35 % or fewer leaving in 3 s = a normal shape (open-items 95)",
+      "since": "2026-12-29T06:40:00Z"
     }
   ]
 }

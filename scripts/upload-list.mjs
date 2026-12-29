@@ -4,7 +4,7 @@
 import { readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { chOfReel } from '../src/upload-core.js';
-export const KEEP = ['channel', 'caption', 'hashtags', 'hidden', 'sample', 'postOn', 'postAt', 'onlyOn', 'queueFrom', 'queueNo', 'standsInFor'];   // what src/upload-core.js reads of an entry
+export const KEEP = ['channel', 'caption', 'hashtags', 'hidden', 'sample', 'postOn', 'postAt', 'onlyOn', 'queueFrom', 'queueNo', 'queueExtra', 'standsInFor'];   // what src/upload-core.js reads of an entry
 export const cut = (m) => Object.fromEntries(KEEP.filter((k) => m[k] !== undefined).map((k) => [k, m[k]]));
 export function writeList(caps, dir, cfg = JSON.parse(readFileSync('design/auto-post.json', 'utf8'))) {
   rmSync(dir, { recursive: true, force: true }); mkdirSync(dir, { recursive: true });

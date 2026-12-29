@@ -17,7 +17,7 @@ import TOOL_POCS from '../design/tool-pocs.json' with { type: 'json' };
 import AUTO_CONFIG from '../design/auto-post.json' with { type: 'json' };   // studio upload (client 23 Dec 2026: his approval releases each reel); design/auto-post.json
 import SHORTS_WORDS from '../templates/studio/shorts.json' with { type: 'json' };   // only its backlog: the older web reels, one a day
 import TRIAL_PLAN from '../design/trial-plan.json' with { type: 'json' };   // the daily trial reel (client 19 Dec 2026): Today > Trial reel, /api/trial   // "Tools we tried" (client 17 Dec 2026): one entry per outside tool or skill trial, kept by the kit thread   // the one notification plan (task 6)
-import { CH_NAME, chOfReel, POST_REPO, POST_STALE_MS, POST_REEL, wakeToken, REVIEW_KEY, reviewStale, trialOnly, reviewTarget, capSig, reviewSig, reviewRows, reviewState, reviewValid, AUTO_PRE_MS, AUTO_EARLY_MS, AUTO_STOP, autoDue,
+import { isPics, mediaKey, picsSig, PIC_FILE, CH_NAME, chOfReel, POST_REPO, POST_STALE_MS, POST_REEL, wakeToken, REVIEW_KEY, reviewStale, trialOnly, reviewTarget, capSig, reviewSig, reviewRows, reviewState, reviewValid, AUTO_PRE_MS, AUTO_EARLY_MS, AUTO_STOP, autoDue,
   autoEntries, autoWindow, autoPostPlan, marksOf, approvalsOf, uploadState, SPACED, queueGap, queueOrder, queueOf, OVER, pairOf, startUpload, dropLost, STARTED, UPLOAD_DDL, beatsOf, beat, mustStandIn, logStart } from './upload-core.js';   // shared with the small upload timer (src/uploads.js)
 export { wakeToken, REVIEW_KEY, reviewStale, trialOnly, reviewTarget, capSig, reviewSig, reviewState, reviewValid, autoEntries, autoWindow, autoPostPlan, queueGap, queueOrder };
 import { comments } from './comments.js';
@@ -1359,7 +1359,7 @@ export function outItems({ posts = [], trials = [], ticks = [], media = {}, shor
     const s = shorts[key], c = conn[ch], row = c && once.find((x) => x.channel === c && x.reel === reel); let yt = null;
     if (s) yt = { st: 'up', at: s.at, url: s.url || null };
     else if (row && row.state === 'up') yt = { st: 'before', at: row.at, url: row.url || null };   // this reel is on that channel already, and goes there once
-    else if (g.st === 'up' && studio && c && ytOn[ch]) yt = { st: alerts.some((k) => k.startsWith(`short-guard:${c}:${reel}:`)) || now - Date.parse(g.at) > OUT_LATE_MS ? 'failed' : 'uploading', at: null, url: null };
+    else if (g.st === 'up' && studio && c && ytOn[ch] && !isPics(reel)) yt = { st: alerts.some((k) => k.startsWith(`short-guard:${c}:${reel}:`)) || now - Date.parse(g.at) > OUT_LATE_MS ? 'failed' : 'uploading', at: null, url: null };
     const bad = g.st === 'failed' || !!(yt && yt.st === 'failed'); out.push({ key, reel, ch, trial, hand: !studio, first: first || null, ig: g, yt, bad, seen: !bad && seen.includes(key) }); };
   [posts, trials] = [posts, trials].map((l) => l.filter((r) => r.state === 'posted' || r.state === 'failed' || r.line !== READY_LINE));   // made ready early: nothing is going out until his time
   posts.forEach((r) => add(r.reel, r.reel, r.ch, false, null, ig(r), true));
@@ -2186,9 +2186,9 @@ async function journey(env) {
 // The repo is public, so nothing goes to the GitHub releases any more. v/<name> = MP4 and review PNG (an R2 lifecycle rule deletes them
 // 15 days after upload), c/<name> = cover, config json and the minutes meter (kept). Range requests are answered so phones can seek.
 // /api/showreels lists a reel while its MP4 or its cover is there: after 15 days only the cover (and the post text) remain.
-const REEL = /^\/reels\/((?:study\/|ver\/|drafts\/|looks\/|lab\/)?showreel-[a-z0-9-]{1,60}\.(?:mp4|jpg|json|png))$/;   // study/: the Showreel workflow's short previews (21 Nov 2026), opened by link; ver/: each render version kept (4 Dec 2026); looks/: A/B/C look boards and 5 s clips (16 Dec 2026); lab/: small lasting copies of older versions, both kinds under c/ (24 Dec 2026)
+const REEL = /^\/reels\/((?:study\/|ver\/|drafts\/|looks\/|lab\/|pics\/)?showreel-[a-z0-9-]{1,60}\.(?:mp4|jpg|json|png)|pics\/[0-9a-f]{20}\.jpg)$/;   // study/: the Showreel workflow's short previews (21 Nov 2026), opened by link; ver/: each render version kept (4 Dec 2026); looks/: A/B/C look boards and 5 s clips (16 Dec 2026); lab/: small lasting copies of older versions, both kinds under c/ (24 Dec 2026)
 const TYPES = { mp4: 'video/mp4', jpg: 'image/jpeg', json: 'application/json; charset=utf-8', png: 'image/png' };
-const reelKey = (name) => name.startsWith('lab/') ? 'c/' + name : (name.startsWith('drafts/') || name.startsWith('looks/')) ? name : (/\.(mp4|png)$/.test(name) ? 'v/' : 'c/') + name;
+const reelKey = (name) => name.startsWith('lab/') ? 'c/' + name : (name.startsWith('drafts/') || name.startsWith('looks/') || name.startsWith('pics/')) ? name : (/\.(mp4|png)$/.test(name) ? 'v/' : 'c/') + name;
 async function listAll(bucket, prefix) {
   const out = [];
   let cursor;
@@ -2247,6 +2247,10 @@ async function showreelList(env) {
   await Promise.all(list.filter((x) => x.video).map(async (x) => { const vl = await versionsOf(env, x.name); if (!vl) return;
     x.ver = verLabel(vl[0].v, vl[0].at);
     x.versions = vl.map((y, i) => ({ v: y.v, label: verLabel(y.v, y.at), checks: y.checks || 'pending', latest: i === 0, video: i === 0 ? x.video : url(ver.get(`${x.name}-v${y.v}.mp4`)) })); }));
+  // picture posts (client 29 Dec 2026): pics/<post>.json names the pictures in order; the first one stands for the cover
+  const sets = (await listAll(env.REELS, 'pics/').catch(() => [])).filter((o) => o.key.endsWith('.json') && isPics(o.key.slice(5, -5)));
+  await Promise.all(sets.map(async (o) => { try { const l = await (await env.REELS.get(o.key)).json(), pics = l.pictures.filter((x) => PIC_FILE.test(x.f)).map((x) => ({ src: `/reels/pics/${x.f}`, alt: x.alt || '' })), at = o.uploaded.toISOString();
+    if (pics.length) list.push({ name: o.key.slice(5, -5), video: null, play: null, cover: pics[0].src, pics, info: null, size: 0, playSize: 0, uploaded: at, at }); } catch { /* a set that can't be read isn't ready */ } }));
   return jres({ showreels: list });
 }
 // ---- Stills to check (owner, 6 Dec 2026): stills sheets the builders commit at review/<channel>/<name>.stills.jpg whose reel has no MP4 yet and no CRITIC: READY.
@@ -2537,13 +2541,20 @@ async function signKey(env) {
 const signFile = async (env, exp, file) => b64u(await crypto.subtle.sign('HMAC', await signKey(env), enc.encode(`${exp}.${file}`)));
 // GET/HEAD /pub/<exp>/<sig>/<file>: a signed link to one reel file (mp4 or jpg), valid until exp (at most 2 h ahead)
 async function pubFile(request, env, p) {
-  const m = /^\/pub\/(\d{9,12})\/([\w-]{20,64})\/(showreel-[a-z0-9-]{1,60}\.(?:mp4|jpg))$/.exec(p), none = () => new Response('Not found', { status: 404, headers: noStore });
+  const m = /^\/pub\/(\d{9,12})\/([\w-]{20,64})\/(showreel-[a-z0-9-]{1,60}\.(?:mp4|jpg)|pics\/[0-9a-f]{20}\.jpg)$/.exec(p), none = () => new Response('Not found', { status: 404, headers: noStore });
   if (!m || (request.method !== 'GET' && request.method !== 'HEAD') || !(await signKey(env))) return none();
   const exp = +m[1], now = Date.now() / 1000;
   if (exp < now || exp > now + 2 * SIGN_TTL_S || !(await safeEqual(m[2], await signFile(env, exp, m[3])))) return none();
   try { return (await reelFile(request, env, m[3])) || none(); } catch { return none(); }
 }
 const postRow = (r) => r && ({ reel: r.reel, ch: r.ch, state: r.state, line: r.line || POST_LINE[r.state] || r.state, error: r.error || null, permalink: r.permalink || null, at: r.at, started: r.started });
+// a picture post's list with a link per picture, in order. sig: the list these links come from, compared with the one he approved. null = no usable list
+async function signPics(env, reel, exp, link) {
+  const o = await env.REELS.get(mediaKey(reel)); if (!o) return null;
+  let l = null; try { l = (await o.json()).pictures; } catch { /* below */ }
+  if (!Array.isArray(l) || l.length < 2 || l.length > 10 || l.some((x) => !x || !PIC_FILE.test(x.f))) return null;
+  return { pictures: await Promise.all(l.map(async (x) => ({ f: x.f, alt: String(x.alt || ''), url: await link('pics/' + x.f) }))), sig: picsSig(o.etag), exp };
+}
 async function postApi(request, env, p) {
   let db;
   try { db = await postDbOf(env); } catch { return jres({ error: 'db-unavailable' }, 503); }
@@ -2572,7 +2583,7 @@ async function postApi(request, env, p) {
     if (!m || m.sample) return no('not-found', 'This reel is not on the posting list.', 404);
     let ovr = false;   // 3 Dec 2026: a held reel posts only with the owner's override line in its review file
     if (await db.prepare('SELECT id FROM reel_uploaded WHERE id = ?1').bind(reel).first()) return no('posted', 'This reel is already marked as posted.');
-    if (!env.REELS || !(await env.REELS.head('v/' + reel + '.mp4'))) return no('no-video', 'The video file is not available any more (it is removed 15 days after it is made).');
+    if (!env.REELS || !(await env.REELS.head(mediaKey(reel)))) return no('no-video', 'The video file is not available any more (it is removed 15 days after it is made).');
     try { const j = await (await journeyFast(env, null)).json(), r = ((j && j.reels) || []).find((x) => x.name === reel);   // the second look must have said READY (when the journey can be read)
       ovr = !!(r && r.override);
       if (j && j.stale) return no('status-old', 'The reel status is out of date, so it cannot be checked. Try again in a minute.');   // 26 Nov 2026
@@ -2601,8 +2612,9 @@ async function postApi(request, env, p) {
     let caps = {}; try { caps = await captionsOf(env); } catch { /* below */ }
     const m = caps[reel];
     if (!m || !AUTO_CONFIG.channels[m.channel]) return jres({ error: 'not-auto', message: 'Dry runs are only for reels of a channel with a studio upload.' }, 403);
-    if (!env.REELS || !(await env.REELS.head('v/' + reel + '.mp4'))) return jres({ error: 'no-video', message: 'The video is not in the store.' }, 404);
+    if (!env.REELS || !(await env.REELS.head(mediaKey(reel)))) return jres({ error: 'no-video', message: 'The video is not in the store.' }, 404);
     const exp = Math.floor(Date.now() / 1000) + SIGN_TTL_S, origin = new URL(request.url).origin, link = async (f) => `${origin}/pub/${exp}/${await signFile(env, exp, f)}/${f}`;
+    if (isPics(reel)) { const l = await signPics(env, reel, exp, link); return l ? jres({ ...l, dry: true }) : jres({ error: 'no-pictures', message: 'The pictures are not in the store.' }, 404); }
     const cover = await env.REELS.head('c/' + reel + '-cover.jpg') ? await link(reel + '-cover.jpg') : null;
     return jres({ video: await link(reel + '.mp4'), cover, exp, dry: true });
   }
@@ -2618,7 +2630,7 @@ async function postApi(request, env, p) {
         if (b.act === 'ready' || !g.ok) return jres(g);
       }
       if (b.act && b.act !== 'claim') return jres({ ok: await onceMark(db, { id: String(b.id || ''), run, act: b.act, container: b.container, media_id: b.media_id, permalink: b.permalink, now: Date.now() }) });
-      const vid = env.REELS && (await env.REELS.head('v/' + reel + '.mp4')); if (!vid) return jres({ error: 'no-video' }, 404);
+      const vid = env.REELS && (await env.REELS.head(mediaKey(reel))); if (!vid) return jres({ error: 'no-video' }, 404);
       await trialDb(env); await autoDb(env);   // the tables the check reads
       return jres(await onceClaim(db, { ch, reel, tday, video: vid.etag || String(vid.uploaded && vid.uploaded.getTime && vid.uploaded.getTime()) + ':' + vid.size, container: b.container, run, plan: TRIAL_PLAN, again: AUTO_CONFIG.again, now: Date.now(), dry: b.dry === true }));
     } catch { return jres({ error: 'db-unavailable' }, 503); }
@@ -2627,6 +2639,7 @@ async function postApi(request, env, p) {
   if (!row || row.state === 'posted' || row.state === 'failed') return jres({ error: 'not-running', message: 'No post is running for this reel.' }, 409);
   if (p === '/api/post/sign') {   // links for the workflow to hand to Instagram (a reel being posted only)
     const exp = Math.floor(Date.now() / 1000) + SIGN_TTL_S, origin = new URL(request.url).origin, link = async (f) => `${origin}/pub/${exp}/${await signFile(env, exp, f)}/${f}`;
+    if (isPics(reel)) { const l = await signPics(env, reel, exp, link); return l ? jres({ ...l }) : jres({ error: 'no-pictures', message: 'The pictures are not in the store.' }, 404); }
     const cover = env.REELS && (await env.REELS.head('c/' + reel + '-cover.jpg')) ? await link(reel + '-cover.jpg') : null;
     return jres({ video: await link(reel + '.mp4'), cover, exp });
   }

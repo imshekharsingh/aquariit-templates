@@ -1,0 +1,19 @@
+{
+  "workflow": "blender.yml",
+  "posts": "2027-01-08T13:00",
+  "since": "2026-12-29T12:15",
+  "inputs": {
+    "scene": "story_baker",
+    "name": "story-21-baker",
+    "frames": "744",
+    "samples": "16",
+    "parts": "16",
+    "at_once": "8",
+    "preview": "false"
+  },
+  "finish": {
+    "name": "story-21-baker",
+    "captions": "story_baker.captions.json",
+    "sound": "snd_story_baker.py"
+  }
+}
