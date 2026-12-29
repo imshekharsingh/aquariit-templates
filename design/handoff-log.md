@@ -8,6 +8,10 @@ Format (at most 6 lines):
 
 
 
+## 29 Dec 2026 ~12:30 IST · claude/project-thread-hz8qq0 · Render queue: a run GitHub never started no longer holds the line
+- Showreel run 52462365859 (an old 138, not needed) sat "queued" without one job from 11:41; GitHub refuses cancel and force-cancel ("has not been queued yet"). The queue now skips a run that is queued over 30 minutes with no job at all.
+- Never store that run's film if it ever starts: it is the old 138.
+
 ## 29 Dec 2026 ~12:15 IST · claude/project-thread-hz8qq0 · 133 gets a new opening and renders again for Fri 1 January
 - It now opens on the annoyance: you want 21, you get 24, because your finger was hiding the number. The app keeps the old version until the new film is stored; then film, cover and caption change in one release and the client approves the new one.
 - preflight-all: a web config may carry max_len up to 45 (client, 29 Dec: longer is fine when the viewer needs it to follow). Turns Out keeps 25.

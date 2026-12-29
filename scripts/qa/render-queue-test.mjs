@@ -1,7 +1,7 @@
 // The render queue's rules: machine limits, upload times, order, which run belongs to which entry (scripts/render-queue.mjs).
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
-import { check, choose, fits, guards, isRunOf, machines, minutes, parseIst, sameFilm, timeLimitNote } from '../render-queue.mjs';
+import { check, choose, fits, guards, isRunOf, machines, minutes, neverBegan, parseIst, sameFilm, timeLimitNote } from '../render-queue.mjs';
 const dir = 'design/render-queue', cfg = { ...JSON.parse(readFileSync(`${dir}/settings.json`, 'utf8')), slots: ['21:30'] }, MIN = 6e4;
 const T = (s) => parseIst(`2026-12-24T${s}`), it = (id, need, mins, posts, order) => ({ id, need, mins, posts, order });
 let w = guards(cfg, [], T('17:45'));
@@ -25,6 +25,8 @@ const pv = { workflow: 'showreel.yml', inputs: { config: 'a/b.json', seconds: '2
 assert.ok(check('x', { ...e, inputs: { ...e.inputs, preview: 'true' } })); assert.ok(check('x', { ...e, inputs: { ...e.inputs, name: 'a b;' } }));
 assert.ok(check('x', { ...e, inputs: { ...e.inputs, parts: '20' } }));      // GitHub refuses a number that is not in the workflow's list
 assert.ok(timeLimitNote([{ message: 'The operation was canceled.' }, { message: 'The job has exceeded the maximum execution time of 2h0m0s' }]) && !timeLimitNote([{ message: 'The operation was canceled.' }]), 'out of time is a failure, stopped by hand is not');
+const q0 = { status: 'queued', created_at: '2026-12-29T06:12:00Z' }, at = (h) => Date.parse(`2026-12-29T${h}:00Z`);
+assert.ok(neverBegan(q0, [], at('06:50')) && !neverBegan(q0, [], at('06:30')) && !neverBegan(q0, [{ name: 'frames 1' }], at('06:50')) && !neverBegan({ ...q0, status: 'in_progress' }, [], at('06:50')), 'a run that never got a job does not hold the line');
 for (const f of readdirSync(dir).filter((x) => x.endsWith('.json') && x !== 'settings.json')) assert.equal(check(f.slice(0, -5), JSON.parse(readFileSync(`${dir}/${f}`, 'utf8'))), '', f);
 const py = { 'a.py': 'import sys\nfrom lib import x\n', 'lib.py': 'import os, desk as d\n', 'desk.py': '', 'other.py': '' }, was = { files: { 'a.py': '1', 'lib.py': '2', 'desk.py': '3', 'other.py': '4', techlook: '5', 'a.captions.json': '6' }, inputs: { scene: 'a', frames: '10' } };
 const same = (files, inputs) => sameFilm('a', was, { files: { ...was.files, ...files }, inputs: { ...was.inputs, ...inputs } }, (f) => py[f]);
