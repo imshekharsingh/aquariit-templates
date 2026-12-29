@@ -12,6 +12,8 @@ Format (at most 6 lines):
 - re.toggle's 7 AM piece: run 52424322980 stayed in GitHub's queue for good. Started again by hand, up once at 7:03 on both sites.
 - src/upload-core.js dropLost: no word from a job 5 min after GitHub's yes = it is started once more (the second try). Two jobs at once are safe: "Never twice" lets one through.
 - Tests: uploads-test, queue-test, post-once-test. Runbook: design/auto-post.md. Both timers use it.
+## 29 Dec 2026 ~07:25 IST · claude/project-thread-oy02ej · 120-samewait up for approval on Fri 8 January
+- Same film as before with Nº 97 in film and cover, stored; the old one is kept as study/showreel-120-samewait-28dec-b. 121-tenjump stays hidden for good (130 tells the same story). Thu 7 January is for 113 or 97, whichever steps back.
 
 ## 29 Dec 2026 ~06:45 IST · claude/project-thread-y52fwk · Morning audit: the follow line can't be cut off any more (K20)
 - scripts/showreel/seek.mjs places the follow line against the film's real end and prints a LENGTH line when a config's "dur" and its scene differ. Films whose lengths agree are unchanged.
