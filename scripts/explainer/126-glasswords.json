@@ -19,7 +19,7 @@
    0.51
   ]
  },
- "caption": "Can't read the words on your glass card? 🎈 White text on light glass looks fine on a dark photo. Then something bright passes behind it, and the words are gone.\n\nMore blur doesn't fix that: bright stays bright. A darker tint does.\n\n.card {\n  color: white;\n  background: rgb(10 12 24 / 62%);\n  backdrop-filter: blur(14px);\n}\n\nIn our test the words went from 1.2:1 to 6.2:1 contrast. 4.5:1 is the minimum for normal text. The trade: the glass looks darker and hides more of the photo.\n\nWorks on players, tickets and maps.\n\nSource: WCAG 2.2, contrast (minimum), and MDN, backdrop-filter.\n\nSend this to whoever loves glass.\n\nFollow for a one-line fix every day.\nWhich bug should we fix next? Tell us in the comments 👇",
+ "caption": "Can't read the words on your glass card? 🎈 White text on light glass looks fine on a dark photo. Then something bright passes behind it, and the words are gone.\n\nMore blur doesn't fix that: bright stays bright. A darker tint does.\n\n.card {\n  color: white;\n  background: rgb(10 12 24 / 62%);\n  backdrop-filter: blur(14px);\n}\n\nIn our test the words went from 1.2:1 to 6.2:1 contrast. 4.5:1 is the minimum for normal text. The trade: the glass looks darker and hides more of the photo.\n\nWorks on players, tickets and maps.\n\nSource: WCAG 2.2, contrast (minimum), and MDN, backdrop-filter.\n\nFollow for a one-line fix every day.\nWhich bug should we fix next? Tell us in the comments 👇",
  "keywords": [
   "glassmorphism css",
   "glass card css",
