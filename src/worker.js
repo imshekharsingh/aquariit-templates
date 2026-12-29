@@ -21,6 +21,7 @@ import { isPics, mediaKey, picsSig, PIC_FILE, CH_NAME, chOfReel, POST_REPO, POST
   autoEntries, autoWindow, autoPostPlan, marksOf, approvalsOf, uploadState, SPACED, queueGap, queueOrder, queueOf, OVER, pairOf, startUpload, dropLost, STARTED, UPLOAD_DDL, beatsOf, beat, mustStandIn, logStart } from './upload-core.js';   // shared with the small upload timer (src/uploads.js)
 export { wakeToken, REVIEW_KEY, reviewStale, trialOnly, reviewTarget, capSig, reviewSig, reviewState, reviewValid, autoEntries, autoWindow, autoPostPlan, queueGap, queueOrder };
 import { comments } from './comments.js';
+import { peopleGate } from './people.js';   // other people in the app (29 Dec 2026): off until PEOPLE in wrangler.jsonc is "on"; design/people.md
 import { readComments } from './comments-read.js';
 import { calm, soon, hold, drop, calmTick } from './calm.js';
 import { criticalList, setCritical, readItems, phones, triesCritical, keyCritical, dbBlocked, limitsTick, cleanupTick, storeApi, limitsApi, saveLimits } from './critical.js';
@@ -1192,7 +1193,15 @@ export async function reviewOf(env, key, caps = null, now = Date.now()) {
 export async function listApprovals(env, caps = null, now = Date.now()) {
   const db = await reviewDb(env); if (!db) return [];
   const cp = caps || await captionsOf(env), rows = Object.values(await reviewRows(db, null)).filter((r) => r.state === 'approved');
-  return approvalsOf(env, rows, cp, now, queueDb(env));
+  return approvalsOf(env, rows, cp, now, queueDb(env), null, await settledOf(env, db, rows, now));
+}
+// approvals that are posted and more than 2 days past their time. Every page that lists the approvals asked the store about their film and cover again, for ever: about 100 questions
+// a page and growing with every reel, most of our store reads (29 Dec 2026, free limit 10 million a month). They stay "approved" as he approved them
+export async function settledOf(env, db, rows, now = Date.now()) {
+  const old = rows.filter((r) => r.state === 'approved' && r.sig && r.day && Date.parse(`${r.day}T${r.time || '23:59'}:00+05:30`) < now - 2 * DAY_MS); if (!old.length) return new Set();
+  const up = new Set((await marksOf(db, old.map((r) => r.reel).filter((k) => !/^trial:/.test(k)))).map((r) => r.id));
+  if (old.some((r) => /^trial:/.test(r.reel))) { await trialDb(env); for (const r of (await db.prepare("SELECT day FROM ig_trial WHERE state = 'posted'").all()).results || []) up.add('trial:' + r.day); }
+  return new Set(old.map((r) => r.reel).filter((k) => up.has(k)));
 }
 // the same for the timer, which looks every 2 minutes: only the approvals it can do something with now (29 Dec 2026: checking the files of every approval ever given, three times a
 // run, was most of the timer's work and its store reads). That is: due within the next 70 minutes or still in its late day, a queue piece that isn't up yet, or a reel whose
@@ -1249,8 +1258,8 @@ async function reviewApi(request, env, p, ctx) {
     try { return jres(await reviewOf(env, key, caps)); } catch (e) { return jres({ error: 'db-unavailable', why: String((e && e.message) || e).slice(0, 200) }, 503); } }
   if (request.method === 'GET') {
     let rows; try { rows = await reviewRows(db, null); } catch (e) { return jres({ error: 'db-unavailable', why: String((e && e.message) || e).slice(0, 200) }, 503); }
-    const reviews = {};
-    await Promise.all(Object.values(rows).map(async (r) => { const tg = reviewTarget(r.reel, caps), sig = (r.state === 'approved' || r.state === 'rework') && tg ? await reviewSig(env, tg.reel, tg.m, tg.first) : null, v = reviewValid(r, sig);
+    const reviews = {}, done = await settledOf(env, db, Object.values(rows)).catch(() => new Set());   // could not be read: every file is looked at, as before
+    await Promise.all(Object.values(rows).map(async (r) => { const tg = reviewTarget(r.reel, caps), sig = done.has(r.reel) && tg ? r.sig : (r.state === 'approved' || r.state === 'rework') && tg ? await reviewSig(env, tg.reel, tg.m, tg.first) : null, v = reviewValid(r, sig);
       reviews[r.reel] = { state: reviewState(r, sig), day: r.day, time: r.time, note: r.note, at: r.at, valid: v.ok, why: v.ok ? '' : v.why }; }));
     const { results } = await db.prepare('SELECT reel, ch, act, at FROM review_log WHERE act IN (\'approve\', \'rework\') ORDER BY id').all().catch(() => ({ results: [] }));
     let queue = {}; try { const q = await queueOf(queueDb(env), caps, Object.entries(reviews).filter(([, v]) => v.valid).map(([key, v]) => ({ key, ...v })), Date.now(), true); queue = q.ch;
@@ -1904,9 +1913,9 @@ async function autoApi(request, env) {
     else return jres({ error: 'bad-request' }, 400);
   }
   try {
-  const caps = await captionsOf(env), approvals = await listApprovals(env, caps), es = autoEntries(approvals, caps), now = Date.now();
+  const caps = await captionsOf(env), approvals = await listApprovals(env, caps), now = Date.now(), es = autoEntries(approvals, caps).filter((e) => autoWindow(e, AUTO_CONFIG).to > now - DAY_MS);
   const st = await autoState(env, db, es.map((e) => e.reel), approvals);
-  const reels = es.filter((e) => autoWindow(e, AUTO_CONFIG).to > now - DAY_MS).map((e) => {
+  const reels = es.map((e) => {
     const c = AUTO_CONFIG.channels[e.ch] || {}, m = caps[e.reel] || {}, row = e.trial ? st.trials[e.tday] : st.rows[e.reel], w = autoWindow(e, AUTO_CONFIG), id = e.trial ? e.key : e.reel;
     const p = autoPostPlan(Math.min(Math.max(now, w.due), w.to), AUTO_CONFIG, caps, st).find((x) => x.key === e.key);
     const state = (!e.trial && st.uploaded.has(e.reel)) || (row && row.state === 'posted') ? 'posted' : row && row.state !== 'failed' ? 'posting' : st.holds.has(id) ? 'held' : !c.on || st.off.has(e.ch) ? 'off' : p && p.act === 'warn' ? 'problem' : row && row.state === 'failed' ? 'failed' : 'armed';
@@ -2755,6 +2764,10 @@ async function trialApi(request, env, p) {
   return jres({ error: 'not-found' }, 404);
 }
 
+// what src/people.js needs from here (guests, 29 Dec 2026). isOwner reads the owner's cookie only: a password sent with the request is not looked at there
+const peopleTools = (request, env, secure) => ({ secure, isOwner: async () => cookieOf(request).startsWith('v1.') && validSession(env, cookieOf(request)), caps: () => captionsOf(env), tell: reviewTell, lateSlot, file: (r, name) => reelFile(r, env, name),
+  db: async () => { await uploadedDb(env); await trialDb(env); await postDbOf(env); return reviewDb(env); },
+  tryTake: async () => tryTake(env, 'join:' + await tryKey(request)), tryClear: async () => tryClear(env, 'join:' + await tryKey(request)) });   // a counter of its own: joining never eases or slows the main sign-in
 export { projectsApi };
 export default {
   async scheduled(controller, env, ctx) { ctx.waitUntil(runCron(env, controller.cron, controller.scheduledTime)); },
@@ -2763,6 +2776,7 @@ export default {
     const configured = accounts(env).length > 0;
     const secure = url.protocol === 'https:' ? '; Secure' : '';
 
+    if (env.PEOPLE === 'on') { const g = await peopleGate(request, env, ctx, url, peopleTools(request, env, secure)); if (g) return g; }   // guests and invitations
     if (p === '/logout') return go('/login', { 'Set-Cookie': `${COOKIE}=; Path=/; Max-Age=0; HttpOnly; SameSite=Lax${secure}` });
 
     if (p === '/login') {

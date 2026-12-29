@@ -12,7 +12,7 @@ import { lock, unlock } from './private-view.mjs';
 
 export const KEY = 'tFgTqJc2a1I5jWwfhxiQULyhhgJzEnaieqqy-PFAlnM';
 export const COPY = ['reel_review', 'review_log', 'reel_uploaded', 'reel_schedule', 'reel_requests', 'auto_hold', 'auto_switch', 'ig_once', 'ig_publish', 'ig_trial', 'yt_once', 'shorts_post',
-  'ig_account', 'ig_accounts', 'ig_media', 'ig_metrics', 'ig_media_runs', 'ig_insights_day', 'ig_audience', 'yt_video', 'yt_channel', 'owner_feedback', 'owner_asks', 'owner_refs', 'lab_state'];
+  'ig_account', 'ig_accounts', 'ig_media', 'ig_metrics', 'ig_media_runs', 'ig_insights_day', 'ig_audience', 'yt_video', 'yt_channel', 'owner_feedback', 'owner_asks', 'owner_refs', 'lab_state', 'people', 'people_log'];
 export const NEVER = /token|_conn$|push|sign|session|comment|repl(y|ies)|secret|key/i;   // a table with such a name is never copied, even if someone adds it to the list
 const SECRET = /\b(IG[A-Za-z0-9]{40,}|EAA[A-Za-z0-9]{40,}|ya29\.[\w-]{20,}|1\/\/[\w-]{30,}|gh[pousr]_\w{30,}|github_pat_\w{30,})/;
 const hash = (rows) => createHash('sha256').update(JSON.stringify(rows)).digest('hex');

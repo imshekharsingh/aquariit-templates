@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>People</title>
+<meta name="theme-color" content="#0c0c0e">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,650&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<!-- The owner invites, changes and removes people, and sees what they did (29 Dec 2026). src/people.js, design/people.md -->
+<style>
+:root { --bg: #0c0c0e; --s1: #151518; --s2: #1c1c20; --s3: #26262b; --line: #2a2a30; --tx: #f4f2ee; --tx2: #b9b6b0; --mut: #96938d; --good: #5fd39a; --warn: #f2be4a; --bad: #ff8a7a;
+  --web: #ff5b3a; --tech: #6b93ff; --c3: #f2be4a; --story: #c9a2ff; --toggle: #7fd8d0; --disp: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif; --ui: 'Instrument Sans', ui-sans-serif, -apple-system, system-ui, sans-serif; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; }
+html, body { margin: 0; background: var(--bg); color: var(--tx); font: 400 16px/1.45 var(--ui); -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p { margin: 0; }
+h1, h2 { font-family: var(--disp); font-weight: 650; letter-spacing: -.02em; line-height: 1.1; text-wrap: balance; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { border: 0; background: none; padding: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--tx); outline-offset: 2px; }
+.btn { min-height: 48px; padding: 0 20px; border-radius: 999px; background: var(--s3); font-weight: 600; }
+.btn.go { background: var(--tx); color: #111; }
+.btn:disabled { opacity: .5; }
+.quiet { min-height: 44px; color: var(--tx2); text-decoration: underline; text-underline-offset: 3px; }
+input, select, textarea { min-height: 48px; width: 100%; padding: 10px 14px; border-radius: 12px; border: 1px solid #45454d; background: var(--s2); }
+textarea { min-height: 84px; resize: vertical; }
+.err { color: var(--bad); }
+.toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 20px); max-width: calc(100vw - 32px); padding: 12px 18px; border-radius: 14px; background: var(--tx); color: #111; font-weight: 500; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; z-index: 9; }
+.toast.on { opacity: 1; transform: translate(-50%, 0); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+main { width: min(720px, 100%); margin: auto; padding: calc(16px + env(safe-area-inset-top, 0px)) 18px 64px; }
+h1 { font-size: 2.2rem; margin: 10px 0 6px; }
+h2 { font-size: 1.25rem; margin: 40px 0 10px; }
+.sub, small { color: var(--tx2); }
+a.quiet { display: inline-flex; align-items: center; }
+.p { padding: 16px 0; border-top: 1px solid var(--line); }
+.p b { font-size: 1.1rem; font-weight: 600; }
+.p small { display: block; }
+.acts { display: flex; flex-wrap: wrap; gap: 0 20px; }
+form { display: grid; gap: 18px; }
+fieldset { border: 0; margin: 0; padding: 0; }
+legend, .lab { padding: 0; margin-bottom: 8px; font-weight: 600; display: block; }
+.opts { display: flex; flex-wrap: wrap; gap: 8px; }
+.opts label { position: relative; }
+.opts input { position: absolute; opacity: 0; width: 100%; height: 100%; inset: 0; min-height: 0; margin: 0; cursor: pointer; }
+.opts span { display: flex; align-items: center; min-height: 48px; padding: 0 18px; border-radius: 999px; border: 1px solid #45454d; }
+.opts input:checked + span { background: var(--tx); color: #111; border-color: var(--tx); font-weight: 600; }
+.opts input:focus-visible + span { outline: 2px solid var(--tx); outline-offset: 2px; }
+.box { background: var(--s1); border-radius: 18px; padding: 18px; display: grid; gap: 14px; margin: 14px 0; }
+.link { overflow-wrap: anywhere; font-size: .95rem; background: var(--s3); border-radius: 12px; padding: 12px 14px; user-select: all; }
+.two { display: flex; flex-wrap: wrap; gap: 10px; }
+.log { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+.log small { display: block; }
+</style>
+</head>
+<body>
+<main>
+  <a class="quiet" href="/">Back to the studio</a>
+  <h1>People</h1>
+  <p class="sub" id="day">Loading&hellip;</p>
+  <div id="new"></div>
+  <div id="list"></div>
+  <div id="form"></div>
+  <div id="log"></div>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script>
+(function(){
+  var D = null, $ = function(id){ return document.getElementById(id); };
+  function el(t, c, x){ var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; if (t === 'button') e.type = 'button'; return e; }
+  function toast(t){ var x = $('toast'); x.textContent = t; x.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(function(){ x.classList.remove('on'); }, 5000); }
+  function api(u, b){ return fetch(u, b ? { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'reel' }, body: JSON.stringify(b) } : { credentials: 'same-origin', cache: 'no-store' })
+    .then(function(r){ if (r.status === 401) { location.href = '/login?next=/people/'; throw { gone: 1 }; } return r.json().then(function(j){ j.status = r.status; if (!r.ok) throw j; return j; }); }); }
+  function why(j){ return (j && j.error && (j.message || j.why)) || 'No connection. Nothing was changed.'; }
+  function at(iso){ var s = new Date(iso).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', hour12: true, timeZone: 'Asia/Kolkata' }); return s.replace(/ (am|pm)$/i, function(m){ return m.toUpperCase(); }); }
+  function names(l){ return l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' and ' + l[l.length - 1]; }
+  function cut(t){ return t.length > 60 ? t.slice(0, 60).replace(/\s\S*$/, '') + '\u2026' : t; }
+  function chans(l){ return names(l.map(function(c){ return D.channels[c]; })); }
+  function load(){ return api('/api/people').then(function(j){ D = j; draw(); }, function(j){ if (j && j.gone) return; $('day').textContent = j && j.status === 404 ? 'Inviting people is not switched on yet.' : j && j.status === 403 ? 'Only the owner\u2019s sign-in can open this page.' : 'This couldn\u2019t load. Reload the page to try again.'; }); }
+  function draw(){ var t = D.today, n = t.approve + t.rework; $('day').textContent = !D.people.length ? 'Only you can see and approve reels. Invite someone below, and take it back whenever you want.' : n ? 'Today ' + names(t.names) + (t.approve ? ' approved ' + t.approve : '') + (t.approve && t.rework ? ' and' : '') + (t.rework ? ' sent back ' + t.rework : '') + '.' : 'No answers from them today.';
+    var l = $('list'); l.textContent = ''; D.people.forEach(function(p){ l.appendChild(person(p)); });
+    if (!$('form').firstChild) $('form').appendChild(form(null));
+    var g = $('log'); g.textContent = ''; if (!D.log.length) return; g.appendChild(el('h2', null, 'What happened')); D.log.forEach(function(x){ g.appendChild(line(x)); }); }
+  function person(p){ var d = el('div', 'p'), a = el('div', 'acts'), ln = el('button', 'quiet', 'New link'), ch = el('button', 'quiet', 'Change'), rm = el('button', 'quiet', 'Remove');
+    d.appendChild(el('b', null, p.name)); d.appendChild(el('small', null, (p.can.indexOf('approve') >= 0 ? 'Can approve ' : 'Can watch ') + chans(p.chans))); d.appendChild(el('small', null, p.devices ? 'Last here ' + at(p.seen) + (p.devices > 1 ? ', on ' + p.devices + ' devices' : '') : p.code ? 'Not joined yet. The link works until ' + at(p.code) : 'Not signed in anywhere. They need a new link.'));
+    ln.addEventListener('click', function(){ ln.disabled = true; api('/api/people', { act: 'link', id: p.id }).then(function(j){ share(j); return load(); }, function(j){ ln.disabled = false; toast(why(j)); }); });
+    ch.addEventListener('click', function(){ d.textContent = ''; d.appendChild(form(p)); });
+    rm.addEventListener('click', function(){ if (!rm.dataset.sure) { rm.dataset.sure = 1; rm.textContent = 'Remove ' + p.name + '? They\u2019re signed out at once'; rm.classList.add('err'); return; } rm.disabled = true;
+      api('/api/people', { act: 'remove', id: p.id }).then(function(j){ $('new').textContent = ''; if (j.still === null || j.still.length) { var b = el('div', 'box'); b.appendChild(el('b', null, j.still ? p.name + ' is out. What they approved still goes up:' : p.name + ' is out. Check the Calendar for reels they approved.')); (j.still || []).forEach(function(s){ b.appendChild(el('p', null, cut(s.title) + (s.day ? ', ' + at(s.day + 'T' + s.time + ':00+05:30') : ', when its turn comes'))); }); b.appendChild(el('p', 'sub', 'You can undo each one under What happened.')); $('new').appendChild(b); } else toast(p.name + ' is out.'); return load(); }, function(j){ rm.disabled = false; toast(why(j)); }); });
+    a.appendChild(ln); a.appendChild(ch); a.appendChild(rm); d.appendChild(a); return d; }
+  function opt(box, type, name, value, text, on){ var l = el('label'), i = el('input'); i.type = type; i.name = name; i.value = value; i.checked = on; l.appendChild(i); l.appendChild(el('span', null, text)); box.appendChild(l); }
+  function form(p){ var f = el('form'), id = p ? p.id : 'new', fs = el('fieldset'), o = el('div', 'opts'), fc = el('fieldset'), c = el('div', 'opts'), er = el('p', 'err'), b = el('button', 'btn go', p ? 'Save' : 'Make their link'), nm; b.type = 'submit'; er.setAttribute('role', 'alert');
+    if (p) f.appendChild(el('b', null, p.name)); else { f.appendChild(el('h2', null, 'Invite someone')); var l = el('label'); l.appendChild(el('span', 'lab', 'Their name')); nm = el('input'); nm.maxLength = 40; nm.autocomplete = 'off'; l.appendChild(nm); f.appendChild(l); }
+    fs.appendChild(el('legend', null, 'What they can do')); opt(o, 'radio', 'can-' + id, '', 'Watch only', !!p && !p.can.length); opt(o, 'radio', 'can-' + id, 'approve', 'Approve: their OK posts it', !!p && p.can.length > 0); fs.appendChild(o); f.appendChild(fs);
+    fc.appendChild(el('legend', null, 'On which channels')); Object.keys(D.channels).forEach(function(k){ opt(c, 'checkbox', 'ch-' + id, k, D.channels[k], !!p && p.chans.indexOf(k) >= 0); }); fc.appendChild(c); f.appendChild(fc); f.appendChild(er);
+    var t = el('div', 'two'); t.appendChild(b); if (p) { var x = el('button', 'btn', 'Cancel'); x.addEventListener('click', draw); t.appendChild(x); } f.appendChild(t);
+    f.addEventListener('submit', function(e){ e.preventDefault(); var r = f.querySelector('[type=radio]:checked'), cs = Array.prototype.map.call(f.querySelectorAll('[type=checkbox]:checked'), function(i){ return i.value; });
+      if (nm && !nm.value.trim()) { er.textContent = 'Add their name.'; nm.focus(); return; } if (!r) { er.textContent = 'Choose what they can do.'; return; } if (!cs.length) { er.textContent = 'Choose at least one channel.'; return; }
+      er.textContent = ''; b.disabled = true; api('/api/people', { act: p ? 'change' : 'invite', id: p ? p.id : undefined, name: nm ? nm.value : undefined, can: r.value ? [r.value] : [], chans: cs }).then(function(j){ if (!p) { $('form').textContent = ''; share(j); } else toast('Saved'); return load(); }, function(j){ b.disabled = false; er.textContent = why(j); }); });
+    return f; }
+  function share(j){ var b = el('div', 'box'), t = el('div', 'two'), c = el('button', 'btn go', 'Copy the link'), url = j.link; $('new').textContent = '';
+    b.appendChild(el('b', null, 'Send this link to ' + j.name)); b.appendChild(el('p', 'link', url)); b.appendChild(el('p', 'sub', 'It works once, for 48 hours, for whoever opens it first. It isn\u2019t shown again.'));
+    c.addEventListener('click', function(){ navigator.clipboard.writeText(url).then(function(){ toast('Link copied'); }, function(){ toast('Press and hold the link to copy it'); }); }); t.appendChild(c);
+    if (navigator.share) { var s = el('button', 'btn', 'Share'); s.addEventListener('click', function(){ navigator.share({ title: 'Join the studio', url: url }).catch(function(){}); }); t.appendChild(s); }
+    b.appendChild(t); $('new').appendChild(b); b.scrollIntoView({ block: 'nearest' }); }
+  function line(x){ var d = el('div', 'log'), w = el('div'), said = { approve: ' approved ', rework: ' sent back ', undo: ' took back the answer on ', invited: ' was invited', joined: ' joined on a device', 'new link': ' got a new link', changed: ' was changed', removed: ' was removed' }[x.act] || ' ' + x.act;
+    w.appendChild(el('span', null, x.name + said + (x.title ? '\u201c' + cut(x.title) + '\u201d' : ''))); var note = x.act === 'rework' ? String(x.detail || '').slice(11) : /^(invited|changed)$/.test(x.act) ? x.detail : ''; w.appendChild(el('small', null, at(x.at) + (x.ch ? ', ' + D.channels[x.ch] : '') + (note ? ': ' + note : ''))); d.appendChild(w);
+    if (x.undo) { var u = el('button', 'btn', 'Undo'); u.addEventListener('click', function(){ u.disabled = true; api('/api/review', { key: x.undo, act: 'undo' }).then(function(){ toast('Undone. It waits for an answer again.'); return load(); }, function(j){ u.disabled = false; toast(why(j)); }); }); d.appendChild(u); }
+    return d; }
+  load();
+})();
+</script>
+</body>
+</html>

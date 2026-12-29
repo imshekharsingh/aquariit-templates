@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Studio team</title>
+<meta name="theme-color" content="#0c0c0e">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Studio team">
+<link rel="manifest" href="/team/manifest.webmanifest">
+<link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,650&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<!-- What a guest sees (29 Dec 2026): their channels only, from /team/api/list. Rules and switch: src/people.js, design/people.md. Test: scripts/qa/people-test.mjs -->
+<style>
+:root { --bg: #0c0c0e; --s1: #151518; --s2: #1c1c20; --s3: #26262b; --line: #2a2a30; --tx: #f4f2ee; --tx2: #b9b6b0; --mut: #96938d; --good: #5fd39a; --warn: #f2be4a; --bad: #ff8a7a;
+  --web: #ff5b3a; --tech: #6b93ff; --c3: #f2be4a; --story: #c9a2ff; --toggle: #7fd8d0; --disp: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif; --ui: 'Instrument Sans', ui-sans-serif, -apple-system, system-ui, sans-serif; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; }
+html, body { margin: 0; background: var(--bg); color: var(--tx); font: 400 16px/1.45 var(--ui); -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p { margin: 0; }
+h1, h2 { font-family: var(--disp); font-weight: 650; letter-spacing: -.02em; line-height: 1.1; text-wrap: balance; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { border: 0; background: none; padding: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--tx); outline-offset: 2px; }
+.btn { min-height: 48px; padding: 0 20px; border-radius: 999px; background: var(--s3); font-weight: 600; }
+.btn.go { background: var(--tx); color: #111; }
+.btn:disabled { opacity: .5; }
+.quiet { min-height: 44px; color: var(--tx2); text-decoration: underline; text-underline-offset: 3px; }
+input, select, textarea { min-height: 48px; width: 100%; padding: 10px 14px; border-radius: 12px; border: 1px solid #45454d; background: var(--s2); }
+textarea { min-height: 84px; resize: vertical; }
+.err { color: var(--bad); }
+.toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 20px); max-width: calc(100vw - 32px); padding: 12px 18px; border-radius: 14px; background: var(--tx); color: #111; font-weight: 500; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; z-index: 9; }
+.toast.on { opacity: 1; transform: translate(-50%, 0); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+body { min-height: 100vh; }
+header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: calc(14px + env(safe-area-inset-top, 0px)) 18px 6px; color: var(--tx2); }
+header .who { font-weight: 600; color: var(--tx); }
+#list { padding: 10px 18px calc(48px + env(safe-area-inset-bottom, 0px)); }
+#list h1 { font-size: 2rem; margin: 6px 0 4px; }
+#list h2 { font-size: 1.15rem; margin: 30px 0 10px; }
+.sub { color: var(--tx2); }
+.row { display: grid; grid-template-columns: 58px 1fr auto; gap: 14px; align-items: center; width: 100%; text-align: left; padding: 10px; border-radius: 16px; }
+button.row:hover, .row[aria-current=true] { background: var(--s2); }
+.ask .row { background: var(--s1); margin-top: 8px; grid-template-columns: 78px 1fr auto; }
+.ask .row[aria-current=true] { background: var(--s3); }
+.row img, .row .no { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 10px; background: var(--s3); display: block; }
+.row b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-weight: 600; line-height: 1.3; }
+.row small { display: block; color: var(--tx2); font-size: .9rem; margin-top: 3px; }
+.ch { font-weight: 600; font-size: .9rem; color: var(--c, var(--tx)); }
+[data-ch=web] { --c: var(--web); } [data-ch=tech] { --c: var(--tech); } [data-ch=c3] { --c: var(--c3); } [data-ch=story] { --c: var(--story); } [data-ch=toggle] { --c: var(--toggle); }
+.st { font-size: .9rem; color: var(--tx2); white-space: nowrap; }
+.st.good { color: var(--good); } .st.warn { color: var(--warn); }
+#one { background: var(--bg); }
+.shut { display: none; }
+.film { background: #000; border-radius: 20px; overflow: hidden; aspect-ratio: 9 / 16; max-height: 68vh; max-height: 68dvh; margin: 0 auto; }
+.film video { width: 100%; height: 100%; display: block; object-fit: contain; }
+.info { display: grid; gap: 14px; align-content: start; }
+.info h2 { font-size: 1.6rem; }
+.note { padding: 14px 16px; border-radius: 14px; background: var(--s2); }
+details { border-top: 1px solid var(--line); padding-top: 4px; }
+summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; color: var(--tx2); }
+details p { white-space: pre-wrap; overflow-wrap: anywhere; color: var(--tx2); }
+.when { display: grid; grid-template-columns: 1.4fr 1fr; gap: 10px; }
+.when label { display: grid; gap: 6px; color: var(--tx2); font-size: .9rem; }
+.when input, .when select { color: var(--tx); font-size: 1rem; }
+.when p { grid-column: 1 / -1; color: var(--tx2); font-size: .9rem; }
+.two { display: grid; grid-template-columns: 1fr 1.6fr; gap: 10px; }
+.answer { display: grid; gap: 12px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid #45454d; }
+.chip[aria-pressed=true] { background: var(--tx); color: #111; border-color: var(--tx); }
+.foot { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 36px; border-top: 1px solid var(--line); padding-top: 12px; }
+.code { font: 600 1.7rem/1.2 var(--disp); letter-spacing: .04em; margin: 6px 0; }
+@media (max-width: 899px) {
+  .toast { bottom: auto; top: calc(12px + env(safe-area-inset-top, 0px)); transform: translate(-50%, -20px); }
+  body.open #list, body.open header { display: none; }
+  body:not(.open) #one { display: none; }
+  #one { padding: calc(8px + env(safe-area-inset-top, 0px)) 18px 0; }
+  .shut { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; margin-bottom: 6px; }
+  .info { padding-top: 16px; }
+  .answer { position: sticky; bottom: 0; margin: 0 -18px; padding: 14px 18px calc(16px + env(safe-area-inset-bottom, 0px)); background: var(--bg); border-top: 1px solid var(--line); }
+}
+@media (min-width: 900px) {
+  .app { display: grid; grid-template-columns: minmax(340px, 420px) 1fr; height: 100vh; }
+  .side { overflow-y: auto; border-right: 1px solid var(--line); }
+  #one { overflow-y: auto; padding: 32px clamp(24px, 4vw, 64px); }
+  #one .in { display: grid; grid-template-columns: minmax(0, auto) minmax(300px, 440px); justify-content: center; gap: clamp(28px, 4vw, 56px); align-items: center; min-height: calc(100vh - 64px); }
+  .film { height: min(calc(100vh - 80px), 780px); max-height: none; margin: 0; }
+  .pick { display: grid; place-items: center; min-height: calc(100vh - 64px); color: var(--tx2); }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="side">
+    <header><span class="who" id="who">Studio</span><button class="quiet" id="again" type="button">Refresh</button></header>
+    <main id="list" aria-live="polite"></main>
+  </div>
+  <section id="one" aria-label="Reel"></section>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+(function(){
+  var D = null, OPEN = null, AT = 0, BUSY = false, DAY = 864e5, IST = 198e5, AWAY = 9e5;
+  var $ = function(id){ return document.getElementById(id); }, wide = matchMedia('(min-width: 900px)');
+  function el(t, c, x){ var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; if (t === 'button') e.type = 'button'; return e; }
+  function toast(t){ var x = $('toast'); x.textContent = t; x.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(function(){ x.classList.remove('on'); }, 4500); }
+  function add(d, n){ return new Date(Date.parse(d + 'T00:00:00Z') + n * DAY).toISOString().slice(0, 10); }
+  function dayTxt(d){ return d === D.today ? 'Today' : d === add(D.today, 1) ? 'Tomorrow' : d === add(D.today, -1) ? 'Yesterday' : new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' }); }
+  function clock(t){ var h = +t.slice(0, 2); return (h % 12 || 12) + ':' + t.slice(3) + (h < 12 ? ' AM' : ' PM'); }
+  function here(d, t){ if (new Date().getTimezoneOffset() === -330) return ''; return new Date(Date.parse(d + 'T' + t + ':00Z') - IST).toLocaleString('en-GB', { weekday: 'short', hour: 'numeric', minute: '2-digit', hour12: true }) + ' where you are'; }
+  function when(x){ return x.turn ? (x.st === 'posted' ? dayTxt(x.day) : 'Goes up when its turn comes') : dayTxt(x.day) + ', ' + clock(x.time); }
+  function chTxt(x){ return D.channels[x.ch] + (x.kind === 'trial' ? ' trial' : x.kind === 'repost' ? ' repost' : ''); }
+  function can(w){ return D.me.can.indexOf(w) >= 0; }
+  function stTxt(x){ return x.st === 'posted' ? ['Up', 'good'] : x.st === 'uploading' ? ['Going up', 'good'] : x.st === 'approved' ? ['Approved', 'good'] : x.st === 'rework' ? ['Being reworked', ''] : x.st === 'soon' ? ['Not ready yet', ''] : ['Waiting', 'warn']; }
+  function api(p, body){ return fetch('/team/api/' + p, body === undefined ? { credentials: 'same-origin', cache: 'no-store' } : { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'reel' }, body: JSON.stringify(body) })
+    .then(function(r){ if (r.status === 401) { location.replace('/team/join/'); throw { gone: 1 }; } return r.json().then(function(j){ if (!r.ok) throw j; return j; }); }); }
+  function why(j){ return (j && j.error && j.message) || 'No connection. Nothing was changed.'; }
+
+  function load(){ if (BUSY) return BUSY; $('again').disabled = true; if (!D) wait();
+    BUSY = api('list').then(function(j){ D = j; AT = Date.now(); draw(); }, function(j){ if (j && j.gone) return; if (D) toast(why(j).replace(' Nothing was changed.', '')); else fail(); }).then(function(){ BUSY = false; $('again').disabled = false; });
+    return BUSY; }
+  function wait(){ $('list').textContent = ''; $('list').appendChild(el('p', 'sub', 'Loading\u2026')); }
+  function fail(){ var l = $('list'); l.textContent = ''; l.appendChild(el('h1', null, 'This couldn\u2019t load')); l.appendChild(el('p', 'sub', 'Check your connection, then press Refresh.')); }
+  function row(x){ var film = !!x.cover, b = el(film ? 'button' : 'div', 'row'), m = el('span'), s = stTxt(x), im;
+    if (film) { im = el('img'); im.alt = ''; im.loading = 'lazy'; im.src = x.cover; b.dataset.key = x.key; b.addEventListener('click', function(){ open(x.key); }); } else im = el('span', 'no');
+    b.dataset.ch = x.ch; m.appendChild(el('span', 'ch', chTxt(x))); m.appendChild(el('b', null, x.title)); m.appendChild(el('small', null, when(x))); b.appendChild(im); b.appendChild(m); b.appendChild(el('span', 'st ' + s[1], x.st === 'review' && can('approve') ? '' : s[0])); return b; }
+  function part(l, t, items, cls){ if (!items.length) return; var s = el('section', cls); if (t) s.appendChild(el('h2', null, t)); items.forEach(function(x){ s.appendChild(row(x)); }); l.appendChild(s); }
+  function draw(){ var l = $('list'), y = scrollY, I = D.items, ask = can('approve') ? I.filter(function(x){ return x.st === 'review'; }) : [], up = I.filter(function(x){ return x.st === 'posted' || x.st === 'uploading'; }).reverse(), next = I.filter(function(x){ return ask.indexOf(x) < 0 && up.indexOf(x) < 0 && x.day >= D.today; });
+    $('who').textContent = D.me.name; l.textContent = '';
+    l.appendChild(el('h1', null, !can('approve') ? 'What\u2019s coming up' : ask.length ? ask.length + (ask.length === 1 ? ' reel needs' : ' reels need') + ' your answer' : 'Nothing needs you now'));
+    l.appendChild(el('p', 'sub', !can('approve') ? D.me.chans.map(function(c){ return D.channels[c]; }).join(', ') : ask.length ? 'Watch it, then approve it or send it back. Times are India time.' : 'New reels show here when they\u2019re ready to watch.'));
+    part(l, '', ask, 'ask'); part(l, 'Coming up', next); part(l, 'Went up', up);
+    if (!I.length) l.appendChild(el('p', 'sub', 'No reels in the coming week yet.'));
+    var f = el('div', 'foot'), dv = el('button', 'quiet', 'Use on another device'), lv = el('button', 'quiet', 'Sign out here'); dv.addEventListener('click', device); lv.addEventListener('click', function(){ leave(lv); }); f.appendChild(dv); f.appendChild(lv); f.id = 'foot'; l.appendChild(f);
+    if (!wide.matches) scrollTo(0, y);
+    if (wide.matches && !OPEN && (ask[0] || next[0])) { var a = ask[0] || next.filter(function(x){ return x.cover; })[0]; if (a) OPEN = a.key; }
+    one(); }
+  function device(){ api('device', {}).then(function(j){ var f = $('foot'), b = el('div', 'note'); b.style.width = '100%'; b.appendChild(el('p', null, 'On the other device, open ' + location.host + '/team/join and type:')); b.appendChild(el('p', 'code', j.code)); b.appendChild(el('p', 'sub', 'It works once, for 10 minutes. Don\u2019t send it to anyone.')); f.textContent = ''; f.appendChild(b); b.scrollIntoView({ block: 'nearest' }); }, function(j){ toast(why(j)); }); }
+  function leave(b){ if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Sign out? You\u2019ll need a new link to come back'; return; } api('leave', {}).then(function(){ location.replace('/team/join/'); }, function(j){ toast(why(j)); }); }
+
+  function open(k){ OPEN = k; one(); if (!wide.matches) { if (!document.body.classList.contains('open')) { open.y = scrollY; history.pushState({ reel: 1 }, ''); } document.body.classList.add('open'); scrollTo(0, 0); } }
+  function shut(){ document.body.classList.remove('open'); var v = document.querySelector('#one video'); if (v) v.pause(); OPEN = null; scrollTo(0, open.y || 0); }
+  addEventListener('popstate', shut);
+  function one(){ var box = $('one'), x = D.items.filter(function(i){ return i.key === OPEN && i.cover; })[0], old = box.querySelector('.film');
+    Array.prototype.forEach.call(document.querySelectorAll('.row[data-key]'), function(r){ r.setAttribute('aria-current', String(r.dataset.key === OPEN)); });
+    if (!x) { box.textContent = ''; if (wide.matches) box.appendChild(el('div', 'pick', 'Choose a reel to watch.')); else if (document.body.classList.contains('open')) history.back(); return; }
+    var keep = old && old.dataset.src === (x.video || x.cover) ? old : null, wrap = el('div', 'in'), info = el('div', 'info'), back = el('button', 'shut', '\u2190 All reels'); back.addEventListener('click', function(){ history.back(); });
+    if (!keep) { keep = el('div', 'film'); keep.dataset.src = x.video || x.cover; if (x.video) { var v = document.createElement('video'); v.controls = true; v.playsInline = true; v.preload = 'metadata'; v.poster = x.cover; v.src = x.video; v.setAttribute('aria-label', x.title); keep.appendChild(v); } else { var im = el('img'); im.alt = 'Cover'; im.src = x.cover; im.style.cssText = 'width:100%;height:100%;object-fit:contain'; keep.appendChild(im); } }
+    var c = el('span', 'ch', chTxt(x)); c.dataset.ch = x.ch; info.appendChild(c); info.appendChild(el('h2', null, x.title));
+    info.appendChild(el('p', 'sub', when(x) + (x.turn || x.st === 'posted' ? '' : ' India time') + (!x.turn && x.st !== 'posted' && here(x.day, x.time) ? ' (' + here(x.day, x.time) + ')' : '')));
+    if (x.changed) info.appendChild(el('p', 'note', 'It was approved before, then the film, cover or words changed. So it needs an answer again.'));
+    if (x.again) info.appendChild(el('p', 'note', 'This is the new version after it was sent back.'));
+    if (x.ask) { var n = el('div', 'note'); n.appendChild(el('b', null, 'Before you approve')); n.appendChild(el('p', null, x.ask)); info.appendChild(n); }
+    if (x.words) { var d = el('details'), s = el('summary', null, 'Words under the post'); d.appendChild(s); d.appendChild(el('p', null, x.words)); info.appendChild(d); }
+    info.appendChild(answer(x)); box.textContent = ''; box.appendChild(back); wrap.appendChild(keep); wrap.appendChild(info); box.appendChild(wrap); }
+
+  function answer(x){ var a = el('div', 'answer'), mine = x.mine && (x.st === 'approved' || x.st === 'rework');
+    if (x.st !== 'review' || !can('approve')) {
+      a.appendChild(el('p', null, x.st === 'approved' ? (x.mine ? 'You approved it.' : (x.by || 'The owner') + ' approved it.') + (x.turn ? '' : ' It goes up ' + dayTxt(x.day).toLowerCase() + ' at ' + clock(x.time) + ' India time.') : x.st === 'rework' ? (x.mine ? 'You sent it back. The new version shows here when it\u2019s ready.' : 'It\u2019s being reworked. The new version shows here when it\u2019s ready.') : x.st === 'posted' ? 'It\u2019s up.' : x.st === 'uploading' ? 'It\u2019s going up now.' : 'It\u2019s waiting for an answer.'));
+      if (mine && can('approve')) { var u = el('button', 'btn', 'Undo my answer'); u.addEventListener('click', function(){ send(a, { key: x.key, act: 'undo' }, 'Undone. It\u2019s waiting for an answer again.'); }); a.appendChild(u); }
+      return a; }
+    var w = el('div', 'when'), ld = el('label', null, 'Day'), lt = el('label', null, 'India time'), sd = el('select'), ti = el('input'), loc = el('p'), two = el('div', 'two'), no = el('button', 'btn', 'Not fit'), yes = el('button', 'btn go', 'Approve');
+    if (x.turn) w.appendChild(el('p', null, 'It goes up when its turn comes, about two hours after the one before it.'));
+    else { var days = [x.day]; if (x.kind === 'main') for (var k = 0; k <= D.ahead; k++) if (days.indexOf(add(D.today, k)) < 0) days.push(add(D.today, k)); days.sort().forEach(function(d){ var o = el('option', null, dayTxt(d)); o.value = d; sd.appendChild(o); }); sd.value = x.day; sd.disabled = days.length < 2;
+      ti.type = 'time'; ti.value = x.time; ld.appendChild(sd); lt.appendChild(ti); w.appendChild(ld); w.appendChild(lt); w.appendChild(loc);
+      var say = function(){ var due = ti.value && Date.parse(sd.value + 'T' + ti.value + ':00Z') - IST; loc.textContent = !ti.value ? 'Pick a time.' : due < Date.now() ? 'That time has passed, so it goes up as soon as you approve it.' : here(sd.value, ti.value); loc.hidden = !loc.textContent; }; sd.addEventListener('change', say); ti.addEventListener('input', say); say(); }
+    yes.addEventListener('click', function(){ if (!x.turn && !ti.value) { ti.focus(); return; } var b = { key: x.key, act: 'approve', sig: x.sig }; if (!x.turn) { b.day = sd.value; b.time = ti.value; } send(a, b, 'Approved.'); });
+    no.addEventListener('click', function(){ back(a, x); }); two.appendChild(no); two.appendChild(yes); a.appendChild(w); a.appendChild(two); return a; }
+  function back(a, x){ a.textContent = ''; var chips = el('div', 'chips'), ta = el('textarea'), two = el('div', 'two'), c = el('button', 'btn', 'Cancel'), s = el('button', 'btn go', 'Send it back');
+    a.appendChild(el('b', null, 'What feels off?')); ['Sound', 'Look', 'Hard to follow', 'Too slow', 'Topic'].forEach(function(t){ var b = el('button', 'chip', t); b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', function(){ b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true')); }); chips.appendChild(b); });
+    ta.maxLength = 400; ta.placeholder = 'Anything to add? (optional)'; ta.setAttribute('aria-label', 'Your note, optional'); c.addEventListener('click', one);
+    s.addEventListener('click', function(){ var t = Array.prototype.map.call(chips.querySelectorAll('[aria-pressed=true]'), function(b){ return b.textContent; }).join(', '), n = ta.value.trim(); send(a, { key: x.key, act: 'notfit', sig: x.sig, note: t && n ? t + ': ' + n : t || n }, 'Sent back.'); });
+    two.appendChild(c); two.appendChild(s); a.appendChild(chips); a.appendChild(ta); a.appendChild(two); }
+  function send(a, body, said){ var bs = a.querySelectorAll('button, input, select, textarea'); Array.prototype.forEach.call(bs, function(b){ b.disabled = true; });
+    api('review', body).then(function(){ toast(said); if (body.act !== 'undo' && document.body.classList.contains('open')) history.back(); return load(); }, function(j){ if (j && j.gone) return; toast(why(j)); if (j && /^(decided|newer|not-yours|nothing|day-over)$/.test(j.error)) return load(); Array.prototype.forEach.call(bs, function(b){ b.disabled = false; }); }); }
+
+  $('again').addEventListener('click', load); wide.addEventListener('change', function(){ if (D) { if (wide.matches) document.body.classList.remove('open'); draw(); } });
+  // no timer: it reads again only when they come back after a while (the database has a daily limit)
+  document.addEventListener('visibilitychange', function(){ var v = document.querySelector('#one video'); if (!document.hidden && D && Date.now() - AT > AWAY && (!v || v.paused) && !document.querySelector('#one textarea')) load(); });
+  load();
+})();
+</script>
+</body>
+</html>

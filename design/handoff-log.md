@@ -8,6 +8,8 @@ Format (at most 6 lines):
 
 
 
+## 29 Dec 2026 ~16:10 IST · claude/project-thread-t25gnq · Notes of references 76 to 80
+- design/references.md only: what we take from the five clips the client sent on 29 Dec. No film, calendar or app change.
 ## 29 Dec 2026 ~15:20 IST · claude/project-thread-hz8qq0 · New cover for 133-easyslide
 - Cover art matches the new opening ("You want 21°. You get 24°."). The finished films of 133 and 138 passed the coordinator's look at 15:02 IST and are stored; captions, look lines and days come with "Run web (ongoing)" in one release.
 ## 29 Dec 2026 ~15:20 IST · claude/project-thread-bauu45 · One Last Thing "k." is in the app for approval
@@ -6024,3 +6026,7 @@ showreel-c3-why-escalator-brushes (Blender finish run 51511564870, 26.0 s, 38,63
 - 29 Dec (messages thread, client 29 Dec 10:21 AM IST): the hourly number read also looks for new Instagram messages on Aquarii Technologies (8:30 AM to 10:30 PM IST; nothing on the app's timer, no message text read). The privacy page says so and must go live with it.
 - 29 Dec 16:05 IST (web): 97-listsort (Wed 6 Jan) shown for approval with its new film; 106 (9 Jan) and 107 (11 Jan) stored with look lines, hidden until Mon 4 Jan (coordinator).
 - 29 Dec 16:25 IST (web): 141-glassticket = the glass ticket film (134, Mon 4 Jan) with a new title and a new ending, light and dark glass together; hidden, in the render queue; 134 keeps Monday until 141 is approved.
+- 29 Dec (access thread): pages that list the approvals no longer ask the store about reels posted more than 2 days ago (settledOf in src/worker.js); GET /api/auto keeps only the reels it shows. Store questions per page on the test data: 106 -> 52 and 116 -> 62, and they no longer grow with every posted reel. Test: scripts/qa/settled-test.mjs.
+- 29 Dec ~15:20 IST (web trial thread): 108-flipback (Tue 5 Jan), 111-ringstart (Thu 7 Jan) and 112-photogap (Sat 9 Jan), finished former main reels, become previous-style trials at 12:00: no series number, openings now say "your coffee card" and "your timer", new covers. New films are stored and passed by the coordinator in frames; shown for his approval.
+- 29 Dec 16:05 IST (web): 97-listsort (Wed 6 Jan) shown for approval with its new film; 106 (9 Jan) and 107 (11 Jan) stored with look lines, hidden until Mon 4 Jan (coordinator).
+- 29 Dec 2026 ~10:55 AM IST (thread "Let other people run the app", client 29 Dec): guests in the app, built and switched off (PEOPLE "off" in wrangler.jsonc): src/people.js, /people/ for the owner, /team/ for guests, one gate line in src/worker.js. reviewApi, upload-core.js and uploads.js untouched. With the switch off, about 6,000 requests (every address, method and sign-in) gave the same answers as main. Needs the client's yes to turn on: design/people.md.
