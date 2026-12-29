@@ -1,7 +1,7 @@
 {
  "name": "showreel-133-easyslide",
  "seek": "scripts/explainer/133-easyslide.html",
- "style": "Main web reel Mon 11 Jan, one real 3D object. A round thermostat on a green wall: the number rises above the finger, the knob clicks from degree to degree, and at the end of the track it gives a little and springs back; the glass and the wall warm up with it.",
+ "style": "Main web reel Fri 1 Jan, one real 3D object. A round thermostat on a dark wall: the number rises above the finger, the knob clicks from degree to degree, and at the end of the track it gives a little and springs back; the glass and the wall warm up with it.",
  "dur": 20.9,
  "fps": 60,
  "grain": 4,
@@ -42,7 +42,7 @@
   }
  ],
  "series": {
-  "n": 100,
+  "n": 90,
   "label": "THREE SMALL MOTIONS",
   "hot": "#ffb547"
  },
@@ -56,8 +56,8 @@
   "palette": {
    "look": "none",
    "ground": [
-    "#3a5a48",
-    "#22392f"
+    "#1b2030",
+    "#0f131d"
    ],
    "lead": "#ffb547",
    "support": [

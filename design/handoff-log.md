@@ -8,6 +8,10 @@ Format (at most 6 lines):
 
 
 
+## 29 Dec 2026 ~10:30 IST · claude/project-thread-hz8qq0 · 133-easyslide moves to Fri 1 January (Nº 90) and renders now
+- The coordinator lifted the wait for Friday's numbers (client: web shouldn't wait). Green wall changed to web's near-black ground (moonlight, dark ring); motions, words and voice unchanged. Still hidden; 124-popvanish keeps the day until this film is stored and approved.
+- scripts/blender/webobjects.py has two new dark objects, tv and radio, each with a second picture of only the light its screen throws (<name>-glow.png), for the next two films.
+
 ## 28 Dec 2026 ~22:50 IST · claude/project-thread-hz8qq0 · 133-easyslide draft: the finger stays on the glass
 - The slider sits a little further left, so the finger ring is whole when the knob is pulled past the end; caption code matches the film (.4s, scale). Still hidden, render waits for Fri 1 Jan. Pushed without a release.
 ## 29 Dec 2026 ~07:20 IST · GitHub took an upload job and never ran it: the studio now starts it once more
