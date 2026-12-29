@@ -462,7 +462,7 @@ button.caption { text-align: left; width: 100%; font: inherit; font-size: 13.5px
 .archive-list a { display: flex; justify-content: space-between; align-items: center; background: var(--s1); border-radius: 14px; padding: 15px 16px; font-weight: 500; }
 .archive-list a small { display: block; color: var(--mut); font-weight: 400; font-size: 12.5px; margin-top: 2px; }
 .archive-list svg { width: 16px; height: 16px; color: var(--mut); flex: none; }
-.toast { position: fixed; z-index: 60; left: 50%; bottom: calc(96px + var(--bot)); transform: translate(-50%, 20px); background: var(--tx); color: var(--bg); padding: 11px 18px; border-radius: 999px; font-weight: 600; font-size: 14px; opacity: 0; transition: all .25s; pointer-events: none; white-space: nowrap; }
+.toast { position: fixed; z-index: 60; left: 50%; bottom: calc(96px + var(--bot)); transform: translate(-50%, 20px); background: var(--tx); color: var(--bg); padding: 11px 18px; border-radius: 22px; font-weight: 600; font-size: 14px; opacity: 0; transition: all .25s; pointer-events: none; width: max-content; max-width: calc(100vw - 32px); box-sizing: border-box; text-align: center; line-height: 1.35; }
 .toast.on { opacity: 1; transform: translate(-50%, 0); }
 .toast.bad { background: #ff8a73; }
 .toast.act { pointer-events: auto; padding: 4px 6px 4px 18px; } .toast button { height: 44px; padding: 0 14px; margin-left: 8px; font-weight: 700; font-size: 14px; color: inherit; text-decoration: underline; text-underline-offset: 3px; }
@@ -805,8 +805,11 @@ function freeOn(x, d){ var sp = spacedPlan(), l = Object.keys(sp).filter(functio
 function asksOk(k){ var r = S.review[k]; return !(r && (r.state === 'rework' || r.state === 'approved' && r.valid)); }
 function twoOf(n, d){ var c = S.caps || {}, o = c[n].standsInFor || Object.keys(c).filter(function(k){ return c[k] && c[k].standsInFor === n; })[0], m = o && c[o]; return m && !m.hidden && m.postOn === d && !isPosted(o) && mediaIn(o) && asksOk(o) && asksOk(n) ? o : null; }
 // main reels of one day: captions postOn = day. Release rule: hidden reels never show, except a remade slot (hidden + heldNote) as one line.
-function mainsOn(d){ var c = S.caps || {}, out = [], sp = spacedPlan();
-  Object.keys(c).forEach(function(n){ var m = c[n], w = sp[n]; if (!m || (w ? w.day : m.postOn) !== d || m.sample) return; var k = chOf(n), posted = isPosted(n); if (!CH[k]) return;
+// A new reel made for a trial is never a main reel, whatever its trial row does (29 Dec 2026: the approved spare left its trial row once the new one had his OK,
+// and came back as "Web main" with an Approve button). The same rule as trialOnly in src/upload-core.js.
+function trialReels(){ var j = S.trial || {}, own = {}; (j.only || [].concat(j.queue || [], j.reposts || []).filter(function(q){ return q && q.kind === 'experiment'; }).map(function(q){ return q.reel; })).forEach(function(n){ if (n) own[n] = 1; }); return own; }
+function mainsOn(d){ var c = S.caps || {}, out = [], sp = spacedPlan(), own = trialReels();
+  Object.keys(c).forEach(function(n){ var m = c[n], w = sp[n]; if (!m || (w ? w.day : m.postOn) !== d || m.sample) return; var k = chOf(n), posted = isPosted(n); if (!CH[k] || own[n] && !posted) return;
     if (m.hidden && !posted && !m.heldNote) return; var nw = !posted && m.standsInFor && c[m.standsInFor] && !c[m.standsInFor].hidden ? m.standsInFor : null, nr = nw && S.review[nw]; if (nw && (isPosted(nw) || nr && nr.state === 'approved' && nr.valid && nr.day === d)) return;   // the new reel has its slot (src/upload-core.js standIns)
     var st = posted ? 'posted' : m.hidden ? 'remake' : mediaIn(n) ? 'ready' : 'coming';
     var it = reviewed({ kind: 'main', name: n, ch: k, day: d, at: (w && w.at) || m.postAt || DEFAULT_AT, st: st, note: m.heldNote || '' }); if (nw) it.spare = nw; if (it.st === 'review') it.two = twoOf(n, d); if (w && inQueue(it) && it.st === 'review') it.at = w.at; if (w && w.was && it.st === 'review') { it.at = w.at; it.was = w.was; it.close = w.close; } out.push(it); });

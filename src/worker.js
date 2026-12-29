@@ -2708,8 +2708,10 @@ async function trialApi(request, env, p) {
   if (request.method === 'GET' && p === '/api/trial') {
     let rows = [];
     if (db) try { rows = await trialRows(env, db); } catch (e) { dbErr = String((e && e.message) || e).slice(0, 200); }
-    return jres({ today, channel: plan.channel || 'web', clock: plan.clock || '19:00', kinds: plan.kinds || {}, queue: (plan.queue || []).filter((q) => q && q.day >= today).slice(0, 14),
-      reposts: (plan.reposts || []).filter((q) => q && q.reel && q.day >= today).slice(0, 8),   // 22 Dec 2026: winner reposts, own row <day>-r at q.at
+    return jres({ today, channel: plan.channel || 'web', clock: plan.clock || '19:00', kinds: plan.kinds || {}, queue: (plan.queue || []).filter((q) => q && q.day >= today).slice(0, 60),   // all of it: a trial left out here showed up as a Web main reel (29 Dec 2026)
+     
+      reposts: (plan.reposts || []).filter((q) => q && q.reel && q.day >= today).slice(0, 60),   // 22 Dec 2026: winner reposts, own row <day>-r at q.at
+      only: [...new Set([].concat(plan.queue || [], plan.reposts || []).filter((q) => q && q.reel && q.kind === 'experiment').map((q) => q.reel))],   // every reel made for a trial, past days too: never a main reel
       history: plan.history || [], share: Array.isArray(plan.share) ? plan.share : [], rows: rows.map(trialRow).filter(Boolean), dbError: dbErr || (db ? undefined : 'no-db') });   // share: trials the studio says won (client 20 Dec 2026)
   }
   if (!db) return dbErr ? jres({ error: 'db-unavailable' }, 503) : jres({ error: 'no-db' }, 501);
