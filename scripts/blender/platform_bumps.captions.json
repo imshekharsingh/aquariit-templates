@@ -1,0 +1,57 @@
+{
+ "series": "c3",
+ "ep": 20,
+ "plain": true,
+ "size": 1.2,
+ "shade": 0.8,
+ "hook": [
+  [
+   "Think the yellow bumps",
+   "are for grip?"
+  ],
+  0,
+  2.1
+ ],
+ "title": [
+  [],
+  2.35,
+  2.35
+ ],
+ "captions": [
+  [
+   2.5,
+   4.1,
+   "They're a warning\nyou can feel."
+  ],
+  [
+   4.45,
+   5.95,
+   "With a cane,"
+  ],
+  [
+   6.25,
+   8.1,
+   "or right through\nyour shoes."
+  ],
+  [
+   8.6,
+   11.0,
+   "They mean stop.\nThe edge is close."
+  ]
+ ],
+ "close": [
+  [
+   6.1,
+   8.4,
+   1440
+  ]
+ ],
+ "end": [
+  [
+   "So wait behind",
+   "the yellow."
+  ],
+  "top",
+  11.55
+ ]
+}
