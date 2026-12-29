@@ -8,7 +8,7 @@ export async function planCheck(b, B, U, P, devices) {
   let stopped = 0; page.on('pageerror', (e) => errs.push(e.message)); const raw = {};
   await ctx.route('**/*', (r) => { const q = r.request(), u = new URL(q.url()); if (q.method() !== 'GET') { stopped++; return r.abort(); } if (u.origin === B && (u.pathname === '/studio/' || u.pathname === '/')) return r.fulfill({ contentType: 'text/html; charset=utf-8', body: html }); return r.continue(); });
   page.on('response', async (r) => { const p = new URL(r.url()).pathname; if (/^\/(api\/(review|trial|showreels|asks|posts|auto|out)|showreels\/captions\.json|studio\/studio\.json)$/.test(p) && r.ok()) raw[p] = await r.json().catch(() => null); });
-  await page.goto(B + '/studio/'); await page.waitForSelector('.lane', { timeout: 40000 }); await page.waitForTimeout(7000);
+  await page.goto(B + '/studio/'); await page.waitForSelector('.lane', { timeout: 40000, state: 'attached' }); await page.waitForTimeout(7000);
   const add = (d, n) => new Date(Date.parse(d + 'T00:00:00Z') + n * 864e5).toISOString().slice(0, 10), T = new Date(Date.now() + 19800e3).toISOString().slice(0, 10), end = add(T, 3), caps = raw['/showreels/captions.json'] || {}, rv = (raw['/api/review'] || {}).reviews || {}, tr = raw['/api/trial'] || {}, trialFilms = new Set([...(tr.only || []), ...(tr.queue || []).concat(tr.reposts || []).map((q) => q.reel)]);
   const okd = (k) => rv[k] && rv[k].state === 'approved' && rv[k].valid, back = (k) => rv[k] && rv[k].state === 'rework', up = new Set((tr.rows || []).filter((r) => r.state === 'posted').map((r) => r.day)), truth = [];
   say('Data read:', Object.keys(raw).join(', '));
