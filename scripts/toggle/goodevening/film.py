@@ -216,14 +216,14 @@ cloud(1.5,-4.8,8,13.4); cloud(1.2,5.6,9,10.6)
 SUN=bpy.data.lights.new('sun','SUN'); SUN.angle=math.radians(3); sun=link(bpy.data.objects.new('sun',SUN)); sun.rotation_mode='QUATERNION'; sun.rotation_quaternion=V((.72,.60,-.40)).to_track_quat('-Z','Y'); SUN.color=(1.,.50,.24)
 MN=bpy.data.lights.new('mn','SUN'); MN.angle=math.radians(6); MN.color=(.45,.62,1.); mn=link(bpy.data.objects.new('mn',MN)); mn.rotation_mode='QUATERNION'; mn.rotation_quaternion=V((-.4,.7,-.6)).to_track_quat('-Z','Y')
 cam=camera(85)
-CK=[(0.,(.45,0,1.75),7.4,10.,-13.),(.55,(.38,0,1.82),7.5,10.,-13.),(1.3,(-.70,0,2.35),7.9,9.,-12.),(2.55,(.75,0,2.95),8.1,7.,-5.),(3.5,(.35,0,4.0),8.3,6.,-2.),(5.0,(-.72,0,4.6),8.4,5.,1.),(6.6,(.72,0,5.9),8.7,4.,3.),(8.9,(-.70,0,7.6),8.9,3.,5.),(9.8,(-.05,0,8.5),9.8,3.,6.),(10.7,(.60,0,8.3),12.0,4.,6.),(12.0,(1.0,0,6.7),17.4,5.,5.),(12.7,(1.15,0,6.4),17.4,6.,3.),(14.2,(2.1,0,3.7),12.2,8.,-4.),(15.1,(1.78,0,2.3),9.2,9.,-9.),(15.7,(.85,0,1.84),7.75,9.8,-12.),(16.,(.45,0,1.75),7.4,10.,-13.),(17.5,(.45,0,1.75),7.4,10.,-13.)]
+CK=[(0.,(.62,0,1.88),8.2,10.,-13.),(.55,(.42,0,1.90),7.95,10.,-13.),(1.3,(-.70,0,2.35),7.9,9.,-12.),(2.55,(.75,0,2.95),8.1,7.,-5.),(3.5,(.35,0,4.0),8.3,6.,-2.),(5.0,(-.72,0,4.6),8.4,5.,1.),(6.6,(.72,0,5.9),8.7,4.,3.),(8.9,(-.70,0,7.6),8.9,3.,5.),(9.8,(-.05,0,8.5),9.8,3.,6.),(10.7,(.60,0,8.3),12.0,4.,6.),(12.0,(1.0,0,6.7),17.4,5.,5.),(12.7,(1.15,0,6.4),17.4,6.,3.),(14.2,(2.1,0,3.7),12.2,8.,-4.),(15.1,(1.78,0,2.3),9.2,9.,-9.),(15.7,(1.0,0,1.96),8.5,9.8,-12.),(16.,(.62,0,1.88),8.2,10.,-13.),(17.5,(.62,0,1.88),8.2,10.,-13.)]
 CS=spline([k[0] for k in CK],[(*k[1],k[2],k[3],k[4]) for k in CK])
 def off(r): return TD0+.15+(TD1-TD0-.3)*(1-(r+.5)/NR_)               # the lights go out as the lift comes by
 def onat(c,r,t): p=PASS[(c,r)]-.10; return ramp(t,p,p+.13)*(1-ramp(t,off(r),off(r)+.18))
 # keep the whole cat (and the whole switch until it has finished sliding) inside the picture: the target slides sideways, smoothly
 def _need(f):
     t=f/30; c=CS(t); pi_,ya=math.radians(c[4]),math.radians(c[5]); D=c[3]*85/36; tg=V(c[:3]); bk=V((math.sin(ya)*math.cos(pi_),-math.cos(ya)*math.cos(pi_),math.sin(pi_))); o=tg+bk*D; rt=V((math.cos(ya),math.sin(ya),0)); hw=HWX*c[3]
-    p=cat(t)[0]; h=HT_[min(480,f)]; e=V((math.cos(h),math.sin(h),0)); P=[p+e*.62+V((0,0,.4)),p-e*.86+V((0,0,.5))] if .7<t<12. else []
+    p=cat(t)[0]; h=HT_[min(480,f)]; e=V((math.cos(h),math.sin(h),0)); P=[p+e*.62+V((0,0,.4)),p-e*.86+V((0,0,.5))] if .7<t<12. or t>15.3 else []
     if t<1.02: P=[V((SXx-1.45,SY,.1)),V((SXx+1.45,SY,.1))]
     lo,hi=-9.,9.
     for q in P:

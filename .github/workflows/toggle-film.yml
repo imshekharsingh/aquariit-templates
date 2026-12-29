@@ -12,6 +12,7 @@ on:
       parts: { description: 'Blender pieces only: how many machines share the frames (8 leaves room for uploads); 0 = not a Blender piece', default: '0' }
       frames: { description: 'Blender pieces only: number of drawn frames (f0000.png and on), to see that none is missing', default: '0' }
       frames_from: { description: 'Blender pieces only: run id (at most a day old) whose finished frames are used again; only the film is made', default: '' }
+      redraw: { description: 'With frames_from: draw only these frames again, counted from 0, e.g. 0-76,427-479; the others come from that run', default: '' }
 
 permissions:
   contents: read
@@ -23,7 +24,7 @@ concurrency:
 
 jobs:
   plan:
-    if: inputs.parts != '0' && inputs.frames_from == ''
+    if: inputs.parts != '0' && (inputs.frames_from == '' || inputs.redraw != '')
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     outputs:
@@ -32,9 +33,12 @@ jobs:
       PIECE: ${{ inputs.piece }}
       PARTS: ${{ inputs.parts }}
       FRAMES: ${{ inputs.frames }}
+      REDRAW: ${{ inputs.redraw }}
+      FROM: ${{ inputs.frames_from }}
     steps:
       - id: p
         run: |
+          [[ -z "$REDRAW" || ( "$REDRAW" =~ ^[0-9]{1,4}-[0-9]{1,4}(,[0-9]{1,4}-[0-9]{1,4}){0,9}$ && "$FROM" =~ ^[0-9]+$ ) ]] || { echo "::error::bad redraw"; exit 1; }
           [[ "$PIECE" =~ ^[a-z0-9-]{1,40}$ && "$PARTS" =~ ^([1-9]|1[0-6])$ && "$FRAMES" =~ ^[1-9][0-9]{0,3}$ ]] || { echo "::error::bad input"; exit 1; }
           echo "list=[$(seq -s, 0 $((PARTS - 1)))]" >> "$GITHUB_OUTPUT"
 
@@ -51,6 +55,8 @@ jobs:
       PIECE: ${{ inputs.piece }}
       PARTS: ${{ inputs.parts }}
       PART: ${{ matrix.part }}
+      FRAMES: ${{ inputs.frames }}
+      REDRAW: ${{ inputs.redraw }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -64,7 +70,17 @@ jobs:
         run: |
           set -o pipefail
           export BL_OUT="$RUNNER_TEMP/bl"; mkdir -p "$BL_OUT"
+          # redraw: an empty file stands for every frame that stays (render() skips files that are there); they are taken away again below
+          if [ -n "$REDRAW" ]; then python3 - <<'PY'
+          import os
+          keep=set(range(int(os.environ['FRAMES'])))
+          for r in os.environ['REDRAW'].split(','): a,b=map(int,r.split('-')); keep-=set(range(a,b+1))
+          d=os.environ['BL_OUT']+'/frames'; os.makedirs(d,exist_ok=True)
+          for f in keep: open(f'{d}/f{f:04d}.png','w').close()
+          PY
+          fi
           bash "scripts/toggle/$PIECE/frames.sh" "$PART" "$PARTS" 2>&1 | grep -E '^FR|Error|line '
+          find "$BL_OUT/frames" -name 'f*.png' -size 0 -delete
       - name: Lock them
         env:
           LOCK: ${{ secrets.STAGE_KEY }}
@@ -112,6 +128,12 @@ jobs:
           path: locked
           run-id: ${{ inputs.frames_from || github.run_id }}
           github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        if: inputs.redraw != ''
+        with:
+          pattern: locked-frames-*
+          merge-multiple: true
+          path: again
       - name: Unlock the frames
         if: inputs.parts != '0'
         env:
@@ -119,7 +141,8 @@ jobs:
           FRAMES: ${{ inputs.frames }}
         run: |
           mkdir -p "$RUNNER_TEMP/bl"
-          for f in locked/*.bin; do openssl enc -d -aes-256-cbc -pbkdf2 -pass env:LOCK -in "$f" | tar -C "$RUNNER_TEMP/bl" -xf -; rm "$f"; done
+          shopt -s nullglob; for f in locked/*.bin again/*.bin; do   # drawn again wins
+            openssl enc -d -aes-256-cbc -pbkdf2 -pass env:LOCK -in "$f" | tar -C "$RUNNER_TEMP/bl" -xf -; rm "$f"; done
           n=$(find "$RUNNER_TEMP/bl" -name 'f[0-9]*.png' | wc -l); [ "$n" = "$FRAMES" ] || { echo "::error::$n of $FRAMES frames"; exit 1; }
           echo "BL_OUT=$RUNNER_TEMP/bl" >> "$GITHUB_ENV"
       - name: Film, mix and compare with the checked film
