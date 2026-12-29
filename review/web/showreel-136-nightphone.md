@@ -36,7 +36,7 @@ SCRIPT: You book a cabin in bed; why does it still glare? Dark mode is on, but f
 10. Facts: PASS: MDN color-scheme; both states seen in Chromium 159, 27 Dec
 11. Post data: PASS: captions.json showreel-136-nightphone, channel web, postOn 2026-12-30 14:00, hidden true until the finish render; series label only, no number
 12. Review file: PASS: this file
-13. After the render: pending: not rendered yet
+13. After the render: PASS: rendered with the new opening and words (run 52487129316), sound gate -14.0 LUFS, every word heard; frames compared with a clean capture; promoted to v/showreel-136-nightphone.mp4 (run 52490026704)
 14. Cuts: PASS: AUTO FLOW: cuts 0
 15. Dead runs: PASS: AUTO FLOW: dead runs none
 16. Continuity: PASS: the same cabin page from 0 to the end
