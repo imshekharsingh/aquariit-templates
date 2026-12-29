@@ -33,9 +33,9 @@ class Bird:
             e=empty('ft',s.r); e.location=(g*.13,0,-.44); tube('lg',[(0,0,.02),(0,0,-.05)],.018,legM,8).parent=e
             for q in(-.045,0,.045): tube('to',[(q,-.055,-.075),(q,-.045,-.045),(q,0,-.035),(q,.03,-.06)],.014,legM,8).parent=e
             s.f.append(e)
-    def set(s,pos,sq=0.,lean=0.,yaw=0.,look=(0,0),lid=(.1,0.),flap=0.,ph=0.,fold=1.,tilt=0.,vis=True,puff=0.):
+    def set(s,pos,sq=0.,lean=0.,yaw=0.,look=(0,0),lid=(.1,0.),flap=0.,ph=0.,fold=1.,tilt=0.,vis=True,puff=0.,nar=1.):
         """sq: + is flat; lid: how closed, and how angry the slant; flap 0..1"""
-        z=s.size; s.r.location=pos; s.r.rotation_euler=(tilt,lean,yaw); s.r.scale=(z,)*3
+        z=s.size; s.r.location=pos; s.r.rotation_euler=(tilt,lean,yaw); s.r.scale=(z*nar,z*(1+.10*(1-nar)),z*(1+.38*(1-nar)))
         s.b.scale=(1+.55*sq+puff,1+.45*sq+puff,1-.75*sq+puff*.7); s.b.location=(0,0,-.30*sq)
         s.h.rotation_euler=(look[1],0,look[0])
         for l,g in s.li: l.rotation_euler=(-1.75+1.75*lid[0]+.0,g*lid[1]*1.0,0)
@@ -92,11 +92,18 @@ def path(K,t):
     for (a,p),(b,q) in zip(K,K[1:]):
         if a<=t<=b: pass
     c=spline([k[0] for k in K],[tuple(k[1]) for k in K]); return V(c(min(K[-1][0],max(K[0][0],t))))
+def xon(k,t):       # where a bird sits on the line, or None when it is in the air
+    h=[e for e in HIST[k] if e[0]<=t] or [(-9.,4)]; te,s=h[-1]
+    if s==4 and 0<=t-te<.12 and te>-8: return SX(3)+1.6*(t-te)
+    if s==4 or t>=TG-.20: return None
+    pr=h[-2][1] if len(h)>1 else s; u=(t-te)/.26; e=1. if u>=1 or te<-8 else 1-(1-max(0,u))**3; a=SX(0 if s==0 and te>-8 else pr); return a+(SX(s)-a)*e
+def squeeze(k,t,x): # room between the neighbours: narrower and taller, never through each other
+    o=[v for q in HIST if q!=k for v in [xon(q,t)] if v is not None]; gl=min([x-v for v in o if v<x]+[.92]); gr=min([v-x for v in o if v>x]+[.92]); return max(.58,(gl+gr)/1.84),(gr-gl)/4
 def bird(k,t):
     B=BI[k]; h=[e for e in HIST[k] if e[0]<=t] or [(-9.,4)]; te,s=h[-1]; nx=[e for e in HIST[k] if e[0]>t]; nx=nx[0] if nx else None; j='RABCF'.index(k)
     blink=1. if (t*.41+j*.37)%1<.035 else 0.; idle=.02*math.sin(TAU*.55*t+j*2)
     if k=='F' and t>=TG: return king(t)
-    if t>=TG-.20+.03*s and s<4 and k!='F': return launched(k,t,s)
+    if t>=TG-.20+.03*s-.07*(s==0) and s<4 and k!='F': return launched(k,t,s)
     if s==4 and te>-9 or (nx and nx[1]==0): return away(k,t,te if s==4 else -9,nx)
     pr=h[-2][1] if len(h)>1 else s; u=(t-te)/.26; e=1. if u>=1 or te<-8 else 1-(1-max(0,u))**3; land=s==0 and te>-8
     x=SX(pr if not land else 0)+(SX(s)-SX(pr if not land else 0))*e; w=t-te; q=0.
@@ -107,7 +114,8 @@ def bird(k,t):
     a=smooth(t,1.25+.05*j,1.6+.05*j)*(1-smooth(t,3.0,3.5)); lk[0]=lk[0]*(1-a)+.95*a                          # all watch the one that fell
     a=smooth(t,9.05+.05*s,9.35+.05*s); lk=[lk[0]*(1-a)-.75*a,lk[1]*(1-a)-.42*a]                                # here it comes again
     wide=smooth(t,9.1,9.4); fr=.5*math.exp(-2.5*w)*math.sin(24*t) if te>-8 and w<1. else 0
-    B.set(P_(x,0,wzz(x,t)+.47),sq=q+idle,lean=lean,yaw=.18+.05*math.sin(j*2.),look=lk,lid=(max(blink,.16*(1-wide)+(.45*math.exp(-3*w) if te>-8 else 0)),0.),flap=max(0,min(.55,.55*math.exp(-4*w)))*(1 if te>-8 else 0),ph=TAU*6*t)
+    nar,dx=squeeze(k,t,x)
+    B.set(P_(x+dx,0,wzz(x,t)+.47),nar=nar,sq=q+idle,lean=lean,yaw=.18+.05*math.sin(j*2.),look=lk,lid=(max(blink,.16*(1-wide)+(.45*math.exp(-3*w) if te>-8 else 0)),0.),flap=.55*math.exp(-16*max(0,w)) if land else 0.,ph=TAU*6*t)
 def away(k,t,to,nx):
     B=BI[k]; e4=P_(SX(3),0,.47); tl=nx[0] if nx else 99.; fl=1.; yaw=.9; lid=(.0,0.); look=(0,0); tilt=0.; lean=0.; puff=0.; vis=True
     if k=='F' and to>0 and t<3.8:       # the first one: falls, comes back up, and is offended
@@ -122,9 +130,10 @@ def away(k,t,to,nx):
         g=P_(SX(0),0,wzz(SX(0),tl)+.47); p=path([(tl-.75,g+P_(LX,-.55,2.3)),(tl-.40,g+P_(LX+.10,-.32,1.25)),(tl-.12,g+P_(-.02,-.08,.32)),(tl,g)],t); yaw=.9*(1-smooth(t,tl-.3,tl)); tilt=-.35*(1-smooth(t,tl-.25,tl)); look=(.2,.2)
         if k=='F': lid=(.55,-.5)
     else: p=P_(0,0,-30); vis=False
+    if to>0 and t<to+1.0: fl=smooth(t,to+.05,to+.24)
     B.set(p,look=look,yaw=yaw,lid=lid,flap=fl,ph=TAU*6*t,tilt=tilt,lean=lean,vis=vis,puff=puff)
 def launched(k,t,s):
-    B=BI[k]; T0=TG-.20+.03*s; w=t-T0; p0=P_(SX(s),0,.47); a=(1.15+.10*s); B.set(p0+P_((1.75+.95*s)*w,(-.5+.35*s)*w,(5.4-.45*s)*w-5.6*w*w),yaw=.5,look=(0,0),lid=(0,0),flap=1.,ph=TAU*6*t+s,lean=(4.6 if s%2 else 3.4)*w,vis=w<1.3)
+    B=BI[k]; T0=TG-.20+.03*s-.07*(s==0); w=t-T0; p0=P_(SX(s),0,.47); a=(1.15+.10*s); B.set(p0+P_((1.75+.95*s)*w,(-.5+.35*s)*w,(5.4-.45*s)*w-5.6*w*w),yaw=.5,look=(0,0),lid=(0,0),flap=smooth(w,.12+.05*(s>0),.42),ph=TAU*6*t+s,lean=(4.6 if s%2 else 3.4)*w,vis=w<1.3)
 FX=lambda t: SX(0)+.58*smooth(t,TG+.62,TG+.86)+.58*smooth(t,TG+.98,TG+1.22)
 def king(t):            # the whole wire to itself, until somebody very small arrives
     B=BI['F']; u=t-TG; x=FX(t); h=sum(.20*math.sin(math.pi*ramp(t,TG+q,TG+q+.24)) for q in(.62,.98)); cont=smooth(t,TG+1.1,TG+1.45)*(1-smooth(t,TK-.05,TK+.12)); an=1-smooth(t,TG+.35,TG+.6)
