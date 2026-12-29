@@ -251,6 +251,14 @@
    "house": "web-nov-classic"
   },
   {
+   "scene": "144-splitstars.html",
+   "set": "#121110 ground, a hotel by the sea in daylight on a dark blue phone screen; gold only on the stars",
+   "hero": "#ffb547",
+   "ground": "#121110",
+   "date": "2026-12-31",
+   "house": "web-nov-classic"
+  },
+  {
    "scene": "136-badgespill.html",
    "set": "web-nov-classic (the November look: #121110 ground, amber #ffb547, fault red #ff5a4a)",
    "hero": "#ffb547",

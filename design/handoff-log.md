@@ -8,6 +8,10 @@ Format (at most 6 lines):
 
 
 
+## 29 Dec 2026 ~21:00 IST · 144-splitstars, the second of six web trials, for approval
+- Thu 31 Dec 12:00: a five star hotel looks like four, because the last star drops to a second line. Rendered, stored, passed by the coordinator on twelve frames. 106-photoburst (approved) stands in until it is approved.
+- Lesson: a pale app screen fails the near-white check at phone size; use a dark app screen, or a photo at about 0.9 brightness.
+
 ## 29 Dec 2026 ~19:45 IST · claude/trial-mappin · 143-pondpin, the first of six web trials from an outside list of ideas
 - Client 29 Dec: the daily web trials test the ideas of an outside analysis he pasted, from Wed 30 Dec; main reels keep our direction. 143-pondpin (a cafe's map pin stands in the duck pond, then in the sea) is for Wed 30 Dec 13:00; 105-menugap stays that day's stand-in.
 - scripts/blender/pondtown.py makes the town, the pin and the duck. A pin's place is the real CSS arithmetic: 100 x 134 px, left and top on the roof.
