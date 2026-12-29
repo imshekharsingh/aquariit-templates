@@ -46,10 +46,11 @@
     },
     "aquarii": {
       "on": false,
+      "soon": true,
       "slot": 6,
       "account": "aquariitechnologies",
       "secret": "INSTAGRAM_TOKEN_6",
-      "why": "sixth channel (client 29 Dec 2026 00:32 IST: automate it too). Off until its key check and a dry run pass. His approval in the app is the only release."
+      "why": "sixth channel (client 29 Dec 2026 00:32 IST: automate it too). Off until its key check and a dry run pass; soon = until then the app says an approved film waits, and nobody is asked to post it by hand. His approval in the app is the only release."
     }
   },
   "window_min": 45,

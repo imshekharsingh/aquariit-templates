@@ -13254,6 +13254,46 @@
   },
   "askNote": "New reel. Please play it with sound. The studio checked the picture and the cover, but nobody has listened to the sound."
  },
+ "showreel-136-badgespill": {
+  "channel": "web",
+  "postOn": "2027-01-01",
+  "postAt": "12:00",
+  "hidden": true,
+  "caption": "Number spills out of your notification badge? 🔔 9 fits, 42 just fits, and at 128 the digits hang over both sides of the red circle.\n\nThe badge has a fixed width, so the number has nowhere to go. Three small changes:\n\n.badge {\n  box-sizing: border-box;\n  height: 20px;\n  min-width: 20px;\n  padding: 0 5px;\n  border-radius: 99px;\n}\n\nmin-width lets it grow. The padding gives the digits room. And a big radius keeps the ends round, because 50% turns a wide badge into an egg.\n\n9 is still a perfect circle, 128 is a neat pill.\n\nWorks on carts, inboxes and filter counters too.\n\nSource: MDN, min-width and border-radius.\n\nFollow for a one-line fix every day.\nWhat should we fix next? Tell us what bugs you on your phone 👇",
+  "aiLabel": false,
+  "about": "Previous-style web trial for Fri 1 Jan: 128 spills out of a red number badge because its width is fixed; min-width, padding and a big radius turn it into a neat pill.",
+  "concept": "Web trial Fri 1 Jan, the November look with one big part (kit K19): a very large red badge on a dark metal bell spills its number until three small changes are in.",
+  "hashtags": [
+   "#cssbadge",
+   "#notificationbadge",
+   "#css",
+   "#uidesign",
+   "#webdev"
+  ],
+  "keywords": [
+   "css notification badge",
+   "css badge number overflow",
+   "badge circle to pill css",
+   "css border radius pill",
+   "min-width css",
+   "css counter badge"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a very large red number badge on a dark metal bell; 128 spills out, then the badge grows into a pill",
+   "hookType": "question",
+   "lengthS": 24,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.5
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-136-badgespill.jpg"
+  }
+ },
  "showreel-128-crookedx": {
   "channel": "web",
   "postOn": "2026-12-31",
@@ -14858,13 +14898,13 @@
  },
  "showreel-138-tvcinema": {
   "channel": "web",
-  "postOn": "2027-01-06",
+  "postOn": "2027-01-03",
   "postAt": "14:00",
   "hidden": true,
   "caption": "Three small motions that make a menu feel like cinema 🎬\n\n1. The film you pick grows\n.film { transition: scale .25s, opacity .4s; }\n.film:focus { scale: 1.25; }\n\n2. The others go dark, like the lights before a film\n.row:focus-within .film:not(:focus) { opacity: .3; }\n\n3. The screen takes its colours. Lay the pictures over each other and fade in the picked one\n.back { opacity: 0; transition: opacity .8s; }\n.back.on { opacity: 1; }\n\nMake each film a real link or button, so arrow keys and the Tab key can reach it. Works for shops, galleries and playlists too: swap :focus for :hover with a mouse.\n\nSource: Android Developers, Focus system for TV.\n\nSend these to whoever builds your TV app.\n\nFollow for a one-line fix every day.\nWhich TV app has the best menu? 👇",
   "aiLabel": false,
-  "about": "Three small motions that make a TV menu feel like cinema: grow, go dark, take the colour. On a television in a dark room. Main web reel for Wed 6 Jan.",
-  "concept": "Main web reel Wed 6 Jan, one real 3D object. A television in a dark living room: the picked film grows, the others go dark, then the screen takes the film's colours and its light falls on the cabinet and the wall.",
+  "about": "Three small motions that make a TV menu feel like cinema: grow, go dark, take the colour. On a television in a dark room. Main web reel for Sun 3 Jan.",
+  "concept": "Main web reel Sun 3 Jan, one real 3D object. A television in a dark living room: the picked film grows, the others go dark, then the screen takes the film's colours and its light falls on the cabinet and the wall.",
   "hashtags": [
    "#uidesign",
    "#microinteractions",
@@ -14900,13 +14940,13 @@
  },
  "showreel-137-goodpause": {
   "channel": "web",
-  "postOn": "2027-01-08",
+  "postOn": "2027-01-04",
   "postAt": "14:00",
   "hidden": true,
   "caption": "Press pause and watch: three small motions make a music player feel alive 🎧\n\n1. The cover steps back\n.cover { transition: scale .35s; }\n.paused .cover { scale: .76; }\n\n2. The button folds into its opposite. Draw pause and play with the same number of points, and CSS folds one into the other\n.icon { transition: clip-path .3s; }\n\n3. The bars sink down, they never freeze\n.bars { transform-origin: bottom; transition: scale .4s; }\n.paused .bars { scale: 1 .1; }\n\nKeep the button a real <button>, and change its label from Pause to Play too.\n\nSource: MDN, basic-shape.\n\nSend these to whoever builds your podcast app.\n\nFollow for a one-line fix every day.\nWhich app has the best pause button? 👇",
   "aiLabel": false,
-  "about": "Three small motions that make a music player feel alive: step back, fold, sink. On a table player at night. Main web reel for Fri 8 Jan.",
-  "concept": "Main web reel Fri 8 Jan, one real 3D object. A table music player at night, headphones in front of it. Pause: the cover steps back, the button folds from pause to play, the bars sink; the light on the table goes down with the music.",
+  "about": "Three small motions that make a music player feel alive: step back, fold, sink. On a table player at night. Main web reel for Mon 4 Jan.",
+  "concept": "Main web reel Mon 4 Jan, one real 3D object. A table music player at night, headphones in front of it. Pause: the cover steps back, the button folds from pause to play, the bars sink; the light on the table goes down with the music.",
   "hashtags": [
    "#uidesign",
    "#microinteractions",
@@ -14940,44 +14980,131 @@
   },
   "askNote": "New: a music player on a dark table, lit only by its own screen. Please play it with sound: nobody has listened to it yet."
  },
- "showreel-136-badgespill": {
+ "showreel-136-nightphone": {
   "channel": "web",
-  "postOn": "2027-01-01",
-  "postAt": "12:00",
+  "postOn": "2026-12-30",
+  "postAt": "14:00",
   "hidden": true,
-  "caption": "Number spills out of your notification badge? 🔔 9 fits, 42 just fits, and at 128 the digits hang over both sides of the red circle.\n\nThe badge has a fixed width, so the number has nowhere to go. Three small changes:\n\n.badge {\n  box-sizing: border-box;\n  height: 20px;\n  min-width: 20px;\n  padding: 0 5px;\n  border-radius: 99px;\n}\n\nmin-width lets it grow. The padding gives the digits room. And a big radius keeps the ends round, because 50% turns a wide badge into an egg.\n\n9 is still a perfect circle, 128 is a neat pill.\n\nWorks on carts, inboxes and filter counters too.\n\nSource: MDN, min-width and border-radius.\n\nFollow for a one-line fix every day.\nWhat should we fix next? Tell us what bugs you on your phone 👇",
+  "caption": "Dark mode done, but your form fields are still white? 🌙 You painted the background. You didn't paint the date, the list, the tick box or the scroll bar.\n\nThe browser draws those, and it thinks your page is light until you say otherwise:\n\n:root {\n  color-scheme: dark;\n}\n\nNow it draws them dark too, with no extra styling. Anything you gave your own colours stays as you made it.\n\nPage has a light and a dark version? Use color-scheme: light dark, and it follows the visitor's setting.\n\nWorks in every major browser.\n\nSource: MDN, color-scheme.\n\nSend this to whoever built your dark mode.\n\nFollow for a one-line fix every day.\nWhat should we fix next? Tell us what bugs you on your phone 👇",
   "aiLabel": false,
-  "about": "Previous-style web trial for Fri 1 Jan: 128 spills out of a red number badge because its width is fixed; min-width, padding and a big radius turn it into a neat pill.",
-  "concept": "Web trial Fri 1 Jan, the November look with one big part (kit K19): a very large red badge on a dark metal bell spills its number until three small changes are in.",
+  "about": "Dark page with white fields: the browser draws the date, list, tick box and scroll bar and thinks the page is light; color-scheme: dark. Main web reel for Wed 30 Dec, the same words as 125-darkhalf with a real object.",
+  "concept": "Main web reel Wed 30 Dec with one real 3D object (scripts/blender/nightphone.py): a phone on a bed in a dark room. Four parts of its dark page are white and light up the folds of the duvet; with color-scheme: dark they go dark one by one, and so does the room.",
   "hashtags": [
-   "#cssbadge",
-   "#notificationbadge",
    "#css",
+   "#darkmode",
+   "#webdev",
    "#uidesign",
-   "#webdev"
+   "#csstips"
   ],
   "keywords": [
-   "css notification badge",
-   "css badge number overflow",
-   "badge circle to pill css",
-   "css border radius pill",
-   "min-width css",
-   "css counter badge"
+   "css color-scheme",
+   "dark mode form fields",
+   "dark mode white input",
+   "date picker dark mode",
+   "dark scrollbar css",
+   "web design",
+   "css"
   ],
   "palette": "black",
   "style": {
    "firstSecondTension": "yes",
-   "hero": "a very large red number badge on a dark metal bell; 128 spills out, then the badge grows into a pill",
+   "hero": "a phone on a bed at night; the white parts of its page light up the room, then it goes dark",
    "hookType": "question",
-   "lengthS": 24,
+   "lengthS": 25,
    "look": "dark",
    "payoff": "tip",
    "shotChanges": 0,
    "source": "plan",
-   "wordsPerS": 2.5
+   "wordsPerS": 2.4
   },
   "cover": {
-   "image": "scripts/cover/art/showreel-136-badgespill.jpg"
-  }
+   "image": "scripts/cover/art/showreel-136-nightphone.jpg"
+  },
+  "askNote": "New look for the dark page reel you approved for Wednesday: a real phone that lights up a dark room. Same words. Approve this one and the flat one stays back by itself; if you don't, the flat one goes up as planned. Please play it with sound: nobody has listened to it yet."
+ },
+ "showreel-aquarii-1-busiest-day": {
+  "channel": "aquarii",
+  "title": "Website down on sale day?",
+  "postOn": "2026-12-29",
+  "postAt": "18:30",
+  "aiLabel": false,
+  "igAiLabel": true,
+  "caption": "Website down on your biggest sale day?\n\nMost of the year one machine answers everyone. Then a sale starts, everyone comes at once, and it stops answering.\n\nThree places to fix it:\n1. The front: copies of your pages answer the people who only look. This part is often free.\n2. The checkout: a waiting line keeps orders safe when too many people pay at once. This one usually costs more.\n3. The back: a second machine takes over if the first one stops. Low cost for a small shop.\n\nNot sure which one yours is missing? Send us your website and we'll tell you what to fix first.\n\nFollow for websites, explained for the people who own them.",
+  "concept": "Aquarii Technologies No 1: A shop's website goes down on its biggest sale of the year. The roof comes off and a pen drawing shows the three places to fix it: copies of the pages at the front, a waiting line at the checkout, a second machine at the back.",
+  "about": "A shop's website goes down on its biggest sale of the year. The roof comes off and a pen drawing shows the three places to fix it: copies of the pages at the front, a waiting line at the checkout, a second machine at the back.",
+  "hashtags": [
+   "#websitedown",
+   "#onlinestore",
+   "#ecommerce",
+   "#smallbusiness",
+   "#webhosting"
+  ],
+  "keywords": [
+   "website down",
+   "website crash",
+   "high traffic website",
+   "online store sale",
+   "website for small business",
+   "web hosting"
+  ],
+  "style": {
+   "lengthS": 39.4,
+   "hero": "a small shop called yourwebsite.com with its roof taken off",
+   "look": "pen drawing on cream paper, navy ink, orange only for orders, light blue for people who only look"
+  },
+  "sources": [],
+  "cover": {
+   "image": "scripts/cover/art/showreel-aquarii-1-busiest-day.jpg"
+  },
+  "looked": {
+   "ok": true,
+   "line": "Looked at in frames: the crowd and the DOWN sign show the problem at once, each fix shows its cost, and the words read at phone size. Nobody has listened to it yet, so please play it with sound.",
+   "by": "coordinator 29 Dec 10:02 IST",
+   "at": "2026-12-29T04:32:05Z"
+  },
+  "askNote": "The first film of this channel. Play it with sound; the studio can only measure sound, not hear it.",
+  "hidden": false
+ },
+ "showreel-132-mapglide": {
+  "channel": "web",
+  "postOn": "2027-01-07",
+  "postAt": "14:00",
+  "hidden": true,
+  "caption": "Three small motions that make a map feel smooth 🚗\n\n1. The dot glides. The position arrives in steps, so let CSS fill the time between two of them. One new position a second? Then one second, and linear:\n.dot { transition: translate 1s linear; }\n\n2. The map moves closer before a turn\n.map { transition: scale 1s; }\n.map.turn { scale: 1.6; }\n\n3. In a tunnel the day map fades out over the night map. It never flashes\n.day { transition: opacity .6s; }\n.dark .day { opacity: 0; }\n\nThe dot is always one step behind the real car. For a delivery on its way that's fine; for driving, map kits guess ahead instead.\n\nWorks for deliveries, buses and scooters too.\n\nSource: Android Developers, Request location updates.\n\nSend these to whoever builds your app.\n\nFollow for a one-line fix every day.\nWhich app has the smoothest map? 👇",
+  "aiLabel": false,
+  "about": "Three small motions that make a map feel smooth: glide, move closer, fade. On a car screen. Main web reel for Thu 7 Jan.",
+  "concept": "Main web reel Thu 7 Jan, one real 3D object. A map on a car screen at dusk: the position arrives in steps, one car jumps and the other glides; the map moves closer before the turn; in a tunnel its colours fade to dark.",
+  "hashtags": [
+   "#uidesign",
+   "#microinteractions",
+   "#webdev",
+   "#cssanimation",
+   "#frontend"
+  ],
+  "keywords": [
+   "smooth map marker animation",
+   "css translate transition",
+   "live tracking map ui",
+   "dark mode transition css",
+   "ui micro interactions",
+   "web design",
+   "css"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a map on a real car screen, first jumping, then gliding",
+   "hookType": "question",
+   "lengthS": 22,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.4
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-132-mapglide.jpg"
+  },
+  "askNote": "New: a car screen at dusk instead of a flat card. Please play it with sound: nobody has listened to it yet."
  }
 }

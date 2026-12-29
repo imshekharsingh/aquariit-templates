@@ -1,7 +1,7 @@
 {
  "name": "showreel-138-tvcinema",
  "seek": "scripts/explainer/138-tvcinema.html",
- "style": "Main web reel Wed 6 Jan, one real 3D object. A television in a dark living room: the picked film grows, the others go dark, then the screen takes the film's colours and its light falls on the cabinet and the wall.",
+ "style": "Main web reel Sun 3 Jan, one real 3D object. A television in a dark living room: the picked film grows, the others go dark, then the screen takes the film's colours and its light falls on the cabinet and the wall.",
  "dur": 20.9,
  "fps": 60,
  "grain": 4,
@@ -46,7 +46,7 @@
   }
  ],
  "series": {
-  "n": 95,
+  "n": 92,
   "label": "THREE SMALL MOTIONS",
   "hot": "#ffb547"
  },

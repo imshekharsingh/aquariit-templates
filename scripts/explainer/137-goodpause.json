@@ -1,7 +1,7 @@
 {
  "name": "showreel-137-goodpause",
  "seek": "scripts/explainer/137-goodpause.html",
- "style": "Main web reel Fri 8 Jan, one real 3D object. A table music player at night, headphones in front of it. Pause: the cover steps back, the button folds from pause to play, the bars sink; the light on the table goes down with the music.",
+ "style": "Main web reel Mon 4 Jan, one real 3D object. A table music player at night, headphones in front of it. Pause: the cover steps back, the button folds from pause to play, the bars sink; the light on the table goes down with the music.",
  "dur": 22.5,
  "fps": 60,
  "grain": 4,
@@ -43,7 +43,7 @@
   }
  ],
  "series": {
-  "n": 97,
+  "n": 93,
   "label": "THREE SMALL MOTIONS",
   "hot": "#ffb547"
  },
