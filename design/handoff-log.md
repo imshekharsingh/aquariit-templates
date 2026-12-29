@@ -5870,3 +5870,4 @@ showreel-c3-why-escalator-brushes (Blender finish run 51511564870, 26.0 s, 38,63
 - 29 Dec 01:47 IST (app thread): re.toggle From sketch to light (showreel-toggle-37-sketch-lamp), 2027-01-02 19:00, for approval.
 - 29 Dec 03:08 IST (app thread): re.toggle From sketch to steam (showreel-toggle-38-sketch-kettle), 2027-01-04 19:00, for approval.
 - 29 Dec 04:34 IST (app thread): re.toggle From sketch to breeze (showreel-toggle-39-sketch-fan), 2027-01-06 19:00, for approval.
+- 29 Dec (access thread): the uploader list (render queue, every 10 min) asks the app about all approvals in one question, not one per reel: about 250 fewer app calls an hour. The database had read 3.6 of its free 5 million rows on 28 Dec, twice the day before. Test: scripts/qa/uploader-list-test.mjs.
