@@ -448,7 +448,7 @@ async function asksApi(request, env, p, url, ctx) {
       .map((o) => ({ label: o.label.trim().slice(0, 60), audio: FILE.test(o.audio || '') ? o.audio : null, video: FILE.test(o.video || '') ? o.video : null })) : undefined;
     if (options && (options.length < 2 || new Set(options.map((o) => o.label)).size < options.length)) return jres({ error: 'bad-request', why: 'choice needs 2 to 4 options with different labels' }, 400);
     const body = JSON.stringify({ question: q.trim(), why: nStr(b.why, 300) || '', kind, options, due: isFinite(Date.parse(b.due || '')) && /T.*(Z|[+-]\d{2}:\d{2})$/.test(b.due) ? b.due : null, from: nStr(b.from, 80) || null,
-      link: /^(https:\/\/[^\s"<>]{4,300}|\/[a-z0-9#/?=&._-]{0,200})$/i.test(b.link || '') ? b.link : null, linkText: nStr(b.linkText, 40) || null, channel: ['web', 'tech', 'c3', 'story', 'toggle'].includes(b.channel) ? b.channel : null, until: /^\d{4}-\d{2}-\d{2}$/.test(b.until || '') ? b.until : null,
+      link: /^(https:\/\/[^\s"<>]{4,300}|\/[a-z0-9#/?=&._-]{0,200})$/i.test(b.link || '') ? b.link : null, linkText: nStr(b.linkText, 40) || null, channel: ['web', 'tech', 'c3', 'story', 'toggle', 'aquarii'].includes(b.channel) ? b.channel : null, until: /^\d{4}-\d{2}-\d{2}$/.test(b.until || '') ? b.until : null,
       reel: NAME.test(b.reel || '') ? b.reel : null, preview: NAME.test(b.preview || '') ? b.preview : null });
     await db.prepare('INSERT INTO owner_asks (id, body, created) VALUES (?1, ?2, ?3) ON CONFLICT(id) DO UPDATE SET body = excluded.body, answer = NULL, answered_at = NULL').bind(m[1], body, new Date().toISOString()).run();
     return jres({ ok: true, id: m[1] });
@@ -651,7 +651,7 @@ const refOut = (r) => ({ id: r.id, created: r.created, channel: r.channel, url: 
 // ADD REFERENCE (client 24 Dec 2026: yes to "an Add reference button in the new app that alerts me and shows what I took from each one"): every new
 // reference starts app-verdict.yml cmd=ref, which comments on the pull request inbox/references; the studio session subscribed to it wakes and studies it.
 // The repo is public, so the wake carries the number, channel and kind only, never the link, the file name or the note. The app is told whether it worked (woke).
-const REF_CH = ['web', 'tech', 'c3', 'app', 'story', 'toggle'];
+const REF_CH = ['web', 'tech', 'c3', 'app', 'story', 'toggle', 'aquarii'];
 export async function refWake(env, id, ch, kind, fetchFn = fetch, waitMs = 4000, text = `REF ${id} ${ch || 'any'} ${kind}`) {
   const token = wakeToken(env); if (!token) return false;
   const go = async () => { for (let k = 0; k < 2; k++) {
@@ -1128,7 +1128,7 @@ async function sparePush(env) {   // the cron runs daily at 15:30 UTC (21:00 IST
 // The same slot rule lives in templates/index.html and scripts/check.mjs (which also checks every postAt has a cron).
 export function postSlot(name, m) {
   if (m && /^\d{2}:\d{2}$/.test(m.postAt || '')) return m.postAt;
-  const ch = m && CH_NAME[m.channel] ? m.channel : /^showreel-toggle-/.test(name) ? 'toggle' : /^showreel-(tech-|t\d)/.test(name) ? 'tech' : /^showreel-c3-/.test(name) ? 'c3' : 'web';
+  const ch = m && CH_NAME[m.channel] ? m.channel : /^showreel-toggle-/.test(name) ? 'toggle' : /^showreel-aquarii-/.test(name) ? 'aquarii' : /^showreel-(tech-|t\d)/.test(name) ? 'tech' : /^showreel-c3-/.test(name) ? 'c3' : 'web';
   return (SLOT_CONFIG.slots && SLOT_CONFIG.slots[ch]) || '13:00';   // design/slots.json (25 Nov 2026): tech 15:00, Turns Out 17:00, web 19:00
 }
 const hookLine = (c) => String(c || '').split('\n')[0].replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}️]/gu, '').trim();
@@ -1138,7 +1138,7 @@ async function reelTitle(env, name, m) {
   if (!t && m.concept) t = String(m.concept).split(' · ').pop();
   return t || name.replace(/^showreel-(tech-|c3-|toggle-|t\d+-)?(\d+-)?/, '').replace(/-/g, ' ');
 }
-const CH_SHORT = { web: 'Web', tech: 'Tech', c3: 'Turns Out', story: 'One Last Thing', toggle: 're.toggle' };
+const CH_SHORT = { web: 'Web', tech: 'Tech', c3: 'Turns Out', story: 'One Last Thing', toggle: 're.toggle', aquarii: 'Aquarii Technologies' };
 // every push is one short line: channel and reel, then the state, "Web · Anchor flip: draft #5 waiting" (client, 18 Dec 2026: "Draft 5 is waiting"
 // did not say which reel; no caption, no instructions, less clutter)
 export const reelShort = (name) => { const t = String(name || '').replace(/^showreel-(tech-|c3-|toggle-|t\d+-)?(\d+-)?/, '').replace(/-v\d+$/, '').replace(/-/g, ' ').trim(); return t ? t.charAt(0).toUpperCase() + t.slice(1) : name; };
@@ -1584,7 +1584,7 @@ function commentsOf(env) {
       return out; } });
 }
 // Direct messages, Instagram only (src/messages.js): read when the client opens them, nothing kept; the same keys as the comments
-const CH_WORD = { web: 'Web', tech: 'Tech', c3: 'Turns Out', story: 'One Last Thing', toggle: 're.toggle' };
+const CH_WORD = { web: 'Web', tech: 'Tech', c3: 'Turns Out', story: 'One Last Thing', toggle: 're.toggle', aquarii: 'Aquarii Technologies' };
 function messagesOf(env) {
   return messages(env, { channels: YT_CHANNELS, ours: Object.values(AUTO_CONFIG.channels || {}).map((c) => c.account).filter(Boolean), key: (ch) => igKey(env, ch),
     notify: async (chs, key) => { const db = await notifyDb(env), l = chs.map((c) => CH_WORD[c] || c), on = l.length > 1 ? l.slice(0, -1).join(', ') + ' and ' + l[l.length - 1] : l[0];

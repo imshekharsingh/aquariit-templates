@@ -8,6 +8,20 @@ Format (at most 6 lines):
 
 
 
+## 29 Dec 2026 ~10:23 IST · claude/project-thread-hubgp9 · 134 and 135 go to the render queue in the dark look
+- The client said yes to the darker look for web's 3D films (29 Dec 10:23 IST, as the coordinator read it). 134-glasssheet first, then 135-popcornpick; hidden until stored and compared.
+
+## 29 Dec 2026 ~07:20 IST · GitHub took an upload job and never ran it: the studio now starts it once more
+- re.toggle's 7 AM piece: run 52424322980 stayed in GitHub's queue for good. Started again by hand, up once at 7:03 on both sites.
+- src/upload-core.js dropLost: no word from a job 5 min after GitHub's yes = it is started once more (the second try). Two jobs at once are safe: "Never twice" lets one through.
+- Tests: uploads-test, queue-test, post-once-test. Runbook: design/auto-post.md. Both timers use it.
+## 29 Dec 2026 ~07:25 IST · claude/project-thread-oy02ej · 120-samewait up for approval on Fri 8 January
+- Same film as before with Nº 97 in film and cover, stored; the old one is kept as study/showreel-120-samewait-28dec-b. 121-tenjump stays hidden for good (130 tells the same story). Thu 7 January is for 113 or 97, whichever steps back.
+
+## 29 Dec 2026 ~06:45 IST · claude/project-thread-y52fwk · Morning audit: the follow line can't be cut off any more (K20)
+- scripts/showreel/seek.mjs places the follow line against the film's real end and prints a LENGTH line when a config's "dur" and its scene differ. Films whose lengths agree are unchanged.
+- Numbers in design/archive/grade-ledger.md; Tech study of other channels' titles in design/archive/kit-upgrades.md; two lines for the Mon 4 Jan review in core-proposals.md.
+
 ## 28 Dec 2026 ~23:20 IST · claude/project-thread-oy02ej · 130 approved for Tue 5 January; 120 moves to Fri 8 January
 - The client approved 130-biketen at 22:48 IST and called the look "good to start with". 120-samewait gets Nº 97 in film and cover and renders again, hidden until stored.
 
@@ -5861,3 +5875,10 @@ showreel-c3-why-escalator-brushes (Blender finish run 51511564870, 26.0 s, 38,63
 - 29 Dec 12:30 AM IST (app thread, patch by the uploads thread): public run logs of scripts/yt-publish.mjs name public videos and playlists only; the rest is just counted.
 - 29 Dec 12:50 AM IST (app thread; uploads thread wrote it): sixth channel "aquarii" (@aquariitechnologies, slot 6, INSTAGRAM_TOKEN_6, approved times) in the upload, collect and Shorts parts. Switched off in design/auto-post.json until its keys are tested. The app view follows.
 - 29 Dec 2026 ~1:15 AM IST (desktop thread, client 28 Dec "enhance desktop app experience"): the studio app has a desktop layout of its own: one CSS block at the end of the styles in templates/studio/index.html and desk() in its script, both on the same test (760 wide or more WITH a mouse), so touch never gets it. A reel opens as a window, film at the left, answers in view; Library, Calendar (seven columns from 1200), Growth and Lab use the width; Esc, Space, 1 to 5, the calendar's arrows, Back between tabs; Save downloads. No new request, timer or database read. A new desktop rule goes in that block, never above it. Test: scripts/qa/studio-desktop-test.mjs (15 s, in npm run check).
+- 29 Dec 1 AM IST (app thread): Aquarii Technologies in the app: day view, approval, Library, channel details, notices, references and its own inbox (inbox/aquarii). About 25,000 rows a day with one film a day (0.5% of the limit), measured on a copy.
+- 29 Dec 1:55 AM IST (app thread): release gate keeps waiting when the app stops answering near an upload it knows of (before: it went on after three 503s). An approved reel that replaces another says so; titles for web 127, 113, 131, 133 (title only, no caption). Studio shots takes all desktop screens in one opening.
+- 29 Dec 01:47 IST (app thread): re.toggle From sketch to light (showreel-toggle-37-sketch-lamp), 2027-01-02 19:00, for approval.
+- 29 Dec 03:08 IST (app thread): re.toggle From sketch to steam (showreel-toggle-38-sketch-kettle), 2027-01-04 19:00, for approval.
+- 29 Dec 04:34 IST (app thread): re.toggle From sketch to breeze (showreel-toggle-39-sketch-fan), 2027-01-06 19:00, for approval.
+- 29 Dec (access thread): the uploader list (render queue, every 10 min) asks the app about all approvals in one question, not one per reel: about 250 fewer app calls an hour. The database had read 3.6 of its free 5 million rows on 28 Dec, twice the day before. Test: scripts/qa/uploader-list-test.mjs.
+- 29 Dec (access thread): approved by the client 29 Dec 9:28 IST: MODE "live" for the small upload timer (wrangler.uploads.jsonc). Trial 28-29 Dec: 16 of 16 starts matched the app timer. Back: MODE "dry".
