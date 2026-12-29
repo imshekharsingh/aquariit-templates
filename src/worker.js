@@ -2723,8 +2723,8 @@ async function trialApi(request, env, p) {
   return jres({ error: 'not-found' }, 404);
 }
 
-// what src/people.js needs from here (guests, 29 Dec 2026)
-const peopleTools = (request, env, secure) => ({ secure, isOwner: () => isPrimary(request, env), caps: () => captionsOf(env), tell: reviewTell, lateSlot, file: (r, name) => reelFile(r, env, name),
+// what src/people.js needs from here (guests, 29 Dec 2026). isOwner reads the owner's cookie only: a password sent with the request is not looked at there
+const peopleTools = (request, env, secure) => ({ secure, isOwner: async () => cookieOf(request).startsWith('v1.') && validSession(env, cookieOf(request)), caps: () => captionsOf(env), tell: reviewTell, lateSlot, file: (r, name) => reelFile(r, env, name),
   db: async () => { await uploadedDb(env); await trialDb(env); await postDbOf(env); return reviewDb(env); },
   tryTake: async () => tryTake(env, 'join:' + await tryKey(request)), tryClear: async () => tryClear(env, 'join:' + await tryKey(request)) });   // a counter of its own: joining never eases or slows the main sign-in
 export { projectsApi };

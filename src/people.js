@@ -125,7 +125,7 @@ async function decide(env, ctx, T, me, b, now) {
     if (SPACED[s.ch] && !x.turn && s.kind === 'main') { const mv = T.lateSlot(key, s.ch, day, time, f.caps, f.rows, now); if (mv && mv.none) return no(409, 'day-over', 'Its day is over.'); if (mv) { day = mv.day; time = mv.time; } }
     await db.batch([put('approved', day, time, null), ...logs('approve', `${day} ${time}`, x.sig, saved)]);
     if (!(await db.prepare('SELECT 1 AS x FROM reel_review WHERE reel = ?1 AND at = ?2').bind(key, t).first())) return late();
-    tell(`APPROVED for ${day} ${time} IST`); return J({ ok: true, day, time });
+    tell(`APPROVED for ${day} ${time} IST, by an approver`); return J({ ok: true, day, time });
   }
   await db.batch([put('rework', x.day, null, note || null), ...logs('rework', `${x.day}${note ? ' ' + note : ''}`, null, saved)]);
   if (!(await db.prepare('SELECT 1 AS x FROM reel_review WHERE reel = ?1 AND at = ?2').bind(key, t).first())) return late();
