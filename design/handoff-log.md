@@ -8,6 +8,9 @@ Format (at most 6 lines):
 
 
 
+## 29 Dec 2026 ~19:00 IST · claude/project-thread-oy02ej · 142-whichcancel in the app for Mon 11 Jan
+- 142 is up for approval; 107-innerradius (hidden until 4 Jan) stands in for it. npm run check accepts one more follow line, only for web films posting from 6 Jan: "Follow for small details that make apps feel good." (design/follow-fix.md).
+
 ## 29 Dec 2026 ~18:30 IST · claude/project-thread-oy02ej · 141-glassticket in the app for Mon 4 Jan
 - 141-glassticket (134 with a new title and an ending with light and dark glass together) is stored and up for approval. 134-glasssheet stands in for it until it is approved. 126-glasswords is no longer a stand-in: hidden, day moved to 20 Jan as a spare.
 
