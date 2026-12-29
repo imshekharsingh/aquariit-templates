@@ -8,6 +8,11 @@ Format (at most 6 lines):
 
 
 
+## 29 Dec 2026 ~13:40 IST · claude/tech-toothbrush · new Tech film: electric toothbrush (Sun 10 Jan)
+- showreel-tech-toothbrush, scene scripts/blender/tb.py, words and mix in voiced/ (tb.json, mix_tb.py; recordings 209657 and 235964 are CC0, see rec/SOURCES.md). In the render queue, hidden until it is stored and checked.
+- Rough draft passed by the coordinator; its five changes are in (natural teeth, closer opening, yellow brush, "hold it still on each tooth", ends a second after the dumbbell). Nobody has heard the sound.
+- First Tech film with the new follow line, "Follow to get more out of the gadgets you already own."
+
 ## 29 Dec 2026 ~12:55 IST · claude/project-thread-hubgp9 · fine living room for 138
 - scripts/blender/sofa.py: a mug on the table, stronger wall glow, dark TV edge, checked blanket; the screen corners are unchanged. Fine pictures: project files web-send/objects/sofa/. Film pictures, shoes, places and records with their scripts: web-send/build/films138/fine/.
 

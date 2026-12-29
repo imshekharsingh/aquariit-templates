@@ -15370,5 +15370,63 @@
   },
   "askNote": "Play it with sound; the studio can only measure sound, not hear it.",
   "hidden": false
+ },
+ "showreel-tech-toothbrush": {
+  "channel": "tech",
+  "engine": "blender",
+  "title": "Electric toothbrush? You may be using it like a normal one",
+  "note": "29 Dec 2026, thread 'Run Tech': made in Blender. Uploads only on the client's approval in the app.",
+  "postOn": "2027-01-10",
+  "postAt": "14:00",
+  "hidden": true,
+  "status": "finishing",
+  "aiLabel": false,
+  "caption": "How to use an electric toothbrush: hold it still on each tooth and let it do the scrubbing. 🪥\n\nTonight, try this:\n1. Rest the head on one tooth. Wait a few seconds, then move to the next one.\n2. Don't press. Brushing too hard can wear your teeth down. Some brushes light up when you push too much.\n3. Do the outside, the inside and the chewing side.\n4. Take two minutes in all, twice a day.\n\nGood to know:\nThis is for brushes with a small round head that turns. A sonic brush has a long head, and you guide it slowly along, still without scrubbing. Your brush's manual has the last word.\nSore or bleeding gums that don't get better? Ask your dentist.\n\nThe teeth in the video are a model, and the cleaning is speeded up. It is not a result you can expect in seconds.\n\nNot sponsored. Sources: Oral Health Victoria, Which?, Oral-B, Philips and the NHS.\n\nFollow to get more out of the gadgets you already own.\nTonight, notice your arm: does it still scrub? Tell us below. 👇",
+  "about": "How to hold an electric toothbrush: still on each tooth, no pressing, two minutes in all.",
+  "keywords": [
+   "how to use an electric toothbrush",
+   "electric toothbrush mistakes",
+   "brushing too hard",
+   "oral b how to use",
+   "electric toothbrush pressure sensor",
+   "how long to brush teeth"
+  ],
+  "hashtags": [
+   "#electrictoothbrush",
+   "#brushingteeth",
+   "#oralcare",
+   "#gadgettips",
+   "#techtips"
+  ],
+  "sources": [
+   {
+    "title": "ohv.org.au: How to brush with an electric toothbrush",
+    "url": "https://www.ohv.org.au/oral-health-advice/dental-health-advice/how-to-brush-with-an-electric-tooth-brush"
+   },
+   {
+    "title": "which.co.uk: How to brush with an electric toothbrush",
+    "url": "https://trustedtraders.which.co.uk/reviews/electric-toothbrushes/article/how-to-brush-with-an-electric-toothbrush-aErdG2X9AuRB"
+   },
+   {
+    "title": "oralb.com: How to brush your teeth properly",
+    "url": "https://oralb.com/en-us/oral-health/why-oral-b/electric-toothbrushes/how-to-brush-teeth-properly/"
+   },
+   {
+    "title": "usa.philips.com: How to brush your teeth",
+    "url": "https://www.usa.philips.com/c-e/pe/oral-healthcare-articles/everyday-routines/how-to-brush-your-teeth.html"
+   }
+  ],
+  "cover": {
+   "image": "scripts/cover/art/showreel-tech-toothbrush.jpg"
+  },
+  "style": {
+   "hookType": "statement",
+   "look": "dark",
+   "hero": "an electric toothbrush on a model of teeth",
+   "payoff": "check"
+  },
+  "format": "quickmyth",
+  "device": "home",
+  "askNote": "Please play it with the sound on. The studio could only measure the sound, not hear it."
  }
 }
