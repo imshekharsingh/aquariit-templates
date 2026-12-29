@@ -8,6 +8,11 @@ Format (at most 6 lines):
 
 
 
+## 29 Dec 2026 ~13:50 IST · claude/project-thread-hz8qq0 · 138-tvcinema, the one big web film, goes to its final render
+- New film: a living room split into a lifeless and a living TV menu; the room goes dark, then the film's colours fill it. Hidden until the finished film is stored and passed. No fixed day: the first web day after approval ("Run web" moves that day's film).
+- Calm check exception for this film only: coordinator's decision, client answered "Good" when asked about its pace. Its badge names the place, no number.
+- New recording room_swell (a slowed CC0 fire being lit).
+
 ## 29 Dec 2026 ~13:30 IST · claude/project-thread-hz8qq0 · 133 keeps the follow line of the running test
 - Film and caption say "Follow for a one-line fix every day." again, because the follow test runs until Tue 5 Jan (coordinator). The queue renders it from about 14:30 with this line; captions.json changes when the new film is stored.
 

@@ -15095,10 +15095,10 @@
   "postOn": "2027-01-03",
   "postAt": "14:00",
   "hidden": true,
-  "caption": "Three small motions that make a menu feel like cinema 🎬\n\n1. The film you pick grows\n.film { transition: scale .25s, opacity .4s; }\n.film:focus { scale: 1.25; }\n\n2. The others go dark, like the lights before a film\n.row:focus-within .film:not(:focus) { opacity: .3; }\n\n3. The screen takes its colours. Lay the pictures over each other and fade in the picked one\n.back { opacity: 0; transition: opacity .8s; }\n.back.on { opacity: 1; }\n\nMake each film a real link or button, so arrow keys and the Tab key can reach it. Works for shops, galleries and playlists too: swap :focus for :hover with a mouse.\n\nSource: Android Developers, Focus system for TV.\n\nSend these to whoever builds your TV app.\n\nFollow for a one-line fix every day.\nWhich TV app has the best menu? 👇",
+  "caption": "Why do TV menus feel switched off? 🎬\n\nSame TV, same films. How an app moves matters more than how it looks.\n\nHave a row of pictures in your app? Films, shoes, albums? Paste this into the AI tool you use, and change what's in [brackets]:\n\nMy app is [a film app]. It has a row of pictures: [films].\nMake picking one feel like the cinema:\n1. The picture I pick steps forward: 1.5 times bigger, with a soft shadow.\n2. The other pictures go dark, down to 30%, and the page around them goes dark too.\n3. The picked picture then fills the background, and its colours glow softly over the whole page, behind everything.\nEvery change takes about half a second, with no jump when I move fast.\nIt works with arrow keys, mouse and touch, and stays calm for people who turned motion off.\nChange nothing else. If you can't see my app, make one small page I can try.\n\nPrefer to write it yourself?\n.card:focus { scale: 1.5; }\n.row:focus-within .card:not(:focus) { opacity: .3; }\n.glow { filter: blur(60px); }\n(.glow is a copy of the picked picture, behind the page)\n\nFollow for small motions that feel good.\nHow long does it take you to pick a film? 👇",
   "aiLabel": false,
-  "about": "Three small motions that make a TV menu feel like cinema: grow, go dark, take the colour. On a television in a dark room. Main web reel for Sun 3 Jan.",
-  "concept": "Main web reel Sun 3 Jan, one real 3D object. A television in a dark living room: the picked film grows, the others go dark, then the screen takes the film's colours and its light falls on the cabinet and the wall.",
+  "about": "Three small moves that make a TV menu feel like the cinema: step forward, go dark, fill the room with colour. Main web reel for Sun 3 Jan.",
+  "concept": "Main web reel, one real room. A TV menu seen from the sofa, half lifeless and half alive: the picked film steps forward, the others and the whole room go dark, then the film's colours fill the room.",
   "hashtags": [
    "#uidesign",
    "#microinteractions",
@@ -15118,19 +15118,19 @@
   "palette": "black",
   "style": {
    "firstSecondTension": "yes",
-   "hero": "a television in a dark room whose picked film grows and lights the room",
+   "hero": "a television in a dark living room whose picked film lights the whole room",
    "hookType": "question",
-   "lengthS": 21,
+   "lengthS": 30,
    "look": "dark",
    "payoff": "tip",
    "shotChanges": 0,
    "source": "plan",
-   "wordsPerS": 2.6
+   "wordsPerS": 2.4
   },
   "cover": {
    "image": "scripts/cover/art/showreel-138-tvcinema.jpg"
   },
-  "askNote": "New: a television in a dark room, lit only by its own screen. Please play it with sound: nobody has listened to it yet."
+  "askNote": "The TV menu film. Please play it with sound: nobody has listened to it yet."
  },
  "showreel-137-goodpause": {
   "channel": "web",

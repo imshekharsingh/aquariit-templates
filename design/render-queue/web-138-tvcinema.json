@@ -1,0 +1,14 @@
+{
+  "workflow": "showreel.yml",
+  "posts": "2027-01-03T14:00",
+  "since": "2026-12-29T13:50",
+  "order": 1,
+  "machines": 3,
+  "minutes": 25,
+  "inputs": {
+    "config": "scripts/explainer/138-tvcinema.json",
+    "seconds": "30.1",
+    "parts": "3",
+    "finish": "no"
+  }
+}
