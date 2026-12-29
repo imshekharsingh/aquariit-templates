@@ -1,0 +1,428 @@
+{
+ "scenes": [
+  {
+   "scene": "askb",
+   "line": 0,
+   "at": 0.12,
+   "d": 0.91,
+   "w": [
+    [
+     "should",
+     0.12
+    ],
+    [
+     "you",
+     0.24
+    ],
+    [
+     "tap",
+     0.38
+    ],
+    [
+     "allow",
+     0.54
+    ]
+   ],
+   "from": 0,
+   "to": 1.25
+  },
+  {
+   "scene": "rooms",
+   "line": 1,
+   "at": 1.58,
+   "d": 3.27,
+   "w": [
+    [
+     "a",
+     1.58
+    ],
+    [
+     "torch",
+     1.72
+    ],
+    [
+     "app",
+     1.9
+    ],
+    [
+     "only",
+     2.12
+    ],
+    [
+     "needs",
+     2.32
+    ],
+    [
+     "your",
+     2.6
+    ],
+    [
+     "light",
+     2.78
+    ],
+    [
+     "so",
+     3.34
+    ],
+    [
+     "why",
+     3.44
+    ],
+    [
+     "does",
+     3.62
+    ],
+    [
+     "it",
+     3.74
+    ],
+    [
+     "want",
+     3.84
+    ],
+    [
+     "your",
+     3.98
+    ],
+    [
+     "contacts",
+     4.12
+    ]
+   ],
+   "from": 1.25,
+   "to": 5.0833
+  },
+  {
+   "scene": "opened",
+   "line": 2,
+   "at": 5.4,
+   "d": 2.52,
+   "w": [
+    [
+     "every",
+     5.4
+    ],
+    [
+     "yes",
+     5.82
+    ],
+    [
+     "opens",
+     6.06
+    ],
+    [
+     "one",
+     6.52
+    ],
+    [
+     "more",
+     6.82
+    ],
+    [
+     "room",
+     7.04
+    ],
+    [
+     "in",
+     7.22
+    ],
+    [
+     "your",
+     7.34
+    ],
+    [
+     "phone",
+     7.46
+    ]
+   ],
+   "from": 5.0833,
+   "to": 8.1667
+  },
+  {
+   "scene": "needs",
+   "line": 3,
+   "at": 8.47,
+   "d": 3.01,
+   "w": [
+    [
+     "a",
+     8.47
+    ],
+    [
+     "map",
+     8.63
+    ],
+    [
+     "app",
+     8.79
+    ],
+    [
+     "needs",
+     8.99
+    ],
+    [
+     "your",
+     9.19
+    ],
+    [
+     "location",
+     9.37
+    ],
+    [
+     "to",
+     9.65
+    ],
+    [
+     "guide",
+     9.91
+    ],
+    [
+     "you",
+     10.11
+    ],
+    [
+     "a",
+     10.59
+    ],
+    [
+     "torch",
+     10.69
+    ],
+    [
+     "doesnt",
+     10.87
+    ]
+   ],
+   "from": 8.1667,
+   "to": 11.6667
+  },
+  {
+   "scene": "shut",
+   "line": 4,
+   "at": 12.03,
+   "d": 2.76,
+   "w": [
+    [
+     "changed",
+     12.03
+    ],
+    [
+     "your",
+     12.25
+    ],
+    [
+     "mind",
+     12.39
+    ],
+    [
+     "you",
+     12.87
+    ],
+    [
+     "can",
+     12.95
+    ],
+    [
+     "take",
+     13.03
+    ],
+    [
+     "a",
+     13.19
+    ],
+    [
+     "yes",
+     13.29
+    ],
+    [
+     "back",
+     13.45
+    ],
+    [
+     "in",
+     13.69
+    ],
+    [
+     "your",
+     13.81
+    ],
+    [
+     "phones",
+     13.91
+    ],
+    [
+     "settings",
+     14.19
+    ]
+   ],
+   "from": 11.6667,
+   "to": 15.0
+  },
+  {
+   "scene": "endask",
+   "line": 5,
+   "at": 15.34,
+   "d": 3.66,
+   "w": [
+    [
+     "does",
+     15.34
+    ],
+    [
+     "your",
+     15.48
+    ],
+    [
+     "website",
+     15.62
+    ],
+    [
+     "ask",
+     15.9
+    ],
+    [
+     "visitors",
+     16.18
+    ],
+    [
+     "for",
+     16.46
+    ],
+    [
+     "too",
+     16.68
+    ],
+    [
+     "much",
+     16.82
+    ],
+    [
+     "message",
+     17.8
+    ],
+    [
+     "us",
+     17.8
+    ],
+    [
+     "your",
+     18.04
+    ],
+    [
+     "website",
+     18.2
+    ],
+    [
+     "link",
+     18.52
+    ]
+   ],
+   "from": 15.0,
+   "to": 20.7
+  }
+ ],
+ "caps": [
+  {
+   "from": 0,
+   "to": 1.25,
+   "lines": [
+    "Should you",
+    "tap Allow?"
+   ]
+  },
+  {
+   "from": 1.25,
+   "to": 3.28,
+   "lines": [
+    "A torch app",
+    "only {b:needs your light.}"
+   ]
+  },
+  {
+   "from": 3.28,
+   "to": 5.0833,
+   "lines": [
+    "So why does it want",
+    "{o:your contacts?}"
+   ]
+  },
+  {
+   "from": 5.0833,
+   "to": 7.16,
+   "lines": [
+    "{o:Every yes} opens",
+    "one more room"
+   ]
+  },
+  {
+   "from": 7.16,
+   "to": 8.1667,
+   "lines": [
+    "in your phone."
+   ]
+  },
+  {
+   "from": 8.1667,
+   "to": 9.59,
+   "lines": [
+    "A map app needs",
+    "{b:your location}"
+   ]
+  },
+  {
+   "from": 9.59,
+   "to": 10.53,
+   "lines": [
+    "to guide you."
+   ]
+  },
+  {
+   "from": 10.53,
+   "to": 11.6667,
+   "lines": [
+    "A torch {o:doesn't.}"
+   ]
+  },
+  {
+   "from": 11.6667,
+   "to": 12.81,
+   "lines": [
+    "Changed your mind?"
+   ]
+  },
+  {
+   "from": 12.81,
+   "to": 15.0,
+   "lines": [
+    "You can take a yes back",
+    "in your phone's {b:settings.}"
+   ]
+  },
+  {
+   "from": 15.0,
+   "to": 17.74,
+   "lines": [
+    "Does your website ask",
+    "visitors for {o:too much?}"
+   ]
+  },
+  {
+   "from": 17.74,
+   "to": 19.15,
+   "lines": [
+    "{b:Message us}",
+    "your website link."
+   ]
+  },
+  {
+   "from": 19.15,
+   "to": 21.7,
+   "lines": [
+    "{b:Message us}",
+    "your website link."
+   ]
+  }
+ ],
+ "end": 20.7,
+ "frames": 249
+}

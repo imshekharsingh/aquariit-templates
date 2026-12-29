@@ -76,3 +76,7 @@ All CC0 1.0 (public domain) from Freesound through FSD50K (huggingface.co/datase
 - 406648: "Blowing Out Candle_more airy.wav" by tlcolbe, https://freesound.org/s/406648/
 - 406642: "Blowing Out Candle_medium.wav" by tlcolbe, https://freesound.org/s/406642/
 - 204531: "Candle flicker/ blown out x4" by peridactyloptrix, https://freesound.org/s/204531/
+- 235964: "Electric Teeth Brushing.wav" (Braun electric toothbrush), CC0, https://freesound.org/s/235964/
+- 209657: "20131203_Rubbing toothbrush wall", CC0, https://freesound.org/s/209657/
+- 273401: "wood_13c_sportshoes_run.wav" by sturmankin, CC0, https://freesound.org/s/273401/
+- 154795: "Zoom Camera" by sheepfilms, CC0, https://freesound.org/s/154795/

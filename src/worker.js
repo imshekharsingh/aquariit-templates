@@ -17,7 +17,7 @@ import TOOL_POCS from '../design/tool-pocs.json' with { type: 'json' };
 import AUTO_CONFIG from '../design/auto-post.json' with { type: 'json' };   // studio upload (client 23 Dec 2026: his approval releases each reel); design/auto-post.json
 import SHORTS_WORDS from '../templates/studio/shorts.json' with { type: 'json' };   // only its backlog: the older web reels, one a day
 import TRIAL_PLAN from '../design/trial-plan.json' with { type: 'json' };   // the daily trial reel (client 19 Dec 2026): Today > Trial reel, /api/trial   // "Tools we tried" (client 17 Dec 2026): one entry per outside tool or skill trial, kept by the kit thread   // the one notification plan (task 6)
-import { CH_NAME, chOfReel, POST_REPO, POST_STALE_MS, POST_REEL, wakeToken, REVIEW_KEY, reviewStale, trialOnly, reviewTarget, capSig, reviewSig, reviewRows, reviewState, reviewValid, AUTO_PRE_MS, AUTO_EARLY_MS, AUTO_STOP, autoDue,
+import { isPics, mediaKey, picsSig, PIC_FILE, CH_NAME, chOfReel, POST_REPO, POST_STALE_MS, POST_REEL, wakeToken, REVIEW_KEY, reviewStale, trialOnly, reviewTarget, capSig, reviewSig, reviewRows, reviewState, reviewValid, AUTO_PRE_MS, AUTO_EARLY_MS, AUTO_STOP, autoDue,
   autoEntries, autoWindow, autoPostPlan, marksOf, approvalsOf, uploadState, SPACED, queueGap, queueOrder, queueOf, OVER, pairOf, startUpload, dropLost, STARTED, UPLOAD_DDL, beatsOf, beat, mustStandIn, logStart } from './upload-core.js';   // shared with the small upload timer (src/uploads.js)
 export { wakeToken, REVIEW_KEY, reviewStale, trialOnly, reviewTarget, capSig, reviewSig, reviewState, reviewValid, autoEntries, autoWindow, autoPostPlan, queueGap, queueOrder };
 import { comments } from './comments.js';
@@ -1194,6 +1194,25 @@ export async function listApprovals(env, caps = null, now = Date.now()) {
   const cp = caps || await captionsOf(env), rows = Object.values(await reviewRows(db, null)).filter((r) => r.state === 'approved');
   return approvalsOf(env, rows, cp, now, queueDb(env));
 }
+// the same for the timer, which looks every 2 minutes: only the approvals it can do something with now (29 Dec 2026: checking the files of every approval ever given, three times a
+// run, was most of the timer's work and its store reads). That is: due within the next 70 minutes or still in its late day, a queue piece that isn't up yet, or a reel whose
+// calendar day is today (the "post now" reminders). Everything else autoPostPlan would leave out anyway. Test: scripts/qa/timer-light-test.mjs
+export async function timerApprovals(env, caps, now = Date.now()) {
+  const db = await reviewDb(env); if (!db) return []; await postDbOf(env); await trialDb(env);
+  const day = istParts(now).day, trial = (r) => /^trial:/.test(r.reel), inQueue = (r) => !trial(r) && !!queueGap((caps[r.reel] || {}).channel), all = Object.values(await reviewRows(db, null)).filter((r) => r.state === 'approved');
+  const q = all.some(inQueue) ? await marksOf(db, Object.keys(caps).filter((n) => caps[n] && queueGap(caps[n].channel))) : [], up = new Set(q.map((r) => r.id));
+  // a post still on its way, whatever its approved time: silent for 30 minutes, it is marked failed and he is told (autoPost)
+  const busy = new Set((await db.prepare("SELECT reel AS k FROM ig_publish WHERE state NOT IN ('posted', 'failed') UNION ALL SELECT 'trial:' || day FROM ig_trial WHERE state NOT IN ('posted', 'failed')").all()).results.map((r) => r.k));
+  const rows = all.filter((r) => { if (busy.has(r.reel) || (inQueue(r) && !up.has(r.reel))) return true; if ((caps[r.reel] || {}).postOn === day) return true;
+    const w = autoWindow({ postOn: r.day, postAt: r.time, at: r.at }, AUTO_CONFIG); return now >= w.from - 10 * 60e3 && now <= w.to; });
+  return approvalsOf(env, rows, caps, now, queueDb(env), q);
+}
+// one run of the timer asks the store about each file once; a write or a fault forgets what it knew
+export function storeOnce(R) {
+  if (!R) return R; const m = new Map();
+  const head = (k) => { let p = m.get(k); if (!p) { p = Promise.resolve(R.head(k)); m.set(k, p); p.catch(() => m.delete(k)); } return p; };
+  return new Proxy(R, { get: (o, k) => (k === 'head' ? head : typeof o[k] !== 'function' ? o[k] : (...a) => { if (k !== 'get' && k !== 'list') m.clear(); return o[k](...a); }) });
+}
 export function reviewWake(env, reel, text, fetchFn = fetch) {
   const token = wakeToken(env); if (!token) return null;
   const once = () => fetchFn(`https://api.github.com/repos/${POST_REPO}/actions/workflows/app-verdict.yml/dispatches`, { method: 'POST',
@@ -1340,7 +1359,7 @@ export function outItems({ posts = [], trials = [], ticks = [], media = {}, shor
     const s = shorts[key], c = conn[ch], row = c && once.find((x) => x.channel === c && x.reel === reel); let yt = null;
     if (s) yt = { st: 'up', at: s.at, url: s.url || null };
     else if (row && row.state === 'up') yt = { st: 'before', at: row.at, url: row.url || null };   // this reel is on that channel already, and goes there once
-    else if (g.st === 'up' && studio && c && ytOn[ch]) yt = { st: alerts.some((k) => k.startsWith(`short-guard:${c}:${reel}:`)) || now - Date.parse(g.at) > OUT_LATE_MS ? 'failed' : 'uploading', at: null, url: null };
+    else if (g.st === 'up' && studio && c && ytOn[ch] && !isPics(reel)) yt = { st: alerts.some((k) => k.startsWith(`short-guard:${c}:${reel}:`)) || now - Date.parse(g.at) > OUT_LATE_MS ? 'failed' : 'uploading', at: null, url: null };
     const bad = g.st === 'failed' || !!(yt && yt.st === 'failed'); out.push({ key, reel, ch, trial, hand: !studio, first: first || null, ig: g, yt, bad, seen: !bad && seen.includes(key) }); };
   [posts, trials] = [posts, trials].map((l) => l.filter((r) => r.state === 'posted' || r.state === 'failed' || r.line !== READY_LINE));   // made ready early: nothing is going out until his time
   posts.forEach((r) => add(r.reel, r.reel, r.ch, false, null, ig(r), true));
@@ -1411,6 +1430,7 @@ async function shortsClaim(request, env) {
 // change it), and used again only while the file's own mark (ETag) is the same: a changed caption cancels an approval at once, whatever the Worker still remembers.
 const capsKept = new WeakMap();
 async function captionsOf(env) {
+  if (env.once) return env.once.caps ||= await captionsOf({ ...env, once: null });   // one run of the timer reads this big file once
   const r = await env.ASSETS.fetch(new Request('https://assets.local/showreels/captions.json')); if (!r.ok) return {};
   const tag = r.headers.get('etag'), had = tag && capsKept.get(env.ASSETS); if (had && had.tag === tag) { if (r.body) await r.body.cancel(); return had.caps; }
   const caps = await r.json(); if (tag) capsKept.set(env.ASSETS, { tag, caps }); return caps;
@@ -1487,7 +1507,7 @@ async function notifyTick(env, now = Date.now()) {
   const caps = await captionsOf(env), up = new Set((await upRows(db, caps, now)).map((r) => r.id));
   const day = istParts(now).day, tests = SLOT_CONFIG.tests || {}, upAt = {};
   for (const r of await upRows(db, caps, now)) upAt[r.id] = Date.parse(r.at);
-  const owned = await autoOwned(env, db, caps);   // the studio posts these itself (design/auto-post.json): no "post now" reminders for them
+  const owned = await autoOwned(env, db, caps, now);   // the studio posts these itself (design/auto-post.json): no "post now" reminders for them
   const base = Object.entries(caps).filter(([n, m]) => m && !m.hidden && !m.sample && m.postOn === day && !owned.has(n))
     .map(([n, m]) => ({ name: n, m, ch: chOfReel(n, m), day: m.postOn, due: Date.parse(`${m.postOn}T${postSlot(n, m)}:00+05:30`), posted: up.has(n), postedAt: upAt[n] || null }));
   // the timer runs every 2 minutes: the journey (who the second look cleared) is read only when a reel push is actually due
@@ -1592,7 +1612,7 @@ function messagesOf(env) {
 }
 async function igKey(env, ch) { await perfDb(env); const slot = WATCH_SLOT[ch], t = slot === 1 ? await env.DB.prepare('SELECT token FROM ig_token WHERE id = 1').first() : await env.DB.prepare('SELECT token FROM ig_tokens WHERE slot = ?1').bind(slot).first();
   return t && t.token ? { token: t.token, account: ((AUTO_CONFIG.channels || {})[ch] || {}).account } : null; }
-async function runCron(env, cron, scheduled) { tickNo++;
+async function runCron(env0, cron, scheduled) { tickNo++; const env = { ...env0, REELS: storeOnce(env0.REELS), once: {} };   // `once`: what this run has read already
   let r;
   // first, because everything below needs the database: is it used up for today?
   try { await criticalWake(env, await dbBlocked(env, criticalSend(env), scheduled || Date.now())); } catch { /* the next tick */ }
@@ -1720,7 +1740,7 @@ async function postWatch(env, now = Date.now()) {
 // his approvals as the app holds them (reel_review), each checked against the files now (listApprovals: valid only while video, cover and caption match)
 // Every read below is strict: a database or store fault throws, the tick ends there and the next one (2 min) starts over, so a blip can neither drop
 // an approved reel nor hide that one is already posted, held or switched off.
-const autoApprovals = (env, caps = null, now = Date.now()) => listApprovals(env, caps, now);
+const autoApprovals = (env, caps, now = Date.now()) => timerApprovals(env, caps, now);
 // a try that never reached Instagram (the app or the job did not answer) does not count against max_attempts; he gets one push, not one per try
 async function autoUncount(env, db, id, title, key = false) {   // key: Instagram refused the channel's key, which only he can replace
   await db.prepare('UPDATE auto_try SET n = MAX(n - 1, 0) WHERE reel = ?1').bind(id).run();
@@ -1766,8 +1786,8 @@ async function autoState(env, db, names, approvals = []) {
 // (a paused channel's reels too: they wait for him to turn uploads on again, so nothing asks him to post them by hand, 26 Dec 2026)
 // reels the studio will post itself: the app shows them as "the studio posts this" and the post-now reminders leave them out
 // (a read fault throws: the reminders wait for the next tick instead of asking him to post a reel the studio is posting)
-async function autoOwned(env, db, caps) {
-  const approvals = await autoApprovals(env, caps), es = autoEntries(approvals, caps).filter((e) => !e.trial && caps[e.reel]); if (!es.length) return new Set();
+async function autoOwned(env, db, caps, now) {
+  const approvals = await autoApprovals(env, caps, now), es = autoEntries(approvals, caps).filter((e) => !e.trial && caps[e.reel]); if (!es.length) return new Set();
   const st = await autoState(env, await autoDb(env) || db, es.map((e) => e.reel), approvals);
   return new Set(es.filter((e) => { const c = (AUTO_CONFIG.channels || {})[e.ch], m = caps[e.reel];
       return c && (c.on || c.soon) && m.channel === e.ch && !st.holds.has(e.reel) && !m.hidden && (st.tries[e.reel] || 0) < (AUTO_CONFIG.max_attempts || 2); }).map((e) => e.reel));
@@ -1812,7 +1832,7 @@ export async function autoPost(env, now = Date.now(), clock = () => now) {
 export async function lateTick(env, now = Date.now(), fetchFn = fetch) {
   if (!lateTurn(now)) return null;
   // the queue's own times count for a channel in a queue (re.toggle), so listApprovals and not the stored rows
-  const caps = await captionsOf(env), approvals = lateRows((await listApprovals(env, caps, now)).map((a) => ({ ...a, state: 'approved' })), now); if (!approvals.length) return null;
+  const caps = await captionsOf(env), approvals = lateRows((await timerApprovals(env, caps, now)).map((a) => ({ ...a, state: 'approved' })), now); if (!approvals.length) return null;
   const names = [...new Set(approvals.map((a) => a.reel).filter(Boolean))];
   const st = await autoState(env, await autoDb(env), names, approvals), up = (k) => { const t = /^trial:(.+)$/.exec(k); return t ? (st.trials[t[1]] || {}).state === 'posted' : st.uploaded.has(k) || (st.rows[k] || {}).state === 'posted'; };
   const notes = lateNotes(now, approvals, autoPostPlan(now, AUTO_CONFIG, caps, st), up); if (!notes.length) return null;
@@ -1884,7 +1904,7 @@ async function autoApi(request, env) {
     else return jres({ error: 'bad-request' }, 400);
   }
   try {
-  const caps = await captionsOf(env), approvals = await autoApprovals(env, caps), es = autoEntries(approvals, caps), now = Date.now();
+  const caps = await captionsOf(env), approvals = await listApprovals(env, caps), es = autoEntries(approvals, caps), now = Date.now();
   const st = await autoState(env, db, es.map((e) => e.reel), approvals);
   const reels = es.filter((e) => autoWindow(e, AUTO_CONFIG).to > now - DAY_MS).map((e) => {
     const c = AUTO_CONFIG.channels[e.ch] || {}, m = caps[e.reel] || {}, row = e.trial ? st.trials[e.tday] : st.rows[e.reel], w = autoWindow(e, AUTO_CONFIG), id = e.trial ? e.key : e.reel;
@@ -2166,9 +2186,9 @@ async function journey(env) {
 // The repo is public, so nothing goes to the GitHub releases any more. v/<name> = MP4 and review PNG (an R2 lifecycle rule deletes them
 // 15 days after upload), c/<name> = cover, config json and the minutes meter (kept). Range requests are answered so phones can seek.
 // /api/showreels lists a reel while its MP4 or its cover is there: after 15 days only the cover (and the post text) remain.
-const REEL = /^\/reels\/((?:study\/|ver\/|drafts\/|looks\/|lab\/)?showreel-[a-z0-9-]{1,60}\.(?:mp4|jpg|json|png))$/;   // study/: the Showreel workflow's short previews (21 Nov 2026), opened by link; ver/: each render version kept (4 Dec 2026); looks/: A/B/C look boards and 5 s clips (16 Dec 2026); lab/: small lasting copies of older versions, both kinds under c/ (24 Dec 2026)
+const REEL = /^\/reels\/((?:study\/|ver\/|drafts\/|looks\/|lab\/|pics\/)?showreel-[a-z0-9-]{1,60}\.(?:mp4|jpg|json|png)|pics\/[0-9a-f]{20}\.jpg)$/;   // study/: the Showreel workflow's short previews (21 Nov 2026), opened by link; ver/: each render version kept (4 Dec 2026); looks/: A/B/C look boards and 5 s clips (16 Dec 2026); lab/: small lasting copies of older versions, both kinds under c/ (24 Dec 2026)
 const TYPES = { mp4: 'video/mp4', jpg: 'image/jpeg', json: 'application/json; charset=utf-8', png: 'image/png' };
-const reelKey = (name) => name.startsWith('lab/') ? 'c/' + name : (name.startsWith('drafts/') || name.startsWith('looks/')) ? name : (/\.(mp4|png)$/.test(name) ? 'v/' : 'c/') + name;
+const reelKey = (name) => name.startsWith('lab/') ? 'c/' + name : (name.startsWith('drafts/') || name.startsWith('looks/') || name.startsWith('pics/')) ? name : (/\.(mp4|png)$/.test(name) ? 'v/' : 'c/') + name;
 async function listAll(bucket, prefix) {
   const out = [];
   let cursor;
@@ -2227,6 +2247,10 @@ async function showreelList(env) {
   await Promise.all(list.filter((x) => x.video).map(async (x) => { const vl = await versionsOf(env, x.name); if (!vl) return;
     x.ver = verLabel(vl[0].v, vl[0].at);
     x.versions = vl.map((y, i) => ({ v: y.v, label: verLabel(y.v, y.at), checks: y.checks || 'pending', latest: i === 0, video: i === 0 ? x.video : url(ver.get(`${x.name}-v${y.v}.mp4`)) })); }));
+  // picture posts (client 29 Dec 2026): pics/<post>.json names the pictures in order; the first one stands for the cover
+  const sets = (await listAll(env.REELS, 'pics/').catch(() => [])).filter((o) => o.key.endsWith('.json') && isPics(o.key.slice(5, -5)));
+  await Promise.all(sets.map(async (o) => { try { const l = await (await env.REELS.get(o.key)).json(), pics = l.pictures.filter((x) => PIC_FILE.test(x.f)).map((x) => ({ src: `/reels/pics/${x.f}`, alt: x.alt || '' })), at = o.uploaded.toISOString();
+    if (pics.length) list.push({ name: o.key.slice(5, -5), video: null, play: null, cover: pics[0].src, pics, info: null, size: 0, playSize: 0, uploaded: at, at }); } catch { /* a set that can't be read isn't ready */ } }));
   return jres({ showreels: list });
 }
 // ---- Stills to check (owner, 6 Dec 2026): stills sheets the builders commit at review/<channel>/<name>.stills.jpg whose reel has no MP4 yet and no CRITIC: READY.
@@ -2517,13 +2541,20 @@ async function signKey(env) {
 const signFile = async (env, exp, file) => b64u(await crypto.subtle.sign('HMAC', await signKey(env), enc.encode(`${exp}.${file}`)));
 // GET/HEAD /pub/<exp>/<sig>/<file>: a signed link to one reel file (mp4 or jpg), valid until exp (at most 2 h ahead)
 async function pubFile(request, env, p) {
-  const m = /^\/pub\/(\d{9,12})\/([\w-]{20,64})\/(showreel-[a-z0-9-]{1,60}\.(?:mp4|jpg))$/.exec(p), none = () => new Response('Not found', { status: 404, headers: noStore });
+  const m = /^\/pub\/(\d{9,12})\/([\w-]{20,64})\/(showreel-[a-z0-9-]{1,60}\.(?:mp4|jpg)|pics\/[0-9a-f]{20}\.jpg)$/.exec(p), none = () => new Response('Not found', { status: 404, headers: noStore });
   if (!m || (request.method !== 'GET' && request.method !== 'HEAD') || !(await signKey(env))) return none();
   const exp = +m[1], now = Date.now() / 1000;
   if (exp < now || exp > now + 2 * SIGN_TTL_S || !(await safeEqual(m[2], await signFile(env, exp, m[3])))) return none();
   try { return (await reelFile(request, env, m[3])) || none(); } catch { return none(); }
 }
 const postRow = (r) => r && ({ reel: r.reel, ch: r.ch, state: r.state, line: r.line || POST_LINE[r.state] || r.state, error: r.error || null, permalink: r.permalink || null, at: r.at, started: r.started });
+// a picture post's list with a link per picture, in order. sig: the list these links come from, compared with the one he approved. null = no usable list
+async function signPics(env, reel, exp, link) {
+  const o = await env.REELS.get(mediaKey(reel)); if (!o) return null;
+  let l = null; try { l = (await o.json()).pictures; } catch { /* below */ }
+  if (!Array.isArray(l) || l.length < 2 || l.length > 10 || l.some((x) => !x || !PIC_FILE.test(x.f))) return null;
+  return { pictures: await Promise.all(l.map(async (x) => ({ f: x.f, alt: String(x.alt || ''), url: await link('pics/' + x.f) }))), sig: picsSig(o.etag), exp };
+}
 async function postApi(request, env, p) {
   let db;
   try { db = await postDbOf(env); } catch { return jres({ error: 'db-unavailable' }, 503); }
@@ -2552,7 +2583,7 @@ async function postApi(request, env, p) {
     if (!m || m.sample) return no('not-found', 'This reel is not on the posting list.', 404);
     let ovr = false;   // 3 Dec 2026: a held reel posts only with the owner's override line in its review file
     if (await db.prepare('SELECT id FROM reel_uploaded WHERE id = ?1').bind(reel).first()) return no('posted', 'This reel is already marked as posted.');
-    if (!env.REELS || !(await env.REELS.head('v/' + reel + '.mp4'))) return no('no-video', 'The video file is not available any more (it is removed 15 days after it is made).');
+    if (!env.REELS || !(await env.REELS.head(mediaKey(reel)))) return no('no-video', 'The video file is not available any more (it is removed 15 days after it is made).');
     try { const j = await (await journeyFast(env, null)).json(), r = ((j && j.reels) || []).find((x) => x.name === reel);   // the second look must have said READY (when the journey can be read)
       ovr = !!(r && r.override);
       if (j && j.stale) return no('status-old', 'The reel status is out of date, so it cannot be checked. Try again in a minute.');   // 26 Nov 2026
@@ -2581,8 +2612,9 @@ async function postApi(request, env, p) {
     let caps = {}; try { caps = await captionsOf(env); } catch { /* below */ }
     const m = caps[reel];
     if (!m || !AUTO_CONFIG.channels[m.channel]) return jres({ error: 'not-auto', message: 'Dry runs are only for reels of a channel with a studio upload.' }, 403);
-    if (!env.REELS || !(await env.REELS.head('v/' + reel + '.mp4'))) return jres({ error: 'no-video', message: 'The video is not in the store.' }, 404);
+    if (!env.REELS || !(await env.REELS.head(mediaKey(reel)))) return jres({ error: 'no-video', message: 'The video is not in the store.' }, 404);
     const exp = Math.floor(Date.now() / 1000) + SIGN_TTL_S, origin = new URL(request.url).origin, link = async (f) => `${origin}/pub/${exp}/${await signFile(env, exp, f)}/${f}`;
+    if (isPics(reel)) { const l = await signPics(env, reel, exp, link); return l ? jres({ ...l, dry: true }) : jres({ error: 'no-pictures', message: 'The pictures are not in the store.' }, 404); }
     const cover = await env.REELS.head('c/' + reel + '-cover.jpg') ? await link(reel + '-cover.jpg') : null;
     return jres({ video: await link(reel + '.mp4'), cover, exp, dry: true });
   }
@@ -2598,7 +2630,7 @@ async function postApi(request, env, p) {
         if (b.act === 'ready' || !g.ok) return jres(g);
       }
       if (b.act && b.act !== 'claim') return jres({ ok: await onceMark(db, { id: String(b.id || ''), run, act: b.act, container: b.container, media_id: b.media_id, permalink: b.permalink, now: Date.now() }) });
-      const vid = env.REELS && (await env.REELS.head('v/' + reel + '.mp4')); if (!vid) return jres({ error: 'no-video' }, 404);
+      const vid = env.REELS && (await env.REELS.head(mediaKey(reel))); if (!vid) return jres({ error: 'no-video' }, 404);
       await trialDb(env); await autoDb(env);   // the tables the check reads
       return jres(await onceClaim(db, { ch, reel, tday, video: vid.etag || String(vid.uploaded && vid.uploaded.getTime && vid.uploaded.getTime()) + ':' + vid.size, container: b.container, run, plan: TRIAL_PLAN, again: AUTO_CONFIG.again, now: Date.now(), dry: b.dry === true }));
     } catch { return jres({ error: 'db-unavailable' }, 503); }
@@ -2607,6 +2639,7 @@ async function postApi(request, env, p) {
   if (!row || row.state === 'posted' || row.state === 'failed') return jres({ error: 'not-running', message: 'No post is running for this reel.' }, 409);
   if (p === '/api/post/sign') {   // links for the workflow to hand to Instagram (a reel being posted only)
     const exp = Math.floor(Date.now() / 1000) + SIGN_TTL_S, origin = new URL(request.url).origin, link = async (f) => `${origin}/pub/${exp}/${await signFile(env, exp, f)}/${f}`;
+    if (isPics(reel)) { const l = await signPics(env, reel, exp, link); return l ? jres({ ...l }) : jres({ error: 'no-pictures', message: 'The pictures are not in the store.' }, 404); }
     const cover = env.REELS && (await env.REELS.head('c/' + reel + '-cover.jpg')) ? await link(reel + '-cover.jpg') : null;
     return jres({ video: await link(reel + '.mp4'), cover, exp });
   }

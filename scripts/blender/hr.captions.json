@@ -1,0 +1,299 @@
+[
+ {
+  "from": 0,
+  "to": 1.5,
+  "lines": [
+   "Two watches,"
+  ],
+  "y": 83,
+  "size": 98
+ },
+ {
+  "from": 0,
+  "to": 1.5,
+  "lines": [
+   "{o:one arm.}"
+  ],
+  "y": 197,
+  "size": 98
+ },
+ {
+  "from": 1.5,
+  "to": 2.5,
+  "lines": [
+   "Two different"
+  ],
+  "y": 83,
+  "size": 98
+ },
+ {
+  "from": 1.5,
+  "to": 2.5,
+  "lines": [
+   "{o:heartbeats.}"
+  ],
+  "y": 197,
+  "size": 98
+ },
+ {
+  "from": 2.5,
+  "to": 4.05,
+  "lines": [
+   "{o:Which one} is right?"
+  ],
+  "y": 130,
+  "size": 98
+ },
+ {
+  "from": 4.2,
+  "to": 5.65,
+  "lines": [
+   "A watch reads your"
+  ],
+  "y": 83,
+  "size": 98
+ },
+ {
+  "from": 4.2,
+  "to": 5.65,
+  "lines": [
+   "{o:pulse with light.}"
+  ],
+  "y": 197,
+  "size": 98
+ },
+ {
+  "from": 5.65,
+  "to": 6.75,
+  "lines": [
+   "If it's {o:loose,}"
+  ],
+  "y": 83,
+  "size": 98
+ },
+ {
+  "from": 5.65,
+  "to": 6.75,
+  "lines": [
+   "it bounces,"
+  ],
+  "y": 197,
+  "size": 98
+ },
+ {
+  "from": 6.75,
+  "to": 8.25,
+  "lines": [
+   "and the number"
+  ],
+  "y": 83,
+  "size": 98
+ },
+ {
+  "from": 6.75,
+  "to": 8.25,
+  "lines": [
+   "{o:can jump.}"
+  ],
+  "y": 197,
+  "size": 98
+ },
+ {
+  "from": 8.35,
+  "to": 9.48,
+  "lines": [
+   "In one set of tests,"
+  ],
+  "y": 130,
+  "size": 98
+ },
+ {
+  "from": 9.48,
+  "to": 10.32,
+  "lines": [
+   "smartwatches"
+  ],
+  "y": 83,
+  "size": 98
+ },
+ {
+  "from": 9.48,
+  "to": 10.32,
+  "lines": [
+   "were wrong"
+  ],
+  "y": 197,
+  "size": 98
+ },
+ {
+  "from": 10.32,
+  "to": 11.2,
+  "lines": [
+   "{o:by 3%}"
+  ],
+  "y": 83,
+  "size": 98
+ },
+ {
+  "from": 10.32,
+  "to": 11.2,
+  "lines": [
+   "at rest,"
+  ],
+  "y": 197,
+  "size": 98
+ },
+ {
+  "from": 11.2,
+  "to": 12.75,
+  "lines": [
+   "and {o:by 6%}"
+  ],
+  "y": 83,
+  "size": 98
+ },
+ {
+  "from": 11.2,
+  "to": 12.75,
+  "lines": [
+   "on a run."
+  ],
+  "y": 197,
+  "size": 98
+ },
+ {
+  "from": 12.85,
+  "to": 14.02,
+  "lines": [
+   "So before you run,"
+  ],
+  "y": 130,
+  "size": 98
+ },
+ {
+  "from": 14.02,
+  "to": 14.73,
+  "lines": [
+   "slide it"
+  ],
+  "y": 83,
+  "size": 98
+ },
+ {
+  "from": 14.02,
+  "to": 14.73,
+  "lines": [
+   "{o:two fingers}"
+  ],
+  "y": 197,
+  "size": 98
+ },
+ {
+  "from": 14.73,
+  "to": 15.82,
+  "lines": [
+   "above the"
+  ],
+  "y": 83,
+  "size": 98
+ },
+ {
+  "from": 14.73,
+  "to": 15.82,
+  "lines": [
+   "{o:wrist bone,}"
+  ],
+  "y": 197,
+  "size": 98
+ },
+ {
+  "from": 15.82,
+  "to": 17.45,
+  "lines": [
+   "and tighten the"
+  ],
+  "y": 83,
+  "size": 98
+ },
+ {
+  "from": 15.82,
+  "to": 17.45,
+  "lines": [
+   "strap {o:one notch.}"
+  ],
+  "y": 197,
+  "size": 98
+ },
+ {
+  "from": 17.55,
+  "to": 18.63,
+  "lines": [
+   "Now {o:shake}"
+  ],
+  "y": 83,
+  "size": 98
+ },
+ {
+  "from": 17.55,
+  "to": 18.63,
+  "lines": [
+   "{o:your arm.}"
+  ],
+  "y": 197,
+  "size": 98
+ },
+ {
+  "from": 18.63,
+  "to": 19.5,
+  "lines": [
+   "Did your"
+  ],
+  "y": 83,
+  "size": 98
+ },
+ {
+  "from": 18.63,
+  "to": 19.5,
+  "lines": [
+   "{o:watch move?}"
+  ],
+  "y": 197,
+  "size": 98
+ },
+ {
+  "from": 19.5,
+  "to": 20.9,
+  "lines": [
+   "Then it's {o:too loose.}"
+  ],
+  "y": 130,
+  "size": 98
+ },
+ {
+  "from": 22.05,
+  "to": 22.7,
+  "lines": [
+   "And yes..."
+  ],
+  "y": 130,
+  "size": 98
+ },
+ {
+  "from": 22.7,
+  "to": 25.0,
+  "lines": [
+   "{o:Somebody}"
+  ],
+  "y": 83,
+  "size": 98
+ },
+ {
+  "from": 22.7,
+  "to": 25.0,
+  "lines": [
+   "{o:saw you do that.}"
+  ],
+  "y": 197,
+  "size": 98
+ }
+]
