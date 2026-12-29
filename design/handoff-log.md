@@ -8,6 +8,10 @@ Format (at most 6 lines):
 
 
 
+## 29 Dec 2026 ~12:15 IST · claude/project-thread-hz8qq0 · 133 gets a new opening and renders again for Fri 1 January
+- It now opens on the annoyance: you want 21, you get 24, because your finger was hiding the number. The app keeps the old version until the new film is stored; then film, cover and caption change in one release and the client approves the new one.
+- preflight-all: a web config may carry max_len up to 45 (client, 29 Dec: longer is fine when the viewer needs it to follow). Turns Out keeps 25.
+- 138 is being made anew as the one big web reel (coordinator, 29 Dec); 132 and 137 rest, hidden.
 ## 29 Dec 2026 ~11:45 IST · claude/project-thread-hz8qq0 · 132, 137 and 138 out of the render queue for now
 - They get a new last line ("Follow for small motions that feel good", coordinator) and go back in once scripts/kit/series.js can draw it.
 ## 29 Dec 2026 ~11:45 IST · claude/project-thread-hubgp9 · 135 in the app for Thu 7 Jan
