@@ -1,24 +1,26 @@
 {
  "name": "showreel-133-easyslide",
  "seek": "scripts/explainer/133-easyslide.html",
- "style": "Main web reel Fri 1 Jan, one real 3D object. A round thermostat on a dark wall: the number rises above the finger, the knob clicks from degree to degree, and at the end of the track it gives a little and springs back; the glass and the wall warm up with it.",
- "dur": 20.9,
+ "style": "Main web reel Fri 1 Jan, one real 3D object. A round thermostat on a dark wall. A finger wants 21 degrees and gets 24, because it covers the number. Then the good one: the number rises above the finger, the knob clicks from degree to degree, and at the end of the track it gives a little and springs back; the glass and the wall warm up with it.",
+ "dur": 26,
  "fps": 60,
  "grain": 4,
  "vignette": true,
- "cover": 1,
+ "cover": 2.9,
  "voice": {
-  "text": "Why do some sliders feel so easy to set? One: the number rises above your finger, so you can read it. Two: it clicks into whole steps, never in between. Three: at the end it gives a little, then springs back into place. Send these to whoever built your slider.",
+  "text": "You want twenty-one degrees, and you get twenty-four. Your finger was hiding the number. Good sliders fix that. One: the number rises above your finger, so you can read it. Two: it clicks into whole steps, never in between. Three: at the end it gives a little, then springs back into place. Send these to whoever built your slider.",
   "voice": "af_heart",
   "speed": 0.88,
   "gap": [
-   0.45,
-   0.95,
+   0.5,
+   0.5,
+   0.6,
+   0.9,
    0.8,
    0.72
   ]
  },
- "caption": "Three small motions that make a slider easy to set 🌡️\n\n1. The number rises above your finger, so your finger doesn't hide it\n.value { transition: translate .25s, scale .25s; }\n.slider:active .value { translate: 0 -76px; scale: 3.4; }\n\n2. The knob clicks into whole steps\n<input type=\"range\" min=\"16\" max=\"26\" step=\"1\">\n\n3. Pull past the end: it gives a little, then springs back when you let go\n.knob { transition: translate .4s cubic-bezier(.3, 1.6, .6, 1); }\nThe pull itself needs a few lines of JavaScript: move the knob less and less, the further the finger goes.\n\nKeep the real input under your own design, so the arrow keys still work.\n\nSource: MDN, input type=\"range\".\n\nSend these to whoever built your slider.\n\nFollow for a one-line fix every day.\nWhich slider annoys you most? 👇",
+ "caption": "You want 21°, you get 24°, because your finger was hiding the number 🌡️ Three small motions fix that.\n\n1. The number rises above your finger, so your finger doesn't hide it\n.value { transition: translate .25s, scale .25s; }\n.slider:active .value { translate: 0 -76px; scale: 3.4; }\n\n2. The knob clicks into whole steps\n<input type=\"range\" min=\"16\" max=\"26\" step=\"1\">\n\n3. Pull past the end: it gives a little, then springs back when you let go\n.knob { transition: translate .4s cubic-bezier(.3, 1.6, .6, 1); }\nThe pull itself needs a few lines of JavaScript: move the knob less and less, the further the finger goes.\n\nKeep the real input under your own design, so the arrow keys still work.\n\nSource: MDN, input type=\"range\".\n\nSend these to whoever built your slider.\n\nFollow for small motions that feel good.\nWhich slider annoys you most? 👇",
  "keywords": [
   "css range slider",
   "slider ux",
@@ -44,7 +46,8 @@
  "series": {
   "n": 90,
   "label": "THREE SMALL MOTIONS",
-  "hot": "#ffb547"
+  "hot": "#ffb547",
+  "follow": "small motions that feel good"
  },
  "qa": {
   "subject": [
@@ -87,7 +90,7 @@
   "edges_ok": [
    {
     "from": 0,
-    "to": 25,
+    "to": 27,
     "sides": [
      "left",
      "right"
@@ -96,77 +99,77 @@
    }
   ]
  },
- "max_len": 25,
+ "max_len": 27,
  "sound": "real",
  "capture": {
   "noGpu": true
  },
  "calm": {
-  "dur": 18.399545454545457,
+  "dur": 23.23171590909091,
   "beats": [
    [
     0,
-    2.4508295454545452,
+    7.283,
     "the question"
    ],
    [
-    2.4508295454545452,
-    14.110920454545457,
+    7.283,
+    18.943090909090913,
     "three small motions"
    ],
    [
-    14.110920454545457,
-    18.399545454545457,
+    18.943090909090913,
+    23.23171590909091,
     "all together"
    ]
   ],
   "steps": [
    [
     0,
-    2.4508295454545452
+    7.283
    ],
    [
-    2.4508295454545452,
-    6.3801250000000005
+    7.283,
+    11.212295454545457
    ],
    [
-    6.3801250000000005,
-    9.752136363636366
+    11.212295454545457,
+    14.58430681818182
    ],
    [
-    9.752136363636366,
-    14.110920454545457
+    14.58430681818182,
+    18.943090909090913
    ],
    [
-    14.110920454545457,
-    18.399545454545457,
+    18.943090909090913,
+    23.23171590909091,
     "loop"
    ]
   ],
   "moves": [
    [
-    2.4391363636363637,
-    2.989136363636364,
+    3.0737045454545457,
+    3.6237045454545456,
     "headline: the caption takes its place"
    ],
    [
-    0,
-    0.8822986363636363,
-    "a long drag"
+    0.25,
+    2.413034090909091,
+    "a drag, then the finger lifts"
    ],
    [
-    3.000829545454545,
-    4.450829545454545,
+    7.833,
+    9.283000000000001,
     "the number rises"
    ],
    [
-    6.830125000000001,
-    7.8801250000000005,
+    11.662295454545456,
+    12.712295454545457,
     "step by step"
    ],
    [
-    10.910602272727274,
-    12.432965909090912,
+    15.74277272727273,
+    17.265136363636366,
     "it gives, then springs back"
    ]
   ]

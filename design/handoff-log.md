@@ -8,6 +8,10 @@ Format (at most 6 lines):
 
 
 
+## 29 Dec 2026 ~12:15 IST · claude/project-thread-hz8qq0 · 133 gets a new opening and renders again for Fri 1 January
+- It now opens on the annoyance: you want 21, you get 24, because your finger was hiding the number. The app keeps the old version until the new film is stored; then film, cover and caption change in one release and the client approves the new one.
+- preflight-all: a web config may carry max_len up to 45 (client, 29 Dec: longer is fine when the viewer needs it to follow). Turns Out keeps 25.
+- 138 is being made anew as the one big web reel (coordinator, 29 Dec); 132 and 137 rest, hidden.
 ## 29 Dec 2026 ~12:20 IST · claude/project-thread-hubgp9 · a living room for 138 (TV menus)
 - New scripts/blender/sofa.py: the view from a sofa at night (TV, globe lamp, popcorn, remote, blanket) with separate white light pictures for the screen, the lamp and the remote's right arrow. For 138-tvcinema, led by "Make web reels people send"; pictures in the project files under web-send/objects/.
 
