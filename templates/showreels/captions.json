@@ -14449,7 +14449,8 @@
   "askNote": "Play it with sound. The studio can only measure sound, not hear it.",
   "slotNote": "27 Dec 2026: re.toggle runs at least five pieces a day from Tue 29 Dec, every two hours (client, 27 Dec 19:36 IST). The studio uploads it, so no push reminder.",
   "noReminder": true,
-  "queueNo": 5
+  "queueNo": 5,
+  "queueFrom": "2026-12-31 07:00"
  },
  "showreel-toggle-24-like": {
   "channel": "toggle",
@@ -16804,5 +16805,47 @@
   "noReminder": true,
   "onlyOn": "2027-01-10",
   "queueFrom": "2027-01-10 16:00"
+ },
+ "showreel-149-groundrun": {
+  "channel": "web",
+  "postOn": "2027-01-22",
+  "postAt": "14:00",
+  "hidden": true,
+  "caption": "No internet? Then you know this game. But the dinosaur never gets anywhere. 🦕\n\nWe played it and measured: after its first step it stays in the same spot. The ground slides under it.\n\nAt 700 points it turns to night, and the colours are one line:\n\nfilter: invert(1);\n\nIt reverses every colour on the page. Chrome then adds a moon and stars.\n\nAnd the moving ground, for your own page:\n\n.ground {\n  background: url(ground.png) repeat-x;\n  animation: slide 2s linear infinite;\n}\n@keyframes slide {\n  to { background-position-x: -600px; }\n}\n\nUse the width of your picture instead of 600.\n\nFollow for small details that make apps feel good.\nWhat's your best score? 👇",
+  "aiLabel": false,
+  "about": "In Chrome's offline game the dinosaur stays in one place and the ground slides under it. At 700 points night comes from one line of CSS that flips every colour. Main web reel for Fri 22 Jan (placeholder, no day set).",
+  "concept": "Main web reel. A little dinosaur runs through a desert in a window; the picture steps back and the desert is a belt on two wheels. The belt stops, the legs go on. Then night: one line flips every colour in the window.",
+  "hashtags": [
+   "#css",
+   "#webdesign",
+   "#gamedev",
+   "#frontend",
+   "#chrome"
+  ],
+  "keywords": [
+   "chrome dinosaur game",
+   "offline game",
+   "css animation",
+   "css filter invert",
+   "game design",
+   "web design",
+   "dark mode"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "our own small dinosaur running on a desert that turns out to be a belt on two wheels, cacti hanging underneath",
+   "hookType": "question",
+   "lengthS": 16,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.1
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-149-groundrun.jpg"
+  },
+  "askNote": "The dinosaur film. It names Chrome in plain words, without a logo; tell us if you'd rather not. Please play it with sound: nobody has listened to it yet."
  }
 }

@@ -3,6 +3,8 @@
 // caption changes, keys trial posts by day, wakes the builder, and only the signed-in client can decide. Prints REVIEW TEST: PASS or the failures.
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
+// on the clock of 29 Dec 2026, noon: from 30 Dec approvals, "not fit" and answers reach the builder later or not at all (src/calm.js, tested in scripts/qa/calm-test.mjs)
+{ const D = Date, back = D.now() - D.parse('2026-12-29T12:00:00+05:30'); globalThis.Date = class extends D { constructor(...a) { if (a.length) super(...a); else super(D.now() - back); } static now() { return D.now() - back; } }; }
 const fails = []; const ok = (m, c) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fails.push(m); };
 const W = await import('../../src/worker.js'), worker = W.default;
 const caps = { 'showreel-88-pinchzoom': { channel: 'web', postOn: '2026-12-24', postAt: '20:00', caption: 'Button jumps when you tap it?', hashtags: ['#css'] },
