@@ -45,7 +45,7 @@ SCRIPT: Why does your list teleport when you sort? / You tap Price, and every ro
 10. Facts: PASS: MDN view-transition-name, MDN browser-compat-data (read 23 Dec 2026)
 11. Post data: PASS: captions.json showreel-97-listsort, channel web, postOn 2026-12-29 20:00, hidden true until the finish render; series Nº 87
 12. Review file: PASS: this file, reel card at the top
-13. After the render: pending: bright title, place label and no number (29 Dec); not rendered yet
+13. After the render: PASS: bright title, place label, no number (run 52493420415), sound gate -14.0 LUFS, every word heard; frames compared with a clean capture; promoted to v/showreel-97-listsort.mp4 (run 52499799004)
 14. Cuts: PASS: AUTO FLOW: cuts 0; one card and its deck
 15. Dead runs: PASS: AUTO FLOW: dead runs none; the list sorts, splits or slides on every line
 16. Continuity: PASS: AUTO FLOW: continuity 62% (median step 0.6, 0 declared transitions); one card from 0 to the end

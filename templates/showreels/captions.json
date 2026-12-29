@@ -8152,7 +8152,7 @@
   "channel": "web",
   "postOn": "2027-01-06",
   "postAt": "14:00",
-  "hidden": true,
+  "hidden": false,
   "caption": "You sort a shop by price, and every item teleports 🔀 Each row jumps to its new place in one frame, so your eye loses the one you were watching.\n\nWrap the sort in a CSS view transition and give each row its own name. The browser snapshots the old list and the new one, and slides every row from its old place to its new place:\n\nli {\n  view-transition-name: match-element;\n}\n\nif (document.startViewTransition) {\n  document.startViewTransition(sortList);\n} else {\n  sortList();\n}\n\nmatch-element gives every row its own name, so you don't write item1, item2, item3. Older browsers simply skip the slide and sort as before.\n\nWorks on tables, leaderboards and to-do lists.\n\nSource: MDN, view-transition-name and Document.startViewTransition().\n\nSend this to whoever built your shop's sort button.\n\nFollow for a one-line fix every day.\nWhich should we fix first: the popup that loses your place, or the Send button you tap twice? 👇",
   "aiLabel": false,
   "about": "A shop list re-sorts and every row jumps to its new place in one frame, so the eye loses the row it was watching. Fix: wrap the sort in document.startViewTransition() and give each row view-transition-name: match-element (MDN). Main web reel for Wed 6 Jan.",
@@ -8187,7 +8187,13 @@
    "source": "plan",
    "wordsPerS": 2.4
   },
-  "askNote": "Same reel with a brighter title, the place on top and no number. Please play it with sound."
+  "askNote": "Same reel with a brighter title, the place on top and no number. Nobody has listened to it yet.",
+  "looked": {
+   "ok": true,
+   "line": "Sort a shop list and every row jumps, so you lose the one you were watching. Two lines make the rows slide instead. Please play it with sound.",
+   "by": "coordinator 29 Dec 16:02 IST (frames)",
+   "at": "2026-12-29T10:32:00Z"
+  }
  },
  "showreel-96-popjump": {
   "channel": "web",
@@ -9744,7 +9750,13 @@
   "cover": {
    "image": "scripts/cover/art/showreel-106-headshake.jpg"
   },
-  "askNote": "Same reel with a brighter title, the place on top and no number. Please play it with sound."
+  "askNote": "Same reel with a brighter title, the place on top and no number. Nobody has listened to it yet.",
+  "looked": {
+   "ok": true,
+   "line": "A café menu's top bar shrinks and grows again and again while you scroll. One line gives the space back and it stays still. Please play it with sound.",
+   "by": "coordinator 29 Dec 16:02 IST (frames)",
+   "at": "2026-12-29T10:32:00Z"
+  }
  },
  "showreel-107-innerradius": {
   "channel": "web",
@@ -9785,7 +9797,13 @@
   "cover": {
    "image": "scripts/cover/art/showreel-107-innerradius.jpg"
   },
-  "askNote": "Same reel with a brighter title, the place on top and no number. Please play it with sound."
+  "askNote": "Same reel with a brighter title, the place on top and no number. Nobody has listened to it yet.",
+  "looked": {
+   "ok": true,
+   "line": "The corner of a photo card looks too thick, and a rolling ball shows why. One small sum makes the gap even. Please play it with sound.",
+   "by": "coordinator 29 Dec 16:02 IST (frames)",
+   "at": "2026-12-29T10:32:00Z"
+  }
  },
  "showreel-108-flipback": {
   "channel": "web",
