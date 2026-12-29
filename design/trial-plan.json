@@ -2,7 +2,7 @@
   "note": "Daily trial reel (client, 19 Dec 2026). One past web reel a day is lined up as an Instagram TRIAL reel (shown to non-followers first, off the grid). THE CLIENT POSTS IT HIMSELF (client 19 Dec 13:12 IST: no permission for the studio to post by itself): the app shows it in the Web block under its day with the video, cover, post text (fresh first line), Save buttons and 'I posted the trial'. .github/workflows/trial-daily.yml only PREPARES (09:30 IST: videos + covers of today's and the next 2 days' trials back in the store) and lists candidates; its post mode runs only on the client's explicit go. The morning audit keeps 'queue' 3+ days ahead with a FRESH first line per entry. 'history' lists trials posted before the app slot. 'unavailable' lists reels whose video can no longer be fetched; the picker never picks them.",
   "channel": "web",
   "clock": "17:30",
-  "slots": "FROM WED 30 DEC (client 29 Dec 2026, wins over the rest of this note): ONE web trial a day at 12:00 IST, previous style and new look on alternate days. New look ('queue'): Wed 30 105-menugap (13:00, approved for that time), Thu 31 106, Sat 2 Jan 114, Mon 4 115, Wed 6 107, Fri 8 116, Sun 10 118. Previous style ('reposts'): Fri 1 Jan 136-badgespill, Sun 3 129-clockhand, Tue 5 108-flipback, Thu 7 111-ringstart, Sat 9 112-photogap; the last three get their rows when their films are ready. 'Why do people tap Send twice?' (client yes 27 Dec) waits until the TV menu film 138 is out. A day has a row in ONE of the two lists only. Reserve, off the calendar with the films kept: 117-textswell, 128-crookedx (client could not follow it). No new trials are built until this list runs short. OLDER: Client 24 Dec 2026: each day has one main reel, one PREVIOUS-STYLE trial and one NEW-LOOK trial. 'queue' = the new-look trial at 'clock' (17:30 IST up to Sun 27 Dec); a queue entry's own 'at' wins over 'clock', and every queue entry from Mon 28 Dec takes \"at\": \"13:00\" (client 24 Dec: uploads between 12 and 2 PM on every channel; 17:30 is only for the first days), app key trial:<day>. 'reposts' = the previous-style trial at its own 'at' (12:00 IST from Fri 25 Dec; Thu 24 Dec 13:00 by his approval), app key trial:<day>-r: a winner repost (kind winner) or a new reel in the previous style (kind experiment). At most one entry per day in each list. Both go out as Instagram trials, each only on his approval in the app. New-look entries come from the thread 'Make daily new-look web trials' when their final is done: Fri 25 timetable, Sat 26 dropdown, Sun 27 and Mon 28 still to be picked; no good enough reel = that day's new-look slot stays empty. 'since' (ISO time) on an entry = the moment this reel took over a slot that held another one: the app ignores any approval on that slot from before it. Set it for the queue entries of 25, 26, 27 and 28 Dec too (those slots held other trials).",
+  "slots": "FROM WED 30 DEC (client 29 Dec 2026, wins over the rest of this note): ONE web trial a day at 12:00 IST, previous style and new look on alternate days. New look ('queue'): Wed 30 105-menugap (13:00, approved for that time), Thu 31 106, Sat 2 Jan 114, Mon 4 115, Wed 6 107, Fri 8 116, Sun 10 118. Previous style ('reposts'): Fri 1 Jan 136-badgespill, Sun 3 129-clockhand, Tue 5 108-flipback, Thu 7 111-ringstart, Sat 9 112-photogap. 'Why do people tap Send twice?' (client yes 27 Dec) waits until the TV menu film 138 is out. A day has a row in ONE of the two lists only. Reserve, off the calendar with the films kept: 117-textswell, 128-crookedx (client could not follow it). No new trials are built until this list runs short. OLDER: Client 24 Dec 2026: each day has one main reel, one PREVIOUS-STYLE trial and one NEW-LOOK trial. 'queue' = the new-look trial at 'clock' (17:30 IST up to Sun 27 Dec); a queue entry's own 'at' wins over 'clock', and every queue entry from Mon 28 Dec takes \"at\": \"13:00\" (client 24 Dec: uploads between 12 and 2 PM on every channel; 17:30 is only for the first days), app key trial:<day>. 'reposts' = the previous-style trial at its own 'at' (12:00 IST from Fri 25 Dec; Thu 24 Dec 13:00 by his approval), app key trial:<day>-r: a winner repost (kind winner) or a new reel in the previous style (kind experiment). At most one entry per day in each list. Both go out as Instagram trials, each only on his approval in the app. New-look entries come from the thread 'Make daily new-look web trials' when their final is done: Fri 25 timetable, Sat 26 dropdown, Sun 27 and Mon 28 still to be picked; no good enough reel = that day's new-look slot stays empty. 'since' (ISO time) on an entry = the moment this reel took over a slot that held another one: the app ignores any approval on that slot from before it. Set it for the queue entries of 25, 26, 27 and 28 Dec too (those slots held other trials).",
   "graduation": "MANUAL",
   "minAgeDays": 14,
   "repeatAfterDays": 45,
@@ -326,6 +326,33 @@
       "first_line": "Clock widget hand swings all the way back at 12? 🕛 For a moment the clock runs backwards, once a lap, every lap.",
       "why": "Experiment one-part (morning audit 28 Dec, kit K19): one big part repeats its fault until the fix; read Tue 5 Jan at 48 h: 55 %+ watched and 35 % or fewer leaving in 3 s = a normal shape (open-items 95)",
       "since": "2026-12-29T06:40:00Z"
+    },
+    {
+      "day": "2027-01-05",
+      "at": "12:00",
+      "reel": "showreel-108-flipback",
+      "kind": "experiment",
+      "first_line": "Coffee card shows its text backwards? ☕ The front should be on top, but you get the back, mirrored.",
+      "why": "Finished former main web reel used as the previous-style trial of the day (one trial a day, client 29 Dec); opening words name an everyday thing, no series number. Judge at 48 h against the new-look trials of the days beside it",
+      "since": "2026-12-29T09:15:00Z"
+    },
+    {
+      "day": "2027-01-07",
+      "at": "12:00",
+      "reel": "showreel-111-ringstart",
+      "kind": "experiment",
+      "first_line": "Timer ring filling from the side? ⏲️ You expect it to start at the top, like a clock.",
+      "why": "Finished former main web reel used as the previous-style trial of the day (one trial a day, client 29 Dec); opening words name an everyday thing, no series number. Judge at 48 h against the new-look trials of the days beside it",
+      "since": "2026-12-29T09:15:00Z"
+    },
+    {
+      "day": "2027-01-09",
+      "at": "12:00",
+      "reel": "showreel-112-photogap",
+      "kind": "experiment",
+      "first_line": "Small gap under your image that no margin explains? 🖼️ You set everything to 0 and it's still there.",
+      "why": "Finished former main web reel used as the previous-style trial of the day (one trial a day, client 29 Dec); opening words name an everyday thing, no series number. Judge at 48 h against the new-look trials of the days beside it",
+      "since": "2026-12-29T09:15:00Z"
     }
   ]
 }

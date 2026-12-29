@@ -1,14 +1,14 @@
 {
  "name": "showreel-111-ringstart",
  "seek": "scripts/explainer/111-ringstart.html",
- "style": "Main web reel Mon 4 Jan, the November look (design/nov-look.md, house web-nov-classic). A coffee timer ring that starts filling at three o'clock; the missing quarter is marked, the ring turns back by 90 degrees, and it fills from twelve.",
- "dur": 23.0,
+ "style": "Web trial Thu 7 Jan, the November look (design/nov-look.md, house web-nov-classic). A coffee timer ring that starts filling at three o'clock; the missing quarter is marked, the ring turns back by 90 degrees, and it fills from twelve.",
+ "dur": 23,
  "fps": 60,
  "grain": 4,
  "vignette": true,
  "cover": 2.6,
  "voice": {
-  "text": "Why does your progress ring start sideways? You expect it to fill from the top, like a clock. But an SVG circle starts on the right, at three o'clock. Here's the fix: turn the ring back by ninety degrees. Now it starts at twelve, and fills like a clock. Works on timers, scores and loaders.",
+  "text": "Why does your timer start from the side? You expect it to fill from the top, like a clock. But an SVG circle starts on the right, at three o'clock. Here's the fix: turn it back ninety degrees. Now it starts at twelve, and fills like a clock. Works on timers, scores and loaders.",
   "voice": "af_heart",
   "speed": 0.86,
   "gap": [
@@ -46,9 +46,7 @@
    "note": "MDN rotate"
   }
  ],
- "series": {
-  "n": 93
- },
+ "series": {},
  "qa": {
   "subject": [
    36,
@@ -97,58 +95,58 @@
  "max_len": 25,
  "sound": "real",
  "calm": {
-  "dur": 20.94870930232558,
+  "dur": 20.282046511627904,
   "beats": [
    [
     0,
-    10.398744186046512,
+    10.238139534883722,
     "the ring starts at three"
    ],
    [
-    10.398744186046512,
-    13.288732558139532,
+    10.238139534883722,
+    12.622069767441861,
     "the fix: a quarter turn back"
    ],
    [
-    13.288732558139532,
-    20.94870930232558,
+    12.622069767441861,
+    20.282046511627904,
     "the ring starts at twelve"
    ]
   ],
   "steps": [
    [
     0,
-    6.17603488372093
+    6.015430232558139
    ],
    [
-    6.17603488372093,
-    10.29874418604651
+    6.015430232558139,
+    10.13813953488372
    ],
    [
-    10.29874418604651,
-    20.94870930232558,
+    10.13813953488372,
+    20.282046511627904,
     "loop"
    ]
   ],
   "moves": [
    [
-    2.3542325581395347,
-    2.904232558139535,
+    2.4142325581395347,
+    2.9642325581395346,
     "the timer rises"
    ],
    [
-    7.2881511627906965,
-    8.088151162790696,
+    7.127546511627906,
+    7.927546511627906,
     "the missing quarter"
    ],
    [
-    10.824197674418604,
-    12.461767441860463,
+    10.663593023255814,
+    11.795104651162791,
     "the ring turns back"
    ],
    [
-    15.20205813953488,
-    16.60205813953488,
+    14.53539534883721,
+    15.93539534883721,
     "it fills from the top"
    ]
   ]
