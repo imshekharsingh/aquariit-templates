@@ -8,6 +8,9 @@ Format (at most 6 lines):
 
 
 
+## 29 Dec 2026 ~11:35 IST · claude/project-thread-hubgp9 · 135 final: Thu 7 Jan, Nº 96
+- Wins over the two entries below: 135-popcornpick takes Thu 7 Jan, Nº 96 ("Run web", 11:23 IST), hidden until its new render is stored. It will stand in for 132-mapglide; the thread that shows 132 sets standsInFor. 119 points at nothing now.
+
 ## 29 Dec 2026 ~11:20 IST · claude/project-thread-hz8qq0 · web's three-motion films move forward
 - 138-tvcinema is Sun 3 Jan (Nº 92), 137-goodpause Mon 4 Jan (Nº 93), agreed with the web owner thread; new numbers in film and cover. Any render of them with 95 or 97 is out of date.
 - 132-mapglide joins the queue for Thu 7 Jan (Nº 96); 135-popcornpick will stand in for it. calm-check.mjs has an exception for this film only (coordinator; the client was asked and answered on 29 Dec).
