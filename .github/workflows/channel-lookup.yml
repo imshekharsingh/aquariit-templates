@@ -1,0 +1,40 @@
+name: Channel lookup
+
+# Other channels' public numbers through Instagram's official lookup (client, 29 Dec 2026), started by scripts/channel-lookup.mjs. Reads only.
+# The repository is public: the names arrive locked, the answers leave locked to the session that asked, and the log holds counts only.
+# Its key is IG_LOOKUP_TOKEN (its own Meta app, two reading permissions). The upload keys are never used here.
+run-name: "Channel lookup ${{ inputs.key }}"
+on:
+  workflow_dispatch:
+    inputs:
+      key: { description: 'the one-time public key that locks the answer (scripts/channel-lookup.mjs makes it)', required: true, type: string }
+      box: { description: 'the locked names; empty = only check that the lookup key works', required: false, default: '', type: string }
+      posts: { description: 'newest posts to read per account', required: false, default: '100', type: string }
+
+permissions:
+  contents: read
+
+concurrency:
+  group: channel-lookup
+  cancel-in-progress: false
+
+jobs:
+  lookup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      VIEW_KEY: ${{ inputs.key }}
+      BOX: ${{ inputs.box }}
+      POSTS: ${{ inputs.posts }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Look up
+        env:
+          IG_LOOKUP_TOKEN: ${{ secrets.IG_LOOKUP_TOKEN }}
+          STAGE_KEY: ${{ secrets.STAGE_KEY }}
+        run: |
+          set -o pipefail
+          node scripts/private-view.mjs need
+          node scripts/channel-lookup.mjs run | node scripts/private-view.mjs lock
