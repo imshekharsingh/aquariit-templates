@@ -8,6 +8,10 @@ Format (at most 6 lines):
 
 
 
+## 29 Dec 2026 ~14:45 IST · claude/tech-toothbrush · new Tech film: two watches (Mon 11 Jan)
+- showreel-tech-two-watches, scene scripts/blender/hr.py, words and mix in voiced/ (hr.json, mix_hr.py; recordings 273401 and 154795 are CC0). In the render queue, hidden until it is stored and checked.
+- Rough draft passed by the coordinator; its four changes are in (a wooden hand from the first picture, "wrong by 3% / 6%", the arm runs at 6%, the strap picture waits for its words). Nobody has heard the sound.
+
 ## 29 Dec 2026 ~13:40 IST · claude/tech-toothbrush · new Tech film: electric toothbrush (Sun 10 Jan)
 - showreel-tech-toothbrush, scene scripts/blender/tb.py, words and mix in voiced/ (tb.json, mix_tb.py; recordings 209657 and 235964 are CC0, see rec/SOURCES.md). In the render queue, hidden until it is stored and checked.
 - Rough draft passed by the coordinator; its five changes are in (natural teeth, closer opening, yellow brush, "hold it still on each tooth", ends a second after the dumbbell). Nobody has heard the sound.

@@ -15428,5 +15428,59 @@
   "format": "quickmyth",
   "device": "home",
   "askNote": "Please play it with the sound on. The studio could only measure the sound, not hear it."
+ },
+ "showreel-tech-two-watches": {
+  "channel": "tech",
+  "engine": "blender",
+  "title": "Two watches, two heartbeats. Which one is right?",
+  "note": "29 Dec 2026, thread 'Run Tech': made in Blender. Uploads only on the client's approval in the app.",
+  "postOn": "2027-01-11",
+  "postAt": "14:00",
+  "hidden": true,
+  "status": "finishing",
+  "aiLabel": false,
+  "caption": "Is your smartwatch heart rate wrong? It may just be too loose. ⌚\n\nA watch reads your pulse with light through the skin. When it bounces, light gets in and the number can jump.\n\nBefore a run:\n1. Slide it about two fingers above the wrist bone.\n2. Tighten the strap one notch. Snug, not painful.\n3. Shake your arm. If the watch moves, it is still too loose.\n4. After the run, loosen it again.\n\nIn Which? tests, smartwatches were wrong by 3% on average at rest and by 6% on a run, compared with a chest strap.\n\nGood to know:\nCold skin makes the pulse harder to read, so warm up for a few minutes first.\nA watch is not a medical device. Worried about your heart? Ask a doctor.\n\nThe watches and their numbers in the video are made up to show the idea.\n\nNot sponsored. Sources: Which?, Garmin and Apple.\n\nFollow to get more out of the gadgets you already own.\nShake your arm now: did your watch move? 👇",
+  "about": "Why a loose smartwatch shows the wrong heart rate, and how to wear it for a run.",
+  "keywords": [
+   "smartwatch heart rate wrong",
+   "how tight should a smartwatch be",
+   "how to wear a fitness tracker",
+   "apple watch heart rate accuracy",
+   "garmin heart rate too high",
+   "heart rate while running"
+  ],
+  "hashtags": [
+   "#smartwatch",
+   "#heartrate",
+   "#runningtips",
+   "#fitnesstracker",
+   "#techtips"
+  ],
+  "sources": [
+   {
+    "title": "which.co.uk: Which smartwatch brands are most accurate for heart rate?",
+    "url": "https://www.which.co.uk/news/article/which-smartwatch-brands-are-most-accurate-for-heart-rate-plus-tips-to-improve-tracking-aeFQv9J1QWE8"
+   },
+   {
+    "title": "garmin.com: Watch wear and care tips",
+    "url": "https://www.garmin.com/en-US/watch-fit-and-care/"
+   },
+   {
+    "title": "support.apple.com: Wearing your Apple Watch",
+    "url": "https://support.apple.com/en-us/105002"
+   }
+  ],
+  "cover": {
+   "image": "scripts/cover/art/showreel-tech-two-watches.jpg"
+  },
+  "style": {
+   "hookType": "question",
+   "look": "dark",
+   "hero": "two smartwatches on one arm",
+   "payoff": "check"
+  },
+  "format": "quickmyth",
+  "device": "wearables",
+  "askNote": "Please play it with the sound on. The studio could only measure the sound, not hear it."
  }
 }
