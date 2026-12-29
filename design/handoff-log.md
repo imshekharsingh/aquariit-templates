@@ -5865,3 +5865,4 @@ showreel-c3-why-escalator-brushes (Blender finish run 51511564870, 26.0 s, 38,63
 - 29 Dec 1:55 AM IST (app thread): release gate keeps waiting when the app stops answering near an upload it knows of (before: it went on after three 503s). An approved reel that replaces another says so; titles for web 127, 113, 131, 133 (title only, no caption). Studio shots takes all desktop screens in one opening.
 - 29 Dec 01:47 IST (app thread): re.toggle From sketch to light (showreel-toggle-37-sketch-lamp), 2027-01-02 19:00, for approval.
 - 29 Dec 03:08 IST (app thread): re.toggle From sketch to steam (showreel-toggle-38-sketch-kettle), 2027-01-04 19:00, for approval.
+- 29 Dec 04:34 IST (app thread): re.toggle From sketch to breeze (showreel-toggle-39-sketch-fan), 2027-01-06 19:00, for approval.
