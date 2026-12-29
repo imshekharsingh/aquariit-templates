@@ -277,6 +277,7 @@
       "title": "Headphones drawn, taken apart and snapped together, 3D animation #Shorts",
       "description": "A pencil sketch becomes a pair of headphones and the room turns blue. The headphones and their brand are made up.\n\nEvery sound is a real recording, so turn yours on. What would you play first? Tell us in the comments.\n\nSubscribe for one ordinary thing a day, made beautiful.\n\n#productdesign #satisfying #3danimation #Shorts"
     },
+    "showreel-toggle-43-sketch-bike": {"title": "City bike from two circles to its first ride, 3D animation #Shorts", "description": "A pencil sketch becomes a yellow city bike, and its headlight writes the name on the wall. The bike and its brand are made up.\n\nEvery sound is a real recording, so turn yours on. Where would you ride first? Tell us in the comments.\n\nSubscribe for one ordinary thing a day, made beautiful.\n\n#bicycle #satisfying #3danimation #Shorts"},
     "showreel-toggle-39-sketch-fan": { "title": "A desk fan’s first breeze blows its own drawing away, 3D animation #Shorts", "description": "A pencil sketch becomes a desk fan, and its first breeze takes the drawing away. The fan and its brand are made up.\n\nEvery sound is a real recording, so turn yours on. Fan on or off at night? Tell us in the comments.\n\nSubscribe for everyday moments, made beautiful.\n\n#productdesign #satisfying #3danimation #Shorts" },
     "showreel-aquarii-1-busiest-day": { "title": "Website down on sale day? 3 places to fix it, one often free #Shorts", "description": "A shop's website goes down on its biggest sale. Three places to fix it: copies of your pages at the front (often free), a waiting line at the checkout, and a second machine at the back.\n\nNot sure which one yours is missing? Tell us in the comments.\n\nSubscribe for websites, explained for the people who own them.\n\n#websitedown #onlinestore #ecommerce #Shorts" },
     "showreel-aquarii-2-reach-the-inbox": { "title": "Emails landing in spam? Check this one thing #Shorts", "description": "Why do your business emails land in spam?\n\nOften one proof is missing: the one that shows the email really came from you. Gmail asks every sender for it, and it is usually free to set up.\n\nTest it: email a Gmail address, open the message menu, choose \"Show original\" and look for PASS next to SPF, DKIM and DMARC.\n\nStill in spam? Send us your website and we'll tell you what is missing.\n\nSubscribe for websites, explained for the people who own them.\n\n#emailspam #businessemail #emaildeliverability #Shorts" },
@@ -482,6 +483,9 @@
     },
     "showreel-145-cutdot": {
       "title": "Notification dot cut in half on a round avatar? CSS fix #Shorts"
+    },
+    "showreel-146-cartbar": {
+      "title": "Free delivery progress bar overflows the cart? CSS fix #Shorts"
     },
     "showreel-136-badgespill": {
       "title": "Notification badge CSS: keep 128 inside the circle #Shorts"

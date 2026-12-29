@@ -8,6 +8,10 @@ Format (at most 6 lines):
 
 
 
+## 29 Dec 2026 ~22:10 IST · 146-cartbar, the fourth of six web trials, for approval
+- Sat 2 Jan 12:00: a food app's free delivery bar grows out of the cart once the order is over the limit; max-width: 100% stops it. Rendered, stored, passed by the coordinator on twelve frames. 114-nightlogo stands in until it is approved.
+- Lesson: unfinished files of the next film in the same folder make npm run check fail; push only after a clean check (`npm run check && git push`).
+
 ## 29 Dec 2026 ~21:40 IST · 145-cutdot, the third of six web trials, for approval
 - Fri 1 Jan 12:00: a cat's round chat photo cuts its message dot in half, and a party hat loses its top. Rendered, stored, passed by the coordinator on twelve frames. 136-badgespill stands in for it; it is not approved yet, so one yes for either is enough.
 - Lesson: a cut "1" is not readable, open on a 3 with the slice falling. TEXT CLEAR can hit on edge pixels of a scaled round badge: will-change: transform on it settles them.
@@ -6067,3 +6071,4 @@ showreel-c3-why-escalator-brushes (Blender finish run 51511564870, 26.0 s, 38,63
 - 29 Dec (app thread): re.toggle No 42, the headphones sketch film, for approval: Fri 8 Jan, 4 PM only (extra piece; showreel-toggle-42-sketch-headphones).
 - 29 Dec (app thread): two web trials on one day: `"standsIn": true` in design/trial-plan.json on the approved one; the new one goes once approved, else the approved one, never both (design/auto-post.md).
 - 29 Dec (app thread): two pieces for one time and neither approved: the app says "one of these two goes up, one OK is enough" on both.
+- 29 Dec (app thread): re.toggle No 43, the city bike sketch film, for approval: Sun 10 Jan, 4 PM only (extra piece; showreel-toggle-43-sketch-bike).
