@@ -1,7 +1,7 @@
 # Review: showreel-story-22-grandad (story, postOn 2027-01-05 postAt 13:00 IST)
 
 IDEA: "Every Sunday, Grandad breaks his phone." Giant letters, a torch in his face, plane mode: she fixes it in ten seconds and stays three hours. She finds his list, How to break it, with next Sunday's trick on it. She doesn't say so: "I can't fix this one today, Grandad. I'll have to come on Wednesday too." He crosses the last trick off and writes "Wednesday: cake".
-STEP: the coordinator passed the rough moving draft on 29 Dec, on frames, with three changes, all in: the phone in Chinese is seen before her answer, her finger goes down the list, the torch lights his face. Waits for its full film; hidden until then.
+STEP: the coordinator passed the rough moving draft on 29 Dec, on frames, with three changes, all in: the phone in Chinese is seen before her answer, her finger goes down the list, the torch lights his face. Full film rendered and stored 29 Dec; looked at one frame a second and passed by the coordinator the same day. In the app for approval.
 BEFORE: third story in the direction of 29 Dec (two people, one misunderstanding, a kind turn). The red glove keeps this day until this film is approved, then moves to Tue 12 Jan.
 Blender film (scripts/blender/story_grandad.py, 858 frames); it is rendered by blender.yml and put together by blender-finish.yml.
 

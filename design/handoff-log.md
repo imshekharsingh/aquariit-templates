@@ -8,6 +8,25 @@ Format (at most 6 lines):
 
 
 
+## 29 Dec 2026 ~22:10 IST · 146-cartbar, the fourth of six web trials, for approval
+- Sat 2 Jan 12:00: a food app's free delivery bar grows out of the cart once the order is over the limit; max-width: 100% stops it. Rendered, stored, passed by the coordinator on twelve frames. 114-nightlogo stands in until it is approved.
+- Lesson: unfinished files of the next film in the same folder make npm run check fail; push only after a clean check (`npm run check && git push`).
+
+## 29 Dec 2026 ~21:40 IST · 145-cutdot, the third of six web trials, for approval
+- Fri 1 Jan 12:00: a cat's round chat photo cuts its message dot in half, and a party hat loses its top. Rendered, stored, passed by the coordinator on twelve frames. 136-badgespill stands in for it; it is not approved yet, so one yes for either is enough.
+- Lesson: a cut "1" is not readable, open on a 3 with the slice falling. TEXT CLEAR can hit on edge pixels of a scaled round badge: will-change: transform on it settles them.
+
+## 29 Dec 2026 ~21:30 IST · claude/project-thread-bauu45 · One Last Thing: "Grandad breaks his phone every Sunday" and "Wrong number, every night" are in the app for approval
+- Both full films are stored and passed; planned Tue 5 Jan and Thu 7 Jan, 1 PM. The red glove and the gate stand in until they are approved; then those two need later days (12 and 13 Jan are kept for them).
+
+## 29 Dec 2026 ~21:00 IST · 144-splitstars, the second of six web trials, for approval
+- Thu 31 Dec 12:00: a five star hotel looks like four, because the last star drops to a second line. Rendered, stored, passed by the coordinator on twelve frames. 106-photoburst (approved) stands in until it is approved.
+- Lesson: a pale app screen fails the near-white check at phone size; use a dark app screen, or a photo at about 0.9 brightness.
+
+## 29 Dec 2026 ~19:45 IST · claude/trial-mappin · 143-pondpin, the first of six web trials from an outside list of ideas
+- Client 29 Dec: the daily web trials test the ideas of an outside analysis he pasted, from Wed 30 Dec; main reels keep our direction. 143-pondpin (a cafe's map pin stands in the duck pond, then in the sea) is for Wed 30 Dec 13:00; 105-menugap stays that day's stand-in.
+- scripts/blender/pondtown.py makes the town, the pin and the duck. A pin's place is the real CSS arithmetic: 100 x 134 px, left and top on the roof.
+- Lessons: a script may not end on "cafe" with an accent (the last word is then not heard as such); short sentences count as too fast above 4 words a second, so split a long one and add a comma instead of slowing the voice.
 ## 29 Dec 2026 ~19:00 IST · claude/project-thread-oy02ej · 142-whichcancel in the app for Mon 11 Jan
 - 142 is up for approval; 107-innerradius (hidden until 4 Jan) stands in for it. npm run check accepts one more follow line, only for web films posting from 6 Jan: "Follow for small details that make apps feel good." (design/follow-fix.md).
 
@@ -6049,3 +6068,8 @@ showreel-c3-why-escalator-brushes (Blender finish run 51511564870, 26.0 s, 38,63
 - 29 Dec 15:30 IST (app thread): Aquarii Technologies film 11 (showreel-aquarii-11-robot), 2027-01-11 13:00, for approval.
 - 29 Dec 15:30 IST (app thread): Aquarii Technologies film 12 (showreel-aquarii-12-later), 2027-01-13 13:00, for approval.
 - 29 Dec (app thread): day names keep their capital inside a sentence on the approve page ("it goes up Mon 4 Jan").
+- 29 Dec (app thread): re.toggle No 42, the headphones sketch film, for approval: Fri 8 Jan, 4 PM only (extra piece; showreel-toggle-42-sketch-headphones).
+- 29 Dec (app thread): two web trials on one day: `"standsIn": true` in design/trial-plan.json on the approved one; the new one goes once approved, else the approved one, never both (design/auto-post.md).
+- 29 Dec (app thread): two pieces for one time and neither approved: the app says "one of these two goes up, one OK is enough" on both.
+- 29 Dec (app thread): re.toggle No 43, the city bike sketch film, for approval: Sun 10 Jan, 4 PM only (extra piece; showreel-toggle-43-sketch-bike).
+- 29 Dec (app thread): re.toggle goes up to five times a day, 7, 9, 11 AM, 1 and 5 PM, approved films only (queue_slots in design/auto-post.json; sketch films 4 PM, New year 11 PM). After the audit cup goes before domino; typing and how many not before 10 Jan.

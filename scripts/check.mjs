@@ -148,6 +148,10 @@ if (caps) for (const [name, j] of Object.entries(caps)) {
 // 4d2b. Instagram's AI info label, per reel (27 Dec 2026; scripts/ai-label.mjs)
 if (caps) for (const p of labelProblems(JSON.parse(readFileSync(join(root, 'design/auto-post.json'), 'utf8')), caps, readFileSync(join(root, 'templates/index.html'), 'utf8'))) err(p);
 
+// a stand-in for a web trial (design/auto-post.md): one approved trial and one new one on the same day, in the two lists of design/trial-plan.json
+{ const tp = JSON.parse(readFileSync(new URL('../design/trial-plan.json', import.meta.url), 'utf8')), on = (l, d) => (tp[l] || []).filter((x) => x.day === d && x.reel);
+  for (const [l, o] of [['queue', 'reposts'], ['reposts', 'queue']]) for (const x of tp[l] || []) if (x.standsIn != null && (x.standsIn !== true || on(l, x.day).length !== 1 || on(o, x.day).length !== 1 || on(o, x.day)[0].standsIn || on(o, x.day)[0].reel === x.reel))
+    err(`design/trial-plan.json ${l} ${x.day}: "standsIn": true goes on the approved trial only, and the new one stands once in "${o}" for the same day (design/auto-post.md, a stand-in for a web trial)`); }
 // 4d3. follow fix (client yes, 23 Dec 2026; design/follow-fix.md): every visible web reel posting from 24 Dec carries the series tag + follow line
 // ("series" in its config: { "n": <next number> } for main reels, {} for trials; scripts/kit/series.js via seek.mjs) and a caption that says "one-line fix".
 if (caps) {

@@ -10742,6 +10742,53 @@
   "format": "showdown",
   "device": "home"
  },
+ "showreel-146-cartbar": {
+  "channel": "web",
+  "postOn": "2027-01-02",
+  "postAt": "12:00",
+  "hidden": false,
+  "looked": {
+   "ok": true,
+   "line": "The free delivery bar fills up and then drives right out of the cart. One line makes it stop at the end. Please play it with sound.",
+   "by": "coordinator 29 Dec 22:02 IST (frames)",
+   "at": "2026-12-29T16:32:00Z"
+  },
+  "askNote": "New trial. Please play it with sound. The studio checked the picture and the cover, but nobody has listened to the sound.",
+  "caption": "The free delivery bar just drove out of the cart? 🛵 You're over the limit, and it doesn't know when to stop.\n\nThe bar's length is your total against the free delivery amount. $18 of $25 is 72 percent. Add a cake and it's $36, which is 144 percent, so the bar gets longer than the line it runs on.\n\nOne line gives it an end:\n\n.bar {\n  max-width: 100%;\n}\n\nNow it fills up, reaches the end and stays there, however much you order.\n\nThe same goes for any bar that can pass its goal: steps in a day, water, money saved.\n\nSource: MDN, max-width.\n\nFollow for a one-line fix every day.\nWhat do you add to the cart just to get free delivery? 👇",
+  "aiLabel": false,
+  "about": "Web trial for Sat 2 Jan, fourth of six from an outside list of ideas: the free delivery bar grows past its track and out of the cart once the order is over the limit; max-width: 100% stops it at the end.",
+  "concept": "A food app's cart with a pizza and a strawberry cake; a small scooter rides the end of the free delivery bar out of the cart, then stops at the end of its track.",
+  "hashtags": [
+   "#css",
+   "#webdev",
+   "#uidesign",
+   "#ecommerce",
+   "#frontend"
+  ],
+  "keywords": [
+   "progress bar overflow css",
+   "css max-width 100%",
+   "free shipping progress bar",
+   "progress bar over 100 percent",
+   "cart progress bar css",
+   "progress bar goes outside container"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a red delivery scooter riding a green bar out of the cart",
+   "hookType": "question",
+   "lengthS": 19,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.5
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-146-cartbar.jpg"
+  }
+ },
  "showreel-114-nightlogo": {
   "channel": "web",
   "engine": "blender",
@@ -11383,7 +11430,8 @@
    "at": "2026-12-24T14:41:00Z"
   },
   "askNote": "Play it with sound at least once: it opens on a short, soft alarm beep. The studio checked the sound only on meters; nobody has heard it yet.",
-  "onlyOn": "2026-12-31"
+  "onlyOn": "2026-12-31",
+  "queueFrom": "2026-12-31 13:00"
  },
  "showreel-toggle-9-lock": {
   "channel": "toggle",
@@ -11428,7 +11476,8 @@
   },
   "askNote": "Play it with sound at least once. The studio checked the sound only on meters; nobody has heard it yet.",
   "igAiLabel": true,
-  "onlyOn": "2027-01-01"
+  "onlyOn": "2027-01-01",
+  "queueFrom": "2027-01-01 13:00"
  },
  "showreel-toggle-10-undo": {
   "channel": "toggle",
@@ -11970,7 +12019,8 @@
    "by": "coordinator",
    "at": "2026-12-25T01:12:00Z"
   },
-  "askNote": "Please play this one with sound. All its sounds are real recordings, and the studio could only check them on meters."
+  "askNote": "Please play this one with sound. All its sounds are real recordings, and the studio could only check them on meters.",
+  "standsInFor": "showreel-story-22-grandad"
  },
  "showreel-story-13-first-night": {
   "channel": "story",
@@ -12114,7 +12164,8 @@
    "line": "Frames of the stored final passed; judged on frames, not on sound",
    "by": "coordinator",
    "at": "2026-12-25T11:58:34Z"
-  }
+  },
+  "standsInFor": "showreel-story-23-wrong-number"
  },
  "showreel-story-16-fridge": {
   "channel": "story",
@@ -13266,6 +13317,147 @@
   },
   "askNote": "New reel. Please play it with sound. The studio checked the picture and the cover, but nobody has listened to the sound."
  },
+ "showreel-143-pondpin": {
+  "channel": "web",
+  "postOn": "2026-12-30",
+  "postAt": "13:00",
+  "hidden": false,
+  "looked": {
+   "ok": true,
+   "line": "The café's pin stands in the duck pond, and in the sea when you zoom out. One line puts its tip on the café and keeps it there. Please play it with sound.",
+   "by": "coordinator 29 Dec 20:01 IST (frames)",
+   "at": "2026-12-29T14:31:00Z"
+  },
+  "askNote": "New trial. Please play it with sound. The studio checked the picture and the cover, but nobody has listened to the sound.",
+  "caption": "The café pin is standing in the duck pond? 🦆 Zoom out, and the same pin is standing in the sea.\n\nThe map knows where the café is. But the web places a box by its top left corner, and the tip of a pin is at the bottom, in the middle. The gap between the two never shrinks when you zoom out, so on a small map it's a whole beach.\n\nOne line moves the tip onto the spot:\n\n.pin {\n  position: absolute;\n  left: 40%;\n  top: 30%;\n  translate: -50% -100%;\n}\n\nleft and top are the café. Then half the pin's own width to the left, and its full height up.\n\nThis is for pins you place yourself. Map libraries often have a setting for it, look for \"anchor\".\n\nSource: MDN, translate.\n\nFollow for a one-line fix every day.\nYou're lost and the pin looks wrong. A, trust the map, or B, trust your own eyes? 👇",
+  "aiLabel": false,
+  "about": "Web trial for Wed 30 Dec, first of six from an outside list of ideas: a cafe's map pin stands in the duck pond, and in the sea when you zoom out, because it is held by its corner; one line puts the tip on the cafe.",
+  "concept": "A small town from above with a glossy red pin; pond, then sea, then the corner, then half left and full height up. Ends on a choice: trust the map or your eyes.",
+  "hashtags": [
+   "#css",
+   "#webdev",
+   "#uidesign",
+   "#maps",
+   "#frontend"
+  ],
+  "keywords": [
+   "map pin wrong position css",
+   "css translate -50% -100%",
+   "custom map marker css",
+   "map marker anchor bottom",
+   "marker moves when zooming",
+   "css position a map pin"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a glossy red map pin standing in a duck pond beside a cafe, in a small town from above",
+   "hookType": "question",
+   "lengthS": 23,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.7
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-143-pondpin.jpg"
+  }
+ },
+ "showreel-144-splitstars": {
+  "channel": "web",
+  "postOn": "2026-12-31",
+  "postAt": "12:00",
+  "hidden": false,
+  "looked": {
+   "ok": true,
+   "line": "A five star hotel looks like four, because the last star drops to a line of its own. One line keeps all five together on every phone. Please play it with sound.",
+   "by": "coordinator 29 Dec 20:55 IST (frames)",
+   "at": "2026-12-29T15:25:00Z"
+  },
+  "askNote": "New trial. Please play it with sound. The studio checked the picture and the cover, but nobody has listened to the sound.",
+  "caption": "A five star hotel that looks like four? ⭐ The last star has dropped to a line of its own, and on a smaller phone two of them drop.\n\nSmall icons in a row behave like words in a sentence. When the line is full, the next one goes to a new line.\n\nOne line keeps them together:\n\n.stars {\n  display: flex;\n}\n\nNow the five share one row, and when the screen gets narrow they all shrink a little instead.\n\nThat works for stars drawn as SVG icons. If yours are image files, add this too:\n\n.stars img {\n  min-width: 0;\n  object-fit: contain;\n}\n\nSource: MDN, flex.\n\nFollow for a one-line fix every day.\nWhat did an app get wrong on your last hotel booking? 👇",
+  "aiLabel": false,
+  "about": "Web trial for Thu 31 Dec, second of six from an outside list of ideas: a five star hotel looks like four because the last star drops to a second line; display: flex keeps the five in one row.",
+  "concept": "A hotel by the sea in a booking app on a phone, five big gold stars; the fifth hops for the gap and drops back, on a smaller phone two fall, then one row at every width.",
+  "hashtags": [
+   "#css",
+   "#flexbox",
+   "#webdev",
+   "#uidesign",
+   "#frontend"
+  ],
+  "keywords": [
+   "star rating css",
+   "stars wrap to second line",
+   "css display flex row",
+   "five star rating icons",
+   "flex shrink icons",
+   "keep icons on one line css"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "five glossy gold stars under a photo of a seaside hotel, the fifth fallen to its own line",
+   "hookType": "question",
+   "lengthS": 22,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.5
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-144-splitstars.jpg"
+  }
+ },
+ "showreel-145-cutdot": {
+  "channel": "web",
+  "postOn": "2027-01-01",
+  "postAt": "12:00",
+  "hidden": false,
+  "looked": {
+   "ok": true,
+   "line": "On New Year's Day a cat's photo cuts its own message dot in half, and then its party hat. One line stops the cutting. Please play it with sound.",
+   "by": "coordinator 29 Dec 21:32 IST (frames)",
+   "at": "2026-12-29T16:02:00Z"
+  },
+  "askNote": "New trial. Please play it with sound. The studio checked the picture and the cover, but nobody has listened to the sound.",
+  "caption": "The red dot on your friend's photo is cut in half? ✂️ Even a New Year hat loses its top.\n\nSomeone made the photo round by cutting everything that sticks out of its box. The dot sits on the edge of that box, so it gets cut too.\n\nCut the photo, not the box:\n\n.pic {\n  position: relative;\n  overflow: visible;\n}\n\n.pic img {\n  border-radius: 50%;\n}\n\nThe photo stays round by itself, and whatever sits on top of it stays whole.\n\nIf the dot is still cut, look one box further out: a list that scrolls cuts whatever sticks out of it as well. Give that list a little padding.\n\nSource: MDN, overflow.\n\nFollow for a one-line fix every day.\nFive new messages. A, open them now, or B, leave the dot? 👇",
+  "aiLabel": false,
+  "about": "Web trial for Fri 1 Jan, third of six from an outside list of ideas: the red message dot on a round photo is cut in half; overflow: visible on the box and the round corners on the photo itself keep it whole.",
+  "concept": "A chat on New Year's Day: a ginger cat in a round photo, its red dot sliced by the circle, a New Year hat that loses its top, then both whole.",
+  "hashtags": [
+   "#css",
+   "#webdev",
+   "#uidesign",
+   "#avatar",
+   "#frontend"
+  ],
+  "keywords": [
+   "notification badge cut off css",
+   "overflow hidden cuts badge",
+   "avatar with notification dot css",
+   "round avatar border radius",
+   "css overflow visible",
+   "badge on profile picture css"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a cat in a round chat photo with its red message dot sliced off at the edge",
+   "hookType": "question",
+   "lengthS": 20,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.5
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-145-cutdot.jpg"
+  }
+ },
  "showreel-136-badgespill": {
   "channel": "web",
   "postOn": "2027-01-01",
@@ -13468,7 +13660,7 @@
   "note": "29 Dec 2026: made by thread 'Run One Last Thing', which sends the video, cover and words. Uploads only on the client's approval in the app. The red glove keeps this day until this film is approved.",
   "postOn": "2027-01-05",
   "postAt": "13:00",
-  "hidden": true,
+  "hidden": false,
   "aiLabel": false,
   "caption": "Every Sunday, Grandad breaks his phone.\nFixing it takes ten seconds. I stay for three hours.\n\nA short animated story about a granddaughter, her grandad and a list she wasn't meant to find.\n\nFollow for another small story.\nWhat does someone in your family ask you to fix, just so you'll visit?",
   "concept": "One Last Thing Nº 22: every Sunday a grandad's phone is broken in a new way and his granddaughter comes to fix it. She finds his handwritten list, How to break it. She doesn't say so. She can't fix this one today, she'll have to come on Wednesday too; he crosses the next trick off and writes: Wednesday: cake.",
@@ -13490,6 +13682,12 @@
   "cover": {
    "image": "scripts/cover/art/showreel-story-22-grandad.jpg"
   },
+  "looked": {
+   "ok": true,
+   "line": "Grandad breaks his phone every Sunday so the visit lasts longer. Then the grandchild finds the list. Please play it with sound.",
+   "by": "coordinator",
+   "at": "2026-12-29T15:52:00Z"
+  },
   "askNote": "Please play this one with sound. All its sounds are real recordings, and the studio could only check them on meters."
  },
  "showreel-story-23-wrong-number": {
@@ -13498,7 +13696,7 @@
   "note": "29 Dec 2026: made by thread 'Run One Last Thing', which sends the video, cover and words. Uploads only on the client's approval in the app. The gate for two keeps this day until this film is approved.",
   "postOn": "2027-01-07",
   "postAt": "13:00",
-  "hidden": true,
+  "hidden": false,
   "aiLabel": false,
   "caption": "A wrong number texts me every night. I never told him he had the wrong person.\n\nA short animated story about a new flat, an old man and somebody who asks.\n\nFollow for short stories about people who care and don't know how to say it.\nWho still asks if you got home safe?",
   "concept": "One Last Thing Nº 23: an old man texts the wrong number every night to ask if Anna locked the door. She plays along, and her bare new flat slowly fills up. When she tells him the truth, he knows: Anna is sitting next to him. She had written 'thank you for asking', so he kept asking.",
@@ -13519,6 +13717,12 @@
   ],
   "cover": {
    "image": "scripts/cover/art/showreel-story-23-wrong-number.jpg"
+  },
+  "looked": {
+   "ok": true,
+   "line": "A stranger's nightly wrong number turns out to be no mistake. Please play it with sound.",
+   "by": "coordinator",
+   "at": "2026-12-29T15:52:00Z"
   },
   "askNote": "Please play this one with sound. All its sounds are real recordings, and the studio could only check them on meters."
  },
@@ -14344,7 +14548,8 @@
   "askNote": "From your note: the keyboard and its thud are gone. Each dot now comes up with one soft, wobbly drop of water. The picture is the same.",
   "slotNote": "27 Dec 2026: re.toggle runs at least five pieces a day from Tue 29 Dec, every two hours (client, 27 Dec 19:36 IST). The studio uploads it, so no push reminder.",
   "noReminder": true,
-  "queueNo": 6
+  "queueNo": 6,
+  "queueFrom": "2027-01-10 00:00"
  },
  "showreel-toggle-21-weather": {
   "channel": "toggle",
@@ -14621,7 +14826,7 @@
   "askNote": "The music notes are gone. Only real wooden hits, one for each tile. The picture is the same.",
   "slotNote": "27 Dec 2026: re.toggle runs at least five pieces a day from Tue 29 Dec, every two hours (client, 27 Dec 19:36 IST). The studio uploads it, so no push reminder.",
   "noReminder": true,
-  "queueNo": 1
+  "queueNo": 2
  },
  "showreel-toggle-33-cup": {
   "channel": "toggle",
@@ -14668,7 +14873,7 @@
   "askNote": "Looked at in frames: one coffee cup through a whole day, with the light, shadow and colour changing all the way. Nobody has listened to it yet, so please play it with sound.",
   "slotNote": "27 Dec 2026: re.toggle runs at least five pieces a day from Tue 29 Dec, every two hours (client, 27 Dec 19:36 IST). The studio uploads it, so no push reminder.",
   "noReminder": true,
-  "queueNo": 2
+  "queueNo": 1
  },
  "showreel-toggle-34-wind": {
   "channel": "toggle",
@@ -14997,7 +15202,8 @@
   "askNote": "Watch it once without looking for the answer, then count. Play it with sound; the studio can only measure sound, not hear it.",
   "slotNote": "27 Dec 2026: re.toggle runs at least five pieces a day from Tue 29 Dec, every two hours (client, 27 Dec 19:36 IST). The studio uploads it, so no push reminder.",
   "noReminder": true,
-  "queueNo": 4
+  "queueNo": 4,
+  "queueFrom": "2027-01-10 00:00"
  },
  "showreel-131-noask": {
   "channel": "web",
@@ -15142,7 +15348,7 @@
   "slotNote": "27 Dec 2026: re.toggle runs at least five pieces a day from Tue 29 Dec, every two hours (client, 27 Dec 19:36 IST). The studio uploads it, so no push reminder.",
   "noReminder": true,
   "onlyOn": "2027-01-02",
-  "queueExtra": true
+  "queueFrom": "2027-01-02 16:00"
  },
  "showreel-toggle-38-sketch-kettle": {
   "channel": "toggle",
@@ -15184,13 +15390,13 @@
   "slotNote": "27 Dec 2026: re.toggle runs at least five pieces a day from Tue 29 Dec, every two hours (client, 27 Dec 19:36 IST). The studio uploads it, so no push reminder.",
   "noReminder": true,
   "onlyOn": "2027-01-04",
-  "queueExtra": true,
   "looked": {
    "ok": true,
    "line": "A few pencil lines become a modern black kettle, and its steam writes the name on the wall. Please play it with sound.",
    "by": "the coordinator, 29 Dec 16:22 IST (picture, not sound)",
    "at": "2026-12-29T10:52:00Z"
-  }
+  },
+  "queueFrom": "2027-01-04 16:00"
  },
  "showreel-toggle-39-sketch-fan": {
   "channel": "toggle",
@@ -15238,7 +15444,7 @@
   "slotNote": "27 Dec 2026: re.toggle runs at least five pieces a day from Tue 29 Dec, every two hours (client, 27 Dec 19:36 IST). The studio uploads it, so no push reminder.",
   "noReminder": true,
   "onlyOn": "2027-01-06",
-  "queueExtra": true
+  "queueFrom": "2027-01-06 16:00"
  },
  "showreel-138-tvcinema": {
   "channel": "web",
@@ -16508,5 +16714,101 @@
    "by": "coordinator 29 Dec 18:48 IST (frames)",
    "at": "2026-12-29T13:18:00Z"
   }
+ },
+ "showreel-toggle-42-sketch-headphones": {
+  "channel": "toggle",
+  "title": "From sketch to silence",
+  "note": "27 Dec 2026: made by thread 'Run re.toggle (ongoing)'. Film made by toggle-film.yml. Uploads only on the client's approval in the app.",
+  "postOn": "2027-01-08",
+  "postAt": "16:00",
+  "hidden": false,
+  "aiLabel": false,
+  "igAiLabel": true,
+  "caption": "Drawn, built, and then the whole room goes quiet.\n\nHeadphones go from a pencil sketch to loose parts to one finished pair, in a satisfying 3D animation. The headphones and their brand are made up.\n\nWhat would you play first?\n\nSound on, every sound is a real recording. Follow for one ordinary thing a day, made beautiful.",
+  "concept": "re.toggle No 42: A pencil draws a pair of headphones, the drawing lifts off the wall, and the parts rain in, line up and snap together. A touch on the dial sends soft waves through the room, which turns deep blue, and the name of an invented brand appears.",
+  "about": "A pencil draws a pair of headphones, the drawing lifts off the wall, and the parts rain in, line up and snap together. A touch on the dial sends soft waves through the room, which turns deep blue, and the name of an invented brand appears.",
+  "hashtags": [
+   "#productdesign",
+   "#satisfying",
+   "#3danimation",
+   "#uidesign",
+   "#motiondesign"
+  ],
+  "keywords": [
+   "headphones",
+   "product design",
+   "industrial design sketch",
+   "exploded view animation",
+   "sketch to product",
+   "satisfying 3d animation"
+  ],
+  "style": {
+   "lengthS": 17.6,
+   "hero": "white over-ear headphones with dark cushions",
+   "look": "cool pale window light that turns deep blue, one blue accent inside"
+  },
+  "sources": [],
+  "cover": {
+   "image": "scripts/cover/art/showreel-toggle-42-sketch-headphones.jpg"
+  },
+  "looked": {
+   "ok": true,
+   "line": "A pencil sketch becomes real headphones: the parts rain in and snap together, then the room turns blue.",
+   "by": "the coordinator, 29 Dec 17:56 IST (picture, not sound)",
+   "at": "2026-12-29T12:26:00Z"
+  },
+  "askNote": "A new sketch film for Fri 8 Jan: a pencil sketch becomes real headphones. Nobody has heard it yet, so please play it with sound.",
+  "slotNote": "27 Dec 2026: re.toggle runs at least five pieces a day from Tue 29 Dec, every two hours (client, 27 Dec 19:36 IST). The studio uploads it, so no push reminder.",
+  "noReminder": true,
+  "onlyOn": "2027-01-08",
+  "queueFrom": "2027-01-08 16:00"
+ },
+ "showreel-toggle-43-sketch-bike": {
+  "channel": "toggle",
+  "title": "From sketch to street",
+  "note": "27 Dec 2026: made by thread 'Run re.toggle (ongoing)'. Film made by toggle-film.yml. Uploads only on the client's approval in the app.",
+  "postOn": "2027-01-10",
+  "postAt": "16:00",
+  "hidden": false,
+  "aiLabel": false,
+  "igAiLabel": true,
+  "caption": "Two circles and a line. By dusk it rides.\n\nA city bike goes from a pencil sketch to bare metal to its first evening ride, in a satisfying 3D animation. The bike and its brand are made up.\n\nWhere would you ride first?\n\nSound on, every sound is a real recording. Follow for one ordinary thing a day, made beautiful.",
+  "concept": "re.toggle No 43: A pencil draws two circles and a few lines, the lines grow into tyres, spokes and bare metal tubes, and the frame turns yellow. Dusk falls, the headlight comes on and writes the name of an invented brand on the wall as the bike rolls in.",
+  "about": "A pencil draws two circles and a few lines, the lines grow into tyres, spokes and bare metal tubes, and the frame turns yellow. Dusk falls, the headlight comes on and writes the name of an invented brand on the wall as the bike rolls in.",
+  "hashtags": [
+   "#bicycle",
+   "#satisfying",
+   "#3danimation",
+   "#uidesign",
+   "#motiondesign"
+  ],
+  "keywords": [
+   "city bike",
+   "bicycle design",
+   "product design",
+   "industrial design sketch",
+   "sketch to product",
+   "satisfying 3d animation"
+  ],
+  "style": {
+   "lengthS": 17.0,
+   "hero": "a yellow city bike with a round headlight",
+   "look": "cool pale window light turning to a violet dusk, one yellow object"
+  },
+  "sources": [],
+  "cover": {
+   "image": "scripts/cover/art/showreel-toggle-43-sketch-bike.jpg"
+  },
+  "looked": {
+   "ok": true,
+   "line": "A pencil sketch becomes a yellow city bike, dusk falls, and its headlight writes the name on the wall.",
+   "by": "the coordinator, 29 Dec 21:06 IST (picture, not sound)",
+   "at": "2026-12-29T15:36:00Z"
+  },
+  "askNote": "A new sketch film for Sun 10 Jan: two pencil circles become a yellow city bike. Nobody has heard it yet, so please play it with sound.",
+  "slotNote": "27 Dec 2026: re.toggle runs at least five pieces a day from Tue 29 Dec, every two hours (client, 27 Dec 19:36 IST). The studio uploads it, so no push reminder.",
+  "noReminder": true,
+  "onlyOn": "2027-01-10",
+  "queueFrom": "2027-01-10 16:00"
  }
 }
