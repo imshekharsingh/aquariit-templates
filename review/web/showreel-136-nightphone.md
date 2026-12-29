@@ -1,4 +1,4 @@
-# showreel-136-nightphone (main web reel no number, post Wed 30 Dec 14:00 IST)
+# showreel-136-nightphone (main web reel no number, post Thu 31 Dec 14:00 IST)
 
 ## REEL CARD (studio-handover)
 IDEA: in bed you switch dark mode on, the page goes dark, and four boxes still glare: the date, the list, the tick box and the scroll bar are drawn by the browser, and nobody told it to go dark; color-scheme: dark tells it.

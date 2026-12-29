@@ -6011,3 +6011,4 @@ showreel-c3-why-escalator-brushes (Blender finish run 51511564870, 26.0 s, 38,63
 - 29 Dec 14:26 IST (app thread): Aquarii Technologies film 8 (showreel-aquarii-8-allow), 2027-01-05 13:00, for approval.
 - 29 Dec 2026 ~15:00 IST (web build thread): showreel-136-badgespill rendered, stored and shown in the app for approval, web trial Fri 1 Jan 12:00.
 - 29 Dec 14:55 IST (web): 136-nightphone (Wed 30 Dec, 14:00) goes into the app for approval, 125 stands in for it; 106-headshake moves to Sat 9 Jan and 97-listsort to Wed 6 Jan, both hidden and rendering again with a bright title and no number; Lab row web-headshake removed.
+- 29 Dec 15:30 IST (web): 138-tvcinema (TV menus) for approval on Wed 30 Dec, 125 stands in; 136-nightphone moves to Thu 31 Dec, 110 stands in; 107-innerradius moves to Mon 11 Jan, hidden, renders again; 133 (Fri 1 Jan) with its new opening for approval.
