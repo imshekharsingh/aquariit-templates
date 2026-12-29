@@ -97,6 +97,11 @@ Format (at most 6 lines):
 - 133-easyslide (Nº 90) is stored and shown for the client's approval; 124-popvanish steps back once it is approved (standsInFor).
 - New, hidden, in the render queue: 138-tvcinema (Wed 6 Jan, Nº 95) and 137-goodpause (Fri 8 Jan, Nº 97). Both end by going back to their first picture, so they loop. Each code sample ran in Chromium.
 - 132-mapglide stays out until the client answers about the calm check.
+## 29 Dec 2026 ~11:45 IST · claude/project-thread-iesdyf · a page people can ask for in a comment, switched off
+- From the client's reference 76: when a viewer comments one word under a listed web reel, the app sends one private message with a link to a public page with the motions running and the complete code. Client yes 29 Dec 11:12 IST, with an approval guard: he approves each film's exact message in the app, and one switch stops all. Nothing sends yet: ready is false in design/comment-gifts.json until the privacy page is live and a test from an account with no link to us has passed.
+- Safety look 29 Dec: sends only when Instagram says who wrote the comment; rows go after 28 days from the daily timer; the check refuses ready: true without the privacy text.
+- New: /tips/slider/ and /tips/menu/ (scripts/build-tip-pages.mjs; the page runs the very file it shows), src/gifts.js, scripts/gifts-send.mjs on the hourly number read, scripts/qa/gifts-test.mjs. /tips/<word>/ is public like /tips/.
+
 ## 29 Dec 2026 ~11:00 IST · claude/project-thread-hubgp9 · all twelve web objects dark
 - objectset.py and OBJECTS.md: the other nine objects are relit in the same dark look as glass, popcorn and meter. They serve the coming topics; no remakes of single-fix films (coordinator, 29 Dec).
 - 134-glasssheet and 135-popcornpick are rendered, stored and shown in the app for the client's approval (Mon 4 and Wed 6 Jan). 126 and 119 stand in until each is approved. Nobody has heard the sound.

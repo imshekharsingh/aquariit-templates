@@ -1,0 +1,25 @@
+{
+ "about": "Comment a word, get the page (client, 29 Dec 2026: 'we can do it. But should we have approval guard in place?'). A viewer who comments just the word under this reel gets ONE private message with the page (src/gifts.js). Nothing goes out unless ready is true (one test from an account with no link to us has passed, and the privacy page says so), the client approved this film's exact message in the app, and sending is not switched off there. A new word, page or text here needs his yes again. A caption offers the word only when ready is true. Web only.",
+ "gifts": [
+  {
+   "ready": false,
+   "ch": "web",
+   "reel": "showreel-133-easyslide",
+   "word": "SLIDER",
+   "also": [
+    "SLIDE"
+   ],
+   "page": "https://templates.aquariit.com/tips/slider/",
+   "text": "Here you go! All three motions are on this page, with the code ready to copy:\nhttps://templates.aquariit.com/tips/slider/\n\nPull the slider past the end and let go. That little bounce is our favourite 🙂 Which slider of yours gets it first?\n\n(This message sends itself, but we read every reply.)"
+  },
+  {
+   "ready": false,
+   "ch": "web",
+   "reel": "showreel-138-tvcinema",
+   "word": "MENU",
+   "also": [],
+   "page": "https://templates.aquariit.com/tips/menu/",
+   "text": "Lights down 🍿 Here is the menu from the reel, running, with the code ready to copy:\nhttps://templates.aquariit.com/tips/menu/\n\nPick a film and watch the whole screen take its colours. Which films would you put in yours?\n\n(This message sends itself, but we read every reply.)"
+  }
+ ]
+}

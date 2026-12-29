@@ -155,6 +155,13 @@ jobs:
           READ: ${{ inputs.read }}
         run: |
           h=$(TZ=Asia/Kolkata date +%-H); if [ "$READ" = numbers ] && [ "$h" -ge 18 ] && [ "$h" -lt 22 ]; then node scripts/messages-check.mjs; elif [ "$h" -lt 23 ]; then node scripts/messages-check.mjs often; else echo "MESSAGES: not this read"; fi
+      - name: Pages people asked for in a comment (scripts/gifts-send.mjs; design/comment-gifts.json) - the app sends them itself, only for films whose message the client approved; only counts come here
+        if: success() && (inputs.read == 'numbers' || inputs.read == 'recent') && inputs.comments != true && inputs.dry != true && inputs.state_only != true && inputs.profiles != true && inputs.post_check != true
+        continue-on-error: true
+        env:
+          BASIC_AUTH_USER: ${{ secrets.BASIC_AUTH_USER }}
+          BASIC_AUTH_PASS: ${{ secrets.BASIC_AUTH_PASS }}
+        run: node scripts/gifts-send.mjs
       - name: Audit numbers (the daily run reads AUDIT_CHANNELS from this step's log; scripts/audit-numbers.mjs; read-only, so a dry run shows it too)
         if: success() && inputs.comments != true && inputs.state_only != true && env.MODE == 'full'
         continue-on-error: true
