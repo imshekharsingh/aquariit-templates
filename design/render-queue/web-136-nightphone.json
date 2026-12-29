@@ -1,0 +1,14 @@
+{
+  "workflow": "showreel.yml",
+  "posts": "2026-12-30T14:00",
+  "since": "2026-12-29T11:00",
+  "order": 1,
+  "machines": 3,
+  "minutes": 20,
+  "inputs": {
+    "config": "scripts/explainer/136-nightphone.json",
+    "seconds": "22.7",
+    "parts": "3",
+    "finish": "no"
+  }
+}

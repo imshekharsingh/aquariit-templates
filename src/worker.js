@@ -1770,7 +1770,7 @@ async function autoOwned(env, db, caps) {
   const approvals = await autoApprovals(env, caps), es = autoEntries(approvals, caps).filter((e) => !e.trial && caps[e.reel]); if (!es.length) return new Set();
   const st = await autoState(env, await autoDb(env) || db, es.map((e) => e.reel), approvals);
   return new Set(es.filter((e) => { const c = (AUTO_CONFIG.channels || {})[e.ch], m = caps[e.reel];
-      return c && c.on && m.channel === e.ch && !st.holds.has(e.reel) && !m.hidden && (st.tries[e.reel] || 0) < (AUTO_CONFIG.max_attempts || 2); }).map((e) => e.reel));
+      return c && (c.on || c.soon) && m.channel === e.ch && !st.holds.has(e.reel) && !m.hidden && (st.tries[e.reel] || 0) < (AUTO_CONFIG.max_attempts || 2); }).map((e) => e.reel));
 }
 export async function autoPost(env, now = Date.now(), clock = () => now) {
   const db = await autoDb(env); if (!db) return { error: 'no db' };
@@ -1892,7 +1892,7 @@ async function autoApi(request, env) {
     const state = (!e.trial && st.uploaded.has(e.reel)) || (row && row.state === 'posted') ? 'posted' : row && row.state !== 'failed' ? 'posting' : st.holds.has(id) ? 'held' : !c.on || st.off.has(e.ch) ? 'off' : p && p.act === 'warn' ? 'problem' : row && row.state === 'failed' ? 'failed' : 'armed';
     return { reel: e.reel, key: e.key, ch: e.ch, postOn: e.postOn, postAt: e.postAt, title: hookLine(m.caption), state, why: p ? p.why : '', error: row && row.state === 'failed' ? row.error : null, permalink: row ? row.permalink : null, tries: st.tries[id] || 0, trial: e.trial };
   });
-  const channels = Object.fromEntries(Object.entries(AUTO_CONFIG.channels).map(([k, c]) => [k, { studio: !!c.on, app: !st.off.has(k), account: c.account || null, since: st.off.get(k) || null }]));
+  const channels = Object.fromEntries(Object.entries(AUTO_CONFIG.channels).map(([k, c]) => [k, { studio: !!c.on, soon: !c.on && !!c.soon, app: !st.off.has(k), account: c.account || null, since: st.off.get(k) || null }]));
   const beats = await beatsOf(db), log = ((await db.prepare('SELECT key, due, who, at, act FROM upload_log ORDER BY due DESC LIMIT 40').all()).results || []);   // which timer starts uploads, and the last starts of both
   return jres({ release: 'approval', trials: !!AUTO_CONFIG.trials, channels, reels, held: [...st.holds], timer: { small: beats.uploads || null, app: beats.app || null, log } });
   } catch { return jres({ error: 'db-unavailable' }, 503); }
