@@ -8,6 +8,9 @@ Format (at most 6 lines):
 
 
 
+## 29 Dec 2026 ~13:30 IST · claude/project-thread-hz8qq0 · 133 keeps the follow line of the running test
+- Film and caption say "Follow for a one-line fix every day." again, because the follow test runs until Tue 5 Jan (coordinator). The queue renders it from about 14:30 with this line; captions.json changes when the new film is stored.
+
 ## 29 Dec 2026 ~12:55 IST · claude/project-thread-hubgp9 · fine living room for 138
 - scripts/blender/sofa.py: a mug on the table, stronger wall glow, dark TV edge, checked blanket; the screen corners are unchanged. Fine pictures: project files web-send/objects/sofa/. Film pictures, shoes, places and records with their scripts: web-send/build/films138/fine/.
 
