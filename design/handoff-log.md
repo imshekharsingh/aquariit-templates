@@ -6072,3 +6072,4 @@ showreel-c3-why-escalator-brushes (Blender finish run 51511564870, 26.0 s, 38,63
 - 29 Dec (app thread): two web trials on one day: `"standsIn": true` in design/trial-plan.json on the approved one; the new one goes once approved, else the approved one, never both (design/auto-post.md).
 - 29 Dec (app thread): two pieces for one time and neither approved: the app says "one of these two goes up, one OK is enough" on both.
 - 29 Dec (app thread): re.toggle No 43, the city bike sketch film, for approval: Sun 10 Jan, 4 PM only (extra piece; showreel-toggle-43-sketch-bike).
+- 29 Dec (app thread): re.toggle goes up to five times a day, 7, 9, 11 AM, 1 and 5 PM, approved films only (queue_slots in design/auto-post.json; sketch films 4 PM, New year 11 PM). After the audit cup goes before domino; typing and how many not before 10 Jan.

@@ -11430,7 +11430,8 @@
    "at": "2026-12-24T14:41:00Z"
   },
   "askNote": "Play it with sound at least once: it opens on a short, soft alarm beep. The studio checked the sound only on meters; nobody has heard it yet.",
-  "onlyOn": "2026-12-31"
+  "onlyOn": "2026-12-31",
+  "queueFrom": "2026-12-31 13:00"
  },
  "showreel-toggle-9-lock": {
   "channel": "toggle",
@@ -11475,7 +11476,8 @@
   },
   "askNote": "Play it with sound at least once. The studio checked the sound only on meters; nobody has heard it yet.",
   "igAiLabel": true,
-  "onlyOn": "2027-01-01"
+  "onlyOn": "2027-01-01",
+  "queueFrom": "2027-01-01 13:00"
  },
  "showreel-toggle-10-undo": {
   "channel": "toggle",
@@ -14546,7 +14548,8 @@
   "askNote": "From your note: the keyboard and its thud are gone. Each dot now comes up with one soft, wobbly drop of water. The picture is the same.",
   "slotNote": "27 Dec 2026: re.toggle runs at least five pieces a day from Tue 29 Dec, every two hours (client, 27 Dec 19:36 IST). The studio uploads it, so no push reminder.",
   "noReminder": true,
-  "queueNo": 6
+  "queueNo": 6,
+  "queueFrom": "2027-01-10 00:00"
  },
  "showreel-toggle-21-weather": {
   "channel": "toggle",
@@ -14823,7 +14826,7 @@
   "askNote": "The music notes are gone. Only real wooden hits, one for each tile. The picture is the same.",
   "slotNote": "27 Dec 2026: re.toggle runs at least five pieces a day from Tue 29 Dec, every two hours (client, 27 Dec 19:36 IST). The studio uploads it, so no push reminder.",
   "noReminder": true,
-  "queueNo": 1
+  "queueNo": 2
  },
  "showreel-toggle-33-cup": {
   "channel": "toggle",
@@ -14870,7 +14873,7 @@
   "askNote": "Looked at in frames: one coffee cup through a whole day, with the light, shadow and colour changing all the way. Nobody has listened to it yet, so please play it with sound.",
   "slotNote": "27 Dec 2026: re.toggle runs at least five pieces a day from Tue 29 Dec, every two hours (client, 27 Dec 19:36 IST). The studio uploads it, so no push reminder.",
   "noReminder": true,
-  "queueNo": 2
+  "queueNo": 1
  },
  "showreel-toggle-34-wind": {
   "channel": "toggle",
@@ -15199,7 +15202,8 @@
   "askNote": "Watch it once without looking for the answer, then count. Play it with sound; the studio can only measure sound, not hear it.",
   "slotNote": "27 Dec 2026: re.toggle runs at least five pieces a day from Tue 29 Dec, every two hours (client, 27 Dec 19:36 IST). The studio uploads it, so no push reminder.",
   "noReminder": true,
-  "queueNo": 4
+  "queueNo": 4,
+  "queueFrom": "2027-01-10 00:00"
  },
  "showreel-131-noask": {
   "channel": "web",
@@ -15344,7 +15348,7 @@
   "slotNote": "27 Dec 2026: re.toggle runs at least five pieces a day from Tue 29 Dec, every two hours (client, 27 Dec 19:36 IST). The studio uploads it, so no push reminder.",
   "noReminder": true,
   "onlyOn": "2027-01-02",
-  "queueExtra": true
+  "queueFrom": "2027-01-02 16:00"
  },
  "showreel-toggle-38-sketch-kettle": {
   "channel": "toggle",
@@ -15386,13 +15390,13 @@
   "slotNote": "27 Dec 2026: re.toggle runs at least five pieces a day from Tue 29 Dec, every two hours (client, 27 Dec 19:36 IST). The studio uploads it, so no push reminder.",
   "noReminder": true,
   "onlyOn": "2027-01-04",
-  "queueExtra": true,
   "looked": {
    "ok": true,
    "line": "A few pencil lines become a modern black kettle, and its steam writes the name on the wall. Please play it with sound.",
    "by": "the coordinator, 29 Dec 16:22 IST (picture, not sound)",
    "at": "2026-12-29T10:52:00Z"
-  }
+  },
+  "queueFrom": "2027-01-04 16:00"
  },
  "showreel-toggle-39-sketch-fan": {
   "channel": "toggle",
@@ -15440,7 +15444,7 @@
   "slotNote": "27 Dec 2026: re.toggle runs at least five pieces a day from Tue 29 Dec, every two hours (client, 27 Dec 19:36 IST). The studio uploads it, so no push reminder.",
   "noReminder": true,
   "onlyOn": "2027-01-06",
-  "queueExtra": true
+  "queueFrom": "2027-01-06 16:00"
  },
  "showreel-138-tvcinema": {
   "channel": "web",
@@ -16757,7 +16761,7 @@
   "slotNote": "27 Dec 2026: re.toggle runs at least five pieces a day from Tue 29 Dec, every two hours (client, 27 Dec 19:36 IST). The studio uploads it, so no push reminder.",
   "noReminder": true,
   "onlyOn": "2027-01-08",
-  "queueExtra": true
+  "queueFrom": "2027-01-08 16:00"
  },
  "showreel-toggle-43-sketch-bike": {
   "channel": "toggle",
@@ -16805,6 +16809,6 @@
   "slotNote": "27 Dec 2026: re.toggle runs at least five pieces a day from Tue 29 Dec, every two hours (client, 27 Dec 19:36 IST). The studio uploads it, so no push reminder.",
   "noReminder": true,
   "onlyOn": "2027-01-10",
-  "queueExtra": true
+  "queueFrom": "2027-01-10 16:00"
  }
 }

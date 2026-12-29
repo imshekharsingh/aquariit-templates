@@ -141,6 +141,28 @@ export function dailyOrder(items, last, gap, now, at, any = last) {
   }
   return { list: out.sort((a, b) => a.due - b.due), free };
 }
+// UP TO FIVE A DAY AT SET TIMES (client 29 Dec 2026, 23:45 IST: "Upto 5 a day"): "queue_slots" = the day's times (IST), "queue_day_max" = the most uploads a day, dated pieces counted.
+// Each time takes the next approved piece (queueNo, then his approval); none approved by then = that time stays empty. A dated piece with its own clock time (onlyOn + queueFrom)
+// keeps it, and a time less than the gap away from it stays empty. A time missed by more than SLOT_LATE_MS is over: the piece takes the next one.
+export const queueSlots = (ch, cfg = AUTO_CONFIG) => { const l = ((cfg.channels || {})[ch] || {}).queue_slots; return Array.isArray(l) && l.length && l.every((t) => /^([01]\d|2[0-3]):[0-5]\d$/.test(t)) ? l.slice().sort() : null; };
+export const queueMax = (ch, cfg = AUTO_CONFIG) => { const n = Number(((cfg.channels || {})[ch] || {}).queue_day_max); return n > 0 ? n : 99; };
+export const SLOT_LATE_MS = 20 * 60e3;
+// ups = the times of the channel's uploads so far, one each (not the one running now)
+export function slotOrder(items, ups, slots, max, gap, now) {
+  const no = (x) => (x.no > 0 ? x.no : 1e9), left = items.slice().sort((a, b) => no(a) - no(b) || a.at - b.at || a.plan - b.plan || (a.key < b.key ? -1 : 1)), out = [], put = (x, due) => { out.push({ key: x.key, due }); left.splice(left.indexOf(x), 1); return due; };
+  for (let i = 0, t = now; i < 400 && left.length; i++, t += 864e5) {
+    const day = istAt(t).day, times = slots.map((s) => istMs(day, s)), done = ups.filter((p) => istAt(p).day === day), taken = [], full = () => done.length + taken.length >= max;
+    if (i === 0) for (const x of left.filter((y) => y.running)) taken.push(put(x, x.fix ? Math.min(x.from, now + AUTO_EARLY_MS) : times.filter((s) => s <= now + AUTO_EARLY_MS + 2 * 60e3).pop() || now));
+    for (const x of left.filter((y) => y.fix && y.only === day).sort((a, b) => a.from - b.from)) { let due = Math.max(x.from, floorMin(x.at));
+      for (const p of [...ups, ...taken].sort((a, b) => a - b)) if (Math.abs(due - p) < gap - SLOT_LATE_MS) due = Math.round(p / 3e5) * 3e5 + gap;
+      if (!full() && istAt(Math.max(due, now)).day === day) taken.push(put(x, due)); }
+    for (const s of times) { if (s < now - SLOT_LATE_MS || full()) continue;
+      if (taken.some((p) => Math.abs(s - p) < gap) || ups.some((p) => Math.abs(s - p) < gap - 30 * 60e3)) continue;
+      const fits = (y) => floorMin(y.at) <= s && !(y.from > s), x = left.find((y) => !y.fix && y.only === day && fits(y)) || left.find((y) => !y.only && fits(y)); if (x) taken.push(put(x, s)); }
+    for (const x of left.filter((y) => y.only && y.only <= day)) left.splice(left.indexOf(x), 1);   // its own day is over or full
+  }
+  return out.sort((a, b) => a.due - b.due);
+}
 // list: approvals that are valid now [{ key, day, time, at }]. -> { times: { key: { day, time } }, over: [keys whose own day is over], ch: { toggle: { gap, last, free, next } } }.
 // A read fault throws, like every read the uploader decides on.
 export async function queueOf(dbOf, caps, list, now = Date.now(), always = false, known = null) {   // known: these channels' posted marks, when the caller has just read them
@@ -160,15 +182,18 @@ export async function queueOf(dbOf, caps, list, now = Date.now(), always = false
     // the last upload: a real post, one he marked by hand, one running now, or a piece out of tries (its last try may still have reached Instagram)
     const max = AUTO_CONFIG.max_attempts || 2, live = (r) => r.state !== 'posted' && r.state !== 'failed' && now - Date.parse(r.at) < POST_STALE_MS;
     const spent = (k) => (tries[k] || 0) >= max && !(rows[k] && live(rows[k]));
-    const items = open.filter((v) => !held.has(v.key) && !spent(v.key) && rows[v.key]?.state !== 'posted').map((v) => { const m = caps[v.key]; return { key: v.key, no: m.queueNo, plan: istMs(v.day, v.time), at: Date.parse(v.at) || 0, only: m.onlyOn || null, extra: isExtra(v.key),
+    const items = open.filter((v) => !held.has(v.key) && !spent(v.key) && rows[v.key]?.state !== 'posted').map((v) => { const m = caps[v.key]; return { key: v.key, no: m.queueNo, plan: istMs(v.day, v.time), at: Date.parse(v.at) || 0, only: m.onlyOn || null, fix: !!(m.onlyOn && m.queueFrom), extra: isExtra(v.key),
       from: isExtra(v.key) ? istMs(m.onlyOn, queueExtraAt(ch)) : m.queueFrom ? istMs(...String(m.queueFrom).split(' ')) : m.onlyOn ? istMs(m.onlyOn, '00:00') : 0, running: !!(rows[v.key] && live(rows[v.key])) }; });
     const upAt = [...Object.entries(marks).map(([k, a]) => [k, Date.parse(a) || 0])];
     const run = new Set(items.filter((x) => x.running).map((x) => x.key));
     upAt.push(...Object.values(rows).filter((r) => r.state === 'posted' || (live(r) && !run.has(r.reel)) || (r.state === 'failed' && (spent(r.reel) || (tries[r.reel] > 0 && !items.some((x) => x.key === r.reel))))).map((r) => [r.reel, Date.parse(r.at) || 0]));
     const last = Math.max(0, ...upAt.map((x) => x[1])), lastDaily = Math.max(0, ...upAt.filter((x) => !isExtra(x[0])).map((x) => x[1]));
-    const at = queueAt(ch), good = items.filter((x) => Number.isFinite(x.from) && (!x.only || Number.isFinite(istMs(x.only, '00:00')))), d = at ? dailyOrder(good, lastDaily, gap, now, at, last) : null, l = d ? d.list : queueOrder(good, last, gap, now);   // a mistyped day never stops the others
+    const at = queueAt(ch), slots = queueSlots(ch), good = items.filter((x) => Number.isFinite(x.from) && (!x.only || Number.isFinite(istMs(x.only, '00:00')))), d = at && !slots ? dailyOrder(good, lastDaily, gap, now, at, last) : null, upOne = {}; for (const [k, t] of upAt) upOne[k] = Math.max(upOne[k] || 0, t);
+    const five = (x) => slotOrder(x, Object.values(upOne).filter((t) => t > now - 3 * 864e5), slots, queueMax(ch), gap, now), l = slots ? five(good) : d ? d.list : queueOrder(good, last, gap, now);   // a mistyped day never stops the others
     for (const x of l) out.times[x.key] = istAt(x.due);
     out.over.push(...items.filter((x) => !l.some((y) => y.key === x.key)).map((x) => x.key));
+    if (slots) { const f = five([...good, { key: '~', plan: 0, at: now, from: 0, only: null }]).find((x) => x.key === '~');   // free: the next time nothing is on, for a piece without an OK
+      out.ch[ch] = { gap: gap / 60e3, slots, max: queueMax(ch), last: last ? new Date(last).toISOString() : null, next: l.length ? l[0].key : null, free: new Date(f ? Math.max(f.due, now) : now).toISOString(), order: l.map((x) => x.key) }; continue; }
     const end = l.length ? Math.max(l[l.length - 1].due, now) + gap : last ? Math.round(last / 3e5) * 3e5 + gap : 0;
     if (d) { out.ch[ch] = { gap: 1440, at, last: last ? new Date(last).toISOString() : null, next: l.length ? l[0].key : null, free: new Date(d.free).toISOString(), extraAt: queueExtraAt(ch), order: l.map((x) => x.key), days: l.filter((x) => !x.extra).map((x) => istAt(x.due).day) }; continue; }
     out.ch[ch] = { gap: gap / 60e3, last: last ? new Date(last).toISOString() : null, next: l.length ? l[0].key : null, free: new Date(Math.max(end, now)).toISOString(), order: l.map((x) => x.key) };
