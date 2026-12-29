@@ -8,6 +8,9 @@ Format (at most 6 lines):
 
 
 
+## 29 Dec 2026 ~10:23 IST · claude/project-thread-hubgp9 · 134 and 135 go to the render queue in the dark look
+- The client said yes to the darker look for web's 3D films (29 Dec 10:23 IST, as the coordinator read it). 134-glasssheet first, then 135-popcornpick; hidden until stored and compared.
+
 ## 29 Dec 2026 ~07:20 IST · GitHub took an upload job and never ran it: the studio now starts it once more
 - re.toggle's 7 AM piece: run 52424322980 stayed in GitHub's queue for good. Started again by hand, up once at 7:03 on both sites.
 - src/upload-core.js dropLost: no word from a job 5 min after GitHub's yes = it is started once more (the second try). Two jobs at once are safe: "Never twice" lets one through.
