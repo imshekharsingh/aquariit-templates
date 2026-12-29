@@ -1,0 +1,78 @@
+{
+ "pictures": "scenes6.py",
+ "lines": [
+  {
+   "scene": "slowpg",
+   "say": "Why is this page so slow?",
+   "cap": [
+    [
+     "Why is this page",
+     "so slow?"
+    ]
+   ]
+  },
+  {
+   "scene": "queue",
+   "say": "It may not be your internet. Often, it's the photos.",
+   "cap": [
+    [
+     "It may not be",
+     "your internet."
+    ],
+    [
+     "Often, it's",
+     "{o:the photos.}"
+    ]
+   ]
+  },
+  {
+   "scene": "toobig",
+   "say": "Many are far bigger than your screen can show.",
+   "cap": [
+    [
+     "Many are",
+     "{o:far bigger}"
+    ],
+    [
+     "than your screen",
+     "can show."
+    ]
+   ]
+  },
+  {
+   "scene": "shrink",
+   "say": "So send a smaller copy, and the rest only as you scroll. Now the page opens sooner.",
+   "cap": [
+    [
+     "So send",
+     "{b:a smaller copy,}"
+    ],
+    [
+     "and the rest",
+     "only as you scroll."
+    ],
+    [
+     "Now the page",
+     "{b:opens sooner.}"
+    ]
+   ]
+  },
+  {
+   "scene": "readers",
+   "say": "A fast website matters more than a pretty one. Is yours slow? Message us your website link.",
+   "cap": [
+    [
+     "A {b:fast} website matters",
+     "more than a pretty one."
+    ],
+    [
+     "Is yours {o:slow?}"
+    ],
+    [
+     "{b:Message us}",
+     "your website link."
+    ]
+   ]
+  }
+ ]
+}

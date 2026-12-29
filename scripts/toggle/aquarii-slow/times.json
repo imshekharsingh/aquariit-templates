@@ -1,0 +1,389 @@
+{
+ "scenes": [
+  {
+   "scene": "slowpg",
+   "line": 0,
+   "at": 0.12,
+   "d": 1.56,
+   "w": [
+    [
+     "why",
+     0.12
+    ],
+    [
+     "is",
+     0.32
+    ],
+    [
+     "this",
+     0.5
+    ],
+    [
+     "page",
+     0.6
+    ],
+    [
+     "so",
+     0.82
+    ],
+    [
+     "slow",
+     1.04
+    ]
+   ],
+   "from": 0,
+   "to": 1.9167
+  },
+  {
+   "scene": "queue",
+   "line": 1,
+   "at": 2.23,
+   "d": 2.7,
+   "w": [
+    [
+     "it",
+     2.23
+    ],
+    [
+     "may",
+     2.37
+    ],
+    [
+     "not",
+     2.49
+    ],
+    [
+     "be",
+     2.63
+    ],
+    [
+     "your",
+     2.77
+    ],
+    [
+     "internet",
+     2.91
+    ],
+    [
+     "often",
+     3.63
+    ],
+    [
+     "its",
+     3.89
+    ],
+    [
+     "the",
+     4.23
+    ],
+    [
+     "photos",
+     4.31
+    ]
+   ],
+   "from": 1.9167,
+   "to": 5.1667
+  },
+  {
+   "scene": "toobig",
+   "line": 2,
+   "at": 5.48,
+   "d": 2.27,
+   "w": [
+    [
+     "many",
+     5.48
+    ],
+    [
+     "are",
+     5.72
+    ],
+    [
+     "far",
+     5.92
+    ],
+    [
+     "bigger",
+     6.16
+    ],
+    [
+     "than",
+     6.4
+    ],
+    [
+     "your",
+     6.62
+    ],
+    [
+     "screen",
+     6.76
+    ],
+    [
+     "can",
+     7.02
+    ],
+    [
+     "show",
+     7.22
+    ]
+   ],
+   "from": 5.1667,
+   "to": 8.0
+  },
+  {
+   "scene": "shrink",
+   "line": 3,
+   "at": 8.3,
+   "d": 4.0,
+   "w": [
+    [
+     "so",
+     8.3
+    ],
+    [
+     "send",
+     8.52
+    ],
+    [
+     "a",
+     8.7
+    ],
+    [
+     "smaller",
+     8.82
+    ],
+    [
+     "copy",
+     9.06
+    ],
+    [
+     "and",
+     9.32
+    ],
+    [
+     "the",
+     9.68
+    ],
+    [
+     "rest",
+     9.76
+    ],
+    [
+     "only",
+     9.94
+    ],
+    [
+     "as",
+     10.22
+    ],
+    [
+     "you",
+     10.38
+    ],
+    [
+     "scroll",
+     10.52
+    ],
+    [
+     "now",
+     11.14
+    ],
+    [
+     "the",
+     11.22
+    ],
+    [
+     "page",
+     11.4
+    ],
+    [
+     "opens",
+     11.54
+    ],
+    [
+     "sooner",
+     11.82
+    ]
+   ],
+   "from": 8.0,
+   "to": 12.5
+  },
+  {
+   "scene": "readers",
+   "line": 4,
+   "at": 12.85,
+   "d": 4.22,
+   "w": [
+    [
+     "a",
+     12.85
+    ],
+    [
+     "fast",
+     13.01
+    ],
+    [
+     "website",
+     13.21
+    ],
+    [
+     "matters",
+     13.55
+    ],
+    [
+     "more",
+     13.83
+    ],
+    [
+     "than",
+     14.07
+    ],
+    [
+     "a",
+     14.23
+    ],
+    [
+     "pretty",
+     14.35
+    ],
+    [
+     "one",
+     14.49
+    ],
+    [
+     "is",
+     14.97
+    ],
+    [
+     "yours",
+     15.07
+    ],
+    [
+     "slow",
+     15.25
+    ],
+    [
+     "message",
+     15.83
+    ],
+    [
+     "us",
+     15.97
+    ],
+    [
+     "your",
+     16.17
+    ],
+    [
+     "website",
+     16.31
+    ],
+    [
+     "link",
+     16.59
+    ]
+   ],
+   "from": 12.5,
+   "to": 18.77
+  }
+ ],
+ "caps": [
+  {
+   "from": 0,
+   "to": 1.9167,
+   "lines": [
+    "Why is this page",
+    "so slow?"
+   ]
+  },
+  {
+   "from": 1.9167,
+   "to": 3.57,
+   "lines": [
+    "It may not be",
+    "your internet."
+   ]
+  },
+  {
+   "from": 3.57,
+   "to": 5.1667,
+   "lines": [
+    "Often, it's",
+    "{o:the photos.}"
+   ]
+  },
+  {
+   "from": 5.1667,
+   "to": 6.34,
+   "lines": [
+    "Many are",
+    "{o:far bigger}"
+   ]
+  },
+  {
+   "from": 6.34,
+   "to": 8.0,
+   "lines": [
+    "than your screen",
+    "can show."
+   ]
+  },
+  {
+   "from": 8.0,
+   "to": 9.26,
+   "lines": [
+    "So send",
+    "{b:a smaller copy,}"
+   ]
+  },
+  {
+   "from": 9.26,
+   "to": 11.08,
+   "lines": [
+    "and the rest",
+    "only as you scroll."
+   ]
+  },
+  {
+   "from": 11.08,
+   "to": 12.5,
+   "lines": [
+    "Now the page",
+    "{b:opens sooner.}"
+   ]
+  },
+  {
+   "from": 12.5,
+   "to": 14.91,
+   "lines": [
+    "A {b:fast} website matters",
+    "more than a pretty one."
+   ]
+  },
+  {
+   "from": 14.91,
+   "to": 15.77,
+   "lines": [
+    "Is yours {o:slow?}"
+   ]
+  },
+  {
+   "from": 15.77,
+   "to": 17.22,
+   "lines": [
+    "{b:Message us}",
+    "your website link."
+   ]
+  },
+  {
+   "from": 17.22,
+   "to": 19.77,
+   "lines": [
+    "{b:Message us}",
+    "your website link."
+   ]
+  }
+ ],
+ "end": 18.77,
+ "frames": 226
+}

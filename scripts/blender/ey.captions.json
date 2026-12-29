@@ -1,0 +1,245 @@
+[
+ {
+  "from": 0,
+  "to": 2.4,
+  "lines": [
+   "{o:Tired eyes} after a"
+  ],
+  "y": 83,
+  "size": 98
+ },
+ {
+  "from": 0,
+  "to": 2.4,
+  "lines": [
+   "day on the laptop?"
+  ],
+  "y": 197,
+  "size": 98
+ },
+ {
+  "from": 2.42,
+  "to": 4.2,
+  "lines": [
+   "Blue light glasses"
+  ],
+  "y": 83,
+  "size": 98
+ },
+ {
+  "from": 2.42,
+  "to": 4.2,
+  "lines": [
+   "{o:may not help.}"
+  ],
+  "y": 197,
+  "size": 98
+ },
+ {
+  "from": 4.2,
+  "to": 5.66,
+  "lines": [
+   "In a review of"
+  ],
+  "y": 83,
+  "size": 98
+ },
+ {
+  "from": 4.2,
+  "to": 5.66,
+  "lines": [
+   "{o:17 trials,}"
+  ],
+  "y": 197,
+  "size": 98
+ },
+ {
+  "from": 5.66,
+  "to": 6.93,
+  "lines": [
+   "they didn't seem to"
+  ],
+  "y": 83,
+  "size": 98
+ },
+ {
+  "from": 5.66,
+  "to": 6.93,
+  "lines": [
+   "{o:ease tired eyes}"
+  ],
+  "y": 197,
+  "size": 98
+ },
+ {
+  "from": 6.93,
+  "to": 8.2,
+  "lines": [
+   "more than"
+  ],
+  "y": 83,
+  "size": 98
+ },
+ {
+  "from": 6.93,
+  "to": 8.2,
+  "lines": [
+   "{o:plain ones.}"
+  ],
+  "y": 197,
+  "size": 98
+ },
+ {
+  "from": 8.3,
+  "to": 9.8,
+  "lines": [
+   "It's more about"
+  ],
+  "y": 83,
+  "size": 98
+ },
+ {
+  "from": 8.3,
+  "to": 9.8,
+  "lines": [
+   "{o:the staring.}"
+  ],
+  "y": 197,
+  "size": 98
+ },
+ {
+  "from": 9.8,
+  "to": 10.95,
+  "lines": [
+   "At a screen you"
+  ],
+  "y": 83,
+  "size": 98
+ },
+ {
+  "from": 9.8,
+  "to": 10.95,
+  "lines": [
+   "{o:blink less,}"
+  ],
+  "y": 197,
+  "size": 98
+ },
+ {
+  "from": 10.95,
+  "to": 12.5,
+  "lines": [
+   "so your"
+  ],
+  "y": 83,
+  "size": 98
+ },
+ {
+  "from": 10.95,
+  "to": 12.5,
+  "lines": [
+   "{o:eyes dry out.}"
+  ],
+  "y": 197,
+  "size": 98
+ },
+ {
+  "from": 12.6,
+  "to": 13.97,
+  "lines": [
+   "So every"
+  ],
+  "y": 83,
+  "size": 98
+ },
+ {
+  "from": 12.6,
+  "to": 13.97,
+  "lines": [
+   "{o:20 minutes,}"
+  ],
+  "y": 197,
+  "size": 98
+ },
+ {
+  "from": 13.97,
+  "to": 14.87,
+  "lines": [
+   "look at something"
+  ],
+  "y": 83,
+  "size": 98
+ },
+ {
+  "from": 13.97,
+  "to": 14.87,
+  "lines": [
+   "{o:far away,}"
+  ],
+  "y": 197,
+  "size": 98
+ },
+ {
+  "from": 14.87,
+  "to": 16.45,
+  "lines": [
+   "for {o:20 seconds.}"
+  ],
+  "y": 130,
+  "size": 98
+ },
+ {
+  "from": 16.55,
+  "to": 17.48,
+  "lines": [
+   "Try it now."
+  ],
+  "y": 130,
+  "size": 98
+ },
+ {
+  "from": 17.48,
+  "to": 19.25,
+  "lines": [
+   "{o:Look up} from"
+  ],
+  "y": 83,
+  "size": 98
+ },
+ {
+  "from": 17.48,
+  "to": 19.25,
+  "lines": [
+   "your phone."
+  ],
+  "y": 197,
+  "size": 98
+ },
+ {
+  "from": 20.85,
+  "to": 21.69,
+  "lines": [
+   "Hmm..."
+  ],
+  "y": 130,
+  "size": 98
+ },
+ {
+  "from": 21.69,
+  "to": 24.0,
+  "lines": [
+   "That was {o:not}"
+  ],
+  "y": 83,
+  "size": 98
+ },
+ {
+  "from": 21.69,
+  "to": 24.0,
+  "lines": [
+   "{o:20 seconds.}"
+  ],
+  "y": 197,
+  "size": 98
+ }
+]
