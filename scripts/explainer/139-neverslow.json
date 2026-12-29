@@ -1,0 +1,189 @@
+{
+ "name": "showreel-139-neverslow",
+ "seek": "scripts/explainer/139-neverslow.html",
+ "style": "Main web reel Fri 8 Jan, one real 3D object. A kitchen display looks for a recipe: the button fills while it works, grey shapes hold every place, the photo starts as its own colours and sharpens; the table takes the photo's colour.",
+ "dur": 21.3,
+ "fps": 60,
+ "grain": 4,
+ "vignette": true,
+ "cover": 1.7,
+ "voice": {
+  "text": "Why do good apps never feel slow? One: the button fills while it works, so you know it heard you. Two: grey shapes hold every place, so nothing jumps. Three: the photo starts as its own colours, then it sharpens. Send these to whoever built the app you wait for.",
+  "voice": "af_heart",
+  "speed": 0.88,
+  "gap": [
+   1.1,
+   0.85,
+   0.73,
+   0.78,
+   0.8
+  ]
+ },
+ "caption": "Three small motions for the seconds your app needs to load ⏳\n\n1. The button fills while it works\n.fill { scale: var(--done) 1; transform-origin: left; transition: scale .3s; }\nSet --done from 0 to 1 as the work moves on.\n\n2. Grey shapes hold every place, so nothing jumps\np:empty { min-height: 1lh; background: #343a47; }\n\n3. The photo starts as its own colours, then it sharpens. Load a tiny copy first and blur it\n.photo { filter: blur(20px); transition: filter 1s; }\n.photo.loaded { filter: none; }\n\nNone of them makes the app faster. They show that something is happening, and where it will land.\n\nSources: MDN, :empty, lh and filter.\n\nSend these to whoever built the app you wait for.\n\nFollow for a one-line fix every day.\nWhich app keeps you waiting the most? 👇",
+ "keywords": [
+  "loading animation css",
+  "skeleton screen css",
+  "button loading state",
+  "blur up image",
+  "perceived performance",
+  "web design",
+  "css"
+ ],
+ "hashtags": [
+  "#uidesign",
+  "#microinteractions",
+  "#webdev",
+  "#cssanimation",
+  "#frontend"
+ ],
+ "sources": [
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/:empty",
+   "note": ":empty matches an element with no children; min-height: 1lh keeps one line of room"
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/filter-function/blur",
+   "note": "blur() can be transitioned through filter"
+  }
+ ],
+ "series": {
+  "n": 97,
+  "label": "THREE SMALL MOTIONS",
+  "hot": "#ffb547"
+ },
+ "qa": {
+  "subject": [
+   26,
+   284,
+   518,
+   606
+  ],
+  "palette": {
+   "look": "none",
+   "ground": [
+    "#0f1218",
+    "#0c0d12"
+   ],
+   "lead": "#ffb547",
+   "support": [
+    "#4a3a20",
+    "#2b303b",
+    "#343a47"
+   ],
+   "text": "#f6f2ea",
+   "hot": "#ff6656"
+  },
+  "focus": {
+   "demo": [
+    26,
+    284,
+    518,
+    606
+   ],
+   "subject": [
+    26,
+    284,
+    518,
+    606
+   ],
+   "from": 2.6,
+   "to": 8.6
+  },
+  "edges_ok": [
+   {
+    "from": 0,
+    "to": 25,
+    "sides": [
+     "left",
+     "right"
+    ],
+    "why": "one real object: the table and the cup run off the picture, as they would in a photo; no words near the edge"
+   }
+  ]
+ },
+ "max_len": 25,
+ "sound": "real",
+ "capture": {
+  "noGpu": true
+ },
+ "calm": {
+  "dur": 21.29,
+  "beats": [
+   [
+    0,
+    2.928,
+    "the question"
+   ],
+   [
+    2.928,
+    16.49,
+    "three small motions"
+   ],
+   [
+    16.49,
+    21.29,
+    "all together"
+   ]
+  ],
+  "steps": [
+   [
+    0,
+    2.928
+   ],
+   [
+    2.928,
+    7.308999999999999
+   ],
+   [
+    7.308999999999999,
+    11.66
+   ],
+   [
+    11.66,
+    16.49
+   ],
+   [
+    16.49,
+    21.29,
+    "loop"
+   ]
+  ],
+  "moves": [
+   [
+    2.778,
+    3.3280000000000003,
+    "headline: the caption takes its place"
+   ],
+   [
+    0,
+    1.22,
+    "one search at real speed"
+   ],
+   [
+    17.29,
+    18.54,
+    "the search again"
+   ],
+   [
+    19.439999999999998,
+    20.689999999999998,
+    "and back to the first recipe, so the film loops"
+   ],
+   [
+    3.865,
+    5.765000000000001,
+    "the button fills"
+   ],
+   [
+    8.534,
+    9.734,
+    "grey shapes hold the places, the words land in them"
+   ],
+   [
+    13.51,
+    15.422,
+    "colours first, then the photo sharpens"
+   ]
+  ]
+ }
+}

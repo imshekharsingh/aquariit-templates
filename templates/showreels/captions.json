@@ -14883,5 +14883,89 @@
   "noReminder": true,
   "onlyOn": "2027-01-06",
   "queueFrom": "2027-01-06 19:00"
+ },
+ "showreel-139-neverslow": {
+  "channel": "web",
+  "postOn": "2027-01-08",
+  "postAt": "14:00",
+  "hidden": true,
+  "caption": "Three small motions for the seconds your app needs to load ⏳\n\n1. The button fills while it works\n.fill { scale: var(--done) 1; transform-origin: left; transition: scale .3s; }\nSet --done from 0 to 1 as the work moves on.\n\n2. Grey shapes hold every place, so nothing jumps\np:empty { min-height: 1lh; background: #343a47; }\n\n3. The photo starts as its own colours, then it sharpens. Load a tiny copy first and blur it\n.photo { filter: blur(20px); transition: filter 1s; }\n.photo.loaded { filter: none; }\n\nNone of them makes the app faster. They show that something is happening, and where it will land.\n\nSources: MDN, :empty, lh and filter.\n\nSend these to whoever built the app you wait for.\n\nFollow for a one-line fix every day.\nWhich app keeps you waiting the most? 👇",
+  "aiLabel": false,
+  "about": "Three small motions for the time an app needs: a button that fills, grey shapes that hold the places, a photo that sharpens. On a kitchen display. Main web reel for Fri 8 Jan.",
+  "concept": "Main web reel Fri 8 Jan, one real 3D object. A kitchen display looks for a recipe: the button fills while it works, grey shapes hold every place, the photo starts as its own colours and sharpens; the table takes the photo's colour.",
+  "hashtags": [
+   "#uidesign",
+   "#microinteractions",
+   "#webdev",
+   "#cssanimation",
+   "#frontend"
+  ],
+  "keywords": [
+   "loading animation css",
+   "skeleton screen css",
+   "button loading state",
+   "blur up image",
+   "perceived performance",
+   "web design",
+   "css"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a kitchen display that looks for a recipe: the button fills, the photo sharpens",
+   "hookType": "question",
+   "lengthS": 21,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.6
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-139-neverslow.jpg"
+  },
+  "askNote": "New: a kitchen display that looks for dinner, and three small motions that make the wait feel short. Please play it with sound: nobody has listened to it yet."
+ },
+ "showreel-140-easylist": {
+  "channel": "web",
+  "postOn": "2027-01-05",
+  "postAt": "14:00",
+  "hidden": true,
+  "caption": "Three small motions that make a shopping cart easy to follow 🧾\n\n1. A new row opens its own space\nli { height: 56px; overflow: hidden; transition: height .35s; }\n@starting-style { li { height: 0; } }\n\n2. A deleted row folds shut. Remove it when the fold is done\nli.gone { height: 0; }\n\n3. The total counts to its number\n@property --n { syntax: \"<integer>\"; inherits: false; initial-value: 0; }\n.total { --n: 1420; transition: --n .6s; counter-reset: n var(--n); }\n.total::after { content: counter(n); }\n\nKeep the final total as real text for screen readers, and skip the motion for people who ask for less.\n\nSources: MDN, @starting-style and @property.\n\nSend these to whoever built your shopping cart.\n\nFollow for a one-line fix every day.\nWhich app has the best list? 👇",
+  "aiLabel": false,
+  "about": "Three small motions that make a list easy to follow: a row opens its space, a row folds shut, the total counts. On a shop till. Main web reel for Tue 5 Jan.",
+  "concept": "Main web reel, one real 3D object. A shop till at night: a new row opens its own space, a deleted row folds shut, the total counts to its number.",
+  "hashtags": [
+   "#uidesign",
+   "#microinteractions",
+   "#webdev",
+   "#cssanimation",
+   "#frontend"
+  ],
+  "keywords": [
+   "css list animation",
+   "starting-style css",
+   "css property counter",
+   "animate list items",
+   "shopping cart ui",
+   "web design",
+   "css"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a shop till: a row opens, a row folds shut, the total counts",
+   "hookType": "question",
+   "lengthS": 21,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.6
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-140-easylist.jpg"
+  },
+  "askNote": "New: a shop till at night, and three small motions that make a list easy to follow. Please play it with sound: nobody has listened to it yet."
  }
 }
