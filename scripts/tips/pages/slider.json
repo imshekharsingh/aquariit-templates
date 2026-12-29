@@ -1,0 +1,15 @@
+{
+ "title": "Three small motions that make a slider easy to set",
+ "lead": "Try the slider, then copy the code. It works with a finger, a mouse and the arrow keys.",
+ "height": 270,
+ "tryIt": "Drag it, then pull past the end.",
+ "parts": [
+  { "title": "The number rises above your finger", "why": "Your finger covers the knob, so the number moves up and grows while you hold it.",
+    "code": ".value { transition: translate .25s, scale .25s; }\n.held .value { translate: 0 -84px; scale: 3.4; }" },
+  { "title": "It clicks into whole steps", "why": "The browser does the rounding. The knob takes a tenth of a second to reach the next step.",
+    "code": "<input type=\"range\" min=\"16\" max=\"26\" step=\"1\">\n\n.knob { transition: left .1s; }" },
+  { "title": "It gives a little, then springs back", "why": "Past the end, the knob moves less and less. When you let go, the curve carries it slightly too far and back.",
+    "code": "over = GIVE * (1 - 1 / (past * .55 / GIVE + 1));\n\n.knob { transition: translate .4s cubic-bezier(.3, 1.6, .6, 1); }" }
+ ],
+ "note": "The real input stays under the design, so the keyboard and screen readers still work. People who ask for less motion get none."
+}

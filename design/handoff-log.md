@@ -8,6 +8,11 @@ Format (at most 6 lines):
 
 
 
+## 29 Dec 2026 ~17:50 IST · claude/project-thread-hz8qq0 · 142-whichcancel, "Cancel this hotel. Which button?", goes to its final render
+- New web film for Mon 11 Jan 14:00, hidden: the finger presses "Cancel" three times and the hotel behind the phone grows each time, until the buttons say what they do. The coordinator passed the rough (17:07 IST). 107 keeps the day until the client approves 142.
+- scripts/blender/webobjects.py: hotel (nine floors, one light picture per row, the sign, the phone); also radio and dawn for 137.
+- voice.speeds and voice.gap: write no whole numbers as 1.0 (the cloud turns them into 1, and the voice pack is then not found).
+
 ## 29 Dec 2026 ~16:10 IST · claude/project-thread-t25gnq · Notes of references 76 to 80
 - design/references.md only: what we take from the five clips the client sent on 29 Dec. No film, calendar or app change.
 ## 29 Dec 2026 ~15:20 IST · claude/project-thread-hz8qq0 · New cover for 133-easyslide
@@ -97,6 +102,11 @@ Format (at most 6 lines):
 - 133-easyslide (Nº 90) is stored and shown for the client's approval; 124-popvanish steps back once it is approved (standsInFor).
 - New, hidden, in the render queue: 138-tvcinema (Wed 6 Jan, Nº 95) and 137-goodpause (Fri 8 Jan, Nº 97). Both end by going back to their first picture, so they loop. Each code sample ran in Chromium.
 - 132-mapglide stays out until the client answers about the calm check.
+## 29 Dec 2026 ~11:45 IST · claude/project-thread-iesdyf · a page people can ask for in a comment, switched off
+- From the client's reference 76: when a viewer comments one word under a listed web reel, the app sends one private message with a link to a public page with the motions running and the complete code. Client yes 29 Dec 11:12 IST, with an approval guard: he approves each film's exact message in the app, and one switch stops all. Nothing sends yet: ready is false in design/comment-gifts.json until the privacy page is live and a test from an account with no link to us has passed.
+- Safety look 29 Dec: sends only when Instagram says who wrote the comment; rows go after 28 days from the daily timer; the check refuses ready: true without the privacy text.
+- New: /tips/slider/ and /tips/menu/ (scripts/build-tip-pages.mjs; the page runs the very file it shows), src/gifts.js, scripts/gifts-send.mjs on the hourly number read, scripts/qa/gifts-test.mjs. /tips/<word>/ is public like /tips/.
+
 ## 29 Dec 2026 ~11:00 IST · claude/project-thread-hubgp9 · all twelve web objects dark
 - objectset.py and OBJECTS.md: the other nine objects are relit in the same dark look as glass, popcorn and meter. They serve the coming topics; no remakes of single-fix films (coordinator, 29 Dec).
 - 134-glasssheet and 135-popcornpick are rendered, stored and shown in the app for the client's approval (Mon 4 and Wed 6 Jan). 126 and 119 stand in until each is approved. Nobody has heard the sound.
@@ -6030,3 +6040,6 @@ showreel-c3-why-escalator-brushes (Blender finish run 51511564870, 26.0 s, 38,63
 - 29 Dec ~15:20 IST (web trial thread): 108-flipback (Tue 5 Jan), 111-ringstart (Thu 7 Jan) and 112-photogap (Sat 9 Jan), finished former main reels, become previous-style trials at 12:00: no series number, openings now say "your coffee card" and "your timer", new covers. New films are stored and passed by the coordinator in frames; shown for his approval.
 - 29 Dec 16:05 IST (web): 97-listsort (Wed 6 Jan) shown for approval with its new film; 106 (9 Jan) and 107 (11 Jan) stored with look lines, hidden until Mon 4 Jan (coordinator).
 - 29 Dec 2026 ~10:55 AM IST (thread "Let other people run the app", client 29 Dec): guests in the app, built and switched off (PEOPLE "off" in wrangler.jsonc): src/people.js, /people/ for the owner, /team/ for guests, one gate line in src/worker.js. reviewApi, upload-core.js and uploads.js untouched. With the switch off, about 6,000 requests (every address, method and sign-in) gave the same answers as main. Needs the client's yes to turn on: design/people.md.
+- 29 Dec 15:30 IST (app thread): Aquarii Technologies film 11 (showreel-aquarii-11-robot), 2027-01-11 13:00, for approval.
+- 29 Dec 15:30 IST (app thread): Aquarii Technologies film 12 (showreel-aquarii-12-later), 2027-01-13 13:00, for approval.
+- 29 Dec (app thread): day names keep their capital inside a sentence on the approve page ("it goes up Mon 4 Jan").
