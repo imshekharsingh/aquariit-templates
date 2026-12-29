@@ -6022,3 +6022,4 @@ showreel-c3-why-escalator-brushes (Blender finish run 51511564870, 26.0 s, 38,63
 - 29 Dec 15:09 IST (app thread): Aquarii Technologies film 10 (showreel-aquarii-10-jump), 2027-01-09 13:00, for approval.
 - 29 Dec (app thread): a sixth Aquarii picture post for approval, Tue 12 Jan 1 PM (showreel-aquarii-post-7-four-habits).
 - 29 Dec (messages thread, client 29 Dec 10:21 AM IST): the hourly number read also looks for new Instagram messages on Aquarii Technologies (8:30 AM to 10:30 PM IST; nothing on the app's timer, no message text read). The privacy page says so and must go live with it.
+- 29 Dec (access thread): pages that list the approvals no longer ask the store about reels posted more than 2 days ago (settledOf in src/worker.js); GET /api/auto keeps only the reels it shows. Store questions per page on the test data: 106 -> 52 and 116 -> 62, and they no longer grow with every posted reel. Test: scripts/qa/settled-test.mjs.
