@@ -1,5 +1,5 @@
 """Pictures for "one password in two places"."""
-exec(open(HERE+'common.py').read())
+exec(open(HERE+POST+'/common.py').read())
 X2={'signin','twodoors','leak','tryall','each','ring','enddoor'}; LENS.update(signin=63,twodoors=57,leak=57,tryall=57,each=57,ring=57)
 def house(x,name,w=2.0,bank=False):
     g=[B('hb',(x,.6,1.35),(w,1.2,2.7),white,b=.02),B('hr',(x,.55,2.76),(w+.24,1.4,.12),frame,b=.01),B('hs',(x,-.06,2.30),(w-.12,.10,.56),frame,b=.01),W3(name,(x,-.13,2.29),min(.50,(w-.3)/len(name)*1.42),white,'')]
