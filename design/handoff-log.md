@@ -8,6 +8,9 @@ Format (at most 6 lines):
 
 
 
+## 29 Dec 2026 ~12:20 IST · claude/project-thread-hubgp9 · a living room for 138 (TV menus)
+- New scripts/blender/sofa.py: the view from a sofa at night (TV, globe lamp, popcorn, remote, blanket) with separate white light pictures for the screen, the lamp and the remote's right arrow. For 138-tvcinema, led by "Make web reels people send"; pictures in the project files under web-send/objects/.
+
 ## 29 Dec 2026 ~11:45 IST · claude/project-thread-hz8qq0 · 132, 137 and 138 out of the render queue for now
 - They get a new last line ("Follow for small motions that feel good", coordinator) and go back in once scripts/kit/series.js can draw it.
 ## 29 Dec 2026 ~11:45 IST · claude/project-thread-hubgp9 · 135 in the app for Thu 7 Jan
@@ -20,6 +23,11 @@ Format (at most 6 lines):
 - 138-tvcinema is Sun 3 Jan (Nº 92), 137-goodpause Mon 4 Jan (Nº 93), agreed with the web owner thread; new numbers in film and cover. Any render of them with 95 or 97 is out of date.
 - 132-mapglide joins the queue for Thu 7 Jan (Nº 96); 135-popcornpick will stand in for it. calm-check.mjs has an exception for this film only (coordinator; the client was asked and answered on 29 Dec).
 - All three stay hidden until the finished film is checked.
+## 29 Dec 2026 ~11:50 IST · claude/project-thread-bauu45 · One Last Thing Nº 20 "k." joins the render queue
+- A brother who only ever types "k"; his sister finds what he never sent and keeps his secret. Rough cut passed by the coordinator, five changes done (46 s, first "k" at second 3, larger words).
+- Planned Mon 4 Jan 1 PM, hidden until the film is stored and looked at. The half pencil keeps that day until this one is approved (standsInFor comes with the unhide).
+- Way of making: two Blender stills (a blanket, a kitchen table) and a live chat drawn on the phone: scripts/blender/story_k_plates.py, showreel-story-20-k.html.
+
 ## 29 Dec 2026 ~11:30 IST · claude/project-thread-hubgp9 · 135 back on Wed 6 Jan, Nº 95
 - 135-popcornpick keeps Wed 6 Jan and Nº 95: the move to Thu 7 Jan is undone, no new render needed, the stored film is right. From 1 Jan web's main films show three small motions (coordinator, "Run web"); 135 will stand in for the popups film that day and 134 for 137-goodpause on Mon 4 Jan. Those threads set standsInFor in their own releases.
 ## 29 Dec 2026 ~11:25 IST · claude/tech-check-captions · Tech: captions end on a check to do now, two dates change
@@ -5933,3 +5941,4 @@ showreel-c3-why-escalator-brushes (Blender finish run 51511564870, 26.0 s, 38,63
 - 29 Dec (uploads thread): re.toggle goes from every two hours to one approved piece a day at 7 PM IST ("queue_at" in design/auto-post.json); 31 Dec has two (Snooze 7 PM, New Year 11 PM). The studio order is queueNo in captions.json. Approvals stay valid. Back: remove "queue_at".
 - 29 Dec (uploads thread): Aquarii Technologies is switched on for Instagram and Shorts after its key check, YouTube check and the first film's dry run passed. Only his approval in the app releases a film.
 - 29 Dec (reference lookup thread): scripts/channel-lookup.mjs + channel-lookup.yml read other professional accounts' public numbers through Instagram's official lookup; names in and answers out are locked. Waits for the secret IG_LOOKUP_TOKEN (a Meta app of its own; the upload keys are not used). Nothing in the app changes.
+- 29 Dec 11:42 IST (app thread): Aquarii Technologies film 2 (showreel-aquarii-2-reach-the-inbox), 2026-12-30 18:30, for approval.

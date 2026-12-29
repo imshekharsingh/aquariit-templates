@@ -1,0 +1,63 @@
+{
+ "slides": [
+  {
+   "scene": "mail",
+   "head": [
+    "Why do your emails",
+    "{o:land in spam?}"
+   ],
+   "foot": [
+    "Often it is one missing proof."
+   ],
+   "size": 90
+  },
+  {
+   "scene": "unsigned",
+   "head": [
+    "Anyone can write",
+    "{o:your name}"
+   ],
+   "foot": [
+    "Without proof, a mailbox can't tell",
+    "you from someone faking you."
+   ],
+   "size": 84
+  },
+  {
+   "scene": "signed",
+   "head": [
+    "So {b:sign} your",
+    "emails"
+   ],
+   "foot": [
+    "Gmail asks every sender for this proof.",
+    "{o:Usually free to set up.}"
+   ],
+   "size": 84
+  },
+  {
+   "scene": "mailgood",
+   "head": [
+    "Test it in {b:a minute}"
+   ],
+   "foot": [
+    "Email a Gmail address. Open the menu,",
+    "“Show original”, and look for PASS."
+   ],
+   "size": 84
+  },
+  {
+   "scene": "endmail",
+   "head": [
+    "Still in spam?",
+    "{b:Send us your website.}"
+   ],
+   "foot": [
+    "We'll tell you what",
+    "is missing."
+   ],
+   "size": 84,
+   "logo": true
+  }
+ ]
+}
