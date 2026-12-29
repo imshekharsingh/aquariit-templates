@@ -98,13 +98,13 @@ const igSrv = await serve((q, s) => { const u = new URL(q.url, 'http://x'); s.se
   if (u.pathname === '/me') return s.end(JSON.stringify({ user_id: '1', username: 'webin20sec', account_type: 'BUSINESS', followers_count: 10, follows_count: 1, media_count: 2 }));
   if (u.pathname === '/me/media') return s.end(JSON.stringify({ data: posts }));
   s.statusCode = 400; s.end(JSON.stringify({ error: { message: 'not in this mock', code: 100 } })); });
-const hits = [];
+const hits = []; let upIds = {};
 const siteSrv = await serve((q, s) => { let b = ''; q.on('data', (d) => (b += d)); q.on('end', () => { const u = new URL(q.url, 'http://x'); let pb = null; try { pb = b ? JSON.parse(b) : null; } catch { /* the login form */ } hits.push({ m: q.method, p: u.pathname, b: pb });
   if (u.pathname === '/login') { s.writeHead(303, { 'Set-Cookie': 'sid=1; Path=/', Location: '/' }); return s.end(); }
-  s.setHeader('Content-Type', 'application/json'); s.end(u.pathname === '/api/perf/token' ? '{}' : '{"ok":true}'); }); });
+  s.setHeader('Content-Type', 'application/json'); s.end(u.pathname === '/api/perf/token' ? '{}' : u.pathname === '/api/uploaded' ? JSON.stringify({ ids: upIds }) : '{"ok":true}'); }); });
 const dir = mkdtempSync(join(tmpdir(), 'pw-')), planFile = join(dir, 'trial-plan.json');
 writeFileSync(planFile, JSON.stringify({ channel: 'web', clock: '19:00', queue: [{ day: istNow, reel: 'showreel-18-overscroll', kind: 'winner', first_line: 'You scroll inside a popup and the page behind it moves. Seen it? 📜', why: 'test' }] }));
-const run = (extra = {}) => new Promise((res) => { const c = spawn(process.execPath, ['scripts/ig-collect.mjs', '--post-check'], { env: { PATH: process.env.PATH, INSTAGRAM_TOKEN: 'dummy-ig-token', BASIC_AUTH_USER: 'u', BASIC_AUTH_PASS: 'p',
+const run = ({ slot = '1', ...extra } = {}) => new Promise((res) => { const c = spawn(process.execPath, ['scripts/ig-collect.mjs', '--post-check', '--slot', slot], { env: { PATH: process.env.PATH, INSTAGRAM_TOKEN: 'dummy-ig-token', BASIC_AUTH_USER: 'u', BASIC_AUTH_PASS: 'p',
   SITE_BASE: `http://127.0.0.1:${siteSrv.address().port}`, IG_API_BASE: `http://127.0.0.1:${igSrv.address().port}`, TRIAL_PLAN_FILE: planFile, POSTED_CHECK_NOW: new Date(NOW3).toISOString(), ...extra } });
   let t = ''; c.stdout.on('data', (d) => (t += d)); c.stderr.on('data', (d) => (t += d)); c.on('close', (code) => res({ code, t })); });
 let o = await run();
@@ -116,6 +116,13 @@ ok('the trial post is never matched to a reel (no reel marked posted by it)', tp
 ok('it prints POSTED trial ... (marked)', /POSTED trial: showreel-18-overscroll at \d\d:\d\d IST \(marked\)/.test(o.t));
 posts.shift(); hits.length = 0; o = await run();
 ok('without the trial post: NOT POSTED trial line, nothing marked', /NOT POSTED trial 19:00: showreel-18-overscroll/.test(o.t) && !hits.some((h) => h.p === '/api/trial/hand'));
+// a channel in a queue (re.toggle, 28 Dec 2026): a piece that went up in the night is said to be up, one still waiting is never overdue; other channels keep "overdue"
+{ const { catalogue } = await import('../reel-match.mjs'), of = (ch) => { const d = {}; for (const r of Object.values(catalogue())) if (r.channel === ch && r.postOn && r.postAt && !r.hidden) (d[r.postOn] = d[r.postOn] || []).push(r.name); return Object.entries(d).sort((a, b) => b[1].length - a[1].length)[0]; };
+  const [day, q] = of('toggle'); upIds = { [q[0]]: new Date(at(day, '01:00')).toISOString() };
+  o = await run({ slot: '5', POSTED_CHECK_NOW: new Date(at(day, '23:50')).toISOString() });
+  ok('queue: up already = POSTED with its time; waiting = in the queue, never overdue', q.length > 1 && o.t.includes(`POSTED toggle: ${q[0]} at ${day} 01:00 IST (marked)`) && o.t.includes(`NOT POSTED toggle queue: ${q[1]} `) && !/overdue/.test(o.t) || console.log(o.t));
+  const [wd, w] = of('tech'); upIds = {}; o = await run({ slot: '2', POSTED_CHECK_NOW: new Date(at(wd, '23:50')).toISOString() });
+  ok('a channel with set times still says overdue', o.t.includes(`${w[0]} (overdue)`) || console.log(o.t)); upIds = {}; }
 igSrv.close(); siteSrv.close();
 
 // ---------- part 4: the Worker's /api/trial/hand keeps the id and the Instagram time ----------

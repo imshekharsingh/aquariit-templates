@@ -1,0 +1,174 @@
+{
+ "name": "showreel-133-easyslide",
+ "seek": "scripts/explainer/133-easyslide.html",
+ "style": "Main web reel Fri 1 Jan, one real 3D object. A round thermostat on a dark wall: the number rises above the finger, the knob clicks from degree to degree, and at the end of the track it gives a little and springs back; the glass and the wall warm up with it.",
+ "dur": 20.9,
+ "fps": 60,
+ "grain": 4,
+ "vignette": true,
+ "cover": 1,
+ "voice": {
+  "text": "Why do some sliders feel so easy to set? One: the number rises above your finger, so you can read it. Two: it clicks into whole steps, never in between. Three: at the end it gives a little, then springs back into place. Send these to whoever built your slider.",
+  "voice": "af_heart",
+  "speed": 0.88,
+  "gap": [
+   0.45,
+   0.95,
+   0.8,
+   0.72
+  ]
+ },
+ "caption": "Three small motions that make a slider easy to set 🌡️\n\n1. The number rises above your finger, so your finger doesn't hide it\n.value { transition: translate .25s, scale .25s; }\n.slider:active .value { translate: 0 -76px; scale: 3.4; }\n\n2. The knob clicks into whole steps\n<input type=\"range\" min=\"16\" max=\"26\" step=\"1\">\n\n3. Pull past the end: it gives a little, then springs back when you let go\n.knob { transition: translate .4s cubic-bezier(.3, 1.6, .6, 1); }\nThe pull itself needs a few lines of JavaScript: move the knob less and less, the further the finger goes.\n\nKeep the real input under your own design, so the arrow keys still work.\n\nSource: MDN, input type=\"range\".\n\nSend these to whoever built your slider.\n\nFollow for a one-line fix every day.\nWhich slider annoys you most? 👇",
+ "keywords": [
+  "css range slider",
+  "slider ux",
+  "input type range step",
+  "css spring animation",
+  "ui micro interactions",
+  "web design",
+  "css"
+ ],
+ "hashtags": [
+  "#uidesign",
+  "#microinteractions",
+  "#webdev",
+  "#cssanimation",
+  "#frontend"
+ ],
+ "sources": [
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/range",
+   "note": "step: the value must match the step; default 1"
+  }
+ ],
+ "series": {
+  "n": 90,
+  "label": "THREE SMALL MOTIONS",
+  "hot": "#ffb547"
+ },
+ "qa": {
+  "subject": [
+   72,
+   244,
+   468,
+   645
+  ],
+  "palette": {
+   "look": "none",
+   "ground": [
+    "#1b2030",
+    "#0f131d"
+   ],
+   "lead": "#ffb547",
+   "support": [
+    "#202128",
+    "#80603a",
+    "#6ec8e2"
+   ],
+   "text": "#f6f2ea",
+   "hot": "#ff7030"
+  },
+  "focus": {
+   "demo": [
+    72,
+    244,
+    468,
+    645
+   ],
+   "subject": [
+    72,
+    244,
+    468,
+    645
+   ],
+   "from": 2.6,
+   "to": 8.6
+  },
+  "edges_ok": [
+   {
+    "from": 0,
+    "to": 25,
+    "sides": [
+     "left",
+     "right"
+    ],
+    "why": "the shadow of a branch on the wall runs off the picture; no words near the edge"
+   }
+  ]
+ },
+ "max_len": 25,
+ "sound": "real",
+ "capture": {
+  "noGpu": true
+ },
+ "calm": {
+  "dur": 18.399545454545457,
+  "beats": [
+   [
+    0,
+    2.4508295454545452,
+    "the question"
+   ],
+   [
+    2.4508295454545452,
+    14.110920454545457,
+    "three small motions"
+   ],
+   [
+    14.110920454545457,
+    18.399545454545457,
+    "all together"
+   ]
+  ],
+  "steps": [
+   [
+    0,
+    2.4508295454545452
+   ],
+   [
+    2.4508295454545452,
+    6.3801250000000005
+   ],
+   [
+    6.3801250000000005,
+    9.752136363636366
+   ],
+   [
+    9.752136363636366,
+    14.110920454545457
+   ],
+   [
+    14.110920454545457,
+    18.399545454545457,
+    "loop"
+   ]
+  ],
+  "moves": [
+   [
+    2.4391363636363637,
+    2.989136363636364,
+    "headline: the caption takes its place"
+   ],
+   [
+    0,
+    0.8822986363636363,
+    "a long drag"
+   ],
+   [
+    3.000829545454545,
+    4.450829545454545,
+    "the number rises"
+   ],
+   [
+    6.830125000000001,
+    7.8801250000000005,
+    "step by step"
+   ],
+   [
+    10.910602272727274,
+    12.432965909090912,
+    "it gives, then springs back"
+   ]
+  ]
+ }
+}

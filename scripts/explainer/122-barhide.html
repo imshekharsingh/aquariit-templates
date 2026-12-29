@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=540, initial-scale=1">
+<title>Why does your typing effect cut letters in half?</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Inter:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* @webin20sec main web reel Nº 92 (Sun 3 Jan 2027): "Why does 100dvh make your page jump?" in the November look (design/nov-look.md, house
+   web-nov-classic). The fault: a photo of 100dvh grows the moment the phone's browser bar shrinks, so the button on it slips from under the thumb.
+   Fix: 100svh, the height with the bar showing. One page that never moves its frame: the same scroll again and again, wrong until the fix, right
+   after it. Measured on an iPhone on 26 Dec: 40 px with 100dvh, 0 px with 100svh. Every frame a pure function of t. */
+:root{--ink:#121110;--paper:#f2efe8;--dim:#8d877c;--surface:#1c1a1f;--rule:#34303c;--row:#24222a;--acc:#ffb547;--red:#ff5a4a;--f:'Bricolage Grotesque',system-ui,sans-serif;--m:'JetBrains Mono',ui-monospace,monospace;--u:'Inter',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:var(--paper);font-family:var(--f);-webkit-font-smoothing:antialiased}
+.a{position:absolute}
+#lbl{left:36px;top:130px;font:700 18px/1 var(--m);letter-spacing:.14em;color:var(--dim);white-space:nowrap}
+#hud{right:62px;top:130px;font:700 18px/1 var(--m);letter-spacing:.06em;white-space:nowrap;color:var(--dim);text-align:right}
+#hud b{font-weight:700;color:var(--paper)}#hud .r{color:var(--red)}#hud .y{color:var(--acc)}
+#hook{left:35px;top:134px;font-weight:800;font-size:46px;line-height:1.04;letter-spacing:-.03em;font-variation-settings:'wdth' 95,'opsz' 96}
+#hook .ln{display:block;white-space:nowrap}
+#hook .ln > span{display:inline-block;transform-origin:0 80%}
+#hook .acc{color:var(--acc)}
+/* the sheet in a typewriter */
+#scr{left:36px;top:166px;width:468px;height:384px;border-radius:28px;background:radial-gradient(90% 90% at 50% 45%,#211e26,#17151a);overflow:hidden;box-shadow:inset 0 0 0 1px var(--rule)}
+#cv{position:absolute;left:0;top:0;width:468px;height:384px}
+#cv text{font-family:var(--u);font-weight:700}
+/* the deck: the scroll line and where you are -> the rule -> once, and it stays -> where it applies */
+#deck{left:36px;width:468px;border-radius:20px;background:var(--surface);overflow:hidden;box-shadow:inset 0 0 0 1px var(--rule)}
+#deck > .lay{position:absolute;left:0;top:0;right:0;bottom:0}
+#sp .n1{position:absolute;top:22px;font:700 58px/1 var(--u);letter-spacing:-.03em;white-space:nowrap;font-variant-numeric:tabular-nums}
+#sp .n2{position:absolute;top:92px;font:600 20px/1 var(--u);color:var(--dim);white-space:nowrap}
+#cd{padding:22px 24px;font:500 24px/1.32 var(--m);white-space:pre;color:var(--paper)}
+#cd b{font-weight:500;color:var(--acc)}#cd i{font-style:normal;color:var(--red)}#cd .dim{color:var(--dim)}
+#rule{display:flex;align-items:center;padding:0 24px;font:700 36px/1 var(--u);letter-spacing:-.02em;color:var(--acc);opacity:0;white-space:nowrap}
+#uses{display:flex;gap:12px;align-items:center;padding:0 22px}
+#uses span{height:40px;padding:0 16px;border-radius:20px;background:rgba(255,181,71,.12);color:var(--acc);font:600 18px/40px var(--u);white-space:nowrap}
+#deckL{left:36px;top:712px;font:700 34px/1.05 var(--f);font-variation-settings:'opsz' 36;letter-spacing:-.015em;white-space:nowrap}
+#cap{left:36px;right:60px;top:712px;font:700 34px/1.05 var(--f);font-variation-settings:'opsz' 36;letter-spacing:-.015em}
+#cap span{display:inline-block;margin-right:.24em}
+</style>
+</head>
+<body>
+<div id="lbl" class="a">HOTEL PAGE</div>
+<div id="hud" class="a"></div>
+
+<div id="hook" class="a" data-hook><span class="ln"><span>Why</span> <span>does</span> <span class="acc">100dvh</span></span><span class="ln"><span>make</span> <span>your</span> <span>page</span> <span>jump?</span></span></div>
+<div id="scr" class="a" data-subject data-ui><svg id="cv" viewBox="0 0 468 384"></svg></div>
+<div id="deck" class="a">
+  <div id="sp" class="lay"><div class="n1" id="nA" style="left:26px"></div><div class="n2" id="lA" style="left:30px"></div><div class="n1" id="nB" style="left:236px"></div><div class="n2" id="lB" style="left:240px"></div></div>
+  <div id="cd" class="lay"></div>
+  <div id="rule" class="lay">Use 100svh</div>
+  <div id="uses" class="lay"><span>Heroes</span><span>Popups</span><span>Menus</span></div>
+</div>
+<div id="deckL" class="a"></div>
+<div id="cap" class="a" data-subs data-band></div>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var cl = function(v){ return v < 0 ? 0 : v > 1 ? 1 : v; }, P = function(t, a, b){ return cl((t - a) / (b - a)); }, mix = function(a, b, k){ return a + (b - a) * k; };
+  var out = function(k){ return 1 - Math.pow(1 - k, 3); }, io = function(k){ return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; };
+  var win = function(t, a, b, f){ return Math.min(P(t, a - f, a), 1 - P(t, b - f, b)); };
+  var TEXT = "Why does a hundred dvh make your page jump? You scroll, the bar shrinks, and your photo grows to fill the space. So the button slips away from your thumb. Here's the fix: a hundred svh. It's sized with the bar showing, so it never changes. Now you scroll, and everything stays put. Works on heroes, popups and menus.";
+  var WORDS = [], DUR = 22, LEAD = .15, HOOK_N = 9;
+  (function(){ var t = .2; TEXT.split(/\s+/).forEach(function(w){ var d = .14 + w.length * .03; WORDS.push({ w: w, s: t, e: t + d }); t += d + (/[.?:,;]$/.test(w) ? .32 : .06); }); })();
+  var norm = function(w){ return w.toLowerCase().replace(/[^a-z0-9]/g, ''); };
+  function at(word, nth){ var n = nth || 1; for (var i = 0; i < WORDS.length; i++) if (norm(WORDS[i].w) === word && --n === 0) return WORDS[i].s - LEAD; return 99; }
+  function align(){ var T = TEXT.split(/\s+/), j = 0;
+    WORDS.forEach(function(w){ w.d = w.w; for (var k = j; k < Math.min(T.length, j + 4); k++) if (norm(T[k]) === norm(w.w)) { w.d = T[k]; j = k + 1; break; } }); }
+  // the page on a phone, drawn at 1.2 times its size: a photo, a button on it, the browser's bar over its lower edge
+  var VH = 384, G = 48, h0 = VH - G, Y = 64, U0 = .7;
+  $('cv').innerHTML = '<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#232a4d"/><stop offset=".55" stop-color="#8a5a6a"/><stop offset=".8" stop-color="#e79a5e"/></linearGradient></defs>'
+    + '<rect width="468" height="384" fill="#1c1a1f"/><g id="nx" fill="#3a3642"><rect x="24" y="22" width="380" height="10" rx="5"/><rect x="24" y="44" width="300" height="10" rx="5"/></g>'
+    + '<svg id="ph" x="0" y="0" width="468" height="336" viewBox="0 0 468 480" preserveAspectRatio="xMidYMid slice"><rect width="468" height="480" fill="url(#sk)"/><circle cx="120" cy="124" r="26" fill="#f0dfbb"/>'
+    + '<path d="M0 262L90 176l70 62 92-104 98 110 62-52 56 48V480H0Z" fill="#3a3354"/><path d="M0 320q110-52 230-18t238-22V480H0Z" fill="#211f35"/>'
+    + '<g transform="translate(176 0)"><path d="M120 300l64-54 64 54v62H120Z" fill="#14121f"/><path d="M106 306l78-66 78 66" fill="none" stroke="#0e0c16" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><rect x="146" y="308" width="30" height="30" rx="3" fill="#ffc665"/><rect x="194" y="308" width="30" height="54" rx="3" fill="#8a5b33"/></g>'
+    + '<path d="M40 352l20-84 20 84ZM76 356l16-66 16 66Z" fill="#14121f"/><path d="M0 376q220-26 468 0V480H0Z" fill="#15141f"/></svg>'
+    + '<rect id="gh" x="25.5" width="243" height="57" rx="28.5" fill="none" stroke="#ff5a4a" stroke-width="3" stroke-dasharray="9 7"/>'
+    + '<g id="bt"><rect x="24" width="246" height="60" rx="30" fill="#ffb547"/><text x="50" y="39" font-size="24" fill="#17130b">Book a room</text></g>'
+    + '<circle id="tc" cx="232" r="28" fill="rgba(242,239,232,.3)" stroke="#f2efe8" stroke-width="3"/>'
+    + '<g id="chp"><rect id="chb" y="20" width="166" x="282" height="42" rx="21" fill="#1c1a1f"/><text id="cht" x="365" y="48" font-size="20" text-anchor="middle"></text></g>'
+    + '<g id="bar"><rect id="bb" fill="#5d5772"/><text id="bu" x="234" text-anchor="middle" fill="#f2efe8" style="font-weight:600">pinelake.example</text><g id="bi" fill="none" stroke="#f2efe8" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M76 330l-8 9 8 9"/><path d="M399 332a10 10 0 1 0 3 8M400 324v9h-9"/></g></g>';
+  var A = {}, SW = [], PH = [];
+  function anchors(){
+    align();
+    // "a hundred dvh" is one thing on screen, shown when its first word is said
+    WORDS.forEach(function(w, i){ var a = WORDS[i - 1], b = WORDS[i - 2]; if (/^[ds]vh$/.test(norm(w.w)) && a && b && norm(a.w) === 'hundred') { w.d = '100' + w.d; w.s0 = b.s; a.d = b.d = ''; } });
+    A = { the: at('you'), shrinks: at('shrinks'), grows: at('grows'), slips: at('slips'), fix: at('fix'), one: at('svh'), sized: at('sized'), now: at('now'), works: at('works'), heroes: at('heroes'), menus: at('popups'), art: at('menus') };
+    A.hookIn = (WORDS[HOOK_N - 1] ? WORDS[HOOK_N - 1].s - LEAD : 2) + .3; A.leave = Math.max(A.the - .5, A.hookIn + .2);
+    A.codeEnd = A.one + .95; A.turn = A.sized - .1;   // the new value is in: the button stays from here on
+    var lastW = WORDS[WORDS.length - 1]; DUR = Math.min(24.9, Math.max(20, lastW.e + 1.9)); window.DURATION = DUR;
+    window.COVER = +(A.hookIn + .1).toFixed(2);
+    window.HOLDS = [[DUR - 1.7, DUR, 'keep frame: the same scroll, and the button stays']];
+    PH = []; var cur = [];
+    WORDS.forEach(function(w, i){ cur.push(i); if (/[.?!]$/.test(w.d) || i === WORDS.length - 1) {
+      // long lines break at every comma, so a caption is never more than two rows
+      if (cur.length > 8) { var part = []; cur.forEach(function(j, kk){ part.push(j); if (/[,;]$/.test(WORDS[j].d) && part.length > 2 && kk < cur.length - 2) { PH.push(part); part = []; } }); PH.push(part); }
+      else PH.push(cur);
+      cur = []; } });
+    // the same scroll comes round until the turn; the photo grows on "grows", the button slips on "slips"; frame 0 stands a moment before the first jump
+    var ST = [-U0, (A.grows - .85 - U0) / 2, A.grows - .85, A.slips - .85, A.fix - .75, A.turn, A.now]; for (var t0 = A.now + 3.6; t0 < DUR - 2; t0 += 3.6) ST.push(t0);
+    SW = ST.map(function(a, i){ return [a, i < ST.length - 1 ? ST[i + 1] - a : DUR + 2 - a, a < A.turn ? 1 : 0]; });
+    window.CALM = { dur: DUR, beats: [[0, A.fix - .2, 'the button jumps on every scroll'], [A.fix - .2, A.turn, 'the fix: svh instead of dvh'], [A.turn, DUR, 'the button stays on every scroll']],
+      steps: [[0, A.fix - .3], [A.fix - .3, DUR, 'loop']],
+      moves: [[A.leave + .28, A.leave + .75, 'the page rises'], [A.codeEnd - 1, A.codeEnd, 'the rule changes']] };
+    buildCues();
+  }
+  // one scroll: the page goes up, the bar shrinks, the photo grows (or not), a rest, and back;
+  // once the button stays, the thumb stays on it the whole way, down and up, so the scroll reads as a scroll
+  function scroll(t){ var g = SW[0]; SW.forEach(function(q){ if (t >= q[0]) g = q; }); var u = t - g[0], p = g[1], b = g[2];
+    return { bad: b, s: io(P(u, .1, .8)) * (1 - io(P(u, p - .62, p - .12))), bar: P(u, .74, .92) * (1 - P(u, p - .5, p - .32)), grow: b ? P(u, .82, .87) * (1 - P(u, p - .4, p - .34)) : 0,
+      rest: win(u, .9, p - .66, .1), touch: b ? win(u, .06, p - .66, .1) : P(t, A.turn + .02, A.turn + .14) }; }
+  function show(el, o, y, s){ el.style.opacity = o; el.style.transform = 'translateY(' + (y || 0) + 'px) scale(' + (s === undefined ? 1 : s) + ')'; }
+  // the rule is already there; only its value changes
+  function code(t){ var a = '100dvh', b = '100svh', d = P(t, A.one - .5, A.one - .1), k = P(t, A.one, A.codeEnd);
+    return '<span class="dim">.photo {</span>\n  height: ' + (k > 0 ? '<b>' + b.slice(0, Math.ceil(b.length * k)) + '</b>' : '<i>' + a.slice(0, Math.round(a.length * (1 - d))) + '</i>') + ';\n<span class="dim">}</span>'; }
+  function seek(t){
+    t = Math.max(0, t);
+    // ---- the question: holds until it is complete, then leaves ----
+    var gone = io(P(t, A.leave, A.leave + .35));
+    [].forEach.call($('hook').querySelectorAll('.ln > span'), function(sp, i){
+      sp.style.opacity = 1 - gone; sp.style.transform = 'translateY(' + (-gone * 24) + 'px)'; });   // the whole question stands still, at full strength, from frame 0
+    // ---- the page: up once when the title leaves, then it keeps its place ----
+    show($('scr'), 1, mix(90, 0, io(P(t, A.leave + .28, A.leave + .75))), 1);
+    var S = scroll(t), bad = t < A.turn, py = -Y * S.s, ph = h0 + G * S.grow, by = py + ph - 104, gy = h0 - Y - 104;
+    $('ph').setAttribute('y', py.toFixed(2)); $('ph').setAttribute('height', ph.toFixed(2)); $('nx').setAttribute('transform', 'translate(0 ' + (py + ph).toFixed(2) + ')'); $('bt').setAttribute('transform', 'translate(0 ' + by.toFixed(2) + ')');
+    $('gh').setAttribute('y', gy + 1.5); $('gh').setAttribute('opacity', (S.bad ? S.rest : 0).toFixed(2));
+    $('tc').setAttribute('cy', (h0 - 74 - Y * S.s).toFixed(2)); $('tc').setAttribute('opacity', S.touch.toFixed(2));
+    var bw = mix(380, 200, S.bar), bh = mix(62, 34, S.bar), bt = VH - mix(14, 8, S.bar) - bh; $('bb').setAttribute('x', 234 - bw / 2); $('bb').setAttribute('y', bt); $('bb').setAttribute('width', bw); $('bb').setAttribute('height', bh); $('bb').setAttribute('rx', bh / 2);
+    var fs = mix(22, 18, S.bar); $('bu').setAttribute('font-size', fs.toFixed(2)); $('bu').setAttribute('y', (bt + bh / 2 + fs * .35).toFixed(2)); $('bi').setAttribute('opacity', (1 - P(S.bar, 0, .4)).toFixed(2));
+    $('chp').setAttribute('opacity', S.rest.toFixed(2)); $('cht').textContent = S.bad ? 'moved 40 px' : 'moved 0 px'; $('cht').setAttribute('fill', S.bad ? '#ff7a6b' : '#ffb547');
+    // ---- the deck: the line and where you are, the rule, once, uses ----
+    var dIn = out(P(t, A.fix - .3, A.fix + .05)), m2 = io(P(t, A.now - .4, A.now - .05)), codeK = 1 - m2;
+    var m4 = io(P(t, A.works - .35, A.works - .05));
+    var dTop = 560, dH = 128 + 10 * codeK - 38 * m4, dk2 = $('deck');
+    dk2.style.top = dTop + 'px'; dk2.style.height = dH + 'px'; dk2.style.opacity = dIn; dk2.style.transform = 'translateY(' + ((1 - dIn) * 30) + 'px)';
+    $('sp').style.opacity = win(t, A.now - .1, A.works - .34, .12);
+    $('nA').textContent = '40 px'; $('nB').textContent = '0 px'; $('lA').textContent = '100dvh'; $('lB').textContent = '100svh';
+    $('nA').style.color = 'var(--red)'; $('nB').style.color = 'var(--acc)';
+    $('cd').style.opacity = win(t, A.fix, A.now - .2, .12);
+    $('cd').innerHTML = code(t);
+    $('uses').style.opacity = (P(t, A.works - .3, A.works - .15) * (1 - P(t, A.art + .7 - .15, A.art + .7))).toFixed(2); var rk = out(P(t, A.art + .7 + .05, A.art + .7 + .4)); $('rule').style.opacity = rk.toFixed(2); $('rule').style.transform = 'translateY(' + ((1 - rk) * 14).toFixed(1) + 'px)';
+    [A.heroes, A.menus, A.art].forEach(function(a, i){ var s = $('uses').children[i], k = out(P(t, a - .05, a + .25)); s.style.opacity = k; s.style.transform = 'translateY(' + (1 - k) * 10 + 'px)'; });
+    var dl2 = $('deckL'); dl2.textContent = 'Send to whoever uses dvh'; dl2.style.color = '#f2efe8'; dl2.style.opacity = P(t, A.art + .85, A.art + 1.05);   // takes the caption's place once the last word is said
+    // ---- the readout top right ----
+    var H;
+    if (t < A.fix - .2 || t >= A.now - .2) H = 'BUTTON ' + (bad ? '<b class="r">JUMPS</b>' : '<b class="y">STAYS</b>');
+    else H = 'CSS <b>1 LINE</b>';
+    $('hud').innerHTML = H; $('hud').style.opacity = $('lbl').style.opacity = P(t, A.leave + .4, A.leave + .6);   // the side labels wait for the title to go
+    // ---- captions (from line 2), then the send line in the deck label ----
+    var ph0 = null;
+    for (var i = 0; i < PH.length; i++) { if (t >= WORDS[PH[i][0]].s - LEAD - .05 && (i === PH.length - 1 || t < WORDS[PH[i + 1][0]].s - LEAD - .05)) ph0 = PH[i]; }
+    var html = '';
+    if (ph0 && ph0[0] >= HOOK_N)
+      ph0.forEach(function(j){ var w = WORDS[j], ws = w.s0 || w.s, on = t >= ws - LEAD, k = out(P(t, ws - LEAD, ws - LEAD + .2)); if (!w.d) return;
+        var col = /^(100svh|stays)/i.test(w.d) ? 'var(--acc)' : /^(grows|slips)/i.test(w.d) && t < A.fix ? 'var(--red)' : 'var(--paper)';
+        html += '<span style="opacity:' + (on ? 1 : 0) + ';transform:translateY(' + (1 - k) * 12 + 'px);color:' + col + '">' + w.d.replace(/</g, '') + '</span>'; });
+    $('cap').innerHTML = html; $('cap').style.opacity = 1 - P(t, A.art + .7, A.art + .85);
+  }
+  window.setVoice = function(v){ if (v && v.words && v.words.length) { WORDS = v.words; anchors(); } };
+  // sound: paper slides with each scroll, a soft knock when the button slips; keys while the value changes
+  function buildCues(){
+    var Q = [], c, t1;
+    SW.forEach(function(g, i){ if (g[0] > DUR - 1.4) return; if (g[0] > -.2) Q.push({ t: g[0] + .12, k: 'swish', take: i % 2 ? 'paper_slide2' : 'paper_slide1', d: .6, g: .3 }); Q.push({ t: g[0] + .82, k: g[2] ? 'thud' : 'tick', take: g[2] ? undefined : 'paper_touch1', g: g[2] ? .36 : .24 }); if (g[0] + g[1] < DUR - .6) Q.push({ t: g[0] + g[1] - .6, k: 'swish', take: 'paper_touch2', d: .4, g: .18 }); });
+    Q.forEach(function(q){ if (!q.take) delete q.take; });
+    for (c = 0, t1 = A.one; t1 + c * .12 < A.codeEnd; c++) Q.push({ t: t1 + c * .12, k: 'tick', take: c % 2 ? 'key2' : 'key1', g: .12, p: (c * 5) % 7 });
+    Q.push({ t: A.leave, k: 'swish', d: .4, g: .3 }, { t: A.fix - .2, k: 'swish', d: .4, g: .28 }); [A.menus, A.art].forEach(function(a, i){ Q.push({ t: a, k: 'tap', g: .28, p: 3 + i * 2 }); });
+    Q.forEach(function(q){ q.t = Math.max(0, q.t - 0.02); });   // each sound a frame early, so it is heard with its move
+    Q.sort(function(a, b){ return a.t - b.t; });
+    window.CUES = { dur: DUR, cues: Q, mix: { fx_db: -10 }, bed: { bpm: 240 / (DUR / 8), origin: 0, gain: .3, chords: [[45, 57, 64, 67, 71], [41, 57, 60, 64, 69], [43, 55, 62, 67, 71], [40, 55, 59, 64, 67]] } };
+  }
+  window.seek = seek; window.render = seek; window.DURATION = DUR;
+  document.fonts.load("800 72px 'Bricolage Grotesque'").then(function(){ return document.fonts.load("500 22px 'JetBrains Mono'"); }).then(function(){ return document.fonts.load("600 20px Inter"); }).then(function(){ return document.fonts.ready; })
+    .then(function(){ window.ELEMENT_SOUND = true; [].forEach.call(document.body.children, function(c){ if (!/^(SCRIPT|STYLE)$/.test(c.tagName)) c.setAttribute('data-sfx', 'tree'); });
+      anchors(); seek(+(new URLSearchParams(location.search).get('t') || 0)); document.documentElement.dataset.ready = 1; });
+})();
+</script>
+</body>
+</html>

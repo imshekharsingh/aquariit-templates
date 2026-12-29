@@ -1,14 +1,14 @@
 {
  "name": "showreel-113-typecut",
  "seek": "scripts/explainer/113-typecut.html",
- "style": "Main web reel Wed 6 Jan, the November look (design/nov-look.md, house web-nov-classic). A sheet in a typewriter: the CSS typing effect slides its edge through every letter; real keys strike one letter at a time; steps(13) makes the CSS do the same.",
- "dur": 24.9,
+ "style": "Main web reel Sat 2 Jan, the November look (design/nov-look.md, house web-nov-classic). One big word on a sheet: the CSS typing effect's edge slices through its letters again and again; steps(5), and every letter lands whole.",
+ "dur": 23.8,
  "fps": 60,
  "grain": 4,
  "vignette": true,
  "cover": 2.6,
  "voice": {
-  "text": "Why does your typing effect cut letters in half? The text is uncovered at one smooth speed, so you catch every letter halfway. A typewriter doesn't slide, it jumps one letter at a time. Here's the fix: one step for each letter. Now it jumps from letter to letter, and each one lands whole. Works on typing, clocks and pixel art.",
+  "text": "Why does your typing effect cut letters in half? The box opens at one smooth speed, so its edge slices through every letter. It slides, but typing should jump. Here's the fix: one step for each letter. Now it jumps from letter to letter, and each one lands whole. Works on typing, clocks and pixel art.",
   "voice": "af_heart",
   "speed": 0.86,
   "gap": [
@@ -19,7 +19,7 @@
    0.51
   ]
  },
- "caption": "Typing effect that slices through its letters? ⌨️ The box gets wider at one smooth speed, so its edge cuts every letter on the way.\n\nA typewriter doesn't slide. It jumps, one letter at a time. CSS can too:\n\n.type {\n  font-family: monospace;\n  width: 13ch;\n  overflow: hidden;\n  white-space: nowrap;\n  animation: type 2s steps(13);\n}\n@keyframes type { from { width: 0; } }\n\nsteps(13) is the one that matters: one step for each character, spaces included. Change the text and you change the number. It needs a monospaced font, where every letter is 1ch wide.\n\nWorks on typing, clocks and pixel art.\n\nSource: MDN, steps() and the ch unit.\n\nSend this to whoever animated yours.\n\nFollow for a one-line fix every day.\n\nTyping effects: love them or skip them? 👇",
+ "caption": "A typewriter effect in a few lines of CSS ⌨️ And no letter gets sliced in half.\n\nMost versions widen the box at one smooth speed, so its edge cuts every letter on the way. A typewriter jumps, one letter at a time. So does this one:\n\n.type {\n  font-family: monospace;\n  width: 5ch;\n  overflow: hidden;\n  white-space: nowrap;\n  animation: type 2s steps(5);\n}\n@keyframes type { from { width: 0; } }\n\nsteps(5) is the one that matters: one step for each character of \"Howdy\", and spaces count too. Change the text and you change the number. It needs a monospaced font, where every letter is 1ch wide.\n\nWorks on typing, clocks and pixel art.\n\nSource: MDN, steps() and the ch unit.\n\nSend this to whoever built yours.\n\nFollow for a one-line fix every day.\nWhich bug should we fix next? Tell us in the comments 👇",
  "keywords": [
   "css typing effect",
   "css typewriter animation",
@@ -47,14 +47,14 @@
   }
  ],
  "series": {
-  "n": 95
+  "n": 91
  },
  "qa": {
   "subject": [
    36,
-   206,
+   166,
    504,
-   512
+   538
   ],
   "palette": {
    "look": "web-nov-classic",
@@ -73,17 +73,17 @@
   "focus": {
    "demo": [
     36,
-    206,
+    166,
     504,
-    512
+    538
    ],
    "subject": [
     36,
-    206,
+    166,
     504,
-    512
+    538
    ],
-   "from": 2.6,
+   "from": 0.2,
    "to": 8.6
   },
   "textclear_ok": [
@@ -97,59 +97,40 @@
  "max_len": 25,
  "sound": "real",
  "calm": {
-  "dur": 23.0735465116279,
+  "dur": 21.670523255813947,
   "beats": [
    [
     0,
-    12.35327906976744,
-    "the edge slides through the letters"
+    10.950255813953486,
+    "the edge slices through the word, again and again"
    ],
    [
-    12.35327906976744,
-    14.571755813953484,
+    10.950255813953486,
+    13.21873255813953,
     "the fix: one step per letter"
    ],
    [
-    14.571755813953484,
-    23.0735465116279,
+    13.21873255813953,
+    21.670523255813947,
     "every letter lands whole"
    ]
   ],
   "steps": [
    [
     0,
-    8.020267441860465
+    10.850255813953485
    ],
    [
-    8.020267441860465,
-    12.253279069767439
-   ],
-   [
-    12.253279069767439,
-    23.0735465116279,
+    10.850255813953485,
+    21.670523255813947,
     "loop"
    ]
   ],
   "moves": [
    [
-    2.8602906976744182,
-    3.4102906976744185,
-    "the sheet rises"
-   ],
-   [
-    8.135418604651163,
-    8.735418604651162,
-    "back from the cut letter"
-   ],
-   [
-    12.778732558139533,
-    14.090848837209299,
+    11.375709302325578,
+    12.687825581395346,
     "the steps are marked"
-   ],
-   [
-    14.671755813953483,
-    18.143255813953484,
-    "the line is typed"
    ]
   ]
  },

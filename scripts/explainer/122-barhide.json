@@ -1,0 +1,139 @@
+{
+ "name": "showreel-122-barhide",
+ "seek": "scripts/explainer/122-barhide.html",
+ "style": "Main web reel Sun 3 Jan, the November look (design/nov-look.md, house web-nov-classic). A hotel page on a phone: every scroll shrinks the browser's bar, the 100dvh photo grows and the button slips from under the thumb; 100svh, and it stays.",
+ "dur": 24.9,
+ "fps": 60,
+ "grain": 4,
+ "vignette": true,
+ "cover": 0.6,
+ "voice": {
+  "text": "Why does a hundred dvh make your page jump? You scroll, the bar shrinks, and your photo grows to fill the space. So the button slips away from your thumb. Here's the fix: a hundred svh. It's sized with the bar showing, so it never changes. Now you scroll, and everything stays put. Works on heroes, popups and menus.",
+  "voice": "af_heart",
+  "speed": 0.86,
+  "gap": [
+   0.33,
+   0.27,
+   0.6,
+   0.33,
+   0.4,
+   0.51
+  ]
+ },
+ "caption": "100dvh jumps while you scroll? 📱 On a phone, the browser's bar shrinks as you scroll down. 100dvh follows it, so your photo grows at that moment and everything on it moves.\n\nOn the iPhone we tested, the button slipped 40 px in one jump.\n\nUse the height with the bar showing:\n\n.photo {\n  height: 100svh;\n}\n\nIt never changes, so nothing moves: 0 px in the same test. The trade: once the bar is small, a strip of the next section shows below your photo.\n\nIn November we told you to use 100dvh. It fits the screen, but it moves while people scroll, so for a photo with a button on it, we'd pick svh.\n\nWorks on heroes, popups and menus.\n\nSource: MDN, viewport units.\n\nSend this to whoever uses 100dvh.\n\nFollow for a one-line fix every day.\nWhich bug should we fix next? Tell us in the comments 👇",
+ "keywords": [
+  "100dvh vs 100svh",
+  "css viewport units",
+  "100vh mobile bug",
+  "page jumps on scroll mobile",
+  "svh css",
+  "web design",
+  "css"
+ ],
+ "hashtags": [
+  "#css",
+  "#webdev",
+  "#mobiledesign",
+  "#frontend",
+  "#webdesign"
+ ],
+ "sources": [
+  {
+   "url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Values/length",
+   "note": "MDN length: dvh follows the browser interfaces and resizes while scrolling; svh is the stable small viewport"
+  },
+  {
+   "url": "https://github.com/mdn/browser-compat-data/blob/main/css/types/length.json",
+   "note": "svh and dvh: Chrome 108, Firefox 101, Safari 15.4"
+  }
+ ],
+ "series": {
+  "n": 92
+ },
+ "qa": {
+  "subject": [
+   36,
+   166,
+   504,
+   550
+  ],
+  "palette": {
+   "look": "web-nov-classic",
+   "ground": [
+    "#121110"
+   ],
+   "lead": "#ffb547",
+   "support": [
+    "#1c1a1f",
+    "#24222a",
+    "#34303c"
+   ],
+   "text": "#f2efe8",
+   "hot": "#ff5a4a"
+  },
+  "focus": {
+   "demo": [
+    36,
+    166,
+    504,
+    550
+   ],
+   "subject": [
+    36,
+    166,
+    504,
+    550
+   ],
+   "from": 3.6,
+   "to": 8.6
+  }
+ },
+ "max_len": 25,
+ "sound": "real",
+ "capture": {
+  "noGpu": true
+ },
+ "calm": {
+  "dur": 23.02173255813953,
+  "beats": [
+   [
+    0,
+    10.6793488372093,
+    "the button jumps on every scroll"
+   ],
+   [
+    10.6793488372093,
+    12.50691860465116,
+    "the fix: svh instead of dvh"
+   ],
+   [
+    12.50691860465116,
+    23.02173255813953,
+    "the button stays on every scroll"
+   ]
+  ],
+  "steps": [
+   [
+    0,
+    10.579348837209299
+   ],
+   [
+    10.579348837209299,
+    23.02173255813953,
+    "loop"
+   ]
+  ],
+  "moves": [
+   [
+    2.86453488372093,
+    3.33453488372093,
+    "the page rises"
+   ],
+   [
+    11.616011627906973,
+    12.616011627906973,
+    "the rule changes"
+   ]
+  ]
+ }
+}

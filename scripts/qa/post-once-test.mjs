@@ -201,6 +201,7 @@ w = await studio({ trial: TQ, hand: (c, f) => [f, ...c.split('\n').slice(1)].joi
   await tick(-10); ok('cut off after the claim: no job, the row says Starting', sent === 0 && row().line === 'Starting (studio)'); cut = false;
   await tick(-8); ok('2 min later: another run leaves it alone', sent === 0);
   await tick(-5); ok('5 min later: started, still before his time, one try, no failed mark', sent === 1 && row().line === 'Started (studio)' && row().state === 'queued' && n() === 1);
-  await tick(0); await tick(5); ok('a job GitHub accepted is not started twice while it waits for a machine', sent === 1);
-  await Promise.all([tick(5), tick(5)]); ok('two timers in the same second: still one', sent === 1); globalThis.fetch = real; }
+  await tick(-3); await tick(0); ok('a job GitHub accepted is left alone for 5 min while it waits for a machine', sent === 1);
+  await Promise.all([tick(2), tick(2)]); ok('no word from it after that (29 Dec 2026): started once more, by one of two timers in the same second', sent === 2 && n() === 2);
+  await tick(10); await tick(25); ok('... and not a third time within 30 min; if both jobs run, the claim above lets one post through', sent === 2); globalThis.fetch = real; }
 console.log(bad ? `POST ONCE TEST: ${bad} FAILED` : 'POST ONCE TEST: all passed'); process.exit(bad ? 1 : 0);

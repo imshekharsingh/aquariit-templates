@@ -6,7 +6,7 @@
 <title>Why is your menu stuck under the card?</title>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Inter:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
-/* @webin20sec main web reel Nº 92 (Sun 3 Jan 2027): "Why is your menu stuck under the card?" in the November look (design/nov-look.md, house
+/* @webin20sec main web reel Nº 89 (Sun 3 Jan 2027): "Why is your menu stuck under the card?" in the November look (design/nov-look.md, house
    web-nov-classic; type and layout from 106-headshake.html, its own scene).
    The fault: a sticky header is a stacking context of its own, so z-index: 9999 on the menu inside it only counts inside the header. The header has
    no z-index, the card is positioned and comes later in the HTML, so the card is painted on top of both. Fix: header { z-index: 1; }.
@@ -104,7 +104,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
   function open(t){ var k = 1; SW.forEach(function(g){ if (t >= g[0] - .16) k = t < g[0] ? 1 - P(t, g[0] - .16, g[0]) : out(P(t, g[0], g[0] + .3)); }); return k; }
   function show(el, o, y, s){ el.style.opacity = o; el.style.transform = 'translateY(' + (y || 0) + 'px) scale(' + (s === undefined ? 1 : s) + ')'; }
   var CODE = '<span class="dim">header {</span>\n  position: sticky;\n  <b>z-index: 1;</b>\n<span class="dim">}</span>';
-  var CODE_TXT = CODE.replace(/<[^>]+>/g, '');
+  var CODE_TXT = CODE.replace(/<[^>]+>/g, ''), CODE_AT = CODE_TXT.indexOf('z-index');   // the header is there already, sticky and all; only the one new line is typed
   function typed(src, n){ var o = '', k = 0, open = [];
     for (var i = 0; i < src.length; i++) { if (src[i] === '<') { var e = src.indexOf('>', i), tag = src.slice(i, e + 1); o += tag; if (tag[1] === '/') open.pop(); else open.push(tag.match(/<(\w+)/)[1]); i = e; continue; }
       if (k >= n) break; o += src[i]; k++; }
@@ -147,7 +147,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     $('nA').style.opacity = $('lA').style.opacity = k0.toFixed(2); $('nB').style.opacity = $('lB').style.opacity = (ph ? 1 : k1).toFixed(2);
     $('nA').style.color = ph ? 'var(--acc)' : 'var(--paper)'; $('nB').style.color = ph ? 'var(--paper)' : 'var(--red)';
     $('cd').style.opacity = win(t, A.fix, A.now - .2, .12);
-    $('cd').innerHTML = typed(CODE, 8 + Math.floor((CODE_TXT.length - 8) * P(t, A.fix + .15, A.codeEnd)));
+    $('cd').innerHTML = typed(CODE, CODE_AT + Math.floor((CODE_TXT.length - CODE_AT) * P(t, A.fix + .15, A.codeEnd)));
     $('uses').style.opacity = (P(t, A.works - .3, A.works - .15) * (1 - P(t, A.drops + .8 - .15, A.drops + .8))).toFixed(2); var rk = out(P(t, A.drops + .8 + .05, A.drops + .8 + .4)); $('rule').style.opacity = rk.toFixed(2); $('rule').style.transform = 'translateY(' + ((1 - rk) * 14).toFixed(1) + 'px)';
     [A.popups, A.tooltips, A.drops].forEach(function(a, i){ var s = $('uses').children[i], k = out(P(t, a - .05, a + .25)); s.style.opacity = k; s.style.transform = 'translateY(' + (1 - k) * 10 + 'px)'; });
     var dl2 = $('deckL'); dl2.style.top = '712px';

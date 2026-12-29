@@ -1,8 +1,9 @@
 // Release gate (27 Dec 2026): an app release and an upload never meet, and nobody has to remember it. Used by .github/workflows/pipeline.yml.
 //   node scripts/release-gate.mjs wait   before the merge: waits while an approved upload is close (10 min before to 5 min after its time, plus the 3 minutes a merge takes to go live)
+//        no answer from the app: it waits only while an upload of the last good answer is that close
 //   node scripts/release-gate.mjs small <version>   is the small upload timer already running this version? Exit 0 = yes, leave it alone
 //   node scripts/release-gate.mjs core   after the release: can the app still do an upload? Exit 1 = put the previous version back
-// Asked of the app itself: GET /api/auto (approved reels, their time and state). The app does not answer = no waiting: this release may be the repair.
+// Asked of the app itself: GET /api/auto (approved reels, their time and state). The app never answered = no waiting: this release may be the repair.
 // env: BASIC_AUTH_USER, BASIC_AUTH_PASS, SITE_BASE (optional), NOW=1 or "[release now]" in COMMIT_MESSAGE = no waiting. Test: scripts/qa/release-gate-test.mjs
 const MIN = 60e3, BEFORE = 13 * MIN, AFTER = 5 * MIN;
 export const dueOf = (r) => Date.parse(`${r.postOn}T${r.postAt}:00+05:30`);
@@ -17,10 +18,13 @@ export function client(env = process.env, fetchFn = fetch) {
 }
 const nap = (ms) => new Promise((r) => setTimeout(r, ms));
 export async function wait(read, { log = console.log, sleep = nap, clock = Date.now, max = 60 * MIN } = {}) {
-  const from = clock(); let missed = 0;
+  const from = clock(); let missed = 0, last = null;   // last = the approved uploads of the last good answer
   for (;;) {
-    let l; try { const a = await read('/api/auto'); if (!Array.isArray(a.reels)) throw new Error('no list'); l = inTheWay(a.reels, clock()); missed = 0; }
-    catch (e) { if (++missed >= 3) { log('RELEASE GATE: the app does not answer (' + e.message + '), so the release goes on: it may be the repair'); return 'no-answer'; } await sleep(10e3); continue; }
+    let l; try { const a = await read('/api/auto'); if (!Array.isArray(a.reels)) throw new Error('no list'); last = a.reels; l = inTheWay(last, clock()); missed = 0; }
+    // no answer: near an upload it knows of it keeps waiting (29 Dec 2026: three 503s in a row right after the 1 AM piece); with none that close the release goes on
+    catch (e) { if (++missed >= 3) { const near = inTheWay((last || []).map((r) => ({ ...r, state: r.state === 'posting' ? 'armed' : r.state })), clock());
+      if (near.length) { log('RELEASE GATE: the app does not answer (' + e.message + '), still waiting for ' + near.map((r) => `${r.key} (${r.postAt} IST)`).join(', ')); await sleep(30e3); continue; }
+      log('RELEASE GATE: the app does not answer (' + e.message + '), so the release goes on: it may be the repair'); return 'no-answer'; } await sleep(10e3); continue; }
     if (!l.length) { log(`RELEASE GATE: clear${clock() - from > 1000 ? ' after ' + Math.round((clock() - from) / MIN) + ' min' : ''}`); return 'clear'; }
     if (clock() - from > max) { log('RELEASE GATE: an upload is still on its way after an hour'); return 'stuck'; }
     log('RELEASE GATE: waiting for ' + l.map((r) => `${r.key} (${r.postAt} IST, ${r.state})`).join(', ')); await sleep(30e3);
