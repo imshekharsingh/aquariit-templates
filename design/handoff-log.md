@@ -5960,3 +5960,4 @@ showreel-c3-why-escalator-brushes (Blender finish run 51511564870, 26.0 s, 38,63
 - 29 Dec 12:35 IST (app thread): Aquarii film 2 (reach the inbox) hidden, its topic is out (client 12:31 PM); film 4 takes Wed 30 Dec at 1 PM.
 - 29 Dec 12:35 IST (app thread): Aquarii Technologies film 3 (showreel-aquarii-3-stop-the-fakes), 2027-01-02 13:00, for approval.
 - 29 Dec 12:35 IST (app thread): Aquarii Technologies film 4 (showreel-aquarii-4-load-fast), 2026-12-30 13:00, for approval.
+- 29 Dec (desktop app thread): one "Web trial" row, filter and name for every web trial (client 29 Dec 12:31: "just call it web trial"); lanes web-new and web-repost left studio.json, keys and uploader unchanged. The older web Shorts have no filter any more: they stand under Web main, today and tomorrow. Seven filters instead of ten.
