@@ -15152,9 +15152,9 @@
   "hidden": false,
   "aiLabel": false,
   "igAiLabel": true,
-  "caption": "Drawn, built, and then the first cup of the morning.\n\nA tea kettle goes from a pencil sketch to polished steel to its first boil, in a satisfying 3D animation. The kettle and its brand are made up.\n\nTea or coffee first?\n\nSound on. Follow for more everyday moments, made beautiful.",
-  "concept": "re.toggle No 38: A pencil draws a kettle, the drawing fills with polished steel, a wooden handle and knob go on, and the body turns deep green. It comes to the boil, and its steam brings up the name of an invented brand.",
-  "about": "A pencil draws a kettle, the drawing fills with polished steel, a wooden handle and knob go on, and the body turns deep green. It comes to the boil, and its steam brings up the name of an invented brand.",
+  "caption": "Drawn, built, and then the first cup of the morning.\n\nAn electric kettle goes from a pencil sketch to brushed steel to its first boil, in a satisfying 3D animation. The kettle and its brand are made up.\n\nTea or coffee first?\n\nSound on. Follow for more everyday moments, made beautiful.",
+  "concept": "re.toggle No 38: A pencil draws an electric kettle, the drawing turns into brushed steel, a thin handle and a lid go on, and the body turns graphite. One orange light comes on, it boils, and its steam brings up the name of an invented brand.",
+  "about": "A pencil draws an electric kettle, the drawing turns into brushed steel, a thin handle and a lid go on, and the body turns graphite. One orange light comes on, it boils, and its steam brings up the name of an invented brand.",
   "hashtags": [
    "#productdesign",
    "#satisfying",
@@ -15163,7 +15163,7 @@
    "#motiondesign"
   ],
   "keywords": [
-   "tea kettle",
+   "electric kettle",
    "product design",
    "industrial design sketch",
    "kettle boiling sound",
@@ -15172,24 +15172,24 @@
   ],
   "style": {
    "lengthS": 20.4,
-   "hero": "a deep green kettle with a wooden handle",
-   "look": "warm morning light on a pale wall, one deep green object"
+   "hero": "a graphite electric kettle with a thin open handle",
+   "look": "cool window light on a pale blue-grey wall, one small orange light"
   },
   "sources": [],
   "cover": {
    "image": "scripts/cover/art/showreel-toggle-38-sketch-kettle.jpg"
   },
-  "looked": {
-   "ok": true,
-   "line": "the pencil sketch turns into a steel, then green kettle, and its steam brings up the name; nothing broken, end text readable; frames only, the sound has not been listened to",
-   "by": "the coordinator, 29 Dec (picture, not sound)",
-   "at": "2026-12-28T21:02:17Z"
-  },
-  "askNote": "The second longer film, after the lamp. You have not seen it yet. Play it with sound; the studio can only measure sound, not hear it.",
+  "askNote": "Reworked from your note: what looked old was the curved spout, the wood, the brown table and the warm light. It is now a modern electric kettle in cool light. Looked at one frame per second; no faults seen. Nobody has heard it yet, so please play it with sound.",
   "slotNote": "27 Dec 2026: re.toggle runs at least five pieces a day from Tue 29 Dec, every two hours (client, 27 Dec 19:36 IST). The studio uploads it, so no push reminder.",
   "noReminder": true,
   "onlyOn": "2027-01-04",
-  "queueExtra": true
+  "queueExtra": true,
+  "looked": {
+   "ok": true,
+   "line": "A few pencil lines become a modern black kettle, and its steam writes the name on the wall. Please play it with sound.",
+   "by": "the coordinator, 29 Dec 16:22 IST (picture, not sound)",
+   "at": "2026-12-29T10:52:00Z"
+  }
  },
  "showreel-toggle-39-sketch-fan": {
   "channel": "toggle",
@@ -16350,6 +16350,114 @@
    "by": "the coordinator, 29 Dec 15:30 IST",
    "at": "2026-12-29T10:00:00Z"
   },
+  "hidden": false
+ },
+ "showreel-aquarii-11-robot": {
+  "channel": "aquarii",
+  "title": "Are you a robot?",
+  "postOn": "2027-01-11",
+  "postAt": "13:00",
+  "aiLabel": false,
+  "igAiLabel": true,
+  "caption": "Why do websites ask if you're a robot?\n\nBecause many of their visitors are. They try stolen passwords and buy up tickets, far faster than any person could.\n\nThe tick alone isn't the test: the site looks for signs of a robot. Often you go straight through. If it isn't sure, it gives you a small puzzle.\n\nGood sites hardly ask. They check quietly in the background, and stop only what looks odd.\n\nDo robots bother your website? Message us your link and we'll tell you what to fix first.\n\nFollow for what goes on behind the websites and apps you use, in plain words.",
+  "about": "A person and a robot stand in front of the same page, and the robot ticks the box. A pen drawing shows robots trying stolen passwords and buying up tickets, and a gate that lets people walk through.",
+  "concept": "Aquarii Technologies: a person and a robot stand in front of the same page, and the robot ticks the box. A pen drawing shows robots trying stolen passwords and buying up tickets, and a gate that lets people walk through.",
+  "hashtags": [
+   "#imnotarobot",
+   "#captcha",
+   "#websitesecurity",
+   "#onlinesafety",
+   "#cybersecurity"
+  ],
+  "keywords": [
+   "why do websites ask if you are a robot",
+   "i'm not a robot",
+   "captcha explained",
+   "bots buying tickets",
+   "stop bots on website",
+   "website security"
+  ],
+  "sources": [
+   {
+    "title": "Checked source",
+    "url": "https://developers.google.com/recaptcha/docs/versions"
+   },
+   {
+    "title": "Checked source",
+    "url": "https://owasp.org/www-community/attacks/Credential_stuffing"
+   },
+   {
+    "title": "Checked source",
+    "url": "https://owasp.org/www-project-automated-threats-to-web-applications/assets/oats/EN/OAT-005_Scalping"
+   }
+  ],
+  "style": {
+   "lengthS": 22.0,
+   "hero": "A person and a robot stand in front of the same page, and the robot ticks the box",
+   "look": "pen drawing on cream paper, navy ink, orange for orders and problems, light blue for other visitors"
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-aquarii-11-robot.jpg"
+  },
+  "looked": {
+   "ok": true,
+   "line": "A robot ticks 'I'm not a robot', so the tick alone can't be the test. Then you see what the site really looks for. Please play it with sound. Looked at 29 Dec, 3:16 PM IST.",
+   "by": "the coordinator, 29 Dec (picture, not sound)",
+   "at": "2026-12-29T09:46:00Z"
+  },
+  "askNote": "Play it with sound; the studio can only measure sound, not hear it.",
+  "hidden": false
+ },
+ "showreel-aquarii-12-later": {
+  "channel": "aquarii",
+  "title": "Always tap Later?",
+  "postOn": "2027-01-13",
+  "postAt": "13:00",
+  "aiLabel": false,
+  "igAiLabel": true,
+  "caption": "Always tap Later when your phone wants to update?\n\nMany updates close a window somebody found open. Once the fix is public, so is the news about where the window was. Later leaves it open.\n\nThe easy way: turn on automatic updates, and it closes by itself while you sleep.\n\nWebsites need updates too, and nobody gets a message on the screen for those. When was yours last updated? Message us your link and we'll tell you what to fix first.\n\nFollow for what goes on behind the websites and apps you use, in plain words.",
+  "about": "A tap on Later leaves a window open in a house marked Your phone. A pen drawing shows the news getting out, thieves walking up, and the window closing by itself at night, just before one gets there.",
+  "concept": "Aquarii Technologies: a tap on Later leaves a window open in a house marked Your phone. A pen drawing shows the news getting out, thieves walking up, and the window closing by itself at night, just before one gets there.",
+  "hashtags": [
+   "#softwareupdate",
+   "#phonetips",
+   "#onlinesafety",
+   "#websitesecurity",
+   "#cybersecurity"
+  ],
+  "keywords": [
+   "should i update my phone",
+   "software update later",
+   "why updates matter",
+   "automatic updates",
+   "website updates",
+   "website security"
+  ],
+  "sources": [
+   {
+    "title": "Checked source",
+    "url": "https://www.cisa.gov/secure-our-world/update-software"
+   },
+   {
+    "title": "Checked source",
+    "url": "https://developer.wordpress.org/advanced-administration/security/hardening/"
+   }
+  ],
+  "style": {
+   "lengthS": 18.5,
+   "hero": "A tap on Later leaves a window open in a house marked Your phone",
+   "look": "pen drawing on cream paper, navy ink, orange for orders and problems, light blue for other visitors"
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-aquarii-12-later.jpg"
+  },
+  "looked": {
+   "ok": true,
+   "line": "Every Later leaves a window open in your phone. Turn on automatic updates and it closes at night, just before the thief gets there. Please play it with sound. Looked at 29 Dec, 3:27 PM IST.",
+   "by": "the coordinator, 29 Dec (picture, not sound)",
+   "at": "2026-12-29T09:57:00Z"
+  },
+  "askNote": "Play it with sound; the studio can only measure sound, not hear it.",
   "hidden": false
  }
 }

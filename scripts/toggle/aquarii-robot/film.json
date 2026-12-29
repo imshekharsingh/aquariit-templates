@@ -1,0 +1,91 @@
+{
+ "pictures": "scenes8.py",
+ "lines": [
+  {
+   "scene": "askr",
+   "say": "Are you a robot?",
+   "cap": [
+    [
+     "Are you",
+     "a robot?"
+    ]
+   ]
+  },
+  {
+   "scene": "tickbot",
+   "say": "A robot could tick that box too. So the tick alone isn't the test.",
+   "cap": [
+    [
+     "A robot could",
+     "{o:tick that box too.}"
+    ],
+    [
+     "So the tick alone",
+     "{b:isn't the test.}"
+    ]
+   ]
+  },
+  {
+   "scene": "many",
+   "say": "Many visitors really are robots. They try stolen passwords, and buy up the tickets.",
+   "cap": [
+    [
+     "Many visitors",
+     "really {o:are robots.}"
+    ],
+    [
+     "They try",
+     "{o:stolen passwords,}"
+    ],
+    [
+     "and buy up",
+     "{o:the tickets.}"
+    ]
+   ]
+  },
+  {
+   "scene": "gatein",
+   "say": "So the site looks for signs of a robot, and lets people through.",
+   "cap": [
+    [
+     "So the site looks for",
+     "{o:signs of a robot,}"
+    ],
+    [
+     "and {b:lets people through.}"
+    ]
+   ]
+  },
+  {
+   "scene": "quiet",
+   "say": "Good sites hardly ask. They check quietly, and stop only what looks odd.",
+   "cap": [
+    [
+     "Good sites",
+     "{b:hardly ask.}"
+    ],
+    [
+     "They check quietly,"
+    ],
+    [
+     "and stop only",
+     "{o:what looks odd.}"
+    ]
+   ]
+  },
+  {
+   "scene": "gateend",
+   "say": "Do robots bother your website? Message us your website link.",
+   "cap": [
+    [
+     "Do robots bother",
+     "{o:your website?}"
+    ],
+    [
+     "{b:Message us}",
+     "your website link."
+    ]
+   ]
+  }
+ ]
+}
