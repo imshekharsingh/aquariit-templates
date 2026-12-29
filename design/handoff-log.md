@@ -8,6 +8,22 @@ Format (at most 6 lines):
 
 
 
+## 29 Dec 2026 ~10:30 IST · claude/project-thread-hz8qq0 · 133-easyslide moves to Fri 1 January (Nº 90) and renders now
+- The coordinator lifted the wait for Friday's numbers (client: web shouldn't wait). Green wall changed to web's near-black ground (moonlight, dark ring); motions, words and voice unchanged. Still hidden; 124-popvanish keeps the day until this film is stored and approved.
+- scripts/blender/webobjects.py has two new dark objects, tv and radio, each with a second picture of only the light its screen throws (<name>-glow.png), for the next two films.
+
+## 28 Dec 2026 ~22:50 IST · claude/project-thread-hz8qq0 · 133-easyslide draft: the finger stays on the glass
+- The slider sits a little further left, so the finger ring is whole when the knob is pulled past the end; caption code matches the film (.4s, scale). Still hidden, render waits for Fri 1 Jan. Pushed without a release.
+## 29 Dec 2026 ~10:23 IST · claude/project-thread-hubgp9 · 134 and 135 go to the render queue in the dark look
+- The client said yes to the darker look for web's 3D films (29 Dec 10:23 IST, as the coordinator read it). 134-glasssheet first, then 135-popcornpick; hidden until stored and compared.
+
+## 29 Dec 2026 ~07:20 IST · GitHub took an upload job and never ran it: the studio now starts it once more
+- re.toggle's 7 AM piece: run 52424322980 stayed in GitHub's queue for good. Started again by hand, up once at 7:03 on both sites.
+- src/upload-core.js dropLost: no word from a job 5 min after GitHub's yes = it is started once more (the second try). Two jobs at once are safe: "Never twice" lets one through.
+- Tests: uploads-test, queue-test, post-once-test. Runbook: design/auto-post.md. Both timers use it.
+## 29 Dec 2026 ~07:25 IST · claude/project-thread-oy02ej · 120-samewait up for approval on Fri 8 January
+- Same film as before with Nº 97 in film and cover, stored; the old one is kept as study/showreel-120-samewait-28dec-b. 121-tenjump stays hidden for good (130 tells the same story). Thu 7 January is for 113 or 97, whichever steps back.
+
 ## 29 Dec 2026 ~06:45 IST · claude/project-thread-y52fwk · Morning audit: the follow line can't be cut off any more (K20)
 - scripts/showreel/seek.mjs places the follow line against the film's real end and prints a LENGTH line when a config's "dur" and its scene differ. Films whose lengths agree are unchanged.
 - Numbers in design/archive/grade-ledger.md; Tech study of other channels' titles in design/archive/kit-upgrades.md; two lines for the Mon 4 Jan review in core-proposals.md.
@@ -5870,3 +5886,5 @@ showreel-c3-why-escalator-brushes (Blender finish run 51511564870, 26.0 s, 38,63
 - 29 Dec 01:47 IST (app thread): re.toggle From sketch to light (showreel-toggle-37-sketch-lamp), 2027-01-02 19:00, for approval.
 - 29 Dec 03:08 IST (app thread): re.toggle From sketch to steam (showreel-toggle-38-sketch-kettle), 2027-01-04 19:00, for approval.
 - 29 Dec 04:34 IST (app thread): re.toggle From sketch to breeze (showreel-toggle-39-sketch-fan), 2027-01-06 19:00, for approval.
+- 29 Dec (access thread): the uploader list (render queue, every 10 min) asks the app about all approvals in one question, not one per reel: about 250 fewer app calls an hour. The database had read 3.6 of its free 5 million rows on 28 Dec, twice the day before. Test: scripts/qa/uploader-list-test.mjs.
+- 29 Dec (access thread): approved by the client 29 Dec 9:28 IST: MODE "live" for the small upload timer (wrangler.uploads.jsonc). Trial 28-29 Dec: 16 of 16 starts matched the app timer. Back: MODE "dry".

@@ -4,7 +4,7 @@ GO: builder, thread "Make web reels people send", 2026-12-28 (coordinator, 28 De
 1. Hook: a finger drags a thermostat, the degrees stand big above it and the glass warms up | Why: clear without the words
 2. Pacing curve: 0-3 s one long drag, then one motion for each sentence with a rest after it. | Why: slow where it is explained
 3. Camera: none; the object stands still from start to end. | Why: only the behaviour on its screen should move
-4. Light and mood: late sun through a branch on a green wall; glass and wall take the colour of the temperature. | Why: a real place, a different one for each film
+4. Light and mood: moonlight through a branch on a near-black wall (client, 29 Dec: web stays dark); the glass is the brightest thing and warms wall and ring. | Why: a real place, a different one for each film
 5. Type motion: the whole title stands from frame 0; captions 42 px take its place. | Why: calm
 6. Transitions: one object from start to end. | Why: only the behaviour changes
 7. Sound moments: a real key click for every degree, a soft tap for the finger; no music. | Why: client 24 Dec, real objects

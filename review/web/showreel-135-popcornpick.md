@@ -1,6 +1,6 @@
 # showreel-135-popcornpick (main web reel Nº 95, post Wed 6 Jan 14:00 IST)
 
-HELD 29 Dec 00:18 IST: the client saw the bright sheet of objects: "these do not go with web's dark theme". The scene and the cover are on the dark ground now (coordinator passed the look 29 Dec 00:37 IST). Not in the render queue and not to be unhidden until the client says yes to the dark samples. The stored preview of 134 is the bright version: never promote it.
+CLIENT 29 Dec 10:23 IST: "Yes", right after the coordinator asked whether the darker look for web's 3D films is a yes (read as covering it). Rendered on the dark ground; the client still approves the film in the app. The preview of 134 stored on 29 Dec 00:30 IST was the bright version; the new render replaces it.
 
 ## REEL CARD (studio-handover)
 IDEA: a picked card gets a border, a border is part of the box, so the card grows and shoves the rest. Fix: an outline.
