@@ -14909,6 +14909,48 @@
    "at": "2026-12-29T05:14:50Z"
   }
  },
+ "showreel-141-glassticket": {
+  "channel": "web",
+  "postOn": "2027-01-04",
+  "postAt": "14:00",
+  "hidden": true,
+  "caption": "You're at the concert door, your ticket is open, and you can't read your seat 🎈 White text on light glass looks fine on a dark photo. Then something bright passes behind it, and the words are gone.\n\nMore blur doesn't fix that: bright stays bright. A darker tint does.\n\n.ticket {\n  color: white;\n  background: rgb(10 12 24 / 62%);\n  backdrop-filter: blur(14px);\n}\n\nIn our test the words went from 1.1:1 to 5.4:1 contrast. 4.5:1 is the minimum for normal text. The trade: the glass looks darker and hides more of the photo.\n\nWorks on players, tickets and maps.\n\nSource: WCAG 2.2, contrast (minimum), and MDN, backdrop-filter.\n\nFollow for a one-line fix every day.\nWhich bug should we fix next? Tell us in the comments 👇",
+  "aiLabel": false,
+  "about": "A concert ticket on light glass: a bright balloon passes behind it and the words vanish. Fix: a darker tint, rgb(10 12 24 / 62%). At the end light and dark glass stand together with the same balloon behind both. Main web reel for Mon 4 Jan.",
+  "concept": "Main web reel Mon 4 Jan, one real 3D object: a sheet of glass in a brass stand. Its white words vanish each time a bright balloon drifts behind it; one line leaves the glass darker and the words stay; then both tickets stand one above the other, the same balloon passing behind both.",
+  "hashtags": [
+   "#css",
+   "#glassmorphism",
+   "#webdesign",
+   "#uidesign",
+   "#frontend"
+  ],
+  "keywords": [
+   "glassmorphism css",
+   "glass card css",
+   "backdrop-filter blur",
+   "text contrast on image",
+   "readable text over image",
+   "web design",
+   "css"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a glass ticket whose words vanish behind a bright balloon; at the end light and dark glass together, only the dark one readable",
+   "hookType": "question",
+   "lengthS": 25,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.4
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-141-glassticket.jpg"
+  },
+  "askNote": "New ending for Monday's glass ticket film: the light and the dark ticket together, with the same balloon passing behind both. Approve this one and the earlier version stays back. Please play it with sound: nobody has listened to it yet."
+ },
  "showreel-toggle-36-howmany": {
   "channel": "toggle",
   "title": "How many things change?",
