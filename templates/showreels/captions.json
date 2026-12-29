@@ -14794,5 +14794,53 @@
   "noReminder": true,
   "onlyOn": "2027-01-04",
   "queueFrom": "2027-01-04 19:00"
+ },
+ "showreel-toggle-39-sketch-fan": {
+  "channel": "toggle",
+  "title": "From sketch to breeze",
+  "note": "27 Dec 2026: made by thread 'Run re.toggle (ongoing)'. Film made by toggle-film.yml. Uploads only on the client's approval in the app.",
+  "postOn": "2027-01-06",
+  "postAt": "19:00",
+  "hidden": false,
+  "aiLabel": false,
+  "igAiLabel": true,
+  "caption": "Watch what the first breeze does to the drawing.\n\nA desk fan goes from a pencil sketch to polished metal to its first breeze, in a satisfying 3D animation. The fan and its brand are made up.\n\nFan on or off at night?\n\nSound on. Follow for more everyday moments, made beautiful.",
+  "concept": "re.toggle No 39: A pencil draws a desk fan on a sheet of paper, the drawing turns into metal and blades, and the body turns terracotta. Its first breeze peels the drawing off the wall and uncovers the name of an invented brand.",
+  "about": "A pencil draws a desk fan on a sheet of paper, the drawing turns into metal and blades, and the body turns terracotta. Its first breeze peels the drawing off the wall and uncovers the name of an invented brand.",
+  "hashtags": [
+   "#productdesign",
+   "#satisfying",
+   "#3danimation",
+   "#uidesign",
+   "#motiondesign"
+  ],
+  "keywords": [
+   "desk fan",
+   "product design",
+   "industrial design sketch",
+   "fan sound",
+   "sketch to product",
+   "satisfying 3d animation"
+  ],
+  "style": {
+   "lengthS": 18.6,
+   "hero": "a terracotta desk fan with a wire guard",
+   "look": "pale blue-grey wall with blind shadows, one terracotta object"
+  },
+  "sources": [],
+  "cover": {
+   "image": "scripts/cover/art/showreel-toggle-39-sketch-fan.jpg"
+  },
+  "looked": {
+   "ok": true,
+   "line": "a pencil sketch becomes an orange fan, and its breeze blows the paper off to show the name; nothing broken, end text readable; frames only, the sound has not been listened to",
+   "by": "the coordinator, 29 Dec (picture, not sound)",
+   "at": "2026-12-28T23:04:28Z"
+  },
+  "askNote": "The third longer film, after the lamp and the kettle. Play it with sound; the studio can only measure sound, not hear it.",
+  "slotNote": "27 Dec 2026: re.toggle runs at least five pieces a day from Tue 29 Dec, every two hours (client, 27 Dec 19:36 IST). The studio uploads it, so no push reminder.",
+  "noReminder": true,
+  "onlyOn": "2027-01-06",
+  "queueFrom": "2027-01-06 19:00"
  }
 }
