@@ -1,7 +1,7 @@
 # Review: showreel-story-20-k (story, postOn 2027-01-04 postAt 13:00 IST)
 
 IDEA: "My brother only ever types k." He types for ten minutes, then one letter arrives, whatever she tells him. She stops telling him things. In his notes, looking for a soup recipe, she finds "Things I didn't send Mia". She keeps his secret: she writes "I know about the shoes", deletes it, and sends "k". He answers "kk". From him, that's a speech.
-STEP: the coordinator passed the rough moving cut on 29 Dec, on frames, with five changes, all in: 46 s instead of 54, the first "k" at second 3, larger "I know about the shoes" and "Sent: k", the name of the note readable before the finger comes. Waits for its full film; hidden until then.
+STEP: the coordinator passed the rough moving cut on 29 Dec, on frames, with five changes, all in: 46 s instead of 54, the first "k" at second 3, larger "I know about the shoes" and "Sent: k", the name of the note readable before the finger comes. Full film rendered and stored 29 Dec; looked at one frame a second and passed by the coordinator the same day. In the app for approval.
 BEFORE: first story in the direction of 29 Dec (two people, one misunderstanding, a kind turn). The half pencil keeps this day until this film is approved.
 
 NOBODY HAS LISTENED TO THIS REEL. Its sound was placed and checked on meters only: please play it with sound on before approving.

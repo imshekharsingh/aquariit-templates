@@ -12015,7 +12015,8 @@
    "line": "The two halves meeting on the ring tell the ending before the words do, and the story reads without sound.",
    "by": "the coordinator, on frames only"
   },
-  "askNote": "Please play this one with sound. All its sounds are real recordings, and the studio could only check them on meters."
+  "askNote": "Please play this one with sound. All its sounds are real recordings, and the studio could only check them on meters.",
+  "standsInFor": "showreel-story-20-k"
  },
  "showreel-story-14-cat": {
   "channel": "story",
@@ -13375,7 +13376,7 @@
   "note": "29 Dec 2026: made by thread 'Run One Last Thing', which sends the video, cover and words. Uploads only on the client's approval in the app. The half pencil keeps this day until this film is approved.",
   "postOn": "2027-01-04",
   "postAt": "13:00",
-  "hidden": true,
+  "hidden": false,
   "aiLabel": false,
   "caption": "My brother only ever types “k.”\nTen minutes of typing, every time. Then: k.\n\nA short animated story about a brother and a sister.\n\nFollow for another small story.\nWho only ever sends you “k”?",
   "concept": "One Last Thing Nº 20: a sister writes her brother big news and gets only a k, after ten minutes of typing. In his notes she finds what he never sent. She keeps his secret, and answers him in his own language.",
@@ -13396,6 +13397,12 @@
   ],
   "cover": {
    "image": "scripts/cover/art/showreel-story-20-k.jpg"
+  },
+  "looked": {
+   "ok": true,
+   "line": "Her brother only ever types k. Then she finds everything he never sent her, and keeps his secret. Please play it with sound.",
+   "by": "coordinator",
+   "at": "2026-12-29T09:47:00Z"
   },
   "askNote": "Please play this one with sound. All its sounds are real recordings, and the studio could only check them on meters."
  },
@@ -16092,6 +16099,190 @@
    "at": "2026-12-29T08:51:52Z"
   },
   "askNote": "Play it with sound; the studio can only measure sound, not hear it.",
+  "hidden": false
+ },
+ "showreel-tech-tired-eyes": {
+  "channel": "tech",
+  "engine": "blender",
+  "title": "Tired eyes after a day on the laptop?",
+  "note": "29 Dec 2026, thread 'Run Tech': made in Blender. Uploads only on the client's approval in the app.",
+  "postOn": "2027-01-12",
+  "postAt": "14:00",
+  "hidden": true,
+  "status": "finishing",
+  "aiLabel": false,
+  "caption": "Do blue light glasses work for tired eyes? They may not help. 👓\n\nA Cochrane review looked at 17 trials. Over a short time, blue light glasses may make no difference to tired eyes compared with plain lenses. The trials were small, so nobody can be sure yet.\n\nWhat eye doctors suggest instead:\n1. Every 20 minutes, look at something about 20 feet (6 m) away, for 20 seconds.\n2. Blink on purpose. We blink less when we stare at a screen, and eyes dry out.\n3. Sit about an arm's length from the screen, and look slightly down at it.\n\nGood to know:\nAlready own a pair? Wear them if you like them. Check what you own before you buy new.\nEyes still sore, red or blurry after a few days? See an eye doctor.\n\nThe eyes in the video are models.\n\nNot sponsored. Sources: Cochrane review 2023 and the American Academy of Ophthalmology.\n\nFollow to get more out of the gadgets you already own.\nLook up for 20 seconds now. What is the furthest thing you can see? 👇",
+  "about": "Why blue light glasses may not help tired eyes, and the free 20-20-20 habit eye doctors suggest.",
+  "keywords": [
+   "do blue light glasses work",
+   "tired eyes from screen",
+   "eye strain from laptop",
+   "20 20 20 rule",
+   "blue light glasses worth it",
+   "dry eyes from computer"
+  ],
+  "hashtags": [
+   "#bluelightglasses",
+   "#eyestrain",
+   "#202020rule",
+   "#laptoptips",
+   "#techtips"
+  ],
+  "sources": [
+   {
+    "title": "Cochrane review 2023: Blue-light filtering spectacle lenses",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37593770/"
+   },
+   {
+    "title": "aao.org: Are Blue Light-Blocking Glasses Worth It?",
+    "url": "https://www.aao.org/eye-health/tips-prevention/are-computer-glasses-worth-it"
+   }
+  ],
+  "cover": {
+   "image": "scripts/cover/art/showreel-tech-tired-eyes.jpg"
+  },
+  "style": {
+   "hookType": "question",
+   "look": "dark",
+   "hero": "two tired eyes behind a laptop",
+   "payoff": "check"
+  },
+  "format": "quickmyth",
+  "device": "laptop",
+  "askNote": "Please play it with the sound on. The studio could only measure the sound, not hear it."
+ },
+ "showreel-aquarii-9-slow": {
+  "channel": "aquarii",
+  "title": "Why is this page so slow?",
+  "postOn": "2027-01-07",
+  "postAt": "13:00",
+  "aiLabel": false,
+  "igAiLabel": true,
+  "caption": "Why is this page so slow?\n\nIt may not be your internet. Often, it's the photos. They are the heaviest part of a typical home page on a phone: about 900 of 2,560 kilobytes in 2025, says the Web Almanac. And many are far bigger than a phone screen can show.\n\nThe fix: send phones a smaller copy, and send the rest only when people scroll to it.\n\nWe think a fast website matters more than a pretty one. Is yours slow? Message us your link and we'll tell you what to fix first.\n\nFollow for what goes on behind the websites and apps you use, in plain words.",
+  "about": "Somebody waits in front of a phone that is still loading. A pen drawing shows the huge photos queuing behind it, one shrinking to fit, and the page opening.",
+  "concept": "Aquarii Technologies: somebody waits in front of a phone that is still loading. A pen drawing shows the huge photos queuing behind it, one shrinking to fit, and the page opening.",
+  "hashtags": [
+   "#websitespeed",
+   "#webperformance",
+   "#slowwebsite",
+   "#smallbusiness",
+   "#webdesign"
+  ],
+  "keywords": [
+   "why is this page so slow",
+   "slow website",
+   "website loading slow on phone",
+   "large images website",
+   "website speed",
+   "web performance"
+  ],
+  "sources": [
+   {
+    "title": "Checked source",
+    "url": "https://almanac.httparchive.org/en/2025/page-weight"
+   },
+   {
+    "title": "Checked source",
+    "url": "https://web.dev/serve-responsive-images/"
+   }
+  ],
+  "style": {
+   "lengthS": 18.8,
+   "hero": "Somebody waits in front of a phone that is still loading",
+   "look": "pen drawing on cream paper, navy ink, orange for orders and problems, light blue for other visitors"
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-aquarii-9-slow.jpg"
+  },
+  "looked": {
+   "ok": true,
+   "line": "It may not be your internet. Often it's photos far bigger than your screen can show, and a smaller copy opens sooner. Looked at 29 Dec, 2:48 PM IST.",
+   "by": "the coordinator, 29 Dec (picture, not sound)",
+   "at": "2026-12-29T09:18:20Z"
+  },
+  "askNote": "Play it with sound; the studio can only measure sound, not hear it.",
+  "hidden": false
+ },
+ "showreel-aquarii-10-jump": {
+  "channel": "aquarii",
+  "title": "Ever tapped the wrong button?",
+  "postOn": "2027-01-09",
+  "postAt": "13:00",
+  "aiLabel": false,
+  "igAiLabel": true,
+  "caption": "You go to tap Cancel. The page jumps, and you hit Buy.\n\nWhy? Something arrived late, often a photo or an advert, and the page had kept no place for it. So everything below had to move.\n\nThe fix is simple for whoever builds the page: say how big the photo or advert will be, and keep that place free. When it turns up, nothing moves.\n\nDoes your website jump around? Message us your link and we'll tell you what to fix first.\n\nFollow for what goes on behind the websites and apps you use, in plain words.",
+  "about": "A finger goes for Cancel, a late advert pushes the page down, and it lands on Buy. A pen drawing shows people in a row being shoved along, and then one place kept free so nobody has to move and the tap lands on Cancel.",
+  "concept": "Aquarii Technologies: a finger goes for Cancel, a late advert pushes the page down, and it lands on Buy. A pen drawing shows people in a row being shoved along, and then one place kept free so nobody has to move and the tap lands on Cancel.",
+  "hashtags": [
+   "#websitetips",
+   "#webperformance",
+   "#whywebsitesjump",
+   "#webdesign",
+   "#smallbusiness"
+  ],
+  "keywords": [
+   "why do pages jump",
+   "page moves when i tap",
+   "website jumps while loading",
+   "tapped wrong button",
+   "layout shift",
+   "website speed"
+  ],
+  "sources": [
+   {
+    "title": "Checked source",
+    "url": "https://web.dev/articles/optimize-cls"
+   }
+  ],
+  "style": {
+   "lengthS": 19.7,
+   "hero": "A finger goes for Cancel, a late advert pushes the page down, and it lands on Buy",
+   "look": "pen drawing on cream paper, navy ink, orange for orders and problems, light blue for other visitors"
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-aquarii-10-jump.jpg"
+  },
+  "looked": {
+   "ok": true,
+   "line": "An advert loads late, the page jumps, and your tap on Cancel lands on Buy. Keeping its place free fixes it. Please play it with sound. Looked at 29 Dec, 3:02 PM IST.",
+   "by": "the coordinator, 29 Dec (picture, not sound)",
+   "at": "2026-12-29T09:32:00Z"
+  },
+  "askNote": "Play it with sound; the studio can only measure sound, not hear it.",
+  "hidden": false
+ },
+ "showreel-aquarii-post-7-four-habits": {
+  "channel": "aquarii",
+  "title": "4 habits thieves don't like",
+  "postOn": "2027-01-12",
+  "postAt": "13:00",
+  "pictures": 6,
+  "aiLabel": true,
+  "caption": "4 habits thieves don't like. Do one today.\n\n1. Read the address letter by letter before you type. A padlock isn't proof: scam websites have one too.\n2. Give each account its own password. An app called a password manager remembers them for you.\n3. Allow only what the app needs. A map app needs your location to guide you. A torch doesn't.\n4. Turn on automatic updates. Many updates close a gap somebody found, and once the news is out, thieves know where to look.\n\nWhich one are you missing?\n\nHave a website? It needs good habits too. Message us your link and we'll tell you what to fix first.\n\nFollow for what goes on behind the websites and apps you use, in plain words.",
+  "concept": "Aquarii Technologies: Six drawn pictures: four small habits that keep a phone safe from thieves, and one line for website owners.",
+  "about": "Six drawn pictures: four small habits that keep a phone safe from thieves, and one line for website owners.",
+  "hashtags": [
+   "#onlinesafety",
+   "#phonetips",
+   "#passwordmanager",
+   "#cybersecurity",
+   "#websitesecurity"
+  ],
+  "keywords": [
+   "online safety tips",
+   "phone security",
+   "password manager",
+   "app permissions",
+   "automatic updates",
+   "scam website"
+  ],
+  "sources": [],
+  "looked": {
+   "ok": true,
+   "line": "Four small habits for your phone, each on one picture, worth saving.",
+   "by": "the coordinator, 29 Dec 15:30 IST",
+   "at": "2026-12-29T10:00:00Z"
+  },
   "hidden": false
  }
 }
