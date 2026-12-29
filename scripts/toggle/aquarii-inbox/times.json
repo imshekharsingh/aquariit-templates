@@ -362,14 +362,14 @@
   },
   {
    "from": 1.82,
-   "to": 3.75,
+   "to": 3.6667,
    "lines": [
     "Often, just one thing",
     "is missing."
    ]
   },
   {
-   "from": 3.94,
+   "from": 3.6667,
    "to": 5.92,
    "lines": [
     "Anyone can write",
@@ -386,13 +386,13 @@
   },
   {
    "from": 7.26,
-   "to": 8.72,
+   "to": 8.6667,
    "lines": [
     "that it's really you."
    ]
   },
   {
-   "from": 8.91,
+   "from": 8.6667,
    "to": 10.95,
    "lines": [
     "That proof is",
@@ -409,14 +409,14 @@
   },
   {
    "from": 12.45,
-   "to": 14.17,
+   "to": 14.0833,
    "lines": [
     "and it's {o:usually free}",
     "to set up."
    ]
   },
   {
-   "from": 14.36,
+   "from": 14.0833,
    "to": 16.22,
    "lines": [
     "With it, your emails",
@@ -425,13 +425,13 @@
   },
   {
    "from": 16.22,
-   "to": 17.93,
+   "to": 17.8333,
    "lines": [
     "of {b:reaching the inbox.}"
    ]
   },
   {
-   "from": 18.12,
+   "from": 17.8333,
    "to": 19.22,
    "lines": [
     "Not sure you have it?"
@@ -446,10 +446,18 @@
   },
   {
    "from": 19.96,
-   "to": 24.38,
+   "to": 21.83,
    "lines": [
     "and we'll tell you",
     "{b:what's missing.}"
+   ]
+  },
+  {
+   "from": 21.83,
+   "to": 24.38,
+   "lines": [
+    "{b:Message us}",
+    "your website link."
    ]
   }
  ],

@@ -1,0 +1,82 @@
+{
+ "lines": [
+  {
+   "scene": "slow",
+   "cap": [
+    [
+     "Your website might",
+     "not be slow."
+    ],
+    [
+     "It might just be",
+     "{o:far away.}"
+    ]
+   ],
+   "say": "Your website might not be slow. It might just be far away."
+  },
+  {
+   "scene": "road",
+   "cap": [
+    [
+     "Every click {o:has to travel}"
+    ],
+    [
+     "to the machine that",
+     "holds your website,"
+    ],
+    [
+     "and back."
+    ]
+   ],
+   "say": "Every click has to travel to the machine that holds your website, and back."
+  },
+  {
+   "scene": "phone",
+   "cap": [
+    [
+     "Try this. {b:Turn off Wi-Fi,}"
+    ],
+    [
+     "open your own site,"
+    ],
+    [
+     "and {b:count the seconds.}"
+    ]
+   ],
+   "say": "Try this. Turn off Wi-Fi, open your own site, and count the seconds."
+  },
+  {
+   "scene": "near",
+   "cap": [
+    [
+     "One fix: keep {b:copies}",
+     "of your pages"
+    ],
+    [
+     "{b:near your customers.}"
+    ],
+    [
+     "That part is",
+     "{o:often free.}"
+    ]
+   ],
+   "say": "One fix: keep copies of your pages near your customers. That part is often free."
+  },
+  {
+   "scene": "endfast",
+   "cap": [
+    [
+     "Still feels slow?"
+    ],
+    [
+     "{b:Send us your website,}"
+    ],
+    [
+     "and we'll tell you",
+     "what to {b:fix first.}"
+    ]
+   ],
+   "say": "Still feels slow? Send us your website, and we'll tell you what to fix first."
+  }
+ ]
+}

@@ -31,6 +31,11 @@ PGE=[B('pg',(-1.65,-.36,3.28),(1.5,.05,.3),mid,b=.01),B('pg',(-1.65,-.36,2.55),(
 PWF=[B('pwf',(0,-.70,1.15),(2.1,.08,.62),white)]+[cyl('pwd',.12,.05,(-.66+i*.44,-.77,1.15),(math.radians(90),0,0),dark) for i in range(4)]
 BARN=[B('bbar',(0,-.2,4.75),(4.3,.12,.72),white),B('bico',(-1.8,-.3,4.75),(.2,.05,.2),orange,'orange',.03)]; NSC=reg(word('Not secure',(.2,-.29,4.75),.68,orange,(math.pi/2,0,0),ext=.02),'orange','bw'); YWS=reg(word('yourwebsite.com',(.0,-.29,4.75),.54,blue,(math.pi/2,0,0),ext=.02),'blue','bw')
 XL=[]
+ZERO=reg(word('0 orders',(1.05,4.15,2.05),.74,orange,(math.radians(62),0,math.radians(-14)),ext=.02),'orange','bw'); ZERO.name='zero'
+rf=random.Random(11); FULL=[]
+for _ in range(9000):                                        # so many fakes that nobody gets to the counter
+    x_,y_=rf.uniform(-1.95,1.95),rf.uniform(2.6,3.7)
+    if len(FULL)<60 and all((x_-u)**2+(y_-v)**2>.29**2 for u,v in FULL): FULL.append((x_,y_))
 LENS.update(two=60,trays=58,phone=50,pwd=56,lapse=57)
 def extra(n,m):                                              # what stands in the film-only scenes
     C=m['cat']; m['clean']=m['clean']+[k for k,v in NAME.items() if v in('nm','bw')]
@@ -47,8 +52,16 @@ def extra(n,m):                                              # what stands in th
         hide(SHOP); hide(LOCK+PWF,False); hide(LOCK[1:3]); look((-3.6,-13,5.6),(0,0,1.7),.0)
         for i,(x,y) in enumerate(((-2.0,-1.7),(-.5,-2.3),(1.9,-1.8),(1.0,-2.6))): put(DAY[i][0],(x,y),(-x*.3,1),1.15,P[(0,3,0,1)[i]]); C[pi_(DAY[i][0])]='fake'
     if n=='lapse':
-        hide([OPN,DWN],False); hide(BL2+XL,False); look((-5.2,-15.5,6.6),(.1,-.3,1.75),.035)
+        hide([OPN,DWN],False); hide(BL2+XL,False); look((-5.2,-15.5,6.6),(.1,-.3,1.75),-.02)
         for o in dict.fromkeys(BL2+XL): o.matrix_world=TR(-2.1,-3.3,.05)@mathutils.Matrix.Scale(.62,4)@o.matrix_world
+    if n=='fakeline':
+        hide(QUE+ROPE); hide([ZERO],False); put(QUE[9],(-.35,2.12),(.2,1),1.08,O[0]); C[pi_(QUE[9])]='orange'
+        for i,(x,y) in enumerate(FULL): o=MEN[i]['o']; put(o,(x,y),(1.1-x,4.6-y),1.,P[(0,1,3)[i%3]]); C[pi_(o)]='fake'
+    if n=='fake':
+        cam.data.shift_y=-.012
+        for i,(x,y) in enumerate(((-2.6,-3.75),(-.5,-4.2),(1.7,-4.0))): put(QUE[i],(x,y),(-x*.3,1),1.05,O[i%2])
+    if n=='slow': hide([DAY[4][0],DAY[5][0]])
+    if n=='near': cam.data.shift_y=-.03
     if n=='lock': hide(BARN+[NSC,YWS],False); cam.data.lens=47; look2((-4.2,-13,5.4),(0,0,2.35))
     if n=='racksok': hide([QR],False)
 pi_=lambda o:o.pass_index
@@ -87,6 +100,14 @@ def pose(t):
         props=[o for i,o in OB.items() if i in vis and i!=pi(sheet) and o not in FL and o not in men]
         for j,o in enumerate(props): rev[pi(o)]=ez((u-.02-j*.35/len(props))/.38)
         for j,o in enumerate(men): rev[pi(o)]=ez((u-.25-(j%23)*.012)/.3)
+    if n=='near':                                            # drawn at once, the picture is never empty
+        for j,o in enumerate(props): rev[pi(o)]=ez((u+.24)/.38)
+        for j,o in enumerate(men): rev[pi(o)]=ez((u+.12)/.3)
+    if n=='road':                                            # the shop stays from the scene before, the view glides on
+        for o in props+men:
+            if o not in(OPN,DAY[2][0]): rev.pop(pi(o),None)
+        rev[pi(OPN)]=ez((u+.1)/.35); q=ez(u/.8); p2=Vector((-3.4,-21.5,7.2)); r2=(Vector((0,-4.2,1.2))-p2).to_track_quat('-Z','Y')
+        cam.location=p2.lerp(cam.location,q); cam.rotation_euler=r2.slerp(ST['crot'],q).to_euler(); cam.data.lens=44+(ST['lens']-44)*q
     if n in('slow','endfast'): 
         for h,v in((CL[2],1.6),(CL[3],.14)): h.rotation_euler=(math.radians(-10),ST['rot'][pi(h)][1]+t*v,0)
     if n=='slow':                                            # step back: the customers stand far away
@@ -105,12 +126,12 @@ def pose(t):
             for o in l: o.location=o.location+Vector((0,0,-e*f*f))
         fall(FK_+[FKN],W_('asks'),1.72); fall(RL+[RLN]+SEAL,W_('usually')-.1,1.55)
     if n=='phone':
-        a,b,c=W_('off')-.05,W_('open')-.05,W_('count')-.1; show([SLH],a,.25)
+        a,b=W_('off')-.05,W_('open')-.05; c=b+.45; show([SLH],a,.25)
         for o in WIF:
             if u>=a+.2: C[pi(o)]=''
             if u>=b: o.hide_render=True
         if u>=b: SLH.hide_render=True
-        for i,o in enumerate(PGE): e=b+.1 if i==0 else c+.4*i; o.hide_render=u<e; rev[pi(o)]=ez((u-e)/.3)
+        for i,o in enumerate(PGE): e=b+.1 if i==0 else c+.42*i; o.hide_render=u<e; rev[pi(o)]=ez((u-e)/.3)
         q=int(max(0,u-c)*2.5); BIGC[2].rotation_euler=(0,q*math.pi/6,0); BIGC[3].rotation_euler=(0,math.radians(118)+q*math.pi/72,0)
     if n=='pwd':
         v=(u-.25)%.75; q=int(v/.1) if u>.25 else 0; sh=math.sin(v*42)*.10*(v>.45) if u>.25 else 0
@@ -122,15 +143,15 @@ def pose(t):
         a=W_('website')+.05; b=W_('email')-.05; z=max(0,1-(u-a)/.2); OPN.hide_render=u>=a; DWN.hide_render=u<a; DWN.location=ST['loc'][pi(DWN)]+Vector((0,0,.5*z)); rev.pop(pi(DWN),None); show(XL,b,.2,.12)
         if u>=b: C[pi(BL2[0])]=''
     if n=='racksok':
-        a=W_('somebody')-.1; z=max(0,1-(u-a)/.25); QR.hide_render=u<a; QR.location=ST['loc'][pi(QR)]+Vector((0,0,1.6*z*z)); rev.pop(pi(QR),None)
+        a=W_('when')+.1; z=max(0,1-(u-a)/.25); QR.hide_render=u<a; QR.location=ST['loc'][pi(QR)]+Vector((0,0,1.6*z*z)); rev.pop(pi(QR),None)
     if n=='lock': 
         a=W_('fix')+.05; NSC.hide_render=BARN[1].hide_render=u>=a+.2; YWS.hide_render=u<a+.2; rev[pi(YWS)]=ez((u-a-.2)/.3)
     if n=='road':
-        b=W_('back')
+        b=W_('website')+.15; v0=11/max(.5,b-.1)              # the click runs there, and back towards us
         for i in range(5):
-            o=DAY[i][0]; p=ST['loc'][pi(o)].to_2d(); q=u*1.55; 
-            if i in(1,4) and u>b-.1: q=(b-.1)*1.55; back=(u-b+.1)*1.55; walk(o,[p.lerp(Vector((0,-.8)),q/(p-Vector((0,-.8))).length),p-Vector((0,3))],back,i*.3,WO)
-            else: walk(o,[p,(0,-.8),(0,.8)],q,i*.3,WO if i in(1,4) else WK)
+            o=DAY[i][0]; p=ST['loc'][pi(o)].to_2d(); q=u*v0*(1 if i in(1,4) else .3); 
+            if i in(1,4) and u>b-.1: walk(o,[(.35 if i==1 else -.35,-1.1),p-Vector((0,2)) if i==4 else (-1.0,-12)],(u-b+.1)*4.2,i*.3,WO)
+            else: walk(o,[p,(0,-.9)] if i in(1,4) else [p,(0,-.8),(0,.8)],min(q,(p-Vector((0,-.9))).length-.01) if i in(1,4) else q,i*.3,WO if i in(1,4) else WK)
     if n=='clock':
         a=W_('count')-.1; q=int(max(0,u-a)*2.5); BIGC[2].rotation_euler=(0,q*math.pi/6,0); BIGC[3].rotation_euler=(0,math.radians(118)+q*math.pi/72,0)
     if n=='near':
@@ -138,21 +159,22 @@ def pose(t):
         for j in range(3): show(g[j],a+j*.28,.3,.02)
         far=[(-1.2,-9.4),(.6,-10.2),(.8,-9.2),(2.6,-9.6),(-1.4,-7.4),(1.6,-7.2)]
         for i in range(6):
-            o=DAY[i][0]; e=ST['loc'][pi(o)].to_2d(); s_=Vector(far[i]); q=(u-nr-i*.08)*2.; L=(e-s_).length
+            o=DAY[i][0]; e=ST['loc'][pi(o)].to_2d()-Vector((.4 if i==3 else 0,0)); s_=Vector(far[i]); q=(u-nr-i*.08)*2.; L=(e-s_).length
             if q<=0: put(o,s_+Vector((math.sin(t*2+i)*.03,0)),(-.1*s_.x,1),1.,(P+O)[i%4] if i not in(1,4) else O[0])
             elif q<L: walk(o,[s_,e],q,i*.3,WO if i in(1,4) else WK)
-            else: put(o,e,(-1 if i==3 else .2,1) if i!=5 else (-.5,1),1.,P[i%4] if i not in(1,4) else O[0]); wait(o,i*.3)
+            else: ST['near']=1; put(o,e,(-1 if i==3 else .2,1) if i!=5 else (-.5,1),1.,P[i%4] if i not in(1,4) else O[0])
     if n=='fake':
         a=W_('arent')-.35
         for j,m in enumerate(MEN):
             if C.get(pi(m['o']))=='fake' and u<a+m['r2']*1.1: C[pi(m['o'])]='pale'
     if n=='hundred':
-        a=W_('forty')-.1; g=[MEN[i]['o'] for i in range(100) if C.get(pi(MEN[i]['o']))=='fake']
+        a=W_('in')+.35; g=[MEN[i]['o'] for i in range(100) if C.get(pi(MEN[i]['o']))=='fake']
         for j,o in enumerate(g):
-            if u<a+j*.028: C[pi(o)]='pale'
+            if u<a+j*.045: C[pi(o)]='pale'
     if n=='fakeline': 
-        a=W_('buy')-.2
-        if u>a: walk(QUE[9],[ST['loc'][pi(QUE[9])].to_2d(),(-.1,.9),(0,-1.4)],(u-a)*1.3,.2,WO)
+        a=W_('buy')-.1; z=max(0,1-(u-a)/.25); o=QUE[9]; ZERO.hide_render=u<a; ZERO.location=ST['loc'][pi(ZERO)]+Vector((0,0,1.4*z*z)); rev.pop(pi(ZERO),None)
+        if u<a: o.location=ST['loc'][pi(o)]+Vector((.28*math.sin(u*3.6),.10*math.sin(u*7.2),0)); o.data=step(WO,t,.2)      # looks for a way in, finds none
+        else: walk(o,[o.location.to_2d(),(0,.4),(0,-1.4)],(u-a)*.8,.2,WO)
     if n in('gate','endfake'):
         if n=='gate': show(GATE,max(.3,W_('gate')-.5),.3,.05)
         a=(W_('people')-.3) if n=='gate' else .3; pa=[(1.9,-6.2),(.35,-3.6),(0,-2.3),(0,-.6),(0,.9)]; L=plen(pa)
@@ -182,7 +204,7 @@ def pose(t):
         a=W_('fix')+.05; LOCK[3].location=ST['loc'][pi(LOCK[3])]+Vector((0,0,.55*(1-ez((u-a)/.22))))
         if u<a: C[pi(LOCK[0])]='orange'
     if n=='cal':
-        dy=[CALN[4+i*4+j] for j in range(4) for i in range(5)]; tg=2*5+3; a=.5; r=W_('run'); q=int((u-a)/max(.1,(r-a))*tg)
+        dy=[CALN[4+i*4+j] for j in range(4) for i in range(5)]; tg=2*5+3; a=.35; r=W_('address')-.35; q=int((u-a)/max(.1,(r-a))*tg)
         for i,o in enumerate(dy): C[pi(o)]='pale' if i<min(q,tg) else ('orange' if i==tg and q>=tg else '')
         show([CALN[-1]],r,.4)
     if n=='racksok':

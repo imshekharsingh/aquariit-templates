@@ -21,6 +21,10 @@ if CMD=='times':
     end=round(t,2); CAPS[-1]['to']=end+1
     for i,q in enumerate(S): q['from']=0 if not i else round(int((q['at']-(.12 if q.get('cut') else .3))*12)/12,4)
     for i,q in enumerate(S): q['to']=S[i+1]['from'] if i+1<len(S) else end
+    for q in S:                                              # the words of a new scene come with its first picture
+        if q.get('cut') or not q['from']: continue
+        i=next(i for i,c in enumerate(CAPS) if c['from']>q['from']-.02 and c['from']<q['from']+.5); CAPS[i]['from']=q['from']; CAPS[i-1]['to']=min(CAPS[i-1]['to'],q['from'])
+    CAPS[-1]['to']=round(end-1.55,2); CAPS.append({'from':round(end-1.55,2),'to':end+1,'lines':['{b:Message us}','your website link.']})      # how to reach us, on the last still picture
     json.dump(dict(scenes=S,caps=CAPS,end=end,frames=int(end*12)+1),open(DIR+'times.json','w'),indent=1); print(POST,end,'s',[(q['scene'],q['from']) for q in S]); sys.exit()
 T=json.load(open(DIR+'times.json')) if os.path.exists(DIR+'times.json') else None
 PEN=HERE+'aquarii-busiest-day/'; os.chdir(PEN); sys.argv=['pen','0','0']; src=open('pen.py').read().split('def rough(')
@@ -51,7 +55,7 @@ if CMD=='ink':
         if q and not(i==0 and P.get('slides') and set(norm(x) for x in clean(' '.join(q['lines'])).split())<=set(norm(x) for x in clean(' '.join(P['slides'][0]['head'])).split())):
             for j,l in enumerate(q['lines']): mid(d,1428+j*88,l,76)
         if T['scenes'][i]['scene']=='hundred':                # where the number comes from
-            mid(d,330,'Seen in 2025. Source: Thales',42); mid(d,384,'Bad Bot Report 2026',42)
+            mid(d,330,'Measured in 2025.',44); mid(d,386,'Source in the caption.',44)
         if i==0 and P.get('slides'):                         # the question stands on top while the first scene runs
             u=1-float(ez((t-T['scenes'][1]['from']+.35)/.3)); l2=Image.new('RGBA',im.size); d2=ImageDraw.Draw(l2); H_=P['slides'][0]['head']; z=100
             while max(sum(FT(z).getlength(p) for p,_ in rich(l)) for l in H_)>940: z-=2

@@ -56,7 +56,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
   var TEXT = "Why do good lists feel so easy? One: a new row opens its own space, so you see where it landed. Two: a deleted row folds shut, so you see what went. Three: the total counts to its number, it never just changes. Send these to whoever built your shopping cart.", CODES = ["<b>@starting-style {\n  li { height: 0; } }</b>", "<b>li.gone { height: 0;\n  transition: height .35s; }</b>", "<b>.total { --n: 1420;\n  transition: --n .6s; }</b>"];
   var WORDS = [], DUR = 24, LEAD = .15, HOOK_N = 7, A = {}, PH = [], Q = [], BEATS = [], MOVES = [], W = 446, H = 262;
   (function(){ var t = .2; TEXT.split(/\s+/).forEach(function(w){ var d = .14 + w.length * .035; WORDS.push({ w: w, s: t, e: t + d }); t += d + (/[.?:,;]$/.test(w) ? .5 : .07); }); })();
-  var REAL = [["Why", 0.038, 0.225], ["do", 0.225, 0.338], ["good", 0.338, 0.538], ["lists", 0.538, 0.838], ["feel", 0.838, 1.063], ["so", 1.063, 1.275], ["easy", 1.275, 1.988], ["One", 2.662, 3.062], ["a", 3.15, 3.275], ["new", 3.275, 3.512], ["row", 3.512, 3.787], ["opens", 3.787, 4.125], ["its", 4.125, 4.262], ["own", 4.262, 4.512], ["space", 4.512, 5.187], ["so", 5.312, 5.437], ["you", 5.437, 5.6], ["see", 5.6, 5.812], ["where", 5.812, 6.0], ["it", 6.0, 6.087], ["landed", 6.087, 6.862], ["Two", 7.665, 8.04], ["a", 8.14, 8.215], ["deleted", 8.215, 8.69], ["row", 8.69, 8.927], ["folds", 8.927, 9.277], ["shut", 9.277, 9.79], ["so", 9.89, 10.015], ["you", 10.015, 10.152], ["see", 10.152, 10.365], ["what", 10.365, 10.515], ["went", 10.515, 11.14], ["Three", 12.194, 12.669], ["the", 12.769, 12.869], ["total", 12.869, 13.257], ["counts", 13.257, 13.594], ["to", 13.594, 13.732], ["its", 13.732, 13.919], ["number", 13.919, 14.494], ["it", 14.632, 14.769], ["never", 14.769, 15.019], ["just", 15.019, 15.219], ["changes", 15.219, 16.119], ["Send", 16.846, 17.096], ["these", 17.096, 17.446], ["to", 17.446, 17.634], ["whoever", 17.634, 17.996], ["built", 17.996, 18.234], ["your", 18.234, 18.346], ["shopping", 18.346, 18.746], ["cart", 18.746, 19.346]]; if (REAL) WORDS = REAL.map(function(q){ return { w: q[0], s: q[1], e: q[2] }; });   // the measured voice, so a check without sound sees the real times
+  var REAL = [["Why", 0.038, 0.225], ["do", 0.225, 0.338], ["good", 0.338, 0.538], ["lists", 0.538, 0.838], ["feel", 0.838, 1.063], ["so", 1.063, 1.275], ["easy", 1.275, 1.988], ["One", 2.762, 3.162], ["a", 3.25, 3.375], ["new", 3.375, 3.612], ["row", 3.612, 3.887], ["opens", 3.887, 4.225], ["its", 4.225, 4.362], ["own", 4.362, 4.612], ["space", 4.612, 5.287], ["so", 5.412, 5.537], ["you", 5.537, 5.7], ["see", 5.7, 5.912], ["where", 5.912, 6.1], ["it", 6.1, 6.187], ["landed", 6.187, 6.962], ["Two", 7.765, 8.14], ["a", 8.24, 8.315], ["deleted", 8.315, 8.79], ["row", 8.79, 9.027], ["folds", 9.027, 9.377], ["shut", 9.377, 9.89], ["so", 9.99, 10.115], ["you", 10.115, 10.252], ["see", 10.252, 10.465], ["what", 10.465, 10.615], ["went", 10.615, 11.24], ["Three", 12.164, 12.639], ["the", 12.739, 12.839], ["total", 12.839, 13.226], ["counts", 13.226, 13.564], ["to", 13.564, 13.701], ["its", 13.701, 13.889], ["number", 13.889, 14.464], ["it", 14.601, 14.739], ["never", 14.739, 14.989], ["just", 14.989, 15.189], ["changes", 15.189, 16.089], ["Send", 16.816, 17.066], ["these", 17.066, 17.416], ["to", 17.416, 17.603], ["whoever", 17.603, 17.966], ["built", 17.966, 18.203], ["your", 18.203, 18.316], ["shopping", 18.316, 18.716], ["cart", 18.716, 19.316]]; if (REAL) WORDS = REAL.map(function(q){ return { w: q[0], s: q[1], e: q[2] }; });   // the measured voice, so a check without sound sees the real times
   var norm = function(w){ return w.toLowerCase().replace(/[^a-z0-9]/g, ''); };
   function at(word, nth){ var n = nth || 1; for (var i = 0; i < WORDS.length; i++) if (norm(WORDS[i].w) === word && --n === 0) return WORDS[i].s - LEAD; return 99; }
   function align(){ var T = TEXT.split(/\s+/), j = 0;
@@ -92,28 +92,28 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     while (open.length) o += '</' + open.pop() + '>'; return o; }
 
   // ---- a shop till: a row opens its own space, a row folds shut, the total counts to its number ----
-  var ITEM = [['Bread', 2.4], ['Honey', 6], ['Coffee', 8.2]], ON = [[], [], []], SUM = [], LIT = [], CUT = [];
+  var ITEM = [['Bread', 2.4], ['Honey', 6], ['Coffee', 8.2]], ON = [[], [], []], SUM = [], LIT = [], CUT = [[.32, .55, 0], ];
   function ready(){ return Promise.resolve(); }
   function paint(){ var x = $('world').getContext('2d'); x.fillStyle = '#0f1218'; x.fillRect(0, 0, 1080, 1920); }
   function setup(){
     var o = at('opens'), f = at('folds'), c = at('counts'), s = A.send, q = .35;
     // is a row there? [time, 1 or 0, length of the move]
-    ON[1] = [[-9, 0, 0], [.05, 1, q], [A.one - .1, 0, .3], [o - .1, 1, 1.1], [s + 3.1, 0, q]];
-    ON[0] = [[-9, 1, 0], [.05, 0, q], [A.one - .1, 1, .3], [f - .1, 0, .9], [s + .7, 1, q]];
+    ON[1] = [[-9, 0, 0], [.02, 1, .33], [A.one - .1, 0, .3], [o - .1, 1, 1.1], [s + 3.1, 0, q]];
+    ON[0] = [[-9, 1, 0], [.4, 0, .33], [A.one - .1, 1, .3], [f - .1, 0, .9], [s + .7, 1, q]];
     ON[2] = [[-9, 1, 0]];
     // the total: [time, where it counts to, length]
-    SUM = [[-9, 10.6, 0], [.05, 14.2, .42], [A.three - .1, 16.6, .01], [c - .1, 14.2, 1.4], [s + .7, 16.6, .6], [s + 3.1, 10.6, .6]];
-    LIT = [[.05, 1], [o - .1, 1], [s + .7, 0]];
-    CUT = [[f - .75, f + .15, 0], [s + 1.65, s + 3.15, 1]];   // which row is about to go: marked before it folds
-    MOVES.push([.05, .5, 'a row in, a row out, the total, at real speed'], [s + .7, s + 1.35, 'a row in, the total counts'], [s + 3.1, s + 3.75, 'a row out, the total counts; the film loops'], [o - .1, o + 1, 'the new row opens its space'], [f - .1, f + .8, 'the row folds shut'], [c - .1, c + 1.3, 'the total counts']);
-    LIT.forEach(function(k, i){ Q.push({ t: k[0], k: 'tap', take: 'lid', g: .26, p: i }); });
-    [f - .1, s + 3.1].forEach(function(k, i){ Q.push({ t: k, k: 'swish', take: 'paper_slide1', d: i === 0 ? .8 : .35, g: .22 }); });
+    SUM = [[-9, 10.6, 0], [.02, 16.6, .33], [.4, 14.2, .33], [A.three - .1, 16.6, .01], [c - .1, 14.2, 1.4], [s + .7, 16.6, .6], [s + 3.1, 10.6, .6]];
+    LIT = [[-.05, 1], [o - .1, 1], [s + .7, 0]];
+    CUT = [[.32, .55, 0], [f - .75, f + .15, 0], [s + 2.65, s + 3.15, 1]];   // which row is about to go: marked before it folds
+    MOVES.push([0, .74, 'a row in, a row out, the total, at real speed'], [s + .7, s + 1.35, 'a row in, the total counts'], [s + 3.1, s + 3.75, 'a row out, the total counts; the film loops'], [o - .1, o + 1, 'the new row opens its space'], [f - .1, f + .8, 'the row folds shut'], [c - .1, c + 1.3, 'the total counts']);
+    LIT.forEach(function(k, i){ Q.push({ t: Math.max(.02, k[0]), k: 'tap', take: 'lid', g: .26, p: i }); });
+    [.4, f - .1, s + 3.1].forEach(function(k, i){ Q.push({ t: k, k: 'swish', take: 'paper_slide1', d: i === 1 ? .8 : .35, g: .22 }); });
     SUM.forEach(function(k, i){ if (i && k[2] > .1) for (var n = 0; n < (k[2] > 1 ? 9 : 4); n++) Q.push({ t: k[0] + k[2] * Math.pow(n / (k[2] > 1 ? 9 : 4), 1.5), k: 'tick', take: n % 2 ? 'key2' : 'key1', g: .1, p: n % 5 }); });
   }
   function val(L, t){ var v = L[0][1]; for (var i = 1; i < L.length; i++) if (t >= L[i][0]) v = mix(v, L[i][1], L[i][2] > 1.2 ? out(P(t, L[i][0], L[i][0] + L[i][2])) : EASE(P(t, L[i][0], L[i][0] + L[i][2]))); return v; }
   function scene(t, ph){
     var y = 12, h = '', i, lit = 0;
-    for (i = 0; i < 3; i++) { var k = val(ON[i], t), H1 = 54 * k; if (k < .004) continue; lit = 0; LIT.forEach(function(q){ if (q[1] === i) lit = Math.max(lit, win(t, q[0] + .1, q[0] + (ph === 0 ? 2.2 : .75), .15)); });
+    for (i = 0; i < 3; i++) { var k = val(ON[i], t), H1 = 54 * k; if (k < .004) continue; lit = 0; LIT.forEach(function(q){ if (q[1] === i) lit = Math.max(lit, win(t, q[0] + .1, q[0] + (ph === 0 ? 2.2 : t < 2 ? .38 : .75), .15)); });
       var cut = 0; CUT.forEach(function(q){ if (q[2] === i) cut = Math.max(cut, win(t, q[0], q[1], .12)); });
       h += '<div class="rw" style="top:' + y.toFixed(2) + 'px;height:' + H1.toFixed(2) + 'px;opacity:' + Math.min(1, k * 1.6).toFixed(3) + '"><b>' + ITEM[i][0] + '</b><i>$' + ITEM[i][1].toFixed(2) + '</i>' + (lit > .01 ? '<u style="opacity:' + lit.toFixed(2) + '"></u>' : '') + (cut > .01 ? '<u style="opacity:' + cut.toFixed(2) + ';box-shadow:inset 0 0 0 3px #ff6656"></u>' : '') + '</div>'; y += (54 + 8) * k; }
     // the total waits, dark, while the rows are explained
