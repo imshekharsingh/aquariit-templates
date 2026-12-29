@@ -8,6 +8,10 @@ Format (at most 6 lines):
 
 
 
+## 29 Dec 2026 ~11:20 IST · claude/project-thread-hz8qq0 · web's three-motion films move forward
+- 138-tvcinema is Sun 3 Jan (Nº 92), 137-goodpause Mon 4 Jan (Nº 93), agreed with the web owner thread; new numbers in film and cover. Any render of them with 95 or 97 is out of date.
+- 132-mapglide is in the repo for Thu 7 Jan (Nº 96), not in the render queue until the web owner thread confirms the day. calm-check.mjs has an exception for this film only (coordinator; the client was asked and answered on 29 Dec).
+- All three stay hidden until the finished film is checked.
 ## 29 Dec 2026 ~11:15 IST · claude/project-thread-hz8qq0 · 133 up for approval on Fri 1 January; two more films to send into the queue
 - 133-easyslide (Nº 90) is stored and shown for the client's approval; 124-popvanish steps back once it is approved (standsInFor).
 - New, hidden, in the render queue: 138-tvcinema (Wed 6 Jan, Nº 95) and 137-goodpause (Fri 8 Jan, Nº 97). Both end by going back to their first picture, so they loop. Each code sample ran in Chromium.

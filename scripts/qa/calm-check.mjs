@@ -32,7 +32,10 @@ export const LEGACY = ['showreel-51-fieldsize', 'showreel-52-threefixes',
   'showreel-67-faq',
   // Coordinator's decision, 27 December 2026: 127-goodtap only. Each step shows one motion twice, at real speed and then slowed down. Measured rests after the slow passes are 1.6, 1.7 and 2.0 s. Not a precedent for other reels.
   // (the coordinator's decision, not the client's approval: the client left the look to the studio on 27 Dec, has said nothing about this check, and asked for calmer reels on 24 Dec)
-  'showreel-127-goodtap'];
+  'showreel-127-goodtap',
+  // Coordinator's decision, 28 and 29 December 2026: 132-mapglide only. The car drives all the time because the smooth drive is the subject; besides it one thing moves at a time.
+  // The client was asked about this film on 29 Dec ("the car keeps driving the whole time ... is that fine with you?") and answered "This looks good". Not a precedent for other reels.
+  'showreel-132-mapglide'];
 export const LIMITS = { beats: 3, hold: 1.5, atOnce: 2, perStep: 1, perLoop: 2 };
 const r2 = (x) => Math.round(x * 100) / 100;
 
