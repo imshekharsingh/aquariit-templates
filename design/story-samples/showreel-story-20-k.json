@@ -1,0 +1,55 @@
+{
+ "name": "showreel-story-20-k",
+ "seek": "design/story-samples/showreel-story-20-k.html",
+ "dur": 46.0,
+ "fps": 30,
+ "grain": 0,
+ "vignette": false,
+ "cover": 3.4,
+ "voice": null,
+ "caption": "My brother only ever types “k.”\nTen minutes of typing, every time. Then: k.\n\nA short animated story about a brother and a sister.\n\nFollow for another small story.\nWho only ever sends you “k”?",
+ "keywords": [
+  "animated short film",
+  "short animated story",
+  "brother and sister",
+  "sibling love",
+  "text messages",
+  "heartwarming short film"
+ ],
+ "hashtags": [
+  "#animatedshort",
+  "#shortstory",
+  "#siblings",
+  "#animation",
+  "#shortfilm"
+ ],
+ "sources": [
+  {
+   "url": "local",
+   "note": "Original fiction: no real people, places or facts."
+  }
+ ],
+ "max_len": 50,
+ "qa": {
+  "edges_ok": [
+   {
+    "from": 0,
+    "to": 46.0,
+    "sides": [
+     "left",
+     "right",
+     "top",
+     "bottom"
+    ],
+    "why": "the phone lies on a blanket or a table that fills the frame, and the phone runs out of the bottom of it"
+   }
+  ],
+  "textclear_ok": [
+   [
+    0,
+    46.0,
+    "the small words on the phones (online, typing, Message, the keys) belong to the phone; every message, note and line that carries the story is large"
+   ]
+  ]
+ }
+}

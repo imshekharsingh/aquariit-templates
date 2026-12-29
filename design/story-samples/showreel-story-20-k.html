@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=540, initial-scale=1">
+<title>k.</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* One Last Thing, "k." (29 Dec 2026). My brother types for ten minutes, then sends one letter. In his notes, by accident, I find everything he didn't send. I keep his secret, and answer in his language.
+   The two backgrounds are Blender stills (scripts/blender/story_k_plates.py); the phone screens are drawn here. Everything is in 1080x1920 units, shown at half size. window.seek(t) is a pure function of t. */
+*{box-sizing:border-box;margin:0}
+html,body{width:540px;height:960px;overflow:hidden;background:#10151d}
+#cam{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0;overflow:hidden}
+.set{position:absolute;inset:0}
+.set>img{position:absolute;left:0;top:0;width:1080px;height:1920px;display:block}
+.scr{position:absolute;left:140px;top:520px;width:800px;height:1400px;overflow:hidden;border-radius:92px 92px 0 0;font-family:Figtree,sans-serif;letter-spacing:-.01em;color:#1f2430}
+#A .scr{background:#f4ede1}#B .scr{background:#fbf7ee}
+.scr:after{content:'';position:absolute;inset:0;pointer-events:none;border-radius:92px 92px 0 0;background:linear-gradient(128deg,rgba(255,255,255,.22) 0,rgba(255,255,255,.05) 21%,rgba(255,255,255,0) 21.2%);box-shadow:inset 0 0 26px rgba(40,24,10,.16)}
+#hdr{position:absolute;left:0;top:0;width:800px;height:214px;background:#ebe1d0;border-bottom:2px solid rgba(31,36,48,.10)}
+#clock{position:absolute;right:62px;top:92px;font-size:64px;line-height:80px;font-weight:700;transform-origin:100% 50%;font-variant-numeric:tabular-nums}
+#hdr .n{position:absolute;left:190px;top:70px;font-size:58px;line-height:66px;font-weight:700}
+#st{position:absolute;left:190px;top:134px;font-size:44px;line-height:52px;font-weight:500;color:#1c746c}
+#hdr svg{position:absolute;left:56px;top:76px}
+#view{position:absolute;left:0;top:214px;width:800px;height:700px;overflow:hidden}
+#col{position:absolute;left:0;top:0;width:800px}
+.b{position:absolute;padding:24px 44px 28px;border-radius:52px;font-size:62px;line-height:72px;font-weight:500;white-space:pre;opacity:0}
+.me{right:40px;background:#c2532f;color:#fffaf0;border-bottom-right-radius:16px;transform-origin:100% 100%;box-shadow:0 6px 16px rgba(120,50,20,.20)}
+.he{left:40px;background:#ddd2bf;border-bottom-left-radius:16px;transform-origin:0 100%;box-shadow:0 4px 10px rgba(90,70,40,.14)}
+.k{font-size:78px;line-height:78px;padding:20px 52px 30px;font-weight:600}
+.sep{position:absolute;left:0;width:800px;text-align:center;font-size:44px;line-height:50px;font-weight:600;color:#6b6152;opacity:0}
+#dots{position:absolute;left:40px;width:176px;height:100px;border-radius:50px;background:#ddd2bf;opacity:0}
+#dots i{position:absolute;top:39px;width:22px;height:22px;border-radius:11px;background:#7b7060}
+#inp{position:absolute;left:0;top:914px;width:800px;height:640px;background:#e4d9c6}
+#fld{position:absolute;left:36px;top:26px;width:610px;height:96px;border-radius:48px;background:#fffaf0;font-size:54px;line-height:94px;padding-left:38px;white-space:pre;overflow:hidden}
+#fld span{position:absolute;right:auto;left:38px}
+#go{position:absolute;right:36px;top:26px;width:96px;height:96px;border-radius:48px;background:#c2532f}
+.key{position:absolute;height:92px;border-radius:14px;background:#fbf6ec;box-shadow:0 3px 0 rgba(90,70,40,.22);font-size:44px;line-height:88px;text-align:center;color:#5a5144}
+#B h1{position:absolute;left:62px;top:84px;font-size:76px;line-height:90px;font-weight:700}
+.row{position:absolute;left:36px;width:728px;height:150px;border-radius:36px;background:#efe7d6;font-size:58px;line-height:146px;padding-left:40px;font-weight:600;white-space:pre}
+#two{position:absolute;left:0;top:0;width:800px;height:1400px;background:#fbf7ee}
+#two .h{position:absolute;left:62px;top:84px;font-size:58px;line-height:68px;font-weight:700;color:#8a5a1c}
+.nt{position:absolute;left:62px;top:270px;width:690px;opacity:0}
+.nt b{display:block;font-size:50px;line-height:60px;font-weight:700;color:#7a6f5e;margin-bottom:24px}
+.nt p{font-size:70px;line-height:88px;font-weight:500;white-space:pre}
+.nt em{display:inline-block;font-style:normal;margin-top:40px;font-size:62px;line-height:76px;font-weight:600;color:#6b6152}
+.nt em u{text-decoration:none;display:inline-block;margin-left:18px;background:#ddd2bf;color:#1f2430;border-radius:36px;padding:6px 44px 18px;font-size:84px;line-height:80px;vertical-align:-10px}
+#tap{position:absolute;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:60px;background:rgba(31,36,48,.20);border:5px solid rgba(255,255,255,.85);opacity:0}
+#shade{position:absolute;left:0;top:0;width:1080px;height:520px;background:linear-gradient(rgba(8,10,16,.62),rgba(8,10,16,.50) 62%,rgba(8,10,16,0))}
+.ol{position:absolute;left:0;width:1080px;text-align:center;font:700 108px/104px 'Cormorant Garamond',Georgia,serif;color:#fff7e8;white-space:pre;opacity:0;text-shadow:0 3px 18px rgba(8,8,12,.75),0 1px 4px rgba(8,8,12,.6)}
+#dark{position:absolute;inset:0;background:#0b0e14;opacity:0}
+</style>
+</head>
+<body>
+<div id="cam">
+  <div class="set" id="A"><img src="k/her.jpg" alt=""><div class="scr"><div id="view"><div id="col"></div></div>
+    <div id="hdr"><svg width="112" height="112" viewBox="0 0 112 112"><clipPath id="cp"><circle cx="56" cy="56" r="56"/></clipPath><g clip-path="url(#cp)"><rect width="112" height="112" fill="#d9a441"/><path d="M8 116 C10 82 30 76 56 76 C82 76 102 82 104 116Z" fill="#35586b"/><circle cx="56" cy="50" r="25" fill="#a86f4b"/><path d="M29 50 C26 22 44 14 58 15 C78 15 87 30 83 50 C78 38 70 34 54 36 C42 37 33 40 29 50Z" fill="#2b1c15"/><path d="M36 58 C38 80 74 80 76 58 C72 66 66 65 56 65 C46 65 40 66 36 58Z" fill="#2b1c15"/></g></svg><div class="n">Leo</div><div id="st"></div><div id="clock"></div></div>
+    <div id="inp"><div id="fld"><span id="tx"></span></div><div id="go"><svg width="96" height="96" viewBox="0 0 96 96"><path d="M48 68 V30 M31 46 L48 29 L65 46" fill="none" stroke="#fffaf0" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div id="kb"></div></div></div></div>
+  <div class="set" id="B"><img src="k/his.jpg" alt=""><div class="scr"><div id="one"><h1>Notes</h1></div><div id="two"><div class="h">Things I didn’t<br>send Mia</div></div><div id="tap"></div></div></div>
+  <div id="shade"></div><div id="lines"></div><div id="dark"></div>
+</div>
+<script>
+(function(){
+  var $ = function(i){ return document.getElementById(i); }, cl = function(v){ return v < 0 ? 0 : v > 1 ? 1 : v; }, mix = function(a, b, k){ return a + (b - a) * k; }, P = function(t, a, b){ return cl((t - a) / (b - a)); }, S = function(t, a, b){ var k = P(t, a, b); return k * k * (3 - 2 * k); }, back = function(k){ return 1 + 2.1 * Math.pow(k - 1, 3) + 1.1 * Math.pow(k - 1, 2); };
+  var DUR = 46.0, HIS = 14.0, HOME = 33.4;      // his kitchen; my bed again
+  // ---- the chat: who, what, when; [from, to, clock from, clock to (minutes)] while he types ----
+  var M = [{ w: 'me', s: 'I got the job!!', at: .25 }, { w: 'he', s: 'k', at: 2.85 },
+    { sep: 'Your birthday, Leo', at: 4.15 }, { w: 'me', s: 'Happy birthday,\nold man!', at: 4.35 }, { w: 'he', s: 'k', at: 6.5 },
+    { sep: 'Thursday', at: 7.6 }, { w: 'me', s: 'Bad day. I cried\non the bus.', at: 7.8 }, { w: 'he', s: 'k', at: 11.6 },
+    { sep: 'Sunday', at: HOME }, { w: 'me', s: 'Home safe.', at: 33.85 }, { w: 'he', s: 'k', at: 36.9 }, { w: 'me', s: 'k', at: 41.8 }, { w: 'he', s: 'kk', at: 43.3 }];
+  var TY = [[.65, 2.77, 1264, 1274], [4.8, 6.42, 541, 551], [8.8, 9.9, 1102, 1109], [10.3, 11.52, 1109, 1118], [34.4, 36.82, 1322, 1332], [42.4, 43.22, 1334, 1334]];
+  var CK = [[0, 1264], [4.1, 541], [7.55, 1102], [HOME, 1322], [41.3, 1334]];
+  // ---- the lines over the picture (Cormorant, two at most) ----
+  var L = [[-1, 3.7, 'My brother only\never types “k.”'], [4.8, 6.4, 'Ten minutes\nof typing.'], [6.5, 7.6, 'Then: k.'], [12.1, 13.95, 'So I stopped\ntelling him things.'], [14.2, 15.9, 'On Sunday,\nI went to see him.'], [16.0, 18.3, '“Read me the recipe?\nIt’s in my notes.”'], [30.6, 31.8, '“Found it?”'], [31.9, 33.3, '“Yes. Two onions.”'], [34.5, 36.8, 'This time,\nI waited.'], [43.8, 99, 'From him,\nthat’s a speech.']];
+  var NOTE = [[18.85, 21.9, 'Mia got the job', 'I told everyone\nat work.\nThen I told\nmy dentist.'], [21.85, 24.6, 'Mia said happy birthday', 'I read it out\nto the cake.'], [24.55, 30.3, 'Mia cried on the bus', 'I put my shoes on\nto come and get you.\nThen I sat by the\ndoor all evening,\nin case.']];
+  var TXT = [['I know about\nthe shoes', 37.6, 39.5, 40.8, 41.15], ['k', 41.45, 41.5, 98, 99]];     // typed from, to; deleted from, to
+  var TAP = 18.3, el = [], H = [];
+  function build(){ var col = $('col'), y = 34, i; M.forEach(function(m){ var e = document.createElement('div'); e.className = m.sep ? 'sep' : 'b ' + m.w + (/^k+$/.test(m.s) ? ' k' : ''); e.textContent = m.sep || m.s; if (m.sep){ y += 26; } col.appendChild(e); e.style.top = y + 'px'; m.y = y; m.h = e.offsetHeight; y += m.h + (m.sep ? 22 : 26); m.end = y; el.push(e); });
+    var d = document.createElement('div'); d.id = 'dots'; d.innerHTML = '<i style="left:36px"></i><i style="left:77px"></i><i style="left:118px"></i>'; col.appendChild(d);
+    L.forEach(function(l){ var e = document.createElement('div'); e.className = 'ol'; e.textContent = l[2]; e.style.top = (/\n/.test(l[2]) ? 214 : 270) + 'px'; $('lines').appendChild(e); l.e = e; });
+    ['Soup', 'Wifi password', 'Things I didn’t\nsend Mia'].forEach(function(s, i){ var e = document.createElement('div'); e.className = 'row'; e.textContent = s; e.style.top = 222 + i * 176 + 'px'; if (i === 2) e.style.cssText += 'height:236px;font-size:70px;line-height:82px;padding-top:34px'; $('one').appendChild(e); H.push(e); });
+    NOTE.forEach(function(n){ var e = document.createElement('div'); e.className = 'nt'; var b = document.createElement('b'), p = document.createElement('p'), q = document.createElement('em'); b.textContent = n[2]; p.textContent = n[3]; q.innerHTML = 'Sent: <u>k</u>'; e.append(b, p, q); $('two').appendChild(e); n.e = e; n.q = q; });
+    var kb = ''; ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'].forEach(function(r, j){ var w = 66, g = 8, x0 = (800 - r.length * (w + g) + g) / 2; r.split('').forEach(function(c, i){ kb += '<div class="key" style="left:' + (x0 + i * (w + g)) + 'px;top:' + (150 + j * 108) + 'px;width:' + w + 'px">' + c + '</div>'; }); }); $('kb').innerHTML = kb; }
+  function clock(t){ var v = 0; CK.forEach(function(c){ if (t >= c[0]) v = c[1]; }); TY.forEach(function(q){ if (t >= q[0] && q[0] > ((CK.filter(function(c){ return t >= c[0]; }).pop() || [0])[0]) - .01 && q[3] > q[2]) v = Math.floor(mix(q[2], q[3], P(t, q[0] + .35, q[1] - .15))); }); var h = Math.floor(v / 60); return (h > 12 ? h - 12 : h) + ':' + ('0' + v % 60).slice(-2); }
+  function typing(t){ return TY.find(function(q){ return t >= q[0] && t < q[1]; }); }
+  window.seek = window.render = function(t){
+    t = Math.max(0, Math.min(DUR, t)); var b = t >= HIS && t < HOME, q = typing(t), y;
+    $('A').style.display = b ? 'none' : ''; $('B').style.display = b ? '' : 'none';
+    var z = b ? mix(1.0, 1.035, P(t, HIS, HOME)) : t < HIS ? mix(1.0, 1.03, P(t, 0, HIS)) : mix(1.0, 1.03, P(t, HOME, DUR)); $('cam').style.transform = 'scale(' + z / 2 + ') translate(' + (-540 * (1 - 1 / z)) + 'px,' + (-1000 * (1 - 1 / z)) + 'px)';
+    if (!b){ var need = 0, last = 0, bot = function(m, i){ return m.end + 8; }, tgt = 0, cur = 0;
+      M.forEach(function(m, i){ if (m.sep && m.at === HOME && t < HOME) return; var k = P(t, m.at, m.at + .30), e = el[i]; e.style.opacity = cl(k * 3).toFixed(3); if (!m.sep) e.style.transform = 'scale(' + (k <= 0 ? .8 : .8 + .2 * back(k)).toFixed(4) + ')'; });
+      // the chat moves up as messages come; a new day starts at the top of the screen
+      var KEY = []; M.forEach(function(m, i){ if (m.sep) KEY.push([m.at - .35, m.at + .2, m.y - 20]); }); cur = 0; KEY.forEach(function(k){ if (k[0] < HOME - 1 || t >= HOME) cur = mix(cur, k[2], k[2] > 0 && k[0] > HOME - 1 ? 1 : S(t, k[0], k[1])); });
+      cur += 70 * S(t, 42.3, 42.7); $('col').style.transform = 'translateY(' + (-cur).toFixed(2) + 'px)';
+      var d = $('dots'); if (q){ var nx = M.find(function(m){ return m.w === 'he' && m.at >= q[1] - .01 && (m.at < q[1] + 2.2); }); d.style.top = (nx.y + 8) + 'px'; d.style.opacity = (S(t, q[0], q[0] + .15) * (1 - S(t, q[1] - .06, q[1]))).toFixed(3); for (var i = 0; i < 3; i++) d.children[i].style.transform = 'translateY(' + (-13 * Math.max(0, Math.sin(t * 7 - i * .9))).toFixed(2) + 'px)'; } else d.style.opacity = 0;
+      $('st').textContent = q ? 'typing…' : 'online'; $('clock').textContent = clock(t); var run = q && q[3] > q[2] ? S(t, q[0] + .2, q[0] + .5) * (1 - S(t, q[1] - .2, q[1] + .2)) : 0; $('clock').style.transform = 'scale(' + (1 + .16 * run).toFixed(4) + ')'; $('clock').style.color = run > .02 ? 'rgb(' + [mix(31, 178, run), mix(36, 70, run), mix(48, 32, run)].map(Math.round) + ')' : '#1f2430';
+      var s = ''; TXT.forEach(function(x){ if (t < x[1] || t >= (x[0] === 'k' ? 41.8 : x[4])) return; var n = t < x[3] ? Math.ceil(x[0].length * P(t, x[1], x[2])) : Math.floor(x[0].length * (1 - P(t, x[3], x[4]))); s = x[0].slice(0, n); }); var tx = $('tx'); tx.textContent = s || (t % 1.1 < .6 && t > 37.2 && t < 41.8 ? '|' : 'Message'); tx.style.color = s ? '#1f2430' : '#8d8373'; var gr = S(t, 37.2, 37.6) * (1 - S(t, 41.1, 41.4)); $('inp').style.top = 914 - 118 * gr + 'px'; $('fld').style.height = 96 + 118 * gr + 'px'; $('fld').style.borderRadius = 48 + 4 * gr + 'px'; $('go').style.top = 26 + 118 * gr + 'px'; $('kb').style.transform = 'translateY(' + 118 * gr + 'px)'; tx.style.fontSize = 54 + 24 * gr + 'px'; tx.style.lineHeight = 94 - 6 * gr + 'px'; tx.style.top = 16 * gr + 'px';
+    } else { var op = S(t, TAP + .15, TAP + .5) * (1 - S(t, 30.45, 30.8)), hv = S(t, TAP, TAP + .12) * (1 - S(t, TAP + .4, TAP + .6));
+      $('two').style.transform = 'translateX(' + ((1 - op) * 820).toFixed(1) + 'px)'; $('one').style.transform = 'translateX(' + (-180 * op).toFixed(1) + 'px)'; H[2].style.background = hv > .5 ? '#dfd2b8' : '#efe7d6';
+      NOTE.forEach(function(n, i){ var a = S(t, n[0], n[0] + .3) * (1 - (i < 2 ? S(t, n[1] - .2, n[1]) : 0)); n.e.style.opacity = a.toFixed(3); n.e.style.transform = 'translateY(' + ((1 - S(t, n[0], n[0] + .4)) * 26).toFixed(1) + 'px)'; n.q.style.opacity = S(t, n[1] - 1.35, n[1] - 1.1).toFixed(3); });
+      var tp = $('tap'), mv = S(t, TAP - .75, TAP - .15); tp.style.left = mix(690, 690, mv) + 'px'; tp.style.top = mix(300, 690, mv) + 'px'; tp.style.opacity = (S(t, TAP - 1.2, TAP - .95) * (1 - S(t, TAP + .2, TAP + .45))).toFixed(3); tp.style.transform = 'scale(' + (1 - .22 * S(t, TAP - .1, TAP) * (1 - S(t, TAP + .02, TAP + .2))).toFixed(3) + ')'; }
+    var sh = 0; L.forEach(function(l){ var a = S(t, l[0], l[0] + .35) * (1 - S(t, l[1] - .3, l[1])); l.e.style.opacity = a.toFixed(3); sh = Math.max(sh, a); }); $('shade').style.opacity = (sh * (b ? .75 : 1)).toFixed(3);
+    $('dark').style.opacity = Math.max(S(t, HIS - .3, HIS) * (1 - S(t, HIS, HIS + .35)), S(t, HOME - .3, HOME) * (1 - S(t, HOME, HOME + .4))).toFixed(3) * .55; };
+  window.DURATION = DUR; window.HOLDS = [[44.2, DUR]]; window.COVER = 3; window.setVoice = function(){};
+  // ================= SOUND: real recordings only (scripts/showreel/foley.py): thumbs on glass, his letter buzzing in, a clock while he types, a kitchen with soup on; a soft live piano from the shoes on =================
+  (function(){ var TC = [.1, .9, 1.76, 3.15, 3.8, 4.6, 5.5, 6.5, 7.6], n = 0, nb = 0, Q = [{ clip: 'room', bed: true, at: 0, len: DUR, db: -48 }, { clip: 'night', bed: true, at: 0, len: DUR, db: -48, lp: 2600, pan: -.3, fin: .5, env: [[0, 0], [HIS - .3, 0], [HIS, -30], [HOME, -30], [HOME + .4, 0], [DUR, 0]] }];
+    var thumbs = function(a, b, k, d){ for (var j = 0; j < k; j++) Q.push({ clip: 'phone_type', at: +(a + (b - a) * j / k).toFixed(2), from: TC[n++ % 9], len: .11, db: d - j % 2, lp: 5000, pan: .12 }); };
+    M.forEach(function(m, i){ if (m.sep) return; if (m.w === 'me'){ if (m.s !== 'k') thumbs(Math.max(0, m.at - .5), m.at - .06, m.at < 1 ? 2 : 4, -22); else thumbs(m.at - .35, m.at - .25, 1, -20); Q.push({ clip: 'tap1', at: m.at, from: 0, len: .12, rate: 1 + .02 * i, db: -19, lp: 5500 }); } else Q.push({ clip: 'phone_buzz', at: m.at, from: [0, 1.98, 4.05][nb % 3], len: .3, rate: .97 + .02 * nb++, db: -21, lp: 3000, fin: .02, fout: .12 }); });
+    var c = 0; TY.forEach(function(q){ if (q[3] > q[2]) for (var a = q[0] + .3; a < q[1] - .2; a += .36) Q.push({ clip: 'clock_tick', at: +a.toFixed(2), from: c++ % 2 ? 1 : 0, len: .3, db: -27, lp: 5000, pan: .35 }); });
+    thumbs(37.6, 39.5, 14, -22); thumbs(40.8, 41.15, 4, -23);
+    Q.push({ clip: 'cloth1', at: 13.3, from: .03, len: .4, db: -29, lp: 3800, fin: .06, fout: .2 }, { clip: 'spoon_stir', at: 14.2, from: .2, len: 3.2, db: -29, lp: 4200, pan: .5, fin: .3, fout: .6 }, { clip: 'cloth2', at: 17.1, from: .05, len: .35, db: -30, lp: 3600 }, { clip: 'tap2', at: TAP, from: 0, len: .12, db: -18, lp: 5500 });
+    NOTE.forEach(function(m, i){ Q.push({ clip: i % 2 ? 'paper_slide2' : 'paper_slide1', at: m[0] + .02, from: 0, len: .32, rate: 1 + .04 * i, db: -29, lp: 4200, fout: .15 }, { clip: 'tap1', at: m[1] - 1.35, from: 0, len: .12, rate: .9 + .03 * i, db: -24, lp: 4500 }); });
+    Q.push({ clip: 'tap2', at: 30.45, from: 0, len: .12, rate: 1.06, db: -21, lp: 5000 }, { clip: 'spoon_stir', at: 31.9, from: 1.1, len: 1.3, rate: 1.04, db: -28, lp: 4200, pan: .5, fin: .2, fout: .5 });
+    Q.push({ clip: 'piano_tree1', bed: true, at: 24.7, len: 6.0, from: 2.0, db: -45, lp: 4200, hp: 70, fin: .6, fout: 1.4 }, { clip: 'piano_tree1', bed: true, at: 42.9, len: 3.1, from: 8.4, db: -43, lp: 4200, hp: 70, fin: .4, fout: 1.2 });
+    Q.sort(function(a, b){ return a.at - b.at; }); n = 0; Q.forEach(function(q){ if (q.clip === 'phone_type') q.from = TC[n++ % 9]; }); window.CUES = { dur: DUR, foley: Q }; })();
+  Promise.all(['500 60px Figtree', '600 60px Figtree', '700 60px Figtree', "700 100px 'Cormorant Garamond'"].map(function(f){ return document.fonts.load(f); }).concat([].map.call(document.images, function(i){ return i.decode().catch(function(){}); }))).then(function(){ return document.fonts.ready; }).then(function(){ build(); window.seek(+(new URLSearchParams(location.search).get('t') || 0)); document.documentElement.dataset.ready = 1; });
+})();
+</script>
+</body>
+</html>
