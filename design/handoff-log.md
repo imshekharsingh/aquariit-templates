@@ -8,6 +8,9 @@ Format (at most 6 lines):
 
 
 
+## 29 Dec 2026 ~21:30 IST · claude/project-thread-bauu45 · One Last Thing: "Grandad breaks his phone every Sunday" and "Wrong number, every night" are in the app for approval
+- Both full films are stored and passed; planned Tue 5 Jan and Thu 7 Jan, 1 PM. The red glove and the gate stand in until they are approved; then those two need later days (12 and 13 Jan are kept for them).
+
 ## 29 Dec 2026 ~21:00 IST · 144-splitstars, the second of six web trials, for approval
 - Thu 31 Dec 12:00: a five star hotel looks like four, because the last star drops to a second line. Rendered, stored, passed by the coordinator on twelve frames. 106-photoburst (approved) stands in until it is approved.
 - Lesson: a pale app screen fails the near-white check at phone size; use a dark app screen, or a photo at about 0.9 brightness.

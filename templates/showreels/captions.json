@@ -11970,7 +11970,8 @@
    "by": "coordinator",
    "at": "2026-12-25T01:12:00Z"
   },
-  "askNote": "Please play this one with sound. All its sounds are real recordings, and the studio could only check them on meters."
+  "askNote": "Please play this one with sound. All its sounds are real recordings, and the studio could only check them on meters.",
+  "standsInFor": "showreel-story-22-grandad"
  },
  "showreel-story-13-first-night": {
   "channel": "story",
@@ -12114,7 +12115,8 @@
    "line": "Frames of the stored final passed; judged on frames, not on sound",
    "by": "coordinator",
    "at": "2026-12-25T11:58:34Z"
-  }
+  },
+  "standsInFor": "showreel-story-23-wrong-number"
  },
  "showreel-story-16-fridge": {
   "channel": "story",
@@ -13562,7 +13564,7 @@
   "note": "29 Dec 2026: made by thread 'Run One Last Thing', which sends the video, cover and words. Uploads only on the client's approval in the app. The red glove keeps this day until this film is approved.",
   "postOn": "2027-01-05",
   "postAt": "13:00",
-  "hidden": true,
+  "hidden": false,
   "aiLabel": false,
   "caption": "Every Sunday, Grandad breaks his phone.\nFixing it takes ten seconds. I stay for three hours.\n\nA short animated story about a granddaughter, her grandad and a list she wasn't meant to find.\n\nFollow for another small story.\nWhat does someone in your family ask you to fix, just so you'll visit?",
   "concept": "One Last Thing Nº 22: every Sunday a grandad's phone is broken in a new way and his granddaughter comes to fix it. She finds his handwritten list, How to break it. She doesn't say so. She can't fix this one today, she'll have to come on Wednesday too; he crosses the next trick off and writes: Wednesday: cake.",
@@ -13584,6 +13586,12 @@
   "cover": {
    "image": "scripts/cover/art/showreel-story-22-grandad.jpg"
   },
+  "looked": {
+   "ok": true,
+   "line": "Grandad breaks his phone every Sunday so the visit lasts longer. Then the grandchild finds the list. Please play it with sound.",
+   "by": "coordinator",
+   "at": "2026-12-29T15:52:00Z"
+  },
   "askNote": "Please play this one with sound. All its sounds are real recordings, and the studio could only check them on meters."
  },
  "showreel-story-23-wrong-number": {
@@ -13592,7 +13600,7 @@
   "note": "29 Dec 2026: made by thread 'Run One Last Thing', which sends the video, cover and words. Uploads only on the client's approval in the app. The gate for two keeps this day until this film is approved.",
   "postOn": "2027-01-07",
   "postAt": "13:00",
-  "hidden": true,
+  "hidden": false,
   "aiLabel": false,
   "caption": "A wrong number texts me every night. I never told him he had the wrong person.\n\nA short animated story about a new flat, an old man and somebody who asks.\n\nFollow for short stories about people who care and don't know how to say it.\nWho still asks if you got home safe?",
   "concept": "One Last Thing Nº 23: an old man texts the wrong number every night to ask if Anna locked the door. She plays along, and her bare new flat slowly fills up. When she tells him the truth, he knows: Anna is sitting next to him. She had written 'thank you for asking', so he kept asking.",
@@ -13613,6 +13621,12 @@
   ],
   "cover": {
    "image": "scripts/cover/art/showreel-story-23-wrong-number.jpg"
+  },
+  "looked": {
+   "ok": true,
+   "line": "A stranger's nightly wrong number turns out to be no mistake. Please play it with sound.",
+   "by": "coordinator",
+   "at": "2026-12-29T15:52:00Z"
   },
   "askNote": "Please play this one with sound. All its sounds are real recordings, and the studio could only check them on meters."
  },
