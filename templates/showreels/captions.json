@@ -9803,7 +9803,8 @@
    "line": "The corner of a photo card looks too thick, and a rolling ball shows why. One small sum makes the gap even. Please play it with sound.",
    "by": "coordinator 29 Dec 16:02 IST (frames)",
    "at": "2026-12-29T10:32:00Z"
-  }
+  },
+  "standsInFor": "showreel-142-whichcancel"
  },
  "showreel-108-flipback": {
   "channel": "web",
@@ -16464,7 +16465,7 @@
   "channel": "web",
   "postOn": "2027-01-11",
   "postAt": "14:00",
-  "hidden": true,
+  "hidden": false,
   "caption": "You want to cancel a hotel. The app asks \"Cancel this booking?\" and gives you two buttons: \"Cancel\" and \"OK\". Which one do you press? 🏨\n\n\"Cancel\" can mean two things here: cancel the booking, or close this question. So let each button say what it does.\n\nCopy these two:\n\nKeep booking\nCancel booking\n\nIt works for anything you can cancel:\n\nKeep plan / Cancel plan\nKeep order / Cancel order\n\nQuick test: cover the question and read only the buttons. If you still know what each one does, they are good.\n\nFollow for small details that make apps feel good.\nWhere did a button last confuse you? 👇",
   "aiLabel": false,
   "about": "A hotel app asks \"Cancel this booking?\" and offers Cancel and OK. Cancel only closes the question, so the hotel stays. Buttons that say what they do fix it. Main web reel for Mon 11 Jan.",
@@ -16500,6 +16501,12 @@
   "cover": {
    "image": "scripts/cover/art/showreel-142-whichcancel.jpg"
   },
-  "askNote": "The hotel film. Please play it with sound: nobody has listened to it yet."
+  "askNote": "The hotel film. Please play it with sound: nobody has listened to it yet.",
+  "looked": {
+   "ok": true,
+   "line": "You press Cancel to cancel a hotel, and the hotel only gets bigger. Two clear button names fix it. Please play it with sound. Looked at 29 Dec, 6:48 PM IST.",
+   "by": "coordinator 29 Dec 18:48 IST (frames)",
+   "at": "2026-12-29T13:18:00Z"
+  }
  }
 }
