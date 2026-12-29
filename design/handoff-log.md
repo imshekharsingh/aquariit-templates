@@ -8,6 +8,8 @@ Format (at most 6 lines):
 
 
 
+## 29 Dec 2026 ~11:45 IST · claude/project-thread-hz8qq0 · 132, 137 and 138 out of the render queue for now
+- They get a new last line ("Follow for small motions that feel good", coordinator) and go back in once scripts/kit/series.js can draw it.
 ## 29 Dec 2026 ~11:45 IST · claude/project-thread-hubgp9 · 135 in the app for Thu 7 Jan
 - 135-popcornpick, Nº 96, is stored, passed by the coordinator in frames and shown for the client's approval. It will stand in for 132-mapglide once that is shown. No more single-fix films from this set; the dark objects go to the three-motion films.
 
