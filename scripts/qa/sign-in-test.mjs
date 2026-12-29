@@ -54,6 +54,10 @@ const hdr = (pass, ip) => call('', 'GET', '/showreels/captions.json', null, { Au
 ok('the header way in works', (await hdr('p', '5.5.5.5')).status === 200);
 const hs = []; for (let i = 0; i < TRY_FREE + 2; i++) hs.push((await hdr('no' + i, '5.5.5.5')).status);
 ok('and is slowed the same way', hs.slice(0, TRY_FREE).every((x) => x === 401) && hs.slice(TRY_FREE).every((x) => x === 429));
+// the sign-in page must not say whether a password in the header is right: it answers the same for both, however often it is asked
+const lg = async (pass, more = {}) => { const r = await call('', 'GET', '/login', null, { Authorization: 'Basic ' + btoa('u:' + pass), 'CF-Connecting-IP': '6.6.6.6', ...more }); return r.status + (r.headers.get('Location') || '') + (await r.text()); };
+ok('the sign-in page answers a right and a wrong header password alike', (await lg('p')) === (await lg('no')) && (await lg('p')).startsWith('200'));
+ok('and still sends a signed-in device on', (await call(((await login('u', 'p', '6.6.6.7')).headers.get('Set-Cookie') || '').split(';')[0], 'GET', '/login')).status === 303);
 for (let i = 0; i < TRY_FREE; i++) await login('u', 'z' + i, `2001:db8:1:2::${i + 1}`);
 ok('one IPv6 network counts as one', (await login('u', 'z', '2001:db8:1:2::ffff')).status === 429);
 skew += TRY_QUIET_MS + 1e3; ok('an hour of quiet starts over', (await login('u', 'z', '2001:db8:1:2::1')).status === 401 && env.DB.sql.prepare('SELECT MIN(n) AS n FROM sign_try').get().n === 1);
