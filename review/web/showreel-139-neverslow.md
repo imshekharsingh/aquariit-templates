@@ -20,7 +20,7 @@ DO NOT SAY: that it makes the app faster, or a number for how much shorter it fe
 SCOUT: DONE 29 Dec
 
 ## SCRIPT
-SCRIPT: TIMED 29 Dec 50 words, 19.39 s, 2.58 w/s (local voice, same model and settings as the cloud)
+SCRIPT: TIMED 29 Dec 50 words, 19.38 s, 2.58 w/s (local voice, same model and settings as the cloud)
 SCRIPT: Why do good apps never feel slow? One: the button fills while it works, so you know it heard you. Two: grey shapes hold every place, so nothing jumps. Three: the photo starts as its own colours, then it sharpens. Send these to whoever built the app you wait for.
 
 ## GATE (18 items)
@@ -46,20 +46,20 @@ SCRIPT: Why do good apps never feel slow? One: the button fills while it works, 
 STILLS CHECK: APPROVED (builder, 29 Dec): 24 stills across the reel opened
 
 ## LAB lines (2026-12-29, report only: never NOT READY by themselves)
-- LAB keyword jump: largest word 128 px at 1080 wide, 2.3x the median word (58 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
+- LAB keyword jump: largest word 122 px at 1080 wide, 2.3x the median word (60 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
 - LAB still gap: longest stretch with no new action in the picture 2.4 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.38
-- LAB ticks: 0.33 high-band ticks a second against 2.21 picture actions a second; 18 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
-- LAB sound timing: median hit offset +22 ms against its frame (sound LATE; rule: on the frame or up to about 20 ms before; references median -41 ms)
+- LAB ticks: 0.33 high-band ticks a second against 2.21 picture actions a second; 20 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+- LAB sound timing: median hit offset +3 ms against its frame (on target; rule: on the frame or up to about 20 ms before; references median -41 ms)
 - LAB hits over bed: median hit -5.7 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +8.7 dB, mostly the voice)
 - LAB effects against voice: -3.6 dB (estimate; the Output QA SOUND DETAIL line is the gate; rule: effects level with the voice or quieter)
 - LAB bed under voice: -36 dB (estimate) - more than 14 dB under the rule (8-14 dB under); references about -12 dB
 - LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 225 deg, saturation 17 %))
 - OWNERCHECK N7 PASS: median move 0.30 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
-- OWNERCHECK N14 PASS: median hit offset +22 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
-- OWNERCHECK N5 WARN: only 18 % of picture actions have a hit within 80 ms (rule 20 % or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
+- OWNERCHECK N14 PASS: median hit offset +3 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
+- OWNERCHECK N5 PASS: 20 % of actions have a hit, 0.33 high ticks a second (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
 
-LOCAL DRAFT: PASS 6b6da915 voice 4c9a3c95bda7 (showreel-139-neverslow; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-29T06:01Z, 103 s)
-UI CLEAN: FAIL FONTS 2 UI faces in the hero cards (bricolage grotesque, inter); HEAVY 3 of 5 hero UI texts at 700+; EDGES #dev pieces start 41 / 46 / 659 px in; EDGES #dev pieces start 38 / 46 px in
-SCRIPT CLEAR: PASS (showreel-139-neverslow; 2026-12-29T06:00Z)
+LOCAL DRAFT: PASS efeced1b voice 4c9a3c95bda7 (showreel-139-neverslow; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-29T06:21Z, 101 s)
+UI CLEAN: FAIL FONTS 2 UI faces in the hero cards (bricolage grotesque, inter); HEAVY 3 of 5 hero UI texts at 700+; EDGES #dev pieces start 40 / 46 / 659 px in; EDGES #dev pieces start 38 / 46 px in
+SCRIPT CLEAR: PASS (showreel-139-neverslow; 2026-12-29T06:20Z)
 HERO IDLE: FAIL HERO STILL 4.2-8.6 s; HERO STILL 9.7-17.3 s
-HERO ACTS: PASS (showreel-139-neverslow; 2026-12-29T06:00Z)
+HERO ACTS: PASS (showreel-139-neverslow; 2026-12-29T06:20Z)

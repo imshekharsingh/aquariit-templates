@@ -104,17 +104,23 @@ const jobsOf = (id) => gh(`actions/runs/${id}/jobs?per_page=100`).jobs;
 export const timeLimitNote = (notes) => notes.some((n) => /exceeded the maximum execution time/i.test(n.message || ''));
 const ranOutOfTime = (id) => jobsOf(id).filter((j) => j.conclusion === 'cancelled').some((j) => timeLimitNote(gh(`check-runs/${j.id}/annotations`)));
 
+// GitHub sometimes takes a run and never gives it a job (29 Dec 2026: four films waited behind one). After 15 minutes it holds no machines. It could still wake up, so its
+// own film isn't started beside it: a run the queue started itself, whose title doesn't say which film it is, holds back the films of its workflow that have no run yet
+export const isStuck = (r, jobs, now) => r.status === 'queued' && !jobs.length && now - Date.parse(r.run_started_at || r.created_at) > 15 * MIN;
+export const blocksItsOwn = (stuck, workflow) => stuck.find((x) => x.workflow === workflow && !x.own && x.byQueue) || null;
+
 async function main(cmd) {
   const dir = 'design/render-queue', cfg = JSON.parse(readFileSync(`${dir}/settings.json`, 'utf8')), now = Date.now(), act = cmd === 'tick' && cfg.on;
   const uploads = (process.env.UPLOADS_FILE && existsSync(process.env.UPLOADS_FILE) ? readFileSync(process.env.UPLOADS_FILE, 'utf8') : '')
     .split('\n').map((l) => l.match(/^UPLOAD (\d{4}-\d\d-\d\d) (\d\d:\d\d) IST/)).filter(Boolean).map((m) => `${m[1]}T${m[2]}`);
   const windows = guards(cfg, uploads, now), all = Object.fromEntries(Object.keys(FLOWS).map((w) => [w, runsOf(w)])), finishes = runsOf('blender-finish.yml');
   const list = readdirSync(dir).filter((f) => f.endsWith('.json') && f !== 'settings.json').map((f) => ({ id: f.slice(0, -5), e: JSON.parse(readFileSync(`${dir}/${f}`, 'utf8')) }));
-  const say = (id, s) => console.log(`QUEUE ${id}: ${s}`), failed = [], wait = [];
+  const say = (id, s) => console.log(`QUEUE ${id}: ${s}`), failed = [], wait = [], stuck = [];
   const busy = SMALL.flatMap((w) => (w === 'blender-finish.yml' ? finishes : runsOf(w)).filter((x) => x.status !== 'completed'))
     .map((x) => { console.log(`RUNNING ${x.display_title}: 1 machine`); return { machines: 1, until: now + 20 * MIN }; });
   for (const [w, runs] of Object.entries(all)) for (const r of runs.filter((x) => x.status !== 'completed')) {
-    const own = list.find((q) => q.e.workflow === w && !check(q.id, q.e) && isRunOf(q.e, r)), frames = jobsOf(r.id).filter((j) => j.name.startsWith('frames')), left = frames.filter((j) => j.status !== 'completed');
+    const own = list.find((q) => q.e.workflow === w && !check(q.id, q.e) && isRunOf(q.e, r)), jobs = jobsOf(r.id), frames = jobs.filter((j) => j.name.startsWith('frames')), left = frames.filter((j) => j.status !== 'completed');
+    if (isStuck(r, jobs, now)) { stuck.push({ workflow: w, id: r.id, own: own && own.id, byQueue: r.actor?.login === 'github-actions[bot]' }); console.log(`STUCK ${r.display_title}: GitHub never gave it a machine (run ${r.id}); not counted, its owner should cancel it`); continue; }
     const on = left.filter((j) => j.status === 'in_progress').length, cap = own ? machines(own.e) : 8, n = frames.length ? Math.max(on, Math.min(cap, left.length), 1) : cap;   // no frame jobs listed yet: count what it will take; all done: joining, one machine
     const until = Math.max(now + 20 * MIN, Date.parse(r.run_started_at || r.created_at) + (own ? minutes(own.e) : 150) * MIN);
     busy.push({ machines: n, until }); console.log(`RUNNING ${r.display_title}: ${on} machines now, up to ${n}, about until ${ist(until)} IST (run ${r.id})`);
@@ -130,6 +136,7 @@ async function main(cmd) {
       if (old && sameFilm(e.inputs.scene, stateAt(id, old.head_sha), stateAt(id, 'main'), (f) => readFileSync(`scripts/blender/${f}`, 'utf8'))) {
         say(id, `NOT RENDERED AGAIN: nothing changed since run ${old.id}; "again": true renders it anyway`); continue;
       }
+      const st = blocksItsOwn(stuck, e.workflow); if (st) { say(id, `held: run ${st.id} is stuck and could be this film; cancel it first`); continue; }
       wait.push(item); continue;
     }
     if (r.status !== 'completed') { say(id, 'running'); continue; }

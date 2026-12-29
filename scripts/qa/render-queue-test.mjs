@@ -1,7 +1,7 @@
 // The render queue's rules: machine limits, upload times, order, which run belongs to which entry (scripts/render-queue.mjs).
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
-import { check, choose, fits, guards, isRunOf, machines, minutes, parseIst, sameFilm, timeLimitNote } from '../render-queue.mjs';
+import { check, choose, fits, guards, isRunOf, machines, minutes, parseIst, sameFilm, timeLimitNote, isStuck, blocksItsOwn } from '../render-queue.mjs';
 const dir = 'design/render-queue', cfg = { ...JSON.parse(readFileSync(`${dir}/settings.json`, 'utf8')), slots: ['21:30'] }, MIN = 6e4;
 const T = (s) => parseIst(`2026-12-24T${s}`), it = (id, need, mins, posts, order) => ({ id, need, mins, posts, order });
 let w = guards(cfg, [], T('17:45'));
@@ -31,4 +31,7 @@ const same = (files, inputs) => sameFilm('a', was, { files: { ...was.files, ...f
 assert.ok(same({}, {}) && same({ 'other.py': '9', 'a.captions.json': '9' }, {}), 'the same film is not rendered twice; another scene may change');
 assert.ok(!same({ 'a.py': '9' }, {}) && !same({ 'lib.py': '9' }, {}) && !same({ 'desk.py': '9' }, {}) && !same({ techlook: '9' }, {}) && !same({ 'new.png': '9' }, {}) && !same({}, { frames: '11' }), 'a changed scene, module, folder, picture or setting is rendered');
 assert.ok(!sameFilm('a', null, was, (f) => py[f]), 'unknown is rendered');
+const T0 = Date.parse('2026-12-29T07:00:00Z'), q0 = (o) => ({ status: 'queued', created_at: '2026-12-29T06:11:00Z', ...o });
+assert.ok(isStuck(q0(), [], T0) && !isStuck(q0({ created_at: '2026-12-29T06:50:00Z' }), [], T0) && !isStuck(q0(), [{ name: 'frames 1' }], T0) && !isStuck(q0({ status: 'in_progress' }), [], T0), 'a run with no job after 15 minutes holds no machines');
+assert.ok(blocksItsOwn([{ workflow: 'showreel.yml', id: 1, byQueue: true }], 'showreel.yml') && !blocksItsOwn([{ workflow: 'showreel.yml', id: 1, byQueue: false }], 'showreel.yml') && !blocksItsOwn([{ workflow: 'showreel.yml', id: 1, byQueue: true }], 'blender.yml'), 'a stuck run the queue started is cancelled before its film starts again');
 console.log('render queue: rules hold');
