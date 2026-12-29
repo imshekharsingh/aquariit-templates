@@ -1,0 +1,113 @@
+{
+ "name": "showreel-136-badgespill",
+ "seek": "scripts/explainer/136-badgespill.html",
+ "style": "November look (house web-nov-classic), one big part: a red number badge on a dark metal bell; 128 spills out of its circle again and again, then three small changes turn the circle into a neat pill, one at a time",
+ "dur": 23.9,
+ "fps": 60,
+ "grain": 4,
+ "vignette": true,
+ "cover": 2.6,
+ "voice": {
+  "text": "Why does 128 spill out of your badge? The circle's width is fixed, so a long number can't fit. Here's the fix: use min-width, and it grows. Add padding, and the number has room. Make the radius huge, and the ends stay round. Now 9 stays a circle, and 128 fits.",
+  "voice": "af_heart",
+  "speed": 0.88,
+  "gap": [
+   0.74,
+   0.74,
+   0.62,
+   0.74,
+   0.7
+  ]
+ },
+ "sound": "real",
+ "caption": "Number spills out of your notification badge? 🔔 9 fits, 42 just fits, and at 128 the digits hang over both sides of the red circle.\n\nThe badge has a fixed width, so the number has nowhere to go. Three small changes:\n\n.badge {\n  box-sizing: border-box;\n  height: 20px;\n  min-width: 20px;\n  padding: 0 5px;\n  border-radius: 99px;\n}\n\nmin-width lets it grow. The padding gives the digits room. And a big radius keeps the ends round, because 50% turns a wide badge into an egg.\n\n9 is still a perfect circle, 128 is a neat pill.\n\nWorks on carts, inboxes and filter counters too.\n\nSource: MDN, min-width and border-radius.\n\nFollow for a one-line fix every day.\nWhat should we fix next? Tell us what bugs you on your phone 👇",
+ "keywords": [
+  "css notification badge",
+  "css badge number overflow",
+  "badge circle to pill css",
+  "css border radius pill",
+  "min-width css",
+  "css counter badge"
+ ],
+ "hashtags": [
+  "#cssbadge",
+  "#notificationbadge",
+  "#css",
+  "#uidesign",
+  "#webdev"
+ ],
+ "sources": [
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/min-width",
+   "note": "MDN min-width. Measured in Chromium 29 Dec, Inter bold 14 px, badge 20 px high, box-sizing border-box: with width 20px and radius 50%, 128 is 24.0 px of text in a 20 px circle; min-width 20px = 24.0 wide, an oval with the text touching both sides; plus padding 0 5px = 34.0 wide, still an oval; plus border-radius 99px = a pill. 9 stays 20.0 px, a circle, in all four."
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/border-radius",
+   "note": "MDN border-radius: percentages refer to the width of the box across and to its height down, so 50% on a wide box is an oval."
+  }
+ ],
+ "series": {
+  "label": "THREE-LINE FIX"
+ },
+ "qa": {
+  "subject": [
+   36,
+   206,
+   504,
+   626
+  ],
+  "palette": {
+   "look": "web-nov-classic",
+   "ground": [
+    "#121110"
+   ],
+   "lead": "#ffb547",
+   "support": [
+    "#1c1a1f",
+    "#24222a",
+    "#34303c"
+   ],
+   "text": "#f2efe8",
+   "hot": "#ff5a4a"
+  }
+ },
+ "max_len": 24.9,
+ "calm": {
+  "dur": 18.428875,
+  "beats": [
+   [
+    0,
+    6.326227272727273,
+    "the fault, again and again"
+   ],
+   [
+    6.326227272727273,
+    14.633125000000001,
+    "three small changes, one at a time"
+   ],
+   [
+    14.633125000000001,
+    18.428875,
+    "the same badge, calm"
+   ]
+  ],
+  "steps": [
+   [
+    0,
+    6.226227272727273
+   ],
+   [
+    6.226227272727273,
+    18.428875,
+    "loop"
+   ]
+  ],
+  "moves": [
+   [
+    6.176227272727274,
+    6.676227272727274,
+    "the rule arrives"
+   ]
+  ]
+ }
+}
