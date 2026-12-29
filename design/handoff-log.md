@@ -8,6 +8,11 @@ Format (at most 6 lines):
 
 
 
+## 29 Dec 2026 ~11:25 IST · claude/tech-check-captions · Tech: captions end on a check to do now, two dates change
+- Direction for the week (growth thread, agreed with the coordinator): one finished Tech film a day, nothing new built. Judged Wed 6 Jan on sends per 1,000 reached.
+- The ten captions not approved yet (31 Dec to 9 Jan) drop "Send this to ..." (one send from the last five films) and end on a check people can do at once. Approved captions stay as they are.
+- Router film moves to Sun 3 Jan, air fryer to Wed 6 Jan. Films, covers and render dates are unchanged.
+
 ## 29 Dec 2026 ~11:15 IST · claude/project-thread-hubgp9 · 135 moves to Thu 7 Jan, Nº 96
 - 135-popcornpick: Thu 7 Jan, Nº 96 in film and cover (Wed 6 belongs to 138-tvcinema, coordinator). Hidden until the new render is stored; the stored film still says Nº 95. It no longer stands against 119.
 - 134-glasssheet stays on Mon 4 Jan, Nº 93, in the app for approval; 126 stands in.
