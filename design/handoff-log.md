@@ -12,6 +12,9 @@ Format (at most 6 lines):
 - 138-tvcinema is Sun 3 Jan (Nº 92), 137-goodpause Mon 4 Jan (Nº 93), agreed with the web owner thread; new numbers in film and cover. Any render of them with 95 or 97 is out of date.
 - 132-mapglide joins the queue for Thu 7 Jan (Nº 96); 135-popcornpick will stand in for it. calm-check.mjs has an exception for this film only (coordinator; the client was asked and answered on 29 Dec).
 - All three stay hidden until the finished film is checked.
+## 29 Dec 2026 ~11:30 IST · claude/project-thread-hubgp9 · 135 back on Wed 6 Jan, Nº 95
+- 135-popcornpick keeps Wed 6 Jan and Nº 95: the move to Thu 7 Jan is undone, no new render needed, the stored film is right. From 1 Jan web's main films show three small motions (coordinator, "Run web"); 135 will stand in for the popups film that day and 134 for 137-goodpause on Mon 4 Jan. Those threads set standsInFor in their own releases.
+
 ## 29 Dec 2026 ~11:15 IST · claude/project-thread-hubgp9 · 135 moves to Thu 7 Jan, Nº 96
 - 135-popcornpick: Thu 7 Jan, Nº 96 in film and cover (Wed 6 belongs to 138-tvcinema, coordinator). Hidden until the new render is stored; the stored film still says Nº 95. It no longer stands against 119.
 - 134-glasssheet stays on Mon 4 Jan, Nº 93, in the app for approval; 126 stands in.

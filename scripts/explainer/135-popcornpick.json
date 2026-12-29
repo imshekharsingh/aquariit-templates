@@ -1,7 +1,7 @@
 {
  "name": "showreel-135-popcornpick",
  "seek": "scripts/explainer/135-popcornpick.html",
- "style": "Main web reel Thu 7 Jan, one real 3D object: a cinema snack counter. The picked popcorn size gets a border, shoves the sizes below it and the bulbs turn red; with an outline nothing moves and they stay warm.",
+ "style": "Main web reel Wed 6 Jan, one real 3D object: a cinema snack counter. The picked popcorn size gets a border, shoves the sizes below it and the bulbs turn red; with an outline nothing moves and they stay warm.",
  "dur": 24.9,
  "fps": 60,
  "grain": 4,
@@ -44,7 +44,7 @@
   }
  ],
  "series": {
-  "n": 96,
+  "n": 95,
   "hot": "#ffb547"
  },
  "qa": {
