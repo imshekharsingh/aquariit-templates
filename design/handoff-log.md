@@ -19,6 +19,9 @@ Format (at most 6 lines):
 ## 29 Dec 2026 ~11:00 IST · claude/project-thread-hubgp9 · all twelve web objects dark
 - objectset.py and OBJECTS.md: the other nine objects are relit in the same dark look as glass, popcorn and meter. They serve the coming topics; no remakes of single-fix films (coordinator, 29 Dec).
 - 134-glasssheet and 135-popcornpick are rendered, stored and shown in the app for the client's approval (Mon 4 and Wed 6 Jan). 126 and 119 stand in until each is approved. Nobody has heard the sound.
+## 29 Dec 2026 ~11:05 IST · Run web (ongoing) · 136-nightphone renders: the half-white dark page as a real phone in a dark bedroom (Nº 88, Wed 30 Dec)
+- Same words and voice as 125-darkhalf (approved, untouched, keeps the day until the new film is approved). Hidden until it is stored; then one release shows it, lets 125 stand in for it and moves 106-headshake to 12 January with new words.
+- scripts/blender/nightphone.py: phone on a duvet (cloth simulation) and one picture per white part of only its light, so the room goes dark part by part. BULK waived for this reel only by the coordinator.
 
 ## 29 Dec 2026 ~10:30 IST · claude/project-thread-hz8qq0 · 133-easyslide moves to Fri 1 January (Nº 90) and renders now
 - The coordinator lifted the wait for Friday's numbers (client: web shouldn't wait). Green wall changed to web's near-black ground (moonlight, dark ring); motions, words and voice unchanged. Still hidden; 124-popvanish keeps the day until this film is stored and approved.
@@ -5900,3 +5903,5 @@ showreel-c3-why-escalator-brushes (Blender finish run 51511564870, 26.0 s, 38,63
 - 29 Dec 04:34 IST (app thread): re.toggle From sketch to breeze (showreel-toggle-39-sketch-fan), 2027-01-06 19:00, for approval.
 - 29 Dec (access thread): the uploader list (render queue, every 10 min) asks the app about all approvals in one question, not one per reel: about 250 fewer app calls an hour. The database had read 3.6 of its free 5 million rows on 28 Dec, twice the day before. Test: scripts/qa/uploader-list-test.mjs.
 - 29 Dec (access thread): approved by the client 29 Dec 9:28 IST: MODE "live" for the small upload timer (wrangler.uploads.jsonc). Trial 28-29 Dec: 16 of 16 starts matched the app timer. Back: MODE "dry".
+- 29 Dec 10:20 IST (app thread): Aquarii Technologies film 1 (showreel-aquarii-1-busiest-day), today Tue 29 Dec 18:30, for approval. Its uploads are still off: the app says an approved film waits until they are on (auto-post.json "soon"; take it off when "on" becomes true). Made with Toggle film like the Blender pieces.
+- 29 Dec (uploads thread): picture posts, step 1: pictures.yml and scripts/pictures.mjs bring a locked set of slides into the private store. Nothing uses them yet; no upload code changes.
