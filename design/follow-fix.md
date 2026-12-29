@@ -12,6 +12,7 @@ channel. Viewers get no reason to follow. Instagram gives no follows per reel, s
 2. **Follow line**: in the last ~1.6 s the tag turns into "**Follow** for a one-line fix every day". The voice keeps the send line.
    Both come from `scripts/kit/series.js`, added by `scripts/showreel/seek.mjs` to every preview, draft and render of a config with
    `"series": { "n": 92 }` (trials `"series": {}`). Nothing is hand-placed in the scene. `npm run check` requires it on visible web reels from 24 Dec.
+   From Wed 6 Jan 2027 a main film may use "Follow for small details that make apps feel good." instead, in the film and in the caption (coordinator, 29 Dec 2026). Until Tue 5 Jan the test line stays.
 3. **Caption**: first line stays the hook. The closing lines become
    `Follow for a one-line fix every day.` and `Tomorrow: <tomorrow's web topic in viewer words>` (the day-ahead build knows it; leave the
    Tomorrow line out if tomorrow's reel isn't finished). Keep the yes/no question last. `npm run check` requires "one-line fix" in the caption.

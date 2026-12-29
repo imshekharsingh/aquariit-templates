@@ -38,7 +38,7 @@ CALM: the plan in the config is measured with the real cloud voice (pack 708ae5b
 10. Facts: PASS: Microsoft Windows UX guide (Confirmations); NN/g Confirmation Dialogs
 11. Post data: PASS: captions.json showreel-142-whichcancel, channel web, postOn 2027-01-11 14:00, hidden true until the finish render; series no number
 12. Review file: PASS: this file
-13. After the render: pending: not rendered yet
+13. After the render: PASS: rendered (run 52524475300), 16.5 s, sound gate -14.0 LUFS, true peak -3.0 dBTP; pictures looked at by its builder and the coordinator, nobody has listened to it; promoted to v/showreel-142-whichcancel.mp4 (run 52528940179), cover (run 52529200258)
 14. Cuts: PASS: AUTO FLOW: cuts 0
 15. Dead runs: PASS: AUTO FLOW: dead runs none
 16. Continuity: PASS: the same object from 0 to the end

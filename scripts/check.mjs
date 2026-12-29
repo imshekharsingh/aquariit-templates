@@ -157,7 +157,9 @@ if (caps) {
     if (!j || j.hidden || j.sample || j.channel !== 'web' || !j.postOn || j.postOn < '2026-12-24') continue;
     const [f, c] = cfgs[name] || [];
     if (c && (!c.series || typeof c.series !== 'object')) err(`scripts/explainer/${f}: add "series": { "n": <next Nº> } (trials: "series": {}) — the follow fix, design/follow-fix.md`);
-    if (!/one-line fix|follow for small motions/i.test(j.caption || '')) err(`captions.json ${name}: the caption needs the follow line ("Follow for a one-line fix every day.", or "Follow for small motions that feel good." on a film with three motions), design/follow-fix.md`);
+    // third line: main films posting from Wed 6 Jan 2027, when the follow test is over (coordinator, 29 Dec 2026 18:53 IST)
+    const details = j.postOn >= '2027-01-06' && (j.caption || '').includes('Follow for small details that make apps feel good.');
+    if (!details && !/one-line fix|follow for small motions/i.test(j.caption || '')) err(`captions.json ${name}: the caption needs the follow line ("Follow for a one-line fix every day.", or "Follow for small motions that feel good." on a film with three motions, or "Follow for small details that make apps feel good." from 6 Jan 2027), design/follow-fix.md`);
   }
 }
 
