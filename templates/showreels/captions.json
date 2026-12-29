@@ -8152,7 +8152,7 @@
   "channel": "web",
   "postOn": "2027-01-06",
   "postAt": "14:00",
-  "hidden": true,
+  "hidden": false,
   "caption": "You sort a shop by price, and every item teleports 🔀 Each row jumps to its new place in one frame, so your eye loses the one you were watching.\n\nWrap the sort in a CSS view transition and give each row its own name. The browser snapshots the old list and the new one, and slides every row from its old place to its new place:\n\nli {\n  view-transition-name: match-element;\n}\n\nif (document.startViewTransition) {\n  document.startViewTransition(sortList);\n} else {\n  sortList();\n}\n\nmatch-element gives every row its own name, so you don't write item1, item2, item3. Older browsers simply skip the slide and sort as before.\n\nWorks on tables, leaderboards and to-do lists.\n\nSource: MDN, view-transition-name and Document.startViewTransition().\n\nSend this to whoever built your shop's sort button.\n\nFollow for a one-line fix every day.\nWhich should we fix first: the popup that loses your place, or the Send button you tap twice? 👇",
   "aiLabel": false,
   "about": "A shop list re-sorts and every row jumps to its new place in one frame, so the eye loses the row it was watching. Fix: wrap the sort in document.startViewTransition() and give each row view-transition-name: match-element (MDN). Main web reel for Wed 6 Jan.",
@@ -8187,7 +8187,13 @@
    "source": "plan",
    "wordsPerS": 2.4
   },
-  "askNote": "Same reel with a brighter title, the place on top and no number. Please play it with sound."
+  "askNote": "Same reel with a brighter title, the place on top and no number. Nobody has listened to it yet.",
+  "looked": {
+   "ok": true,
+   "line": "Sort a shop list and every row jumps, so you lose the one you were watching. Two lines make the rows slide instead. Please play it with sound.",
+   "by": "coordinator 29 Dec 16:02 IST (frames)",
+   "at": "2026-12-29T10:32:00Z"
+  }
  },
  "showreel-96-popjump": {
   "channel": "web",
@@ -9744,17 +9750,23 @@
   "cover": {
    "image": "scripts/cover/art/showreel-106-headshake.jpg"
   },
-  "askNote": "Same reel with a brighter title, the place on top and no number. Please play it with sound."
+  "askNote": "Same reel with a brighter title, the place on top and no number. Nobody has listened to it yet.",
+  "looked": {
+   "ok": true,
+   "line": "A café menu's top bar shrinks and grows again and again while you scroll. One line gives the space back and it stays still. Please play it with sound.",
+   "by": "coordinator 29 Dec 16:02 IST (frames)",
+   "at": "2026-12-29T10:32:00Z"
+  }
  },
  "showreel-107-innerradius": {
   "channel": "web",
-  "postOn": "2026-12-31",
+  "postOn": "2027-01-11",
   "postAt": "14:00",
-  "hidden": false,
-  "caption": "Nested rounded corners look a bit off? 🔘 The card and the photo inside it have the same radius, so it should match. It doesn't.\n\nTwo equal curves, one inside the other, have different centres. With a 20 px gap, the corner opens up to 28 px.\n\nTake the gap off the inner radius:\n\n.photo {\n  border-radius: calc(60px - 20px);\n}\n\nOuter radius minus the gap. Both curves now share one centre, so the gap is 20 px all the way round. If the gap is bigger than the outer radius, use 0.\n\nWorks on cards, buttons and photos.\n\nSource: MDN, border-radius and calc().\n\nSend this to whoever draws your cards.\n\nFollow for a one-line fix every day.\nDid you spot the corner before the red showed up? yes or no 👇",
+  "hidden": true,
+  "caption": "Rounded corners on a photo card look a bit off? 🔘 The card and the photo inside it have the same radius, so it should match. It doesn't.\n\nTwo equal curves, one inside the other, have different centres. With a 20 px gap, the corner opens up to 28 px.\n\nTake the gap off the inner radius:\n\n.photo {\n  border-radius: calc(60px - 20px);\n}\n\nOuter radius minus the gap. Both curves now share one centre, so the gap is 20 px all the way round. If the gap is bigger than the outer radius, use 0.\n\nWorks on cards, buttons and photos.\n\nSource: MDN, border-radius and calc().\n\nSend this to whoever draws your cards.\n\nFollow for a one-line fix every day.\nDid you spot the corner before the red showed up? yes or no 👇",
   "aiLabel": false,
-  "about": "A photo inside a card with the same corner radius: the gap is 20 px on the sides and 28 px in the corners, because the two curves have different centres. Fix: inner radius = outer radius minus the gap. Main web reel for Thu 31 Dec.",
-  "concept": "Main web reel Thu 31 Dec, the November look (design/nov-look.md, house web-nov-classic). A photo inside a rounded card; a steel ball rolls round the gap and rattles in the corners, where the gap is 28 px instead of 20; inner radius = outer radius - gap makes the lane even and the ball runs clean.",
+  "about": "A photo inside a card with the same corner radius: the gap is 20 px on the sides and 28 px in the corners, because the two curves have different centres. Fix: inner radius = outer radius minus the gap. Main web reel for Mon 11 Jan.",
+  "concept": "Main web reel Mon 11 Jan, the November look (design/nov-look.md, house web-nov-classic). A photo inside a rounded card; a steel ball rolls round the gap and rattles in the corners, where the gap is 28 px instead of 20; inner radius = outer radius - gap makes the lane even and the ball runs clean.",
   "hashtags": [
    "#css",
    "#uidesign",
@@ -9785,24 +9797,23 @@
   "cover": {
    "image": "scripts/cover/art/showreel-107-innerradius.jpg"
   },
+  "askNote": "Same reel with a brighter title, the place on top and no number. Nobody has listened to it yet.",
   "looked": {
    "ok": true,
-   "line": "The ball rolling through the fat red corners makes the uneven gap obvious, and the 20 and 28 px prove it.",
-   "by": "coordinator 25 Dec 00:02 IST (frames)",
-   "at": "2026-12-24T18:32:00Z"
-  },
-  "askNote": "New reel. Please play it with sound. The studio checked the picture and the cover, but nobody has listened to the sound.",
-  "standsInFor": "showreel-110-menuunder"
+   "line": "The corner of a photo card looks too thick, and a rolling ball shows why. One small sum makes the gap even. Please play it with sound.",
+   "by": "coordinator 29 Dec 16:02 IST (frames)",
+   "at": "2026-12-29T10:32:00Z"
+  }
  },
  "showreel-108-flipback": {
   "channel": "web",
-  "postOn": "2027-01-01",
-  "postAt": "14:00",
-  "hidden": true,
-  "caption": "CSS flip card shows its text backwards? 🔄 The front should be on top, but you get the back, mirrored.\n\nEvery element can be seen from behind, like print on glass. The back is turned away, it comes last in the HTML, so it covers the front and reads in reverse.\n\nHide whichever side faces away:\n\n.front, .back {\n  backface-visibility: hidden;\n}\n\nThe parent still needs transform-style: preserve-3d, or the card is flat and nothing turns.\n\nWorks on flashcards, menus and price cards.\n\nSource: MDN, backface-visibility.\n\nSend this to whoever built your cards.\n\nFollow for a one-line fix every day.\nWhich should we fix first: the Send button you tap twice, or FAQ answers that pile up? 👇",
+  "postOn": "2027-01-05",
+  "postAt": "12:00",
+  "hidden": false,
+  "caption": "Coffee card shows its text backwards? ☕ The front should be on top, but you get the back, mirrored.\n\nEvery element can be seen from behind, like print on glass. The back is turned away, it comes last in the HTML, so it covers the front and reads in reverse.\n\nHide whichever side faces away:\n\n.front, .back {\n  backface-visibility: hidden;\n}\n\nThe parent still needs transform-style: preserve-3d, or the card is flat and nothing turns.\n\nWorks on flashcards, menus and price cards.\n\nSource: MDN, backface-visibility.\n\nThe same goes for every flip card on a website.\n\nSend this to whoever built your cards.\n\nFollow for a one-line fix every day.\nWhich should we fix first: the Send button you tap twice, or FAQ answers that pile up? 👇",
   "aiLabel": false,
-  "about": "A flip card shows its back, mirrored, where the front should be: every element is painted from behind too, and the back comes last. Fix: backface-visibility: hidden on both sides. Main web reel for Fri 1 Jan.",
-  "concept": "Main web reel Fri 1 Jan, the November look (design/nov-look.md, house web-nov-classic). A coffee stamp card in real CSS 3D that shows its back reversed instead of its front; the sides come apart like glass; backface-visibility: hidden makes each side show only when it faces you.",
+  "about": "A flip card shows its back, mirrored, where the front should be: every element is painted from behind too, and the back comes last. Fix: backface-visibility: hidden on both sides. Previous-style web trial for Tue 5 Jan.",
+  "concept": "Web trial Tue 5 Jan, the November look (design/nov-look.md, house web-nov-classic). A coffee stamp card in real CSS 3D that shows its back reversed instead of its front; the sides come apart like glass; backface-visibility: hidden makes each side show only when it faces you.",
   "hashtags": [
    "#css",
    "#cssanimation",
@@ -9833,13 +9844,13 @@
   "cover": {
    "image": "scripts/cover/art/showreel-108-flipback.jpg"
   },
+  "askNote": "New reel. Please play it with sound. The studio checked the picture and the cover, but nobody has listened to the sound.",
   "looked": {
    "ok": true,
-   "line": "The mirrored \"Free cup\" stops you at once, and the see-through card explains why it happens.",
-   "by": "coordinator 25 Dec 00:02 IST (frames)",
-   "at": "2026-12-24T18:32:00Z"
-  },
-  "askNote": "New reel. Please play it with sound. The studio checked the picture and the cover, but nobody has listened to the sound."
+   "line": "The card in the coffee app shows its back in mirror writing. One line hides the side that faces away. Please play it with sound.",
+   "by": "coordinator 29 Dec 15:56 IST (frames)",
+   "at": "2026-12-29T10:26:09Z"
+  }
  },
  "showreel-109-glowbox": {
   "channel": "web",
@@ -9933,17 +9944,18 @@
    "by": "coordinator 28 Dec 18:23 IST (frames)",
    "at": "2026-12-28T12:53:52Z"
   },
-  "askNote": "Meant to replace the rounded corners reel you approved for Thursday. Approve this one and the rounded corners reel stays back by itself; only one goes up. If you don't, the rounded corners reel goes up as planned. Please play it with sound: nobody has listened to it yet."
+  "askNote": "Meant to replace the rounded corners reel you approved for Thursday. Approve this one and the rounded corners reel stays back by itself; only one goes up. If you don't, the rounded corners reel goes up as planned. Please play it with sound: nobody has listened to it yet.",
+  "standsInFor": "showreel-136-nightphone"
  },
  "showreel-111-ringstart": {
   "channel": "web",
-  "postOn": "2027-01-04",
-  "postAt": "14:00",
-  "hidden": true,
-  "caption": "Progress ring filling from the side? ⏲️ You expect it to start at the top, like a clock.\n\nAn SVG circle is drawn from three o'clock, clockwise. So the bar you make with stroke-dasharray starts there too.\n\nTurn the ring a quarter back:\n\n.ring {\n  rotate: -90deg;\n}\n\nNow it starts at twelve. Put it on the ring only, not on the number in the middle, or the number turns as well. On a shape inside the SVG, add transform-box: fill-box and transform-origin: center.\n\nWorks on timers, scores and loaders.\n\nSource: SVG 2 (circle), MDN rotate.\n\nSend this to whoever drew your ring.\n\nFollow for a one-line fix every day.\n\nHave you ever shipped a sideways ring? yes or no 👇",
+  "postOn": "2027-01-07",
+  "postAt": "12:00",
+  "hidden": false,
+  "caption": "Timer ring filling from the side? ⏲️ You expect it to start at the top, like a clock.\n\nAn SVG circle is drawn from three o'clock, clockwise. So the bar you make with stroke-dasharray starts there too.\n\nTurn the ring a quarter back:\n\n.ring {\n  rotate: -90deg;\n}\n\nNow it starts at twelve. Put it on the ring only, not on the number in the middle, or the number turns as well. On a shape inside the SVG, add transform-box: fill-box and transform-origin: center.\n\nWorks on timers, scores and loaders.\n\nSource: SVG 2 (circle), MDN rotate.\n\nSend this to whoever drew your ring.\n\nFollow for a one-line fix every day.\n\nHave you ever shipped a sideways ring? yes or no 👇",
   "aiLabel": false,
-  "about": "A progress ring fills from the side, because an SVG circle is drawn from three o'clock. Fix: rotate: -90deg on the ring. Main web reel for Mon 4 Jan.",
-  "concept": "Main web reel Mon 4 Jan, the November look (design/nov-look.md, house web-nov-classic). A coffee timer ring that starts filling at three o'clock; the missing quarter is marked, the ring turns back by 90 degrees, and it fills from twelve.",
+  "about": "A progress ring fills from the side, because an SVG circle is drawn from three o'clock. Fix: rotate: -90deg on the ring. Previous-style web trial for Thu 7 Jan.",
+  "concept": "Web trial Thu 7 Jan, the November look (design/nov-look.md, house web-nov-classic). A coffee timer ring that starts filling at three o'clock; the missing quarter is marked, the ring turns back by 90 degrees, and it fills from twelve.",
   "hashtags": [
    "#css",
    "#webdev",
@@ -9974,17 +9986,24 @@
   },
   "cover": {
    "image": "scripts/cover/art/showreel-111-ringstart.jpg"
-  }
+  },
+  "looked": {
+   "ok": true,
+   "line": "A round timer starts filling from the side instead of the top. One line turns it, and it works for scores and loaders too. Please play it with sound.",
+   "by": "coordinator 29 Dec 15:45 IST (frames)",
+   "at": "2026-12-29T10:15:00Z"
+  },
+  "askNote": "New reel. Please play it with sound. The studio checked the picture and the cover, but nobody has listened to the sound."
  },
  "showreel-112-photogap": {
   "channel": "web",
-  "postOn": "2027-01-05",
-  "postAt": "14:00",
-  "hidden": true,
+  "postOn": "2027-01-09",
+  "postAt": "12:00",
+  "hidden": false,
   "caption": "Small gap under your image that no margin explains? 🖼️ You set everything to 0 and it's still there.\n\nA photo is inline by default, so the browser stands it on a line of text, like a letter. The line keeps room below for the tails of g and y, even when nobody typed any. At normal text size that's about 4 px.\n\nTake the photo off the line:\n\nimg {\n  display: block;\n}\n\nNo line, no tails, no gap. If the photo has to stay inside a sentence, use vertical-align: bottom instead.\n\nWorks on pictures, videos and icons.\n\nSource: MDN, img and vertical-align.\n\nSend this to whoever built your cards.\n\nFollow for a one-line fix every day.\nWhat should we fix next? Tell us what bugs you on your phone 👇",
   "aiLabel": false,
-  "about": "A thin gap under a photo in a card: an image is inline, so it stands on a text line that keeps room for the tails of letters. Fix: display: block. Main web reel for Tue 5 Jan.",
-  "concept": "Main web reel Tue 5 Jan, the November look (design/nov-look.md, house web-nov-classic). A photo in a card with a striped gap under it; letters join it on the same text line and their tails hang into the gap; display: block takes the photo off the line and the card closes.",
+  "about": "A thin gap under a photo in a card: an image is inline, so it stands on a text line that keeps room for the tails of letters. Fix: display: block. Previous-style web trial for Sat 9 Jan.",
+  "concept": "Web trial Sat 9 Jan, the November look (design/nov-look.md, house web-nov-classic). A photo in a card with a striped gap under it; letters join it on the same text line and their tails hang into the gap; display: block takes the photo off the line and the card closes.",
   "hashtags": [
    "#css",
    "#html",
@@ -10015,13 +10034,13 @@
   "cover": {
    "image": "scripts/cover/art/showreel-112-photogap.jpg"
   },
+  "askNote": "New reel. Please play it with sound. The studio checked the picture and the cover, but nobody has listened to the sound.",
   "looked": {
    "ok": true,
-   "line": "the red strip under the photo shows the gap from the first frame, and standing the photo next to the letters g and y explains it in one picture.",
-   "by": "coordinator 25 Dec 07:22 IST (frames)",
-   "at": "2026-12-25T01:52:00Z"
-  },
-  "askNote": "New reel. Please play it with sound. The studio checked the picture and the cover, but nobody has listened to the sound."
+   "line": "A thin gap sits under every photo, because the browser treats the photo like a letter. One line closes it. Please play it with sound.",
+   "by": "coordinator 29 Dec 15:45 IST (frames)",
+   "at": "2026-12-29T10:15:00Z"
+  }
  },
  "showreel-113-typecut": {
   "channel": "web",
@@ -12021,7 +12040,8 @@
    "line": "The two halves meeting on the ring tell the ending before the words do, and the story reads without sound.",
    "by": "the coordinator, on frames only"
   },
-  "askNote": "Please play this one with sound. All its sounds are real recordings, and the studio could only check them on meters."
+  "askNote": "Please play this one with sound. All its sounds are real recordings, and the studio could only check them on meters.",
+  "standsInFor": "showreel-story-20-k"
  },
  "showreel-story-14-cat": {
   "channel": "story",
@@ -13091,7 +13111,7 @@
    "at": "2026-12-28T13:36:40Z"
   },
   "askNote": "Meant to replace the shaking header reel you approved for Wednesday. Approve this one and the shaking header reel stays back by itself; only one goes up. If you don't, the shaking header reel goes up as planned. Please play it with sound: nobody has listened to it yet.",
-  "standsInFor": "showreel-136-nightphone"
+  "standsInFor": "showreel-138-tvcinema"
  },
  "showreel-127-goodtap": {
   "channel": "web",
@@ -13381,7 +13401,7 @@
   "note": "29 Dec 2026: made by thread 'Run One Last Thing', which sends the video, cover and words. Uploads only on the client's approval in the app. The half pencil keeps this day until this film is approved.",
   "postOn": "2027-01-04",
   "postAt": "13:00",
-  "hidden": true,
+  "hidden": false,
   "aiLabel": false,
   "caption": "My brother only ever types “k.”\nTen minutes of typing, every time. Then: k.\n\nA short animated story about a brother and a sister.\n\nFollow for another small story.\nWho only ever sends you “k”?",
   "concept": "One Last Thing Nº 20: a sister writes her brother big news and gets only a k, after ten minutes of typing. In his notes she finds what he never sent. She keeps his secret, and answers him in his own language.",
@@ -13402,6 +13422,12 @@
   ],
   "cover": {
    "image": "scripts/cover/art/showreel-story-20-k.jpg"
+  },
+  "looked": {
+   "ok": true,
+   "line": "Her brother only ever types k. Then she finds everything he never sent her, and keeps his secret. Please play it with sound.",
+   "by": "coordinator",
+   "at": "2026-12-29T09:47:00Z"
   },
   "askNote": "Please play this one with sound. All its sounds are real recordings, and the studio could only check them on meters."
  },
@@ -14984,10 +15010,10 @@
   "postOn": "2027-01-01",
   "postAt": "14:00",
   "hidden": false,
-  "caption": "Three small motions that make a slider easy to set 🌡️\n\n1. The number rises above your finger, so your finger doesn't hide it\n.value { transition: translate .25s, scale .25s; }\n.slider:active .value { translate: 0 -76px; scale: 3.4; }\n\n2. The knob clicks into whole steps\n<input type=\"range\" min=\"16\" max=\"26\" step=\"1\">\n\n3. Pull past the end: it gives a little, then springs back when you let go\n.knob { transition: translate .4s cubic-bezier(.3, 1.6, .6, 1); }\nThe pull itself needs a few lines of JavaScript: move the knob less and less, the further the finger goes.\n\nKeep the real input under your own design, so the arrow keys still work.\n\nSource: MDN, input type=\"range\".\n\nSend these to whoever built your slider.\n\nFollow for a one-line fix every day.\nWhich slider annoys you most? 👇",
+  "caption": "You want 21°, you get 24°, because your finger was hiding the number 🌡️ Three small motions fix that.\n\n1. The number rises above your finger, so your finger doesn't hide it\n.value { transition: translate .25s, scale .25s; }\n.slider:active .value { translate: 0 -76px; scale: 3.4; }\n\n2. The knob clicks into whole steps\n<input type=\"range\" min=\"16\" max=\"26\" step=\"1\">\n\n3. Pull past the end: it gives a little, then springs back when you let go\n.knob { transition: translate .4s cubic-bezier(.3, 1.6, .6, 1); }\nThe pull itself needs a few lines of JavaScript: move the knob less and less, the further the finger goes.\n\nKeep the real input under your own design, so the arrow keys still work.\n\nSource: MDN, input type=\"range\".\n\nSend these to whoever built your slider.\n\nFollow for a one-line fix every day.\nWhich slider annoys you most? 👇",
   "aiLabel": false,
-  "about": "Three small motions that make a slider easy to set: rise, click, spring back. On a real thermostat. Main web reel for Fri 1 Jan.",
-  "concept": "Main web reel Fri 1 Jan, one real 3D object. A round thermostat on a dark wall: the number rises above the finger, the knob clicks from degree to degree, and at the end of the track it gives a little and springs back; the glass and the wall warm up with it.",
+  "about": "You want 21 degrees and get 24, because your finger hides the number. Three small motions that fix it: rise, click, spring back. On a real thermostat. Main web reel for Fri 1 Jan.",
+  "concept": "Main web reel Fri 1 Jan, one real 3D object. A round thermostat on a dark wall. A finger wants 21 degrees and gets 24, because it covers the number. Then the good one: the number rises above the finger, the knob clicks from degree to degree, and at the end of the track it gives a little and springs back; the glass and the wall warm up with it.",
   "hashtags": [
    "#uidesign",
    "#microinteractions",
@@ -15007,24 +15033,24 @@
   "palette": "black",
   "style": {
    "firstSecondTension": "yes",
-   "hero": "a round thermostat whose number rises above the finger",
+   "hero": "a finger covering the number on a round thermostat",
    "hookType": "question",
-   "lengthS": 21,
+   "lengthS": 26,
    "look": "dark",
    "payoff": "tip",
    "shotChanges": 0,
    "source": "plan",
-   "wordsPerS": 2.6
+   "wordsPerS": 2.4
   },
   "cover": {
    "image": "scripts/cover/art/showreel-133-easyslide.jpg"
   },
-  "askNote": "New for this day: a real thermostat on a dark wall instead of a flat card. For Fri 1 Jan it replaces the popup reel, which steps back once you approve this one. Please play it with sound: nobody has listened to it yet.",
+  "askNote": "New opening: you want 21°, you get 24°, because your finger was hiding the number. It replaces the version you saw here before. Please play it with sound: nobody has listened to it yet.",
   "looked": {
    "ok": true,
-   "line": "Looked at the finished film's opening and one frame per second on 29 Dec, 11:01 AM IST: the slider's three motions are easy to see, the dark wall and warm glass hold to the end, no visible faults. Sound not heard.",
-   "by": "coordinator 29 Dec 11:01 IST (frames)",
-   "at": "2026-12-29T05:35:18Z"
+   "line": "You want 21 degrees and get 24, because your finger hides the number. Three small motions fix it. Please play it with sound. Looked at 29 Dec, 3:02 PM IST.",
+   "by": "coordinator 29 Dec 15:02 IST (frames)",
+   "at": "2026-12-29T09:55:00Z"
   }
  },
  "showreel-toggle-37-sketch-lamp": {
@@ -15173,12 +15199,12 @@
  },
  "showreel-138-tvcinema": {
   "channel": "web",
-  "postOn": "2027-01-03",
+  "postOn": "2026-12-30",
   "postAt": "14:00",
-  "hidden": true,
+  "hidden": false,
   "caption": "Why do TV menus feel switched off? 🎬\n\nSame TV, same films. How an app moves matters more than how it looks.\n\nHave a row of pictures in your app? Films, shoes, albums? Paste this into the AI tool you use, and change what's in [brackets]:\n\nMy app is [a film app]. It has a row of pictures: [films].\nMake picking one feel like the cinema:\n1. The picture I pick steps forward: 1.5 times bigger, with a soft shadow.\n2. The other pictures go dark, down to 30%, and the page around them goes dark too.\n3. The picked picture then fills the background, and its colours glow softly over the whole page, behind everything.\nEvery change takes about half a second, with no jump when I move fast.\nIt works with arrow keys, mouse and touch, and stays calm for people who turned motion off.\nChange nothing else. If you can't see my app, make one small page I can try.\n\nPrefer to write it yourself?\n.card:focus { scale: 1.5; }\n.row:focus-within .card:not(:focus) { opacity: .3; }\n.glow { filter: blur(60px); }\n(.glow is a copy of the picked picture, behind the page)\n\nFollow for small motions that feel good.\nHow long does it take you to pick a film? 👇",
   "aiLabel": false,
-  "about": "Three small moves that make a TV menu feel like the cinema: step forward, go dark, fill the room with colour. Main web reel for Sun 3 Jan.",
+  "about": "Three small moves that make a TV menu feel like the cinema: step forward, go dark, fill the room with colour. Main web reel for Wed 30 Dec.",
   "concept": "Main web reel, one real room. A TV menu seen from the sofa, half lifeless and half alive: the picked film steps forward, the others and the whole room go dark, then the film's colours fill the room.",
   "hashtags": [
    "#uidesign",
@@ -15211,7 +15237,13 @@
   "cover": {
    "image": "scripts/cover/art/showreel-138-tvcinema.jpg"
   },
-  "askNote": "The TV menu film. Please play it with sound: nobody has listened to it yet."
+  "askNote": "The TV menu film you said \"Good\" to, now finished at full quality. Please play it with sound: nobody has listened to it yet.",
+  "looked": {
+   "ok": true,
+   "line": "Why do TV menus feel switched off? Three small moves turn the same menu into a cinema. The room going dark and then filling with colour is the best moment we've made for web. Please play it with sound. Looked at 29 Dec, 3:02 PM IST.",
+   "by": "coordinator 29 Dec 15:02 IST (frames)",
+   "at": "2026-12-29T09:55:00Z"
+  }
  },
  "showreel-137-goodpause": {
   "channel": "web",
@@ -15257,13 +15289,13 @@
  },
  "showreel-136-nightphone": {
   "channel": "web",
-  "postOn": "2026-12-30",
+  "postOn": "2026-12-31",
   "postAt": "14:00",
   "hidden": false,
   "caption": "Booking a cabin in bed, dark mode on, and four boxes still glare at you? 🌙\n\nThe app painted its own page dark. But the date, the list, the tick box and the scroll bar are drawn by your browser, and nobody told it to go dark.\n\nIf you built it, one line fixes all four:\n\n:root {\n  color-scheme: dark;\n}\n\nPage has a light and a dark version? Use color-scheme: light dark, and it follows the visitor's setting. Anything you gave your own colours stays as you made it.\n\nWorks in every major browser.\n\nSource: MDN, color-scheme.\n\nSend this to whoever built the app that glares at you.\n\nFollow for a one-line fix every day.\nWhat bugs you on your phone at night? 👇",
   "aiLabel": false,
-  "about": "Dark mode is on, but four boxes stay bright: the browser draws the date, the list, the tick box and the note, and nobody told it the page is dark; color-scheme: dark. Main web reel for Wed 30 Dec, a real phone in bed.",
-  "concept": "Main web reel Wed 30 Dec with one real 3D object (scripts/blender/nightphone.py): a phone on a bed in a dark room. A finger switches dark mode on: the page goes dark, but four boxes stay bright and light up the folds of the duvet; with color-scheme: dark they go dark one by one, and so does the room.",
+  "about": "Dark mode is on, but four boxes stay bright: the browser draws the date, the list, the tick box and the note, and nobody told it the page is dark; color-scheme: dark. Main web reel for Thu 31 Dec, a real phone in bed.",
+  "concept": "Main web reel Thu 31 Dec with one real 3D object (scripts/blender/nightphone.py): a phone on a bed in a dark room. A finger switches dark mode on: the page goes dark, but four boxes stay bright and light up the folds of the duvet; with color-scheme: dark they go dark one by one, and so does the room.",
   "hashtags": [
    "#css",
    "#darkmode",
@@ -15295,12 +15327,12 @@
   "cover": {
    "image": "scripts/cover/art/showreel-136-nightphone.jpg"
   },
-  "askNote": "New version of Wednesday's dark mode reel: a real phone in bed at night. You see dark mode go on, and four boxes still shine at you. Approve this one and the flat one you approved stays back. If you don't, the flat one goes up as planned. Please play it with sound: nobody has listened to it yet.",
+  "askNote": "New version of the dark mode reel, now for Thursday: a real phone in bed at night. You see dark mode go on, and four boxes still shine at you. Approve this one and the menu under the card reel stays back. If you don't, that one goes up as planned. Please play it with sound: nobody has listened to it yet.",
   "looked": {
    "ok": true,
-   "line": "Looked at one frame per second on 29 Dec, 12:18 PM IST: the place and the glare are clear at once, words readable, no visible faults. Sound not heard.",
-   "by": "coordinator 29 Dec 12:18 IST (frames)",
-   "at": "2026-12-29T06:48:00Z"
+   "line": "Late at night in bed, dark mode goes on, but four boxes still shine. One line fixes all of them. Please play it with sound. Looked at 29 Dec, 3:04 PM IST.",
+   "by": "coordinator 29 Dec 15:04 IST (frames)",
+   "at": "2026-12-29T09:34:00Z"
   }
  },
  "showreel-aquarii-1-busiest-day": {
@@ -16092,6 +16124,190 @@
    "at": "2026-12-29T08:51:52Z"
   },
   "askNote": "Play it with sound; the studio can only measure sound, not hear it.",
+  "hidden": false
+ },
+ "showreel-tech-tired-eyes": {
+  "channel": "tech",
+  "engine": "blender",
+  "title": "Tired eyes after a day on the laptop?",
+  "note": "29 Dec 2026, thread 'Run Tech': made in Blender. Uploads only on the client's approval in the app.",
+  "postOn": "2027-01-12",
+  "postAt": "14:00",
+  "hidden": true,
+  "status": "finishing",
+  "aiLabel": false,
+  "caption": "Do blue light glasses work for tired eyes? They may not help. 👓\n\nA Cochrane review looked at 17 trials. Over a short time, blue light glasses may make no difference to tired eyes compared with plain lenses. The trials were small, so nobody can be sure yet.\n\nWhat eye doctors suggest instead:\n1. Every 20 minutes, look at something about 20 feet (6 m) away, for 20 seconds.\n2. Blink on purpose. We blink less when we stare at a screen, and eyes dry out.\n3. Sit about an arm's length from the screen, and look slightly down at it.\n\nGood to know:\nAlready own a pair? Wear them if you like them. Check what you own before you buy new.\nEyes still sore, red or blurry after a few days? See an eye doctor.\n\nThe eyes in the video are models.\n\nNot sponsored. Sources: Cochrane review 2023 and the American Academy of Ophthalmology.\n\nFollow to get more out of the gadgets you already own.\nLook up for 20 seconds now. What is the furthest thing you can see? 👇",
+  "about": "Why blue light glasses may not help tired eyes, and the free 20-20-20 habit eye doctors suggest.",
+  "keywords": [
+   "do blue light glasses work",
+   "tired eyes from screen",
+   "eye strain from laptop",
+   "20 20 20 rule",
+   "blue light glasses worth it",
+   "dry eyes from computer"
+  ],
+  "hashtags": [
+   "#bluelightglasses",
+   "#eyestrain",
+   "#202020rule",
+   "#laptoptips",
+   "#techtips"
+  ],
+  "sources": [
+   {
+    "title": "Cochrane review 2023: Blue-light filtering spectacle lenses",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37593770/"
+   },
+   {
+    "title": "aao.org: Are Blue Light-Blocking Glasses Worth It?",
+    "url": "https://www.aao.org/eye-health/tips-prevention/are-computer-glasses-worth-it"
+   }
+  ],
+  "cover": {
+   "image": "scripts/cover/art/showreel-tech-tired-eyes.jpg"
+  },
+  "style": {
+   "hookType": "question",
+   "look": "dark",
+   "hero": "two tired eyes behind a laptop",
+   "payoff": "check"
+  },
+  "format": "quickmyth",
+  "device": "laptop",
+  "askNote": "Please play it with the sound on. The studio could only measure the sound, not hear it."
+ },
+ "showreel-aquarii-9-slow": {
+  "channel": "aquarii",
+  "title": "Why is this page so slow?",
+  "postOn": "2027-01-07",
+  "postAt": "13:00",
+  "aiLabel": false,
+  "igAiLabel": true,
+  "caption": "Why is this page so slow?\n\nIt may not be your internet. Often, it's the photos. They are the heaviest part of a typical home page on a phone: about 900 of 2,560 kilobytes in 2025, says the Web Almanac. And many are far bigger than a phone screen can show.\n\nThe fix: send phones a smaller copy, and send the rest only when people scroll to it.\n\nWe think a fast website matters more than a pretty one. Is yours slow? Message us your link and we'll tell you what to fix first.\n\nFollow for what goes on behind the websites and apps you use, in plain words.",
+  "about": "Somebody waits in front of a phone that is still loading. A pen drawing shows the huge photos queuing behind it, one shrinking to fit, and the page opening.",
+  "concept": "Aquarii Technologies: somebody waits in front of a phone that is still loading. A pen drawing shows the huge photos queuing behind it, one shrinking to fit, and the page opening.",
+  "hashtags": [
+   "#websitespeed",
+   "#webperformance",
+   "#slowwebsite",
+   "#smallbusiness",
+   "#webdesign"
+  ],
+  "keywords": [
+   "why is this page so slow",
+   "slow website",
+   "website loading slow on phone",
+   "large images website",
+   "website speed",
+   "web performance"
+  ],
+  "sources": [
+   {
+    "title": "Checked source",
+    "url": "https://almanac.httparchive.org/en/2025/page-weight"
+   },
+   {
+    "title": "Checked source",
+    "url": "https://web.dev/serve-responsive-images/"
+   }
+  ],
+  "style": {
+   "lengthS": 18.8,
+   "hero": "Somebody waits in front of a phone that is still loading",
+   "look": "pen drawing on cream paper, navy ink, orange for orders and problems, light blue for other visitors"
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-aquarii-9-slow.jpg"
+  },
+  "looked": {
+   "ok": true,
+   "line": "It may not be your internet. Often it's photos far bigger than your screen can show, and a smaller copy opens sooner. Looked at 29 Dec, 2:48 PM IST.",
+   "by": "the coordinator, 29 Dec (picture, not sound)",
+   "at": "2026-12-29T09:18:20Z"
+  },
+  "askNote": "Play it with sound; the studio can only measure sound, not hear it.",
+  "hidden": false
+ },
+ "showreel-aquarii-10-jump": {
+  "channel": "aquarii",
+  "title": "Ever tapped the wrong button?",
+  "postOn": "2027-01-09",
+  "postAt": "13:00",
+  "aiLabel": false,
+  "igAiLabel": true,
+  "caption": "You go to tap Cancel. The page jumps, and you hit Buy.\n\nWhy? Something arrived late, often a photo or an advert, and the page had kept no place for it. So everything below had to move.\n\nThe fix is simple for whoever builds the page: say how big the photo or advert will be, and keep that place free. When it turns up, nothing moves.\n\nDoes your website jump around? Message us your link and we'll tell you what to fix first.\n\nFollow for what goes on behind the websites and apps you use, in plain words.",
+  "about": "A finger goes for Cancel, a late advert pushes the page down, and it lands on Buy. A pen drawing shows people in a row being shoved along, and then one place kept free so nobody has to move and the tap lands on Cancel.",
+  "concept": "Aquarii Technologies: a finger goes for Cancel, a late advert pushes the page down, and it lands on Buy. A pen drawing shows people in a row being shoved along, and then one place kept free so nobody has to move and the tap lands on Cancel.",
+  "hashtags": [
+   "#websitetips",
+   "#webperformance",
+   "#whywebsitesjump",
+   "#webdesign",
+   "#smallbusiness"
+  ],
+  "keywords": [
+   "why do pages jump",
+   "page moves when i tap",
+   "website jumps while loading",
+   "tapped wrong button",
+   "layout shift",
+   "website speed"
+  ],
+  "sources": [
+   {
+    "title": "Checked source",
+    "url": "https://web.dev/articles/optimize-cls"
+   }
+  ],
+  "style": {
+   "lengthS": 19.7,
+   "hero": "A finger goes for Cancel, a late advert pushes the page down, and it lands on Buy",
+   "look": "pen drawing on cream paper, navy ink, orange for orders and problems, light blue for other visitors"
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-aquarii-10-jump.jpg"
+  },
+  "looked": {
+   "ok": true,
+   "line": "An advert loads late, the page jumps, and your tap on Cancel lands on Buy. Keeping its place free fixes it. Please play it with sound. Looked at 29 Dec, 3:02 PM IST.",
+   "by": "the coordinator, 29 Dec (picture, not sound)",
+   "at": "2026-12-29T09:32:00Z"
+  },
+  "askNote": "Play it with sound; the studio can only measure sound, not hear it.",
+  "hidden": false
+ },
+ "showreel-aquarii-post-7-four-habits": {
+  "channel": "aquarii",
+  "title": "4 habits thieves don't like",
+  "postOn": "2027-01-12",
+  "postAt": "13:00",
+  "pictures": 6,
+  "aiLabel": true,
+  "caption": "4 habits thieves don't like. Do one today.\n\n1. Read the address letter by letter before you type. A padlock isn't proof: scam websites have one too.\n2. Give each account its own password. An app called a password manager remembers them for you.\n3. Allow only what the app needs. A map app needs your location to guide you. A torch doesn't.\n4. Turn on automatic updates. Many updates close a gap somebody found, and once the news is out, thieves know where to look.\n\nWhich one are you missing?\n\nHave a website? It needs good habits too. Message us your link and we'll tell you what to fix first.\n\nFollow for what goes on behind the websites and apps you use, in plain words.",
+  "concept": "Aquarii Technologies: Six drawn pictures: four small habits that keep a phone safe from thieves, and one line for website owners.",
+  "about": "Six drawn pictures: four small habits that keep a phone safe from thieves, and one line for website owners.",
+  "hashtags": [
+   "#onlinesafety",
+   "#phonetips",
+   "#passwordmanager",
+   "#cybersecurity",
+   "#websitesecurity"
+  ],
+  "keywords": [
+   "online safety tips",
+   "phone security",
+   "password manager",
+   "app permissions",
+   "automatic updates",
+   "scam website"
+  ],
+  "sources": [],
+  "looked": {
+   "ok": true,
+   "line": "Four small habits for your phone, each on one picture, worth saving.",
+   "by": "the coordinator, 29 Dec 15:30 IST",
+   "at": "2026-12-29T10:00:00Z"
+  },
   "hidden": false
  }
 }

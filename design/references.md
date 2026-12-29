@@ -192,6 +192,31 @@ Ref 75 (28 Dec 2026, owner upload 15:13 IST, note "This is the kind of result I 
 - RS-75-4 proposed, not chosen: a new web reel "Why does your animation feel stiff?" (one dot moves at one flat speed, then starts slow, goes fast, lands soft), only if 127-goodtap (Tue 5 Jan) does well, since it is the same kind of topic. Fix not written or tested; springs (24 Oct) and 40-expensive (18 Nov) are close, so show one movement and no button
 - Not taken: the line "Don't look at the dot", sparks and rings round everything, floating glass shapes, blurred words, a wide picture (about a quarter of the phone screen)
 
+Ref 76 (29 Dec 2026, owner upload 11:02 IST: look at how it gets people to interact, at the visuals, and at the caption and comments at its end). Twelve inbox button motions shown one after another; caption: comment a word and get the files by message; 24 s recording. 1,344 likes, 678 comments, 888 sends, 2,953 saves, ten days old (views unknown). LOOKED at stills, the caption and the 19 readable comments:
+- RS-76-1 the lesson: the comments are a trade, not a conversation. All 19 readable commenters wrote only the word. People write when they get something they want at once
+- RS-76-2 what we take, web only: one word under a film with three things worth copying, and the page with the motions running and the complete code by private message. The owner approves each film's message (src/gifts.js, design/comment-gifts.json). Worked = 10 or more people write the word within 72 hours
+- RS-76-3 the offer stays in the caption, not in the film. No caption offers it before a real test with an account that has no link to us
+- Not taken: twelve variants in one film, a condition such as following first; comments gained this way say nothing about whether the film itself got better
+
+Ref 77 (29 Dec 2026, owner upload 13:25 IST, any channel). One small black button opens into a ring of eight parts, each touch changes the number in the middle, then all of it folds back into the button; 8 s, 713 likes, 1,589 saves, 257 sends (views and age unknown). LOOKED at 1 frame a second, 8 full-size stills, strips at 4 frames a second:
+- RS-77-1 the lesson: a small closed thing opens within half a second, every touch is answered in ONE fixed place (the middle), and it folds back into exactly the first picture, so it loops without a seam
+- RS-77-2 proposed, not chosen: re.toggle, Sun 10 Jan, a round object in a real material, three touches about 2.5 s apart, each changing the middle and the light of the scene, about 12 s
+- Not taken: the dial itself, tiny and sideways words, the rainbow glow, the drawn hand, the song, its pace
+
+Ref 78 (29 Dec 2026, owner upload 15:44 IST, any channel; note, dictated, read as: use it for better visualisation of data). uxmurad: four leave days in a white bar are dragged beside two days off, yellow fills the gained days, the 4 rolls to 10; about 7.8 s, loops, 264 likes, 636 saves, 117 sends (views and age unknown). LOOKED at 1 frame a second, 4 full-size stills, strips at 8 and moments at 15 frames a second:
+- RS-78-1 the lesson: one thing is moved, the gain fills in with ONE colour that means only the gain, one large number rolls at the same moment, then about a second of rest; back to the first picture
+- RS-78-2 proposed, not chosen: web, after 137 and after 138 has been read: drag bedtime earlier, the gained sleep fills in, 5 rolls to 7.5 hours
+- Not taken: the calendar, the leave-days idea, the orange glow, tiny grey words, the paper pieces, the still first half second
+Ref 79 (29 Dec 2026, owner upload 15:52 IST; note: results this clean, and for re.toggle one design whose colour grading changes for a few seconds). fahimfaysal09: a pale board of twelve small working dials turns dark from its middle in about 0.25 s, rests 3.5 s, turns light again; about 12 s, 257 likes, 583 saves, 95 sends (views and age unknown). LOOKED at 1 frame a second, 8 full-size stills, strips at 8 frames a second:
+- RS-79-1 the lesson: only the colour changes, nothing moves place, one accent stays the same in every version; the change starts from one point and is followed by seconds of rest
+- RS-79-2 proposed: re.toggle's sundial (Sun 10 Jan): still camera, four clear colour worlds, each spreading from the pressed button in about 1 s, then 2 s or more of rest; colour alone isn't proven, so a press causes it
+- Not taken: the dials, tiny labels, the empty first page, the quarter-second change
+Ref 80 (29 Dec 2026, owner upload 15:55 IST, any channel, no note). metic.studio_official: "Apple's corners aren't round": one square, its corner marked in red, becomes the smoother one in the same place and red turns to blue; old and new together, then the one line of code; 26 s, 5,726 likes, 7,069 saves, 1,971 sends (views and age unknown). LOOKED at 1 frame a second, 6 full-size stills, strips at 4 and moments at 10 frames a second:
+- RS-80-1 the lesson: mark the fault on the object itself, change it in place, then show old and new TOGETHER under the same light
+- RS-80-2 proposed, not chosen: web 134 (glass ticket, Mon 4 Jan): end on light and dark glass together, the same balloon behind both, instead of the two contrast figures
+- Shared by 77-80: one thing changes while the rest stays put; the colour has a meaning (not 77); then seconds of rest; all four saved more than liked
+- Not taken: the glass look, rainbow edges, the corner topic (a still difference that needs explaining), maker's words, tiny labels
+
 ## R-ref 6 Dec 2026 · ids 31, 32, 34-38 (owner uploads 5-6 Dec; asks refs run 47633251742, 8-frame sheets only, not lab-measured; report design/archive/refs-report-2026-12-06b.md)
 Fit by theme (client rule 6 Dec, we pick the channel): web 31, 34, 36, 37, 38; tech 32; Turns Out 35 (web second). Pattern refs for the 7 Dec reels: web 37 (one component through its states, one headline a beat, dark), tech 32 (chapter rail with a sliding pill, look-alike cards edge to edge at 0 s, compare table that loops back), Turns Out 35 (one beam under the object that tips per beat with a mono readout; on Turns Out the red pencil line is the beam). Refs 34, 36, 38 carry "AI content" or AI-profile labels: motion ideas only. Ref 34 (client): toggle animations as transition elements, a later kit test. Not lab-measured yet: run refs-study on 32, 35, 37 when a number is needed.
 

@@ -8,8 +8,12 @@ Format (at most 6 lines):
 
 
 
+## 29 Dec 2026 ~16:10 IST · claude/project-thread-t25gnq · Notes of references 76 to 80
+- design/references.md only: what we take from the five clips the client sent on 29 Dec. No film, calendar or app change.
 ## 29 Dec 2026 ~15:20 IST · claude/project-thread-hz8qq0 · New cover for 133-easyslide
 - Cover art matches the new opening ("You want 21°. You get 24°."). The finished films of 133 and 138 passed the coordinator's look at 15:02 IST and are stored; captions, look lines and days come with "Run web (ongoing)" in one release.
+## 29 Dec 2026 ~15:20 IST · claude/project-thread-bauu45 · One Last Thing "k." is in the app for approval
+- The full film is stored and passed; planned Mon 4 Jan 1 PM. The half pencil stands in until "k." is approved; then the pencil needs a later day.
 
 ## 29 Dec 2026 ~13:50 IST · claude/project-thread-hz8qq0 · 138-tvcinema, the one big web film, goes to its final render
 - New film: a living room split into a lifeless and a living TV menu; the room goes dark, then the film's colours fill it. Hidden until the finished film is stored and passed. No fixed day: the first web day after approval ("Run web" moves that day's film).
@@ -18,6 +22,10 @@ Format (at most 6 lines):
 
 ## 29 Dec 2026 ~13:30 IST · claude/project-thread-hz8qq0 · 133 keeps the follow line of the running test
 - Film and caption say "Follow for a one-line fix every day." again, because the follow test runs until Tue 5 Jan (coordinator). The queue renders it from about 14:30 with this line; captions.json changes when the new film is stored.
+## 29 Dec 2026 ~15:30 IST · claude/tech-toothbrush · new Tech film: tired eyes (Tue 12 Jan)
+- showreel-tech-tired-eyes, scene scripts/blender/ey.py, words and mix in voiced/ (ey.json, mix_ey.py; no new recordings). In the render queue, hidden until it is stored and checked.
+- Health topic: worded "may not help", with the Cochrane review and the American Academy of Ophthalmology named in the post. Nobody has heard the sound.
+
 ## 29 Dec 2026 ~14:45 IST · claude/tech-toothbrush · new Tech film: two watches (Mon 11 Jan)
 - showreel-tech-two-watches, scene scripts/blender/hr.py, words and mix in voiced/ (hr.json, mix_hr.py; recordings 273401 and 154795 are CC0). In the render queue, hidden until it is stored and checked.
 - Rough draft passed by the coordinator; its four changes are in (a wooden hand from the first picture, "wrong by 3% / 6%", the arm runs at 6%, the strap picture waits for its words). Nobody has heard the sound.
@@ -89,6 +97,11 @@ Format (at most 6 lines):
 - 133-easyslide (Nº 90) is stored and shown for the client's approval; 124-popvanish steps back once it is approved (standsInFor).
 - New, hidden, in the render queue: 138-tvcinema (Wed 6 Jan, Nº 95) and 137-goodpause (Fri 8 Jan, Nº 97). Both end by going back to their first picture, so they loop. Each code sample ran in Chromium.
 - 132-mapglide stays out until the client answers about the calm check.
+## 29 Dec 2026 ~11:45 IST · claude/project-thread-iesdyf · a page people can ask for in a comment, switched off
+- From the client's reference 76: when a viewer comments one word under a listed web reel, the app sends one private message with a link to a public page with the motions running and the complete code. Client yes 29 Dec 11:12 IST, with an approval guard: he approves each film's exact message in the app, and one switch stops all. Nothing sends yet: ready is false in design/comment-gifts.json until the privacy page is live and a test from an account with no link to us has passed.
+- Safety look 29 Dec: sends only when Instagram says who wrote the comment; rows go after 28 days from the daily timer; the check refuses ready: true without the privacy text.
+- New: /tips/slider/ and /tips/menu/ (scripts/build-tip-pages.mjs; the page runs the very file it shows), src/gifts.js, scripts/gifts-send.mjs on the hourly number read, scripts/qa/gifts-test.mjs. /tips/<word>/ is public like /tips/.
+
 ## 29 Dec 2026 ~11:00 IST · claude/project-thread-hubgp9 · all twelve web objects dark
 - objectset.py and OBJECTS.md: the other nine objects are relit in the same dark look as glass, popcorn and meter. They serve the coming topics; no remakes of single-fix films (coordinator, 29 Dec).
 - 134-glasssheet and 135-popcornpick are rendered, stored and shown in the app for the client's approval (Mon 4 and Wed 6 Jan). 126 and 119 stand in until each is approved. Nobody has heard the sound.
@@ -6011,3 +6024,12 @@ showreel-c3-why-escalator-brushes (Blender finish run 51511564870, 26.0 s, 38,63
 - 29 Dec 14:26 IST (app thread): Aquarii Technologies film 8 (showreel-aquarii-8-allow), 2027-01-05 13:00, for approval.
 - 29 Dec 2026 ~15:00 IST (web build thread): showreel-136-badgespill rendered, stored and shown in the app for approval, web trial Fri 1 Jan 12:00.
 - 29 Dec 14:55 IST (web): 136-nightphone (Wed 30 Dec, 14:00) goes into the app for approval, 125 stands in for it; 106-headshake moves to Sat 9 Jan and 97-listsort to Wed 6 Jan, both hidden and rendering again with a bright title and no number; Lab row web-headshake removed.
+- 29 Dec 15:30 IST (web): 138-tvcinema (TV menus) for approval on Wed 30 Dec, 125 stands in; 136-nightphone moves to Thu 31 Dec, 110 stands in; 107-innerradius moves to Mon 11 Jan, hidden, renders again; 133 (Fri 1 Jan) with its new opening for approval.
+- 29 Dec 15:09 IST (app thread): Aquarii Technologies film 9 (showreel-aquarii-9-slow), 2027-01-07 13:00, for approval.
+- 29 Dec 15:09 IST (app thread): Aquarii Technologies film 10 (showreel-aquarii-10-jump), 2027-01-09 13:00, for approval.
+- 29 Dec (app thread): a sixth Aquarii picture post for approval, Tue 12 Jan 1 PM (showreel-aquarii-post-7-four-habits).
+- 29 Dec (messages thread, client 29 Dec 10:21 AM IST): the hourly number read also looks for new Instagram messages on Aquarii Technologies (8:30 AM to 10:30 PM IST; nothing on the app's timer, no message text read). The privacy page says so and must go live with it.
+- 29 Dec (access thread): pages that list the approvals no longer ask the store about reels posted more than 2 days ago (settledOf in src/worker.js); GET /api/auto keeps only the reels it shows. Store questions per page on the test data: 106 -> 52 and 116 -> 62, and they no longer grow with every posted reel. Test: scripts/qa/settled-test.mjs.
+- 29 Dec ~15:20 IST (web trial thread): 108-flipback (Tue 5 Jan), 111-ringstart (Thu 7 Jan) and 112-photogap (Sat 9 Jan), finished former main reels, become previous-style trials at 12:00: no series number, openings now say "your coffee card" and "your timer", new covers. New films are stored and passed by the coordinator in frames; shown for his approval.
+- 29 Dec 16:05 IST (web): 97-listsort (Wed 6 Jan) shown for approval with its new film; 106 (9 Jan) and 107 (11 Jan) stored with look lines, hidden until Mon 4 Jan (coordinator).
+- 29 Dec 2026 ~10:55 AM IST (thread "Let other people run the app", client 29 Dec): guests in the app, built and switched off (PEOPLE "off" in wrangler.jsonc): src/people.js, /people/ for the owner, /team/ for guests, one gate line in src/worker.js. reviewApi, upload-core.js and uploads.js untouched. With the switch off, about 6,000 requests (every address, method and sign-in) gave the same answers as main. Needs the client's yes to turn on: design/people.md.
