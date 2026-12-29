@@ -8,6 +8,9 @@ Format (at most 6 lines):
 
 
 
+## 29 Dec 2026 ~15:20 IST · claude/project-thread-hz8qq0 · New cover for 133-easyslide
+- Cover art matches the new opening ("You want 21°. You get 24°."). The finished films of 133 and 138 passed the coordinator's look at 15:02 IST and are stored; captions, look lines and days come with "Run web (ongoing)" in one release.
+
 ## 29 Dec 2026 ~13:50 IST · claude/project-thread-hz8qq0 · 138-tvcinema, the one big web film, goes to its final render
 - New film: a living room split into a lifeless and a living TV menu; the room goes dark, then the film's colours fill it. Hidden until the finished film is stored and passed. No fixed day: the first web day after approval ("Run web" moves that day's film).
 - Calm check exception for this film only: coordinator's decision, client answered "Good" when asked about its pace. Its badge names the place, no number.
