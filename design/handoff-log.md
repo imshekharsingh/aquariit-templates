@@ -6037,3 +6037,4 @@ showreel-c3-why-escalator-brushes (Blender finish run 51511564870, 26.0 s, 38,63
 - 29 Dec 2026 ~10:55 AM IST (thread "Let other people run the app", client 29 Dec): guests in the app, built and switched off (PEOPLE "off" in wrangler.jsonc): src/people.js, /people/ for the owner, /team/ for guests, one gate line in src/worker.js. reviewApi, upload-core.js and uploads.js untouched. With the switch off, about 6,000 requests (every address, method and sign-in) gave the same answers as main. Needs the client's yes to turn on: design/people.md.
 - 29 Dec 15:30 IST (app thread): Aquarii Technologies film 11 (showreel-aquarii-11-robot), 2027-01-11 13:00, for approval.
 - 29 Dec 15:30 IST (app thread): Aquarii Technologies film 12 (showreel-aquarii-12-later), 2027-01-13 13:00, for approval.
+- 29 Dec (app thread): day names keep their capital inside a sentence on the approve page ("it goes up Mon 4 Jan").
