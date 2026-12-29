@@ -1,0 +1,63 @@
+{
+ "slides": [
+  {
+   "scene": "fake",
+   "head": [
+    "Are your visitors",
+    "{o:even real?}"
+   ],
+   "foot": [
+    "Many of them are not people."
+   ],
+   "size": 90
+  },
+  {
+   "scene": "hundred",
+   "head": [
+    "40% of web traffic",
+    "is {o:bad bots}"
+   ],
+   "foot": [
+    "Measured in 2025.","Source in the caption."
+   ],
+   "size": 84
+  },
+  {
+   "scene": "fakeline",
+   "head": [
+    "They fill the line and",
+    "{o:buy nothing}"
+   ],
+   "foot": [
+    "They also try stolen passwords",
+    "and copy your prices."
+   ],
+   "size": 80
+  },
+  {
+   "scene": "gate",
+   "head": [
+    "Check visitors",
+    "{b:at the gate}"
+   ],
+   "foot": [
+    "People walk in, most fakes don't.",
+    "{o:Basic checks are often free.}"
+   ],
+   "size": 84
+  },
+  {
+   "scene": "endfake",
+   "head": [
+    "Odd visits lately?",
+    "{b:Send us your website.}"
+   ],
+   "foot": [
+    "We'll tell you what",
+    "to fix first."
+   ],
+   "size": 84,
+   "logo": true
+  }
+ ]
+}

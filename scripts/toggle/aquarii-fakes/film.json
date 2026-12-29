@@ -1,0 +1,91 @@
+{
+ "lines": [
+  {
+   "scene": "fake",
+   "cap": [
+    [
+     "Look at your visitors."
+    ],
+    [
+     "Many of them",
+     "{o:aren't people.}"
+    ]
+   ],
+   "say": "Look at your visitors. Many of them aren't people."
+  },
+  {
+   "scene": "hundred",
+   "cap": [
+    [
+     "In one big study,"
+    ],
+    [
+     "{o:forty percent}",
+     "of web traffic"
+    ],
+    [
+     "was {o:bad bots.}"
+    ]
+   ],
+   "say": "In one big study, forty percent of web traffic was bad bots."
+  },
+  {
+   "scene": "fakeline",
+   "cap": [
+    [
+     "They fill your checkout,"
+    ],
+    [
+     "{o:buy nothing,}"
+    ],
+    [
+     "and try",
+     "{o:stolen passwords.}"
+    ]
+   ],
+   "say": "They fill your checkout, buy nothing, and try stolen passwords.",
+   "cuts": [
+    {
+     "scene": "pwd",
+     "word": "and"
+    }
+   ]
+  },
+  {
+   "scene": "gate",
+   "cap": [
+    [
+     "So check visitors",
+     "{b:at the gate.}"
+    ],
+    [
+     "People walk in."
+    ],
+    [
+     "Most fakes don't."
+    ],
+    [
+     "The basic check",
+     "is {o:often free.}"
+    ]
+   ],
+   "say": "So check visitors at the gate. People walk in. Most fakes don't. The basic check is often free."
+  },
+  {
+   "scene": "endfake",
+   "cap": [
+    [
+     "Seen odd visits lately?"
+    ],
+    [
+     "{b:Send us your website,}"
+    ],
+    [
+     "and we'll tell you",
+     "what to {b:fix first.}"
+    ]
+   ],
+   "say": "Seen odd visits lately? Send us your website, and we'll tell you what to fix first."
+  }
+ ]
+}

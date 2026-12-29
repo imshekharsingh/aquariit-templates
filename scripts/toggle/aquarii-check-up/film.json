@@ -1,0 +1,84 @@
+{
+ "lines": [
+  {
+   "scene": "check",
+   "cap": [
+    [
+     "When did you last",
+     "{o:check your website?}"
+    ],
+    [
+     "Here are {b:three things}",
+     "to look at."
+    ]
+   ],
+   "say": "When did you last check your website? Here are three things to look at."
+  },
+  {
+   "scene": "lock",
+   "cap": [
+    [
+     "One. Does your browser",
+     "say, {o:not secure?}"
+    ],
+    [
+     "{b:Fix that first.}"
+    ]
+   ],
+   "say": "One. Does your browser say, not secure? Fix that first."
+  },
+  {
+   "scene": "cal",
+   "cap": [
+    [
+     "Two. When does your",
+     "{o:web address} run out?"
+    ],
+    [
+     "If it lapses, your website"
+    ],
+    [
+     "and your email {o:can stop.}"
+    ]
+   ],
+   "say": "Two. When does your web address run out? If it lapses, your website and your email can stop.",
+   "cuts": [
+    {
+     "scene": "lapse",
+     "word": "if"
+    }
+   ]
+  },
+  {
+   "scene": "racksok",
+   "cap": [
+    [
+     "Three. Who has",
+     "your {b:backup,}"
+    ],
+    [
+     "and when did somebody",
+     "{o:last try it?}"
+    ]
+   ],
+   "say": "Three. Who has your backup, and when did somebody last try it?"
+  },
+  {
+   "scene": "endcheck",
+   "cap": [
+    [
+     "Not sure about",
+     "one of them?"
+    ],
+    [
+     "{b:Send us your website,}"
+    ],
+    [
+     "and we'll tell you",
+     "what to {b:fix first.}"
+    ]
+   ],
+   "say": "Not sure about one of them? Send us your website, and we'll tell you what to fix first."
+  }
+ ]
+}
