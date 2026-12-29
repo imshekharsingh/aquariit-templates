@@ -14,6 +14,9 @@ Format (at most 6 lines):
 
 ## 28 Dec 2026 ~22:50 IST · claude/project-thread-hz8qq0 · 133-easyslide draft: the finger stays on the glass
 - The slider sits a little further left, so the finger ring is whole when the knob is pulled past the end; caption code matches the film (.4s, scale). Still hidden, render waits for Fri 1 Jan. Pushed without a release.
+## 29 Dec 2026 ~10:23 IST · claude/project-thread-hubgp9 · 134 and 135 go to the render queue in the dark look
+- The client said yes to the darker look for web's 3D films (29 Dec 10:23 IST, as the coordinator read it). 134-glasssheet first, then 135-popcornpick; hidden until stored and compared.
+
 ## 29 Dec 2026 ~07:20 IST · GitHub took an upload job and never ran it: the studio now starts it once more
 - re.toggle's 7 AM piece: run 52424322980 stayed in GitHub's queue for good. Started again by hand, up once at 7:03 on both sites.
 - src/upload-core.js dropLost: no word from a job 5 min after GitHub's yes = it is started once more (the second try). Two jobs at once are safe: "Never twice" lets one through.
