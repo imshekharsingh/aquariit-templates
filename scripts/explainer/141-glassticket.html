@@ -103,7 +103,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     Q.push({ t: A.look, k: 'swish', take: 'paper_open', d: .7, g: .34 }, { t: A.dark, k: 'tap', take: 'paper_snap', g: .3 });
     Q.push({ t: A.fix - .1, k: 'swish', d: .4, g: .26 }, { t: A.l0, k: 'swish', take: 'paper_open', d: .8, g: .4 }, { t: A.l1, k: 'tick', take: 'paper_touch1', g: .3 }, { t: A.l2, k: 'swish', take: 'paper_open', d: .8, g: .4 }, { t: A.l3, k: 'tap', take: 'paper_snap', g: .4 });
     for (var c = 0; A.one + c * .12 < A.codeEnd; c++) Q.push({ t: A.one + c * .12, k: 'tick', take: c % 2 ? 'key2' : 'key1', g: .1, p: (c * 5) % 7 });
-    window.CALM = { dur: DUR, beats: [[0, A.fix, 'the words vanish each time the balloon comes behind them'], [A.fix, A.now, 'the fix: one line leaves darker glass'], [A.now, A.look, 'the balloon passes and the words stay'], [A.look, DUR, 'light and dark glass together, the same light behind both']],
+    window.CALM = { dur: DUR, beats: [[0, A.fix, 'the words vanish each time the balloon comes behind them'], [A.fix, A.look, 'the fix: one line leaves darker glass, and the words stay'], [A.look, DUR, 'light and dark glass together, the same light behind both']],
       steps: [[0, A.fix - .1], [A.fix - .1, A.look - .1], [A.look - .1, DUR]], moves: [[A.leave, A.leave + .5, 'the caption takes the title\'s place'], [A.l0, A.l3, 'the line slides over the glass'], [A.look, A.look + .7, 'the view makes room for a second one']] };
   }
   function drift(t){ if (t < A.fix + .2) { var v = 0; for (var i = 1; i < WAY.length; i++) if (t >= WAY[i - 1][0]) v = mix(WAY[i - 1][1], WAY[i][1], io(P(t, WAY[i - 1][0], WAY[i][0]))); return v; }

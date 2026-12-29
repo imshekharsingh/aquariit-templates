@@ -62,8 +62,8 @@ WAIVED: TEXT-SIZE RENDER-SIZE-SPREAD SPREAD DEMO LOOK (owner chat 23 Dec, client
 - OWNERCHECK N14 FAIL: hit offset +49 ms (rule -60 to +45; owner 4 Dec: +20 was stricter than viewers notice) (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
 - OWNERCHECK N5 WARN: only 11 % of picture actions have a hit within 80 ms (rule 20 % or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
 
-LOCAL DRAFT: PASS d0c4d3d7 voice 49a19d7eb4a2 (showreel-141-glassticket; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-29T10:52Z, 258 s)
+LOCAL DRAFT: PASS d3cf749a voice 49a19d7eb4a2 (showreel-141-glassticket; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-29T10:56Z, 127 s)
 UI CLEAN: FAIL COVERED 2 text(s) of #deck ("background
-SCRIPT CLEAR: PASS (showreel-141-glassticket; 2026-12-29T10:50Z)
-HERO IDLE: PASS (showreel-141-glassticket; 2026-12-29T10:50Z)
-HERO ACTS: PASS (showreel-141-glassticket; 2026-12-29T10:51Z)
+SCRIPT CLEAR: PASS (showreel-141-glassticket; 2026-12-29T10:55Z)
+HERO IDLE: PASS (showreel-141-glassticket; 2026-12-29T10:55Z)
+HERO ACTS: PASS (showreel-141-glassticket; 2026-12-29T10:55Z)
