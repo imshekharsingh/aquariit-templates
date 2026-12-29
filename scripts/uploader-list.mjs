@@ -12,6 +12,7 @@ const read = async (p) => { for (let i = 0; i < 4; i++) { const r = await fetch(
 // one answer for every reel (29 Dec 2026): asked one by one, every 10 min for the render queue, this was the largest part of the app's database reads
 const all = (await read('/api/review')).reviews || {}, approval = (k) => all[k] || { state: 'waiting', why: 'not reviewed in the app yet' };
 const auto = await read('/api/auto'), yt = await read('/api/yt'), shorts = (await read('/api/shorts')).posted || {}, ycfg = JSON.parse(readFileSync('design/auto-post.json', 'utf8')).youtube || {};
+console.log('TIMERBEATS ' + new Date().toISOString() + ' ' + JSON.stringify(auto.timer).slice(0, 3000));
 console.log(`UPLOADER LIST ${new Date().toISOString()}: ${auto.reels.length} approved; trials ${auto.trials ? 'on' : 'off'}; ` + Object.entries(auto.channels).map(([k, c]) => `${k} ${c.studio && c.app ? 'on' : 'off'}`).join(', '));
 for (const r of auto.reels) { const rv = approval(r.key);
   console.log(`UPLOAD ${r.postOn} ${r.postAt} IST ${r.trial ? 'TRIAL' : 'NORMAL'} ${r.ch} ${r.reel} key=${r.key} state=${r.state} why="${r.why}" approval=${rv.state}/${rv.valid === true ? 'valid' : 'NOT VALID'} tries=${r.tries}${r.permalink ? ' ' + r.permalink : ''}${r.error ? ' ERROR ' + r.error : ''}`);
