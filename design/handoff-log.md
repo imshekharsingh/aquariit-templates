@@ -8,6 +8,10 @@ Format (at most 6 lines):
 
 
 
+## 29 Dec 2026 ~11:15 IST · claude/project-thread-hubgp9 · 135 moves to Thu 7 Jan, Nº 96
+- 135-popcornpick: Thu 7 Jan, Nº 96 in film and cover (Wed 6 belongs to 138-tvcinema, coordinator). Hidden until the new render is stored; the stored film still says Nº 95. It no longer stands against 119.
+- 134-glasssheet stays on Mon 4 Jan, Nº 93, in the app for approval; 126 stands in.
+
 ## 29 Dec 2026 ~11:15 IST · claude/project-thread-hz8qq0 · 133 up for approval on Fri 1 January; two more films to send into the queue
 - 133-easyslide (Nº 90) is stored and shown for the client's approval; 124-popvanish steps back once it is approved (standsInFor).
 - New, hidden, in the render queue: 138-tvcinema (Wed 6 Jan, Nº 95) and 137-goodpause (Fri 8 Jan, Nº 97). Both end by going back to their first picture, so they loop. Each code sample ran in Chromium.
