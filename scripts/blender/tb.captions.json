@@ -1,0 +1,290 @@
+[
+ {
+  "from": 0,
+  "to": 1.42,
+  "lines": [
+   "{o:Electric}"
+  ],
+  "y": 83,
+  "size": 98
+ },
+ {
+  "from": 0,
+  "to": 1.42,
+  "lines": [
+   "{o:toothbrush?}"
+  ],
+  "y": 197,
+  "size": 98
+ },
+ {
+  "from": 1.42,
+  "to": 3.2,
+  "lines": [
+   "You may be using it"
+  ],
+  "y": 83,
+  "size": 98
+ },
+ {
+  "from": 1.42,
+  "to": 3.2,
+  "lines": [
+   "{o:like a normal one.}"
+  ],
+  "y": 197,
+  "size": 98
+ },
+ {
+  "from": 3.4,
+  "to": 4.95,
+  "lines": [
+   "The head already"
+  ],
+  "y": 83,
+  "size": 98
+ },
+ {
+  "from": 3.4,
+  "to": 4.95,
+  "lines": [
+   "{o:does the scrubbing.}"
+  ],
+  "y": 197,
+  "size": 98
+ },
+ {
+  "from": 4.95,
+  "to": 6.6,
+  "lines": [
+   "So your arm"
+  ],
+  "y": 83,
+  "size": 98
+ },
+ {
+  "from": 4.95,
+  "to": 6.6,
+  "lines": [
+   "{o:doesn't have to.}"
+  ],
+  "y": 197,
+  "size": 98
+ },
+ {
+  "from": 6.85,
+  "to": 8.27,
+  "lines": [
+   "Rest it on"
+  ],
+  "y": 83,
+  "size": 98
+ },
+ {
+  "from": 6.85,
+  "to": 8.27,
+  "lines": [
+   "{o:one tooth.}"
+  ],
+  "y": 197,
+  "size": 98
+ },
+ {
+  "from": 8.27,
+  "to": 8.9,
+  "lines": [
+   "Count {o:one...}"
+  ],
+  "y": 130,
+  "size": 98
+ },
+ {
+  "from": 8.9,
+  "to": 9.38,
+  "lines": [
+   "{o:two...}"
+  ],
+  "y": 130,
+  "size": 98
+ },
+ {
+  "from": 9.38,
+  "to": 9.98,
+  "lines": [
+   "{o:three.}"
+  ],
+  "y": 130,
+  "size": 98
+ },
+ {
+  "from": 9.98,
+  "to": 11.9,
+  "lines": [
+   "Then slide"
+  ],
+  "y": 83,
+  "size": 98
+ },
+ {
+  "from": 9.98,
+  "to": 11.9,
+  "lines": [
+   "{o:to the next.}"
+  ],
+  "y": 197,
+  "size": 98
+ },
+ {
+  "from": 12.1,
+  "to": 13.38,
+  "lines": [
+   "And {o:don't press.}"
+  ],
+  "y": 130,
+  "size": 98
+ },
+ {
+  "from": 13.38,
+  "to": 14.18,
+  "lines": [
+   "{o:Brushing hard}"
+  ],
+  "y": 83,
+  "size": 98
+ },
+ {
+  "from": 13.38,
+  "to": 14.18,
+  "lines": [
+   "can wear"
+  ],
+  "y": 197,
+  "size": 98
+ },
+ {
+  "from": 14.18,
+  "to": 15.18,
+  "lines": [
+   "{o:your teeth down.}"
+  ],
+  "y": 130,
+  "size": 98
+ },
+ {
+  "from": 15.18,
+  "to": 16.33,
+  "lines": [
+   "Some brushes even"
+  ],
+  "y": 83,
+  "size": 98
+ },
+ {
+  "from": 15.18,
+  "to": 16.33,
+  "lines": [
+   "{o:warn you}"
+  ],
+  "y": 197,
+  "size": 98
+ },
+ {
+  "from": 16.33,
+  "to": 17.8,
+  "lines": [
+   "{o:with a light.}"
+  ],
+  "y": 130,
+  "size": 98
+ },
+ {
+  "from": 18.0,
+  "to": 18.98,
+  "lines": [
+   "{o:Outside,}"
+  ],
+  "y": 130,
+  "size": 98
+ },
+ {
+  "from": 18.98,
+  "to": 19.72,
+  "lines": [
+   "{o:inside,}"
+  ],
+  "y": 130,
+  "size": 98
+ },
+ {
+  "from": 19.72,
+  "to": 20.6,
+  "lines": [
+   "and {o:on top.}"
+  ],
+  "y": 130,
+  "size": 98
+ },
+ {
+  "from": 20.6,
+  "to": 21.9,
+  "lines": [
+   "{o:Two minutes} in all."
+  ],
+  "y": 130,
+  "size": 98
+ },
+ {
+  "from": 22.1,
+  "to": 23.1,
+  "lines": [
+   "So {o:tonight,}"
+  ],
+  "y": 130,
+  "size": 98
+ },
+ {
+  "from": 23.1,
+  "to": 24.18,
+  "lines": [
+   "{o:Hold it still}"
+  ],
+  "y": 83,
+  "size": 98
+ },
+ {
+  "from": 23.1,
+  "to": 24.18,
+  "lines": [
+   "on each tooth,"
+  ],
+  "y": 197,
+  "size": 98
+ },
+ {
+  "from": 24.18,
+  "to": 25.3,
+  "lines": [
+   "and {o:let it work.}"
+  ],
+  "y": 130,
+  "size": 98
+ },
+ {
+  "from": 25.3,
+  "to": 27.25,
+  "lines": [
+   "Your arm gets"
+  ],
+  "y": 83,
+  "size": 98
+ },
+ {
+  "from": 25.3,
+  "to": 27.25,
+  "lines": [
+   "{o:the night off.}"
+  ],
+  "y": 197,
+  "size": 98
+ }
+]

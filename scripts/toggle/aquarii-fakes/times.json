@@ -1,0 +1,463 @@
+{
+ "scenes": [
+  {
+   "scene": "fake",
+   "line": 0,
+   "at": 0.12,
+   "d": 2.67,
+   "w": [
+    [
+     "look",
+     0.12
+    ],
+    [
+     "at",
+     0.34
+    ],
+    [
+     "your",
+     0.46
+    ],
+    [
+     "visitors",
+     0.58
+    ],
+    [
+     "many",
+     1.38
+    ],
+    [
+     "of",
+     1.52
+    ],
+    [
+     "them",
+     1.66
+    ],
+    [
+     "arent",
+     1.82
+    ],
+    [
+     "people",
+     2.24
+    ]
+   ],
+   "from": 0,
+   "to": 3.0
+  },
+  {
+   "scene": "hundred",
+   "line": 1,
+   "at": 3.34,
+   "d": 3.24,
+   "w": [
+    [
+     "in",
+     3.34
+    ],
+    [
+     "one",
+     3.5
+    ],
+    [
+     "big",
+     3.72
+    ],
+    [
+     "study",
+     3.88
+    ],
+    [
+     "forty",
+     4.54
+    ],
+    [
+     "percent",
+     4.66
+    ],
+    [
+     "of",
+     4.94
+    ],
+    [
+     "web",
+     5.08
+    ],
+    [
+     "traffic",
+     5.26
+    ],
+    [
+     "was",
+     5.58
+    ],
+    [
+     "bad",
+     5.76
+    ],
+    [
+     "bots",
+     5.98
+    ]
+   ],
+   "from": 3.0,
+   "to": 6.75
+  },
+  {
+   "scene": "fakeline",
+   "line": 2,
+   "at": 7.13,
+   "d": 3.47,
+   "w": [
+    [
+     "they",
+     7.13
+    ],
+    [
+     "fill",
+     7.35
+    ],
+    [
+     "your",
+     7.51
+    ],
+    [
+     "checkout",
+     7.65
+    ],
+    [
+     "buy",
+     8.27
+    ],
+    [
+     "nothing",
+     8.49
+    ],
+    [
+     "and",
+     9.17
+    ],
+    [
+     "try",
+     9.27
+    ],
+    [
+     "stolen",
+     9.51
+    ],
+    [
+     "passwords",
+     9.83
+    ]
+   ],
+   "from": 6.75,
+   "to": 9.0
+  },
+  {
+   "scene": "pwd",
+   "at": 9.17,
+   "d": 1.43,
+   "w": [
+    [
+     "and",
+     9.17
+    ],
+    [
+     "try",
+     9.27
+    ],
+    [
+     "stolen",
+     9.51
+    ],
+    [
+     "passwords",
+     9.83
+    ]
+   ],
+   "cut": 1,
+   "from": 9.0,
+   "to": 10.8333
+  },
+  {
+   "scene": "gate",
+   "line": 3,
+   "at": 11.15,
+   "d": 4.68,
+   "w": [
+    [
+     "so",
+     11.15
+    ],
+    [
+     "check",
+     11.33
+    ],
+    [
+     "visitors",
+     11.55
+    ],
+    [
+     "at",
+     11.87
+    ],
+    [
+     "the",
+     12.05
+    ],
+    [
+     "gate",
+     12.15
+    ],
+    [
+     "people",
+     12.61
+    ],
+    [
+     "walk",
+     12.77
+    ],
+    [
+     "in",
+     12.99
+    ],
+    [
+     "most",
+     13.63
+    ],
+    [
+     "fakes",
+     13.65
+    ],
+    [
+     "dont",
+     13.89
+    ],
+    [
+     "the",
+     14.47
+    ],
+    [
+     "basic",
+     14.57
+    ],
+    [
+     "check",
+     14.79
+    ],
+    [
+     "is",
+     14.99
+    ],
+    [
+     "often",
+     15.15
+    ],
+    [
+     "free",
+     15.35
+    ]
+   ],
+   "from": 10.8333,
+   "to": 16.0
+  },
+  {
+   "scene": "endfake",
+   "line": 4,
+   "at": 16.38,
+   "d": 3.67,
+   "w": [
+    [
+     "seen",
+     16.38
+    ],
+    [
+     "odd",
+     16.6
+    ],
+    [
+     "visits",
+     16.84
+    ],
+    [
+     "lately",
+     17.08
+    ],
+    [
+     "send",
+     17.74
+    ],
+    [
+     "us",
+     17.88
+    ],
+    [
+     "your",
+     18.0
+    ],
+    [
+     "website",
+     18.1
+    ],
+    [
+     "and",
+     18.4
+    ],
+    [
+     "well",
+     18.66
+    ],
+    [
+     "tell",
+     18.8
+    ],
+    [
+     "you",
+     18.92
+    ],
+    [
+     "what",
+     19.08
+    ],
+    [
+     "to",
+     19.2
+    ],
+    [
+     "fix",
+     19.34
+    ],
+    [
+     "first",
+     19.5
+    ]
+   ],
+   "from": 16.0,
+   "to": 21.75
+  }
+ ],
+ "caps": [
+  {
+   "from": 0,
+   "to": 1.32,
+   "lines": [
+    "Look at your visitors."
+   ]
+  },
+  {
+   "from": 1.32,
+   "to": 3.0,
+   "lines": [
+    "Many of them",
+    "{o:aren't people.}"
+   ]
+  },
+  {
+   "from": 3.0,
+   "to": 4.48,
+   "lines": [
+    "In one big study,"
+   ]
+  },
+  {
+   "from": 4.48,
+   "to": 5.52,
+   "lines": [
+    "{o:forty percent}",
+    "of web traffic"
+   ]
+  },
+  {
+   "from": 5.52,
+   "to": 6.75,
+   "lines": [
+    "was {o:bad bots.}"
+   ]
+  },
+  {
+   "from": 6.75,
+   "to": 8.21,
+   "lines": [
+    "They fill your checkout,"
+   ]
+  },
+  {
+   "from": 8.21,
+   "to": 9.11,
+   "lines": [
+    "{o:buy nothing,}"
+   ]
+  },
+  {
+   "from": 9.11,
+   "to": 10.8333,
+   "lines": [
+    "and try",
+    "{o:stolen passwords.}"
+   ]
+  },
+  {
+   "from": 10.8333,
+   "to": 12.55,
+   "lines": [
+    "So check visitors",
+    "{b:at the gate.}"
+   ]
+  },
+  {
+   "from": 12.55,
+   "to": 13.57,
+   "lines": [
+    "People walk in."
+   ]
+  },
+  {
+   "from": 13.57,
+   "to": 14.41,
+   "lines": [
+    "Most fakes don't."
+   ]
+  },
+  {
+   "from": 14.41,
+   "to": 16.0,
+   "lines": [
+    "The basic check",
+    "is {o:often free.}"
+   ]
+  },
+  {
+   "from": 16.0,
+   "to": 17.68,
+   "lines": [
+    "Seen odd visits lately?"
+   ]
+  },
+  {
+   "from": 17.68,
+   "to": 18.34,
+   "lines": [
+    "{b:Send us your website,}"
+   ]
+  },
+  {
+   "from": 18.34,
+   "to": 20.2,
+   "lines": [
+    "and we'll tell you",
+    "what to {b:fix first.}"
+   ]
+  },
+  {
+   "from": 20.2,
+   "to": 22.75,
+   "lines": [
+    "{b:Message us}",
+    "your website link."
+   ]
+  }
+ ],
+ "end": 21.75,
+ "frames": 262
+}

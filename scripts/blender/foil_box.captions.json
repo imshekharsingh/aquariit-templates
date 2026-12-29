@@ -1,0 +1,60 @@
+{
+ "series": "c3",
+ "ep": 19,
+ "plain": true,
+ "size": 1.2,
+ "shade": 0.6,
+ "hook": [
+  [
+   "Does your foil roll",
+   "jump out of the box?"
+  ],
+  0,
+  2.5
+ ],
+ "title": [
+  [],
+  2.65,
+  2.65
+ ],
+ "captions": [
+  [
+   2.9,
+   4.1,
+   "Look at the end."
+  ],
+  [
+   4.28,
+   5.85,
+   "Many have a little tab."
+  ],
+  [
+   6.0,
+   7.0,
+   "Push it in."
+  ],
+  [
+   7.3,
+   9.25,
+   "Now it holds\nthe roll in place."
+  ],
+  [
+   9.6,
+   11.2,
+   "Do the other side too."
+  ],
+  [
+   11.72,
+   14.1,
+   "Now pull, and\nthe roll stays put."
+  ]
+ ],
+ "end": [
+  [
+   "Go and check",
+   "your box."
+  ],
+  "top",
+  15.5
+ ]
+}

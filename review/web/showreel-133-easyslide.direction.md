@@ -1,8 +1,8 @@
 # Direction card: showreel-133-easyslide
 GO: builder, thread "Make web reels people send", 2026-12-28 (coordinator, 28 Dec 20:39 IST: the look passes)
 
-1. Hook: a finger drags a thermostat, the degrees stand big above it and the glass warms up | Why: clear without the words
-2. Pacing curve: 0-3 s one long drag, then one motion for each sentence with a rest after it. | Why: slow where it is explained
+1. Hook: a finger drags a real thermostat and covers its number; the title says You want 21, you get 24 | Why: clear without the words
+2. Pacing curve: 0-8 s the annoyance: a drag, the finger lifts, 24 instead of 21; then one motion for each sentence with a rest after it. | Why: slow where it is explained
 3. Camera: none; the object stands still from start to end. | Why: only the behaviour on its screen should move
 4. Light and mood: moonlight through a branch on a near-black wall (client, 29 Dec: web stays dark); the glass is the brightest thing and warms wall and ring. | Why: a real place, a different one for each film
 5. Type motion: the whole title stands from frame 0; captions 42 px take its place. | Why: calm

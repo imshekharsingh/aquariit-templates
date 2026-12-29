@@ -4,6 +4,7 @@
 // ("Follow for a one-line fix every day"). It sits above the hook, under Instagram's top bar, so it never meets the hook, the card or the caption area.
 // Not hand-placed in scenes: scripts/showreel/seek.mjs adds it to every capture (preview, draft, render) of a config that has
 //   "series": { "n": 92 }            (main reels: the next number, design/follow-fix.md "Numbers"; trials: "series": {} = tag with no number)
+//   "series": { "n": 94, "label": "THREE SMALL MOTIONS", "follow": "small motions that feel good" }   (web's main films from 1 Jan show three motions, not one fix)
 // Off: delete the block. scripts/check.mjs requires it on visible web reels posting from 24 Dec. State is a pure function of t (window.seek wrapped).
 (function () {
   var S = null;
@@ -28,7 +29,7 @@
     }
     var hot = cfg.hot || '#f0603a';   // the web house hot colour (web-ink-vermilion)
     var a = line(label + (cfg.n ? ' <span style="opacity:.55">·</span> Nº ' + cfg.n : ''), 12, 600, '0.12em');
-    var b = line('<span style="color:' + hot + '">Follow</span> for a one-line fix every day', 16, 600, '0');
+    var b = line('<span style="color:' + hot + '">Follow</span> for ' + (cfg.follow || 'a one-line fix every day'), 16, 600, '0');
     box.appendChild(pill); document.body.appendChild(box);
     var wa = a.getBoundingClientRect().width + 28 * k, wb = b.getBoundingClientRect().width + 32 * k;
     S = { a: a, b: b, pill: pill, wa: wa, wb: wb, t0: dur - end };

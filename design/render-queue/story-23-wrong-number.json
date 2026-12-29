@@ -1,0 +1,19 @@
+{
+  "workflow": "blender.yml",
+  "posts": "2027-01-07T13:00",
+  "since": "2026-12-29T14:00",
+  "inputs": {
+    "scene": "story_wrong",
+    "name": "story-23-wrong-number",
+    "frames": "956",
+    "samples": "16",
+    "parts": "16",
+    "at_once": "8",
+    "preview": "false"
+  },
+  "finish": {
+    "name": "story-23-wrong-number",
+    "captions": "story_wrong.captions.json",
+    "sound": "snd_story_wrong.py"
+  }
+}

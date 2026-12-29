@@ -1,0 +1,21 @@
+{
+  "workflow": "blender.yml",
+  "posts": "2027-01-11T13:00",
+  "since": "2026-12-29T14:30",
+  "minutes": 160,
+  "inputs": {
+    "scene": "platform_bumps",
+    "name": "c3-why-platform-bumps",
+    "frames": "384",
+    "samples": "16",
+    "parts": "16",
+    "at_once": "8",
+    "preview": "false"
+  },
+  "finish": {
+    "name": "c3-why-platform-bumps",
+    "captions": "platform_bumps.captions.json",
+    "sound": "snd_platform_bumps.py",
+    "voice_run": "52474807347"
+  }
+}

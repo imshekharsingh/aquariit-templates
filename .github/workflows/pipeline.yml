@@ -205,7 +205,7 @@ jobs:
         id: small
         run: |
           node scripts/upload-list.mjs upload-list
-          echo "release=$( (cd upload-list && find . -type f | LC_ALL=C sort | xargs -d '\n' sha256sum; cd ..; sha256sum src/uploads.js src/upload-core.js src/post-once.js design/auto-post.json design/trial-plan.json wrangler.uploads.jsonc) | sha256sum | cut -c1-16)" >> "$GITHUB_OUTPUT"
+          echo "release=$( (cd upload-list && find . -type f | LC_ALL=C sort | xargs -d '\n' sha256sum; cd ..; sha256sum src/uploads.js src/upload-core.js src/post-once.js src/pics.js design/auto-post.json design/trial-plan.json wrangler.uploads.jsonc) | sha256sum | cut -c1-16)" >> "$GITHUB_OUTPUT"
       - uses: cloudflare/wrangler-action@v3
         env:
           BASIC_AUTH_USER: ${{ secrets.BASIC_AUTH_USER }}

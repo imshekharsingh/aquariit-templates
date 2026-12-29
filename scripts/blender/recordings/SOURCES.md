@@ -50,8 +50,19 @@ All CC0 1.0 (public domain), from Freesound through FSD50K; licence read from it
 - sneaker1, sneaker2, sneaker3: "WoodType_1_Footstep_Sneakers.wav" by monte32, https://freesound.org/s/405114/
 - rope_swing1, rope_swing2: "swishes.wav" (a swung rope) by buzbe20, https://freesound.org/s/389771/
 - fire_whoosh: "Whoosh.wav" (a fire being lit) by kingsrow, https://freesound.org/s/181577/
+- room_swell: the same fire_whoosh recording, slowed to 70% and with only its low part left (web 138: the room fills with light)
 - fire_roar: "Fire -massive no cracking.wav" by Aegersum, https://freesound.org/s/387924/
 - pan_sizzle: "Intense Sizzling 2" (water poured into a hot frying pan) by Yoyodaman234, https://freesound.org/s/334674/
 - steam_burst: "steam_burst.wav" by pengo_au, https://freesound.org/s/90143/
 - gas_burner: "cooking-gas-burner.wav" by cynthia_1968, https://freesound.org/s/342637/
 - pan_down: "Setting Pan Down.wav" by Kane53126, https://freesound.org/s/257937/
+- splat: "splat2.ogg" by gprosser, https://freesound.org/s/361030/
+- squelch: "Squelch_4.wav" (fruit being squashed) by Adam_N, https://freesound.org/s/148972/
+- bottle_slosh: "Water + glass bottle , sloshing 1" by giddster, https://freesound.org/s/386427/
+- foil_fly: "Foil.wav" by MikeRat, https://freesound.org/s/188229/
+- foil_pull: "tinfoil 05.wav" by Anthousai, https://freesound.org/s/337524/
+- foil_settle: "tinfoil 03.wav" by Anthousai, https://freesound.org/s/337521/
+- card_pop: "handle-tear-cardboard-box.wav" by newagesoup, https://freesound.org/s/364734/
+- box_drop: "CardboardBoxes_05.wav" by JoeNovice, https://freesound.org/s/215476/
+- train_pass: "Train Passing with Birdsong.wav" by totalcult, https://freesound.org/s/388569/
+- foil_snap: "tinfoil 02.wav" by Anthousai, https://freesound.org/s/337522/

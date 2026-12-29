@@ -12,6 +12,8 @@ import { norm, SLOT_CHANNEL, CHANNEL_ACCOUNT } from './reel-match.mjs';
 import { AUTO_CHANNELS, approvalProblems, loadCfg, loadCaps } from './auto-post-gate.mjs';
 import { isRepost } from '../src/post-once.js';
 import { wantsLabel, labelOn } from './ai-label.mjs';
+import { isPics } from '../src/upload-core.js';
+import { checkPicture } from './pictures.mjs';
 
 const args = process.argv.slice(2), opt = (n, d) => { const i = args.indexOf(n); return i > -1 ? args[i + 1] : d; };
 const REEL = String(opt('--reel', process.env.REEL || '')).trim(), CH = String(opt('--channel', process.env.CHANNEL || '')).trim();
@@ -31,6 +33,8 @@ const POLL_MS = +(process.env.POLL_MS || 6000), POLL_MAX_MS = +(process.env.POLL
 // approval as valid right now (GET /api/review/<reel>, read after sign-in; scripts/auto-post-gate.mjs approvalProblems).
 // DRY=1 (with AUTO=1) = the whole road up to a processed Instagram container, then STOP: media_publish is never called, nothing is published, the app is not told.
 const AUTO = process.env.AUTO === '1', DRY = process.env.DRY === '1';
+const PICS = isPics(REEL), WHAT = PICS ? 'pictures' : 'video';   // a picture post (client 29 Dec 2026): 2 to 10 stills, never a trial
+if (PICS && TRIAL) { console.error('✗ A picture post cannot be a trial. Nothing was sent.'); process.exit(1); }
 const AUTO_CFG = AUTO || DRY ? loadCfg() : null;
 if ((AUTO || DRY) && (!AUTO_CHANNELS.includes(CH) || !AUTO_CFG.channels[CH])) { console.error(`✗ AUTO POST REFUSED: channel "${CH || '(none)'}" has no studio upload. Nothing was sent.`); process.exit(1); }
 if (DRY && !AUTO) { console.error('✗ DRY=1 needs AUTO=1.'); process.exit(1); }
@@ -79,8 +83,8 @@ function plain(e) {
   if (c === 190 || (e && e.status === 401)) return `Instagram rejected the token for ${ACCOUNT}. Paste a new token in the GitHub secret ${SECRET}.`;
   if (c === 10 || c === 200 || c === 803 || /permission|not authori[sz]ed|content_publish/i.test(m)) return `The Instagram token for ${ACCOUNT} can't post yet: add the content publish permission and paste a new token.`;
   if (c === 4 || c === 17 || c === 32 || c === 613 || /rate|limit|too many/i.test(m)) return `Instagram says ${ACCOUNT} has hit its posting limit for now. Try again in a while.`;
-  if (c === 2207026 || /unsupported|format|aspect|duration|codec/i.test(m)) return `Instagram did not accept the video format (${m.slice(0, 120)}).`;
-  if (c === 2207003 || c === 2207020 || /timeout|download|fetch/i.test(m)) return 'Instagram could not download the video. Try again.';
+  if (c === 2207026 || /unsupported|format|aspect|duration|codec/i.test(m)) return `Instagram did not accept the ${WHAT} format (${m.slice(0, 120)}).`;
+  if (c === 2207003 || c === 2207020 || /timeout|download|fetch/i.test(m)) return `Instagram could not download the ${WHAT}. Try again.`;
   return `Instagram said: ${m.slice(0, 200) || 'something went wrong'}${c ? ` (code ${c})` : ''}.`;
 }
 async function ig(path, { method = 'GET', params = {} } = {}) {
@@ -206,9 +210,43 @@ console.log('DOUBLE-POST GUARD: this reel is not on the account and has no other
 
 // 5. signed links, then the container
 const sr = TRIAL && !DRY ? await site('/api/trial/sign', { method: 'POST', body: JSON.stringify({ day: TRIAL_DAY }) }) : await site('/api/post/sign', { method: 'POST', body: JSON.stringify(DRY ? { reel: REEL, dry: true } : { reel: REEL }) });
-if (!sr.ok) await fail('The app would not give out the video link (HTTP ' + sr.status + ').');
+if (!sr.ok) await fail('The app would not give out the ' + WHAT + ' link (HTTP ' + sr.status + ').');
 const links = await sr.json();
-const params = { media_type: 'REELS', video_url: links.video, caption, share_to_feed: 'true' };
+// a picture post: every picture is fetched the way Instagram will fetch it and checked against its own name (made from its bytes) before anything is sent;
+// the list must be the one he approved and as long as captions.json says. Then one container per picture, and the carousel that holds them in order.
+async function container(id, what) {   // -> when Instagram has it ready; a clear error or no answer in time ends the run
+  const t0 = Date.now();
+  for (;;) {
+    const s = await ig('/' + id, { params: { fields: 'status_code,status' } });
+    if (s.ok) {
+      const code = s.json.status_code;
+      if (code === 'FINISHED' || code === 'PUBLISHED') return;
+      if (code === 'ERROR' || code === 'EXPIRED') await fail('Instagram could not process the ' + what + (s.json.status ? ': ' + String(s.json.status).slice(0, 160) : '') + '. Try again.');
+    }
+    if (Date.now() - t0 > POLL_MAX_MS) await fail(`Instagram is taking too long to process the ${what}. Try again in a few minutes.`);
+    await new Promise((r) => setTimeout(r, POLL_MS));
+  }
+}
+let children = null;
+if (PICS) {
+  const l = Array.isArray(links.pictures) ? links.pictures : [];
+  if (l.length < 2 || l.length > 10 || l.length !== m.pictures) await fail(`The store has ${l.length} pictures, the post text says ${m.pictures}. Nothing was sent.`);
+  if (AUTO && !DRY && !(links.sig && SIG.startsWith(links.sig + '.'))) await quiet('the pictures changed while it was being prepared');
+  for (const [i, x] of l.entries()) {
+    let b = null; for (let k = 0; k < 3 && !b; k++) { if (k) await new Promise((r) => setTimeout(r, ASK_MS)); try { const r = await fetch(x.url); if (r.ok) b = Buffer.from(await r.arrayBuffer()); } catch { /* again */ } }
+    if (!b) await fail(`Picture ${i + 1} could not be read from the store. Nothing was sent.`);
+    const why = checkPicture(b, x.f); if (why) await fail(`Picture ${i + 1}: ${why}. Nothing was sent.`);
+  }
+  children = [];
+  for (const [i, x] of l.entries()) {
+    const c = await ig('/me/media', { method: 'POST', params: { image_url: x.url, is_carousel_item: 'true', ...(x.alt ? { alt_text: x.alt } : {}) } });
+    if (!c.ok) await fail(`Picture ${i + 1}: ${plain(c.error)}`);
+    children.push(c.json.id);
+  }
+  for (const [i, id] of children.entries()) await container(id, 'picture ' + (i + 1));
+  console.log(`PICTURES: ${l.length} ready, in order: ${l.map((x) => x.f.slice(0, 8)).join(' ')}`);
+}
+const params = PICS ? { media_type: 'CAROUSEL', children: children.join(','), caption } : { media_type: 'REELS', video_url: links.video, caption, share_to_feed: 'true' };
 if (TRIAL) { delete params.share_to_feed; params.trial_params = JSON.stringify({ graduation_strategy: TRIAL }); console.log(`Trial reel, graduation ${TRIAL}`); }
 if (links.cover) params.cover_url = links.cover;
 // Instagram's AI info label (Meta changelog, 22 Jun 2026: is_ai_generated on POST /{ig-user}/media), decided per reel in scripts/ai-label.mjs. It can only be set here:
@@ -223,18 +261,8 @@ const cid = made.json.id;
 
 // 6. wait until Instagram has processed the video
 await report('processing', { line: 'Processing' });
-const t0 = Date.now(); let code = '';
-for (;;) {
-  const s = await ig('/' + cid, { params: { fields: 'status_code,status' } });
-  if (s.ok) {
-    code = s.json.status_code;
-    if (code === 'FINISHED') break;
-    if (code === 'ERROR' || code === 'EXPIRED') await fail('Instagram could not process the video' + (s.json.status ? ': ' + String(s.json.status).slice(0, 160) : '') + '. Try again.');
-    if (code === 'PUBLISHED') break;
-  }
-  if (Date.now() - t0 > POLL_MAX_MS) await fail('Instagram is taking too long to process the video. Try again in a few minutes.');
-  await new Promise((r) => setTimeout(r, POLL_MS));
-}
+const t0 = Date.now();
+await container(cid, WHAT);
 
 // 6b. ready early: wait for his time (24 Dec 2026). The app is asked every half minute, so a Not fit, a hold, a new time or a changed file counts at once.
 const nap = (ms) => new Promise((r) => setTimeout(r, ms)), WAIT_STEP_MS = +(process.env.WAIT_STEP_MS || 30e3), WAIT_MAX_MS = 20 * 60e3;
@@ -252,7 +280,7 @@ async function hisTime(ask) {
 }
 if (AUTO) await hisTime(DRY ? { dry: true, until: Date.now() + +(process.env.DRY_WAIT_MS || 60e3) } : { auto: { sig: SIG } });
 
-if (DRY) { console.log(`DRY RUN OK: ${ACCOUNT} took the video and Instagram processed it (container ${cid}, ${Math.round((Date.now() - t0) / 1000)} s); caption ${caption.length} chars; cover ${links.cover ? 'yes' : 'no (Instagram picks a frame)'}. AI label ${LABEL ? 'taken' : 'not sent'}. NOTHING WAS PUBLISHED (the container expires unused in 24 h).`); process.exit(0); }
+if (DRY) { console.log(`DRY RUN OK: ${ACCOUNT} took the ${PICS ? children.length + ' pictures' : 'video'} and Instagram processed ${PICS ? 'them' : 'it'} (container ${cid}, ${Math.round((Date.now() - t0) / 1000)} s); caption ${caption.length} chars; cover ${PICS ? 'the first picture' : links.cover ? 'yes' : 'no (Instagram picks a frame)'}. AI label ${LABEL ? 'taken' : 'not sent'}. NOTHING WAS PUBLISHED (the container expires unused in 24 h).`); process.exit(0); }
 
 // 7. publish (once): the account again, then the app's row for this reel, then Instagram
 await lookFirst();

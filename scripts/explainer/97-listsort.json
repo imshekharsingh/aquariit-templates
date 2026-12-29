@@ -1,8 +1,10 @@
 {
-  "capture": { "noGpu": true },
+ "capture": {
+  "noGpu": true
+ },
  "name": "showreel-97-listsort",
  "seek": "scripts/explainer/97-listsort.html",
- "style": "Main web reel Tue 29 Dec, the November look (design/nov-look.md, house web-nov-classic): flat ink #121110, Bricolage Grotesque + JetBrains Mono, one amber accent, red only on the jump. A small shop list sits under the question \"Why does your list teleport when you sort?\" at frame 0, its rows already jumping slot to slot in one frame; the question leaves and the card rises; a ring (your eye) is left on an empty slot, red ghosts show where rows were; the fix types in a deck, each row gets an amber outline (its own name), then every row slides to its new place and the ring rides along.",
+ "style": "Main web reel Wed 6 Jan, the November look (design/nov-look.md, house web-nov-classic): flat ink #121110, Bricolage Grotesque + JetBrains Mono, one amber accent, red only on the jump. A small shop list sits under the question \"Why does your list teleport when you sort?\" at frame 0, its rows already jumping slot to slot in one frame; the question leaves and the card rises; a ring (your eye) is left on an empty slot, red ghosts show where rows were; the fix types in a deck, each row gets an amber outline (its own name), then every row slides to its new place and the ring rides along.",
  "dur": 23.7,
  "fps": 60,
  "grain": 4,
@@ -14,7 +16,7 @@
   "speed": 0.86,
   "gap": 0.55
  },
- "caption": "List teleports when you sort it? 🔀 Every row jumps to its new place in one frame, so your eye loses the one you were watching.\n\nWrap the sort in a view transition and give each row its own name. The browser snapshots the old list and the new one, and slides every row from its old place to its new place:\n\nli {\n  view-transition-name: match-element;\n}\n\nif (document.startViewTransition) {\n  document.startViewTransition(sortList);\n} else {\n  sortList();\n}\n\nmatch-element gives every row its own name, so you don't write item1, item2, item3. Older browsers simply skip the slide and sort as before.\n\nWorks on tables, leaderboards and to-do lists.\n\nSource: MDN, view-transition-name and Document.startViewTransition().\n\nSend this to whoever built your shop's sort button.\n\nFollow for a one-line fix every day.\nTomorrow: the ticker that jumps every time it loops\n\nSlide or snap: which do you want on sort? 👇",
+ "caption": "You sort a shop by price, and every item teleports 🔀 Each row jumps to its new place in one frame, so your eye loses the one you were watching.\n\nWrap the sort in a CSS view transition and give each row its own name. The browser snapshots the old list and the new one, and slides every row from its old place to its new place:\n\nli {\n  view-transition-name: match-element;\n}\n\nif (document.startViewTransition) {\n  document.startViewTransition(sortList);\n} else {\n  sortList();\n}\n\nmatch-element gives every row its own name, so you don't write item1, item2, item3. Older browsers simply skip the slide and sort as before.\n\nWorks on tables, leaderboards and to-do lists.\n\nSource: MDN, view-transition-name and Document.startViewTransition().\n\nSend this to whoever built your shop's sort button.\n\nFollow for a one-line fix every day.\nWhich should we fix first: the popup that loses your place, or the Send button you tap twice? 👇",
  "keywords": [
   "list jumps when sorting",
   "animate list reorder css",
@@ -42,7 +44,7 @@
   }
  ],
  "series": {
-  "n": 87
+  "label": "SHOP LIST, SORTED BY PRICE"
  },
  "qa": {
   "subject": [

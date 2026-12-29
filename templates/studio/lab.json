@@ -52,24 +52,6 @@
      "what": "The November look again, with a small question and a big card"
     }
    ]
-  },
-  {
-   "id": "web-headshake",
-   "kind": "reel",
-   "ch": "web",
-   "reel": "showreel-106-headshake",
-   "title": "header shakes",
-   "versions": [
-    {
-     "v": "V1",
-     "file": "showreel-106-headshake-v1",
-     "what": "Big title, small card"
-    },
-    {
-     "v": "V2",
-     "what": "Small title, big card"
-    }
-   ]
   }
  ]
 }

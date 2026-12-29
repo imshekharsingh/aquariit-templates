@@ -1,0 +1,466 @@
+{
+ "scenes": [
+  {
+   "scene": "mail",
+   "line": 0,
+   "at": 0.12,
+   "d": 3.33,
+   "w": [
+    [
+     "your",
+     0.12
+    ],
+    [
+     "emails",
+     0.3
+    ],
+    [
+     "land",
+     0.64
+    ],
+    [
+     "in",
+     0.98
+    ],
+    [
+     "spam",
+     1.14
+    ],
+    [
+     "often",
+     1.88
+    ],
+    [
+     "just",
+     2.12
+    ],
+    [
+     "one",
+     2.36
+    ],
+    [
+     "thing",
+     2.62
+    ],
+    [
+     "is",
+     2.8
+    ],
+    [
+     "missing",
+     2.96
+    ]
+   ],
+   "from": 0,
+   "to": 3.6667
+  },
+  {
+   "scene": "two",
+   "line": 1,
+   "at": 4.0,
+   "d": 4.42,
+   "w": [
+    [
+     "anyone",
+     4.0
+    ],
+    [
+     "can",
+     4.24
+    ],
+    [
+     "write",
+     4.5
+    ],
+    [
+     "your",
+     4.68
+    ],
+    [
+     "name",
+     4.84
+    ],
+    [
+     "on",
+     5.04
+    ],
+    [
+     "an",
+     5.26
+    ],
+    [
+     "email",
+     5.4
+    ],
+    [
+     "so",
+     5.98
+    ],
+    [
+     "a",
+     6.22
+    ],
+    [
+     "mailbox",
+     6.44
+    ],
+    [
+     "needs",
+     6.76
+    ],
+    [
+     "proof",
+     7.06
+    ],
+    [
+     "that",
+     7.32
+    ],
+    [
+     "its",
+     7.56
+    ],
+    [
+     "really",
+     7.74
+    ],
+    [
+     "you",
+     7.9
+    ]
+   ],
+   "from": 3.6667,
+   "to": 8.6667
+  },
+  {
+   "scene": "trays",
+   "line": 2,
+   "at": 8.97,
+   "d": 4.9,
+   "w": [
+    [
+     "that",
+     8.97
+    ],
+    [
+     "proof",
+     9.21
+    ],
+    [
+     "is",
+     9.43
+    ],
+    [
+     "a",
+     9.67
+    ],
+    [
+     "kind",
+     9.77
+    ],
+    [
+     "of",
+     9.95
+    ],
+    [
+     "signature",
+     10.09
+    ],
+    [
+     "gmail",
+     11.01
+    ],
+    [
+     "asks",
+     11.19
+    ],
+    [
+     "every",
+     11.53
+    ],
+    [
+     "sender",
+     11.87
+    ],
+    [
+     "for",
+     12.09
+    ],
+    [
+     "it",
+     12.39
+    ],
+    [
+     "and",
+     12.51
+    ],
+    [
+     "its",
+     12.65
+    ],
+    [
+     "usually",
+     12.83
+    ],
+    [
+     "free",
+     13.07
+    ],
+    [
+     "to",
+     13.29
+    ],
+    [
+     "set",
+     13.43
+    ],
+    [
+     "up",
+     13.57
+    ]
+   ],
+   "from": 8.6667,
+   "to": 14.0833
+  },
+  {
+   "scene": "mailgood",
+   "line": 3,
+   "at": 14.42,
+   "d": 3.21,
+   "w": [
+    [
+     "with",
+     14.42
+    ],
+    [
+     "it",
+     14.6
+    ],
+    [
+     "your",
+     15.08
+    ],
+    [
+     "emails",
+     15.22
+    ],
+    [
+     "have",
+     15.52
+    ],
+    [
+     "a",
+     15.78
+    ],
+    [
+     "better",
+     15.88
+    ],
+    [
+     "chance",
+     16.0
+    ],
+    [
+     "of",
+     16.28
+    ],
+    [
+     "reaching",
+     16.5
+    ],
+    [
+     "the",
+     16.7
+    ],
+    [
+     "inbox",
+     16.92
+    ]
+   ],
+   "from": 14.0833,
+   "to": 17.8333
+  },
+  {
+   "scene": "endmail",
+   "line": 4,
+   "at": 18.18,
+   "d": 3.5,
+   "w": [
+    [
+     "not",
+     18.18
+    ],
+    [
+     "sure",
+     18.34
+    ],
+    [
+     "you",
+     18.52
+    ],
+    [
+     "have",
+     18.66
+    ],
+    [
+     "it",
+     18.82
+    ],
+    [
+     "send",
+     19.28
+    ],
+    [
+     "us",
+     19.38
+    ],
+    [
+     "your",
+     19.54
+    ],
+    [
+     "website",
+     19.66
+    ],
+    [
+     "and",
+     20.02
+    ],
+    [
+     "well",
+     20.3
+    ],
+    [
+     "tell",
+     20.54
+    ],
+    [
+     "you",
+     20.68
+    ],
+    [
+     "whats",
+     20.84
+    ],
+    [
+     "missing",
+     21.1
+    ]
+   ],
+   "from": 17.8333,
+   "to": 23.38
+  }
+ ],
+ "caps": [
+  {
+   "from": 0,
+   "to": 1.82,
+   "lines": [
+    "Your emails",
+    "{o:land in spam.}"
+   ]
+  },
+  {
+   "from": 1.82,
+   "to": 3.6667,
+   "lines": [
+    "Often, just one thing",
+    "is missing."
+   ]
+  },
+  {
+   "from": 3.6667,
+   "to": 5.92,
+   "lines": [
+    "Anyone can write",
+    "{o:your name} on an email."
+   ]
+  },
+  {
+   "from": 5.92,
+   "to": 7.26,
+   "lines": [
+    "So a mailbox",
+    "needs {b:proof}"
+   ]
+  },
+  {
+   "from": 7.26,
+   "to": 8.6667,
+   "lines": [
+    "that it's really you."
+   ]
+  },
+  {
+   "from": 8.6667,
+   "to": 10.95,
+   "lines": [
+    "That proof is",
+    "a kind of {b:signature.}"
+   ]
+  },
+  {
+   "from": 10.95,
+   "to": 12.45,
+   "lines": [
+    "Gmail asks",
+    "every sender for it,"
+   ]
+  },
+  {
+   "from": 12.45,
+   "to": 14.0833,
+   "lines": [
+    "and it's {o:usually free}",
+    "to set up."
+   ]
+  },
+  {
+   "from": 14.0833,
+   "to": 16.22,
+   "lines": [
+    "With it, your emails",
+    "have a better chance"
+   ]
+  },
+  {
+   "from": 16.22,
+   "to": 17.8333,
+   "lines": [
+    "of {b:reaching the inbox.}"
+   ]
+  },
+  {
+   "from": 17.8333,
+   "to": 19.22,
+   "lines": [
+    "Not sure you have it?"
+   ]
+  },
+  {
+   "from": 19.22,
+   "to": 19.96,
+   "lines": [
+    "{b:Send us your website,}"
+   ]
+  },
+  {
+   "from": 19.96,
+   "to": 21.83,
+   "lines": [
+    "and we'll tell you",
+    "{b:what's missing.}"
+   ]
+  },
+  {
+   "from": 21.83,
+   "to": 24.38,
+   "lines": [
+    "{b:Message us}",
+    "your website link."
+   ]
+  }
+ ],
+ "end": 23.38,
+ "frames": 281
+}

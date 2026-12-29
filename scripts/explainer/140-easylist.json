@@ -1,0 +1,190 @@
+{
+ "name": "showreel-140-easylist",
+ "seek": "scripts/explainer/140-easylist.html",
+ "style": "Main web reel, one real 3D object. A shop till at night: a new row opens its own space, a deleted row folds shut, the total counts to its number.",
+ "dur": 21.3,
+ "fps": 60,
+ "grain": 4,
+ "vignette": true,
+ "cover": 0.42,
+ "voice": {
+  "text": "Why do good lists feel so easy? One: a new row opens its own space, so you see where it landed. Two: a deleted row folds shut, so you see what went. Three: the total counts to its number, it never just changes. Send these to whoever built your shopping cart.",
+  "voice": "af_heart",
+  "speed": 0.88,
+  "gap": [
+   0.66,
+   0.75,
+   0.82,
+   0.68,
+   0.85
+  ]
+ },
+ "caption": "Three small motions that make a shopping cart easy to follow 🧾\n\n1. A new row opens its own space\nli { height: 56px; overflow: hidden; transition: height .35s; }\n@starting-style { li { height: 0; } }\n\n2. A deleted row folds shut. Remove it when the fold is done\nli.gone { height: 0; }\n\n3. The total counts to its number\n@property --n { syntax: \"<integer>\"; inherits: false; initial-value: 0; }\n.total { --n: 1420; transition: --n .6s; counter-reset: n var(--n); }\n.total::after { content: counter(n); }\n\nKeep the final total as real text for screen readers, and skip the motion for people who ask for less.\n\nSources: MDN, @starting-style and @property.\n\nSend these to whoever built your shopping cart.\n\nFollow for small motions that feel good.\nWhich app has the best list? 👇",
+ "keywords": [
+  "css list animation",
+  "starting-style css",
+  "css property counter",
+  "animate list items",
+  "shopping cart ui",
+  "web design",
+  "css"
+ ],
+ "hashtags": [
+  "#uidesign",
+  "#microinteractions",
+  "#webdev",
+  "#cssanimation",
+  "#frontend"
+ ],
+ "sources": [
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/@starting-style",
+   "note": "start values for an element's first style update, so an entry can transition"
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/@property",
+   "note": "a registered integer custom property can be transitioned"
+  }
+ ],
+ "series": {
+  "n": 94,
+  "label": "THREE SMALL MOTIONS",
+  "hot": "#ffb547",
+  "follow": "small motions that feel good"
+ },
+ "qa": {
+  "subject": [
+   14,
+   276,
+   524,
+   612
+  ],
+  "palette": {
+   "look": "none",
+   "ground": [
+    "#0f1218",
+    "#0c0d12"
+   ],
+   "lead": "#ffb547",
+   "support": [
+    "#2b2829",
+    "#7a2418",
+    "#20212a"
+   ],
+   "text": "#f6f2ea",
+   "hot": "#ff6656"
+  },
+  "focus": {
+   "demo": [
+    14,
+    276,
+    524,
+    612
+   ],
+   "subject": [
+    14,
+    276,
+    524,
+    612
+   ],
+   "from": 2.6,
+   "to": 8.6
+  },
+  "edges_ok": [
+   {
+    "from": 0,
+    "to": 25,
+    "sides": [
+     "left",
+     "right"
+    ],
+    "why": "one real object: the till runs close to both sides of the picture, as it would in a photo; no words near the edge"
+   }
+  ]
+ },
+ "max_len": 25,
+ "sound": "real",
+ "capture": {
+  "noGpu": true
+ },
+ "calm": {
+  "dur": 21.215999999999998,
+  "beats": [
+   [
+    0,
+    2.412,
+    "the question"
+   ],
+   [
+    2.412,
+    16.566,
+    "three small motions"
+   ],
+   [
+    16.566,
+    21.215999999999998,
+    "all together"
+   ]
+  ],
+  "steps": [
+   [
+    0,
+    2.412
+   ],
+   [
+    2.412,
+    7.414999999999999
+   ],
+   [
+    7.414999999999999,
+    11.814
+   ],
+   [
+    11.814,
+    16.566
+   ],
+   [
+    16.566,
+    21.215999999999998,
+    "loop"
+   ]
+  ],
+  "moves": [
+   [
+    2.262,
+    2.8120000000000003,
+    "headline: the caption takes its place"
+   ],
+   [
+    0,
+    0.74,
+    "a row in, a row out, the total, at real speed"
+   ],
+   [
+    17.266,
+    17.916,
+    "a row in, the total counts"
+   ],
+   [
+    19.666,
+    20.316,
+    "a row out, the total counts; the film loops"
+   ],
+   [
+    3.637,
+    4.737,
+    "the new row opens its space"
+   ],
+   [
+    8.777,
+    9.677,
+    "the row folds shut"
+   ],
+   [
+    12.976,
+    14.376000000000001,
+    "the total counts"
+   ]
+  ]
+ }
+}

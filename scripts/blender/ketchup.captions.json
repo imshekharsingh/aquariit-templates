@@ -1,0 +1,66 @@
+{
+ "series": "c3",
+ "ep": 18,
+ "plain": true,
+ "size": 1.2,
+ "shade": 0.6,
+ "hook": [
+  [
+   "Don't smack",
+   "the ketchup.",
+   "Shake it first."
+  ],
+  0,
+  3.15
+ ],
+ "title": [
+  [],
+  3.3,
+  3.3
+ ],
+ "captions": [
+  [
+   3.45,
+   5.8,
+   "Turns out, ketchup\nacts like a solid,"
+  ],
+  [
+   5.92,
+   7.6,
+   "until you push it\nhard enough."
+  ],
+  [
+   7.72,
+   9.8,
+   "Then it gets much\nthinner, and it runs."
+  ],
+  [
+   10.15,
+   11.45,
+   "So wake it up first."
+  ],
+  [
+   11.6,
+   12.6,
+   "Lid on."
+  ],
+  [
+   12.7,
+   14.05,
+   "Shake it hard."
+  ],
+  [
+   14.5,
+   16.3,
+   "Now tilt it, and it pours."
+  ]
+ ],
+ "end": [
+  [
+   "Shake first.",
+   "Then pour."
+  ],
+  "top",
+  17.15
+ ]
+}
