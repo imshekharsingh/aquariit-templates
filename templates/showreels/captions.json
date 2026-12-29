@@ -12519,17 +12519,18 @@
    "by": "coordinator 28 Dec 19:57 IST (frames)",
    "at": "2026-12-28T14:27:02Z"
   },
-  "askNote": "New film for this day: the whole title is bright from the first frame. Please play it with sound: nobody has listened to it yet."
+  "askNote": "New film for this day: the whole title is bright from the first frame. Please play it with sound: nobody has listened to it yet.",
+  "standsInFor": "showreel-135-popcornpick"
  },
  "showreel-135-popcornpick": {
   "channel": "web",
-  "postOn": "2027-01-07",
+  "postOn": "2027-01-06",
   "postAt": "14:00",
-  "hidden": true,
+  "hidden": false,
   "caption": "Layout shifts when you select a card? 🍿 The picked card gets a border, and a border is part of the box. So the card grows, and everything below it moves.\n\nBorder vs outline: use an outline here.\n\n.card.picked {\n  outline: 3px solid gold;\n}\n\nAn outline never takes up space, so nothing has to move. It follows your rounded corners too.\n\nKeep a different outline for keyboard focus, so people can still tell the two apart.\n\nWorks on sizes, plans and photos.\n\nSource: MDN, outline.\n\nSend this to whoever built your shop.\n\nFollow for a one-line fix every day.\nWhich should we fix first: the Send button you tap twice, or FAQ answers that pile up? 👇",
   "aiLabel": false,
-  "about": "The picked card gets a border, so it grows and pushes the cards below. Fix: an outline, which takes no space. Main web reel for Thu 7 Jan.",
-  "concept": "Main web reel Thu 7 Jan, one real 3D object: a cinema snack counter. The picked popcorn size gets a border, shoves the sizes below it and the bulbs turn red; with an outline nothing moves and they stay warm.",
+  "about": "The picked card gets a border, so it grows and pushes the cards below. Fix: an outline, which takes no space. Main web reel for Wed 6 Jan.",
+  "concept": "Main web reel Wed 6 Jan, one real 3D object: a cinema snack counter. The picked popcorn size gets a border, shoves the sizes below it and the bulbs turn red; with an outline nothing moves and they stay warm.",
   "hashtags": [
    "#css",
    "#uidesign",
@@ -12560,7 +12561,13 @@
   "cover": {
    "image": "scripts/cover/art/showreel-135-popcornpick.jpg"
   },
-  "askNote": "New film for Thu 7 Jan: a real cinema snack counter with popcorn tubs, dark like the bike film. Please play it with sound: nobody has listened to it yet."
+  "askNote": "Richer look: a real cinema snack counter with popcorn tubs instead of a flat card, same words and voice. It takes the place of the flat film for Wed 6 Jan once you approve it. Please play it with sound: nobody has listened to it yet.",
+  "looked": {
+   "ok": true,
+   "line": "Looked at in frames: the picked size pushes the others and the bulbs turn red, then nothing moves. Dark like the bike film. Nobody has listened to it yet, so please play it with sound.",
+   "by": "coordinator 29 Dec 10:44 IST (frames)",
+   "at": "2026-12-29T05:14:50Z"
+  }
  },
  "showreel-tech-air-purifier": {
   "channel": "tech",
