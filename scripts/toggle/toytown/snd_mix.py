@@ -1,4 +1,6 @@
-NAME='toytown3';TT=16.5
+NAME='toytown5';TT=14.9
+DROP=[1,3,5,7,9,*range(385,445,2),*range(470,495,2)]          # pictures left out of the night and the early morning: every sound moves with them
+M=lambda x:x-sum(d<x*30 for d in DROP)/30
 import sys,subprocess
 import numpy as np
 from scipy.io import wavfile
@@ -37,10 +39,11 @@ def cut(k,a,b,lo=120,hi=9000,fi=.01,fo=.08):
     y=load(k)[int(a*SR):int(b*SR)]; y=flt(np.concatenate([np.zeros((2000,2)),y,np.zeros((2000,2))]),lo,hi)[2000:-2000]; v=np.arange(len(y))/SR; L=len(y)/SR
     return y*(np.minimum(1,v/fi)*np.minimum(1,(L-v)/fo))[:,None]
 nm=lambda x:x/abs(x).max(); nr=lambda x:x/rms(x)
-def put(n,x,t0,d,pan=0.): add(n,x*db(d)*np.array([1-pan,1+pan]),t0)
+def put(n,x,t0,d,pan=0.): add(n,x*db(d)*np.array([1-pan,1+pan]),M(t0))
 SW=nm(start(cut('389702',.15,.55,90,8000))[:int(.16*SR)])            # a soft key: the switch
 put('switch',SW,.60,-7,0); put('switch',SW,15.0,-8,0)
 # the train: rails and wheels, as fast as the train goes, softer when it is far, dull inside the hill
+t=t+5/30      # five early pictures are left out as well
 def sp(x): return ease((x-.75)/1.7)*(1-ease((x-10.8)/1.9))
 v=sp(t); tr=reach(nr(cut('402074',.05,5.7,170,6500,.01,.01)),22); q=warp(tr,np.maximum(.03,.35+.62*v)); q=q[:N]
 P=np.interp(t,[0,2,3.3,4.6,5.4,6.6,8.2,9.6,11,16.5],[.1,.25,.45,.45,.3,-.25,-.45,-.45,-.2,0]); Gd=np.interp(t,[0,2.2,3.6,5.3,5.7,6.4,6.9,8.5,10,11.5,16.5],[0,0,-2.5,-6,-13,-13,-7,-5,-2.5,0,0])
@@ -54,13 +57,13 @@ put('bridge',nr(cut('155390',2.,3.25,300,5000,.12,.2)),1.45,-33,.45); put('bridg
 W1=nm(cut('417752',.12,3.2,130,9000,.004,1.2)); put('whale',W1,3.88,-8,.2); W2=nm(pitch(cut('417752',.15,1.7,110,6000,.02,.9),-4)); put('whale',W2,5.0,-14,.2)
 gl=nr(cut('379082',.1,5.6,900,8000,.6,1.2)); put('gulls',gl,14.95,-35,.3)
 # the big wheel and the turbines: a hub ticking round, slow, closer and further
-rt=load('433861'); rt=nr(flt(rt,700,9000)); e=ss(5.1,6.6,t)*(1-ss(14.0,15.1,t)); r_=reach(rt,17)[:N]; add('wheel',np.clip(r_,-6,6)*db(-39)*(e*(1-.5*ss(6.8,8.5,t)+.35*ss(10.6,11.4,t)))[:,None]*np.array([.8,1.2]),0)
+rt=load('433861'); rt=nr(flt(rt,700,9000)); e=ss(5.1,6.6,t)*(1-ss(13.4,14.2,t)); r_=reach(rt,17)[:N]; add('wheel',np.clip(r_,-6,6)*db(-39)*(e*(1-.5*ss(6.8,8.5,t)+.35*ss(10.6,11.4,t)))[:,None]*np.array([.8,1.2]),0)
 BU=nm(cut('426225',.8,2.0,180,5000,.10,.45))
 for i,x in enumerate((6.75,7.5,8.75,10.0,11.25,12.5)): put('balloon',BU,x,-19-1.6*i,-.4+.05*i)
-cr=nr(cut('134772',1.5,8.,2500,6500,.5,.5)); put('night',cr*ss(0,1.6,np.arange(len(cr))/SR)[:,None]*(1-ss(5.3,6.4,np.arange(len(cr))/SR))[:,None],9.0,-35,-.2)
+cr=nr(cut('134772',1.5,8.,2500,6500,.5,.5)); put('night',cr*ss(0,1.6,np.arange(len(cr))/SR)[:,None]*(1-ss(4.4,5.3,np.arange(len(cr))/SR))[:,None],9.0,-35,-.2)
 put('clock',nm(cut('219047',.05,3.6,200,5000,.003,1.6)),12.35,-19,-.15)                   # one bell: the train is home
 put('goodnight',nm(start(cut('378211',4.0,4.7,300,7000))[:int(.12*SR)]),12.96,-15,-.25)     # one lamp out
 ck=start(flt(load('268018'),350,7000))[:int(1.2*SR)]; vv=np.arange(len(ck))/SR; put('cock',nm(ck*(1-ss(.8,1.2,vv))[:,None]),15.22,-15,.2)
-m=np.roll(sum(lay.values()),-int(8.2*SR),0);G=10**(2.2/20)
+m=np.roll(sum(lay.values()),-int(round(M(8.2)*SR)),0);G=10**(2.2/20)
 e=maximum_filter1d(abs(m*G).max(1),int(.060*SR),mode='wrap');q=uniform_filter1d(np.minimum(1,.70/np.maximum(e,1e-9)),int(.060*SR),mode='wrap');m=np.clip(m*G*q[:,None],-.76,.76)
 assert np.isfinite(m).all();print('limiter',round(20*np.log10(q.min()),1),'seam',abs(m[0]-m[-1]).max());wavfile.write(sys.argv[1],SR,(m*32767).astype('int16'))
