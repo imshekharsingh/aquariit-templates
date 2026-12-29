@@ -8,6 +8,8 @@ Format (at most 6 lines):
 
 
 
+## 29 Dec 2026 ~11:45 IST · claude/project-thread-hz8qq0 · 132, 137 and 138 out of the render queue for now
+- They get a new last line ("Follow for small motions that feel good", coordinator) and go back in once scripts/kit/series.js can draw it.
 ## 29 Dec 2026 ~11:35 IST · claude/project-thread-hubgp9 · 135 final: Thu 7 Jan, Nº 96
 - Wins over the two entries below: 135-popcornpick takes Thu 7 Jan, Nº 96 ("Run web", 11:23 IST), hidden until its new render is stored. It will stand in for 132-mapglide; the thread that shows 132 sets standsInFor. 119 points at nothing now.
 
