@@ -28,14 +28,21 @@ export function extras({ ms, jobs }) {
   return out;
 }
 // both reads are extras: when one fails, the free limits above still go to the app
-// runs Cloudflare cut off for using too much processor time in the last 3 hours (26 Dec 2026: 10 between 1:50 and 3:18 PM). One is made up for 2 minutes later; many in a row delay an upload
-export const cutCard = (runs, now) => { const n = (runs || []).filter((r) => r.status === 'exceededResources' && now - Date.parse(r.datetime) < 3 * 36e5).length;
-  return n >= 3 ? [{ id: 'limit-timer-cut', level: n >= 10 ? 90 : 70, title: `The app\u2019s timer was cut off ${n} times`, text: 'In the last 3 hours. Uploads can start a few minutes late; the studio is on it.' }] : []; };
+// runs Cloudflare cut off for using too much processor time. Two timers: the small one (odd minutes) starts the uploads, the app's does everything else and steps in when the small one is
+// silent. A red card only when an upload is at risk (client, 29 Dec 2026, asked "what's needed here" about nine cut-offs of the app's timer that touched no upload): the small one is cut
+// off again and again, or it is silent while the app's timer, its backup, is being cut off. Otherwise one quiet line in the Limits list, cutNote
+export const isSmall = (r) => (r.cron ? /^1-59\/2 /.test(r.cron) : new Date(r.datetime).getUTCMinutes() % 2 === 1);
+const cutIn3h = (runs, now) => (runs || []).filter((r) => r.status === 'exceededResources' && now - Date.parse(r.datetime) < 3 * 36e5);
+export const cutCard = (runs, now) => { const cut = cutIn3h(runs, now), small = cut.filter(isSmall).length, app = cut.length - small, ago = (r) => now - Date.parse(r.datetime);
+  const silent = app >= 3 && !runs.some((r) => isSmall(r) && r.status === 'success' && ago(r) < 45 * 6e4);   // Cloudflare's list runs a few minutes behind, so 45 minutes, not 5
+  return small >= 3 || silent ? [{ id: 'limit-timer-cut', level: small >= 10 || silent ? 90 : 70, title: 'Uploads may start a few minutes late', text: `The timer that starts them ${silent ? 'has stopped' : `was cut off ${small} times in the last 3 hours`}.`, act: 'Nothing for you to do; the studio is on it.' }] : []; };
+export const cutNote = (runs, now) => { const n = cutIn3h(runs, now).filter((r) => !isSmall(r)).length;
+  return n && !cutCard(runs, now).length ? [{ id: 'limit-timer-note', p: null, text: `App timer: ${n} ${n === 1 ? 'run' : 'runs'} stopped early in the last 3 hours. Numbers and comments can come a little later; uploads have their own timer and are fine` }] : []; };
 async function timerRuns(now) {
   try {
     const H = { Authorization: 'Bearer ' + process.env.CLOUDFLARE_API_TOKEN, 'Content-Type': 'application/json' }, API = 'https://api.cloudflare.com/client/v4';
     const acct = (process.env.CLOUDFLARE_ACCOUNT_ID || '').trim() || (await (await fetch(API + '/accounts', { headers: H })).json()).result?.[0]?.id;
-    const query = `{viewer{accounts(filter:{accountTag:"${acct}"}){s:workersInvocationsScheduled(limit:2000,filter:{datetime_geq:"${new Date(now - 864e5).toISOString()}"}){cpuTimeUs datetime status}}}}`;
+    const query = `{viewer{accounts(filter:{accountTag:"${acct}"}){s:workersInvocationsScheduled(limit:2000,filter:{datetime_geq:"${new Date(now - 864e5).toISOString()}"}){cpuTimeUs datetime status cron}}}}`;
     const j = await (await fetch(API + '/graphql', { method: 'POST', headers: H, body: JSON.stringify({ query }) })).json(); return (j.data?.viewer?.accounts?.[0]?.s || []);
   } catch { return null; }
 }
@@ -74,7 +81,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const u = await figures(Date.now()), rows = judge(u), top = (o) => Math.max(0, ...Object.values(o));
   if (process.argv[2] === 'week') { console.log(`WEEK busiest day: ${top(u.days.req)} app requests of 100,000; ${(top(u.days.rd) / 1e6).toFixed(2)} million database rows read of 5; ${top(u.days.wr)} written of 100,000`); console.log(`WEEK video store: ${u.storeGB.toFixed(1)} GB now; this month's average ends near ${u.month.end.toFixed(1)} of 10 GB`); return; }
   for (const r of rows) console.log('LIMIT ' + r.text); const hot = rows.filter((r) => r.p >= WARN); for (const r of hot) console.log('ALERT ' + r.text); console.log(hot.length ? '' : 'LIMITS OK');
-  const runs = await timerRuns(Date.now()), all = everything(rows, extras({ ms: runs && runs.map((x) => x.cpuTimeUs / 1000), jobs: await renderJobs(Date.now()) })); for (const x of all.filter((y) => y.p === null)) console.log('ALSO ' + x.text);
+  const runs = await timerRuns(Date.now()), all = everything(rows, [...extras({ ms: runs && runs.filter((x) => !isSmall(x)).map((x) => x.cpuTimeUs / 1000), jobs: await renderJobs(Date.now()) }), ...cutNote(runs, Date.now())]); for (const x of all.filter((y) => y.p === null)) console.log('ALSO ' + x.text);
   if (process.env.STAGE_KEY) {   // always sent, an empty list too: that is what takes the card away again
     const r = await fetch((process.env.SITE_BASE || 'https://templates.aquariit.com') + '/api/critical', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Stage-Key': process.env.STAGE_KEY }, body: JSON.stringify({ kind: 'limit', items: [...cards(rows), ...cutCard(runs, Date.now()), ...storeCard(+process.env.STORE_NOW_GB || 0)], all }) }).catch((e) => ({ ok: false, status: e.message }));
     console.log(`CRITICAL CARD: ${r.ok ? `sent, ${hot.length} item(s)` : `not taken (${r.status})`}`); if (hot.length && !r.ok) throw new Error('a limit is close and the app did not take the card');   // the failed run is mailed by GitHub
