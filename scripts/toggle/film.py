@@ -29,6 +29,9 @@ def main(piece, out, film=None):
     run('bash', os.path.join(HERE, 'make.sh'), piece, out)
     want = json.load(open(ref))
     pics, level = look(out)
+    if want.get('first') is True:   # {"first": true}: nobody has a full film yet; this one is looked at afterwards, then --learn writes the real check.json before any release
+        print(f'FILM {piece}: {os.path.getsize(out)} bytes, first filming, {len(pics)} pictures and {len(level)} levels, NOT compared: look at it before it goes anywhere')
+        return
     old = np.array([list(bytes.fromhex(p)) for p in want['pics']])
     if pics.shape != old.shape or len(level) != len(want['level']):
         sys.exit(f'{len(pics)} pictures and {len(level)} levels, the checked film has {len(old)} and {len(want["level"])}')
