@@ -1606,7 +1606,7 @@ function commentsOf(env) {
 // Direct messages, Instagram only (src/messages.js): read when the client opens them, nothing kept; the same keys as the comments
 const CH_WORD = { web: 'Web', tech: 'Tech', c3: 'Turns Out', story: 'One Last Thing', toggle: 're.toggle', aquarii: 'Aquarii Technologies' };
 function messagesOf(env) {
-  return messages(env, { channels: YT_CHANNELS, ours: Object.values(AUTO_CONFIG.channels || {}).map((c) => c.account).filter(Boolean), key: (ch) => igKey(env, ch),
+  return messages(env, { channels: YT_CHANNELS, often: ['aquarii'], ours: Object.values(AUTO_CONFIG.channels || {}).map((c) => c.account).filter(Boolean), key: (ch) => igKey(env, ch),
     notify: async (chs, key) => { const db = await notifyDb(env), l = chs.map((c) => CH_WORD[c] || c), on = l.length > 1 ? l.slice(0, -1).join(', ') + ' and ' + l[l.length - 1] : l[0];
       return sendType(env, db, 'message', key, { title: 'New Instagram message', body: 'On ' + on + '. Open Messages in the Library to read it.', url: '/studio/#library' }); } });
 }
