@@ -57,7 +57,7 @@ def sauce(name,i):
     me.vertices.add(len(v)); me.vertices.foreach_set('co',v.ravel()); me.loops.add(f.size); me.loops.foreach_set('vertex_index',f.ravel()); me.polygons.add(len(f)); me.polygons.foreach_set('loop_start',np.arange(0,f.size,3,dtype='i4')); me.update(); me.validate(); me.shade_smooth(); me.materials.append(SAUCE); me.materials.append(INSIDE); me.polygons.foreach_set('material_index',inside[f].all(1).astype('i4')); old=SK.data; SK.data=me; bpy.data.meshes.remove(old)
 def haze():
     w=S.world.node_tree; out=next(n for n in w.nodes if n.type=='OUTPUT_WORLD'); old=out.inputs[0].links[0].from_socket; b=w.nodes.new('ShaderNodeBackground'); b.inputs[0].default_value=(.335,.47,.335,1); b.inputs[1].default_value=1.; lp=w.nodes.new('ShaderNodeLightPath'); mx=w.nodes.new('ShaderNodeMixShader'); w.links.new(lp.outputs['Is Camera Ray'],mx.inputs[0]); w.links.new(old,mx.inputs[1]); w.links.new(b.outputs[0],mx.inputs[2]); w.links.new(mx.outputs[0],out.inputs[0])
-CUTS=[0,3.3,9.85,14.1,21.6]; END=CUTS[-1]; NECK=Vector((0,0,20.)); e=lambda x,a,b: smooth(x,a,b)
+CUTS=[0,3.3,9.85,14.1,19.7]; END=CUTS[-1]; NECK=Vector((0,0,20.)); e=lambda x,a,b: smooth(x,a,b)
 def place(m,d,roll=0): d=Vector(d).normalized(); BOT.location=m; BOT.rotation_quaternion=(-d).to_track_quat('Z','Y')
 def state(t):
     n=max(i for i in range(4) if t>=CUTS[i]); u=t-CUTS[n]; i=int(round(u*24)); pile=n in(0,3)
@@ -68,14 +68,14 @@ def state(t):
         d=np.array(MOUTH['neck'][1]); d/=np.linalg.norm(d); j=sum(a*math.exp(-5.*(u-q))*math.sin(24*(u-q)) for a,q in zip((.55,.70,.85,1.),KNOCK) if u>q); m=NECK+Vector(d*j); place(m,d); SK.location=m; global BULGE; BULGE=sum(a*(1-math.exp(-22*(u-q)))*(.22+.78*math.exp(-3.4*(u-q))) for a,q in zip((.62,.80,.98),KNOCK) if u>q)*(1-e(u,GIVE+.25,GIVE+1.2)); LAST[0]=None; sauce('neck',min(92,max(0,i-round((GIVE-.1)*24))))
     if n==2:
         (x,_,z),th=shake_at(u); up=Matrix.Translation((x,0,.03+z+1.7*e(u,2.25,2.7)))@Matrix.Translation((0,0,8))@Matrix.Rotation(th,4,'Y')@Matrix.Translation((0,0,-8)); m=up@Vector((0,0,19)); place(m,up.to_3x3()@Vector((0,0,1))); SK.matrix_basis=up; sauce('shake',max(0,i-round(SHAKE0*24)))
-        on=e(u,1.55,2.15); LID.location=(0,0,-(1-on)*3.2); LID.rotation_euler=(0,0,-5.*e(u,1.8,2.45)); LID.hide_render=u<1.2
+        on=e(u,-.7,1.7); LID.location=(0,0,-(1-on)*3.4); LID.rotation_euler=(0,0,-5.*e(u,1.5,2.15))
     else: LID.location=(0,0,0)
     if n==3: m,d,_=pour_at(u); place(m,d); sauce('pour',min(i,178)+FLOWS['pour']['skip'])
     return n
 CK={0:[(0,(6.,-50,32.),(.2,0,5.3),56,(0,-2,4),.5,-1),(3.3,(5.,-46,29.),(.4,0,4.9),57,(0,-3,3.5),.5,0)],
  1:[(3.3,(2.5,-33,35.),(.2,0,21.6),66,(0,-1,20),.4,0),(9.85,(1.5,-30.5,33.5),(.6,0,21.),66,(0,-1,20),.4,0)],
  2:[(9.85,(4.,-56,40.),(0,0,11.5),55,(0,-3,10),.6,0),(14.1,(3.,-54,38.5),(0,0,11.4),55,(0,-3,10),.6,0)],
- 3:[(14.1,(6.,-50,32.),(.2,0,5.3),56,(0,-2,4),.5,1),(17.7,(3.,-47,30.),(.2,0,5.2),56,(0,-3,3.5),.5,0),(21.6,(0.,-43,27.),(.1,0,4.7),62,(0,-3,3.5),.5,0)]}
+ 3:[(14.1,(6.,-50,32.),(.2,0,5.3),56,(0,-2,4),.5,1),(17.2,(3.,-47,30.),(.2,0,5.2),56,(0,-3,3.5),.5,0),(19.7,(0.,-43,27.),(.1,0,4.7),60,(0,-3,3.5),.5,0)]}
 KS={n:[spline([k[0] for k in K],[np.ravel(k[i]) for k in K]) for i in range(1,7)] for n,K in CK.items()}
 def camera_(t,n): p,g,l,f,a,r=[k(t) for k in KS[n]]; view(p,g,float(l[0]),f,float(a[0]),float(r[0]))
 MOV=[BOT,LID,SK,CAM]
