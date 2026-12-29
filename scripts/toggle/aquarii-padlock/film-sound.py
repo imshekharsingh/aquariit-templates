@@ -1,0 +1,75 @@
+"""Sound of a service film: the voice and real CC0 recordings on what moves in the picture. No music, no synth. python film-sound.py <post>"""
+import sys,json,os; TG=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/'; ROOT=TG+'../../'; sys.path.insert(0,ROOT+'scripts/blender/voiced'); import mixlib as M, numpy as np
+D=TG+sys.argv[1]+'/'; R=os.environ['BL_OUT']+'/rec'; os.makedirs(R,exist_ok=True)
+for q in ('scripts/blender/voiced/rec','scripts/sound/foley'):
+    for f in os.listdir(ROOT+q):
+        if f.endswith('.flac') and not os.path.exists(f'{R}/{f}'): os.symlink(os.path.abspath(f'{ROOT}{q}/{f}'),f'{R}/{f}')
+M.REC=R; T=json.load(open(D+'times.json')); m=M.Mix(T['end'])
+def crowd(a,b,g,up=.4,down=.4):
+    t=a
+    while t<b-.3: L=min(5.6,b-t+.3); m.put(t,m.smp('cafe',.2,L,1.,lo=180,hi=2600,fi=up if t==a else .3,fo=down if t+L>b else .4),g,0); t+=5.3
+def pencil(t,s=.7,g=.07,r=1.): m.put(max(0,t),m.smp('pencil_line',.1,s,r,lo=250,hi=6500,fi=.04,fo=.12),g)
+def steps(a,b,g=.035):
+    i=0
+    while a+i*.42<b: m.hit(a+i*.42,'wood1',g,pre=.01,d=.16,rate=1.15+.05*(i%2)); i+=1
+for k,q in enumerate(T['scenes']):
+    if 'line' in q: m.voice(f"{D}voice/line{q['line']}.wav",q['at'])
+    n=q['scene']; a,b=q['from'],q['to']; W=lambda w:[x for x in q['w'] if x[0].startswith(w)][0][1]
+    if k: pencil(a,.7)
+    if n in('slow','endfast'): m.put(a,m.smp('clock_tick',0,b-a,1.,fi=.1,fo=.3),.12)
+    if n in('road','near') or n.startswith('end'): steps(a+.5,b-.4) if n!='road' else [m.hit(a+.4+i*.2,'wood1',.035,pre=.01,d=.12,rate=1.2+.05*(i%2)) for i in range(int((b-a-.6)/.2))]
+    if n in('fake','hundred'): crowd(a,b,.16 if n=='fake' else .08)
+    if n=='fake': pencil(W('arent')-.3,.9,.08,.9)
+    if n=='hundred':
+        for i in range(12): m.hit(W('in')+.4+i*.15,'tap1',.05,pre=.01,d=.12,rate=.9+.03*i)
+    if n in('clock','phone'):
+        c=W('count')-.1 if n=='clock' else W('open')+.4
+        for i in range(int((b-c)*2.5)): m.hit(c+(i+1)*.4,'tap2',.13,pre=.01,d=.12,rate=1.1-.12*(i%2))
+        m.hit(W('off')+.05,'tap1',.1,pre=.01,d=.15)
+    if n=='two': m.put(W('write')-.12,m.smp('pencil_write',.4,1.05,1.,lo=250,hi=6500,fi=.03,fo=.15),.16); m.hit(W('proof')+.15,'tap2',.2,pre=.01,d=.18,rate=.8)
+    if n=='trays': m.hit(W('signature')+.08,'thud',.24,pre=.01,d=.35,hi=3000); m.hit(W('asks')+.38,'paper_slide1',.2,pre=.02,d=.35); m.hit(W('asks')+.4,'wood2',.12,pre=.01,d=.25); m.hit(W('usually')+.28,'paper_slide2',.2,pre=.02,d=.35); m.hit(W('usually')+.3,'wood2',.12,pre=.01,d=.25)
+    if n=='pwd':
+        z=a+.25
+        while z+.6<b:
+            for i in range(4): m.hit(z+.1+i*.1,'tap1',.07,pre=.005,d=.09,rate=1.1)
+            m.hit(z+.5,'metal_tap',.12,pre=.01,d=.25,rate=.8); z+=.75
+    if n=='lapse': m.hit(W('website')+.2,'thud',.24,pre=.01,d=.4,hi=2500); pencil(W('email')-.05,.35,.14); 
+    if n=='racksok': m.hit(W('when')+.32,'tap2',.18,pre=.01,d=.18,rate=.8)
+    if n=='near':
+        for i in range(3): m.hit(W('copies')+.05+i*.28,'wood1',.1,pre=.01,d=.25,rate=1+.06*i)
+    if n=='fakeline': crowd(a,b,.14); steps(W('buy'),b-.2,.06); m.hit(W('buy')+.12,'tap2',.2,pre=.01,d=.18,rate=.8)
+    if n=='gate': m.hit(W('gate')-.2,'metal_tap',.12,pre=.01,d=.35,rate=.8); m.hit(W('gate')+.05,'wood2',.14,pre=.01,d=.3); steps(W('people')-.2,b-.2,.05)
+    if n in('mail','mailgood'):
+        s0,g=(.5+.12,.42) if n=='mail' else (.5+.12,.34); N=5 if n=='mail' else 8
+        for i in range(N):
+            if a+s0+i*g+.2<b: m.hit(a+s0+i*g+.2,'paper_slide1' if i%2 else 'paper_slide2',.13,pre=.03,d=.28,rate=1+.05*(i%3))
+    if n=='unsigned': m.hit(W('needs')+.12,'tap2',.2,pre=.01,d=.18,rate=.8)
+    if n=='signed': m.hit(W('signature')+.08,'thud',.24,pre=.01,d=.35,hi=3000); m.hit(W('signature')+.08,'paper_slide1',.06,pre=.02,d=.25)
+    if n=='lock': m.hit(W('fix')+.22,'metal_tap',.24,pre=.01,d=.35,rate=.75); m.hit(W('fix')+.23,'wood2',.14,pre=.01,d=.25)
+    if n=='cal':
+        r=W('address')-.35; z=(r-a-.35)/13
+        for i in range(13): m.hit(a+.35+(i+1)*z,'tap1',.045,pre=.01,d=.1,rate=1.1+.02*(i%3))
+        pencil(r,.5,.12)
+    if n=='racksok': m.hit(W('backup')-.1,'metal_tap',.12,pre=.01,d=.3); m.hit(W('backup')+.45,'tap2',.14,pre=.01,d=.15,rate=.8)
+    if n in('check','endcheck'): m.put(a+.4,m.smp('cloth1',0,.7,.8,fi=.15,fo=.3),.06)
+    if n=='lockshop': m.hit(W('padlock')+.1,'tap2',.14,pre=.01,d=.18); m.hit(W('https')+.1,'tap2',.12,pre=.01,d=.18,rate=1.1); m.hit(W('so')+.66,'metal_tap',.24,pre=.01,d=.35,rate=.75); m.hit(W('so')+.66,'wood2',.12,pre=.01,d=.3); steps(.2,1.6,.03)
+    if n in('seal','far'):
+        i=0
+        while .3+i*.85<b:
+            z=.3+i*.85; i+=1
+            if z>a+.3: m.hit(z,'paper_slide1' if i%2 else 'paper_slide2',.10,pre=.02,d=.3)
+    if n=='seal': m.hit(W('seals'),'metal_tap',.16,pre=.01,d=.35,rate=.75); m.hit(W('nobody')+.05,'tap2',.16,pre=.01,d=.18,rate=.8)
+    if n=='far': m.hit(W('who')+.05,'tap2',.18,pre=.01,d=.18,rate=.7)
+    if n=='twins': m.hit(W('scam')+.35,'wood2',.12,pre=.01,d=.25); m.hit(W('scam')+.6,'wood2',.12,pre=.01,d=.25,rate=.94)
+    if n=='addr': [(m.hit(W('letter')+z,'wood1',.15,pre=.01,d=.25,rate=r_)) for z,r_ in((.08,1.1),(.40,.95))]
+    if n=='endlock': m.hit(a+.35,'metal_tap',.13,pre=.01,d=.35,rate=.75)
+    if n=='signin': [m.hit(a+.1+i*.11,'tap1',.09,pre=.005,d=.09,rate=1.1) for i in range(6)]
+    if n=='twodoors': [m.hit(W(w)+z,'metal_tap',.18,pre=.01,d=.35,rate=r_) for w,z,r_ in(('pizza',-.1,.9),('bank',.05,.8))]
+    if n=='leak': m.hit(W('broken')+.1,'wood2',.22,pre=.01,d=.3); m.hit(W('broken')+.25,'thud',.2,pre=.01,d=.35,hi=2500); m.hit(W('password'),'metal_tap',.18,pre=.01,d=.35,rate=1.)
+    if n=='tryall':
+        z0=W('they')-.1; z=max(.35,(b-z0-.35)/4)
+        for i in range(4): m.hit(z0+i*z+.45*z+.1,'metal_tap',.13,pre=.01,d=.25,rate=.85+.03*i); steps(z0+i*z,z0+i*z+.3,.05)
+    if n=='each': [m.hit(W('give')-.1+i*.22+.27,'metal_tap',.14,pre=.01,d=.3,rate=.8+.08*i) for i in range(4)]
+    if n=='ring': [m.hit(W('app')-.1+i*.28+.58,'tap2',.15,pre=.01,d=.18,rate=.9+.06*i) for i in range(4)]
+    if n=='enddoor': m.hit(a+.35,'metal_tap',.13,pre=.01,d=.35,rate=.8)
+m.out(os.environ['BL_OUT']+'/sound.wav')
