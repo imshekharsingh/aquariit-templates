@@ -100,6 +100,8 @@ function stateAt(id, ref) {
 const runsOf = (wf) => [1, 2].flatMap((p) => gh(`actions/workflows/${wf}/runs?per_page=100&page=${p}`).workflow_runs);
 const jobsOf = (id) => gh(`actions/runs/${id}/jobs?per_page=100`).jobs;
 
+// A run GitHub took in but never gave a job, and can't cancel either (29 Dec 2026, "has not been queued yet"), uses no machine: after half an hour it must not hold the line
+export const neverBegan = (r, jobs, now) => r.status === 'queued' && !jobs.length && now - Date.parse(r.created_at) > 30 * MIN;
 // GitHub calls a run whose parts hit the time limit "cancelled", like one stopped by hand; only the parts' notes tell them apart (power bank, 25 Dec 2026)
 export const timeLimitNote = (notes) => notes.some((n) => /exceeded the maximum execution time/i.test(n.message || ''));
 const ranOutOfTime = (id) => jobsOf(id).filter((j) => j.conclusion === 'cancelled').some((j) => timeLimitNote(gh(`check-runs/${j.id}/annotations`)));
@@ -114,7 +116,8 @@ async function main(cmd) {
   const busy = SMALL.flatMap((w) => (w === 'blender-finish.yml' ? finishes : runsOf(w)).filter((x) => x.status !== 'completed'))
     .map((x) => { console.log(`RUNNING ${x.display_title}: 1 machine`); return { machines: 1, until: now + 20 * MIN }; });
   for (const [w, runs] of Object.entries(all)) for (const r of runs.filter((x) => x.status !== 'completed')) {
-    const own = list.find((q) => q.e.workflow === w && !check(q.id, q.e) && isRunOf(q.e, r)), frames = jobsOf(r.id).filter((j) => j.name.startsWith('frames')), left = frames.filter((j) => j.status !== 'completed');
+    const jobs = jobsOf(r.id); if (neverBegan(r, jobs, now)) { console.log(`IGNORED run ${r.id}: queued since ${ist(Date.parse(r.created_at))} IST without a single job`); continue; }
+    const own = list.find((q) => q.e.workflow === w && !check(q.id, q.e) && isRunOf(q.e, r)), frames = jobs.filter((j) => j.name.startsWith('frames')), left = frames.filter((j) => j.status !== 'completed');
     const on = left.filter((j) => j.status === 'in_progress').length, cap = own ? machines(own.e) : 8, n = frames.length ? Math.max(on, Math.min(cap, left.length), 1) : cap;   // no frame jobs listed yet: count what it will take; all done: joining, one machine
     const until = Math.max(now + 20 * MIN, Date.parse(r.run_started_at || r.created_at) + (own ? minutes(own.e) : 150) * MIN);
     busy.push({ machines: n, until }); console.log(`RUNNING ${r.display_title}: ${on} machines now, up to ${n}, about until ${ist(until)} IST (run ${r.id})`);
