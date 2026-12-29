@@ -23,6 +23,11 @@ Format (at most 6 lines):
 - 138-tvcinema is Sun 3 Jan (Nº 92), 137-goodpause Mon 4 Jan (Nº 93), agreed with the web owner thread; new numbers in film and cover. Any render of them with 95 or 97 is out of date.
 - 132-mapglide joins the queue for Thu 7 Jan (Nº 96); 135-popcornpick will stand in for it. calm-check.mjs has an exception for this film only (coordinator; the client was asked and answered on 29 Dec).
 - All three stay hidden until the finished film is checked.
+## 29 Dec 2026 ~11:50 IST · claude/project-thread-bauu45 · One Last Thing Nº 20 "k." joins the render queue
+- A brother who only ever types "k"; his sister finds what he never sent and keeps his secret. Rough cut passed by the coordinator, five changes done (46 s, first "k" at second 3, larger words).
+- Planned Mon 4 Jan 1 PM, hidden until the film is stored and looked at. The half pencil keeps that day until this one is approved (standsInFor comes with the unhide).
+- Way of making: two Blender stills (a blanket, a kitchen table) and a live chat drawn on the phone: scripts/blender/story_k_plates.py, showreel-story-20-k.html.
+
 ## 29 Dec 2026 ~11:30 IST · claude/project-thread-hubgp9 · 135 back on Wed 6 Jan, Nº 95
 - 135-popcornpick keeps Wed 6 Jan and Nº 95: the move to Thu 7 Jan is undone, no new render needed, the stored film is right. From 1 Jan web's main films show three small motions (coordinator, "Run web"); 135 will stand in for the popups film that day and 134 for 137-goodpause on Mon 4 Jan. Those threads set standsInFor in their own releases.
 ## 29 Dec 2026 ~11:25 IST · claude/tech-check-captions · Tech: captions end on a check to do now, two dates change
@@ -5928,9 +5933,11 @@ showreel-c3-why-escalator-brushes (Blender finish run 51511564870, 26.0 s, 38,63
 - 29 Dec 04:34 IST (app thread): re.toggle From sketch to breeze (showreel-toggle-39-sketch-fan), 2027-01-06 19:00, for approval.
 - 29 Dec (access thread): the uploader list (render queue, every 10 min) asks the app about all approvals in one question, not one per reel: about 250 fewer app calls an hour. The database had read 3.6 of its free 5 million rows on 28 Dec, twice the day before. Test: scripts/qa/uploader-list-test.mjs.
 - 29 Dec (access thread): approved by the client 29 Dec 9:28 IST: MODE "live" for the small upload timer (wrangler.uploads.jsonc). Trial 28-29 Dec: 16 of 16 starts matched the app timer. Back: MODE "dry".
+- 29 Dec (desktop app thread): cleaner studio app, part 1 (client 29 Dec 10:30: "add cleaner ops experience to mobile and desktop"). Today: reels that need an OK first, approved ones one quiet line, three or more approved pieces of a channel in one row, one day at a time on a phone, channel pills and order behind one button. Red only for a failure or under 2 hours left (was 6). Uploads (when nothing is paused) and To set up moved to Growth; last posts, Stories and the approved-first-time counts left Today and Calendar. No new database reads.
 - 29 Dec 2026 ~11:15 IST (web build thread): showreel-136-badgespill, the one-big-part web trial for Fri 1 Jan 12:00 (128 spills out of a red badge; three small CSS changes), hidden and in the render queue. The bell is one Blender still (scripts/blender/bellstill.py). Its series tag reads "THREE-LINE FIX" (series.label).
 - 29 Dec 10:20 IST (app thread): Aquarii Technologies film 1 (showreel-aquarii-1-busiest-day), today Tue 29 Dec 18:30, for approval. Its uploads are still off: the app says an approved film waits until they are on (auto-post.json "soon"; take it off when "on" becomes true). Made with Toggle film like the Blender pieces.
 - 29 Dec (uploads thread): picture posts, step 1: pictures.yml and scripts/pictures.mjs bring a locked set of slides into the private store. Nothing uses them yet; no upload code changes.
 - 29 Dec ~11:30 IST (Turns Out): wobbly table to Mon 4 Jan, teapot to Fri 8 Jan (channel direction 30 Dec-5 Jan: tricks people can use go first). Eight captions not approved yet now open with the useful part; film, sources and closing lines unchanged. The ketchup film (scripts/blender/ketchup.py, not rendered) waits.
 - 29 Dec (uploads thread): re.toggle goes from every two hours to one approved piece a day at 7 PM IST ("queue_at" in design/auto-post.json); 31 Dec has two (Snooze 7 PM, New Year 11 PM). The studio order is queueNo in captions.json. Approvals stay valid. Back: remove "queue_at".
 - 29 Dec (uploads thread): Aquarii Technologies is switched on for Instagram and Shorts after its key check, YouTube check and the first film's dry run passed. Only his approval in the app releases a film.
+- 29 Dec 11:42 IST (app thread): Aquarii Technologies film 2 (showreel-aquarii-2-reach-the-inbox), 2026-12-30 18:30, for approval.

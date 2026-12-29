@@ -89,8 +89,8 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     window.HOLDS = [[DUR - 1.7, DUR, 'keep frame: the page is used, and everything is dark']];
     PH = []; var cur = [];
     WORDS.forEach(function(w, i){ cur.push(i); if (/[.?!]$/.test(w.d) || i === WORDS.length - 1) {
-      // long lines break at every comma, so a caption is never more than two rows
-      if (cur.length > 8) { var part = []; cur.forEach(function(j, kk){ part.push(j); if (/[,;]$/.test(WORDS[j].d) && part.length > 2 && kk < cur.length - 2) { PH.push(part); part = []; } }); PH.push(part); }
+      // long lines break at every comma and before 'are' (in the first render 'browser,' fell onto a third row, over the phone's clock), so a caption is never more than two rows
+      if (cur.length > 8) { var part = []; cur.forEach(function(j, kk){ if (WORDS[j].d === 'are') { PH.push(part); part = []; } part.push(j); if (/[,;]$/.test(WORDS[j].d) && part.length > 2 && kk < cur.length - 2) { PH.push(part); part = []; } }); PH.push(part); }
       else PH.push(cur);
       cur = []; } });
     window.CALM = { dur: DUR, beats: [[0, A.but - .1, 'four white parts on a dark page'], [A.but - .1, A.fix - .2, 'the browser draws them'], [A.fix - .2, DUR, 'the fix: all of it dark']],
