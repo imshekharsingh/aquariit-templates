@@ -1,8 +1,8 @@
 {
  "name": "showreel-106-headshake",
  "seek": "scripts/explainer/106-headshake.html",
- "style": "Main web reel Wed 30 Dec, the November look (design/nov-look.md, house web-nov-classic). A cafe menu page under a sticky header that switches between tall and short by itself; the lost 40 px show red under it, a dot slips back over the scroll line; margin-bottom: 40px fills the gap in amber and the header shrinks once and stays.",
- "dur": 24.9,
+ "style": "Main web reel Sat 9 Jan, the November look (design/nov-look.md, house web-nov-classic). A cafe menu page under a sticky header that switches between tall and short by itself; the lost 40 px show red under it, a dot slips back over the scroll line; margin-bottom: 40px fills the gap in amber and the header shrinks once and stays.",
+ "dur": 25.3,
  "fps": 60,
  "grain": 4,
  "vignette": true,
@@ -48,7 +48,7 @@
   }
  ],
  "series": {
-  "n": 88
+  "label": "CAFÉ MENU, SCROLLING"
  },
  "qa": {
   "subject": [
@@ -88,7 +88,7 @@
    "to": 8.6
   }
  },
- "max_len": 25,
+ "max_len": 25.5,
  "sound": "real",
  "calm": {
   "dur": 23.806581395348832,
