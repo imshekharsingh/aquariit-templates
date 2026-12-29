@@ -9803,7 +9803,8 @@
    "line": "The corner of a photo card looks too thick, and a rolling ball shows why. One small sum makes the gap even. Please play it with sound.",
    "by": "coordinator 29 Dec 16:02 IST (frames)",
    "at": "2026-12-29T10:32:00Z"
-  }
+  },
+  "standsInFor": "showreel-142-whichcancel"
  },
  "showreel-108-flipback": {
   "channel": "web",
@@ -16505,7 +16506,7 @@
   "channel": "web",
   "postOn": "2027-01-11",
   "postAt": "14:00",
-  "hidden": true,
+  "hidden": false,
   "caption": "You want to cancel a hotel. The app asks \"Cancel this booking?\" and gives you two buttons: \"Cancel\" and \"OK\". Which one do you press? 🏨\n\n\"Cancel\" can mean two things here: cancel the booking, or close this question. So let each button say what it does.\n\nCopy these two:\n\nKeep booking\nCancel booking\n\nIt works for anything you can cancel:\n\nKeep plan / Cancel plan\nKeep order / Cancel order\n\nQuick test: cover the question and read only the buttons. If you still know what each one does, they are good.\n\nFollow for small details that make apps feel good.\nWhere did a button last confuse you? 👇",
   "aiLabel": false,
   "about": "A hotel app asks \"Cancel this booking?\" and offers Cancel and OK. Cancel only closes the question, so the hotel stays. Buttons that say what they do fix it. Main web reel for Mon 11 Jan.",
@@ -16541,6 +16542,60 @@
   "cover": {
    "image": "scripts/cover/art/showreel-142-whichcancel.jpg"
   },
-  "askNote": "The hotel film. Please play it with sound: nobody has listened to it yet."
+  "askNote": "The hotel film. Please play it with sound: nobody has listened to it yet.",
+  "looked": {
+   "ok": true,
+   "line": "You press Cancel to cancel a hotel, and the hotel only gets bigger. Two clear button names fix it. Please play it with sound. Looked at 29 Dec, 6:48 PM IST.",
+   "by": "coordinator 29 Dec 18:48 IST (frames)",
+   "at": "2026-12-29T13:18:00Z"
+  }
+ },
+ "showreel-toggle-42-sketch-headphones": {
+  "channel": "toggle",
+  "title": "From sketch to silence",
+  "note": "27 Dec 2026: made by thread 'Run re.toggle (ongoing)'. Film made by toggle-film.yml. Uploads only on the client's approval in the app.",
+  "postOn": "2027-01-08",
+  "postAt": "16:00",
+  "hidden": false,
+  "aiLabel": false,
+  "igAiLabel": true,
+  "caption": "Drawn, built, and then the whole room goes quiet.\n\nHeadphones go from a pencil sketch to loose parts to one finished pair, in a satisfying 3D animation. The headphones and their brand are made up.\n\nWhat would you play first?\n\nSound on, every sound is a real recording. Follow for one ordinary thing a day, made beautiful.",
+  "concept": "re.toggle No 42: A pencil draws a pair of headphones, the drawing lifts off the wall, and the parts rain in, line up and snap together. A touch on the dial sends soft waves through the room, which turns deep blue, and the name of an invented brand appears.",
+  "about": "A pencil draws a pair of headphones, the drawing lifts off the wall, and the parts rain in, line up and snap together. A touch on the dial sends soft waves through the room, which turns deep blue, and the name of an invented brand appears.",
+  "hashtags": [
+   "#productdesign",
+   "#satisfying",
+   "#3danimation",
+   "#uidesign",
+   "#motiondesign"
+  ],
+  "keywords": [
+   "headphones",
+   "product design",
+   "industrial design sketch",
+   "exploded view animation",
+   "sketch to product",
+   "satisfying 3d animation"
+  ],
+  "style": {
+   "lengthS": 17.6,
+   "hero": "white over-ear headphones with dark cushions",
+   "look": "cool pale window light that turns deep blue, one blue accent inside"
+  },
+  "sources": [],
+  "cover": {
+   "image": "scripts/cover/art/showreel-toggle-42-sketch-headphones.jpg"
+  },
+  "looked": {
+   "ok": true,
+   "line": "A pencil sketch becomes real headphones: the parts rain in and snap together, then the room turns blue.",
+   "by": "the coordinator, 29 Dec 17:56 IST (picture, not sound)",
+   "at": "2026-12-29T12:26:00Z"
+  },
+  "askNote": "A new sketch film for Fri 8 Jan: a pencil sketch becomes real headphones. Nobody has heard it yet, so please play it with sound.",
+  "slotNote": "27 Dec 2026: re.toggle runs at least five pieces a day from Tue 29 Dec, every two hours (client, 27 Dec 19:36 IST). The studio uploads it, so no push reminder.",
+  "noReminder": true,
+  "onlyOn": "2027-01-08",
+  "queueExtra": true
  }
 }

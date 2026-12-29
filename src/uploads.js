@@ -4,7 +4,7 @@
 // MODE "dry" (wrangler.uploads.jsonc) only writes down what it would start. Runbook: design/auto-post.md. Test: scripts/qa/uploads-test.mjs
 import AUTO_CONFIG from '../design/auto-post.json' with { type: 'json' };
 import TRIAL_PLAN from '../design/trial-plan.json' with { type: 'json' };
-import { reviewRows, approvalsOf, AUTO_EARLY_MS, listOf, chOfReel, autoWindow, autoEntries, autoPostPlan, uploadState, marksOf, queueGap, queueAt, queueExtraAt, DAY_LATE_MS, startUpload, dropLost, beatsOf, beat, logStart } from './upload-core.js';
+import { reviewRows, approvalsOf, AUTO_EARLY_MS, listOf, chOfReel, autoWindow, autoEntries, autoPostPlan, uploadState, marksOf, queueGap, queueAt, queueExtraAt, DAY_LATE_MS, startUpload, dropLost, beatsOf, beat, logStart, trialPair } from './upload-core.js';
 
 // one small file per reel, written from templates/showreels/captions.json at every release (scripts/upload-list.mjs) -> its entry, or null when there is none
 async function capOf(env, reel) {
@@ -57,7 +57,7 @@ export async function uploadTick(env, now = Date.now(), { fetchFn = fetch, clock
   if (rows.length) {
     const caps = { ...queued };
     for (const reel of new Set(rows.map((r) => reelOf(r.reel)).filter((n) => n && !caps[n]))) { const m = await capOf(env, reel); if (m) caps[reel] = m; else unknown.push(reel); }
-    for (const o of Object.values(caps).map((m) => m.standsInFor || m.stoodInBy).filter((n) => n && !caps[n])) { const m = await capOf(env, o); if (m) caps[o] = m; else unknown.push(o); }   // the other one of a pair
+    for (const o of [...Object.values(caps).map((m) => m.standsInFor || m.stoodInBy), ...rows.map((r) => trialPair(r.reel)).filter(Boolean).map((t) => reelOf(t.other))].filter((n) => n && !caps[n])) { const m = await capOf(env, o); if (m) caps[o] = m; else unknown.push(o); }   // the other one of a pair
     const approvals = await approvalsOf(env, rows, caps, now, async () => db, marks), es = autoEntries(approvals, caps);
     // the full look (every post, try and hold) only when something is due: that is a few runs an hour, not all 720 a day
     if (es.some((e) => { const w = autoWindow(e, AUTO_CONFIG); return now >= w.due - AUTO_EARLY_MS && now <= w.to; })) {

@@ -20,7 +20,7 @@ import AUTO_CONFIG from '../design/auto-post.json' with { type: 'json' };   // s
 import SHORTS_WORDS from '../templates/studio/shorts.json' with { type: 'json' };   // only its backlog: the older web reels, one a day
 import TRIAL_PLAN from '../design/trial-plan.json' with { type: 'json' };   // the daily trial reel (client 19 Dec 2026): Today > Trial reel, /api/trial   // "Tools we tried" (client 17 Dec 2026): one entry per outside tool or skill trial, kept by the kit thread   // the one notification plan (task 6)
 import { isPics, mediaKey, picsSig, PIC_FILE, CH_NAME, chOfReel, POST_REPO, POST_STALE_MS, POST_REEL, wakeToken, REVIEW_KEY, reviewStale, trialOnly, reviewTarget, capSig, reviewSig, reviewRows, reviewState, reviewValid, AUTO_PRE_MS, AUTO_EARLY_MS, AUTO_STOP, autoDue,
-  autoEntries, autoWindow, autoPostPlan, marksOf, approvalsOf, uploadState, SPACED, queueGap, queueOrder, queueOf, OVER, pairOf, startUpload, dropLost, STARTED, UPLOAD_DDL, beatsOf, beat, mustStandIn, logStart } from './upload-core.js';   // shared with the small upload timer (src/uploads.js)
+  autoEntries, autoWindow, autoPostPlan, marksOf, approvalsOf, uploadState, SPACED, queueGap, queueOrder, queueOf, OVER, pairOf, trialPair, startUpload, dropLost, STARTED, UPLOAD_DDL, beatsOf, beat, mustStandIn, logStart } from './upload-core.js';   // shared with the small upload timer (src/uploads.js)
 export { wakeToken, REVIEW_KEY, reviewStale, trialOnly, reviewTarget, capSig, reviewSig, reviewState, reviewValid, autoEntries, autoWindow, autoPostPlan, queueGap, queueOrder };
 import { comments } from './comments.js';
 import { peopleGate } from './people.js';   // other people in the app (29 Dec 2026): off until PEOPLE in wrangler.jsonc is "on"; design/people.md
@@ -1772,7 +1772,7 @@ export async function autoReady(env, db, x) {
   if (!/^trial:/.test(x.key) && (m.hidden || m.sample)) return stop('not released (hidden)');
   if (await db.prepare('SELECT reel FROM auto_hold WHERE reel = ?1').bind(x.key).first()) return stop('held in the app');
   if (await db.prepare('SELECT ch FROM auto_switch WHERE ch = ?1 AND off = 1').bind(x.ch).first()) return stop('studio upload is switched off for this channel in the app');
-  const st = pairOf(caps, x.key) && ((await listApprovals(env, caps, x.now)).find((a) => a.key === x.key) || {}).stand;   // one of a pair: only one of the two goes up
+  const st = (pairOf(caps, x.key) || trialPair(x.key)) && ((await listApprovals(env, caps, x.now)).find((a) => a.key === x.key) || {}).stand;   // one of a pair: only one of the two goes up
   if (st && (st.act === 'skip' || st.up)) return stop(st.why);
   const ms = autoDue({ postOn: v.day, postAt: v.time }) - x.now;
   if (!Number.isFinite(ms)) return stop('his approval has no day or time');
