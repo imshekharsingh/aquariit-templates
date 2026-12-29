@@ -41,16 +41,16 @@
       "account": "re.toggle",
       "secret": "INSTAGRAM_TOKEN_5",
       "queue_gap_min": 120,
-      "queue_why": "client 27 Dec 2026 20:44 IST: no clock times on this channel for now; the next approved piece goes up two hours after the last upload, day or night; nothing approved = nothing goes up. Remove this line to go back to approved times.",
+      "queue_at": "19:00",
+      "queue_why": "client 29 Dec 2026 11:08 IST (slow a channel down, at least one a day): one approved piece a day at queue_at (IST); a second one on a day only as a planned extra (queueFrom later than queue_at). Was: two hours after the last upload, day and night (client 27 Dec); remove queue_at to go back to that. Remove queue_gap_min too for approved times. Nothing approved = nothing goes up.",
       "why": "On from 24 Dec 2026 (client 18:49 IST: first piece today); key check run 51592954717 OK. His approval in the app is still the only release."
     },
     "aquarii": {
-      "on": false,
-      "soon": true,
+      "on": true,
       "slot": 6,
       "account": "aquariitechnologies",
       "secret": "INSTAGRAM_TOKEN_6",
-      "why": "sixth channel (client 29 Dec 2026 00:32 IST: automate it too). Off until its key check and a dry run pass; soon = until then the app says an approved film waits, and nobody is asked to post it by hand. His approval in the app is the only release."
+      "why": "sixth channel (client 29 Dec 2026 00:32 IST: automate it too). On from 29 Dec 2026 (first film today, client 10:14 IST); key check run 52372404938 and the film's dry run 52459618133 OK. His approval in the app is the only release."
     }
   },
   "window_min": 45,
@@ -86,10 +86,10 @@
         "why": "fifth channel (client 24 Dec 18:11 IST). On from 24 Dec: connected 18:46 IST."
       },
       "aquarii": {
-        "on": false,
+        "on": true,
         "id": "UCXcfrN_BeX3VbMtfHBAFToA", "name": "Aquarii Technologies",
         "playlist": "Aquarii Technologies",
-        "why": "sixth channel (client 29 Dec 2026). Off until it is connected and the check names the channel and its playlist."
+        "why": "sixth channel (client 29 Dec 2026). On from 29 Dec 2026: connected, its check (run 52450590443) names the channel and its playlist."
       }
     },
     "why": "Every reel from 23 Dec also goes to its channel's Shorts channel (client 23 Dec 20:36 IST); his approval in the app covers both. id = only that YouTube channel can be connected there; name = what Google's own list calls it (change it when the channel is renamed). Connect: /yt/connect?ch=<web|tech|c3|story|toggle|aquarii> in the signed-in app. Uploads: .github/workflows/yt-publish.yml (mode test = one unlisted upload that reads back whether Google locks it to private; mode post = public Short). Words: templates/studio/shorts.json. Owner: thread \"Upload every reel to Shorts\"."
