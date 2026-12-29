@@ -132,7 +132,8 @@
       "first_line": "Logo disappears in dark mode? 🦋 You tap dark mode, the page turns, and the name of the shop is gone.",
       "why": "Experiment 19: the paper look (client 24 Dec: one new-look trial a day). The light page peels off into night and its black logo is gone; with fill: currentColor the logo turns over to white. Judge at 48 h against the previous-style trials of the days beside it (design/new-look-test.md)",
       "at": "12:00",
-      "since": "2026-12-29T06:40:00Z"
+      "since": "2026-12-29T06:40:00Z",
+      "standsIn": true
     },
     {
       "day": "2027-01-04",
@@ -344,6 +345,14 @@
       "first_line": "Number spills out of your notification badge? 🔔 9 fits, 42 just fits, and at 128 the digits hang over both sides of the red circle.",
       "why": "Experiment one-part, second film (morning audit 29 Dec): a fault builders meet in most projects on one big part; read Tue 5 Jan beside the clock hand: 55 %+ watched, 35 % or fewer leaving in 3 s, and saves beside 7-10 per 1,000 (open-items 95)",
       "standsIn": true
+    },
+    {
+      "day": "2027-01-02",
+      "at": "12:00",
+      "reel": "showreel-146-cartbar",
+      "kind": "experiment",
+      "first_line": "The free delivery bar just drove out of the cart? 🛵 You're over the limit, and it doesn't know when to stop.",
+      "why": "Fourth of six web trials from an outside list of ideas (client 29 Dec): the free delivery bar grows out of the cart once the order is over the limit. No A or B question at the end; the six are read at 48 h and judged together"
     },
     {
       "day": "2027-01-03",

@@ -267,6 +267,14 @@
    "house": "web-nov-classic"
   },
   {
+   "scene": "146-cartbar.html",
+   "set": "#121110 ground, a food app cart in dark blue; a green bar, red only on the scooter and the part too long",
+   "hero": "#3f9d62",
+   "ground": "#121110",
+   "date": "2027-01-02",
+   "house": "web-nov-classic"
+  },
+  {
    "scene": "136-badgespill.html",
    "set": "web-nov-classic (the November look: #121110 ground, amber #ffb547, fault red #ff5a4a)",
    "hero": "#ffb547",
