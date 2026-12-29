@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A slider that is easy to set</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #0f131d; color: #f6f2ea; font: 600 16px/1.4 system-ui, sans-serif; }
+
+  .slider { --at: .5; --over: 0px; position: relative; width: 220px; height: 190px; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+  .slider.held { cursor: grabbing; }
+
+  /* the real input: unseen, but the keyboard and screen readers use it */
+  .slider input { position: absolute; left: 0; bottom: 30px; width: 100%; height: 48px; margin: 0; opacity: 0; pointer-events: none; }
+
+  .track { position: absolute; left: -9px; right: -9px; bottom: 45px; height: 18px; border-radius: 9px; background: #2a3040; }
+  .fill { height: 100%; width: calc(9px + (100% - 18px) * var(--at) + var(--over)); border-radius: 9px; background: #ffb547; }
+
+  /* 2. it clicks from step to step (step="1" on the input) */
+  .knob { position: absolute; left: calc(100% * var(--at)); bottom: 25px; width: 58px; height: 58px; margin-left: -29px; border-radius: 50%; background: #ecd49c; box-shadow: 0 5px 16px #0009;
+    translate: var(--over) 0;
+    transition: left .1s, translate .4s cubic-bezier(.3, 1.6, .6, 1); }   /* 3. let go: it springs back */
+  .held .knob { transition: left .1s; }                                    /* held: it follows the finger */
+
+  /* 1. the number rises above the finger */
+  .value { position: absolute; left: calc(100% * var(--at)); bottom: 25px; width: 58px; margin-left: -29px; font-size: 20px; line-height: 58px; text-align: center; color: #1d1a17; pointer-events: none;
+    translate: var(--over) 0;
+    transition: left .1s, translate .25s, scale .25s, color .25s; }
+  .held .value { translate: 0 -84px; scale: 3.4; color: #fff; }
+
+  .slider:has(input:focus-visible) .knob { outline: 3px solid #fff; outline-offset: 4px; }
+  @media (prefers-reduced-motion: reduce) { .slider * { transition: none !important; } }
+</style>
+
+<div class="slider">
+  <div class="track"><div class="fill"></div></div>
+  <div class="knob"></div>
+  <output class="value" aria-hidden="true">21°</output>
+  <input type="range" min="16" max="26" step="1" value="21" aria-label="Temperature in degrees">
+</div>
+
+<script>
+  document.querySelectorAll('.slider').forEach(function (slider) {
+    var input = slider.querySelector('input'), value = slider.querySelector('.value');
+    var min = +input.min, max = +input.max, GIVE = 26;   // GIVE: the most it can be pulled past the end, in pixels
+
+    function show() {
+      slider.style.setProperty('--at', (input.value - min) / (max - min));
+      value.textContent = input.value + '°';
+    }
+
+    function drag(e) {
+      var box = slider.getBoundingClientRect(), x = e.clientX - box.left;
+      var past = x < 0 ? x : Math.max(0, x - box.width);              // how far the finger is past the end
+      var over = GIVE * (1 - 1 / (Math.abs(past) * .55 / GIVE + 1));  // the further it goes, the less the knob moves
+      slider.style.setProperty('--over', (past < 0 ? -over : over) + 'px');
+
+      var before = input.value;
+      input.value = min + x / box.width * (max - min);                // the input rounds to its step and stays in range
+      if (input.value !== before) input.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+
+    function release() {
+      if (!slider.classList.contains('held')) return;
+      slider.classList.remove('held');
+      slider.style.setProperty('--over', '0px');
+      input.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+
+    slider.addEventListener('pointerdown', function (e) {
+      if (e.button) return;
+      e.preventDefault();
+      input.focus({ preventScroll: true });
+      slider.setPointerCapture(e.pointerId);
+      slider.classList.add('held');
+      drag(e);
+    });
+    slider.addEventListener('pointermove', function (e) { if (slider.classList.contains('held')) drag(e); });
+    slider.addEventListener('pointerup', release);
+    slider.addEventListener('pointercancel', release);
+    input.addEventListener('input', show);
+    show();
+  });
+</script>
+</html>

@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Three small motions that make a slider easy to set · webin20sec</title>
+<meta name="description" content="Try the slider, then copy the code. It works with a finger, a mouse and the arrow keys.">
+<meta name="theme-color" content="#0f131d">
+<link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+<style>
+  :root{--bg:#0f131d;--card:#191f2d;--ink:#f6f2ea;--mute:#a9afbf;--line:#2c3447;--hot:#ffb547}
+  *{box-sizing:border-box;margin:0}
+  html{-webkit-text-size-adjust:100%}
+  body{background:var(--bg);color:var(--ink);font:400 17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+  main{max-width:600px;margin:0 auto;padding:28px 20px 72px}
+  a{color:var(--hot)}
+  :focus-visible{outline:3px solid var(--hot);outline-offset:3px;border-radius:8px}
+  h1{font:800 2.1rem/1.1 system-ui,sans-serif;letter-spacing:-.02em;margin:6px 0 12px;text-wrap:balance}
+  h2{font:800 1.3rem/1.2 system-ui,sans-serif;letter-spacing:-.01em;margin:44px 0 6px}
+  .handle{font-weight:700;color:var(--mute);font-size:.95rem}
+  .try{margin:24px -4px 0;border-radius:24px;background:radial-gradient(circle at 50% 120%,#5a3515,#1b1c26 62%);overflow:hidden}
+  iframe{display:block;width:100%;height:270px;border:0}
+  .hint{padding:0 20px 20px;text-align:center;font-weight:600}
+  .code{position:relative;margin-top:14px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+  pre{overflow:auto;padding:16px 16px 60px;font:500 .84rem/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;color:#e6e2d9}
+  pre:not(#all){white-space:pre-wrap;overflow-wrap:anywhere}
+  #all{max-height:420px}
+  .copy{position:absolute;right:10px;bottom:10px;min-height:44px;padding:0 20px;border:0;border-radius:999px;background:var(--hot);color:#1d1a17;font:700 .95rem system-ui,sans-serif;cursor:pointer}
+  .note{margin-top:14px;color:var(--mute)}
+  footer{margin-top:52px;padding-top:22px;border-top:1px solid var(--line);color:var(--mute)}
+</style>
+</head>
+<body>
+<main>
+  <p class="handle">@webin20sec</p>
+  <h1>Three small motions that make a slider easy to set</h1>
+  <p>Try the slider, then copy the code. It works with a finger, a mouse and the arrow keys.</p>
+  <div class="try"><iframe title="Live demo" sandbox="allow-scripts" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;A slider that is easy to set&lt;/title&gt;
+&lt;style&gt;
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: transparent; color: #f6f2ea; font: 600 16px/1.4 system-ui, sans-serif; }
+
+  .slider { --at: .5; --over: 0px; position: relative; width: 220px; height: 190px; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+  .slider.held { cursor: grabbing; }
+
+  /* the real input: unseen, but the keyboard and screen readers use it */
+  .slider input { position: absolute; left: 0; bottom: 30px; width: 100%; height: 48px; margin: 0; opacity: 0; pointer-events: none; }
+
+  .track { position: absolute; left: -9px; right: -9px; bottom: 45px; height: 18px; border-radius: 9px; background: #2a3040; }
+  .fill { height: 100%; width: calc(9px + (100% - 18px) * var(--at) + var(--over)); border-radius: 9px; background: #ffb547; }
+
+  /* 2. it clicks from step to step (step=&quot;1&quot; on the input) */
+  .knob { position: absolute; left: calc(100% * var(--at)); bottom: 25px; width: 58px; height: 58px; margin-left: -29px; border-radius: 50%; background: #ecd49c; box-shadow: 0 5px 16px #0009;
+    translate: var(--over) 0;
+    transition: left .1s, translate .4s cubic-bezier(.3, 1.6, .6, 1); }   /* 3. let go: it springs back */
+  .held .knob { transition: left .1s; }                                    /* held: it follows the finger */
+
+  /* 1. the number rises above the finger */
+  .value { position: absolute; left: calc(100% * var(--at)); bottom: 25px; width: 58px; margin-left: -29px; font-size: 20px; line-height: 58px; text-align: center; color: #1d1a17; pointer-events: none;
+    translate: var(--over) 0;
+    transition: left .1s, translate .25s, scale .25s, color .25s; }
+  .held .value { translate: 0 -84px; scale: 3.4; color: #fff; }
+
+  .slider:has(input:focus-visible) .knob { outline: 3px solid #fff; outline-offset: 4px; }
+  @media (prefers-reduced-motion: reduce) { .slider * { transition: none !important; } }
+&lt;/style&gt;
+
+&lt;div class=&quot;slider&quot;&gt;
+  &lt;div class=&quot;track&quot;&gt;&lt;div class=&quot;fill&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class=&quot;knob&quot;&gt;&lt;/div&gt;
+  &lt;output class=&quot;value&quot; aria-hidden=&quot;true&quot;&gt;21°&lt;/output&gt;
+  &lt;input type=&quot;range&quot; min=&quot;16&quot; max=&quot;26&quot; step=&quot;1&quot; value=&quot;21&quot; aria-label=&quot;Temperature in degrees&quot;&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+  document.querySelectorAll('.slider').forEach(function (slider) {
+    var input = slider.querySelector('input'), value = slider.querySelector('.value');
+    var min = +input.min, max = +input.max, GIVE = 26;   // GIVE: the most it can be pulled past the end, in pixels
+
+    function show() {
+      slider.style.setProperty('--at', (input.value - min) / (max - min));
+      value.textContent = input.value + '°';
+    }
+
+    function drag(e) {
+      var box = slider.getBoundingClientRect(), x = e.clientX - box.left;
+      var past = x &lt; 0 ? x : Math.max(0, x - box.width);              // how far the finger is past the end
+      var over = GIVE * (1 - 1 / (Math.abs(past) * .55 / GIVE + 1));  // the further it goes, the less the knob moves
+      slider.style.setProperty('--over', (past &lt; 0 ? -over : over) + 'px');
+
+      var before = input.value;
+      input.value = min + x / box.width * (max - min);                // the input rounds to its step and stays in range
+      if (input.value !== before) input.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+
+    function release() {
+      if (!slider.classList.contains('held')) return;
+      slider.classList.remove('held');
+      slider.style.setProperty('--over', '0px');
+      input.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+
+    slider.addEventListener('pointerdown', function (e) {
+      if (e.button) return;
+      e.preventDefault();
+      input.focus({ preventScroll: true });
+      slider.setPointerCapture(e.pointerId);
+      slider.classList.add('held');
+      drag(e);
+    });
+    slider.addEventListener('pointermove', function (e) { if (slider.classList.contains('held')) drag(e); });
+    slider.addEventListener('pointerup', release);
+    slider.addEventListener('pointercancel', release);
+    input.addEventListener('input', show);
+    show();
+  });
+&lt;/script&gt;
+&lt;/html&gt;"></iframe><p class="hint">Drag it, then pull past the end.</p></div>
+  <h2>1. The number rises above your finger</h2>
+  <p>Your finger covers the knob, so the number moves up and grows while you hold it.</p>
+  <div class="code"><button class="copy" type="button">Copy</button><pre tabindex="0"><code>.value { transition: translate .25s, scale .25s; }
+.held .value { translate: 0 -84px; scale: 3.4; }</code></pre></div>
+  <h2>2. It clicks into whole steps</h2>
+  <p>The browser does the rounding. The knob takes a tenth of a second to reach the next step.</p>
+  <div class="code"><button class="copy" type="button">Copy</button><pre tabindex="0"><code>&lt;input type=&quot;range&quot; min=&quot;16&quot; max=&quot;26&quot; step=&quot;1&quot;&gt;
+
+.knob { transition: left .1s; }</code></pre></div>
+  <h2>3. It gives a little, then springs back</h2>
+  <p>Past the end, the knob moves less and less. When you let go, the curve carries it slightly too far and back.</p>
+  <div class="code"><button class="copy" type="button">Copy</button><pre tabindex="0"><code>over = GIVE * (1 - 1 / (past * .55 / GIVE + 1));
+
+.knob { transition: translate .4s cubic-bezier(.3, 1.6, .6, 1); }</code></pre></div>
+  <h2>The complete code</h2>
+  <p>Paste it into an empty file, save it as slider.html and open it. It needs nothing else.</p>
+  <div class="code"><button class="copy" type="button">Copy</button><pre tabindex="0" id="all"><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;A slider that is easy to set&lt;/title&gt;
+&lt;style&gt;
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #0f131d; color: #f6f2ea; font: 600 16px/1.4 system-ui, sans-serif; }
+
+  .slider { --at: .5; --over: 0px; position: relative; width: 220px; height: 190px; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+  .slider.held { cursor: grabbing; }
+
+  /* the real input: unseen, but the keyboard and screen readers use it */
+  .slider input { position: absolute; left: 0; bottom: 30px; width: 100%; height: 48px; margin: 0; opacity: 0; pointer-events: none; }
+
+  .track { position: absolute; left: -9px; right: -9px; bottom: 45px; height: 18px; border-radius: 9px; background: #2a3040; }
+  .fill { height: 100%; width: calc(9px + (100% - 18px) * var(--at) + var(--over)); border-radius: 9px; background: #ffb547; }
+
+  /* 2. it clicks from step to step (step=&quot;1&quot; on the input) */
+  .knob { position: absolute; left: calc(100% * var(--at)); bottom: 25px; width: 58px; height: 58px; margin-left: -29px; border-radius: 50%; background: #ecd49c; box-shadow: 0 5px 16px #0009;
+    translate: var(--over) 0;
+    transition: left .1s, translate .4s cubic-bezier(.3, 1.6, .6, 1); }   /* 3. let go: it springs back */
+  .held .knob { transition: left .1s; }                                    /* held: it follows the finger */
+
+  /* 1. the number rises above the finger */
+  .value { position: absolute; left: calc(100% * var(--at)); bottom: 25px; width: 58px; margin-left: -29px; font-size: 20px; line-height: 58px; text-align: center; color: #1d1a17; pointer-events: none;
+    translate: var(--over) 0;
+    transition: left .1s, translate .25s, scale .25s, color .25s; }
+  .held .value { translate: 0 -84px; scale: 3.4; color: #fff; }
+
+  .slider:has(input:focus-visible) .knob { outline: 3px solid #fff; outline-offset: 4px; }
+  @media (prefers-reduced-motion: reduce) { .slider * { transition: none !important; } }
+&lt;/style&gt;
+
+&lt;div class=&quot;slider&quot;&gt;
+  &lt;div class=&quot;track&quot;&gt;&lt;div class=&quot;fill&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class=&quot;knob&quot;&gt;&lt;/div&gt;
+  &lt;output class=&quot;value&quot; aria-hidden=&quot;true&quot;&gt;21°&lt;/output&gt;
+  &lt;input type=&quot;range&quot; min=&quot;16&quot; max=&quot;26&quot; step=&quot;1&quot; value=&quot;21&quot; aria-label=&quot;Temperature in degrees&quot;&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+  document.querySelectorAll('.slider').forEach(function (slider) {
+    var input = slider.querySelector('input'), value = slider.querySelector('.value');
+    var min = +input.min, max = +input.max, GIVE = 26;   // GIVE: the most it can be pulled past the end, in pixels
+
+    function show() {
+      slider.style.setProperty('--at', (input.value - min) / (max - min));
+      value.textContent = input.value + '°';
+    }
+
+    function drag(e) {
+      var box = slider.getBoundingClientRect(), x = e.clientX - box.left;
+      var past = x &lt; 0 ? x : Math.max(0, x - box.width);              // how far the finger is past the end
+      var over = GIVE * (1 - 1 / (Math.abs(past) * .55 / GIVE + 1));  // the further it goes, the less the knob moves
+      slider.style.setProperty('--over', (past &lt; 0 ? -over : over) + 'px');
+
+      var before = input.value;
+      input.value = min + x / box.width * (max - min);                // the input rounds to its step and stays in range
+      if (input.value !== before) input.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+
+    function release() {
+      if (!slider.classList.contains('held')) return;
+      slider.classList.remove('held');
+      slider.style.setProperty('--over', '0px');
+      input.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+
+    slider.addEventListener('pointerdown', function (e) {
+      if (e.button) return;
+      e.preventDefault();
+      input.focus({ preventScroll: true });
+      slider.setPointerCapture(e.pointerId);
+      slider.classList.add('held');
+      drag(e);
+    });
+    slider.addEventListener('pointermove', function (e) { if (slider.classList.contains('held')) drag(e); });
+    slider.addEventListener('pointerup', release);
+    slider.addEventListener('pointercancel', release);
+    input.addEventListener('input', show);
+    show();
+  });
+&lt;/script&gt;
+&lt;/html&gt;</code></pre></div>
+  <p class="note">The real input stays under the design, so the keyboard and screen readers still work. People who ask for less motion get none.</p>
+  <footer>A new fix every day on <a href="https://www.instagram.com/webin20sec/" rel="noopener">Instagram</a>. <a href="/tips/">Older fixes, all running</a></footer>
+</main>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){ b.addEventListener('click', function(){ var pre = b.nextElementSibling;
+  function done(){ b.textContent = 'Copied'; setTimeout(function(){ b.textContent = 'Copy'; }, 1800); }
+  function byHand(){ var r = document.createRange(), s = getSelection(); r.selectNodeContents(pre); s.removeAllRanges(); s.addRange(r); var ok = false; try { ok = document.execCommand('copy'); } catch (e) {} if (ok) done(); else b.textContent = 'Selected, now copy'; }
+  if (navigator.clipboard) navigator.clipboard.writeText(pre.textContent).then(done, byHand); else byHand(); }); });
+</script>
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Three small motions that make a menu feel like cinema · webin20sec</title>
+<meta name="description" content="Try the menu, then copy the code. It works with a finger, a mouse, the arrow keys and Tab.">
+<meta name="theme-color" content="#0f131d">
+<link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+<style>
+  :root{--bg:#0f131d;--card:#191f2d;--ink:#f6f2ea;--mute:#a9afbf;--line:#2c3447;--hot:#ffb547}
+  *{box-sizing:border-box;margin:0}
+  html{-webkit-text-size-adjust:100%}
+  body{background:var(--bg);color:var(--ink);font:400 17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+  main{max-width:600px;margin:0 auto;padding:28px 20px 72px}
+  a{color:var(--hot)}
+  :focus-visible{outline:3px solid var(--hot);outline-offset:3px;border-radius:8px}
+  h1{font:800 2.1rem/1.1 system-ui,sans-serif;letter-spacing:-.02em;margin:6px 0 12px;text-wrap:balance}
+  h2{font:800 1.3rem/1.2 system-ui,sans-serif;letter-spacing:-.01em;margin:44px 0 6px}
+  .handle{font-weight:700;color:var(--mute);font-size:.95rem}
+  .try{margin:24px -4px 0;border-radius:24px;background:radial-gradient(circle at 50% 120%,#5a3515,#1b1c26 62%);overflow:hidden}
+  iframe{display:block;width:100%;height:380px;border:0}
+  .hint{padding:0 20px 20px;text-align:center;font-weight:600}
+  .code{position:relative;margin-top:14px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+  pre{overflow:auto;padding:16px 16px 60px;font:500 .84rem/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;color:#e6e2d9}
+  pre:not(#all){white-space:pre-wrap;overflow-wrap:anywhere}
+  #all{max-height:420px}
+  .copy{position:absolute;right:10px;bottom:10px;min-height:44px;padding:0 20px;border:0;border-radius:999px;background:var(--hot);color:#1d1a17;font:700 .95rem system-ui,sans-serif;cursor:pointer}
+  .note{margin-top:14px;color:var(--mute)}
+  footer{margin-top:52px;padding-top:22px;border-top:1px solid var(--line);color:var(--mute)}
+</style>
+</head>
+<body>
+<main>
+  <p class="handle">@webin20sec</p>
+  <h1>Three small motions that make a menu feel like cinema</h1>
+  <p>Try the menu, then copy the code. It works with a finger, a mouse, the arrow keys and Tab.</p>
+  <div class="try"><iframe title="Live demo" sandbox="allow-scripts" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width&quot;&gt;
+&lt;title&gt;A menu that feels like cinema&lt;/title&gt;
+&lt;style&gt;
+body{margin:0;min-height:100vh;background:#0b0f18;color:#fff;font:600 18px system-ui;overflow-x:hidden}
+/* 3: the screen takes the colours of the picked film: all pictures lie on each other, only one is .on */
+.back{position:fixed;inset:0;opacity:0;transition:opacity .8s}
+.back.on{opacity:1}
+.back::after{content:&quot;&quot;;position:absolute;inset:0;background:linear-gradient(#0b0f1833,#0b0f18cc)}
+.row{position:relative;display:flex;justify-content:center;gap:clamp(12px,4vw,36px);padding:38vh 24px 0}
+/* 1: the film you pick grows */
+.film{width:min(26vw,200px);aspect-ratio:3/4;border-radius:12px;display:grid;place-items:end start;padding:14px;box-sizing:border-box;color:#fff;text-decoration:none;transition:scale .25s,opacity .4s}
+.film:focus{scale:1.25;outline:3px solid #fff;outline-offset:3px;z-index:1}
+/* 2: the others go dark */
+.row:focus-within .film:not(:focus){opacity:.3}
+@media (prefers-reduced-motion:reduce){.film,.back{transition:none}}
+/* your pictures go here, as background: url(photo.jpg) center/cover */
+.sea{background:linear-gradient(160deg,#2f8fa8,#123a5c)}
+.fire{background:linear-gradient(160deg,#e0803a,#5c1d1a)}
+.wood{background:linear-gradient(160deg,#6da05a,#1b3a2a)}
+&lt;/style&gt;
+&lt;div class=&quot;back sea&quot;&gt;&lt;/div&gt;&lt;div class=&quot;back fire&quot;&gt;&lt;/div&gt;&lt;div class=&quot;back wood&quot;&gt;&lt;/div&gt;
+&lt;nav class=&quot;row&quot; aria-label=&quot;Films&quot;&gt;
+  &lt;a class=&quot;film sea&quot; href=&quot;#sea&quot;&gt;Sea&lt;/a&gt;
+  &lt;a class=&quot;film fire&quot; href=&quot;#fire&quot;&gt;Fire&lt;/a&gt;
+  &lt;a class=&quot;film wood&quot; href=&quot;#wood&quot;&gt;Wood&lt;/a&gt;
+&lt;/nav&gt;
+&lt;script&gt;
+const films = [...document.querySelectorAll('.film')], backs = [...document.querySelectorAll('.back')];
+films.forEach((film, i) =&gt; {
+  // the colours follow the picked film
+  film.addEventListener('focus', () =&gt; backs.forEach((b, n) =&gt; b.classList.toggle('on', n === i)));
+  // left and right arrows, as on a remote; Tab works by itself
+  film.addEventListener('keydown', e =&gt; {
+    const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (step) { e.preventDefault(); films[i + step]?.focus(); }
+  });
+  // some phones don't focus a tapped link, so pick it here; put your own &quot;open&quot; here
+  film.addEventListener('click', e =&gt; { e.preventDefault(); film.focus(); });
+});
+films[1].focus();
+&lt;/script&gt;&lt;/html&gt;"></iframe><p class="hint">Tap a film, then the one beside it.</p></div>
+  <h2>1. The film you pick grows</h2>
+  <p>It gets a quarter bigger. Scale takes no extra room, so its neighbours stay where they are.</p>
+  <div class="code"><button class="copy" type="button">Copy</button><pre tabindex="0"><code>.film { transition: scale .25s, opacity .4s; }
+.film:focus { scale: 1.25; }</code></pre></div>
+  <h2>2. The others go dark</h2>
+  <p>Your eye goes to the one film that stays bright.</p>
+  <div class="code"><button class="copy" type="button">Copy</button><pre tabindex="0"><code>.row:focus-within .film:not(:focus) { opacity: .3; }</code></pre></div>
+  <h2>3. The screen takes its colours</h2>
+  <p>All the pictures lie on top of each other, and only the picked one is visible. It fades in slowly, after the film has already grown.</p>
+  <div class="code"><button class="copy" type="button">Copy</button><pre tabindex="0"><code>.back { opacity: 0; transition: opacity .8s; }
+.back.on { opacity: 1; }</code></pre></div>
+  <h2>The complete code</h2>
+  <p>Paste it into an empty file, save it as menu.html and open it. It needs nothing else.</p>
+  <div class="code"><button class="copy" type="button">Copy</button><pre tabindex="0" id="all"><code>&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width&quot;&gt;
+&lt;title&gt;A menu that feels like cinema&lt;/title&gt;
+&lt;style&gt;
+body{margin:0;min-height:100vh;background:#0b0f18;color:#fff;font:600 18px system-ui;overflow-x:hidden}
+/* 3: the screen takes the colours of the picked film: all pictures lie on each other, only one is .on */
+.back{position:fixed;inset:0;opacity:0;transition:opacity .8s}
+.back.on{opacity:1}
+.back::after{content:&quot;&quot;;position:absolute;inset:0;background:linear-gradient(#0b0f1833,#0b0f18cc)}
+.row{position:relative;display:flex;justify-content:center;gap:clamp(12px,4vw,36px);padding:38vh 24px 0}
+/* 1: the film you pick grows */
+.film{width:min(26vw,200px);aspect-ratio:3/4;border-radius:12px;display:grid;place-items:end start;padding:14px;box-sizing:border-box;color:#fff;text-decoration:none;transition:scale .25s,opacity .4s}
+.film:focus{scale:1.25;outline:3px solid #fff;outline-offset:3px;z-index:1}
+/* 2: the others go dark */
+.row:focus-within .film:not(:focus){opacity:.3}
+@media (prefers-reduced-motion:reduce){.film,.back{transition:none}}
+/* your pictures go here, as background: url(photo.jpg) center/cover */
+.sea{background:linear-gradient(160deg,#2f8fa8,#123a5c)}
+.fire{background:linear-gradient(160deg,#e0803a,#5c1d1a)}
+.wood{background:linear-gradient(160deg,#6da05a,#1b3a2a)}
+&lt;/style&gt;
+&lt;div class=&quot;back sea&quot;&gt;&lt;/div&gt;&lt;div class=&quot;back fire&quot;&gt;&lt;/div&gt;&lt;div class=&quot;back wood&quot;&gt;&lt;/div&gt;
+&lt;nav class=&quot;row&quot; aria-label=&quot;Films&quot;&gt;
+  &lt;a class=&quot;film sea&quot; href=&quot;#sea&quot;&gt;Sea&lt;/a&gt;
+  &lt;a class=&quot;film fire&quot; href=&quot;#fire&quot;&gt;Fire&lt;/a&gt;
+  &lt;a class=&quot;film wood&quot; href=&quot;#wood&quot;&gt;Wood&lt;/a&gt;
+&lt;/nav&gt;
+&lt;script&gt;
+const films = [...document.querySelectorAll('.film')], backs = [...document.querySelectorAll('.back')];
+films.forEach((film, i) =&gt; {
+  // the colours follow the picked film
+  film.addEventListener('focus', () =&gt; backs.forEach((b, n) =&gt; b.classList.toggle('on', n === i)));
+  // left and right arrows, as on a remote; Tab works by itself
+  film.addEventListener('keydown', e =&gt; {
+    const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (step) { e.preventDefault(); films[i + step]?.focus(); }
+  });
+  // some phones don't focus a tapped link, so pick it here; put your own &quot;open&quot; here
+  film.addEventListener('click', e =&gt; { e.preventDefault(); film.focus(); });
+});
+films[1].focus();
+&lt;/script&gt;&lt;/html&gt;</code></pre></div>
+  <p class="note">The films are real links, so the keyboard and screen readers work. Swap the colours for your own pictures. People who ask for less motion get none.</p>
+  <footer>A new fix every day on <a href="https://www.instagram.com/webin20sec/" rel="noopener">Instagram</a>. <a href="/tips/">Older fixes, all running</a></footer>
+</main>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){ b.addEventListener('click', function(){ var pre = b.nextElementSibling;
+  function done(){ b.textContent = 'Copied'; setTimeout(function(){ b.textContent = 'Copy'; }, 1800); }
+  function byHand(){ var r = document.createRange(), s = getSelection(); r.selectNodeContents(pre); s.removeAllRanges(); s.addRange(r); var ok = false; try { ok = document.execCommand('copy'); } catch (e) {} if (ok) done(); else b.textContent = 'Selected, now copy'; }
+  if (navigator.clipboard) navigator.clipboard.writeText(pre.textContent).then(done, byHand); else byHand(); }); });
+</script>
+</body>
+</html>
