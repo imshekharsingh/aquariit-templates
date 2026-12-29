@@ -421,6 +421,11 @@ button.caption { text-align: left; width: 100%; font: inherit; font-size: 13.5px
 .viewer video { width: 100%; height: 100%; max-height: 100vh; object-fit: contain; background: #000; }
 .viewer .vx { position: absolute; top: calc(var(--top) + 12px); right: 16px; background: rgba(255,255,255,.14); color: #fff; }
 .player { width: min(64%, 260px); margin: 4px auto 18px; aspect-ratio: 9 / 16; border-radius: 16px; overflow: hidden; background: #000; }
+.player.slides { position: relative; aspect-ratio: 4 / 5; } .rv .player.slides { width: min(100%, 336px); height: auto; } .player.slides .sl-strip { display: flex; height: 100%; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; } .sl-strip::-webkit-scrollbar { display: none; }
+.player.slides .sl-strip img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: contain; scroll-snap-align: center; scroll-snap-stop: always; } .sl-no { position: absolute; bottom: 8px; right: 8px; padding: 5px 9px; border-radius: 99px; background: rgba(0,0,0,.66); color: #fff; font: 600 12px/1 var(--disp); pointer-events: none; }
+.sl-dots { position: absolute; left: 0; right: 0; bottom: 10px; display: flex; justify-content: center; gap: 5px; pointer-events: none; } .sl-dots i { width: 6px; height: 6px; border-radius: 50%; background: #fff; opacity: .5; box-shadow: 0 0 0 1px rgba(0,0,0,.4); } .sl-dots i.on { opacity: 1; background: #2F7BE8; }
+.sl-go { position: absolute; top: 50%; width: 44px; height: 44px; margin-top: -22px; padding: 0; border: 0; border-radius: 50%; display: grid; place-items: center; background: rgba(0,0,0,.6); color: #fff; cursor: pointer; } .sl-go[hidden] { display: none; } .sl-go.l { left: 8px; } .sl-go.r { right: 8px; } .sl-go svg { width: 20px; height: 20px; } @media (pointer: coarse) { .sl-go { display: none; } } .viewer .player.slides { width: min(100vw, 80vh); max-width: none; margin: 0; }
+.pics-n { position: absolute; top: 4px; right: 4px; display: inline-flex; align-items: center; gap: 2px; padding: 3px 4px; border-radius: 6px; background: rgba(0,0,0,.66); color: #fff; font: 650 10px/1 var(--disp); } .pics-n svg { width: 10px; height: 10px; } .lane-th { position: relative; } .lane-th:has(.pics-n) { aspect-ratio: 4 / 5; } .lane.calm .pics-n, .lane.done .pics-n { top: 2px; right: 2px; padding: 2px; }
 .player video, .player img { width: 100%; height: 100%; object-fit: cover; background: #000; }
 .steps { display: grid; gap: 10px; }
 .step { background: var(--s1); border-radius: 16px; padding: 14px; display: grid; grid-template-columns: 28px 1fr auto; gap: 12px; align-items: center; }
@@ -548,6 +553,7 @@ button.caption { text-align: left; width: 100%; font: inherit; font-size: 13.5px
   .sh-media { display: none; } .sheet.film .sh-media { grid-area: 1 / 1 / 4 / 2; display: grid; place-items: center; min-height: 0; padding: 16px 0 16px 16px; } .sheet .sh-media .player { width: auto; height: auto; max-width: 100%; max-height: 100%; aspect-ratio: 9 / 16; margin: 0; } .sh-media .player video, .sh-media .player img { max-height: calc(var(--h) - 34px); }
   .sheet.film .sh-top, .sheet.film .sh-body, .sheet.film .sh-footer { grid-column: 2; } .sheet.film .sh-top { grid-row: 1; } .sheet.film .sh-body { grid-row: 2; } .sheet.film .sh-footer { grid-row: 3; border-radius: 0 0 22px 0; }
   .sheet.film .rv-cap p.clamp { display: block; } .sheet.film .rv-more { display: none; } .sheet.film .rv-two .btn { padding: 0 8px; white-space: nowrap; } .best { text-align: left; }
+  .sheet .sh-media .player.slides { width: 100%; aspect-ratio: 4 / 5; } .sh-media .player.slides .sl-strip img { max-height: none; }
   /* the full-window film keeps its own shape, so its controls sit under the film and a click beside it closes */
   .viewer { background: rgba(0,0,0,.92); } .viewer video { width: auto; height: 100vh; aspect-ratio: 9 / 16; max-width: 100vw; }
 }
@@ -619,7 +625,7 @@ function fmt(n){ if (n == null || !isFinite(n)) return '–'; n = +n; if (n >= 1
 function med(a){ a = a.filter(function(x){ return x != null && isFinite(x); }).sort(function(x, y){ return x - y; }); return a.length ? a[Math.floor(a.length / 2)] : null; }
 function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 function svg(path, w){ var s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('fill', 'none'); s.setAttribute('stroke', 'currentColor'); s.setAttribute('stroke-width', w || '2'); s.setAttribute('stroke-linecap', 'round'); s.setAttribute('stroke-linejoin', 'round'); s.innerHTML = path; return s; }
-var I = { check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>', play: '<path d="M7 5v14l12-7z" fill="currentColor" stroke="none"/>', down: '<path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/>', copy: '<rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>', ext: '<path d="M14 4h6v6M20 4l-9 9M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/>', left: '<path d="M15 5l-7 7 7 7"/>', right: '<path d="M9 5l7 7-7 7"/>', chev: '<path d="M9 6l6 6-6 6"/>', clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>', eye: '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>', back: '<path d="M9 7L4 12l5 5M4 12h11a5 5 0 0 1 0 10h-2"/>' };
+var I = { pics: '<rect x="8" y="3" width="13" height="15" rx="2.5"/><path d="M4 7v11.5A2.5 2.5 0 0 0 6.5 21H16"/>', check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>', play: '<path d="M7 5v14l12-7z" fill="currentColor" stroke="none"/>', down: '<path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/>', copy: '<rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>', ext: '<path d="M14 4h6v6M20 4l-9 9M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/>', left: '<path d="M15 5l-7 7 7 7"/>', right: '<path d="M9 5l7 7-7 7"/>', chev: '<path d="M9 6l6 6-6 6"/>', clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>', eye: '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>', back: '<path d="M9 7L4 12l5 5M4 12h11a5 5 0 0 1 0 10h-2"/>' };
 function toast(t, bad, ms, undo){ var x = document.getElementById('toast'); x.textContent = t; x.className = 'toast on' + (bad ? ' bad' : '') + (undo ? ' act' : ''); if (undo) { var u = el('button', null, 'Undo'); u.type = 'button'; u.addEventListener('click', function(){ x.className = 'toast'; undo(); }); x.appendChild(u); } clearTimeout(toast.t); toast.t = setTimeout(function(){ x.className = 'toast' + (bad ? ' bad' : ''); }, ms || 2200); }
 function firstLine(c){ var t = String(c || '').split('\n')[0].replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F\u200D]/gu, '').replace(/\s+#\S+/g, '').trim(); var m = /^(.{12,}?[?!.])(\s|$)/.exec(t); if (m) t = m[1]; return t.length > 90 ? t.slice(0, 89).replace(/\s+\S*$/, '') + '\u2026' : t; }
 
@@ -667,6 +673,12 @@ function chOf(name){ var m = capOf(name); if (m.channel) return m.channel; var p
 function titleOf(name, first){ if (first) return firstLine(first); var m = capOf(name); if (m.title) return m.title; if (m.caption) return firstLine(m.caption); var t = String(name).replace(/^showreel-(tech-|c3-|t\d+-)?(\d+-)?/, '').replace(/-/g, ' '); return t.charAt(0).toUpperCase() + t.slice(1); }
 function coverUrl(name){ var r = S.reels[name]; return (r && r.cover) || (name ? '/reels/' + name + '-cover.jpg' : null); }
 function videoUrl(name){ var r = S.reels[name]; return r && (r.video || r.play) || null; }
+// PICTURE POSTS (client 29 Dec 2026, Aquarii): a post of 2 to 10 pictures instead of a film, Instagram only. captions.json "pictures" says how many, /api/showreels brings the stored
+// ones in order ("pics"). It counts as ready once every picture is there
+function isPics(name){ return +capOf(name).pictures > 1; }
+function picsOf(name){ var r = S.reels[name]; return (r && r.pics) || []; }
+function mediaIn(name){ return isPics(name) ? picsOf(name).length === +capOf(name).pictures : !!videoUrl(name); }
+function picsTag(name){ var t = el('span', 'pics-n', String(capOf(name).pictures)); t.insertBefore(svg(I.pics, '2'), t.firstChild); t.setAttribute('role', 'img'); t.setAttribute('aria-label', capOf(name).pictures + ' pictures'); return t; }
 // every Instagram post of a channel matched to our reel (the collector's template_id first, else by the posted mark: a post
 // within 2 days that opens with this reel's own first line, or one within 30 minutes that isn't a trial's or another reel's. No proof = no numbers yet: the
 // nearest post alone gave a new reel another post's numbers, client's app 25 Dec 2026)
@@ -767,7 +779,7 @@ function qFree(k){ var q = S.queue[k], f = Date.parse(q.free) || 0; return Math.
 function qFrom(m){ return m.queueFrom ? dueMs(m.queueFrom.slice(0, 10), m.queueFrom.slice(11)) : m.onlyOn ? dueMs(m.onlyOn, '00:00') : 0; }
 function qNow(x){ return x.st === 'review' && dueMs(x.day, x.at) <= Date.now() + 6e5; }   // nothing is before it: it goes right after his OK
 function qGap(x){ var g = S.queue[chOf(x.name)].gap || 120; return g === 120 ? 'two hours' : g % 60 ? g + ' minutes' : g / 60 + ' hours'; }
-function qSays(x){ var m = capOf(x.name), qa = S.queue[chOf(x.name)].at, w = relDay(x.day).toLowerCase() + ', about ' + clock(x.at); return x.st === 'ready' && qa ? 'It goes up ' + w + '. ' + chName(chOf(x.name)) + ' has one a day, at ' + clock(qa) + '.' : x.st === 'ready' ? 'It goes up ' + w + ', at least ' + qGap(x) + ' after the one before it.' : qNow(x) ? 'It goes up right after you approve it.' : 'If you approve it now, it goes up ' + w + '.' + (m.onlyOn ? ' It only fits that day.' : ''); }
+function qSays(x){ var m = capOf(x.name), qa = S.queue[chOf(x.name)].at, w = relDay(x.day).toLowerCase() + ', about ' + clock(x.at); var ex = S.queue[chOf(x.name)].extraAt && m.queueExtra; return x.st === 'ready' && ex ? 'It goes up ' + w + ', on top of that day\u2019s piece at ' + clock(qa) + '.' : x.st === 'ready' && qa ? 'It goes up ' + w + '. ' + chName(chOf(x.name)) + ' has one a day, at ' + clock(qa) + '.' : x.st === 'ready' ? 'It goes up ' + w + ', at least ' + qGap(x) + ' after the one before it.' : qNow(x) ? 'It goes up right after you approve it.' : 'If you approve it now, it goes up ' + w + '.' + (m.onlyOn ? ' It only fits that day.' : ''); }
 function dueMs(d, t){ return Date.parse(d + 'T' + t + ':00+05:30'); }
 // { reel: { day, at, was?, close? } }: approved pieces stay; an open one keeps its plan unless that time is over or under 2 h from an approved one; one being reworked holds no slot
 function spacedPlan(){ var c = S.caps || {}, out = {}, open = [], busy = {}, now = Date.now(); if (!S.reviewAt) return out;
@@ -775,7 +787,7 @@ function spacedPlan(){ var c = S.caps || {}, out = {}, open = [], busy = {}, now
     out[n] = { day: day, at: at }; busy[k] = busy[k] || []; if (isPosted(n) || (r && r.state === 'approved' && r.valid)) busy[k].push(due); else if (!r || r.state !== 'rework') open.push({ n: n, k: k, due: due, only: m.onlyOn }); });
   // one a day (S.queue[k].at): a dated piece keeps its day, every other open one gets the next day nothing is on
   Object.keys(S.queue || {}).forEach(function(k){ var q = S.queue[k], own = open.filter(function(l){ return l.k === k; }), took = (q.days || []).slice(), d; if (!q.at) return; d = istOf(qFree(k)).slice(0, 10);
-    own.filter(function(l){ return l.only; }).forEach(function(l){ var w = Math.max(dueMs(l.only, q.at), qFrom(c[l.n])); took.push(l.only); out[l.n] = { day: l.only, at: istOf(w).slice(11, 16) }; });
+    own.filter(function(l){ return l.only; }).forEach(function(l){ var ex = q.extraAt && c[l.n].queueExtra, w = ex ? dueMs(l.only, q.extraAt) : Math.max(dueMs(l.only, q.at), qFrom(c[l.n])); if (!ex) took.push(l.only); out[l.n] = { day: l.only, at: istOf(w).slice(11, 16) }; });
     own.filter(function(l){ return !l.only; }).sort(function(a, b){ return (c[a.n].queueNo || 1e9) - (c[b.n].queueNo || 1e9) || a.due - b.due; }).forEach(function(l){ while (took.indexOf(d) >= 0) d = addDays(d, 1); took.push(d); out[l.n] = { day: d, at: q.at }; }); });
   Object.keys(S.queue || {}).forEach(function(k){ if (S.queue[k].at) return; var t = Math.ceil(qFree(k) / 3e5) * 3e5, g = (S.queue[k].gap || 120) * 6e4; open.filter(function(l){ return l.k === k; }).sort(function(a, b){ return a.due - b.due; }).forEach(function(l){
     var f = qFrom(c[l.n]), own = f > t, w = own ? f : t; if (!own) t += g; out[l.n] = { day: istOf(w).slice(0, 10), at: istOf(w).slice(11, 16) }; }); });
@@ -791,7 +803,7 @@ function freeOn(x, d){ var sp = spacedPlan(), l = Object.keys(sp).filter(functio
 function mainsOn(d){ var c = S.caps || {}, out = [], sp = spacedPlan();
   Object.keys(c).forEach(function(n){ var m = c[n], w = sp[n]; if (!m || (w ? w.day : m.postOn) !== d || m.sample) return; var k = chOf(n), posted = isPosted(n); if (!CH[k]) return;
     if (m.hidden && !posted && !m.heldNote) return; var nw = !posted && m.standsInFor && c[m.standsInFor] && !c[m.standsInFor].hidden ? m.standsInFor : null, nr = nw && S.review[nw]; if (nw && (isPosted(nw) || nr && nr.state === 'approved' && nr.valid && nr.day === d)) return;   // the new reel has its slot (src/upload-core.js standIns)
-    var st = posted ? 'posted' : m.hidden ? 'remake' : videoUrl(n) ? 'ready' : 'coming';
+    var st = posted ? 'posted' : m.hidden ? 'remake' : mediaIn(n) ? 'ready' : 'coming';
     var it = reviewed({ kind: 'main', name: n, ch: k, day: d, at: (w && w.at) || m.postAt || DEFAULT_AT, st: st, note: m.heldNote || '' }); if (nw) it.spare = nw; if (w && inQueue(it) && it.st === 'review') it.at = w.at; if (w && w.was && it.st === 'review') { it.at = w.at; it.was = w.was; it.close = w.close; } out.push(it); });
   return out; }
 // trial reels of one day: /api/trial. Two slots from 24 Dec 2026 (client: one trial in the previous style, one in the new look): the plan's queue is the
@@ -843,7 +855,7 @@ function pill(x){ var p = el('span', 'pill' + (x.kind === 'trial' ? ' trial' : '
 function cover(name, opts){ opts = opts || {}; var c = el('div', 'cover'); c.setAttribute('data-ch', opts.ch || chOf(name));
   var ph = el('div', 'ph', opts.ph || ''); c.appendChild(ph);
   if (name && !opts.noImg) { var im = new Image(); im.alt = ''; im.loading = opts.eager ? 'eager' : 'lazy'; im.decoding = 'async'; im.src = opts.src || coverUrl(name); im.addEventListener('load', function(){ im.classList.add('in'); }); im.addEventListener('error', function(){ im.remove(); }); c.appendChild(im); if (im.complete && im.naturalWidth) im.classList.add('in'); }
-  if (opts.stripe) c.appendChild(el('div', 'stripe'));
+  if (opts.stripe) c.appendChild(el('div', 'stripe')); if (name && isPics(name)) c.appendChild(picsTag(name));
   return c; }
 function badge(c, icon, text){ c.classList.add('done'); var b = el('div', 'badge'); if (icon) b.appendChild(svg(I[icon], '2.4')); b.appendChild(el('span', null, text)); c.appendChild(b); return c; }
 
@@ -909,6 +921,7 @@ function ytOf(ch){ var y = S.yt || {}, c = (y.channels || {})[ch], cfg = ((S.cfg
   if (y.setUp) return { st: 'connect', link: '/yt/connect?ch=' + encodeURIComponent(ch) };
   return { st: cfg === 'on' || cfg === 'test' ? 'missing' : cfg }; }
 function shortsCell(L, x, ig){ var y = ytOf(L.ch), yt = y.st, add = setupOf('setup-yt-' + L.ch), key = x && (x.key || rkey(x)), posted = key && (S.shorts || {})[key];
+  if (x && x.name && isPics(x.name)) return { st: 'off', line: '' };   // pictures go to Instagram only
   if (posted) return { st: 'posted', line: posted.at ? istTime(posted.at) : 'Posted', link: posted.url };
   if (yt === 'missing' || yt === 'connect') return { st: 'setup', quiet: yt === 'connect' ? 'Shorts: channel not connected yet' : add ? 'Shorts: channel added, the studio connects it' : 'Shorts: no channel yet' };
   if (!x || ig.st === 'none' || ig.st === 'finishing' || ig.st === 'setup') return { st: 'none', line: '\u2013' };
@@ -939,7 +952,7 @@ function calmRow(r){ r.classList.add('calm'); var a = r.querySelector('.lane-at'
 function laneRow(L, d, x, next){ var r = el('div', 'lane'), ig = igCell(L, x, d), sc = shortsCell(L, x, ig); r.setAttribute('data-lane', L.id); r.setAttribute('data-day', d); r.setAttribute('data-ig', ig.st); r.setAttribute('data-shorts', sc.st); if (x && x.name) r.setAttribute('data-reel', x.name);
   var p = el('span', 'pill' + (L.kind === 'trial' ? ' trial' : ''), L.name); p.setAttribute('data-ch', L.ch);
   if (!x || !x.name) { r.classList.add('empty'); r.appendChild(p); r.appendChild(el('span', 'lane-why', ig.st === 'setup' ? 'No account yet' : ig.st === 'finishing' || ig.st === 'rework' ? ST[ig.st][0] + ' \u00b7 ' + ig.line : ig.line)); return r; }
-  var th = el('div', 'lane-th'); var im = new Image(); im.alt = ''; im.loading = 'lazy'; im.src = coverUrl(x.name); im.addEventListener('error', function(){ im.remove(); }); th.appendChild(im); r.appendChild(th);
+  var th = el('div', 'lane-th'); var im = new Image(); im.alt = ''; im.loading = 'lazy'; im.src = coverUrl(x.name); im.addEventListener('error', function(){ im.remove(); }); th.appendChild(im); if (isPics(x.name)) th.appendChild(picsTag(x.name)); r.appendChild(th);
   var mid = el('div', 'lane-mid'); var top = el('div', 'lane-top'); p.classList.add('big'); top.appendChild(p); if (next) top.appendChild(el('span', 'lane-next', 'Next')); if (x.st !== 'posted' && x.at) top.appendChild(el('b', 'lane-at', inQueue(x) && qNow(x) ? 'Next' : clock(x.at))); mid.appendChild(top); mid.appendChild(el('p', 'lane-t', itemTitle(x)));
   var word = function(c){ return (ST[c.st] || [c.st])[0]; };
   var igl = el('p', 'lane-l t-' + ((ST[ig.st] || ST.none)[1])); igl.appendChild(el('span', 'k', sc.st === 'wait' || sc.st === 'ready' ? 'Instagram + Shorts' : 'Instagram')); igl.appendChild(el('b', null, word(ig))); if (ig.line && ig.line !== 'for ' + clock(x.at)) igl.appendChild(el('span', null, ig.line)); mid.appendChild(igl);
@@ -947,7 +960,7 @@ function laneRow(L, d, x, next){ var r = el('div', 'lane'), ig = igCell(L, x, d)
   if (sc.st === 'setup') shl.appendChild(el('span', null, ig.st === 'posted' ? 'Goes up once connected' : sc.quiet.replace(/^Shorts: /, '')));
   else { shl.appendChild(el('b', null, word(sc))); if (sc.line && sc.line !== '\u2013') shl.appendChild(el('span', null, sc.line)); }
   // the Shorts line shows only when it says something of its own: while the Short simply follows the Instagram upload, one line names both (24 Dec 2026)
-  if (sc.st !== 'wait' && sc.st !== 'ready') mid.appendChild(shl); r.appendChild(mid);
+  if (sc.st !== 'wait' && sc.st !== 'ready' && sc.st !== 'off') mid.appendChild(shl); r.appendChild(mid);
   if (x.st === 'posted') r.classList.add('done');
   if (x.st === 'ready' && uploader(x) !== 'hand' && !igl.querySelector('span:not(.k)') && !shl.parentNode) calmRow(r);
   var act = x.st === 'review' ? 'Review' : x.st === 'ready' && uploader(x) === 'hand' && d === today() ? 'Post' : null;
@@ -1740,7 +1753,17 @@ document.addEventListener('keydown', function(e){ if (!desk() || e.defaultPreven
   sheet.addEventListener('touchmove', function(e){ if (y0 == null) return; dy = Math.max(0, e.touches[0].clientY - y0); sheet.style.transform = 'translateY(' + dy + 'px)'; scrim.style.opacity = String(Math.max(0, 1 - dy / 400)); }, { passive: true });
   sheet.addEventListener('touchend', function(){ if (y0 == null) return; y0 = null; sheet.style.transition = ''; sheet.style.transform = ''; scrim.style.opacity = ''; if (dy > 110) closeSheet(); }); })(); document.getElementById('sh-x').addEventListener('click', closeSheet);
 function head(x, title){ var d = el('div'); d.appendChild(pill(x)); d.appendChild(el('h2', null, title)); return d; }
-function player(name){ var w = el('div', 'player'), src = videoUrl(name); if (src) { var v = document.createElement('video'); v.controls = true; v.playsInline = true; v.preload = 'none'; v.poster = coverUrl(name); v.src = src; w.appendChild(v); } else { var im = new Image(); im.src = coverUrl(name); im.alt = ''; w.appendChild(im); } return w; }
+// the pictures of a post, side by side: swipe on a phone, arrows on a desktop, "2 of 7" on top
+function slides(name){ var w = el('div', 'player slides'), l = picsOf(name), n = l.length, at = 0, strip = el('div', 'sl-strip'), no = el('span', 'sl-no'), dots = el('div', 'sl-dots'), bs = [];
+  strip.tabIndex = 0; strip.setAttribute('role', 'group'); strip.setAttribute('aria-label', n + ' pictures, swipe for the next one'); no.setAttribute('aria-live', 'polite');
+  l.forEach(function(p, i){ var im = new Image(); im.alt = p.alt || 'Picture ' + (i + 1); im.loading = i < 2 ? 'eager' : 'lazy'; im.decoding = 'async'; im.src = p.src; strip.appendChild(im); dots.appendChild(el('i')); });
+  function say(){ no.textContent = (at + 1) + ' of ' + n; Array.prototype.forEach.call(dots.children, function(d, i){ d.classList.toggle('on', i === at); }); if (bs[0]) { bs[0].hidden = !at; bs[1].hidden = at >= n - 1; } }
+  function to(i){ at = Math.max(0, Math.min(n - 1, i)); strip.scrollTo({ left: at * strip.clientWidth, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); say(); }
+  strip.addEventListener('scroll', function(){ var i = strip.clientWidth ? Math.round(strip.scrollLeft / strip.clientWidth) : 0; if (i !== at && i < n) { at = i; say(); } }, { passive: true });
+  strip.addEventListener('keydown', function(e){ if (!/^Arrow(Left|Right)$/.test(e.key)) return; e.preventDefault(); e.stopPropagation(); to(at + (e.key === 'ArrowLeft' ? -1 : 1)); });
+  [['Picture before', -1, I.left], ['Next picture', 1, I.right]].forEach(function(q){ var b = el('button', 'sl-go ' + (q[1] < 0 ? 'l' : 'r')); b.type = 'button'; b.setAttribute('aria-label', q[0]); b.appendChild(svg(q[2])); b.addEventListener('click', function(e){ e.stopPropagation(); to(at + q[1]); }); bs.push(b); });
+  w.appendChild(strip); if (n) { w.appendChild(no); w.appendChild(bs[0]); w.appendChild(bs[1]); w.appendChild(dots); say(); } return w; }
+function player(name){ if (isPics(name) && picsOf(name).length) return slides(name); var w = el('div', 'player'), src = videoUrl(name); if (src) { var v = document.createElement('video'); v.controls = true; v.playsInline = true; v.preload = 'none'; v.poster = coverUrl(name); v.src = src; w.appendChild(v); } else { var im = new Image(); im.src = coverUrl(name); im.alt = ''; w.appendChild(im); } return w; }
 // Save video / Save cover (iOS, 23 Dec: a tap that fetched 38 MB first lost its share permission and nothing happened). The file is fetched as
 // soon as its sheet opens, the row shows the progress, and the share sheet opens on a tap once the file is in (a fresh tap = always allowed).
 var FILES = {}, FORDER = [];
@@ -1811,14 +1834,14 @@ function openReview(x){ var name = x.name, key = rkey(x), body = el('div', 'rv')
   var sp = x.spare || Object.keys(S.caps || {}).filter(function(n){ return S.caps[n] && S.caps[n].standsInFor === name && !isPosted(n) && (S.review[n] || {}).valid && S.review[n].day === x.day; })[0]; if (sp) { var sn = el('div', 'rv-note'); sn.setAttribute('data-spare', ''); sn.appendChild(el('b', null, x.spare ? 'Second choice for this time' : appr ? 'It goes up instead of another reel' : 'It can take the place of another reel')); sn.appendChild(el('p', null, x.spare ? '\u201c' + titleOf(sp) + '\u201d goes up instead once you approve it. If you don\u2019t, this one goes up as you approved it.' : 'You ' + (appr ? 'also ' : '') + 'approved \u201c' + titleOf(sp) + '\u201d for this day. ' + (appr ? 'This one goes up; that one stays back and gets a new day.' : 'Approve this one and it goes up instead. If you don\u2019t, that one goes up.'))); body.appendChild(sn); }
   body.appendChild(player(name));
   if (capOf(name).changed) { var ch = el('div', 'rv-note'); ch.appendChild(el('b', null, 'Changed since you watched it')); ch.appendChild(el('p', null, capOf(name).changed)); body.appendChild(ch); }   // captions.json `changed`: one plain line
-  var row = el('div', 'rv-cover'), im = new Image(); im.src = coverUrl(name); im.alt = 'Cover'; row.appendChild(im); body.appendChild(row);
+  var row = el('div', 'rv-cover'), im = new Image(); if (!isPics(name)) { im.src = coverUrl(name); im.alt = 'Cover'; row.appendChild(im); } body.appendChild(row);
   // the cover beside the first lines of the post text; a tap on a phone opens the rest
   var txt = postText(x); if (txt) { var cp = el('div', 'rv-cap'), ctx = el('p', 'clamp', txt), more = el('button', 'rv-more', 'Read all'); cp.appendChild(el('b', null, 'Post text')); cp.appendChild(ctx); more.type = 'button'; more.addEventListener('click', function(){ more.textContent = ctx.classList.toggle('clamp') ? 'Read all' : 'Less'; }); cp.appendChild(more); row.appendChild(cp); requestAnimationFrame(function(){ if (ctx.scrollHeight <= ctx.clientHeight + 2) more.hidden = true; }); }
-  var how = uploader(x), who = how === 'paused' ? 'Uploads are paused for ' + chName(x.ch) + ', so it waits.' : how === 'soon' ? 'Uploads for ' + chName(x.ch) + ' aren\u2019t switched on yet, so it waits until they are.' : how === 'hand' ? 'You post it from Today at that time. The studio doesn\u2019t upload its Short.' : 'The studio uploads it to Instagram' + (ytOf(x.ch).st === 'connect' ? '' : ' and Shorts') + (inQueue(x) ? '.' : ' at that time.');
+  var how = uploader(x), who = how === 'paused' ? 'Uploads are paused for ' + chName(x.ch) + ', so it waits.' : how === 'soon' ? 'Uploads for ' + chName(x.ch) + ' aren\u2019t switched on yet, so it waits until they are.' : how === 'hand' ? 'You post it from Today at that time.' + (isPics(name) ? '' : ' The studio doesn\u2019t upload its Short.') : 'The studio uploads it to Instagram' + (isPics(name) || ytOf(x.ch).st === 'connect' ? '' : ' and Shorts') + (inQueue(x) ? '.' : ' at that time.');
   if (appr) { var ok = el('div', 'rv-ok'); ok.appendChild(svg(I.check, '2.6')); ok.appendChild(el('span', null, inQueue(x) ? 'Approved. ' + qSays(x) + ' ' + who : 'Approved for ' + relDay(x.day).toLowerCase() + ' at ' + clock(r.time) + '. ' + who)); body.appendChild(ok); }
   if (x.st === 'rework') { var nb = el('div', 'rv-note'); nb.appendChild(el('b', null, x.studio ? 'The studio is reworking it' : 'You marked it not fit')); if (r && r.note) nb.appendChild(el('p', null, r.note)); nb.appendChild(el('small', null, 'The new version comes back here' + (r && r.day ? ' for ' + relDay(r.day).toLowerCase() : '') + ' for your review.')); body.appendChild(nb); }
   if (x.st === 'checking') body.appendChild(el('p', 'rv-warn', 'The studio is giving it a last look before it asks you.'));
-  if (r && r.state === 'changed') body.appendChild(el('p', 'rv-warn', 'The video, cover or post text changed after you approved it, so it needs your OK again.'));
+  if (r && r.state === 'changed') body.appendChild(el('p', 'rv-warn', (isPics(name) ? 'The pictures' : 'The video, cover') + ' or post text changed after you approved it, so it needs your OK again.'));
   // the two answers sit together at the bottom, always in view: the time (the plan's time suggested) + Not fit + Approve.
   // Not fit opens its one question (keep the day or move it, note optional) above the buttons, then Send back.
   if (can) {
@@ -1856,17 +1879,20 @@ function openReview(x){ var name = x.name, key = rkey(x), body = el('div', 'rv')
 function openPost(x){ var body = el('div'), name = x.name, k = 0, foot = el('div', 'sh-foot');
   var dl = queueOf(x).filter(function(y){ return y.st === 'ready' || y.st === 'posted'; }), pos = dl.map(function(y){ return y.name + y.kind; }).indexOf(name + x.kind);
   var meta = (pos >= 0 && dl.length > 1 ? (pos + 1) + ' of ' + dl.length + ' \u00b7 ' : '') + relDay(x.day) + ', ' + clock(x.at) + ' \u00b7 ' + (x.kind === 'trial' ? 'non-followers only' : ((prof(x.ch) && prof(x.ch).username) || ''));
-  var top = el('div', 'post-top'), th = el('button', 'thumb'); th.type = 'button'; th.setAttribute('aria-label', 'Play the reel'); th.appendChild(cover(name, { ch: x.ch, eager: true })); var pl = el('span', 'play'); pl.appendChild(svg(I.play)); th.appendChild(pl); th.addEventListener('click', function(){ viewer(name); });
+  var top = el('div', 'post-top'), th = el('button', 'thumb'); th.type = 'button'; th.setAttribute('aria-label', isPics(name) ? 'Look at the pictures' : 'Play the reel'); th.appendChild(cover(name, { ch: x.ch, eager: true })); var pl = el('span', 'play'); pl.appendChild(svg(I.play)); if (!isPics(name)) th.appendChild(pl); th.addEventListener('click', function(){ viewer(name); });
   var saves = el('div', 'saves');
+  if (isPics(name)) picsOf(name).forEach(function(p, i){ var fn = name + '-' + (i + 1) + '.jpg', pr = saveRow(++k, 'Picture ' + (i + 1), i ? 'Next in the row' : 'Comes first', function(b){ saveFile(p.src, fn, 'image/jpeg', b); }); saves.appendChild(pr); if (x.st === 'ready') prepFile(p.src, fn, 'image/jpeg', pr); });
+  else {
   var svr = saveRow(++k, 'Video', 'Full quality', function(b){ saveFile(videoUrl(name), name + '.mp4', 'video/mp4', b); }), cvr = saveRow(++k, 'Cover', 'Set it as the cover', function(b){ saveFile(coverUrl(name), name + '-cover.jpg', 'image/jpeg', b); });
   saves.appendChild(svr); saves.appendChild(cvr); if (x.st === 'ready') { prepFile(coverUrl(name), name + '-cover.jpg', 'image/jpeg', cvr); prepFile(videoUrl(name), name + '.mp4', 'video/mp4', svr); saves.appendChild(openLink(videoUrl(name))); }
+  }
   top.appendChild(th); top.appendChild(saves); body.appendChild(top);
   var steps = el('div', 'steps'); body.appendChild(steps);
   var txt = postText(x), cs = step(++k, txt ? 'Post text' : 'No post text for this reel', null, txt ? mkBtn('Copy', 'copy', function(b){ copy(txt, b); }) : null);
   if (txt) { var cap = el('button', 'caption clamp', txt.replace(/\n\s*\n+/g, '\n')); cap.type = 'button'; cap.addEventListener('click', function(){ var op = cap.classList.toggle('clamp'); cap.textContent = op ? txt.replace(/\n\s*\n+/g, '\n') : txt; }); cs.appendChild(cap); } steps.appendChild(cs);
   if (x.kind === 'trial') { var win = ((S.trial && S.trial.share) || []).filter(function(w){ return w && (w.day === x.trialDay || (!w.day && w.reel === name)); })[0], ts = step(++k, win ? 'Won: share it to followers' : 'Instagram settings', win ? 'Reel \u203a Insights \u203a Share to followers' : null, null);
     if (!win) { var ig = el('div', 'ig-set'); ig.appendChild(el('span', 'on', 'Trial ON')); ig.appendChild(el('span', 'off', 'Auto-share OFF')); ts.appendChild(ig); } ts.classList.add('wide'); steps.appendChild(ts); }
-  if (CH[x.ch] && (CH[x.ch].shorts || /^(on|test)$/.test(ytOf(x.ch).st))) { var sh = shortsText(name); if (sh) { var ys = step(++k, 'YouTube Shorts', 'Same video, this title and description', null); ys.classList.add('wide'); var bb = el('div', 'btns'); bb.appendChild(mkBtn('Title', 'copy', function(b){ copy(sh.title, b); })); bb.appendChild(mkBtn('Description', 'copy', function(b){ copy(sh.desc, b); })); ys.appendChild(bb); steps.appendChild(ys); } }
+  if (!isPics(name) && CH[x.ch] && (CH[x.ch].shorts || /^(on|test)$/.test(ytOf(x.ch).st))) { var sh = shortsText(name); if (sh) { var ys = step(++k, 'YouTube Shorts', 'Same video, this title and description', null); ys.classList.add('wide'); var bb = el('div', 'btns'); bb.appendChild(mkBtn('Title', 'copy', function(b){ copy(sh.title, b); })); bb.appendChild(mkBtn('Description', 'copy', function(b){ copy(sh.desc, b); })); ys.appendChild(bb); steps.appendChild(ys); } }
   function paint2(){ foot.textContent = ''; var done = x.kind === 'trial' ? x.st === 'posted' : !!S.ticks[name];
     if (!done) { var go2 = el('button', 'btn go big', 'I posted it'); go2.type = 'button'; go2.addEventListener('click', function(){ x.kind === 'trial' ? markTrial(go2) : markMain(true, go2); }); foot.appendChild(go2); return; }
     var nxt = queueOf(x).filter(function(y){ return y.st === 'ready' && y.name !== name && !(y.kind === 'main' && S.ticks[y.name]); })[0];
@@ -1883,7 +1909,9 @@ function openPost(x){ var body = el('div'), name = x.name, k = 0, foot = el('div
 function saveRow(n, title, small, fn){ var b = el('button', 'save-row'); b.type = 'button'; var nn = el('span', 'n', String(n)); b.appendChild(nn); var t = el('span', 't'); t.appendChild(el('b', null, 'Save ' + title.toLowerCase())); t.appendChild(el('small', null, small)); b.appendChild(t); b.appendChild(svg(I.down)); b.addEventListener('click', function(){ fn(b); }); return b; }
 function celebrate(){ var c = el('div', 'burst'); for (var i = 0; i < 14; i++) { var d = el('i'); d.style.setProperty('--a', (i / 14 * 360) + 'deg'); d.style.setProperty('--d', (60 + (i % 3) * 22) + 'px'); c.appendChild(d); } document.body.appendChild(c); setTimeout(function(){ c.remove(); }, 900); try { navigator.vibrate && navigator.vibrate(18); } catch (e) {} }
 // full-screen player: tap the small cover to watch the reel
-function viewer(name, file, pic){ var src = file || videoUrl(name); if (!src) { toast('No video file yet.', true); return; } var ov = el('div', 'viewer'), v = document.createElement('video'), x = el('button', 'icon-btn vx'); x.type = 'button'; x.setAttribute('aria-label', 'Close'); x.appendChild(svg('<path d="M6 6l12 12M18 6L6 18"/>'));
+function viewer(name, file, pic){ if (!file && isPics(name) && picsOf(name).length) { var pv = el('div', 'viewer'), px = el('button', 'icon-btn vx'); px.type = 'button'; px.setAttribute('aria-label', 'Close'); px.appendChild(svg('<path d="M6 6l12 12M18 6L6 18"/>')); pv.appendChild(slides(name)); pv.appendChild(px); document.body.appendChild(pv); requestAnimationFrame(function(){ pv.classList.add('on'); });
+    var shut = function(){ pv.classList.remove('on'); setTimeout(function(){ pv.remove(); }, 250); }; px.addEventListener('click', shut); pv.addEventListener('click', function(e){ if (e.target === pv) shut(); }); return; }
+  var src = file || videoUrl(name); if (!src) { toast('No video file yet.', true); return; } var ov = el('div', 'viewer'), v = document.createElement('video'), x = el('button', 'icon-btn vx'); x.type = 'button'; x.setAttribute('aria-label', 'Close'); x.appendChild(svg('<path d="M6 6l12 12M18 6L6 18"/>'));
   v.src = src; v.poster = pic || coverUrl(name); v.controls = true; v.playsInline = true; v.autoplay = true; ov.appendChild(v); ov.appendChild(x); document.body.appendChild(ov); requestAnimationFrame(function(){ ov.classList.add('on'); }); var p = v.play(); if (p && p.catch) p.catch(function(){});
   function close(){ v.pause(); ov.classList.remove('on'); setTimeout(function(){ ov.remove(); }, 250); } x.addEventListener('click', close); ov.addEventListener('click', function(e){ if (e.target === ov) close(); }); }
 

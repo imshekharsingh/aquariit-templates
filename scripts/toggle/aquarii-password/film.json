@@ -1,0 +1,101 @@
+{
+ "pictures": "scenes4.py",
+ "lines": [
+  {
+   "scene": "signin",
+   "say": "Same password everywhere?",
+   "cap": [
+    [
+     "Same password",
+     "everywhere?"
+    ]
+   ]
+  },
+  {
+   "scene": "twodoors",
+   "say": "One password, for the pizza place and for your bank.",
+   "cap": [
+    [
+     "One password,"
+    ],
+    [
+     "for {o:the pizza place}"
+    ],
+    [
+     "and for {b:your bank.}"
+    ]
+   ]
+  },
+  {
+   "scene": "leak",
+   "say": "Then the pizza place gets broken into, and your password gets out.",
+   "cap": [
+    [
+     "Then the pizza place",
+     "{o:gets broken into,}"
+    ],
+    [
+     "and your password",
+     "{o:gets out.}"
+    ]
+   ]
+  },
+  {
+   "scene": "tryall",
+   "say": "Thieves don't guess. They try that same password on every other door.",
+   "cap": [
+    [
+     "Thieves {b:don't guess.}"
+    ],
+    [
+     "They try that same",
+     "password"
+    ],
+    [
+     "on {o:every other door.}"
+    ]
+   ]
+  },
+  {
+   "scene": "each",
+   "say": "So give every door its own key.",
+   "cap": [
+    [
+     "So give every door",
+     "{b:its own key.}"
+    ]
+   ]
+  },
+  {
+   "scene": "ring",
+   "say": "You don't have to remember them. An app called a password manager carries them for you.",
+   "cap": [
+    [
+     "You don't have to",
+     "remember them."
+    ],
+    [
+     "An app called",
+     "a {b:password manager}"
+    ],
+    [
+     "carries them for you."
+    ]
+   ]
+  },
+  {
+   "scene": "enddoor",
+   "say": "Does your website let people sign in? Message us your website link.",
+   "cap": [
+    [
+     "Does your website",
+     "let people {b:sign in?}"
+    ],
+    [
+     "{b:Message us}",
+     "your website link."
+    ]
+   ]
+  }
+ ]
+}

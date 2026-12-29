@@ -1,0 +1,19 @@
+{
+  "workflow": "blender.yml",
+  "posts": "2027-01-05T13:00",
+  "since": "2026-12-29T13:00",
+  "inputs": {
+    "scene": "story_grandad",
+    "name": "story-22-grandad",
+    "frames": "858",
+    "samples": "16",
+    "parts": "16",
+    "at_once": "8",
+    "preview": "false"
+  },
+  "finish": {
+    "name": "story-22-grandad",
+    "captions": "story_grandad.captions.json",
+    "sound": "snd_story_grandad.py"
+  }
+}
