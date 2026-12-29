@@ -8,6 +8,9 @@ Format (at most 6 lines):
 
 
 
+## 29 Dec 2026 ~11:35 IST · claude/project-thread-hubgp9 · 135 final: Thu 7 Jan, Nº 96
+- Wins over the two entries below: 135-popcornpick takes Thu 7 Jan, Nº 96 ("Run web", 11:23 IST), hidden until its new render is stored. It will stand in for 132-mapglide; the thread that shows 132 sets standsInFor. 119 points at nothing now.
+
 ## 29 Dec 2026 ~11:30 IST · claude/project-thread-hubgp9 · 135 back on Wed 6 Jan, Nº 95
 - 135-popcornpick keeps Wed 6 Jan and Nº 95: the move to Thu 7 Jan is undone, no new render needed, the stored film is right. From 1 Jan web's main films show three small motions (coordinator, "Run web"); 135 will stand in for the popups film that day and 134 for 137-goodpause on Mon 4 Jan. Those threads set standsInFor in their own releases.
 
