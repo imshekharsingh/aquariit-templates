@@ -240,8 +240,9 @@ async function standIns(env, l, caps, now, dbOf) {
 }
 export const STOOD = 'the new reel has its slot';
 // the approvals (rows of reel_review) checked against the files now
-export async function approvalsOf(env, rows, caps, now, dbOf, known = null) {
-  const l = await Promise.all(rows.map(async (r) => { const tg = reviewTarget(r.reel, caps), sig = tg ? await reviewSig(env, tg.reel, tg.m, tg.first) : null, v = reviewValid(r, sig);
+// `done`: keys posted long ago (settledOf in src/worker.js): nothing can happen to them any more, so their files aren't looked at again
+export async function approvalsOf(env, rows, caps, now, dbOf, known = null, done = null) {
+  const l = await Promise.all(rows.map(async (r) => { const tg = reviewTarget(r.reel, caps), sig = !tg ? null : done && done.has(r.reel) ? r.sig : await reviewSig(env, tg.reel, tg.m, tg.first), v = reviewValid(r, sig);
     return { key: r.reel, reel: tg ? tg.reel : null, state: v.ok ? 'approved' : 'changed', day: r.day, time: r.time, at: r.at, valid: v.ok, why: v.ok ? '' : v.why }; }));
   const q = await queueOf(dbOf, caps, l.filter((x) => x.valid), now, false, known);
   for (const x of l) { if (q.times[x.key]) Object.assign(x, q.times[x.key], { queued: true }); else if (q.over.includes(x.key)) Object.assign(x, { valid: false, why: OVER }); }
