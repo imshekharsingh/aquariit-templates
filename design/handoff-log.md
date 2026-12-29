@@ -8,6 +8,10 @@ Format (at most 6 lines):
 
 
 
+## 30 Dec 2026 ~00:30 IST · claude/project-thread-hz8qq0 · 149-groundrun "Chrome's dinosaur isn't running", queued for its full-size film
+- Main web film, hidden, no day yet (22 Jan is a placeholder). Tests "one measured fact about something everybody knows". The coordinator allowed the name Chrome in words for this film only; our own dinosaur (scripts/blender/dino.py), no Google artwork. It waits for the client's OK.
+- Lessons: a stopped picture looks like a hung video unless something clearly keeps moving; a colour flip that fades goes grey halfway, so it spreads as a circle; very short lines ("The ground is.") are measured too fast at any speed, so use longer words.
+
 ## 29 Dec 2026 ~22:10 IST · 146-cartbar, the fourth of six web trials, for approval
 - Sat 2 Jan 12:00: a food app's free delivery bar grows out of the cart once the order is over the limit; max-width: 100% stops it. Rendered, stored, passed by the coordinator on twelve frames. 114-nightlogo stands in until it is approved.
 - Lesson: unfinished files of the next film in the same folder make npm run check fail; push only after a clean check (`npm run check && git push`).
@@ -1246,6 +1250,7 @@ scripts/blender/roar.py: the passenger's upper lid was a tilted shell that left 
 - Left: what is unfinished or broken, if anything.
 - For the other account: anything it must know or must not touch; a proposed rule change goes here.
 ```
+
 
 ## 2026-11-23 18:30 IST · claude/tech-kit-premium · tech kit premium pass + ai-memory preview r2 (owner chat job, size L, owner: "put the fixes in kit first")
 - Done: techkit/kit3d.js (five shot changes drawn as two live shots, never through black; sampled + smeared motion blur; glide and push so nothing is ever still; six word entrances; epoxy / metal / gold / battery / glass / rack materials; key + rim + kicker light), make.py inlines it at `<!--KIT3D-->`; scenes/ai-memory.html rebuilt on it (stream as single chips, lit aisle, the turn on "Buying", "+90%" and "CUT" off the objects, an "About phone" screen); rules-tech.md M1-M6; README "The 3D kit"; scripts/tech-assemble.py + KIT_Q for quick local looks.
