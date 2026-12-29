@@ -37,9 +37,9 @@ SCRIPT: Why can't you read the words on your glass card? White words look fine, 
 8. Sound: PASS: real recorded sounds, no music
 9. Payoff: PASS: the balloon passes and every word stays
 10. Facts: PASS: measured in this scene; WCAG 2.2 SC 1.4.3; MDN backdrop-filter
-11. Post data: PASS: captions.json showreel-134-glasssheet, channel web, postOn 2027-01-04 14:00, hidden true until the finish render; series Nº 93
+11. Post data: PASS: captions.json showreel-134-glasssheet, channel web, postOn 2027-01-04 14:00, shown for approval since 29 Dec; series Nº 93
 12. Review file: PASS: this file
-13. After the render: pending: not rendered yet
+13. After the render: PASS: builder compared the finished film with the scene frame by frame, 29 Dec; coordinator passed the frames 10:44 IST; sound not heard by anyone
 14. Cuts: PASS: AUTO FLOW: cuts 0
 15. Dead runs: PASS: AUTO FLOW: dead runs none
 16. Continuity: PASS: one object from start to end

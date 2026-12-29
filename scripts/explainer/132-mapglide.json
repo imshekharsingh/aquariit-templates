@@ -1,0 +1,174 @@
+{
+ "name": "showreel-132-mapglide",
+ "seek": "scripts/explainer/132-mapglide.html",
+ "style": "Main web reel Thu 7 Jan, one real 3D object. A map on a car screen at dusk: the position arrives in steps, one car jumps and the other glides; the map moves closer before the turn; in a tunnel its colours fade to dark.",
+ "dur": 21.6,
+ "fps": 60,
+ "grain": 4,
+ "vignette": true,
+ "cover": 1,
+ "voice": {
+  "text": "Why do good maps feel so smooth? Your position only arrives in steps. One: the dot glides from step to step. Two: the map moves closer before you turn. Three: in a tunnel it fades to dark, it never flashes. Send these to whoever builds your delivery app.",
+  "voice": "af_heart",
+  "speed": 0.88,
+  "gap": [
+   0.6,
+   0.62,
+   0.9,
+   0.7,
+   0.54
+  ]
+ },
+ "caption": "Three small motions that make a map feel smooth 🚗\n\n1. The dot glides. The position arrives in steps, so let CSS fill the time between two of them. One new position a second? Then one second, and linear:\n.dot { transition: translate 1s linear; }\n\n2. The map moves closer before a turn\n.map { transition: scale 1s; }\n.map.turn { scale: 1.6; }\n\n3. In a tunnel the day map fades out over the night map. It never flashes\n.day { transition: opacity .6s; }\n.dark .day { opacity: 0; }\n\nThe dot is always one step behind the real car. For a delivery on its way that's fine; for driving, map kits guess ahead instead.\n\nWorks for deliveries, buses and scooters too.\n\nSource: Android Developers, Request location updates.\n\nSend these to whoever builds your app.\n\nFollow for a one-line fix every day.\nWhich app has the smoothest map? 👇",
+ "keywords": [
+  "smooth map marker animation",
+  "css translate transition",
+  "live tracking map ui",
+  "dark mode transition css",
+  "ui micro interactions",
+  "web design",
+  "css"
+ ],
+ "hashtags": [
+  "#uidesign",
+  "#microinteractions",
+  "#webdev",
+  "#cssanimation",
+  "#frontend"
+ ],
+ "sources": [
+  {
+   "url": "https://developer.android.com/training/location/request-updates",
+   "note": "the API updates the app periodically with the best available location"
+  },
+  {
+   "url": "https://docs.mapbox.com/ios/maps/examples/animated-marker/",
+   "note": "a marker's position updated by interpolating between two coordinates over time"
+  }
+ ],
+ "series": {
+  "n": 96,
+  "label": "THREE SMALL MOTIONS",
+  "hot": "#ffb547"
+ },
+ "qa": {
+  "subject": [
+   36,
+   262,
+   506,
+   560
+  ],
+  "palette": {
+   "look": "none",
+   "ground": [
+    "#1b2747",
+    "#0d111c"
+   ],
+   "lead": "#ffb547",
+   "support": [
+    "#d9cfb8",
+    "#131a26",
+    "#202128"
+   ],
+   "text": "#f6f2ea",
+   "hot": "#e8641b"
+  },
+  "focus": {
+   "demo": [
+    36,
+    262,
+    506,
+    560
+   ],
+   "subject": [
+    36,
+    262,
+    506,
+    560
+   ],
+   "from": 2.6,
+   "to": 8.6
+  },
+  "edges_ok": [
+   {
+    "from": 0,
+    "to": 25,
+    "sides": [
+     "left",
+     "right"
+    ],
+    "why": "one real object: the dashboard and the steering wheel run off the picture, as they would in a photo; no words near the edge"
+   }
+  ]
+ },
+ "max_len": 25,
+ "sound": "real",
+ "capture": {
+  "noGpu": true
+ },
+ "calm": {
+  "dur": 18.12785227272727,
+  "beats": [
+   [
+    0,
+    4.474374999999998,
+    "the question"
+   ],
+   [
+    4.474374999999998,
+    13.455840909090908,
+    "three small motions"
+   ],
+   [
+    13.455840909090908,
+    18.12785227272727,
+    "all together"
+   ]
+  ],
+  "steps": [
+   [
+    0,
+    4.474374999999998
+   ],
+   [
+    4.474374999999998,
+    7.00740909090909
+   ],
+   [
+    7.00740909090909,
+    9.756034090909091
+   ],
+   [
+    9.756034090909091,
+    13.455840909090908
+   ],
+   [
+    13.455840909090908,
+    18.12785227272727,
+    "loop"
+   ]
+  ],
+  "moves": [
+   [
+    1.8574431818181818,
+    2.4074431818181816,
+    "headline: the caption takes its place"
+   ],
+   [
+    0,
+    18.12785227272727,
+    "the car drives on"
+   ],
+   [
+    7.00740909090909,
+    8.10740909090909,
+    "the map moves closer"
+   ],
+   [
+    10.517215909090908,
+    11.117215909090907,
+    "day fades to dark"
+   ]
+  ]
+ }
+}

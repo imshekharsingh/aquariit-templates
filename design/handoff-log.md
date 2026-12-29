@@ -8,6 +8,27 @@ Format (at most 6 lines):
 
 
 
+## 29 Dec 2026 ~11:35 IST · claude/project-thread-hubgp9 · 135 final: Thu 7 Jan, Nº 96
+- Wins over the two entries below: 135-popcornpick takes Thu 7 Jan, Nº 96 ("Run web", 11:23 IST), hidden until its new render is stored. It will stand in for 132-mapglide; the thread that shows 132 sets standsInFor. 119 points at nothing now.
+
+## 29 Dec 2026 ~11:20 IST · claude/project-thread-hz8qq0 · web's three-motion films move forward
+- 138-tvcinema is Sun 3 Jan (Nº 92), 137-goodpause Mon 4 Jan (Nº 93), agreed with the web owner thread; new numbers in film and cover. Any render of them with 95 or 97 is out of date.
+- 132-mapglide joins the queue for Thu 7 Jan (Nº 96); 135-popcornpick will stand in for it. calm-check.mjs has an exception for this film only (coordinator; the client was asked and answered on 29 Dec).
+- All three stay hidden until the finished film is checked.
+## 29 Dec 2026 ~11:30 IST · claude/project-thread-hubgp9 · 135 back on Wed 6 Jan, Nº 95
+- 135-popcornpick keeps Wed 6 Jan and Nº 95: the move to Thu 7 Jan is undone, no new render needed, the stored film is right. From 1 Jan web's main films show three small motions (coordinator, "Run web"); 135 will stand in for the popups film that day and 134 for 137-goodpause on Mon 4 Jan. Those threads set standsInFor in their own releases.
+
+## 29 Dec 2026 ~11:15 IST · claude/project-thread-hubgp9 · 135 moves to Thu 7 Jan, Nº 96
+- 135-popcornpick: Thu 7 Jan, Nº 96 in film and cover (Wed 6 belongs to 138-tvcinema, coordinator). Hidden until the new render is stored; the stored film still says Nº 95. It no longer stands against 119.
+- 134-glasssheet stays on Mon 4 Jan, Nº 93, in the app for approval; 126 stands in.
+
+## 29 Dec 2026 ~11:15 IST · claude/project-thread-hz8qq0 · 133 up for approval on Fri 1 January; two more films to send into the queue
+- 133-easyslide (Nº 90) is stored and shown for the client's approval; 124-popvanish steps back once it is approved (standsInFor).
+- New, hidden, in the render queue: 138-tvcinema (Wed 6 Jan, Nº 95) and 137-goodpause (Fri 8 Jan, Nº 97). Both end by going back to their first picture, so they loop. Each code sample ran in Chromium.
+- 132-mapglide stays out until the client answers about the calm check.
+## 29 Dec 2026 ~11:00 IST · claude/project-thread-hubgp9 · all twelve web objects dark
+- objectset.py and OBJECTS.md: the other nine objects are relit in the same dark look as glass, popcorn and meter. They serve the coming topics; no remakes of single-fix films (coordinator, 29 Dec).
+- 134-glasssheet and 135-popcornpick are rendered, stored and shown in the app for the client's approval (Mon 4 and Wed 6 Jan). 126 and 119 stand in until each is approved. Nobody has heard the sound.
 ## 29 Dec 2026 ~11:05 IST · Run web (ongoing) · 136-nightphone renders: the half-white dark page as a real phone in a dark bedroom (Nº 88, Wed 30 Dec)
 - Same words and voice as 125-darkhalf (approved, untouched, keeps the day until the new film is approved). Hidden until it is stored; then one release shows it, lets 125 stand in for it and moves 106-headshake to 12 January with new words.
 - scripts/blender/nightphone.py: phone on a duvet (cloth simulation) and one picture per white part of only its light, so the room goes dark part by part. BULK waived for this reel only by the coordinator.
@@ -5892,3 +5913,6 @@ showreel-c3-why-escalator-brushes (Blender finish run 51511564870, 26.0 s, 38,63
 - 29 Dec 04:34 IST (app thread): re.toggle From sketch to breeze (showreel-toggle-39-sketch-fan), 2027-01-06 19:00, for approval.
 - 29 Dec (access thread): the uploader list (render queue, every 10 min) asks the app about all approvals in one question, not one per reel: about 250 fewer app calls an hour. The database had read 3.6 of its free 5 million rows on 28 Dec, twice the day before. Test: scripts/qa/uploader-list-test.mjs.
 - 29 Dec (access thread): approved by the client 29 Dec 9:28 IST: MODE "live" for the small upload timer (wrangler.uploads.jsonc). Trial 28-29 Dec: 16 of 16 starts matched the app timer. Back: MODE "dry".
+- 29 Dec 10:20 IST (app thread): Aquarii Technologies film 1 (showreel-aquarii-1-busiest-day), today Tue 29 Dec 18:30, for approval. Its uploads are still off: the app says an approved film waits until they are on (auto-post.json "soon"; take it off when "on" becomes true). Made with Toggle film like the Blender pieces.
+- 29 Dec (uploads thread): picture posts, step 1: pictures.yml and scripts/pictures.mjs bring a locked set of slides into the private store. Nothing uses them yet; no upload code changes.
+- 29 Dec 11:45 IST (Run web): 136 renders again (a caption fell onto a third row, over the phone); 139-neverslow (Fri 8 Jan) and 140-easylist (Tue 5 Jan) are in the repo, hidden. New follow line for films with three motions: "series": { "follow": "small motions that feel good" } (scripts/kit/series.js). A caption that nearly fills the row can wrap in the render although it fits here: keep 5 % free.

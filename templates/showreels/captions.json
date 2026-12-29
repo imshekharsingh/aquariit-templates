@@ -12523,13 +12523,13 @@
  },
  "showreel-135-popcornpick": {
   "channel": "web",
-  "postOn": "2027-01-06",
+  "postOn": "2027-01-07",
   "postAt": "14:00",
   "hidden": true,
   "caption": "Layout shifts when you select a card? 🍿 The picked card gets a border, and a border is part of the box. So the card grows, and everything below it moves.\n\nBorder vs outline: use an outline here.\n\n.card.picked {\n  outline: 3px solid gold;\n}\n\nAn outline never takes up space, so nothing has to move. It follows your rounded corners too.\n\nKeep a different outline for keyboard focus, so people can still tell the two apart.\n\nWorks on sizes, plans and photos.\n\nSource: MDN, outline.\n\nSend this to whoever built your shop.\n\nFollow for a one-line fix every day.\nWhich should we fix first: the Send button you tap twice, or FAQ answers that pile up? 👇",
   "aiLabel": false,
-  "about": "The picked card gets a border, so it grows and pushes the cards below. Fix: an outline, which takes no space. Main web reel for Wed 6 Jan.",
-  "concept": "Main web reel Wed 6 Jan, one real 3D object: a cinema snack counter. The picked popcorn size gets a border, shoves the sizes below it and the bulbs turn red; with an outline nothing moves and they stay warm.",
+  "about": "The picked card gets a border, so it grows and pushes the cards below. Fix: an outline, which takes no space. Main web reel for Thu 7 Jan.",
+  "concept": "Main web reel Thu 7 Jan, one real 3D object: a cinema snack counter. The picked popcorn size gets a border, shoves the sizes below it and the bulbs turn red; with an outline nothing moves and they stay warm.",
   "hashtags": [
    "#css",
    "#uidesign",
@@ -12560,7 +12560,7 @@
   "cover": {
    "image": "scripts/cover/art/showreel-135-popcornpick.jpg"
   },
-  "askNote": "Richer look: a real cinema snack counter with popcorn tubs instead of a flat card, same words and voice. It takes the place of the flat film for Wed 6 Jan once you approve it. Please play it with sound: nobody has listened to it yet."
+  "askNote": "New film for Thu 7 Jan: a real cinema snack counter with popcorn tubs, dark like the bike film. Please play it with sound: nobody has listened to it yet."
  },
  "showreel-tech-air-purifier": {
   "channel": "tech",
@@ -13051,7 +13051,8 @@
    "by": "coordinator 28 Dec 19:20 IST (frames)",
    "at": "2026-12-28T13:50:29Z"
   },
-  "askNote": "New film for this day: the whole title is bright from the first frame. Please play it with sound: nobody has listened to it yet."
+  "askNote": "New film for this day: the whole title is bright from the first frame. Please play it with sound: nobody has listened to it yet.",
+  "standsInFor": "showreel-133-easyslide"
  },
  "showreel-125-darkhalf": {
   "channel": "web",
@@ -13100,48 +13101,6 @@
    "at": "2026-12-28T13:36:40Z"
   },
   "askNote": "Meant to replace the shaking header reel you approved for Wednesday. Approve this one and the shaking header reel stays back by itself; only one goes up. If you don't, the shaking header reel goes up as planned. Please play it with sound: nobody has listened to it yet."
- },
- "showreel-136-nightphone": {
-  "channel": "web",
-  "postOn": "2026-12-30",
-  "postAt": "14:00",
-  "hidden": true,
-  "caption": "Dark mode done, but your form fields are still white? 🌙 You painted the background. You didn't paint the date, the list, the tick box or the scroll bar.\n\nThe browser draws those, and it thinks your page is light until you say otherwise:\n\n:root {\n  color-scheme: dark;\n}\n\nNow it draws them dark too, with no extra styling. Anything you gave your own colours stays as you made it.\n\nPage has a light and a dark version? Use color-scheme: light dark, and it follows the visitor's setting.\n\nWorks in every major browser.\n\nSource: MDN, color-scheme.\n\nSend this to whoever built your dark mode.\n\nFollow for a one-line fix every day.\nWhat should we fix next? Tell us what bugs you on your phone 👇",
-  "aiLabel": false,
-  "about": "Dark page with white fields: the browser draws the date, list, tick box and scroll bar and thinks the page is light; color-scheme: dark. Main web reel for Wed 30 Dec, the same words as 125-darkhalf with a real object.",
-  "concept": "Main web reel Wed 30 Dec with one real 3D object (scripts/blender/nightphone.py): a phone on a bed in a dark room. Four parts of its dark page are white and light up the folds of the duvet; with color-scheme: dark they go dark one by one, and so does the room.",
-  "hashtags": [
-   "#css",
-   "#darkmode",
-   "#webdev",
-   "#uidesign",
-   "#csstips"
-  ],
-  "keywords": [
-   "css color-scheme",
-   "dark mode form fields",
-   "dark mode white input",
-   "date picker dark mode",
-   "dark scrollbar css",
-   "web design",
-   "css"
-  ],
-  "palette": "black",
-  "style": {
-   "firstSecondTension": "yes",
-   "hero": "a phone on a bed at night; the white parts of its page light up the room, then it goes dark",
-   "hookType": "question",
-   "lengthS": 25,
-   "look": "dark",
-   "payoff": "tip",
-   "shotChanges": 0,
-   "source": "plan",
-   "wordsPerS": 2.4
-  },
-  "cover": {
-   "image": "scripts/cover/art/showreel-136-nightphone.jpg"
-  },
-  "askNote": "New look for the dark page reel you approved for Wednesday: a real phone that lights up a dark room. Same words. Approve this one and the flat one stays back by itself; if you don't, the flat one goes up as planned. Please play it with sound: nobody has listened to it yet."
  },
  "showreel-127-goodtap": {
   "channel": "web",
@@ -14557,13 +14516,14 @@
    "by": "coordinator 28 Dec 19:20 IST (frames)",
    "at": "2026-12-28T13:50:29Z"
   },
-  "askNote": "New reel: the glass card you said yes to on 27 December. Please play it with sound: nobody has listened to it yet."
+  "askNote": "New reel: the glass card you said yes to on 27 December. Please play it with sound: nobody has listened to it yet.",
+  "standsInFor": "showreel-134-glasssheet"
  },
  "showreel-134-glasssheet": {
   "channel": "web",
   "postOn": "2027-01-04",
   "postAt": "14:00",
-  "hidden": true,
+  "hidden": false,
   "caption": "Can't read the words on your glass card? 🎈 White text on light glass looks fine on a dark photo. Then something bright passes behind it, and the words are gone.\n\nMore blur doesn't fix that: bright stays bright. A darker tint does.\n\n.card {\n  color: white;\n  background: rgb(10 12 24 / 62%);\n  backdrop-filter: blur(14px);\n}\n\nIn our test the words went from 1.1:1 to 5.4:1 contrast. 4.5:1 is the minimum for normal text. The trade: the glass looks darker and hides more of the photo.\n\nWorks on players, tickets and maps.\n\nSource: WCAG 2.2, contrast (minimum), and MDN, backdrop-filter.\n\nSend this to whoever loves glass.\n\nFollow for a one-line fix every day.\nWhich bug should we fix next? Tell us in the comments 👇",
   "aiLabel": false,
   "about": "White words on a light glass card vanish when something bright passes behind them. Fix: a darker tint, rgb(10 12 24 / 62%). Main web reel for Mon 4 Jan.",
@@ -14599,7 +14559,13 @@
   "cover": {
    "image": "scripts/cover/art/showreel-134-glasssheet.jpg"
   },
-  "askNote": "Richer look: a real sheet of glass in a brass stand instead of a flat card, same words and voice. It takes the place of the flat film for Mon 4 Jan once you approve it. Please play it with sound: nobody has listened to it yet."
+  "askNote": "Richer look: a real sheet of glass in a brass stand instead of a flat card, same words and voice. It takes the place of the flat film for Mon 4 Jan once you approve it. Please play it with sound: nobody has listened to it yet.",
+  "looked": {
+   "ok": true,
+   "line": "Looked at in frames: the words disappear over the bright light, then stay readable once the glass is darker. Dark like the bike film. Nobody has listened to it yet, so please play it with sound.",
+   "by": "coordinator 29 Dec 10:44 IST (frames)",
+   "at": "2026-12-29T05:14:50Z"
+  }
  },
  "showreel-toggle-36-howmany": {
   "channel": "toggle",
@@ -14702,7 +14668,7 @@
   "channel": "web",
   "postOn": "2027-01-01",
   "postAt": "14:00",
-  "hidden": true,
+  "hidden": false,
   "caption": "Three small motions that make a slider easy to set 🌡️\n\n1. The number rises above your finger, so your finger doesn't hide it\n.value { transition: translate .25s, scale .25s; }\n.slider:active .value { translate: 0 -76px; scale: 3.4; }\n\n2. The knob clicks into whole steps\n<input type=\"range\" min=\"16\" max=\"26\" step=\"1\">\n\n3. Pull past the end: it gives a little, then springs back when you let go\n.knob { transition: translate .4s cubic-bezier(.3, 1.6, .6, 1); }\nThe pull itself needs a few lines of JavaScript: move the knob less and less, the further the finger goes.\n\nKeep the real input under your own design, so the arrow keys still work.\n\nSource: MDN, input type=\"range\".\n\nSend these to whoever built your slider.\n\nFollow for a one-line fix every day.\nWhich slider annoys you most? 👇",
   "aiLabel": false,
   "about": "Three small motions that make a slider easy to set: rise, click, spring back. On a real thermostat. Main web reel for Fri 1 Jan.",
@@ -14738,7 +14704,13 @@
   "cover": {
    "image": "scripts/cover/art/showreel-133-easyslide.jpg"
   },
-  "askNote": "New: a real thermostat instead of a flat card. Please play it with sound: nobody has listened to it yet."
+  "askNote": "New for this day: a real thermostat on a dark wall instead of a flat card. For Fri 1 Jan it replaces the popup reel, which steps back once you approve this one. Please play it with sound: nobody has listened to it yet.",
+  "looked": {
+   "ok": true,
+   "line": "Looked at the finished film's opening and one frame per second on 29 Dec, 11:01 AM IST: the slider's three motions are easy to see, the dark wall and warm glass hold to the end, no visible faults. Sound not heard.",
+   "by": "coordinator 29 Dec 11:01 IST (frames)",
+   "at": "2026-12-29T05:35:18Z"
+  }
  },
  "showreel-toggle-37-sketch-lamp": {
   "channel": "toggle",
@@ -14883,6 +14855,217 @@
   "noReminder": true,
   "onlyOn": "2027-01-06",
   "queueFrom": "2027-01-06 19:00"
+ },
+ "showreel-138-tvcinema": {
+  "channel": "web",
+  "postOn": "2027-01-03",
+  "postAt": "14:00",
+  "hidden": true,
+  "caption": "Three small motions that make a menu feel like cinema 🎬\n\n1. The film you pick grows\n.film { transition: scale .25s, opacity .4s; }\n.film:focus { scale: 1.25; }\n\n2. The others go dark, like the lights before a film\n.row:focus-within .film:not(:focus) { opacity: .3; }\n\n3. The screen takes its colours. Lay the pictures over each other and fade in the picked one\n.back { opacity: 0; transition: opacity .8s; }\n.back.on { opacity: 1; }\n\nMake each film a real link or button, so arrow keys and the Tab key can reach it. Works for shops, galleries and playlists too: swap :focus for :hover with a mouse.\n\nSource: Android Developers, Focus system for TV.\n\nSend these to whoever builds your TV app.\n\nFollow for a one-line fix every day.\nWhich TV app has the best menu? 👇",
+  "aiLabel": false,
+  "about": "Three small motions that make a TV menu feel like cinema: grow, go dark, take the colour. On a television in a dark room. Main web reel for Sun 3 Jan.",
+  "concept": "Main web reel Sun 3 Jan, one real 3D object. A television in a dark living room: the picked film grows, the others go dark, then the screen takes the film's colours and its light falls on the cabinet and the wall.",
+  "hashtags": [
+   "#uidesign",
+   "#microinteractions",
+   "#webdev",
+   "#cssanimation",
+   "#frontend"
+  ],
+  "keywords": [
+   "tv app ui",
+   "css focus scale",
+   "focus-within css",
+   "card hover animation",
+   "ui micro interactions",
+   "web design",
+   "css"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a television in a dark room whose picked film grows and lights the room",
+   "hookType": "question",
+   "lengthS": 21,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.6
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-138-tvcinema.jpg"
+  },
+  "askNote": "New: a television in a dark room, lit only by its own screen. Please play it with sound: nobody has listened to it yet."
+ },
+ "showreel-137-goodpause": {
+  "channel": "web",
+  "postOn": "2027-01-04",
+  "postAt": "14:00",
+  "hidden": true,
+  "caption": "Press pause and watch: three small motions make a music player feel alive 🎧\n\n1. The cover steps back\n.cover { transition: scale .35s; }\n.paused .cover { scale: .76; }\n\n2. The button folds into its opposite. Draw pause and play with the same number of points, and CSS folds one into the other\n.icon { transition: clip-path .3s; }\n\n3. The bars sink down, they never freeze\n.bars { transform-origin: bottom; transition: scale .4s; }\n.paused .bars { scale: 1 .1; }\n\nKeep the button a real <button>, and change its label from Pause to Play too.\n\nSource: MDN, basic-shape.\n\nSend these to whoever builds your podcast app.\n\nFollow for a one-line fix every day.\nWhich app has the best pause button? 👇",
+  "aiLabel": false,
+  "about": "Three small motions that make a music player feel alive: step back, fold, sink. On a table player at night. Main web reel for Mon 4 Jan.",
+  "concept": "Main web reel Mon 4 Jan, one real 3D object. A table music player at night, headphones in front of it. Pause: the cover steps back, the button folds from pause to play, the bars sink; the light on the table goes down with the music.",
+  "hashtags": [
+   "#uidesign",
+   "#microinteractions",
+   "#webdev",
+   "#cssanimation",
+   "#frontend"
+  ],
+  "keywords": [
+   "music player ui",
+   "play pause button animation",
+   "css clip-path animation",
+   "polygon morph css",
+   "ui micro interactions",
+   "web design",
+   "css"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a music player at night: press pause and the cover steps back",
+   "hookType": "question",
+   "lengthS": 22,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.4
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-137-goodpause.jpg"
+  },
+  "askNote": "New: a music player on a dark table, lit only by its own screen. Please play it with sound: nobody has listened to it yet."
+ },
+ "showreel-136-nightphone": {
+  "channel": "web",
+  "postOn": "2026-12-30",
+  "postAt": "14:00",
+  "hidden": true,
+  "caption": "Dark mode done, but your form fields are still white? 🌙 You painted the background. You didn't paint the date, the list, the tick box or the scroll bar.\n\nThe browser draws those, and it thinks your page is light until you say otherwise:\n\n:root {\n  color-scheme: dark;\n}\n\nNow it draws them dark too, with no extra styling. Anything you gave your own colours stays as you made it.\n\nPage has a light and a dark version? Use color-scheme: light dark, and it follows the visitor's setting.\n\nWorks in every major browser.\n\nSource: MDN, color-scheme.\n\nSend this to whoever built your dark mode.\n\nFollow for a one-line fix every day.\nWhat should we fix next? Tell us what bugs you on your phone 👇",
+  "aiLabel": false,
+  "about": "Dark page with white fields: the browser draws the date, list, tick box and scroll bar and thinks the page is light; color-scheme: dark. Main web reel for Wed 30 Dec, the same words as 125-darkhalf with a real object.",
+  "concept": "Main web reel Wed 30 Dec with one real 3D object (scripts/blender/nightphone.py): a phone on a bed in a dark room. Four parts of its dark page are white and light up the folds of the duvet; with color-scheme: dark they go dark one by one, and so does the room.",
+  "hashtags": [
+   "#css",
+   "#darkmode",
+   "#webdev",
+   "#uidesign",
+   "#csstips"
+  ],
+  "keywords": [
+   "css color-scheme",
+   "dark mode form fields",
+   "dark mode white input",
+   "date picker dark mode",
+   "dark scrollbar css",
+   "web design",
+   "css"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a phone on a bed at night; the white parts of its page light up the room, then it goes dark",
+   "hookType": "question",
+   "lengthS": 25,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.4
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-136-nightphone.jpg"
+  },
+  "askNote": "New look for the dark page reel you approved for Wednesday: a real phone that lights up a dark room. Same words. Approve this one and the flat one stays back by itself; if you don't, the flat one goes up as planned. Please play it with sound: nobody has listened to it yet."
+ },
+ "showreel-aquarii-1-busiest-day": {
+  "channel": "aquarii",
+  "title": "Website down on sale day?",
+  "postOn": "2026-12-29",
+  "postAt": "18:30",
+  "aiLabel": false,
+  "igAiLabel": true,
+  "caption": "Website down on your biggest sale day?\n\nMost of the year one machine answers everyone. Then a sale starts, everyone comes at once, and it stops answering.\n\nThree places to fix it:\n1. The front: copies of your pages answer the people who only look. This part is often free.\n2. The checkout: a waiting line keeps orders safe when too many people pay at once. This one usually costs more.\n3. The back: a second machine takes over if the first one stops. Low cost for a small shop.\n\nNot sure which one yours is missing? Send us your website and we'll tell you what to fix first.\n\nFollow for websites, explained for the people who own them.",
+  "concept": "Aquarii Technologies No 1: A shop's website goes down on its biggest sale of the year. The roof comes off and a pen drawing shows the three places to fix it: copies of the pages at the front, a waiting line at the checkout, a second machine at the back.",
+  "about": "A shop's website goes down on its biggest sale of the year. The roof comes off and a pen drawing shows the three places to fix it: copies of the pages at the front, a waiting line at the checkout, a second machine at the back.",
+  "hashtags": [
+   "#websitedown",
+   "#onlinestore",
+   "#ecommerce",
+   "#smallbusiness",
+   "#webhosting"
+  ],
+  "keywords": [
+   "website down",
+   "website crash",
+   "high traffic website",
+   "online store sale",
+   "website for small business",
+   "web hosting"
+  ],
+  "style": {
+   "lengthS": 39.4,
+   "hero": "a small shop called yourwebsite.com with its roof taken off",
+   "look": "pen drawing on cream paper, navy ink, orange only for orders, light blue for people who only look"
+  },
+  "sources": [],
+  "cover": {
+   "image": "scripts/cover/art/showreel-aquarii-1-busiest-day.jpg"
+  },
+  "looked": {
+   "ok": true,
+   "line": "Looked at in frames: the crowd and the DOWN sign show the problem at once, each fix shows its cost, and the words read at phone size. Nobody has listened to it yet, so please play it with sound.",
+   "by": "coordinator 29 Dec 10:02 IST",
+   "at": "2026-12-29T04:32:05Z"
+  },
+  "askNote": "The first film of this channel. Play it with sound; the studio can only measure sound, not hear it.",
+  "hidden": false
+ },
+ "showreel-132-mapglide": {
+  "channel": "web",
+  "postOn": "2027-01-07",
+  "postAt": "14:00",
+  "hidden": true,
+  "caption": "Three small motions that make a map feel smooth 🚗\n\n1. The dot glides. The position arrives in steps, so let CSS fill the time between two of them. One new position a second? Then one second, and linear:\n.dot { transition: translate 1s linear; }\n\n2. The map moves closer before a turn\n.map { transition: scale 1s; }\n.map.turn { scale: 1.6; }\n\n3. In a tunnel the day map fades out over the night map. It never flashes\n.day { transition: opacity .6s; }\n.dark .day { opacity: 0; }\n\nThe dot is always one step behind the real car. For a delivery on its way that's fine; for driving, map kits guess ahead instead.\n\nWorks for deliveries, buses and scooters too.\n\nSource: Android Developers, Request location updates.\n\nSend these to whoever builds your app.\n\nFollow for a one-line fix every day.\nWhich app has the smoothest map? 👇",
+  "aiLabel": false,
+  "about": "Three small motions that make a map feel smooth: glide, move closer, fade. On a car screen. Main web reel for Thu 7 Jan.",
+  "concept": "Main web reel Thu 7 Jan, one real 3D object. A map on a car screen at dusk: the position arrives in steps, one car jumps and the other glides; the map moves closer before the turn; in a tunnel its colours fade to dark.",
+  "hashtags": [
+   "#uidesign",
+   "#microinteractions",
+   "#webdev",
+   "#cssanimation",
+   "#frontend"
+  ],
+  "keywords": [
+   "smooth map marker animation",
+   "css translate transition",
+   "live tracking map ui",
+   "dark mode transition css",
+   "ui micro interactions",
+   "web design",
+   "css"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a map on a real car screen, first jumping, then gliding",
+   "hookType": "question",
+   "lengthS": 22,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.4
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-132-mapglide.jpg"
+  },
+  "askNote": "New: a car screen at dusk instead of a flat card. Please play it with sound: nobody has listened to it yet."
  },
  "showreel-139-neverslow": {
   "channel": "web",

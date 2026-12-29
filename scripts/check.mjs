@@ -155,7 +155,7 @@ if (caps) {
     if (!j || j.hidden || j.sample || j.channel !== 'web' || !j.postOn || j.postOn < '2026-12-24') continue;
     const [f, c] = cfgs[name] || [];
     if (c && (!c.series || typeof c.series !== 'object')) err(`scripts/explainer/${f}: add "series": { "n": <next Nº> } (trials: "series": {}) — the follow fix, design/follow-fix.md`);
-    if (!/one-line fix/i.test(j.caption || '')) err(`captions.json ${name}: the caption needs the follow line ("Follow for a one-line fix every day."), design/follow-fix.md`);
+    if (!/one-line fix|follow for small motions/i.test(j.caption || '')) err(`captions.json ${name}: the caption needs the follow line ("Follow for a one-line fix every day.", or "Follow for small motions that feel good." on a film with three motions), design/follow-fix.md`);
   }
 }
 

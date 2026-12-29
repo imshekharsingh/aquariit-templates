@@ -1,4 +1,4 @@
-# showreel-135-popcornpick (main web reel Nº 95, post Wed 6 Jan 14:00 IST)
+# showreel-135-popcornpick (main web reel Nº 96, post Thu 7 Jan 14:00 IST)
 
 CLIENT 29 Dec 10:23 IST: "Yes", right after the coordinator asked whether the darker look for web's 3D films is a yes (read as covering it). Rendered on the dark ground; the client still approves the film in the app. The preview of 134 stored on 29 Dec 00:30 IST was the bright version; the new render replaces it.
 
@@ -36,9 +36,9 @@ SCRIPT: Why do your cards jump; when you pick one? Picking adds a border, and a 
 8. Sound: PASS: real recorded sounds, no music
 9. Payoff: PASS: any pick, nothing moves
 10. Facts: PASS: MDN outline
-11. Post data: PASS: captions.json showreel-135-popcornpick, channel web, postOn 2027-01-06 14:00, hidden true until the finish render; series Nº 95
+11. Post data: PASS: captions.json showreel-135-popcornpick, channel web, postOn 2027-01-07 14:00, hidden true until the Nº 96 render is stored; series Nº 96
 12. Review file: PASS: this file
-13. After the render: pending: not rendered yet
+13. After the render: pending: Nº 96 not rendered yet
 14. Cuts: PASS: AUTO FLOW: cuts 0
 15. Dead runs: PASS: AUTO FLOW: dead runs none
 16. Continuity: PASS: one object from start to end
@@ -48,21 +48,21 @@ SCRIPT: Why do your cards jump; when you pick one? Picking adds a border, and a 
 STILLS CHECK: APPROVED (builder, 28 Dec): one still a second across the reel opened, timed on the real voice
 WAIVED: TEXT-SIZE RENDER-SIZE-SPREAD SPREAD DEMO LOOK (owner chat 23 Dec, client 09:00 IST: November look, design/nov-look.md)
 
-## LAB lines (2026-12-28, report only: never NOT READY by themselves)
+## LAB lines (2026-12-29, report only: never NOT READY by themselves)
 - LAB keyword jump: largest word 108 px at 1080 wide, 1.5x the median word (71 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
-- LAB still gap: longest stretch with no new action in the picture 2.5 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.39
-- LAB ticks: 0.36 high-band ticks a second against 1.61 picture actions a second; 40 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+- LAB still gap: longest stretch with no new action in the picture 2.5 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.40
+- LAB ticks: 0.36 high-band ticks a second against 1.65 picture actions a second; 40 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
 - LAB sound timing: median hit offset -16 ms against its frame (on target; rule: on the frame or up to about 20 ms before; references median -41 ms)
 - LAB hits over bed: median hit -13.5 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +9.2 dB, mostly the voice)
 - LAB effects against voice: -0.1 dB (estimate; the Output QA SOUND DETAIL line is the gate; rule: effects level with the voice or quieter)
 - LAB bed under voice: -36 dB (estimate) - more than 14 dB under the rule (8-14 dB under); references about -12 dB
-- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 228 deg, saturation 15 %))
+- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 223 deg, saturation 21 %))
 - OWNERCHECK N7 PASS: median move 0.35 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
 - OWNERCHECK N14 PASS: median hit offset -16 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
 - OWNERCHECK N5 PASS: 40 % of actions have a hit, 0.36 high ticks a second (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
 
-LOCAL DRAFT: PASS b51efd6c voice 2391c1e511aa (showreel-135-popcornpick; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-28T19:11Z, 142 s)
+LOCAL DRAFT: PASS 9d0a8edc voice 2391c1e511aa (showreel-135-popcornpick; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-29T05:38Z, 96 s)
 UI CLEAN: FAIL EDGES #dev pieces start 37 / 42 / 551 px in; EDGES #dev pieces start 37 / 41 px in; MONO b "3px solid g" set in mono
-SCRIPT CLEAR: PASS (showreel-135-popcornpick; 2026-12-28T19:09Z)
+SCRIPT CLEAR: PASS (showreel-135-popcornpick; 2026-12-29T05:37Z)
 HERO IDLE: FAIL HERO STILL 10.3-16.1 s
 HERO ACTS: FAIL HERO ACTS 75 %; HERO STANDS 11.3-15.3 s
