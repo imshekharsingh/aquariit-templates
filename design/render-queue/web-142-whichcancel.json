@@ -1,0 +1,13 @@
+{
+  "workflow": "showreel.yml",
+  "posts": "2027-01-11T14:00",
+  "since": "2026-12-29T17:50",
+  "machines": 2,
+  "minutes": 20,
+  "inputs": {
+    "config": "scripts/explainer/142-whichcancel.json",
+    "seconds": "16.6",
+    "parts": "2",
+    "finish": "no"
+  }
+}
