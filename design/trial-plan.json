@@ -114,7 +114,8 @@
       "first_line": "Image spills out of its card on hover? 🎈 You point at it, it grows, and it covers the corners and the words.",
       "why": "Experiment 17: the paper look (client 24 Dec: one new-look trial a day). A photo that grows on hover spills over its card's corners and words; with overflow: clip on its box it grows behind the edge. Judge at 48 h against the previous-style trials of the days beside it (design/new-look-test.md)",
       "at": "12:00",
-      "since": "2026-12-29T06:40:00Z"
+      "since": "2026-12-29T06:40:00Z",
+      "standsIn": true
     },
     {
       "day": "2027-01-02",
@@ -318,6 +319,14 @@
       "kind": "experiment",
       "first_line": "The café pin is standing in the duck pond? 🦆 Zoom out, and the same pin is standing in the sea.",
       "why": "First of six web trials from an outside list of ideas (client 29 Dec): a cafe's map pin held by its corner stands in the pond. Has the A or B question at the end; the six are read at 48 h and judged together"
+    },
+    {
+      "day": "2026-12-31",
+      "at": "12:00",
+      "reel": "showreel-144-splitstars",
+      "kind": "experiment",
+      "first_line": "A five star hotel that looks like four? ⭐ The last star has dropped to a line of its own, and on a smaller phone two of them drop.",
+      "why": "Second of six web trials from an outside list of ideas (client 29 Dec): a five star hotel looks like four because the last star drops to a second line. No A or B question at the end; the six are read at 48 h and judged together"
     },
     {
       "day": "2027-01-01",
