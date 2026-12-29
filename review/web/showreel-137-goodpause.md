@@ -1,4 +1,4 @@
-# showreel-137-goodpause (main web reel Nº 97, post Fri 8 Jan 14:00 IST)
+# showreel-137-goodpause (main web reel Nº 93, post Mon 4 Jan 14:00 IST)
 
 ## REEL CARD (studio-handover)
 IDEA: a music player feels alive when pause steps the cover back, folds the button and lets the bars sink.
@@ -34,7 +34,7 @@ SCRIPT: Why do good music players feel alive? Press pause and watch closely. One
 8. Sound: PASS: real recorded sounds, no music
 9. Payoff: PASS: "Three small motions: step back, fold, sink"; the voice says to send them to whoever builds your podcast app
 10. Facts: PASS: MDN, basic-shape interpolation
-11. Post data: PASS: captions.json showreel-137-goodpause, channel web, postOn 2027-01-08 14:00, hidden true until the finish render; series Nº 97
+11. Post data: PASS: captions.json showreel-137-goodpause, channel web, postOn 2027-01-04 14:00, hidden true until the finish render; series Nº 93
 12. Review file: PASS: this file
 13. After the render: pending: not rendered yet
 14. Cuts: PASS: AUTO FLOW: cuts 0
@@ -46,20 +46,20 @@ SCRIPT: Why do good music players feel alive? Press pause and watch closely. One
 STILLS CHECK: APPROVED (builder, 28 Dec): 24 stills across the reel opened
 
 ## LAB lines (2026-12-29, report only: never NOT READY by themselves)
-- LAB keyword jump: largest word 94 px at 1080 wide, 1.6x the median word (58 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
-- LAB still gap: longest stretch with no new action in the picture 2.5 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.45
-- LAB ticks: 0.18 high-band ticks a second against 2.81 picture actions a second; 12 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
-- LAB sound timing: median hit offset +35 ms against its frame (sound LATE; rule: on the frame or up to about 20 ms before; references median -41 ms)
+- LAB keyword jump: largest word 98 px at 1080 wide, 1.5x the median word (63 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
+- LAB still gap: longest stretch with no new action in the picture 2.5 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.46
+- LAB ticks: 0.18 high-band ticks a second against 3.39 picture actions a second; 12 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+- LAB sound timing: median hit offset +29 ms against its frame (sound LATE; rule: on the frame or up to about 20 ms before; references median -41 ms)
 - LAB hits over bed: median hit -18.4 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +9.3 dB, mostly the voice)
 - LAB effects against voice: -2.9 dB (estimate; the Output QA SOUND DETAIL line is the gate; rule: effects level with the voice or quieter)
 - LAB bed under voice: -36 dB (estimate) - more than 14 dB under the rule (8-14 dB under); references about -12 dB
-- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 240 deg, saturation 11 %))
-- OWNERCHECK N7 PASS: median move 0.38 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
-- OWNERCHECK N14 PASS: median hit offset +35 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
+- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 228 deg, saturation 18 %))
+- OWNERCHECK N7 PASS: median move 0.37 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
+- OWNERCHECK N14 PASS: median hit offset +29 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
 - OWNERCHECK N5 WARN: only 12 % of picture actions have a hit within 80 ms (rule 20 % or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
 
-LOCAL DRAFT: PASS a071fb49 voice b7671f3f4285 (showreel-137-goodpause; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-29T05:35Z, 112 s)
+LOCAL DRAFT: PASS 3e1988d3 voice b7671f3f4285 (showreel-137-goodpause; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-29T05:44Z, 119 s)
 UI CLEAN: FAIL MONO b ".paused .ba" set in mono
-SCRIPT CLEAR: PASS (showreel-137-goodpause; 2026-12-29T05:34Z)
+SCRIPT CLEAR: PASS (showreel-137-goodpause; 2026-12-29T05:43Z)
 HERO IDLE: FAIL HERO STILL 10.3-15.6 s; HERO STILL 15.8-20.4 s
 HERO ACTS: FAIL HERO ACTS 70 %; HERO STANDS 11.3-14.8 s

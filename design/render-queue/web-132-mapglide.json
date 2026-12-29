@@ -1,0 +1,14 @@
+{
+  "workflow": "showreel.yml",
+  "posts": "2027-01-07T14:00",
+  "since": "2026-12-29T11:20",
+  "order": 31,
+  "machines": 3,
+  "minutes": 20,
+  "inputs": {
+    "config": "scripts/explainer/132-mapglide.json",
+    "seconds": "21.6",
+    "parts": "3",
+    "finish": "no"
+  }
+}

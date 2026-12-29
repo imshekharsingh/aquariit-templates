@@ -14865,13 +14865,13 @@
  },
  "showreel-138-tvcinema": {
   "channel": "web",
-  "postOn": "2027-01-06",
+  "postOn": "2027-01-03",
   "postAt": "14:00",
   "hidden": true,
   "caption": "Three small motions that make a menu feel like cinema 🎬\n\n1. The film you pick grows\n.film { transition: scale .25s, opacity .4s; }\n.film:focus { scale: 1.25; }\n\n2. The others go dark, like the lights before a film\n.row:focus-within .film:not(:focus) { opacity: .3; }\n\n3. The screen takes its colours. Lay the pictures over each other and fade in the picked one\n.back { opacity: 0; transition: opacity .8s; }\n.back.on { opacity: 1; }\n\nMake each film a real link or button, so arrow keys and the Tab key can reach it. Works for shops, galleries and playlists too: swap :focus for :hover with a mouse.\n\nSource: Android Developers, Focus system for TV.\n\nSend these to whoever builds your TV app.\n\nFollow for a one-line fix every day.\nWhich TV app has the best menu? 👇",
   "aiLabel": false,
-  "about": "Three small motions that make a TV menu feel like cinema: grow, go dark, take the colour. On a television in a dark room. Main web reel for Wed 6 Jan.",
-  "concept": "Main web reel Wed 6 Jan, one real 3D object. A television in a dark living room: the picked film grows, the others go dark, then the screen takes the film's colours and its light falls on the cabinet and the wall.",
+  "about": "Three small motions that make a TV menu feel like cinema: grow, go dark, take the colour. On a television in a dark room. Main web reel for Sun 3 Jan.",
+  "concept": "Main web reel Sun 3 Jan, one real 3D object. A television in a dark living room: the picked film grows, the others go dark, then the screen takes the film's colours and its light falls on the cabinet and the wall.",
   "hashtags": [
    "#uidesign",
    "#microinteractions",
@@ -14907,13 +14907,13 @@
  },
  "showreel-137-goodpause": {
   "channel": "web",
-  "postOn": "2027-01-08",
+  "postOn": "2027-01-04",
   "postAt": "14:00",
   "hidden": true,
   "caption": "Press pause and watch: three small motions make a music player feel alive 🎧\n\n1. The cover steps back\n.cover { transition: scale .35s; }\n.paused .cover { scale: .76; }\n\n2. The button folds into its opposite. Draw pause and play with the same number of points, and CSS folds one into the other\n.icon { transition: clip-path .3s; }\n\n3. The bars sink down, they never freeze\n.bars { transform-origin: bottom; transition: scale .4s; }\n.paused .bars { scale: 1 .1; }\n\nKeep the button a real <button>, and change its label from Pause to Play too.\n\nSource: MDN, basic-shape.\n\nSend these to whoever builds your podcast app.\n\nFollow for a one-line fix every day.\nWhich app has the best pause button? 👇",
   "aiLabel": false,
-  "about": "Three small motions that make a music player feel alive: step back, fold, sink. On a table player at night. Main web reel for Fri 8 Jan.",
-  "concept": "Main web reel Fri 8 Jan, one real 3D object. A table music player at night, headphones in front of it. Pause: the cover steps back, the button folds from pause to play, the bars sink; the light on the table goes down with the music.",
+  "about": "Three small motions that make a music player feel alive: step back, fold, sink. On a table player at night. Main web reel for Mon 4 Jan.",
+  "concept": "Main web reel Mon 4 Jan, one real 3D object. A table music player at night, headphones in front of it. Pause: the cover steps back, the button folds from pause to play, the bars sink; the light on the table goes down with the music.",
   "hashtags": [
    "#uidesign",
    "#microinteractions",
@@ -15031,5 +15031,47 @@
   },
   "askNote": "The first film of this channel. Play it with sound; the studio can only measure sound, not hear it.",
   "hidden": false
+ },
+ "showreel-132-mapglide": {
+  "channel": "web",
+  "postOn": "2027-01-07",
+  "postAt": "14:00",
+  "hidden": true,
+  "caption": "Three small motions that make a map feel smooth 🚗\n\n1. The dot glides. The position arrives in steps, so let CSS fill the time between two of them. One new position a second? Then one second, and linear:\n.dot { transition: translate 1s linear; }\n\n2. The map moves closer before a turn\n.map { transition: scale 1s; }\n.map.turn { scale: 1.6; }\n\n3. In a tunnel the day map fades out over the night map. It never flashes\n.day { transition: opacity .6s; }\n.dark .day { opacity: 0; }\n\nThe dot is always one step behind the real car. For a delivery on its way that's fine; for driving, map kits guess ahead instead.\n\nWorks for deliveries, buses and scooters too.\n\nSource: Android Developers, Request location updates.\n\nSend these to whoever builds your app.\n\nFollow for a one-line fix every day.\nWhich app has the smoothest map? 👇",
+  "aiLabel": false,
+  "about": "Three small motions that make a map feel smooth: glide, move closer, fade. On a car screen. Main web reel for Thu 7 Jan.",
+  "concept": "Main web reel Thu 7 Jan, one real 3D object. A map on a car screen at dusk: the position arrives in steps, one car jumps and the other glides; the map moves closer before the turn; in a tunnel its colours fade to dark.",
+  "hashtags": [
+   "#uidesign",
+   "#microinteractions",
+   "#webdev",
+   "#cssanimation",
+   "#frontend"
+  ],
+  "keywords": [
+   "smooth map marker animation",
+   "css translate transition",
+   "live tracking map ui",
+   "dark mode transition css",
+   "ui micro interactions",
+   "web design",
+   "css"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a map on a real car screen, first jumping, then gliding",
+   "hookType": "question",
+   "lengthS": 22,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.4
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-132-mapglide.jpg"
+  },
+  "askNote": "New: a car screen at dusk instead of a flat card. Please play it with sound: nobody has listened to it yet."
  }
 }
