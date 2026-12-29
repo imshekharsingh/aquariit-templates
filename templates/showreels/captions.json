@@ -13221,6 +13221,47 @@
    "at": "2026-12-27T11:54:01Z"
   }
  },
+ "showreel-147-cookiebar": {
+  "channel": "web",
+  "postOn": "2027-01-03",
+  "postAt": "12:00",
+  "hidden": true,
+  "askNote": "New trial. Please play it with sound. The studio checked the picture and the cover, but nobody has listened to the sound.",
+  "caption": "What is this cookie bar hiding? 🍪 The one line that matters: the pool is closed all week. 🦩\n\nYou scroll to the very end of your booking, and the last line stops right under the bar. Pull a little further and it peeks out, then slides back.\n\nThe bar floats over the page, so the page doesn't know it's there. Leave room at the bottom, as high as the bar:\n\nbody {\n  padding-bottom: 80px;\n}\n\n80px is the height of our bar, use yours. If the text wraps to two lines on a small phone, take that height. And take the room away again once someone closes the bar.\n\nJust press OK? Sure, but a bar shouldn't hide anything before you've answered it.\n\nWorks for chat buttons and \"Buy now\" bars too.\n\nSource: MDN, padding-bottom.\n\nFollow for a one-line fix every day.\nA cookie bar. A, at the top, or B, at the bottom? 👇",
+  "aiLabel": false,
+  "about": "Web trial for Sun 3 Jan, fifth of six from an outside list of ideas: a cookie bar covers the last line of a hotel booking even at the end of the page; room under the page, as high as the bar, lets it scroll out.",
+  "concept": "A hotel booking on a phone with a pool and a flamingo swim ring; the cookie bar hides the last line, and it turns out to say the pool is closed all week.",
+  "hashtags": [
+   "#css",
+   "#webdev",
+   "#uidesign",
+   "#cookies",
+   "#frontend"
+  ],
+  "keywords": [
+   "cookie banner covers content css",
+   "padding bottom fixed footer",
+   "fixed bar hides last line",
+   "sticky footer overlaps content",
+   "cookie bar css",
+   "position fixed bottom bar content hidden"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a flamingo swim ring in a pool above a cookie bar with a line peeking out from under it",
+   "hookType": "question",
+   "lengthS": 20,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.5
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-147-cookiebar.jpg"
+  }
+ },
  "showreel-129-clockhand": {
   "channel": "web",
   "postOn": "2027-01-03",

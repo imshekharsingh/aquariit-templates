@@ -8,6 +8,9 @@ Format (at most 6 lines):
 
 
 
+## 29 Dec 2026 ~22:20 IST · claude/trial-cookiebar · 147-cookiebar, the fifth of six web trials, into its render
+- A cookie bar hides the last line of a hotel booking even at the end of the page; padding-bottom on body, as high as the bar, lets it scroll out: "Pool closed all week". For Sun 3 Jan 12:00; 129-clockhand stays that day's stand-in. scripts/blender/poolcookie.py makes the pool, the flamingo ring and the cookie.
+
 ## 29 Dec 2026 ~21:30 IST · claude/project-thread-bauu45 · One Last Thing: "Grandad breaks his phone every Sunday" and "Wrong number, every night" are in the app for approval
 - Both full films are stored and passed; planned Tue 5 Jan and Thu 7 Jan, 1 PM. The red glove and the gate stand in until they are approved; then those two need later days (12 and 13 Jan are kept for them).
 
