@@ -4,7 +4,7 @@
 // MODE "dry" (wrangler.uploads.jsonc) only writes down what it would start. Runbook: design/auto-post.md. Test: scripts/qa/uploads-test.mjs
 import AUTO_CONFIG from '../design/auto-post.json' with { type: 'json' };
 import TRIAL_PLAN from '../design/trial-plan.json' with { type: 'json' };
-import { reviewRows, approvalsOf, AUTO_EARLY_MS, listOf, chOfReel, autoWindow, autoEntries, autoPostPlan, uploadState, marksOf, queueGap, startUpload, dropLost, beatsOf, beat, logStart } from './upload-core.js';
+import { reviewRows, approvalsOf, AUTO_EARLY_MS, listOf, chOfReel, autoWindow, autoEntries, autoPostPlan, uploadState, marksOf, queueGap, queueAt, startUpload, dropLost, beatsOf, beat, logStart } from './upload-core.js';
 
 // one small file per reel, written from templates/showreels/captions.json at every release (scripts/upload-list.mjs) -> its entry, or null when there is none
 async function capOf(env, reel) {
@@ -30,9 +30,11 @@ async function notUp(db, rows, queued) {
 }
 // a channel in a queue whose newest upload is a finished one from less than its gap ago (minus the 10 min head start, and 5 for the rounding) has nothing to
 // start, whatever is approved: queueOrder counts from the last upload. One row read, instead of the whole channel, for most of the day. -> a test for its reels, or null
+// one a day at a set time (queue_at): nothing can start before that day's time, so nothing is read for it either
+const tooEarly = (ch, now) => { const at = queueAt(ch); if (!at) return false; const day = new Date(now + 5.5 * 36e5).toISOString().slice(0, 10); return now < Date.parse(`${day}T${at}:00+05:30`) - AUTO_EARLY_MS - 2 * 60e3; };
 async function queueRests(db, now) {
   const chs = Object.keys(AUTO_CONFIG.channels).filter((ch) => queueGap(ch)); if (!chs.length) return null;
-  for (const ch of chs) { const [r] = await listOf(db.prepare('SELECT state, at FROM ig_publish WHERE ch = ?1 ORDER BY at DESC LIMIT 1').bind(ch), 'ig_publish');
+  for (const ch of chs) { if (tooEarly(ch, now)) continue; const [r] = await listOf(db.prepare('SELECT state, at FROM ig_publish WHERE ch = ?1 ORDER BY at DESC LIMIT 1').bind(ch), 'ig_publish');
     if (!r || r.state !== 'posted' || !(now - Date.parse(r.at) < queueGap(ch) - AUTO_EARLY_MS - 5 * 60e3)) return null; }
   return (reel) => chs.includes(chOfReel(reel));
 }

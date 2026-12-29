@@ -10,8 +10,11 @@ covered: web, Tech, Turns Out, the storytelling channel, re.toggle and Aquarii T
 - story (One Last Thing, @onelastthing.stories; slot 4, secret INSTAGRAM_TOKEN_4): account connected 24 Dec; ON from 24 Dec (token check and dry run OK).
 - toggle (re.toggle, @re.toggle; slot 5, secret INSTAGRAM_TOKEN_5; reels named showreel-toggle-<n>-<name>): account made 24 Dec; ON from 24 Dec evening
   (client: first piece today; key check OK), Instagram and Shorts.
+- re.toggle, ONE A DAY (client 29 Dec 2026 11:08 IST): "queue_at": "19:00" beside queue_gap_min in design/auto-post.json (dailyOrder in src/upload-core.js, test scripts/qa/queue-test.mjs).
+  One approved piece a day at 7 PM IST; a day with an upload is used, whatever else waits. captions.json: queueNo = the studio's order, onlyOn = its own day (goes before the
+  others), queueFrom = not before; an onlyOn piece with a queueFrom after 7 PM is that day's planned second one (New Year, 31 Dec 11 PM). 7 PM missed: it still goes until 10 PM.
 - aquarii (Aquarii Technologies, @aquariitechnologies; slot 6, secret INSTAGRAM_TOKEN_6; reels named showreel-aquarii-<n>-<name>): account made 29 Dec;
-  OFF until its key check, YouTube connection and a dry run pass. Approved times, no queue.
+  ON from 29 Dec for Instagram and Shorts (key check, YouTube check and dry run passed). Approved times, no queue.
 Web trials: `"trials"` in design/auto-post.json. When true, an approved trial key (trial:YYYY-MM-DD = the daily trial, trial:YYYY-MM-DD-r = a
 winner repost; reel and first line from design/trial-plan.json) is posted as an Instagram TRIAL reel (trial_params, graduation from the plan, MANUAL):
 shown to non-followers, off the grid. Its lock and state are the day's ig_trial row (not the reel's own Posted mark, which may be weeks old); its tries
