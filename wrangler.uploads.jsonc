@@ -8,6 +8,6 @@
   "preview_urls": false,
   "observability": { "enabled": true },
   "assets": { "directory": "./upload-list", "binding": "ASSETS", "run_worker_first": true },
-  "vars": { "MODE": "dry" },
+  "vars": { "MODE": "live" },
   "triggers": { "crons": ["1-59/2 * * * *"] }
 }
