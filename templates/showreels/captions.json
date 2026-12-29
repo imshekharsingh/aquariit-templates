@@ -14841,5 +14841,45 @@
   "noReminder": true,
   "onlyOn": "2027-01-06",
   "queueFrom": "2027-01-06 19:00"
+ },
+ "showreel-136-badgespill": {
+  "channel": "web",
+  "postOn": "2027-01-01",
+  "postAt": "12:00",
+  "hidden": true,
+  "caption": "Number spills out of your notification badge? 🔔 9 fits, 42 just fits, and at 128 the digits hang over both sides of the red circle.\n\nThe badge has a fixed width, so the number has nowhere to go. Three small changes:\n\n.badge {\n  box-sizing: border-box;\n  height: 20px;\n  min-width: 20px;\n  padding: 0 5px;\n  border-radius: 99px;\n}\n\nmin-width lets it grow. The padding gives the digits room. And a big radius keeps the ends round, because 50% turns a wide badge into an egg.\n\n9 is still a perfect circle, 128 is a neat pill.\n\nWorks on carts, inboxes and filter counters too.\n\nSource: MDN, min-width and border-radius.\n\nFollow for a one-line fix every day.\nWhat should we fix next? Tell us what bugs you on your phone 👇",
+  "aiLabel": false,
+  "about": "Previous-style web trial for Fri 1 Jan: 128 spills out of a red number badge because its width is fixed; min-width, padding and a big radius turn it into a neat pill.",
+  "concept": "Web trial Fri 1 Jan, the November look with one big part (kit K19): a very large red badge on a dark metal bell spills its number until three small changes are in.",
+  "hashtags": [
+   "#cssbadge",
+   "#notificationbadge",
+   "#css",
+   "#uidesign",
+   "#webdev"
+  ],
+  "keywords": [
+   "css notification badge",
+   "css badge number overflow",
+   "badge circle to pill css",
+   "css border radius pill",
+   "min-width css",
+   "css counter badge"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a very large red number badge on a dark metal bell; 128 spills out, then the badge grows into a pill",
+   "hookType": "question",
+   "lengthS": 24,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.5
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-136-badgespill.jpg"
+  }
  }
 }
