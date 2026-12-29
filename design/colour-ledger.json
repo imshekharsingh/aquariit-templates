@@ -243,6 +243,14 @@
    "house": "web-nov-classic"
   },
   {
+   "scene": "143-pondpin.html",
+   "set": "#121110 ground, one town in daylight: grass, pond blue, pale roads; red only on the pin; amber for the fix",
+   "hero": "#ffb547",
+   "ground": "#121110",
+   "date": "2026-12-30",
+   "house": "web-nov-classic"
+  },
+  {
    "scene": "136-badgespill.html",
    "set": "web-nov-classic (the November look: #121110 ground, amber #ffb547, fault red #ff5a4a)",
    "hero": "#ffb547",

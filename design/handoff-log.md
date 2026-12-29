@@ -8,6 +8,11 @@ Format (at most 6 lines):
 
 
 
+## 29 Dec 2026 ~19:45 IST · claude/trial-mappin · 143-pondpin, the first of six web trials from an outside list of ideas
+- Client 29 Dec: the daily web trials test the ideas of an outside analysis he pasted, from Wed 30 Dec; main reels keep our direction. 143-pondpin (a cafe's map pin stands in the duck pond, then in the sea) is for Wed 30 Dec 13:00; 105-menugap stays that day's stand-in.
+- scripts/blender/pondtown.py makes the town, the pin and the duck. A pin's place is the real CSS arithmetic: 100 x 134 px, left and top on the roof.
+- Lessons: a script may not end on "cafe" with an accent (the last word is then not heard as such); short sentences count as too fast above 4 words a second, so split a long one and add a comma instead of slowing the voice.
+
 ## 29 Dec 2026 ~18:30 IST · claude/project-thread-oy02ej · 141-glassticket in the app for Mon 4 Jan
 - 141-glassticket (134 with a new title and an ending with light and dark glass together) is stored and up for approval. 134-glasssheet stands in for it until it is approved. 126-glasswords is no longer a stand-in: hidden, day moved to 20 Jan as a spare.
 
