@@ -42,6 +42,10 @@ def sofa():
         q=math.sqrt((i+.5)/120)*.68;a=i*2.39996
         for lay in range(2): corn(1.02+q*math.cos(a+lay),C+.55+(1-(q/.8)**2)*.26+R.uniform(-.03,.03)-lay*.06,3.95+q*math.sin(a+lay),.115*R.uniform(.82,1.15))
     for x,z in((-.02,4.35),(-.12,3.62),(-1.75,3.4)): corn(x,C+.08,z,.11)
+    # a mug, half drunk: somebody sits here
+    mg=mat('mug',(.10,.085,.065),.38,coat=.4,coat_r=.15);grain(mg,70,.05,.005);mx,mz=.02,3.02
+    flat(lathe('mug',[(0,0),(.185,0),(.215,.03),(.225,.12),(.225,.46),(.215,.485),(.200,.47),(.196,.12),(0,.10)],seg=160,m=mg,sharp=50),mx,C,mz);flat(lathe('tea',[(0,.36),(.197,.36)],seg=96,m=mat('tea',(.05,.018,.006),.08,coat=1.)),mx,C,mz)
+    tube('ear',[Vector((mx-.215-.15*math.sin(math.pi*i/14)**.8,C+.10+.29*i/14,mz+.03)) for i in range(15)],.030,mg,14)
     # the remote: a slim bar with one round pad, turned a little towards the bowl
     rm=soft('remote',(.030,.032,.038),.38);tn=14;x0,z0=-.90,3.72
     def on(o,x,y,h): a=math.radians(tn);return flat(o,x0+x*math.cos(a)-y*math.sin(a)*1.,C+h,z0-(x*math.sin(a)+y*math.cos(a)),tn)
@@ -70,6 +74,6 @@ if __name__=='__main__':
     O.shot('sofa.png')
     if A[3:]==['base']:sys.exit()
     off();s.view_settings.view_transform='Standard';s.view_settings.look='None';g=G['screen'].data.materials[0]
-    lit(g,5.);w=L('wash',(0,.74,-1.0),(0,.74,-9),4.98,2.86,330,(1,1,1),False);b=L('bounce',(0,5.5,8.5),(0,-1.5,3.5),5,3,75,(1,1,1),False);G['screen'].visible_camera=False;O.shot('sofa-glow.png');G['screen'].visible_camera=True;lit(g,0);w.hide_render=b.hide_render=True
+    lit(g,5.);w=L('wash',(0,.74,-1.0),(0,.74,-9),4.98,2.86,680,(1,1,1),False);b=L('bounce',(0,5.5,8.5),(0,-1.5,3.5),5,3,75,(1,1,1),False);G['screen'].visible_camera=False;O.shot('sofa-glow.png');G['screen'].visible_camera=True;lit(g,0);w.hide_render=b.hide_render=True
     lit(G['globe'],7.);O.shot('sofa-lamp.png');lit(G['globe'],0)
     lit(G['key'],40.);O.shot('sofa-key.png')
