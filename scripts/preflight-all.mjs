@@ -46,8 +46,10 @@ const dur = kind === 'kit' ? null : kind === 'pil' ? +(cfg.dur || 20) : +cfg.dur
 // a reel's config may carry "max_len" (owner, 2 Dec 2026: full sentences matter more than length, up to 20 s; showreel-57-inputzoom); every other reel keeps 18 s
 // owner, 5 Dec 2026: reels may run a little longer, aim 17-19 s, hard limit 19.5 s (one-week test, then reach and 3 s hold are compared)
 // client, 23 Dec 2026: Tech buyer's-question reels run longer so the story has room (our Nov breakouts: wireless-worth 41.7 s, night-mode 43 s, ai-memory 30.7 s);
-// a Tech config may carry max_len up to 40; web and Turns Out keep 25
-const lenCap = /^showreel-tech-/.test(cfg.name || '') ? 40 : 25;
+// a Tech config may carry max_len up to 40; Turns Out keeps 25
+// client, 29 Dec 2026: a web reel may pass 20 s when the viewer needs it to follow ("if we need to go past 20-second window, we should go"); up to 45, only where its config says so
+const TURNS_OUT = /^showreel-c3-/.test(cfg.name || '');
+const lenCap = /^showreel-tech-/.test(cfg.name || '') ? 40 : TURNS_OUT ? 25 : 45;
 // the c3-3d lane (client 23 Dec 2026; design/c3-3d-lane.md): the "Why is it like that?" episodes are 20-35 s by the agreed series format
 const ENGINE = (() => { try { return (JSON.parse(readFileSync(join(root, 'templates/showreels/captions.json'), 'utf8'))[cfg.name] || {}).engine || ''; } catch { return ''; } })();
 // the story channel (client's coordinator, 24 Dec 2026; design/story-lane.md): short stories run up to 60 s and may be light; only for captions.json "channel": "story"
