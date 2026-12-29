@@ -14814,13 +14814,13 @@
  },
  "showreel-126-glasswords": {
   "channel": "web",
-  "postOn": "2027-01-04",
+  "postOn": "2027-01-20",
   "postAt": "14:00",
-  "hidden": false,
-  "caption": "Can't read the words on your glass card? 🎈 White text on light glass looks fine on a dark photo. Then something bright passes behind it, and the words are gone.\n\nMore blur doesn't fix that: bright stays bright. A darker tint does.\n\n.card {\n  color: white;\n  background: rgb(10 12 24 / 62%);\n  backdrop-filter: blur(14px);\n}\n\nIn our test the words went from 1.2:1 to 6.2:1 contrast. 4.5:1 is the minimum for normal text. The trade: the glass looks darker and hides more of the photo.\n\nWorks on players, tickets and maps.\n\nSource: WCAG 2.2, contrast (minimum), and MDN, backdrop-filter.\n\nSend this to whoever loves glass.\n\nFollow for a one-line fix every day.\nWhich bug should we fix next? Tell us in the comments 👇",
+  "hidden": true,
+  "caption": "Can't read the words on your glass card? 🎈 White text on light glass looks fine on a dark photo. Then something bright passes behind it, and the words are gone.\n\nMore blur doesn't fix that: bright stays bright. A darker tint does.\n\n.card {\n  color: white;\n  background: rgb(10 12 24 / 62%);\n  backdrop-filter: blur(14px);\n}\n\nIn our test the words went from 1.2:1 to 6.2:1 contrast. 4.5:1 is the minimum for normal text. The trade: the glass looks darker and hides more of the photo.\n\nWorks on players, tickets and maps.\n\nSource: WCAG 2.2, contrast (minimum), and MDN, backdrop-filter.\n\nFollow for a one-line fix every day.\nWhich bug should we fix next? Tell us in the comments 👇",
   "aiLabel": false,
-  "about": "White words on a light glass card vanish when something bright passes behind them. Fix: a darker tint, rgb(10 12 24 / 62%). Main web reel for Mon 4 Jan.",
-  "concept": "Main web reel Mon 4 Jan, the November look (design/nov-look.md, house web-nov-classic). A glass concert ticket on an evening photo: its white words vanish each time a bright balloon drifts behind them; one line slides over the same card, leaves darker glass, and the words stay.",
+  "about": "White words on a light glass card vanish when something bright passes behind them. Fix: a darker tint, rgb(10 12 24 / 62%). Main web reel for Wed 20 Jan (spare, no fixed day).",
+  "concept": "Main web reel Wed 20 Jan (spare, no fixed day), the November look (design/nov-look.md, house web-nov-classic). A glass concert ticket on an evening photo: its white words vanish each time a bright balloon drifts behind them; one line slides over the same card, leaves darker glass, and the words stay.",
   "hashtags": [
    "#css",
    "#glassmorphism",
@@ -14852,14 +14852,7 @@
   "cover": {
    "image": "scripts/cover/art/showreel-126-glasswords.jpg"
   },
-  "looked": {
-   "ok": true,
-   "line": "Looked at in frames: the words disappear over the bright balloon, then stay readable. It also says what the fix costs. Nobody has listened to it yet, so please play it with sound.",
-   "by": "coordinator 28 Dec 19:20 IST (frames)",
-   "at": "2026-12-28T13:50:29Z"
-  },
-  "askNote": "New reel: the glass card you said yes to on 27 December. Please play it with sound: nobody has listened to it yet.",
-  "standsInFor": "showreel-134-glasssheet"
+  "askNote": "Earlier version of the glass ticket film, kept as a spare."
  },
  "showreel-134-glasssheet": {
   "channel": "web",
@@ -14907,13 +14900,14 @@
    "line": "Looked at in frames: the words disappear over the bright light, then stay readable once the glass is darker. Dark like the bike film. Nobody has listened to it yet, so please play it with sound.",
    "by": "coordinator 29 Dec 10:44 IST (frames)",
    "at": "2026-12-29T05:14:50Z"
-  }
+  },
+  "standsInFor": "showreel-141-glassticket"
  },
  "showreel-141-glassticket": {
   "channel": "web",
   "postOn": "2027-01-04",
   "postAt": "14:00",
-  "hidden": true,
+  "hidden": false,
   "caption": "You're at the concert door, your ticket is open, and you can't read your seat 🎈 White text on light glass looks fine on a dark photo. Then something bright passes behind it, and the words are gone.\n\nMore blur doesn't fix that: bright stays bright. A darker tint does.\n\n.ticket {\n  color: white;\n  background: rgb(10 12 24 / 62%);\n  backdrop-filter: blur(14px);\n}\n\nIn our test the words went from 1.1:1 to 5.4:1 contrast. 4.5:1 is the minimum for normal text. The trade: the glass looks darker and hides more of the photo.\n\nWorks on players, tickets and maps.\n\nSource: WCAG 2.2, contrast (minimum), and MDN, backdrop-filter.\n\nFollow for a one-line fix every day.\nWhich bug should we fix next? Tell us in the comments 👇",
   "aiLabel": false,
   "about": "A concert ticket on light glass: a bright balloon passes behind it and the words vanish. Fix: a darker tint, rgb(10 12 24 / 62%). At the end light and dark glass stand together with the same balloon behind both. Main web reel for Mon 4 Jan.",
@@ -14949,7 +14943,13 @@
   "cover": {
    "image": "scripts/cover/art/showreel-141-glassticket.jpg"
   },
-  "askNote": "New ending for Monday's glass ticket film: the light and the dark ticket together, with the same balloon passing behind both. Approve this one and the earlier version stays back. Please play it with sound: nobody has listened to it yet."
+  "askNote": "This replaces the older glass ticket film for Monday. It keeps Monday until you approve this one. New ending: the light and the dark ticket together, with the same balloon passing behind both.",
+  "looked": {
+   "ok": true,
+   "line": "A bright balloon hides your concert ticket. The new ending shows both glasses side by side, and only the dark one stays readable. Please play it with sound. Looked at 29 Dec, 6:16 PM IST.",
+   "by": "coordinator 29 Dec 18:16 IST (frames)",
+   "at": "2026-12-29T12:46:03Z"
+  }
  },
  "showreel-toggle-36-howmany": {
   "channel": "toggle",

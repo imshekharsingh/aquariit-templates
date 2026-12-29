@@ -8,6 +8,9 @@ Format (at most 6 lines):
 
 
 
+## 29 Dec 2026 ~18:30 IST · claude/project-thread-oy02ej · 141-glassticket in the app for Mon 4 Jan
+- 141-glassticket (134 with a new title and an ending with light and dark glass together) is stored and up for approval. 134-glasssheet stands in for it until it is approved. 126-glasswords is no longer a stand-in: hidden, day moved to 20 Jan as a spare.
+
 ## 29 Dec 2026 ~17:50 IST · claude/project-thread-hz8qq0 · 142-whichcancel, "Cancel this hotel. Which button?", goes to its final render
 - New web film for Mon 11 Jan 14:00, hidden: the finger presses "Cancel" three times and the hotel behind the phone grows each time, until the buttons say what they do. The coordinator passed the rough (17:07 IST). 107 keeps the day until the client approves 142.
 - scripts/blender/webobjects.py: hotel (nine floors, one light picture per row, the sign, the phone); also radio and dawn for 137.
