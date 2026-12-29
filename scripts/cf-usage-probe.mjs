@@ -1,8 +1,7 @@
 const API='https://api.cloudflare.com/client/v4',H={Authorization:'Bearer '+process.env.CLOUDFLARE_API_TOKEN,'Content-Type':'application/json'};
-const A=(await(await fetch(API+'/accounts',{headers:H})).json()).result[0].id;
-const g=async q=>{for(let i=0;i<5;i++){try{const j=await(await fetch(API+'/graphql',{method:'POST',headers:H,body:JSON.stringify({query:`{viewer{accounts(filter:{accountTag:"${A}"}){${q}}}}`})})).json();if(j.data)return j;if(i==4)return j}catch{}await new Promise(r=>setTimeout(r,3000))}};
-const out={now:new Date().toISOString(),h:[]};
-out.r=await g(`workersInvocationsAdaptive(limit:3000,filter:{datetime_geq:"2026-12-27T00:00:00Z"}){dimensions{scriptName datetimeHour}sum{requests}}`);
-out.d=await g(`d1AnalyticsAdaptiveGroups(limit:200,filter:{date_geq:"2026-12-27"}){dimensions{datetimeHour}sum{rowsRead readQueries}}`);
-for(let t=Date.parse('2026-12-27T00:00:00Z');t<Date.now();t+=36e5){const h=new Date(t).toISOString().slice(0,19)+'Z';out.h.push([h,await g(`d1QueriesAdaptiveGroups(limit:12,filter:{datetimeHour:"${h}"},orderBy:[sum_rowsRead_DESC]){count dimensions{query}sum{rowsRead}}`)])}
+const j=async(p,b)=>{const r=await fetch(API+p,b?{method:'POST',headers:H,body:JSON.stringify(b)}:{headers:H});const t=await r.text();try{return JSON.parse(t)}catch{return{raw:t.slice(0,300)}}};
+const A=(await j('/accounts')).result[0].id,out={now:new Date().toISOString(),z:[]};
+const zs=await j('/zones?per_page=20');out.zones=(zs.result||[]).map(z=>z.name);out.ze=zs.errors;
+for(const z of zs.result||[])for(const [a,b] of [['2026-12-28T20:30:00Z','2026-12-28T22:30:00Z'],['2026-12-28T10:00:00Z','2026-12-28T12:00:00Z']])out.z.push([z.name,a,await j('/graphql',{query:`{viewer{zones(filter:{zoneTag:"${z.id}"}){httpRequestsAdaptiveGroups(limit:60,filter:{datetime_geq:"${a}",datetime_lt:"${b}"},orderBy:[count_DESC]){count dimensions{clientRequestPath clientRequestHTTPMethodName userAgent}}}}}`})]);
+const now=Date.now();out.obs=await j(`/accounts/${A}/workers/observability/telemetry/query`,{queryId:'x',limit:100,timeframe:{from:now-2*36e5,to:now},view:'calculations',parameters:{datasets:['cloudflare-workers'],calculations:[{operator:'count'}],groupBys:[{type:'string',value:'$metadata.trigger'}]}});
 console.log('USAGE w.json '+Buffer.from(JSON.stringify(out).replaceAll(A,'x').padEnd(400)).toString('base64'));
