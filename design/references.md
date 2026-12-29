@@ -198,6 +198,11 @@ Ref 76 (29 Dec 2026, owner upload 11:02 IST: look at how it gets people to inter
 - RS-76-3 the offer stays in the caption, not in the film. No caption offers it before a real test with an account that has no link to us
 - Not taken: twelve variants in one film, a condition such as following first; comments gained this way say nothing about whether the film itself got better
 
+Ref 77 (29 Dec 2026, owner upload 13:25 IST, any channel). One small black button opens into a ring of eight parts, each touch changes the number in the middle, then all of it folds back into the button; 8 s, 713 likes, 1,589 saves, 257 sends (views and age unknown). LOOKED at 1 frame a second, 8 full-size stills, strips at 4 frames a second:
+- RS-77-1 the lesson: a small closed thing opens within half a second, every touch is answered in ONE fixed place (the middle), and it folds back into exactly the first picture, so it loops without a seam
+- RS-77-2 proposed, not chosen: re.toggle, Sun 10 Jan, a round object in a real material, three touches about 2.5 s apart, each changing the middle and the light of the scene, about 12 s
+- Not taken: the dial itself, tiny and sideways words, the rainbow glow, the drawn hand, the song, its pace
+
 ## R-ref 6 Dec 2026 · ids 31, 32, 34-38 (owner uploads 5-6 Dec; asks refs run 47633251742, 8-frame sheets only, not lab-measured; report design/archive/refs-report-2026-12-06b.md)
 Fit by theme (client rule 6 Dec, we pick the channel): web 31, 34, 36, 37, 38; tech 32; Turns Out 35 (web second). Pattern refs for the 7 Dec reels: web 37 (one component through its states, one headline a beat, dark), tech 32 (chapter rail with a sliding pill, look-alike cards edge to edge at 0 s, compare table that loops back), Turns Out 35 (one beam under the object that tips per beat with a mono readout; on Turns Out the red pencil line is the beam). Refs 34, 36, 38 carry "AI content" or AI-profile labels: motion ideas only. Ref 34 (client): toggle animations as transition elements, a later kit test. Not lab-measured yet: run refs-study on 32, 35, 37 when a number is needed.
 
