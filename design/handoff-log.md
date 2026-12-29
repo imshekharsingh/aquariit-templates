@@ -8,6 +8,10 @@ Format (at most 6 lines):
 
 
 
+## 29 Dec 2026 ~11:05 IST · Run web (ongoing) · 136-nightphone renders: the half-white dark page as a real phone in a dark bedroom (Nº 88, Wed 30 Dec)
+- Same words and voice as 125-darkhalf (approved, untouched, keeps the day until the new film is approved). Hidden until it is stored; then one release shows it, lets 125 stand in for it and moves 106-headshake to 12 January with new words.
+- scripts/blender/nightphone.py: phone on a duvet (cloth simulation) and one picture per white part of only its light, so the room goes dark part by part. BULK waived for this reel only by the coordinator.
+
 ## 29 Dec 2026 ~10:30 IST · claude/project-thread-hz8qq0 · 133-easyslide moves to Fri 1 January (Nº 90) and renders now
 - The coordinator lifted the wait for Friday's numbers (client: web shouldn't wait). Green wall changed to web's near-black ground (moonlight, dark ring); motions, words and voice unchanged. Still hidden; 124-popvanish keeps the day until this film is stored and approved.
 - scripts/blender/webobjects.py has two new dark objects, tv and radio, each with a second picture of only the light its screen throws (<name>-glow.png), for the next two films.
