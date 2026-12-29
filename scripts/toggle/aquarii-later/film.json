@@ -1,0 +1,79 @@
+{
+ "pictures": "scenes9.py",
+ "lines": [
+  {
+   "scene": "laterq",
+   "say": "Always tap Later?",
+   "cap": [
+    [
+     "Always tap",
+     "Later?"
+    ]
+   ]
+  },
+  {
+   "scene": "window",
+   "say": "Many updates close a window somebody found open.",
+   "cap": [
+    [
+     "Many updates close",
+     "{b:a window}"
+    ],
+    [
+     "somebody",
+     "{o:found open.}"
+    ]
+   ]
+  },
+  {
+   "scene": "thief",
+   "say": "Once the news is out, thieves know where to look. Later leaves it open.",
+   "cap": [
+    [
+     "Once the news is out,"
+    ],
+    [
+     "thieves know",
+     "{o:where to look.}"
+    ],
+    [
+     "{o:Later} leaves it open."
+    ]
+   ]
+  },
+  {
+   "scene": "night",
+   "say": "Turn on automatic updates, and it closes by itself while you sleep.",
+   "cap": [
+    [
+     "Turn on",
+     "{b:automatic updates,}"
+    ],
+    [
+     "and it closes by itself"
+    ],
+    [
+     "while you sleep."
+    ]
+   ]
+  },
+  {
+   "scene": "homes",
+   "say": "Websites need updates too. When was yours last updated? Message us your website link.",
+   "cap": [
+    [
+     "Websites need",
+     "{b:updates too.}"
+    ],
+    [
+     "When was yours",
+     "{o:last updated?}"
+    ],
+    [
+     "{b:Message us}",
+     "your website link."
+    ]
+   ]
+  }
+ ]
+}
