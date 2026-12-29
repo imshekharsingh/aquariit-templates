@@ -18,6 +18,7 @@ import { createRequire } from 'module';
 import { readFileSync, writeFileSync } from 'fs';
 import { spawn } from 'child_process';
 import { join, resolve } from 'path';
+import { filmEnd, lengthLine } from './length.mjs';
 const require = createRequire(process.env.PW_FROM || join(process.cwd(), 'node_modules/'));
 const { chromium } = require('playwright');
 const [cfgPath, out] = process.argv.slice(2), R = JSON.parse(readFileSync(cfgPath, 'utf8'));
@@ -44,9 +45,12 @@ if (process.env.VOICE_WORDS) {   // narrated reels: the scene times its beats an
   const vw = JSON.parse(readFileSync(process.env.VOICE_WORDS, 'utf8'));
   await p.evaluate((vw) => window.setVoice && window.setVoice(vw), vw);
 }
+// the film stops where its sound stops (K20, scripts/showreel/length.mjs): the follow line is placed against that end, not the config's
+const sceneDur = await p.evaluate(() => (window.CUES && window.CUES.dur) || 0), lenNote = lengthLine(R.dur, sceneDur);
+if (lenNote && PI === 0 && !FA && sec < 0) console.log(lenNote);
 // series tag + follow line (client yes, 23 Dec 2026; scripts/kit/series.js, design/follow-fix.md): every capture of a config with "series" gets it
 if (R.series) { await p.addScriptTag({ path: new URL('../kit/series.js', import.meta.url).pathname });
-  await p.evaluate((c) => window.__series(c), Object.assign({ dur: R.dur || 30 }, R.series)); }
+  await p.evaluate((c) => window.__series(c), Object.assign({ dur: filmEnd(R.dur, sceneDur) }, R.series)); }
 // the cover (owner, 28 Oct: a cover that missed the title, three times): a scene may say when its title is fully on screen (window.COVER,
 // from the real voice timings); the workflow then takes that frame instead of the config's fixed "cover"
 if (PI === 0) { const cov = await p.evaluate(() => window.COVER); if (typeof cov === 'number' && cov > 0) writeFileSync(base + '.cover.txt', cov.toFixed(2));

@@ -8,6 +8,10 @@ Format (at most 6 lines):
 
 
 
+## 29 Dec 2026 ~06:45 IST · claude/project-thread-y52fwk · Morning audit: the follow line can't be cut off any more (K20)
+- scripts/showreel/seek.mjs places the follow line against the film's real end and prints a LENGTH line when a config's "dur" and its scene differ. Films whose lengths agree are unchanged.
+- Numbers in design/archive/grade-ledger.md; Tech study of other channels' titles in design/archive/kit-upgrades.md; two lines for the Mon 4 Jan review in core-proposals.md.
+
 ## 28 Dec 2026 ~23:20 IST · claude/project-thread-oy02ej · 130 approved for Tue 5 January; 120 moves to Fri 8 January
 - The client approved 130-biketen at 22:48 IST and called the look "good to start with". 120-samewait gets Nº 97 in film and cover and renders again, hidden until stored.
 
