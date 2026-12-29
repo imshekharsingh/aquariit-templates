@@ -1,0 +1,110 @@
+{
+ "name": "showreel-143-pondpin",
+ "seek": "scripts/explainer/143-pondpin.html",
+ "style": "Dark ink page, one real-looking object: a small town from above with a glossy red map pin; the pin meant for the cafe stands in the duck pond, zoomed out it stands in the sea, and one line puts its tip on the cafe at every zoom",
+ "dur": 20.9,
+ "fps": 60,
+ "grain": 4,
+ "vignette": true,
+ "cover": 0.7,
+ "voice": {
+  "text": "Why is the café pin standing in the pond? Zoom right out, it lands in the sea. The map holds its corner, not its tip. Slide it left, by half its width. Then lift it, by its full height. Now it stays put, at every zoom.",
+  "voice": "af_heart",
+  "speed": 0.85,
+  "gap": [
+   0.6,
+   0.74,
+   0.7,
+   0.66,
+   0.66
+  ]
+ },
+ "sound": "real",
+ "caption": "The café pin is standing in the duck pond? 🦆 Zoom out, and the same pin is standing in the sea.\n\nThe map knows where the café is. But the web places a box by its top left corner, and the tip of a pin is at the bottom, in the middle. The gap between the two never shrinks when you zoom out, so on a small map it's a whole beach.\n\nOne line moves the tip onto the spot:\n\n.pin {\n  position: absolute;\n  left: 40%;\n  top: 30%;\n  translate: -50% -100%;\n}\n\nleft and top are the café. Then half the pin's own width to the left, and its full height up.\n\nThis is for pins you place yourself. Map libraries often have a setting for it, look for \"anchor\".\n\nSource: MDN, translate.\n\nFollow for a one-line fix every day.\nYou're lost and the pin looks wrong. A, trust the map, or B, trust your own eyes? 👇",
+ "keywords": [
+  "map pin wrong position css",
+  "css translate -50% -100%",
+  "custom map marker css",
+  "map marker anchor bottom",
+  "marker moves when zooming",
+  "css position a map pin"
+ ],
+ "hashtags": [
+  "#css",
+  "#webdev",
+  "#uidesign",
+  "#maps",
+  "#frontend"
+ ],
+ "sources": [
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/translate",
+   "note": "MDN translate: percentages refer to the size of the element's own box. Measured in Chromium 29 Dec: a 30 x 40 px pin at left 80 / top 60 has its tip at 95 / 100; with translate -50% -100% the tip is at 80 / 60."
+  }
+ ],
+ "series": {
+  "label": "MAP APP, LOOKING FOR LUNCH"
+ },
+ "qa": {
+  "subject": [
+   36,
+   138,
+   504,
+   618
+  ],
+  "palette": {
+   "look": "none",
+   "ground": [
+    "#121110"
+   ],
+   "lead": "#6f9a4c",
+   "support": [
+    "#3f8fb8",
+    "#c9c6bf",
+    "#a07a68",
+    "#24222a"
+   ],
+   "text": "#f2efe8",
+   "hot": "#c8372c"
+  }
+ },
+ "max_len": 25.5,
+ "calm": {
+  "dur": 19.021600000000003,
+  "beats": [
+   [
+    0,
+    8.054600000000002,
+    "the pin in the pond, then in the sea"
+   ],
+   [
+    8.054600000000002,
+    13.144600000000004,
+    "left by half, up by all"
+   ],
+   [
+    13.144600000000004,
+    19.021600000000003,
+    "zoom, and it holds"
+   ]
+  ],
+  "steps": [
+   [
+    0,
+    7.954600000000002
+   ],
+   [
+    7.954600000000002,
+    19.021600000000003,
+    "loop"
+   ]
+  ],
+  "moves": [
+   [
+    7.904600000000002,
+    8.404600000000002,
+    "the rule arrives"
+   ]
+  ]
+ }
+}
