@@ -8,6 +8,11 @@ Format (at most 6 lines):
 
 
 
+## 29 Dec 2026 ~07:20 IST · GitHub took an upload job and never ran it: the studio now starts it once more
+- re.toggle's 7 AM piece: run 52424322980 stayed in GitHub's queue for good. Started again by hand, up once at 7:03 on both sites.
+- src/upload-core.js dropLost: no word from a job 5 min after GitHub's yes = it is started once more (the second try). Two jobs at once are safe: "Never twice" lets one through.
+- Tests: uploads-test, queue-test, post-once-test. Runbook: design/auto-post.md. Both timers use it.
+
 ## 29 Dec 2026 ~06:45 IST · claude/project-thread-y52fwk · Morning audit: the follow line can't be cut off any more (K20)
 - scripts/showreel/seek.mjs places the follow line against the film's real end and prints a LENGTH line when a config's "dur" and its scene differ. Films whose lengths agree are unchanged.
 - Numbers in design/archive/grade-ledger.md; Tech study of other channels' titles in design/archive/kit-upgrades.md; two lines for the Mon 4 Jan review in core-proposals.md.
