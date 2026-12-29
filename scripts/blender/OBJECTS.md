@@ -1,6 +1,6 @@
 # Twelve real objects for web reels
 
-**Only glass, popcorn and meter are lit for web (near-black ground, dark bodies, the lit part brightest: the look of 130-biketen). The other nine still have bright coloured walls: do NOT use them on web until they are relit** (client, 29 Dec 2026: "these do not go with web's dark theme"). To relight one: `ground()` instead of its wall and table, `sky(NIGHT, .4)`, dark body colours, a warm key from the top left, a cool edge from the right. Page on the screen: `rgba(9,8,10,.84)` under it, accent #ffb547.
+**All twelve are lit for web since 29 Dec 2026: near-black ground, dark bodies, the screen or lit part is the brightest thing (the look of 130-biketen; the client on bright coloured walls: they "do not go with web's dark theme").** Keep it so for a new one: `ground()` for wall and table, `night()` for the light, dark body colours with one small touch of its own colour. Under the page on the screen `rgba(9,8,10,.84)`, accent #ffb547. Paper (typewriter, e-reader) stays mid-tone so it doesn't glare.
 
 One lit picture per object, with a flat area where the reel puts its live page. The object never moves; its screen, its light and what is behind it do.
 Use one only where the topic has a natural object, and not the same one twice in a fortnight. Older ones: bikecomputer.py (130), webobjects.py (thermostat, camera, car).
@@ -15,16 +15,16 @@ Finished files: `/mnt/project-files/web-objects/` (dark/, compose.cjs; the brigh
 |---|---|---|
 | glass | sheet of glass in a brass stand, dark ground | glass cards, text over pictures, blur |
 | popcorn | cinema snack counter with bulbs and three tubs, red | sizes, plans, add to order |
-| ticket | yellow ticket machine, teal tiles | choosing one of several, steps, forms |
-| typewriter | mint typewriter with paper, olive wall | typing effects, cursors, line breaks |
-| till | coral shop till, navy wall | lists, sorting, prices, totals |
-| cardreader | ivory card reader, green stone | waiting, progress, paid, errors |
-| laptop | laptop on oak, ochre wall | wide pages, scrollbars, mouse and hover |
-| lift | brass lift panel, wine wall | counting numbers, pressed and lit states |
+| ticket | dark ochre ticket machine, green lamp | choosing one of several, steps, forms |
+| typewriter | dark green typewriter with paper | typing effects, cursors, line breaks |
+| till | dark red shop till, amber keys | lists, sorting, prices, totals |
+| cardreader | charcoal card reader, green lamps | waiting, progress, paid, errors |
+| laptop | dark grey laptop | wide pages, scrollbars, mouse and hover |
+| lift | dark brass lift panel, one lit button | counting numbers, pressed and lit states |
 | meter | dark parking meter, red lamp | countdowns, warnings, time limits |
-| kitchen | kitchen display, clay wall | photos, players, recipes, loading |
-| ereader | reading tablet on violet linen | long text, late fonts, jumping text |
-| phone | phone on a wooden stand, blue | only faults that happen on a phone alone |
+| kitchen | kitchen display, dark green cup | photos, players, recipes, loading |
+| ereader | reading tablet, dark cloth | long text, late fonts, jumping text |
+| phone | phone on a dark wooden stand | only faults that happen on a phone alone |
 
 ## What each one gives
 - `<name>.png` 1080x1920, whole picture with its background.
