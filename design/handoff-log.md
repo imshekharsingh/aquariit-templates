@@ -8,6 +8,11 @@ Format (at most 6 lines):
 
 
 
+## 29 Dec 2026 ~17:50 IST · claude/project-thread-hz8qq0 · 142-whichcancel, "Cancel this hotel. Which button?", goes to its final render
+- New web film for Mon 11 Jan 14:00, hidden: the finger presses "Cancel" three times and the hotel behind the phone grows each time, until the buttons say what they do. The coordinator passed the rough (17:07 IST). 107 keeps the day until the client approves 142.
+- scripts/blender/webobjects.py: hotel (nine floors, one light picture per row, the sign, the phone); also radio and dawn for 137.
+- voice.speeds and voice.gap: write no whole numbers as 1.0 (the cloud turns them into 1, and the voice pack is then not found).
+
 ## 29 Dec 2026 ~16:10 IST · claude/project-thread-t25gnq · Notes of references 76 to 80
 - design/references.md only: what we take from the five clips the client sent on 29 Dec. No film, calendar or app change.
 ## 29 Dec 2026 ~15:20 IST · claude/project-thread-hz8qq0 · New cover for 133-easyslide

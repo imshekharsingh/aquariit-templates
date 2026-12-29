@@ -1,0 +1,191 @@
+{
+ "name": "showreel-142-whichcancel",
+ "seek": "scripts/explainer/142-whichcancel.html",
+ "style": "Main web reel. A hotel booking app asks Cancel this booking? with the buttons Cancel and OK. Each press on Cancel only closes the question and the hotel grows; buttons that say what they do make it go.",
+ "dur": 16.6,
+ "fps": 60,
+ "grain": 4,
+ "vignette": true,
+ "cover": 0.3,
+ "voice": {
+  "text": "Cancel this hotel. Which button? You still have a hotel. With breakfast included. Cancel it. Please, just cancel it! Every button should say what it does. And finally, it's gone.",
+  "voice": "af_heart",
+  "speed": 0.9,
+  "gap": [
+   0.05,
+   0.3,
+   0.15,
+   0.15,
+   0.3,
+   0.98,
+   0.78
+  ],
+  "speeds": [
+   0.99,
+   0.85,
+   0.85,
+   0.98,
+   null,
+   null,
+   0.87,
+   0.88
+  ]
+ },
+ "caption": "You want to cancel a hotel. The app asks \"Cancel this booking?\" and gives you two buttons: \"Cancel\" and \"OK\". Which one do you press? 🏨\n\n\"Cancel\" can mean two things here: cancel the booking, or close this question. So let each button say what it does.\n\nCopy these two:\n\nKeep booking\nCancel booking\n\nIt works for anything you can cancel:\n\nKeep plan / Cancel plan\nKeep order / Cancel order\n\nQuick test: cover the question and read only the buttons. If you still know what each one does, they are good.\n\nFollow for small details that make apps feel good.\nWhere did a button last confuse you? 👇",
+ "keywords": [
+  "cancel button ux",
+  "confirmation dialog",
+  "button labels",
+  "ux writing",
+  "microcopy",
+  "ui design",
+  "web design"
+ ],
+ "hashtags": [
+  "#uidesign",
+  "#uxwriting",
+  "#uxdesign",
+  "#microcopy",
+  "#webdesign"
+ ],
+ "sources": [
+  {
+   "url": "https://learn.microsoft.com/en-us/windows/win32/uxguide/mess-confirm",
+   "note": "never use OK and Cancel for confirmations; its bad example asks about cancelling a reservation"
+  },
+  {
+   "url": "https://www.nngroup.com/articles/confirmation-dialog/",
+   "note": "response options should say what will happen, such as Delete file and Keep file"
+  }
+ ],
+ "series": {
+  "label": "HOTEL APP, LATE AT NIGHT",
+  "hot": "#ffb547",
+  "follow": "small details that make apps feel good"
+ },
+ "qa": {
+  "subject": [
+   73,
+   250,
+   468,
+   790
+  ],
+  "palette": {
+   "look": "none",
+   "ground": [
+    "#0a1020",
+    "#16233f"
+   ],
+   "lead": "#ffb547",
+   "support": [
+    "#e9a55c",
+    "#5b6b8c",
+    "#ff5a3c"
+   ],
+   "text": "#f6f2ea",
+   "hot": "#ff5a3c"
+  },
+  "focus": {
+   "demo": [
+    73,
+    250,
+    468,
+    790
+   ],
+   "subject": [
+    73,
+    250,
+    468,
+    790
+   ],
+   "from": 2.6,
+   "to": 8.6
+  },
+  "edges_ok": [
+   {
+    "from": 0,
+    "to": 17.6,
+    "sides": [
+     "left",
+     "right",
+     "bottom"
+    ],
+    "why": "the phone runs off the bottom of the picture"
+   }
+  ]
+ },
+ "max_len": 25,
+ "sound": "real",
+ "capture": {
+  "noGpu": true
+ },
+ "calm": {
+  "dur": 16.534,
+  "beats": [
+   [
+    0,
+    2.628,
+    "the trap: which button?"
+   ],
+   [
+    2.628,
+    10.691,
+    "the hotel is still there"
+   ],
+   [
+    10.691,
+    16.534,
+    "buttons that say what they do"
+   ]
+  ],
+  "steps": [
+   [
+    0,
+    2.628
+   ],
+   [
+    2.628,
+    5.957
+   ],
+   [
+    5.957,
+    10.671
+   ],
+   [
+    10.671,
+    13.289
+   ],
+   [
+    13.289,
+    16.534
+   ]
+  ],
+  "moves": [
+   [
+    2.578,
+    3.128,
+    "headline: the caption takes its place"
+   ],
+   [
+    2.628,
+    3.228,
+    "the question closes and the hotel grows"
+   ],
+   [
+    5.977,
+    9.155,
+    "it presses Cancel twice more and the hotel outgrows the title"
+   ],
+   [
+    10.691,
+    11.739,
+    "the question comes back and both buttons get their names"
+   ],
+   [
+    13.309,
+    14.409,
+    "the hotel goes"
+   ]
+  ]
+ }
+}
