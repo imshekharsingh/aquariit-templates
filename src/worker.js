@@ -1194,6 +1194,25 @@ export async function listApprovals(env, caps = null, now = Date.now()) {
   const cp = caps || await captionsOf(env), rows = Object.values(await reviewRows(db, null)).filter((r) => r.state === 'approved');
   return approvalsOf(env, rows, cp, now, queueDb(env));
 }
+// the same for the timer, which looks every 2 minutes: only the approvals it can do something with now (29 Dec 2026: checking the files of every approval ever given, three times a
+// run, was most of the timer's work and its store reads). That is: due within the next 70 minutes or still in its late day, a queue piece that isn't up yet, or a reel whose
+// calendar day is today (the "post now" reminders). Everything else autoPostPlan would leave out anyway. Test: scripts/qa/timer-light-test.mjs
+export async function timerApprovals(env, caps, now = Date.now()) {
+  const db = await reviewDb(env); if (!db) return []; await postDbOf(env); await trialDb(env);
+  const day = istParts(now).day, trial = (r) => /^trial:/.test(r.reel), inQueue = (r) => !trial(r) && !!queueGap((caps[r.reel] || {}).channel), all = Object.values(await reviewRows(db, null)).filter((r) => r.state === 'approved');
+  const q = all.some(inQueue) ? await marksOf(db, Object.keys(caps).filter((n) => caps[n] && queueGap(caps[n].channel))) : [], up = new Set(q.map((r) => r.id));
+  // a post still on its way, whatever its approved time: silent for 30 minutes, it is marked failed and he is told (autoPost)
+  const busy = new Set((await db.prepare("SELECT reel AS k FROM ig_publish WHERE state NOT IN ('posted', 'failed') UNION ALL SELECT 'trial:' || day FROM ig_trial WHERE state NOT IN ('posted', 'failed')").all()).results.map((r) => r.k));
+  const rows = all.filter((r) => { if (busy.has(r.reel) || (inQueue(r) && !up.has(r.reel))) return true; if ((caps[r.reel] || {}).postOn === day) return true;
+    const w = autoWindow({ postOn: r.day, postAt: r.time, at: r.at }, AUTO_CONFIG); return now >= w.from - 10 * 60e3 && now <= w.to; });
+  return approvalsOf(env, rows, caps, now, queueDb(env), q);
+}
+// one run of the timer asks the store about each file once; a write or a fault forgets what it knew
+export function storeOnce(R) {
+  if (!R) return R; const m = new Map();
+  const head = (k) => { let p = m.get(k); if (!p) { p = Promise.resolve(R.head(k)); m.set(k, p); p.catch(() => m.delete(k)); } return p; };
+  return new Proxy(R, { get: (o, k) => (k === 'head' ? head : typeof o[k] !== 'function' ? o[k] : (...a) => { if (k !== 'get' && k !== 'list') m.clear(); return o[k](...a); }) });
+}
 export function reviewWake(env, reel, text, fetchFn = fetch) {
   const token = wakeToken(env); if (!token) return null;
   const once = () => fetchFn(`https://api.github.com/repos/${POST_REPO}/actions/workflows/app-verdict.yml/dispatches`, { method: 'POST',
@@ -1411,6 +1430,7 @@ async function shortsClaim(request, env) {
 // change it), and used again only while the file's own mark (ETag) is the same: a changed caption cancels an approval at once, whatever the Worker still remembers.
 const capsKept = new WeakMap();
 async function captionsOf(env) {
+  if (env.once) return env.once.caps ||= await captionsOf({ ...env, once: null });   // one run of the timer reads this big file once
   const r = await env.ASSETS.fetch(new Request('https://assets.local/showreels/captions.json')); if (!r.ok) return {};
   const tag = r.headers.get('etag'), had = tag && capsKept.get(env.ASSETS); if (had && had.tag === tag) { if (r.body) await r.body.cancel(); return had.caps; }
   const caps = await r.json(); if (tag) capsKept.set(env.ASSETS, { tag, caps }); return caps;
@@ -1487,7 +1507,7 @@ async function notifyTick(env, now = Date.now()) {
   const caps = await captionsOf(env), up = new Set((await upRows(db, caps, now)).map((r) => r.id));
   const day = istParts(now).day, tests = SLOT_CONFIG.tests || {}, upAt = {};
   for (const r of await upRows(db, caps, now)) upAt[r.id] = Date.parse(r.at);
-  const owned = await autoOwned(env, db, caps);   // the studio posts these itself (design/auto-post.json): no "post now" reminders for them
+  const owned = await autoOwned(env, db, caps, now);   // the studio posts these itself (design/auto-post.json): no "post now" reminders for them
   const base = Object.entries(caps).filter(([n, m]) => m && !m.hidden && !m.sample && m.postOn === day && !owned.has(n))
     .map(([n, m]) => ({ name: n, m, ch: chOfReel(n, m), day: m.postOn, due: Date.parse(`${m.postOn}T${postSlot(n, m)}:00+05:30`), posted: up.has(n), postedAt: upAt[n] || null }));
   // the timer runs every 2 minutes: the journey (who the second look cleared) is read only when a reel push is actually due
@@ -1592,7 +1612,7 @@ function messagesOf(env) {
 }
 async function igKey(env, ch) { await perfDb(env); const slot = WATCH_SLOT[ch], t = slot === 1 ? await env.DB.prepare('SELECT token FROM ig_token WHERE id = 1').first() : await env.DB.prepare('SELECT token FROM ig_tokens WHERE slot = ?1').bind(slot).first();
   return t && t.token ? { token: t.token, account: ((AUTO_CONFIG.channels || {})[ch] || {}).account } : null; }
-async function runCron(env, cron, scheduled) { tickNo++;
+async function runCron(env0, cron, scheduled) { tickNo++; const env = { ...env0, REELS: storeOnce(env0.REELS), once: {} };   // `once`: what this run has read already
   let r;
   // first, because everything below needs the database: is it used up for today?
   try { await criticalWake(env, await dbBlocked(env, criticalSend(env), scheduled || Date.now())); } catch { /* the next tick */ }
@@ -1720,7 +1740,7 @@ async function postWatch(env, now = Date.now()) {
 // his approvals as the app holds them (reel_review), each checked against the files now (listApprovals: valid only while video, cover and caption match)
 // Every read below is strict: a database or store fault throws, the tick ends there and the next one (2 min) starts over, so a blip can neither drop
 // an approved reel nor hide that one is already posted, held or switched off.
-const autoApprovals = (env, caps = null, now = Date.now()) => listApprovals(env, caps, now);
+const autoApprovals = (env, caps, now = Date.now()) => timerApprovals(env, caps, now);
 // a try that never reached Instagram (the app or the job did not answer) does not count against max_attempts; he gets one push, not one per try
 async function autoUncount(env, db, id, title, key = false) {   // key: Instagram refused the channel's key, which only he can replace
   await db.prepare('UPDATE auto_try SET n = MAX(n - 1, 0) WHERE reel = ?1').bind(id).run();
@@ -1766,8 +1786,8 @@ async function autoState(env, db, names, approvals = []) {
 // (a paused channel's reels too: they wait for him to turn uploads on again, so nothing asks him to post them by hand, 26 Dec 2026)
 // reels the studio will post itself: the app shows them as "the studio posts this" and the post-now reminders leave them out
 // (a read fault throws: the reminders wait for the next tick instead of asking him to post a reel the studio is posting)
-async function autoOwned(env, db, caps) {
-  const approvals = await autoApprovals(env, caps), es = autoEntries(approvals, caps).filter((e) => !e.trial && caps[e.reel]); if (!es.length) return new Set();
+async function autoOwned(env, db, caps, now) {
+  const approvals = await autoApprovals(env, caps, now), es = autoEntries(approvals, caps).filter((e) => !e.trial && caps[e.reel]); if (!es.length) return new Set();
   const st = await autoState(env, await autoDb(env) || db, es.map((e) => e.reel), approvals);
   return new Set(es.filter((e) => { const c = (AUTO_CONFIG.channels || {})[e.ch], m = caps[e.reel];
       return c && (c.on || c.soon) && m.channel === e.ch && !st.holds.has(e.reel) && !m.hidden && (st.tries[e.reel] || 0) < (AUTO_CONFIG.max_attempts || 2); }).map((e) => e.reel));
@@ -1812,7 +1832,7 @@ export async function autoPost(env, now = Date.now(), clock = () => now) {
 export async function lateTick(env, now = Date.now(), fetchFn = fetch) {
   if (!lateTurn(now)) return null;
   // the queue's own times count for a channel in a queue (re.toggle), so listApprovals and not the stored rows
-  const caps = await captionsOf(env), approvals = lateRows((await listApprovals(env, caps, now)).map((a) => ({ ...a, state: 'approved' })), now); if (!approvals.length) return null;
+  const caps = await captionsOf(env), approvals = lateRows((await timerApprovals(env, caps, now)).map((a) => ({ ...a, state: 'approved' })), now); if (!approvals.length) return null;
   const names = [...new Set(approvals.map((a) => a.reel).filter(Boolean))];
   const st = await autoState(env, await autoDb(env), names, approvals), up = (k) => { const t = /^trial:(.+)$/.exec(k); return t ? (st.trials[t[1]] || {}).state === 'posted' : st.uploaded.has(k) || (st.rows[k] || {}).state === 'posted'; };
   const notes = lateNotes(now, approvals, autoPostPlan(now, AUTO_CONFIG, caps, st), up); if (!notes.length) return null;
@@ -1884,7 +1904,7 @@ async function autoApi(request, env) {
     else return jres({ error: 'bad-request' }, 400);
   }
   try {
-  const caps = await captionsOf(env), approvals = await autoApprovals(env, caps), es = autoEntries(approvals, caps), now = Date.now();
+  const caps = await captionsOf(env), approvals = await listApprovals(env, caps), es = autoEntries(approvals, caps), now = Date.now();
   const st = await autoState(env, db, es.map((e) => e.reel), approvals);
   const reels = es.filter((e) => autoWindow(e, AUTO_CONFIG).to > now - DAY_MS).map((e) => {
     const c = AUTO_CONFIG.channels[e.ch] || {}, m = caps[e.reel] || {}, row = e.trial ? st.trials[e.tday] : st.rows[e.reel], w = autoWindow(e, AUTO_CONFIG), id = e.trial ? e.key : e.reel;
