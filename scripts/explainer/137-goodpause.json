@@ -1,0 +1,175 @@
+{
+ "name": "showreel-137-goodpause",
+ "seek": "scripts/explainer/137-goodpause.html",
+ "style": "Main web reel Fri 8 Jan, one real 3D object. A table music player at night, headphones in front of it. Pause: the cover steps back, the button folds from pause to play, the bars sink; the light on the table goes down with the music.",
+ "dur": 22.5,
+ "fps": 60,
+ "grain": 4,
+ "vignette": true,
+ "cover": 0.6,
+ "voice": {
+  "text": "Why do good music players feel alive? Press pause and watch closely. One: the cover steps back, because the show is over. Two: the button folds into its opposite, it doesn't just swap. Three: the bars sink down, they never just freeze. Send these to whoever builds your podcast app.",
+  "voice": "af_heart",
+  "speed": 0.88,
+  "gap": [
+   0.35,
+   0.62,
+   0.84,
+   0.79,
+   0.71
+  ]
+ },
+ "caption": "Press pause and watch: three small motions make a music player feel alive 🎧\n\n1. The cover steps back\n.cover { transition: scale .35s; }\n.paused .cover { scale: .76; }\n\n2. The button folds into its opposite. Draw pause and play with the same number of points, and CSS folds one into the other\n.icon { transition: clip-path .3s; }\n\n3. The bars sink down, they never freeze\n.bars { transform-origin: bottom; transition: scale .4s; }\n.paused .bars { scale: 1 .1; }\n\nKeep the button a real <button>, and change its label from Pause to Play too.\n\nSource: MDN, basic-shape.\n\nSend these to whoever builds your podcast app.\n\nFollow for a one-line fix every day.\nWhich app has the best pause button? 👇",
+ "keywords": [
+  "music player ui",
+  "play pause button animation",
+  "css clip-path animation",
+  "polygon morph css",
+  "ui micro interactions",
+  "web design",
+  "css"
+ ],
+ "hashtags": [
+  "#uidesign",
+  "#microinteractions",
+  "#webdev",
+  "#cssanimation",
+  "#frontend"
+ ],
+ "sources": [
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/basic-shape",
+   "note": "two polygon() shapes interpolate when they have the same fill rule and the same number of points"
+  }
+ ],
+ "series": {
+  "n": 97,
+  "label": "THREE SMALL MOTIONS",
+  "hot": "#ffb547"
+ },
+ "qa": {
+  "subject": [
+   24,
+   256,
+   518,
+   652
+  ],
+  "palette": {
+   "look": "none",
+   "ground": [
+    "#121823",
+    "#0b0f18"
+   ],
+   "lead": "#ffb547",
+   "support": [
+    "#4a1c10",
+    "#b85c34",
+    "#1f242e"
+   ],
+   "text": "#f6f2ea",
+   "hot": "#e2493a"
+  },
+  "focus": {
+   "demo": [
+    24,
+    256,
+    518,
+    652
+   ],
+   "subject": [
+    24,
+    256,
+    518,
+    652
+   ],
+   "from": 2.6,
+   "to": 8.6
+  },
+  "edges_ok": [
+   {
+    "from": 0,
+    "to": 25,
+    "sides": [
+     "left",
+     "right"
+    ],
+    "why": "one real object: the table runs off the picture, as it would in a photo; no words near the edge"
+   }
+  ]
+ },
+ "max_len": 25,
+ "sound": "real",
+ "capture": {
+  "noGpu": true
+ },
+ "calm": {
+  "dur": 19.9675,
+  "beats": [
+   [
+    0,
+    4.414375,
+    "the question"
+   ],
+   [
+    4.414375,
+    15.349386363636361,
+    "three small motions"
+   ],
+   [
+    15.349386363636361,
+    19.9675,
+    "all together"
+   ]
+  ],
+  "steps": [
+   [
+    0,
+    4.414375
+   ],
+   [
+    4.414375,
+    7.90028409090909
+   ],
+   [
+    7.90028409090909,
+    11.877374999999999
+   ],
+   [
+    11.877374999999999,
+    15.349386363636361
+   ],
+   [
+    15.349386363636361,
+    19.9675,
+    "loop"
+   ]
+  ],
+  "moves": [
+   [
+    2.157443181818182,
+    2.7074431818181823,
+    "headline: the caption takes its place"
+   ],
+   [
+    0,
+    1.9,
+    "the music plays, then pause"
+   ],
+   [
+    4.4643749999999995,
+    6.21725,
+    "the cover steps back"
+   ],
+   [
+    7.95028409090909,
+    9.827056818181818,
+    "the button folds"
+   ],
+   [
+    11.927375,
+    13.704147727272726,
+    "the bars sink"
+   ]
+  ]
+ }
+}
