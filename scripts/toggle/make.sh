@@ -3,6 +3,8 @@
 # Usage: bash scripts/toggle/make.sh <piece> <out.mp4>     needs gcc, ffmpeg, python3 with numpy, scipy, pillow and scikit-image
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd); piece=$1; out=$(realpath -m "$2")
+# A piece with its own make.sh (a Blender film, 29 Dec 2026) is made by that; see `parts` in .github/workflows/toggle-film.yml
+if [[ "$piece" =~ ^[a-z0-9-]+$ && -f "$here/$piece/make.sh" ]]; then bash "$here/$piece/make.sh" "$out"; exit; fi
 [[ "$piece" =~ ^[a-z0-9-]+$ && -f "$here/$piece/film.c" ]] || { echo "no piece called $piece"; exit 1; }
 W=$(mktemp -d); cp -r "$here/$piece/." "$W/"; cd "$W"
 gunzip -f ./*.raw.gz

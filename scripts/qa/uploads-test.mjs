@@ -30,7 +30,9 @@ async function world({ key = K, reel = K, first = '', m = { channel: 'c3', capti
   w.due = Date.parse(`${day}T${time}:00+05:30`); await beat(w.DB, 'app', REL, 'live', w.due - 60 * MIN); w.steps = 0;
   w.post = async (u, o) => { if (w.badKey && o.headers.Authorization === 'Bearer bad') return { status: 401, ok: false }; w.sent.push(JSON.parse(o.body).inputs); if (w.github === 'hang') return new Promise(() => {}); return { status: w.github, ok: w.github === 204 }; };
   globalThis.fetch = w.post; const run = (f) => Promise.race([f().then((x) => x || 'ran', (e) => 'threw: ' + e.message), new Promise((r) => setTimeout(r, 120, 'cut off'))]);
-  w.tickSmall = (min) => run(() => uploadTick(w.env, w.due + min * MIN, { fetchFn: w.post, clock: () => w.due + (min + w.late) * MIN })); w.tickApp = (min) => run(() => autoPost(w.app, w.due + min * MIN, () => w.due + (min + w.late) * MIN));
+  // a real job reports within a minute of its start; w.stuck = GitHub took it and never ran it
+  const word = (now) => { if (!w.stuck) sql.prepare("UPDATE ig_publish SET state = 'uploading', line = 'Uploading' WHERE state = 'queued' AND line = 'Started (studio)' AND started <= ?1").run(new Date(now - MIN).toISOString()); };
+  w.tickSmall = (min) => (word(w.due + min * MIN), run(() => uploadTick(w.env, w.due + min * MIN, { fetchFn: w.post, clock: () => w.due + (min + w.late) * MIN }))); w.tickApp = (min) => (word(w.due + min * MIN), run(() => autoPost(w.app, w.due + min * MIN, () => w.due + (min + w.late) * MIN)));
   w.row = () => sql.prepare('SELECT * FROM ig_publish').get(); w.tries = () => (sql.prepare('SELECT n FROM auto_try').get() || { n: 0 }).n; w.beat = () => sql.prepare("SELECT * FROM upload_beat WHERE id = 'uploads'").get(); return w;
 }
 let w = await world();
@@ -55,6 +57,15 @@ await Promise.all([w.tickSmall(-9), w.tickApp(-9), w.tickSmall(-9)]); ok('same s
   ok('a second job is possible only when saving GitHub\'s yes was cut off', twice.length === 1); }
 w = await world(); w.github = 'hang'; await w.tickSmall(-9); ok('cut off while asking GitHub: the row says Starting, no try counted', w.row().line === STARTING && w.tries() === 0);
 w.github = 204; await w.tickSmall(-7); ok('2 min later it is left alone', w.sent.length === 1); await w.tickSmall(-4); ok('5 min later it starts, one counted try', w.sent.length === 2 && w.tries() === 1 && w.row().line === 'Started (studio)');
+// ---------- GitHub took the job but never ran it (29 Dec 2026) ----------
+for (const [name, tick] of [['the small timer', 'tickSmall'], ['the app', 'tickApp']]) { w = await world(); w.stuck = true; if (tick === 'tickSmall') await w.tickSmall(-9); else await w.tickApp(-10); const s = tick === 'tickSmall' ? -9 : -10;
+  await w[tick](s + 2); await w[tick](s + 4); ok(`stuck job, ${name}: left alone for 5 min`, w.sent.length === 1); await w[tick](s + 6); ok('... then started once more, before his time, on the second try', w.sent.length === 2 && w.tries() === 2);
+  for (let t = s + 8; t < s + 30; t += 2) await w[tick](t); ok('... a second silent one is not started again within 30 min', w.sent.length === 2); }
+w = await world(); w.stuck = true; await w.tickSmall(-9); await Promise.all([w.tickSmall(-3), w.tickApp(-3), w.tickSmall(-3)]); ok('stuck job, both timers in the same second: one new start', w.sent.length === 2 && w.tries() === 2);
+w = await world(); await w.tickSmall(-9); w.sql.exec("UPDATE ig_publish SET state = 'processing', line = 'Processing'"); for (const t of [-3, 1, 5]) { await w.tickSmall(t); await w.tickApp(t + 1); } ok('a job that has reported anything is never started again', w.sent.length === 1);
+{ const q = TP.queue.find((x) => x && x.day && x.reel && x.first_line && x.day >= '2026-12-29') || TP.queue.filter((x) => x && x.day && x.reel && x.first_line).pop();
+  w = await world({ key: 'trial:' + q.day, reel: q.reel, first: q.first_line, m: { channel: 'web', caption: 'x\ny' }, day: q.day }); await w.tickSmall(-9); await w.tickSmall(-3);
+  ok('stuck trial: started again, still as a trial', w.sent.length === 2 && w.sent.every((x) => x.trial && x.trial_day === q.day && x.reel === q.reel)); }
 // ---------- the stand-in ----------
 w = await world(); await w.tickApp(-9); ok('no small timer at all: the app starts it', w.sent.length === 1);
 w = await world(); await w.tickSmall(-15); await w.tickApp(-10); ok('silent for 5 min: the app starts it, 10 min before', w.sent.length === 1);

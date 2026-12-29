@@ -10,8 +10,8 @@ export const wakeToken = (env) => [env.GH_WAKE_TOKEN, env.GH_DISPATCH_TOKEN].map
 // every list the rules rest on comes through here: a fault, or an answer without a list, throws. It must never look like "not approved", "not held" or "not posted"
 export async function listOf(st, what) { const r = await st.all(); if (!r || !Array.isArray(r.results)) throw new Error('no answer: ' + what); return r.results; }
 export const STARTING = 'Starting (studio)', STARTED = 'Started (studio)';
-export const CH_NAME = { web: '@webin20sec', tech: '@techin20sec', c3: '@itturns.out', story: '@onelastthing.stories', toggle: '@re.toggle' };
-export const chOfReel = (name, m) => (m && CH_NAME[m.channel] ? m.channel : /^showreel-toggle-/.test(name) ? 'toggle' : /^showreel-(tech-|t\d)/.test(name) ? 'tech' : /^showreel-c3-/.test(name) ? 'c3' : 'web');
+export const CH_NAME = { web: '@webin20sec', tech: '@techin20sec', c3: '@itturns.out', story: '@onelastthing.stories', toggle: '@re.toggle', aquarii: '@aquariitechnologies' };
+export const chOfReel = (name, m) => (m && CH_NAME[m.channel] ? m.channel : /^showreel-toggle-/.test(name) ? 'toggle' : /^showreel-aquarii-/.test(name) ? 'aquarii' : /^showreel-(tech-|t\d)/.test(name) ? 'tech' : /^showreel-c3-/.test(name) ? 'c3' : 'web');
 // what is reviewed: a reel by its name, or a trial post by its day (one reel can go out as a main post and later as a trial repost; agreed with the
 // auto-post thread 23 Dec): "trial:<YYYY-MM-DD>" (the daily trial) and "trial:<YYYY-MM-DD>-r" (a winner repost). -> { key, reel, m, first, postOn } or null
 export const REVIEW_KEY = /^(showreel-[a-z0-9-]{1,60}|trial:\d{4}-\d{2}-\d{2}(?:-r)?)$/;
@@ -61,7 +61,7 @@ export function reviewValid(row, sig) {
   if (row.sig !== sig) return { ok: false, why: 'the video, cover or caption changed after it was approved: approve it again' };
   return { ok: true, day: row.day, time: row.time };
 }
-export const AUTO_PRE_MS = 60 * 60e3, AUTO_EARLY_MS = 10 * 60e3, AUTO_LOST_MS = 4 * 60e3, AUTO_RETRY_MS = 10 * 60e3, AUTO_STOP = 99;   // AUTO_STOP tries = the double-post guard refused it: no more tries, one push
+export const AUTO_PRE_MS = 60 * 60e3, AUTO_EARLY_MS = 10 * 60e3, AUTO_LOST_MS = 4 * 60e3, AUTO_STUCK_MS = 5 * 60e3, AUTO_RETRY_MS = 10 * 60e3, AUTO_STOP = 99;   // AUTO_STOP tries = the double-post guard refused it: no more tries, one push
 export const autoDue = (e) => Date.parse(`${e.postOn}T${e.postAt}:00+05:30`);
 // his approvals -> one line per reel { reel, ch, postOn, postAt, at, key } (trials kept apart: { trial: true })
 export function autoEntries(approvals, caps) {
@@ -228,6 +228,11 @@ export async function dropLost(db, now) {
   for (const [table, id] of [['ig_publish', 'reel'], ['ig_trial', 'day']])
     for (const r of await listOf(db.prepare(`SELECT ${id} AS id, at FROM ${table} WHERE state = 'queued' AND line = '${STARTING}'`), table))
       if (now - Date.parse(r.at) > AUTO_LOST_MS) await db.prepare(`DELETE FROM ${table} WHERE ${id} = ?1 AND at = ?2 AND state = 'queued' AND line = '${STARTING}'`).bind(r.id, r.at).run();
+  // GitHub said yes but the job never ran (29 Dec 2026, run 52424322980, stuck in GitHub's queue for good): a job reports within about a minute, so after 5 min
+  // without a word it is started once more. Only after the first counted try, which stays counted: a second silent one waits out the 30 min as before
+  for (const [table, id, pre] of [['ig_publish', 'reel', ''], ['ig_trial', 'day', 'trial:']])
+    for (const r of await listOf(db.prepare(`SELECT ${id} AS id, at, started FROM ${table} WHERE state = 'queued' AND line = '${STARTED}'`), table))
+      if (now - Date.parse(r.started) > AUTO_STUCK_MS) await db.prepare(`DELETE FROM ${table} WHERE ${id} = ?1 AND started = ?2 AND state = 'queued' AND line = '${STARTED}' AND EXISTS (SELECT 1 FROM auto_try WHERE reel = ?3 AND n = 1)`).bind(r.id, r.started, pre + r.id).run();
 }
 // starts one upload that autoPostPlan said to post. The claim is one database write, and only the timer whose write changed the row starts the job.
 // The claim carries the real time (clock), not the run's scheduled one: a run that starts late would otherwise make a claim that already looks cut off.

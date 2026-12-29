@@ -14,8 +14,8 @@ export const REEL_RX = /^showreel-[a-z0-9-]{1,60}$/;
 // The standing inboxes, never swept. One session can listen to a pull request, so each has ONE owner (26 Dec 2026: a "Not fit" of Friday 16:47 was lost because the
 // references inbox had moved to another thread): references = the thread that studies them, comments = the comments thread, uploads = the thread that uploads approved reels (scripts/studio-alert.mjs), app = the Studio app thread, and one per
 // channel = the thread that makes that channel's reels. A reel sent back goes to its channel's inbox AND to app.
-export const STANDING = ['references', 'comments', 'uploads', 'app', 'web', 'tech', 'c3', 'story', 'toggle'];
-export const channelOf = (r) => (/^showreel-(tech|c3|story|toggle)-/.exec(r) || [])[1] || 'web';
+export const STANDING = ['references', 'comments', 'uploads', 'app', 'web', 'tech', 'c3', 'story', 'toggle', 'aquarii'];
+export const channelOf = (r) => (/^showreel-(tech|c3|story|toggle|aquarii)-/.exec(r) || [])[1] || 'web';
 export const gh = async (method, path, body) => {
   const r = await fetch(API + path, { method, headers: { Authorization: 'Bearer ' + TOKEN, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', 'User-Agent': 'studio-inbox', ...(body ? { 'Content-Type': 'application/json' } : {}) }, body: body ? JSON.stringify(body) : undefined });
   const t = await r.text(); let j = null; try { j = t ? JSON.parse(t) : null; } catch { j = t; }
@@ -112,7 +112,7 @@ async function ref(t) {
   // "Ask Claude to draft" in the Library's comments (client 25 Dec 2026): its own standing pull request, inbox/comments. Never a comment's words, id or writer.
   if (t === 'COMMENTS draft') { const p = await findPr('comments') || await open('comments'), k = await gh('POST', `/repos/${REPO}/issues/${p.number}/comments`, { body: `**The client asked for drafted replies** (in the app, ${istNow()})\n\nComments thread: run \`node scripts/comments.mjs todo\`, draft the ones marked "asked", and send them back with \`draft\` (scripts/comments.mjs). Never write a comment here: this is public.` });
     if (k.s !== 201) throw new Error('comment: HTTP ' + k.s); console.log(`COMMENTS -> inbox PR #${p.number}`); return; }
-  const m = /^REF (\d{1,9}) (web|tech|c3|app|story|toggle|any) (link|screenshot|clip)$/.exec(t || ''); if (!m) throw new Error('ref needs "REF <id> <channel> <link|screenshot|clip>"');
+  const m = /^REF (\d{1,9}) (web|tech|c3|app|story|toggle|aquarii|any) (link|screenshot|clip)$/.exec(t || ''); if (!m) throw new Error('ref needs "REF <id> <channel> <link|screenshot|clip>"');
   const pr = await findPr('references') || await open('references');
   const c = await gh('POST', `/repos/${REPO}/issues/${pr.number}/comments`, { body: `**New reference ${m[1]}** (${m[3]}, channel: ${m[2]}; sent by the client in the app, ${istNow()})\n\nRead it with the "Owner answers" workflow (asks.yml, action refs), mark it at once with refs-done {"ids":[${m[1]}],"state":"new","note":"Being studied"}, study it into design/references.md, then refs-done with state studied and one or two plain lines on what we took from it: the app shows that note under the reference.` });
   if (c.s !== 201) throw new Error('comment: HTTP ' + c.s);
