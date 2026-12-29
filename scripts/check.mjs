@@ -120,6 +120,7 @@ if (caps) {
     if (j.standsInFor != null) { const o = caps[j.standsInFor], twin = Object.entries(caps).some(([n, k]) => n !== name && k && k.standsInFor === j.standsInFor);
       if (!o || o === j || o.channel !== j.channel || o.standsInFor || twin || j.channel === 'toggle' || (!o.hidden && o.postOn !== j.postOn)) err(`captions.json ${name}: standsInFor names one other reel of the same channel and day (not re.toggle, which has a queue), and only one reel stands in for it`); }
     if (j.onlyOn != null && !/^\d{4}-\d{2}-\d{2}$/.test(j.onlyOn)) err(`captions.json ${name}: onlyOn is a day, YYYY-MM-DD`);
+    if (j.queueNo != null && !(j.queueNo > 0)) err(`captions.json ${name}: queueNo is its place in the line, a number above 0`);
     if (j.queueFrom != null && !(/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/.test(j.queueFrom) && (!j.onlyOn || j.queueFrom.startsWith(j.onlyOn)))) err(`captions.json ${name}: queueFrom is "YYYY-MM-DD HH:MM", on its onlyOn day`);
     if (j.postOn >= '2026-11-08' && j.postAt !== '13:00' && !inWindow && !j.slotNote) err(`captions.json ${name}: postAt ${j.postAt}: every channel posts at 13:00 IST from 8 Nov 2026 (owner); a deliberate one-off slot needs "slotNote" with the reason`);
     const [h, m] = j.postAt.split(':').map(Number), utc = (((h * 60 + m - 10 - 330) % 1440) + 1440) % 1440;

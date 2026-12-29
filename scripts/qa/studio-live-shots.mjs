@@ -45,7 +45,8 @@ const outc = await page.$('.inb .nc[data-key^="out:"]'); if (outc) { await outc.
     else await page.click('#sh-x').catch(() => {}); } }
 await page.click('.tab[data-s=today]'); await page.waitForTimeout(800);
 // one row picked (24 Dec 2026), then every row again: the pick is kept on this browser only
-const rc = await page.$('.row-c[data-row=toggle]'); if (rc) { console.log('ROWS:', (await txt('.row-c')).join(' | ')); await rc.click(); await page.waitForTimeout(1200); console.log('SHOT rows ' + (await page.screenshot({ type: 'jpeg', quality: 75 })).toString('base64')); console.log('ONE ROW:', (await txt('.rows-on, .lane')).join(' | ').slice(0, 700)); await page.click('.row-c[data-row=all]'); await page.waitForTimeout(600); }
+if (!(await page.$('.rows')) && await page.$('.tune')) { await page.click('.tune'); await page.waitForTimeout(500); }   // the pills sit behind one button since 29 Dec 2026
+const rc = await page.$('.row-c[data-row=toggle]'); if (rc) { console.log('ROWS:', (await txt('.row-c')).join(' | ')); await rc.click(); await page.waitForTimeout(1200); console.log('SHOT rows ' + (await page.screenshot({ type: 'jpeg', quality: 75 })).toString('base64')); console.log('ONE ROW:', (await txt('.rows-on, .lane')).join(' | ').slice(0, 700)); await page.click('.row-c[data-row=all]'); await page.waitForTimeout(600); await page.click('.tune').catch(() => {}); await page.waitForTimeout(400); }
 // one named reel's row in the next 7 days and its sheet (OPEN_REEL): is the Approve button there? Opened only to look, never pressed
 const openName = process.env.OPEN_REEL || '';
 if (openName) {

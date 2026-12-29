@@ -1,6 +1,10 @@
 // The queue (client, 27 Dec 2026, re.toggle): the next approved piece goes up two hours after the channel's last upload, day or night; nothing approved, nothing goes up.
 // Real Worker code on an in-memory database; GitHub is a stub that "posts" by writing the row the job would write. Prints QUEUE TEST: PASS or the failures.
 import * as W from '../../src/worker.js';
+import { dailyOrder } from '../../src/upload-core.js';
+import { uploadTick } from '../../src/uploads.js';
+import CFG from '../../design/auto-post.json' with { type: 'json' };
+const AT = CFG.channels.toggle.queue_at; delete CFG.channels.toggle.queue_at;   // the first part tests a queue without a daily time; the timers read this same object
 const fails = [], ok = (m, c, x = '') => { console.log((c ? 'PASS ' : 'FAIL ') + m + (c ? '' : '  -> ' + x)); if (!c) fails.push(m); };
 const MIN = 6e4, H = 60 * MIN, T = (s) => Date.parse(s.replace(' ', 'T') + ':00+05:30'), hm = (ms) => new Date(ms + 5.5 * H).toISOString().slice(5, 16).replace('T', ' ');
 
@@ -12,6 +16,23 @@ const MIN = 6e4, H = 60 * MIN, T = (s) => Date.parse(s.replace(' ', 'T') + ':00+
   ok('order: approved after a long pause goes at once, the next two hours later', say(W.queueOrder([i('a', '2026-12-29 12:00', '2026-12-28 09:07'), i('b', '2026-12-29 14:00', '2026-12-28 09:08')], T('2026-12-28 03:00'), G, T('2026-12-28 09:09'))) === 'a 12-28 09:07, b 12-28 11:10', say(W.queueOrder([i('a', '2026-12-29 12:00', '2026-12-28 09:07'), i('b', '2026-12-29 14:00', '2026-12-28 09:08')], T('2026-12-28 03:00'), G, T('2026-12-28 09:09'))));
   ok('order: the one being uploaded stays first, whatever he approves meanwhile', say(W.queueOrder([i('new', '2026-12-28 01:00', '2026-12-27 22:55'), { ...l[1], running: true }], T('2026-12-27 21:00'), G, T('2026-12-27 22:56'))).startsWith('shuffle 12-27 23:00, new 12-28 01:00'));
   ok('order: a dated piece whose day is over never goes', say(W.queueOrder([l[2], l[0]], T('2026-12-29 09:00'), G, T('2026-12-29 09:30'))) === 'focus 12-29 11:00'); }
+
+// ---- one a day (client 29 Dec 2026) ----
+{ const i = (key, at, x = {}) => ({ key, plan: T('2026-12-29 12:00'), at: T(at), from: 0, only: null, ...x }), G = 2 * H, go = (l, last, now) => dailyOrder(l, last ? T(last) : 0, G, T(now), '19:00'), say = (l, last, now) => go(l, last, now).list.map((x) => x.key + ' ' + hm(x.due)).join(', ');
+  const D = (key, day, from, at = '2026-12-28 09:00') => i(key, at, { only: day, from: T(from) }), reg = ['a', 'b', 'c', 'd', 'e'].map((k, n) => i(k, `2026-12-28 1${n}:00`));
+  const all = [D('snooze', '2026-12-31', '2026-12-31 19:00'), D('newyear', '2026-12-31', '2026-12-31 23:00'), D('lock', '2027-01-01', '2027-01-01 19:00'), D('lamp', '2027-01-02', '2027-01-02 19:00'), D('kettle', '2027-01-04', '2027-01-04 19:00'), D('fan', '2027-01-06', '2027-01-06 19:00'), ...reg];
+  const want = 'a 12-30 19:00, snooze 12-31 19:00, newyear 12-31 23:00, lock 01-01 19:00, lamp 01-02 19:00, b 01-03 19:00, kettle 01-04 19:00, c 01-05 19:00, fan 01-06 19:00, d 01-07 19:00, e 01-08 19:00';
+  ok('daily: today is used, then one a day at 7 PM; dated ones keep their day; Thursday has its two', say(all, '2026-12-29 11:05', '2026-12-29 11:40') === want, say(all, '2026-12-29 11:05', '2026-12-29 11:40'));
+  ok('daily: the same list a minute before and after each time', say(all, '2026-12-29 11:05', '2026-12-30 19:01') === want && say(all, '2026-12-29 11:05', '2026-12-30 18:59') === want);
+  ok('daily: nothing up yet today, and it is 6 PM: today at 7', say(reg, '2026-12-28 19:00', '2026-12-29 18:00').startsWith('a 12-29 19:00, b 12-30 19:00'));
+  ok('daily: approved after 7 PM waits for tomorrow', say([i('x', '2026-12-29 19:01')], '2026-12-28 19:00', '2026-12-29 19:02') === 'x 12-30 19:00');
+  ok('daily: 7 PM missed: still goes until 10 PM, later it waits for the next day', say(reg, '2026-12-28 19:00', '2026-12-29 21:59').startsWith('a 12-29 19:00') && say(reg, '2026-12-28 19:00', '2026-12-29 22:01').startsWith('a 12-30 19:00'));
+  ok('daily: after a week without uploads one goes, not seven', say(reg, '2026-12-22 19:00', '2026-12-29 12:00').startsWith('a 12-29 19:00, b 12-30 19:00'));
+  ok('daily: the studio\'s order wins over the order of his approvals', say([...reg.slice(0, 2), { ...reg[4], no: 1 }, { ...reg[3], no: 2 }], '2026-12-29 11:05', '2026-12-29 12:00') === 'e 12-30 19:00, d 12-31 19:00, a 01-01 19:00, b 01-02 19:00');
+  ok('daily: a dated piece approved that evening goes at once; the day after it is over', say([D('lock', '2027-01-01', '2027-01-01 19:00', '2027-01-01 20:15')], '2026-12-31 23:00', '2027-01-01 20:16') === 'lock 01-01 20:15' && say([D('lock', '2027-01-01', '2027-01-01 19:00')], '2026-12-31 23:00', '2027-01-02 10:00') === '');
+  ok('daily: a dated piece whose day already had its upload does not make it two', say([D('lock', '2027-01-01', '2027-01-01 19:00', '2027-01-01 20:15')], '2027-01-01 19:00', '2027-01-01 20:16') === '');
+  ok('daily: Snooze late: New Year still two hours after it, on its day', say([all[1]], '2026-12-31 21:30', '2026-12-31 21:40') === 'newyear 12-31 23:30');
+  ok('daily: next free time skips the taken days', hm(go([...all.slice(0, 6), reg[0]], '2026-12-29 11:05', '2026-12-29 11:40').free) === '01-03 19:00' && hm(go([], '2026-12-29 11:05', '2026-12-29 11:40').free) === '12-30 19:00', hm(go([...all.slice(0, 6), reg[0]], '2026-12-29 11:05', '2026-12-29 11:40').free)); }
 
 let DatabaseSync; try { ({ DatabaseSync } = await import('node:sqlite')); } catch { console.log('QUEUE TEST: worker part skipped (no node:sqlite)'); }
 if (DatabaseSync) {
@@ -94,5 +115,21 @@ if (DatabaseSync) {
     for (const [name, tm, w] of [['no answer', null, OLD], ['approved', '14:00', NEW], ['approved for the evening', '20:00', '']]) { const t = await two(); if (tm) await yes(t, tm); const dir = mkdtempSync('/tmp/standin-'), sent = []; writeList(t.caps, dir); await beat(t.env.DB, 'app', 'r', 'live', T(D + ' 13:50'));
       const env = { ...t.env, RELEASE: 'r', MODE: 'live', ASSETS: { fetch: async (r) => { const f = dir + new URL(r.url).pathname; return existsSync(f) ? new Response(readFileSync(f)) : new Response('', { status: 404 }); } } };
       await uploadTick(env, T(D + ' 13:52'), { fetchFn: async (u, q) => { sent.push(JSON.parse(q.body).inputs.reel); return { status: 204 }; } }); rmSync(dir, { recursive: true }); ok('stand-in, small timer, ' + name, sent.join() === w, sent.join()); } }
+  // ---- one a day, the whole road: eight pieces he approved for 29 and 30 Dec under the old rule, and the dated ones ----
+  { ok('the live setting: one a day at 7 PM', AT === '19:00'); CFG.channels.toggle.queue_at = AT;
+    const day = async (t) => { const add = async (k, x = {}, d = '2026-12-29', tm = '17:00', at = '2026-12-28 10:00') => { const n = 'showreel-toggle-' + k; t.caps[n] = { channel: 'toggle', postOn: d, postAt: tm, caption: k, ...x }; t.up['v/' + n + '.mp4'] = 1; await t.approve(n, d, tm, at); };
+      await t.row('showreel-toggle-lion', 'posted', T('2026-12-29 11:05')); let h = 12; for (const k of ['wait1', 'wait2', 'wait3', 'wait4', 'wait5']) await add(k, {}, '2026-12-29', `${h++}:00`); await add('cup', { queueNo: 1 }, '2026-12-29', '17:00', '2026-12-28 20:00');
+      await add('snooze', { onlyOn: '2026-12-31', queueFrom: '2026-12-31 19:00' }, '2026-12-31', '12:00'); await add('newyear', { onlyOn: '2026-12-31', queueFrom: '2026-12-31 23:00' }, '2026-12-31', '23:00'); await add('lock', { onlyOn: '2027-01-01', queueFrom: '2027-01-01 19:00' }, '2027-01-01', '13:30'); };
+    const want = 'cup 12-30 19:00, snooze 12-31 19:00, newyear 12-31 23:00, lock 01-01 19:00, wait1 01-02 19:00', from = T('2026-12-29 11:40'), to = T('2027-01-02 23:30');
+    { const t = make(); await day(t); const l = await W.listApprovals(t.env, t.caps, from), by = Object.fromEntries(l.map((x) => [x.key.slice(16), x])); ok('daily: every approval stays valid and shows its real day and time', l.every((x) => x.valid && x.queued) && by.snooze.day + by.snooze.time === '2026-12-3119:00' && by.wait1.day + by.wait1.time === '2027-01-0219:00', JSON.stringify(l));
+      const g = await run(t, from, to); ok('daily, the app\'s timer, four days: nothing more today, then exactly one a day and Thursday\'s two', g.join(', ') === want, g.join(', ')); }
+    { const t = make(); await day(t); const { writeList } = await import('../upload-list.mjs'), { mkdtempSync, readFileSync, existsSync, rmSync } = await import('node:fs'), { beat } = await import('../../src/upload-core.js'), dir = mkdtempSync('/tmp/daily-'), log = []; writeList(t.caps, dir); let job = null, early = 0;
+      const env = { ...t.env, RELEASE: 'r', MODE: 'live', ASSETS: { fetch: async (r) => { const f = dir + new URL(r.url).pathname; if (/queue/.test(f) && job === null && new Date(now + 5.5 * H).getUTCHours() < 18) early++; return existsSync(f) ? new Response(readFileSync(f)) : new Response('', { status: 404 }); } } }; let now = from;
+      for (; now <= to; now += 2 * MIN) { await beat(t.env.DB, 'app', 'r', 'live', now); await uploadTick(env, now, { fetchFn: async (u, q) => { job = JSON.parse(q.body).inputs; return { status: 204 }; } }); if (!job) continue;
+        const r = await W.autoReady(t.env, t.env.DB, { key: job.reel, reel: job.reel, ch: 'toggle', sig: await W.reviewSig(t.env, job.reel, t.caps[job.reel]), now }); t.sql.prepare("UPDATE ig_publish SET state = 'processing' WHERE reel = ? AND state = 'queued'").run(job.reel); if (r.code === 'wait') continue; log.push(job.reel.slice(16) + ' ' + (r.ok ? '' : 'STOP ' + r.why + ' ') + hm(now)); if (r.ok) await t.row(job.reel, 'posted', now + 2e4); job = null; }
+      rmSync(dir, { recursive: true }); ok('daily, the small timer: the same', log.join(', ') === want, log.join(', ')); ok('daily: the small timer reads the channel only near and after its time', early === 0, early); }
+    { const t = make(); await day(t); t.outcome = (n) => (/cup/.test(n) ? 'failed' : 'posted'); const g = await run(t, from, T('2026-12-31 20:00')); ok('daily: a failing piece is tried twice that evening; no second piece that day', g.length === 3 && g.filter((x) => /cup failed 12-30 (19|2)/.test(x)).length === 2 && g[2] === 'snooze 12-31 19:00', g.join(', ')); }
+    { const t = make(); await day(t); t.sql.prepare('DELETE FROM reel_review WHERE reel IN (?, ?)').run('showreel-toggle-newyear', 'showreel-toggle-lock'); const g = await run(t, T('2026-12-31 12:00'), T('2027-01-01 23:00')); ok('daily: no OK for New Year or Lock: they stay, the day still gets one', g.join(', ') === 'snooze 12-31 19:00, cup 01-01 19:00', g.join(', ')); }
+    { const t = make(); await day(t); const g = await run(t, from, T('2026-12-30 23:00'), async (n) => { if (n === T('2026-12-30 18:55')) await t.approve('showreel-toggle-wait1', '2026-12-29', '12:00', '2026-12-30 18:55'); if (n === T('2026-12-30 18:56')) { t.caps['showreel-toggle-wait2'].queueNo = 0.5; } }); ok('daily: a started piece keeps its evening, whatever changes meanwhile', g.join(', ') === 'cup 12-30 19:00', g.join(', ')); } }
 }
 console.log(fails.length ? 'QUEUE TEST: FAIL\n  ' + fails.join('\n  ') : 'QUEUE TEST: PASS'); process.exit(fails.length ? 1 : 0);

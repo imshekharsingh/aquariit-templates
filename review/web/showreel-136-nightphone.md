@@ -44,23 +44,23 @@ SCRIPT: You book a cabin in bed; why does it still glare? Dark mode is on, but f
 18. Element sound (web): PASS: every animated element has a cue (buildCues)
 
 STILLS CHECK: APPROVED (builder, 29 Dec): 24 stills across the reel opened
-WAIVED: BULK RENDER-SIZE-BULK TEXT-SIZE RENDER-SIZE-SPREAD SPREAD DEMO LOOK (BULK for this reel only, in this version: coordinator's decision of 29 Dec 10:52 IST, not the client's approval: the white boxes are the fault the reel is about; the client has not spoken about this check, he leaves look choices to the studio (27 Dec 10:56 IST: "on all of the channels, you can decide. I have left it to you"). Others: owner chat 23 Dec, client 09:00 IST: November look, design/nov-look.md)
+WAIVED: BULK RENDER-SIZE-BULK TEXT-SIZE RENDER-SIZE-SPREAD SPREAD DEMO LOOK (BULK for this reel only: coordinator's decision of 29 Dec 12:17 IST for the version with the dark mode switch (0.8 s light page, then four bright boxes), renewing the one of 10:52 IST for the version before: the bright areas are the fault the reel is about. The client has not spoken about this check or this film; their words that leave such calls to the studio: 23 Dec 20:33 IST "all of the reels are looked at, not by the rules, but by you", 29 Dec 11:06 IST "I'm giving you all the liberty". The client still approves the finished reel in the app. Others: owner chat 23 Dec, client 09:00 IST: November look, design/nov-look.md)
 
 ## LAB lines (2026-12-29, report only: never NOT READY by themselves)
-- LAB keyword jump: largest word 114 px at 1080 wide, 1.8x the median word (65 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
-- LAB still gap: longest stretch with no new action in the picture 2.3 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.56
-- LAB ticks: 0.46 high-band ticks a second against 2.36 picture actions a second; 48 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+- LAB keyword jump: largest word 114 px at 1080 wide, 1.7x the median word (68 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
+- LAB still gap: longest stretch with no new action in the picture 2.1 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.56
+- LAB ticks: 0.46 high-band ticks a second against 2.45 picture actions a second; 50 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
 - LAB sound timing: median hit offset -4 ms against its frame (on target; rule: on the frame or up to about 20 ms before; references median -41 ms)
 - LAB hits over bed: median hit -17.2 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +8.8 dB, mostly the voice)
 - LAB effects against voice: -17.5 dB (estimate; the Output QA SOUND DETAIL line is the gate; rule: effects level with the voice or quieter)
 - LAB bed under voice: -37 dB (estimate) - more than 14 dB under the rule (8-14 dB under); references about -12 dB
-- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 215 deg, saturation 59 %))
-- OWNERCHECK N7 PASS: median move 0.37 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
+- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 213 deg, saturation 51 %))
+- OWNERCHECK N7 PASS: median move 0.35 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
 - OWNERCHECK N14 PASS: median hit offset -4 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
-- OWNERCHECK N5 PASS: 48 % of actions have a hit, 0.46 high ticks a second (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
+- OWNERCHECK N5 PASS: 50 % of actions have a hit, 0.46 high ticks a second (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
 
-LOCAL DRAFT: PASS f6a40c46 voice 81886635cefa (showreel-136-nightphone; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-29T06:46Z, 236 s)
-UI CLEAN: FAIL SMALL 1 hero UI text(s) under 36 px at 1080 (#clk 32); EDGES #dev pieces start 101 / 132 / 154 / 232 / 462 px in; RIM #dev edge 8 px at 1080; SIZES 6 text sizes in the hero UI (32/38/40/44/56/108 px); COVERED 2 text(s) of #dev ("dark", "The page") sit under another card at rest; COVERED 2 text(s) of #dev ("; COVERED 2 text(s) of #dev ("Dark mode, all o", "One line for the") sit under another card at rest
-SCRIPT CLEAR: PASS (showreel-136-nightphone; 2026-12-29T06:45Z)
+LOCAL DRAFT: PASS 7830b1fd voice 81886635cefa (showreel-136-nightphone; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-29T06:51Z, 127 s)
+UI CLEAN: FAIL SIZES 6 text sizes in the hero UI (32/38/42/44/46/56 px); SMALL 1 hero UI text(s) under 36 px at 1080 (#clk 32); EDGES #dev pieces start 83 / 101 / 132 / 154 / 232 / 462 px in; RIM #dev edge 8 px at 1080; SIZES 8 text sizes in the hero UI (32/38/40/42/44/46/56/108 px); COVERED 5 text(s) of #dev ("2 nights $240", "$240") sit under another card at rest; SIZES 7 text sizes in the hero UI (32/38/42/44/46/56/62 px)
+SCRIPT CLEAR: PASS (showreel-136-nightphone; 2026-12-29T06:50Z)
 HERO IDLE: FAIL HERO STILL 1.1-8.0 s; HERO STILL 13.4-17.4 s
 HERO ACTS: FAIL HERO STANDS 2.0-4.8 s

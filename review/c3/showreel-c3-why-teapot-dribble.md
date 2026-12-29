@@ -1,4 +1,4 @@
-# Review: showreel-c3-why-teapot-dribble (c3, postOn 2027-01-04 postAt 13:00 IST)
+# Review: showreel-c3-why-teapot-dribble (c3, postOn 2027-01-08 postAt 13:00 IST)
 
 IDEA: Why does a teapot dribble down its own spout? "You poured the tea. It ran down the pot." The first frame already shows the dribble running back under the spout. Close up, a drop sticks under the lip and drags the rest of the tea round the edge. "Turns out, you're pouring too gently": pour faster and the tea leaps clear in one arc into the cup. End line: "Don't be gentle. Pour like you mean it."
 STEP: Made in Blender (24 Dec). The coordinator passed the look and the words on 24 Dec and asked for clear tea, a normal drop, one clean arc and the words in one place; all four are in.
@@ -22,5 +22,5 @@ Items 3, 4, 6, 7, 11 and 17 were checked on the finished film.
 4. Overlap: PASS: OVERLAP: none; no words on top of each other; the pot stays below the words
 6. Subtitles: PASS: every spoken line is on screen, matched to the voice
 7. Voice: PASS: one voice, every line fits its scene, pauses as planned; measured, not listened to by a person yet
-11. Post data: PASS: title, caption, cover and time (4 Jan, 13:00 IST) are in captions.json
+11. Post data: PASS: title, caption, cover and time (8 Jan, 13:00 IST) are in captions.json
 17. Strobes: PASS: FLOW: strobes 0 by eye; no flashes; the large steps between frames are the two cuts. For about a fifth of a second at 12.6 s the tea at the lip looks redder where two streams overlap; not seen at normal speed
