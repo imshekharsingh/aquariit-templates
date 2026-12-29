@@ -16508,5 +16508,53 @@
    "by": "coordinator 29 Dec 18:48 IST (frames)",
    "at": "2026-12-29T13:18:00Z"
   }
+ },
+ "showreel-toggle-42-sketch-headphones": {
+  "channel": "toggle",
+  "title": "From sketch to silence",
+  "note": "27 Dec 2026: made by thread 'Run re.toggle (ongoing)'. Film made by toggle-film.yml. Uploads only on the client's approval in the app.",
+  "postOn": "2027-01-08",
+  "postAt": "16:00",
+  "hidden": false,
+  "aiLabel": false,
+  "igAiLabel": true,
+  "caption": "Drawn, built, and then the whole room goes quiet.\n\nHeadphones go from a pencil sketch to loose parts to one finished pair, in a satisfying 3D animation. The headphones and their brand are made up.\n\nWhat would you play first?\n\nSound on, every sound is a real recording. Follow for one ordinary thing a day, made beautiful.",
+  "concept": "re.toggle No 42: A pencil draws a pair of headphones, the drawing lifts off the wall, and the parts rain in, line up and snap together. A touch on the dial sends soft waves through the room, which turns deep blue, and the name of an invented brand appears.",
+  "about": "A pencil draws a pair of headphones, the drawing lifts off the wall, and the parts rain in, line up and snap together. A touch on the dial sends soft waves through the room, which turns deep blue, and the name of an invented brand appears.",
+  "hashtags": [
+   "#productdesign",
+   "#satisfying",
+   "#3danimation",
+   "#uidesign",
+   "#motiondesign"
+  ],
+  "keywords": [
+   "headphones",
+   "product design",
+   "industrial design sketch",
+   "exploded view animation",
+   "sketch to product",
+   "satisfying 3d animation"
+  ],
+  "style": {
+   "lengthS": 17.6,
+   "hero": "white over-ear headphones with dark cushions",
+   "look": "cool pale window light that turns deep blue, one blue accent inside"
+  },
+  "sources": [],
+  "cover": {
+   "image": "scripts/cover/art/showreel-toggle-42-sketch-headphones.jpg"
+  },
+  "looked": {
+   "ok": true,
+   "line": "A pencil sketch becomes real headphones: the parts rain in and snap together, then the room turns blue.",
+   "by": "the coordinator, 29 Dec 17:56 IST (picture, not sound)",
+   "at": "2026-12-29T12:26:00Z"
+  },
+  "askNote": "A new sketch film for Fri 8 Jan: a pencil sketch becomes real headphones. Nobody has heard it yet, so please play it with sound.",
+  "slotNote": "27 Dec 2026: re.toggle runs at least five pieces a day from Tue 29 Dec, every two hours (client, 27 Dec 19:36 IST). The studio uploads it, so no push reminder.",
+  "noReminder": true,
+  "onlyOn": "2027-01-08",
+  "queueExtra": true
  }
 }

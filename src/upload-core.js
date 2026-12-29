@@ -223,6 +223,25 @@ export async function marksOf(db, ids) { const all = [...new Set(ids)], out = []
 // gives way whenever the other is approved, on its way or up, also in the last question before publishing; the other never follows a stand-in that is up that day.
 // stoodInBy is the same tie seen from the other side (scripts/upload-list.mjs writes it for the small timer, which has one file per reel).
 export const pairOf = (caps, reel) => { const m = caps[reel] || {}; return m.standsInFor ? { other: m.standsInFor, second: true } : m.stoodInBy ? { other: m.stoodInBy } : ((k) => (k ? { other: k } : null))(Object.keys(caps).find((n) => caps[n] && caps[n].standsInFor === reel)); };
+// THE SAME FOR THE DAY'S TWO TRIALS (29 Dec 2026): design/trial-plan.json, "standsIn": true on the entry he already approved; the day's entry in the other list (queue = trial:<day>,
+// reposts = trial:<day>-r) is the new one. The approval belongs to the slot, the video and the first line, none of which change, so it stays valid.
+export function trialPair(key, plan = TRIAL_PLAN) {
+  const t = /^trial:(\d{4}-\d{2}-\d{2})(-r)?$/.exec(key || ''); if (!t) return null;
+  const on = (l) => (l || []).find((x) => x && x.day === t[1] && x.reel), me = on(t[2] ? plan.reposts : plan.queue), it = on(t[2] ? plan.queue : plan.reposts);
+  return me && it && !me.standsIn !== !it.standsIn ? { other: `trial:${t[1]}${t[2] ? '' : '-r'}`, second: !!me.standsIn } : null;
+}
+async function trialStandIns(env, l, caps, now, dbOf) {
+  const list = l.filter((x) => x.valid && /^trial:/.test(x.key)).map((x) => ({ x, p: trialPair(x.key) })).filter((q) => q.p); if (!list.length) return;
+  const db = await dbOf(); if (!db) throw new Error('no db');
+  const rows = await reviewRows(db, list.map((q) => q.p.other));
+  for (const { x, p } of list) {
+    const o = p.other, up = await db.prepare('SELECT state, at FROM ig_trial WHERE day = ?1').bind(o.slice(6)).first(), posted = !!up && up.state === 'posted', live = !!up && !posted && up.state !== 'failed' && now - Date.parse(up.at) < POST_STALE_MS;
+    if (!p.second) { x.stand = posted && istAt(Date.parse(up.at)).day === x.day ? { act: 'warn', why: 'the trial it was to replace already went up that day: give it a new day', up: true } : live ? { act: 'wait', why: 'the trial it replaces is just stepping back' } : null; continue; }
+    if (posted || live) { x.stand = { act: 'skip', why: STOOD }; continue; }
+    const r = rows[o], tg = r && r.day === x.day ? reviewTarget(o, caps) : null; if (!tg) continue;
+    if (reviewValid(r, await reviewSig(env, tg.reel, tg.m, tg.first)).ok && !(await db.prepare('SELECT reel FROM auto_hold WHERE reel = ?1').bind(o).first())) x.stand = { act: 'skip', why: STOOD };
+  }
+}
 async function standIns(env, l, caps, now, dbOf) {
   // one pass over the list, not one per approval: the app's timer has about 10 ms (28 Dec 2026: 1.5 ms a check got it cut off five times)
   const back = {}; let any = false; for (const n in caps) { const m = caps[n]; if (!m) continue; if (m.standsInFor) { back[m.standsInFor] = n; any = true; } else if (m.stoodInBy) any = true; } if (!any) return;
@@ -246,7 +265,7 @@ export async function approvalsOf(env, rows, caps, now, dbOf, known = null, done
     return { key: r.reel, reel: tg ? tg.reel : null, state: v.ok ? 'approved' : 'changed', day: r.day, time: r.time, at: r.at, valid: v.ok, why: v.ok ? '' : v.why }; }));
   const q = await queueOf(dbOf, caps, l.filter((x) => x.valid), now, false, known);
   for (const x of l) { if (q.times[x.key]) Object.assign(x, q.times[x.key], { queued: true }); else if (q.over.includes(x.key)) Object.assign(x, { valid: false, why: OVER }); }
-  await standIns(env, l, caps, now, dbOf); return l;
+  await standIns(env, l, caps, now, dbOf); await trialStandIns(env, l, caps, now, dbOf); return l;
 }
 // what autoPostPlan needs to know about these reels. Read fresh every time, and strict: a fault throws, so it never looks like "not posted" or "not held"
 export async function uploadState(env, db, names, approvals = []) {

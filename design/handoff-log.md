@@ -6049,3 +6049,5 @@ showreel-c3-why-escalator-brushes (Blender finish run 51511564870, 26.0 s, 38,63
 - 29 Dec 15:30 IST (app thread): Aquarii Technologies film 11 (showreel-aquarii-11-robot), 2027-01-11 13:00, for approval.
 - 29 Dec 15:30 IST (app thread): Aquarii Technologies film 12 (showreel-aquarii-12-later), 2027-01-13 13:00, for approval.
 - 29 Dec (app thread): day names keep their capital inside a sentence on the approve page ("it goes up Mon 4 Jan").
+- 29 Dec (app thread): re.toggle No 42, the headphones sketch film, for approval: Fri 8 Jan, 4 PM only (extra piece; showreel-toggle-42-sketch-headphones).
+- 29 Dec (app thread): two web trials on one day: `"standsIn": true` in design/trial-plan.json on the approved one; the new one goes once approved, else the approved one, never both (design/auto-post.md).
