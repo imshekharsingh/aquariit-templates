@@ -12525,7 +12525,7 @@
   "channel": "web",
   "postOn": "2027-01-07",
   "postAt": "14:00",
-  "hidden": true,
+  "hidden": false,
   "caption": "Layout shifts when you select a card? 🍿 The picked card gets a border, and a border is part of the box. So the card grows, and everything below it moves.\n\nBorder vs outline: use an outline here.\n\n.card.picked {\n  outline: 3px solid gold;\n}\n\nAn outline never takes up space, so nothing has to move. It follows your rounded corners too.\n\nKeep a different outline for keyboard focus, so people can still tell the two apart.\n\nWorks on sizes, plans and photos.\n\nSource: MDN, outline.\n\nSend this to whoever built your shop.\n\nFollow for a one-line fix every day.\nWhich should we fix first: the Send button you tap twice, or FAQ answers that pile up? 👇",
   "aiLabel": false,
   "about": "The picked card gets a border, so it grows and pushes the cards below. Fix: an outline, which takes no space. Main web reel for Thu 7 Jan.",
@@ -12560,7 +12560,13 @@
   "cover": {
    "image": "scripts/cover/art/showreel-135-popcornpick.jpg"
   },
-  "askNote": "New film for Thu 7 Jan: a real cinema snack counter with popcorn tubs, dark like the bike film. Please play it with sound: nobody has listened to it yet."
+  "askNote": "New film for Thu 7 Jan: a real cinema snack counter with popcorn tubs, dark like the bike film. Please play it with sound: nobody has listened to it yet.",
+  "looked": {
+   "ok": true,
+   "line": "Looked at one frame per second on 29 Dec, 11:38 AM IST: words readable, the jump and the fix are clear, no visible faults. Sound not heard.",
+   "by": "coordinator 29 Dec 11:38 IST (frames)",
+   "at": "2026-12-29T06:08:05Z"
+  }
  },
  "showreel-tech-air-purifier": {
   "channel": "tech",
