@@ -9220,7 +9220,7 @@
   "postAt": "13:00",
   "hidden": false,
   "aiLabel": false,
-  "caption": "Why does popcorn pop? 🍿\n\nEvery kernel holds a little water inside a hard shell. In the pan, that water turns to steam with nowhere to go. At around 180°C the shell gives up, the soft starch puffs out and sets into foam. Popcorn is a seed turned inside out.\n\nThe ones that never pop often have a leaky shell. The steam slips out, so the pressure never builds.\n\nSources: a 2015 study in the Journal of the Royal Society Interface and Purdue University research on unpopped kernels.\n\nFollow for the next everyday why.\nWhich everyday thing should we explain next? One word in the comments 👇",
+  "caption": "Popcorn kernels left at the bottom of the bowl? Often it's because their shell leaks. 🍿\n\nEvery kernel holds a little water inside a hard shell. In the pan, that water turns to steam with nowhere to go. At around 180°C the shell gives up, the soft starch puffs out and sets into foam. Popcorn is a seed turned inside out.\n\nWith a leaky shell the steam slips out, so the pressure never builds.\n\nSources: a 2015 study in the Journal of the Royal Society Interface and Purdue University research on unpopped kernels.\n\nFollow for the next everyday why.\nWhich everyday thing should we explain next? One word in the comments 👇",
   "keywords": [
    "why does popcorn pop",
    "how popcorn works",
@@ -10167,7 +10167,7 @@
   "postAt": "13:00",
   "hidden": false,
   "aiLabel": false,
-  "caption": "Why does toast land butter side down? 🍞\n\nIt isn't bad luck. Toast usually slides off the edge slowly, so it starts to tip on the way over. From a normal kitchen table there's only enough height for about half a turn, and half a turn puts the butter on the floor.\n\nThe fix sounds wrong: when it starts to slip, push it off fast. It has less time to tip, so it usually lands butter side up.\n\nSource: physicist Robert Matthews, European Journal of Physics, 1995.\n\nFollow for the reason behind everyday things.\nWhich one first: the shower curtain that grabs your leg, or the tiny pocket in your jeans? 👇",
+  "caption": "Toast slipping off the table? Push it off fast, and it usually lands butter side up. 🍞\n\nIt sounds wrong, but slow is the problem. Toast usually slides off the edge slowly, so it starts to tip on the way over. From a normal kitchen table there's only enough height for about half a turn, and half a turn puts the butter on the floor. Pushed fast, it has less time to tip.\n\nSource: physicist Robert Matthews, European Journal of Physics, 1995.\n\nFollow for the reason behind everyday things.\nWhich one first: the shower curtain that grabs your leg, or the tiny pocket in your jeans? 👇",
   "keywords": [
    "why does toast land butter side down",
    "murphy's law toast",
@@ -11475,7 +11475,7 @@
   "engine": "blender",
   "concept": "Turns Out · Why is it like that? Nº 12: why does a table wobble? A small table rocks on a cut-out piece of uneven floor and its coffee spills; three legs always stand, the fourth hangs; turned less than a quarter it lands on all four, and a tower of sugar cubes stays up on it.",
   "note": "24 Dec 2026: made by thread 'Build the jar pop Turns Out reel' in Blender (scripts/blender/wobble_table.py, words in wobble_table.captions.json, sound by snd_wobble_table.py, real recordings only). Uploads only on the client's approval in the app.",
-  "postOn": "2027-01-08",
+  "postOn": "2027-01-04",
   "postAt": "13:00",
   "hidden": false,
   "aiLabel": false,
@@ -11535,7 +11535,7 @@
   "postAt": "13:00",
   "hidden": false,
   "aiLabel": false,
-  "caption": "Zipper splits open after you zip it up? 🧥\n\nDon't blame the teeth. Often it's the slider. Inside it, two walls press the teeth together. With wear it opens up a little, and the teeth pass through without locking.\n\nThe fix: with pliers, gently squeeze one side of the slider, then the other. Test the zip, and repeat only if it still splits.\n\nMetal sliders only, a plastic one can crack. And go gently: squeeze too hard and it jams.\n\nSources: Nike's zip repair guide, iFixit and HowStuffWorks.\n\nFollow for the reason behind everyday things.\nWhich one first: the gaps in bridges, or why ketchup comes out all at once? 👇",
+  "caption": "Zipper splits open after you zip it up? Squeeze the slider, not the teeth. 🧥\n\nWith pliers, gently squeeze one side of the slider, then the other. Test the zip, and repeat only if it still splits.\n\nMetal sliders only, a plastic one can crack. And go gently: squeeze too hard and it jams.\n\nWhy it works: inside the slider, two walls press the teeth together. With wear it opens up a little, and the teeth pass through without locking.\n\nSources: Nike's zip repair guide, iFixit and HowStuffWorks.\n\nFollow for the reason behind everyday things.\nWhich one first: the gaps in bridges, or why ketchup comes out all at once? 👇",
   "keywords": [
    "how to fix a zipper that splits",
    "broken zipper fix",
@@ -12255,7 +12255,7 @@
   "postAt": "13:00",
   "hidden": false,
   "aiLabel": false,
-  "caption": "You paid for a full can. So why is the bottom curved in? 🥤\n\nThe fizz pushes hard on every side. A flat bottom would bulge out, and the can would rock on the table. The dent works like a dam: its curve holds the pressure back.\n\nSources: The Christian Science Monitor and US patent application 2005/0109787.\n\nFollow for the reason behind everyday things.\nDid you think it was a trick? Yes or no 👇",
+  "caption": "The curved bottom of a soda can isn't a trick to give you less. 🥤\n\nThe fizz pushes hard on every side. A flat bottom would bulge out, and the can would rock on the table. The dent works like a dam: its curve holds the pressure back.\n\nSources: The Christian Science Monitor and US patent application 2005/0109787.\n\nFollow for the reason behind everyday things.\nDid you think it was a trick? Yes or no 👇",
   "keywords": [
    "why is the bottom of a soda can curved",
    "soda can bottom",
@@ -12311,7 +12311,7 @@
   "postAt": "13:00",
   "hidden": false,
   "aiLabel": false,
-  "caption": "Why do jeans have little metal rivets? You stuff your phone in there every day. 👖\n\nStuff something in a pocket and its corner takes the pull. With only thread, the stitches can give way one after another. The dot is a rivet: it clamps the cloth together right where it would tear. The idea was patented in 1873.\n\nSource: Levi Strauss & Co.\n\nFollow for more whys like this one.\nWhat's the heaviest thing in your pockets? One word 👇",
+  "caption": "The little metal rivets on your jeans aren't decoration. They stop the pockets from ripping. 👖\n\nStuff something in a pocket and its corner takes the pull. With only thread, the stitches can give way one after another. The rivet clamps the cloth together right where it would tear. The idea was patented in 1873.\n\nSource: Levi Strauss & Co.\n\nFollow for more whys like this one.\nWhat's the heaviest thing in your pockets? One word 👇",
   "keywords": [
    "why do jeans have rivets",
    "metal buttons on jeans",
@@ -12363,11 +12363,11 @@
   "engine": "blender",
   "concept": "Turns Out · Why is it like that? Nº 13: why does a teapot dribble? Poured slowly, a drop sticks under the lip and drags the rest of the tea round the edge and down the spout; poured faster, the tea leaps clear in one arc.",
   "note": "24 Dec 2026: made by thread 'Rethink the Turns Out channel' in Blender (scripts/blender/teapot.py, words in teapot.captions.json, sound by snd_teapot.py, real recordings only). Uploads only on the client's approval in the app.",
-  "postOn": "2027-01-04",
+  "postOn": "2027-01-08",
   "postAt": "13:00",
   "hidden": false,
   "aiLabel": false,
-  "caption": "Why does a teapot dribble? You poured the tea, and it ran down the pot. 🫖\n\nPour slowly and a drop sticks under the lip. It drags the rest of the tea around the edge and down the spout. Pour a bit faster and the tea lets go in one clean arc.\n\nTwo more things: a thin, sharp lip drips less, and go easy if the cup is nearly full.\n\nSources: TU Wien and Phys.org.\n\nFollow for more whys like this one.\nDoes your teapot dribble? Yes or no 👇",
+  "caption": "Teapot dribbles down the spout? Pour a bit faster. 🫖\n\nPour slowly and a drop sticks under the lip. It drags the rest of the tea around the edge and down the spout. A bit faster, and the tea lets go in one clean arc.\n\nTwo more things: a thin, sharp lip drips less, and go easy if the cup is nearly full.\n\nSources: TU Wien and Phys.org.\n\nFollow for more whys like this one.\nDoes your teapot dribble? Yes or no 👇",
   "keywords": [
    "why does a teapot dribble",
    "teapot drips when pouring",
@@ -12423,7 +12423,7 @@
   "postAt": "13:00",
   "hidden": false,
   "aiLabel": false,
-  "caption": "Why does tape tear to a point when you peel it? 📦\n\nPull hard and the tape folds tight right where it lifts. That fold wants to shrink, so the tears on both sides run inward until they meet.\n\nGo slow: the fold is softer and the glue grips less. It won't save every strip, but it's the advice of the scientist who studied it.\n\nSources: MIT News, Science News and NPR.\n\nFollow for the next everyday why.\nWhat at home has always puzzled you? It could be our next reel 👇",
+  "caption": "Packing tape tears to a point? Peel it slowly. 📦\n\nPull hard and the tape folds tight right where it lifts. That fold wants to shrink, so the tears on both sides run inward until they meet. Go slow and the fold is softer and the glue grips less.\n\nIt won't save every strip, but it's the advice of the scientist who studied it.\n\nSources: MIT News, Science News and NPR.\n\nFollow for the next everyday why.\nWhat at home has always puzzled you? It could be our next reel 👇",
   "keywords": [
    "why does tape tear to a point",
    "how to peel tape",
@@ -13444,7 +13444,7 @@
   "postAt": "13:00",
   "hidden": false,
   "aiLabel": true,
-  "caption": "Why does water make a pan fire explode? 🔥\n\nWater is heavier than oil, so it sinks to the hot bottom of the pan. There it flashes into steam, over a thousand times bigger, and throws the burning oil into the air.\n\nIf the fire is small:\n1. Slide a lid on from the side.\n2. Turn off the heat.\n3. Leave it covered until the pan is cold.\nNever pour water on it, and never carry the pan. If the fire is bigger than the pan, get everyone out, close the door and call the fire service from outside.\n\nThis film is computer-made. Nobody burned a kitchen.\n\nSources: US Fire Administration and Cambridge Fire Department.\n\nFollow for the next everyday why.\nDo you keep a lid near the stove, yes or no? 👇",
+  "caption": "Pan on fire? Don't grab water. 🔥\n\nIf the fire is small:\n1. Slide a lid on from the side.\n2. Turn off the heat.\n3. Leave it covered until the pan is cold.\nNever pour water on it, and never carry the pan. If the fire is bigger than the pan, get everyone out, close the door and call the fire service from outside.\n\nWhy not water? It's heavier than oil, so it sinks to the hot bottom of the pan. There it flashes into steam, over a thousand times bigger, and throws the burning oil into the air.\n\nThis film is computer-made. Nobody burned a kitchen.\n\nSources: US Fire Administration and Cambridge Fire Department.\n\nFollow for the next everyday why.\nDo you keep a lid near the stove, yes or no? 👇",
   "keywords": [
    "why can't you put water on an oil fire",
    "how to put out a pan fire",
