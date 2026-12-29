@@ -112,7 +112,7 @@ def tv():
     # the cabinet: a top, two doors of slats
     slab('top',9,.13,2.6,.03,wood,.02,0,T-.07,-.55);slab('box',8.6,1.7,2.1,.03,black,.02,0,T-1.0,-.75)
     for i in range(61): slab('s%d'%i,.095,1.62,.12,.02,wood,.012,-4.2+i*.14,T-1.0,.32)
-    slab('low',9,.10,2.4,.02,wood,.02,0,T-1.88,-.6);floor=mat('floor',(.016,.017,.022),.32,coat=.2,coat_r=.3);o2=lib.rbox('fl',30,20,.4,.1,floor,0);o2.rotation_euler=(math.radians(-90),0,0);o2.location=(0,T-2.75,0)
+    slab('low',9,.10,2.4,.02,wood,.02,0,T-1.88,-.6);floor=mat('floor',(.020,.017,.016),.32,coat=.2,coat_r=.3);o2=lib.rbox('fl',30,20,.4,.1,floor,0);o2.rotation_euler=(math.radians(-90),0,0);o2.location=(0,T-1.96-.2,0)
     # on the cabinet: a clay vase with two dry branches, and three books
     clay=mat('clay',(.10,.055,.038),.6);v=lathe('vase',[(0,0),(.17,0),(.27,.16),(.29,.32),(.20,.50),(.11,.60),(.12,.66),(.09,.66),(.08,.58),(0,.5)],seg=96,m=clay);v.rotation_euler=(math.radians(-90),0,0);v.location=(-2.12,T,.35)
     for k,(w,h,c) in enumerate(((.95,.11,(.05,.012,.012)),(.86,.09,(.05,.043,.032)),(.76,.10,(.012,.022,.04)))): slab('bk%d'%k,w,h,.62,.02,mat('bk%d'%k,c,.6),.01,1.95+.03*k,T+(.055,.155,.25)[k],.25)
@@ -154,7 +154,7 @@ def spill():      # a second picture: only the light the screen throws into the 
         if m.name.startswith('amber'): m.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value=0
     sky((0,0,0),0);a=area('screen',(x,y,z+.02),(x,y,z+5),w,w*h*22,(1,1,1),h);a.data.spread=math.radians(170);a.visible_camera=False
     b=area('wash',(x,y,-1.1 if WHAT=='tv' else -2.),(x,y,-9),w,w*h*10,(1,1,1),h);b.visible_camera=False
-    if WHAT=='tv': c=area('floorlight',(x,y-1.2,2.6),(x,-4.4,1.2),4.6,w*h*26,(1,1,1),1.6);c.visible_camera=False;c.visible_glossy=False
+    if WHAT=='tv': c=area('floorlight',(x,y-1.2,2.6),(x,-3.9,1.4),4.6,w*h*11,(1,1,1),1.6);c.visible_camera=False;c.visible_glossy=False
     s.render.film_transparent=False;s.render.image_settings.color_mode='RGB';s.render.filepath=OUT+WHAT+'-glow.png';bpy.ops.render.render(write_still=True)
 G={}
 {'thermostat':thermostat,'camera':camera,'car':car,'tv':tv,'radio':radio}[WHAT]()
