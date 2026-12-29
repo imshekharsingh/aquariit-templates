@@ -36,7 +36,7 @@ SCRIPT: Chrome's dinosaur isn't running. The whole desert is. Stop the ground, a
 10. Facts: PASS: Chromium source and our own measurement in the running game, 29 Dec
 11. Post data: PASS: captions.json showreel-149-groundrun, channel web, postOn 2027-01-22 14:00, hidden true until the finish render; series no number
 12. Review file: PASS: this file
-13. After the render: pending: not rendered yet
+13. After the render: PASS: rendered (run 52595501491), 15.6 s, sound gate ok; the coordinator looked at every quarter second, nobody has listened to it; promoted to v/showreel-149-groundrun.mp4 (run 52598291169)
 14. Cuts: PASS: AUTO FLOW: cuts 0
 15. Dead runs: PASS: AUTO FLOW: dead runs none
 16. Continuity: PASS: the same object from 0 to the end

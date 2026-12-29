@@ -8,6 +8,9 @@ Format (at most 6 lines):
 
 
 
+## 30 Dec 2026 ~01:20 IST · claude/project-thread-oy02ej · 149-groundrun in the app for Fri 8 Jan
+- 149 ("Chrome's dinosaur isn't running") is up for approval for Fri 8 Jan, 2 PM; 120-samewait stands in for it. It can't move before 6 Jan because of its follow line.
+
 ## 30 Dec 2026 ~00:15 IST · claude/project-thread-oy02ej · Wed 6 Jan has one web film again
 - 97-listsort keeps Wed 6 Jan. 119-picknudge is the flat version of 135-popcornpick (Thu 7 Jan): hidden, day moved to 20 Jan as a spare. 97's note in the app now says what changed since the last OK.
 ## 30 Dec 2026 ~00:30 IST · claude/project-thread-hz8qq0 · 149-groundrun "Chrome's dinosaur isn't running", queued for its full-size film

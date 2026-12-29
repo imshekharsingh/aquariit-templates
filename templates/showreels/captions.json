@@ -12777,7 +12777,8 @@
    "by": "coordinator 28 Dec 19:57 IST (frames)",
    "at": "2026-12-28T14:27:02Z"
   },
-  "askNote": "New film for this day: the whole title is bright from the first frame. Please play it with sound: nobody has listened to it yet."
+  "askNote": "New film for this day: the whole title is bright from the first frame. Please play it with sound: nobody has listened to it yet.",
+  "standsInFor": "showreel-149-groundrun"
  },
  "showreel-toggle-13-lion": {
   "channel": "toggle",
@@ -16808,12 +16809,12 @@
  },
  "showreel-149-groundrun": {
   "channel": "web",
-  "postOn": "2027-01-22",
+  "postOn": "2027-01-08",
   "postAt": "14:00",
-  "hidden": true,
+  "hidden": false,
   "caption": "No internet? Then you know this game. But the dinosaur never gets anywhere. 🦕\n\nWe played it and measured: after its first step it stays in the same spot. The ground slides under it.\n\nAt 700 points it turns to night, and the colours are one line:\n\nfilter: invert(1);\n\nIt reverses every colour on the page. Chrome then adds a moon and stars.\n\nAnd the moving ground, for your own page:\n\n.ground {\n  background: url(ground.png) repeat-x;\n  animation: slide 2s linear infinite;\n}\n@keyframes slide {\n  to { background-position-x: -600px; }\n}\n\nUse the width of your picture instead of 600.\n\nFollow for small details that make apps feel good.\nWhat's your best score? 👇",
   "aiLabel": false,
-  "about": "In Chrome's offline game the dinosaur stays in one place and the ground slides under it. At 700 points night comes from one line of CSS that flips every colour. Main web reel for Fri 22 Jan (placeholder, no day set).",
+  "about": "In Chrome's offline game the dinosaur stays in one place and the ground slides under it. At 700 points night comes from one line of CSS that flips every colour. Main web reel for Fri 8 Jan.",
   "concept": "Main web reel. A little dinosaur runs through a desert in a window; the picture steps back and the desert is a belt on two wheels. The belt stops, the legs go on. Then night: one line flips every colour in the window.",
   "hashtags": [
    "#css",
@@ -16846,6 +16847,12 @@
   "cover": {
    "image": "scripts/cover/art/showreel-149-groundrun.jpg"
   },
-  "askNote": "The dinosaur film. It names Chrome in plain words, without a logo; tell us if you'd rather not. Please play it with sound: nobody has listened to it yet."
+  "askNote": "The dinosaur film. It names Chrome in plain words, without a logo; tell us if you'd rather not. Please play it with sound: nobody has listened to it yet.",
+  "looked": {
+   "ok": true,
+   "line": "Looked through every quarter second. The first picture is a game people know, the turning ground explains it without words, and the change to night is clear. Not heard, so please play it with sound. It names Chrome.",
+   "by": "coordinator 30 Dec 01:07 IST (frames)",
+   "at": "2026-12-29T19:37:00Z"
+  }
  }
 }
