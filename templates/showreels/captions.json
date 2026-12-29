@@ -8187,7 +8187,7 @@
    "source": "plan",
    "wordsPerS": 2.4
   },
-  "askNote": "Same reel with a brighter title, the place on top and no number. Nobody has listened to it yet.",
+  "askNote": "You approved this one before; it asks again because the film changed. New: a brighter title, the place on top (a shop) and no number. The story and the voice are the same. Please play it with sound.",
   "looked": {
    "ok": true,
    "line": "Sort a shop list and every row jumps, so you lose the one you were watching. Two lines make the rows slide instead. Please play it with sound.",
@@ -12532,13 +12532,13 @@
  },
  "showreel-119-picknudge": {
   "channel": "web",
-  "postOn": "2027-01-06",
+  "postOn": "2027-01-20",
   "postAt": "14:00",
-  "hidden": false,
-  "caption": "Layout shifts when you select a card? 🍿 The picked card gets a border, and a border is part of the box. So the card grows, and everything below it moves.\n\nBorder vs outline: use an outline here.\n\n.card.picked {\n  outline: 3px solid gold;\n}\n\nAn outline never takes up space, so nothing has to move. It follows your rounded corners too.\n\nKeep a different outline for keyboard focus, so people can still tell the two apart.\n\nWorks on sizes, plans and photos.\n\nSource: MDN, outline.\n\nSend this to whoever built your shop.\n\nFollow for a one-line fix every day.\nWhich should we fix first: the Send button you tap twice, or FAQ answers that pile up? 👇",
+  "hidden": true,
+  "caption": "Layout shifts when you select a card? 🍿 The picked card gets a border, and a border is part of the box. So the card grows, and everything below it moves.\n\nBorder vs outline: use an outline here.\n\n.card.picked {\n  outline: 3px solid gold;\n}\n\nAn outline never takes up space, so nothing has to move. It follows your rounded corners too.\n\nKeep a different outline for keyboard focus, so people can still tell the two apart.\n\nWorks on sizes, plans and photos.\n\nSource: MDN, outline.\n\nFollow for a one-line fix every day.\nWhich should we fix first: the Send button you tap twice, or FAQ answers that pile up? 👇",
   "aiLabel": false,
-  "about": "The picked card gets a border, so it grows and pushes the cards below. Fix: an outline, which takes no space. Main web reel for Wed 6 Jan.",
-  "concept": "Main web reel Wed 6 Jan, the November look (design/nov-look.md, house web-nov-classic). Two sets of popcorn sizes side by side: the same pick shoves one set and leaves the other still; then one set, the border that takes space, and the outline that does not.",
+  "about": "The picked card gets a border, so it grows and pushes the cards below. Fix: an outline, which takes no space. Main web reel for Wed 20 Jan (spare, no fixed day).",
+  "concept": "Main web reel Wed 20 Jan (spare, no fixed day), the November look (design/nov-look.md, house web-nov-classic). Two sets of popcorn sizes side by side: the same pick shoves one set and leaves the other still; then one set, the border that takes space, and the outline that does not.",
   "hashtags": [
    "#css",
    "#uidesign",
@@ -12569,13 +12569,7 @@
   "cover": {
    "image": "scripts/cover/art/showreel-119-picknudge.jpg"
   },
-  "looked": {
-   "ok": true,
-   "line": "Looked at in frames: the cards push each other down when you pick one, then stay put. Nobody has listened to it yet, so please play it with sound.",
-   "by": "coordinator 28 Dec 19:57 IST (frames)",
-   "at": "2026-12-28T14:27:02Z"
-  },
-  "askNote": "New film for this day: the whole title is bright from the first frame. Please play it with sound: nobody has listened to it yet."
+  "askNote": "Earlier version of the popcorn film, kept as a spare."
  },
  "showreel-135-popcornpick": {
   "channel": "web",

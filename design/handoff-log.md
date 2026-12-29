@@ -8,6 +8,9 @@ Format (at most 6 lines):
 
 
 
+## 30 Dec 2026 ~00:15 IST · claude/project-thread-oy02ej · Wed 6 Jan has one web film again
+- 97-listsort keeps Wed 6 Jan. 119-picknudge is the flat version of 135-popcornpick (Thu 7 Jan): hidden, day moved to 20 Jan as a spare. 97's note in the app now says what changed since the last OK.
+
 ## 29 Dec 2026 ~22:10 IST · 146-cartbar, the fourth of six web trials, for approval
 - Sat 2 Jan 12:00: a food app's free delivery bar grows out of the cart once the order is over the limit; max-width: 100% stops it. Rendered, stored, passed by the coordinator on twelve frames. 114-nightlogo stands in until it is approved.
 - Lesson: unfinished files of the next film in the same folder make npm run check fail; push only after a clean check (`npm run check && git push`).
