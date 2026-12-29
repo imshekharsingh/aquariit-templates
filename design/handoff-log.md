@@ -8,6 +8,10 @@ Format (at most 6 lines):
 
 
 
+## 30 Dec 2026 · Studio app: approving is clear and steady
+- One film per time in the list (a stand-in is only named inside the film's page), one number everywhere, in time order. After an answer the row stays with what happened and Undo, and no other row moves until the client leaves the screen.
+- No redraw within 20 s of a touch, new data after a quiet minute (every 3 minutes at most), a page reload after three. Urgent news shows as a message with Look. Each film is checked to be the current one before an answer is sent; a changed film says what changed.
+
 ## 29 Dec 2026 ~22:10 IST · 146-cartbar, the fourth of six web trials, for approval
 - Sat 2 Jan 12:00: a food app's free delivery bar grows out of the cart once the order is over the limit; max-width: 100% stops it. Rendered, stored, passed by the coordinator on twelve frames. 114-nightlogo stands in until it is approved.
 - Lesson: unfinished files of the next film in the same folder make npm run check fail; push only after a clean check (`npm run check && git push`).

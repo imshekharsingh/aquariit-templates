@@ -61,6 +61,8 @@ export async function reviewRows(db, names) {
 // replaced (a new upload) is 'back' = reworked, waiting for his OK again on its day
 export function reviewState(row, sig) { if (!row) return 'waiting'; if (row.state === 'approved') return reviewValid(row, sig).ok ? 'approved' : 'changed';
   if (row.state === 'rework' && sig && row.sig && sig !== row.sig) return 'back'; return row.state; }
+// what changed since his OK, in the app's words: [] when nothing did or it can't be told
+export function sigDiff(a, b) { const of = (s) => Object.fromEntries(String(s || '').split('.').map((x) => [x[0], x])), x = of(a), y = of(b); if (!a || !b) return []; return [['video', 'v'], ['pics', 'p'], ['cover', 'c'], ['text', 't']].filter(([, k]) => x[k] && y[k] && x[k] !== y[k]).map(([n]) => n); }
 // an approval that still matches the files: { ok, day, time, why }
 export function reviewValid(row, sig) {
   if (!row) return { ok: false, why: 'not reviewed in the app yet' };

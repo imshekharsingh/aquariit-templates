@@ -47,7 +47,7 @@ const talk = Object.keys(count).filter((q) => /comment_(row|reply|post)\b/.test(
   ok(r2.every((s) => s === 403) && (await as('v:pw-two', '/api/yt/videos')).status === 200 && (await as('u:pw-test', '/api/comments')).status === 200, 'the second sign-in can read numbers but not comments, and none of the comment buttons work for it'); }
 ok(nw.n['ig:web'] === 40 && talk.length >= 7 && !slow.length, talk.length + ' comments questions, none may scan a table'); for (const q of slow) console.log(q.slice(0, 160), plan(q));
 const page = (await import('node:fs')).readFileSync(new URL('../../templates/studio/index.html', import.meta.url), 'utf8');
-ok(/load\(true\); \}\); \}, 18e4\)/.test(page) && !/quick\(\); if \(!typing\(\)\) \{ load\(true\)/.test(page), 'only the quiet 3-minute reload leaves the numbers out; coming back and refresh read them');
+ok(/QUIET < 175e3[^\n]*load\(true\); \}\); \}, 15e3\)/.test(page) && !/quick\(\); if \(!typing\(\)\) \{ load\(true\)/.test(page), 'only the quiet 3-minute reload leaves the numbers out; coming back and refresh read them');
 // the 2-minute timer looks up only the marks it needs, never the whole list
 const fs2 = await import('node:fs'), src = ['worker', 'upload-core'].map((f) => fs2.readFileSync(new URL(`../../src/${f}.js`, import.meta.url), 'utf8')).join('\n'), body = (n) => src.slice(src.indexOf('async function ' + n + '('), src.indexOf('\n}', src.indexOf('async function ' + n + '(')));
 ok(['upRows', 'uploadState'].every((n) => body(n).length > 200 && !/FROM reel_uploaded'/.test(body(n)) && /marksOf\(db/.test(body(n))) && /SEARCH reel_uploaded/.test(plan('SELECT id, at FROM reel_uploaded WHERE id IN (?1,?2)')), 'the timer and the uploader ask for their own reels\' posted marks by key');
