@@ -1,0 +1,112 @@
+{
+ "name": "showreel-146-cartbar",
+ "seek": "scripts/explainer/146-cartbar.html",
+ "style": "Dark ink page, one real-looking object: a food app's cart with a pizza and a strawberry cake; the free delivery bar with a small scooter on its end grows past its track and out of the cart, and one line stops it at the end",
+ "dur": 18.7,
+ "fps": 60,
+ "grain": 4,
+ "vignette": true,
+ "cover": 0.4,
+ "voice": {
+  "text": "Why is your free delivery bar leaving the cart? Add a pizza, and it fills up. Add a cake, and it just keeps going. Here's the fix: give the bar a limit. It stops at the end, and delivery stays free.",
+  "voice": "af_heart",
+  "speed": 0.85,
+  "gap": [
+   0.74,
+   0.74,
+   0.74,
+   0.74
+  ]
+ },
+ "sound": "real",
+ "caption": "The free delivery bar just drove out of the cart? 🛵 You're over the limit, and it doesn't know when to stop.\n\nThe bar's length is your total against the free delivery amount. $18 of $25 is 72 percent. Add a cake and it's $36, which is 144 percent, so the bar gets longer than the line it runs on.\n\nOne line gives it an end:\n\n.bar {\n  max-width: 100%;\n}\n\nNow it fills up, reaches the end and stays there, however much you order.\n\nThe same goes for any bar that can pass its goal: steps in a day, water, money saved.\n\nSource: MDN, max-width.\n\nFollow for a one-line fix every day.\nWhat do you add to the cart just to get free delivery? 👇",
+ "keywords": [
+  "progress bar overflow css",
+  "css max-width 100%",
+  "free shipping progress bar",
+  "progress bar over 100 percent",
+  "cart progress bar css",
+  "progress bar goes outside container"
+ ],
+ "hashtags": [
+  "#css",
+  "#webdev",
+  "#uidesign",
+  "#ecommerce",
+  "#frontend"
+ ],
+ "sources": [
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/max-width",
+   "note": "MDN max-width: overrides width when width is larger; percentages refer to the containing block's width. Measured in Chromium 29 Dec: a bar of width 118 % in a 300 px track is 354 px wide and pokes out; with max-width: 100% it is 300 px."
+  }
+ ],
+ "series": {
+  "label": "FOOD APP, FILLING THE CART"
+ },
+ "qa": {
+  "subject": [
+   36,
+   138,
+   504,
+   618
+  ],
+  "palette": {
+   "look": "none",
+   "ground": [
+    "#121110"
+   ],
+   "lead": "#e8923a",
+   "support": [
+    "#223647",
+    "#3f9d62",
+    "#24222a",
+    "#d98a8a"
+   ],
+   "text": "#f2efe8",
+   "hot": "#d8392c"
+  }
+ },
+ "max_len": 25.5,
+ "mix": {
+  "fx_db": -11
+ },
+ "calm": {
+  "dur": 17,
+  "beats": [
+   [
+    0,
+    8.505200000000002,
+    "pizza, cake, and the bar leaves"
+   ],
+   [
+    8.505200000000002,
+    10.5364,
+    "the bar gets a limit"
+   ],
+   [
+    10.5364,
+    17,
+    "it stops at the end"
+   ]
+  ],
+  "steps": [
+   [
+    0,
+    8.4052
+   ],
+   [
+    8.4052,
+    17,
+    "loop"
+   ]
+  ],
+  "moves": [
+   [
+    8.355200000000002,
+    8.855200000000002,
+    "the rule arrives"
+   ]
+  ]
+ }
+}

@@ -8,6 +8,9 @@ Format (at most 6 lines):
 
 
 
+## 29 Dec 2026 ~22:00 IST · claude/trial-cartbar · 146-cartbar, the fourth of six web trials, into its render
+- A food app's free delivery bar grows out of the cart once the order is over the limit; max-width: 100% stops it. For Sat 2 Jan 12:00; 114-nightlogo stays that day's stand-in. scripts/blender/deliverybar.py makes the scooter, pizza and cake.
+
 ## 29 Dec 2026 ~21:00 IST · 144-splitstars, the second of six web trials, for approval
 - Thu 31 Dec 12:00: a five star hotel looks like four, because the last star drops to a second line. Rendered, stored, passed by the coordinator on twelve frames. 106-photoburst (approved) stands in until it is approved.
 - Lesson: a pale app screen fails the near-white check at phone size; use a dark app screen, or a photo at about 0.9 brightness.

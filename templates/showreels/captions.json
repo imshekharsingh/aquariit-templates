@@ -10742,6 +10742,47 @@
   "format": "showdown",
   "device": "home"
  },
+ "showreel-146-cartbar": {
+  "channel": "web",
+  "postOn": "2027-01-02",
+  "postAt": "12:00",
+  "hidden": true,
+  "askNote": "New trial. Please play it with sound. The studio checked the picture and the cover, but nobody has listened to the sound.",
+  "caption": "The free delivery bar just drove out of the cart? 🛵 You're over the limit, and it doesn't know when to stop.\n\nThe bar's length is your total against the free delivery amount. $18 of $25 is 72 percent. Add a cake and it's $36, which is 144 percent, so the bar gets longer than the line it runs on.\n\nOne line gives it an end:\n\n.bar {\n  max-width: 100%;\n}\n\nNow it fills up, reaches the end and stays there, however much you order.\n\nThe same goes for any bar that can pass its goal: steps in a day, water, money saved.\n\nSource: MDN, max-width.\n\nFollow for a one-line fix every day.\nWhat do you add to the cart just to get free delivery? 👇",
+  "aiLabel": false,
+  "about": "Web trial for Sat 2 Jan, fourth of six from an outside list of ideas: the free delivery bar grows past its track and out of the cart once the order is over the limit; max-width: 100% stops it at the end.",
+  "concept": "A food app's cart with a pizza and a strawberry cake; a small scooter rides the end of the free delivery bar out of the cart, then stops at the end of its track.",
+  "hashtags": [
+   "#css",
+   "#webdev",
+   "#uidesign",
+   "#ecommerce",
+   "#frontend"
+  ],
+  "keywords": [
+   "progress bar overflow css",
+   "css max-width 100%",
+   "free shipping progress bar",
+   "progress bar over 100 percent",
+   "cart progress bar css",
+   "progress bar goes outside container"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a red delivery scooter riding a green bar out of the cart",
+   "hookType": "question",
+   "lengthS": 19,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.5
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-146-cartbar.jpg"
+  }
+ },
  "showreel-114-nightlogo": {
   "channel": "web",
   "engine": "blender",
