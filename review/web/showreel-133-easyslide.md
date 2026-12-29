@@ -34,9 +34,9 @@ SCRIPT: You want twenty-one degrees, and you get twenty-four. Your finger was hi
 8. Sound: PASS: real recorded sounds, no music
 9. Payoff: PASS: "Three small motions: rise, click, spring back"; the voice says to send them to whoever built your slider
 10. Facts: PASS: MDN input type=range, step
-11. Post data: PASS: captions.json showreel-133-easyslide, channel web, postOn 2027-01-01 14:00, hidden true until the finish render; series Nº 90
+11. Post data: PASS: captions.json showreel-133-easyslide, channel web, postOn 2027-01-01 14:00, shown once stored; series Nº 90
 12. Review file: PASS: this file
-13. After the render: pending: not rendered yet
+13. After the render: PASS: rendered (run 52487159202), 26.0 s, sound gate -14.0 LUFS; every frame compared with a clean capture; coordinator passed the finished film in frames 29 Dec 15:02 IST; stored 29 Dec
 14. Cuts: PASS: AUTO FLOW: cuts 0
 15. Dead runs: PASS: AUTO FLOW: dead runs none
 16. Continuity: PASS: the same object from 0 to the end

@@ -2781,7 +2781,7 @@ export default {
         return html(loginPage(next, 'Wrong username or password.'), 401);
       }
       const next = safeNext(url.searchParams.get('next'));
-      if (await authed(request, env)) return go(next);
+      if (await validSession(env, cookieOf(request))) return go(next);   // the cookie only: a password in the header is counted below, never answered here
       return html(loginPage(next, ''));
     }
 

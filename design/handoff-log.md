@@ -8,6 +8,9 @@ Format (at most 6 lines):
 
 
 
+## 29 Dec 2026 ~15:20 IST · claude/project-thread-hz8qq0 · New cover for 133-easyslide
+- Cover art matches the new opening ("You want 21°. You get 24°."). The finished films of 133 and 138 passed the coordinator's look at 15:02 IST and are stored; captions, look lines and days come with "Run web (ongoing)" in one release.
+
 ## 29 Dec 2026 ~13:50 IST · claude/project-thread-hz8qq0 · 138-tvcinema, the one big web film, goes to its final render
 - New film: a living room split into a lifeless and a living TV menu; the room goes dark, then the film's colours fill it. Hidden until the finished film is stored and passed. No fixed day: the first web day after approval ("Run web" moves that day's film).
 - Calm check exception for this film only: coordinator's decision, client answered "Good" when asked about its pace. Its badge names the place, no number.
@@ -6006,4 +6009,6 @@ showreel-c3-why-escalator-brushes (Blender finish run 51511564870, 26.0 s, 38,63
 - 29 Dec 13:36 IST (app thread): Aquarii Technologies film 6 (showreel-aquarii-6-padlock), 2027-01-01 13:00, for approval.
 - 29 Dec 13:55 IST (app thread): Aquarii Technologies film 7 (showreel-aquarii-7-password), 2027-01-03 13:00, for approval.
 - 29 Dec 14:26 IST (app thread): Aquarii Technologies film 8 (showreel-aquarii-8-allow), 2027-01-05 13:00, for approval.
+- 29 Dec 2026 ~15:00 IST (web build thread): showreel-136-badgespill rendered, stored and shown in the app for approval, web trial Fri 1 Jan 12:00.
 - 29 Dec 14:55 IST (web): 136-nightphone (Wed 30 Dec, 14:00) goes into the app for approval, 125 stands in for it; 106-headshake moves to Sat 9 Jan and 97-listsort to Wed 6 Jan, both hidden and rendering again with a bright title and no number; Lab row web-headshake removed.
+- 29 Dec 15:30 IST (web): 138-tvcinema (TV menus) for approval on Wed 30 Dec, 125 stands in; 136-nightphone moves to Thu 31 Dec, 110 stands in; 107-innerradius moves to Mon 11 Jan, hidden, renders again; 133 (Fri 1 Jan) with its new opening for approval.

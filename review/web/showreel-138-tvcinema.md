@@ -1,4 +1,4 @@
-# showreel-138-tvcinema (main web reel Nº None, post Sun 3 Jan 14:00 IST)
+# showreel-138-tvcinema (main web reel Nº None, post Wed 30 Dec 14:00 IST)
 
 ## REEL CARD (studio-handover)
 IDEA: a good TV menu turns the living room into a cinema before any film starts; three small moves do it, and they work on any row of pictures
@@ -34,9 +34,9 @@ SCRIPT: Why do TV menus feel switched off? Good ones feel like a real cinema. Sa
 8. Sound: PASS: real recorded sounds, no music
 9. Payoff: PASS: The film hasn't started. The cinema has.
 10. Facts: PASS: Android Developers Focus system for TV; MDN :focus-within
-11. Post data: PASS: captions.json showreel-138-tvcinema, channel web, postOn 2027-01-03 14:00, hidden true until the finish render; series Nº None
+11. Post data: PASS: captions.json showreel-138-tvcinema, channel web, postOn 2027-01-03 14:00, shown once stored; series Nº None
 12. Review file: PASS: this file
-13. After the render: pending: not rendered yet
+13. After the render: PASS: rendered (run 52487144377), 30.0 s, sound gate -14.0 LUFS; every frame compared with a clean capture; coordinator passed the finished film in frames 29 Dec 15:02 IST; stored 29 Dec
 14. Cuts: PASS: AUTO FLOW: cuts 0
 15. Dead runs: PASS: AUTO FLOW: dead runs none
 16. Continuity: PASS: the same object from 0 to the end

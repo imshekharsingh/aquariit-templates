@@ -9748,13 +9748,13 @@
  },
  "showreel-107-innerradius": {
   "channel": "web",
-  "postOn": "2026-12-31",
+  "postOn": "2027-01-11",
   "postAt": "14:00",
-  "hidden": false,
-  "caption": "Nested rounded corners look a bit off? 🔘 The card and the photo inside it have the same radius, so it should match. It doesn't.\n\nTwo equal curves, one inside the other, have different centres. With a 20 px gap, the corner opens up to 28 px.\n\nTake the gap off the inner radius:\n\n.photo {\n  border-radius: calc(60px - 20px);\n}\n\nOuter radius minus the gap. Both curves now share one centre, so the gap is 20 px all the way round. If the gap is bigger than the outer radius, use 0.\n\nWorks on cards, buttons and photos.\n\nSource: MDN, border-radius and calc().\n\nSend this to whoever draws your cards.\n\nFollow for a one-line fix every day.\nDid you spot the corner before the red showed up? yes or no 👇",
+  "hidden": true,
+  "caption": "Rounded corners on a photo card look a bit off? 🔘 The card and the photo inside it have the same radius, so it should match. It doesn't.\n\nTwo equal curves, one inside the other, have different centres. With a 20 px gap, the corner opens up to 28 px.\n\nTake the gap off the inner radius:\n\n.photo {\n  border-radius: calc(60px - 20px);\n}\n\nOuter radius minus the gap. Both curves now share one centre, so the gap is 20 px all the way round. If the gap is bigger than the outer radius, use 0.\n\nWorks on cards, buttons and photos.\n\nSource: MDN, border-radius and calc().\n\nSend this to whoever draws your cards.\n\nFollow for a one-line fix every day.\nDid you spot the corner before the red showed up? yes or no 👇",
   "aiLabel": false,
-  "about": "A photo inside a card with the same corner radius: the gap is 20 px on the sides and 28 px in the corners, because the two curves have different centres. Fix: inner radius = outer radius minus the gap. Main web reel for Thu 31 Dec.",
-  "concept": "Main web reel Thu 31 Dec, the November look (design/nov-look.md, house web-nov-classic). A photo inside a rounded card; a steel ball rolls round the gap and rattles in the corners, where the gap is 28 px instead of 20; inner radius = outer radius - gap makes the lane even and the ball runs clean.",
+  "about": "A photo inside a card with the same corner radius: the gap is 20 px on the sides and 28 px in the corners, because the two curves have different centres. Fix: inner radius = outer radius minus the gap. Main web reel for Mon 11 Jan.",
+  "concept": "Main web reel Mon 11 Jan, the November look (design/nov-look.md, house web-nov-classic). A photo inside a rounded card; a steel ball rolls round the gap and rattles in the corners, where the gap is 28 px instead of 20; inner radius = outer radius - gap makes the lane even and the ball runs clean.",
   "hashtags": [
    "#css",
    "#uidesign",
@@ -9785,14 +9785,7 @@
   "cover": {
    "image": "scripts/cover/art/showreel-107-innerradius.jpg"
   },
-  "looked": {
-   "ok": true,
-   "line": "The ball rolling through the fat red corners makes the uneven gap obvious, and the 20 and 28 px prove it.",
-   "by": "coordinator 25 Dec 00:02 IST (frames)",
-   "at": "2026-12-24T18:32:00Z"
-  },
-  "askNote": "New reel. Please play it with sound. The studio checked the picture and the cover, but nobody has listened to the sound.",
-  "standsInFor": "showreel-110-menuunder"
+  "askNote": "Same reel with a brighter title, the place on top and no number. Please play it with sound."
  },
  "showreel-108-flipback": {
   "channel": "web",
@@ -9933,7 +9926,8 @@
    "by": "coordinator 28 Dec 18:23 IST (frames)",
    "at": "2026-12-28T12:53:52Z"
   },
-  "askNote": "Meant to replace the rounded corners reel you approved for Thursday. Approve this one and the rounded corners reel stays back by itself; only one goes up. If you don't, the rounded corners reel goes up as planned. Please play it with sound: nobody has listened to it yet."
+  "askNote": "Meant to replace the rounded corners reel you approved for Thursday. Approve this one and the rounded corners reel stays back by itself; only one goes up. If you don't, the rounded corners reel goes up as planned. Please play it with sound: nobody has listened to it yet.",
+  "standsInFor": "showreel-136-nightphone"
  },
  "showreel-111-ringstart": {
   "channel": "web",
@@ -13091,7 +13085,7 @@
    "at": "2026-12-28T13:36:40Z"
   },
   "askNote": "Meant to replace the shaking header reel you approved for Wednesday. Approve this one and the shaking header reel stays back by itself; only one goes up. If you don't, the shaking header reel goes up as planned. Please play it with sound: nobody has listened to it yet.",
-  "standsInFor": "showreel-136-nightphone"
+  "standsInFor": "showreel-138-tvcinema"
  },
  "showreel-127-goodtap": {
   "channel": "web",
@@ -13249,7 +13243,14 @@
   "channel": "web",
   "postOn": "2027-01-01",
   "postAt": "12:00",
-  "hidden": true,
+  "hidden": false,
+  "looked": {
+   "ok": true,
+   "line": "The number 128 spills out of its red circle, then three small changes make the badge grow around it. The fault is clear in the first second. Please play it with sound.",
+   "by": "coordinator 29 Dec 14:56 IST (frames)",
+   "at": "2026-12-29T09:26:00Z"
+  },
+  "askNote": "New trial. Please play it with sound. The studio checked the picture and the cover, but nobody has listened to the sound.",
   "caption": "Number spills out of your notification badge? 🔔 9 fits, 42 just fits, and at 128 the digits hang over both sides of the red circle.\n\nThe badge has a fixed width, so the number has nowhere to go. Three small changes:\n\n.badge {\n  box-sizing: border-box;\n  height: 20px;\n  min-width: 20px;\n  padding: 0 5px;\n  border-radius: 99px;\n}\n\nmin-width lets it grow. The padding gives the digits room. And a big radius keeps the ends round, because 50% turns a wide badge into an egg.\n\n9 is still a perfect circle, 128 is a neat pill.\n\nWorks on carts, inboxes and filter counters too.\n\nSource: MDN, min-width and border-radius.\n\nFollow for a one-line fix every day.\nWhat should we fix next? Tell us what bugs you on your phone 👇",
   "aiLabel": false,
   "about": "Previous-style web trial for Fri 1 Jan: 128 spills out of a red number badge because its width is fixed; min-width, padding and a big radius turn it into a neat pill.",
@@ -14977,10 +14978,10 @@
   "postOn": "2027-01-01",
   "postAt": "14:00",
   "hidden": false,
-  "caption": "Three small motions that make a slider easy to set 🌡️\n\n1. The number rises above your finger, so your finger doesn't hide it\n.value { transition: translate .25s, scale .25s; }\n.slider:active .value { translate: 0 -76px; scale: 3.4; }\n\n2. The knob clicks into whole steps\n<input type=\"range\" min=\"16\" max=\"26\" step=\"1\">\n\n3. Pull past the end: it gives a little, then springs back when you let go\n.knob { transition: translate .4s cubic-bezier(.3, 1.6, .6, 1); }\nThe pull itself needs a few lines of JavaScript: move the knob less and less, the further the finger goes.\n\nKeep the real input under your own design, so the arrow keys still work.\n\nSource: MDN, input type=\"range\".\n\nSend these to whoever built your slider.\n\nFollow for a one-line fix every day.\nWhich slider annoys you most? 👇",
+  "caption": "You want 21°, you get 24°, because your finger was hiding the number 🌡️ Three small motions fix that.\n\n1. The number rises above your finger, so your finger doesn't hide it\n.value { transition: translate .25s, scale .25s; }\n.slider:active .value { translate: 0 -76px; scale: 3.4; }\n\n2. The knob clicks into whole steps\n<input type=\"range\" min=\"16\" max=\"26\" step=\"1\">\n\n3. Pull past the end: it gives a little, then springs back when you let go\n.knob { transition: translate .4s cubic-bezier(.3, 1.6, .6, 1); }\nThe pull itself needs a few lines of JavaScript: move the knob less and less, the further the finger goes.\n\nKeep the real input under your own design, so the arrow keys still work.\n\nSource: MDN, input type=\"range\".\n\nSend these to whoever built your slider.\n\nFollow for a one-line fix every day.\nWhich slider annoys you most? 👇",
   "aiLabel": false,
-  "about": "Three small motions that make a slider easy to set: rise, click, spring back. On a real thermostat. Main web reel for Fri 1 Jan.",
-  "concept": "Main web reel Fri 1 Jan, one real 3D object. A round thermostat on a dark wall: the number rises above the finger, the knob clicks from degree to degree, and at the end of the track it gives a little and springs back; the glass and the wall warm up with it.",
+  "about": "You want 21 degrees and get 24, because your finger hides the number. Three small motions that fix it: rise, click, spring back. On a real thermostat. Main web reel for Fri 1 Jan.",
+  "concept": "Main web reel Fri 1 Jan, one real 3D object. A round thermostat on a dark wall. A finger wants 21 degrees and gets 24, because it covers the number. Then the good one: the number rises above the finger, the knob clicks from degree to degree, and at the end of the track it gives a little and springs back; the glass and the wall warm up with it.",
   "hashtags": [
    "#uidesign",
    "#microinteractions",
@@ -15000,24 +15001,24 @@
   "palette": "black",
   "style": {
    "firstSecondTension": "yes",
-   "hero": "a round thermostat whose number rises above the finger",
+   "hero": "a finger covering the number on a round thermostat",
    "hookType": "question",
-   "lengthS": 21,
+   "lengthS": 26,
    "look": "dark",
    "payoff": "tip",
    "shotChanges": 0,
    "source": "plan",
-   "wordsPerS": 2.6
+   "wordsPerS": 2.4
   },
   "cover": {
    "image": "scripts/cover/art/showreel-133-easyslide.jpg"
   },
-  "askNote": "New for this day: a real thermostat on a dark wall instead of a flat card. For Fri 1 Jan it replaces the popup reel, which steps back once you approve this one. Please play it with sound: nobody has listened to it yet.",
+  "askNote": "New opening: you want 21°, you get 24°, because your finger was hiding the number. It replaces the version you saw here before. Please play it with sound: nobody has listened to it yet.",
   "looked": {
    "ok": true,
-   "line": "Looked at the finished film's opening and one frame per second on 29 Dec, 11:01 AM IST: the slider's three motions are easy to see, the dark wall and warm glass hold to the end, no visible faults. Sound not heard.",
-   "by": "coordinator 29 Dec 11:01 IST (frames)",
-   "at": "2026-12-29T05:35:18Z"
+   "line": "You want 21 degrees and get 24, because your finger hides the number. Three small motions fix it. Please play it with sound. Looked at 29 Dec, 3:02 PM IST.",
+   "by": "coordinator 29 Dec 15:02 IST (frames)",
+   "at": "2026-12-29T09:55:00Z"
   }
  },
  "showreel-toggle-37-sketch-lamp": {
@@ -15166,12 +15167,12 @@
  },
  "showreel-138-tvcinema": {
   "channel": "web",
-  "postOn": "2027-01-03",
+  "postOn": "2026-12-30",
   "postAt": "14:00",
-  "hidden": true,
+  "hidden": false,
   "caption": "Why do TV menus feel switched off? 🎬\n\nSame TV, same films. How an app moves matters more than how it looks.\n\nHave a row of pictures in your app? Films, shoes, albums? Paste this into the AI tool you use, and change what's in [brackets]:\n\nMy app is [a film app]. It has a row of pictures: [films].\nMake picking one feel like the cinema:\n1. The picture I pick steps forward: 1.5 times bigger, with a soft shadow.\n2. The other pictures go dark, down to 30%, and the page around them goes dark too.\n3. The picked picture then fills the background, and its colours glow softly over the whole page, behind everything.\nEvery change takes about half a second, with no jump when I move fast.\nIt works with arrow keys, mouse and touch, and stays calm for people who turned motion off.\nChange nothing else. If you can't see my app, make one small page I can try.\n\nPrefer to write it yourself?\n.card:focus { scale: 1.5; }\n.row:focus-within .card:not(:focus) { opacity: .3; }\n.glow { filter: blur(60px); }\n(.glow is a copy of the picked picture, behind the page)\n\nFollow for small motions that feel good.\nHow long does it take you to pick a film? 👇",
   "aiLabel": false,
-  "about": "Three small moves that make a TV menu feel like the cinema: step forward, go dark, fill the room with colour. Main web reel for Sun 3 Jan.",
+  "about": "Three small moves that make a TV menu feel like the cinema: step forward, go dark, fill the room with colour. Main web reel for Wed 30 Dec.",
   "concept": "Main web reel, one real room. A TV menu seen from the sofa, half lifeless and half alive: the picked film steps forward, the others and the whole room go dark, then the film's colours fill the room.",
   "hashtags": [
    "#uidesign",
@@ -15204,7 +15205,13 @@
   "cover": {
    "image": "scripts/cover/art/showreel-138-tvcinema.jpg"
   },
-  "askNote": "The TV menu film. Please play it with sound: nobody has listened to it yet."
+  "askNote": "The TV menu film you said \"Good\" to, now finished at full quality. Please play it with sound: nobody has listened to it yet.",
+  "looked": {
+   "ok": true,
+   "line": "Why do TV menus feel switched off? Three small moves turn the same menu into a cinema. The room going dark and then filling with colour is the best moment we've made for web. Please play it with sound. Looked at 29 Dec, 3:02 PM IST.",
+   "by": "coordinator 29 Dec 15:02 IST (frames)",
+   "at": "2026-12-29T09:55:00Z"
+  }
  },
  "showreel-137-goodpause": {
   "channel": "web",
@@ -15250,13 +15257,13 @@
  },
  "showreel-136-nightphone": {
   "channel": "web",
-  "postOn": "2026-12-30",
+  "postOn": "2026-12-31",
   "postAt": "14:00",
   "hidden": false,
   "caption": "Booking a cabin in bed, dark mode on, and four boxes still glare at you? 🌙\n\nThe app painted its own page dark. But the date, the list, the tick box and the scroll bar are drawn by your browser, and nobody told it to go dark.\n\nIf you built it, one line fixes all four:\n\n:root {\n  color-scheme: dark;\n}\n\nPage has a light and a dark version? Use color-scheme: light dark, and it follows the visitor's setting. Anything you gave your own colours stays as you made it.\n\nWorks in every major browser.\n\nSource: MDN, color-scheme.\n\nSend this to whoever built the app that glares at you.\n\nFollow for a one-line fix every day.\nWhat bugs you on your phone at night? 👇",
   "aiLabel": false,
-  "about": "Dark mode is on, but four boxes stay bright: the browser draws the date, the list, the tick box and the note, and nobody told it the page is dark; color-scheme: dark. Main web reel for Wed 30 Dec, a real phone in bed.",
-  "concept": "Main web reel Wed 30 Dec with one real 3D object (scripts/blender/nightphone.py): a phone on a bed in a dark room. A finger switches dark mode on: the page goes dark, but four boxes stay bright and light up the folds of the duvet; with color-scheme: dark they go dark one by one, and so does the room.",
+  "about": "Dark mode is on, but four boxes stay bright: the browser draws the date, the list, the tick box and the note, and nobody told it the page is dark; color-scheme: dark. Main web reel for Thu 31 Dec, a real phone in bed.",
+  "concept": "Main web reel Thu 31 Dec with one real 3D object (scripts/blender/nightphone.py): a phone on a bed in a dark room. A finger switches dark mode on: the page goes dark, but four boxes stay bright and light up the folds of the duvet; with color-scheme: dark they go dark one by one, and so does the room.",
   "hashtags": [
    "#css",
    "#darkmode",
@@ -15288,7 +15295,7 @@
   "cover": {
    "image": "scripts/cover/art/showreel-136-nightphone.jpg"
   },
-  "askNote": "New version of Wednesday's dark mode reel: a real phone in bed at night. You see dark mode go on, and four boxes still shine at you. Approve this one and the flat one you approved stays back. If you don't, the flat one goes up as planned. Please play it with sound: nobody has listened to it yet.",
+  "askNote": "New version of the dark mode reel, now for Thursday: a real phone in bed at night. You see dark mode go on, and four boxes still shine at you. Approve this one and the menu under the card reel stays back. If you don't, that one goes up as planned. Please play it with sound: nobody has listened to it yet.",
   "looked": {
    "ok": true,
    "line": "Late at night in bed, dark mode goes on, but four boxes still shine. One line fixes all of them. Please play it with sound. Looked at 29 Dec, 3:04 PM IST.",

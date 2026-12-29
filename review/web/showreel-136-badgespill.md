@@ -35,7 +35,7 @@ SCRIPT: Why does 128 spill out of your badge? The circle's width is fixed, so a 
 10. Facts: PASS: MDN min-width and border-radius; every width measured in Chromium 29 Dec
 11. Post data: PASS: captions.json showreel-136-badgespill, channel web, postOn 2027-01-01 12:00; trial, no series number
 12. Review file: PASS: this file
-13. After the render: PENDING
+13. After the render: PASS: builder looked at the finished film 8 pictures a second plus three full-size frames, 29 Dec; same voice as the draft, -14.0 LUFS, true peak -2.8 dBTP; coordinator passed the frames 14:56 IST; sound not heard by anyone
 16. Continuity: PASS: the same badge from 0 to the end
 17. Strobes: PASS: AUTO FLOW: strobes 0
 18. Element sound (web): PASS: every number and change has a cue (buildCues)
