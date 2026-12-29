@@ -13249,7 +13249,14 @@
   "channel": "web",
   "postOn": "2027-01-01",
   "postAt": "12:00",
-  "hidden": true,
+  "hidden": false,
+  "looked": {
+   "ok": true,
+   "line": "The number 128 spills out of its red circle, then three small changes make the badge grow around it. The fault is clear in the first second. Please play it with sound.",
+   "by": "coordinator 29 Dec 14:56 IST (frames)",
+   "at": "2026-12-29T09:26:00Z"
+  },
+  "askNote": "New trial. Please play it with sound. The studio checked the picture and the cover, but nobody has listened to the sound.",
   "caption": "Number spills out of your notification badge? 🔔 9 fits, 42 just fits, and at 128 the digits hang over both sides of the red circle.\n\nThe badge has a fixed width, so the number has nowhere to go. Three small changes:\n\n.badge {\n  box-sizing: border-box;\n  height: 20px;\n  min-width: 20px;\n  padding: 0 5px;\n  border-radius: 99px;\n}\n\nmin-width lets it grow. The padding gives the digits room. And a big radius keeps the ends round, because 50% turns a wide badge into an egg.\n\n9 is still a perfect circle, 128 is a neat pill.\n\nWorks on carts, inboxes and filter counters too.\n\nSource: MDN, min-width and border-radius.\n\nFollow for a one-line fix every day.\nWhat should we fix next? Tell us what bugs you on your phone 👇",
   "aiLabel": false,
   "about": "Previous-style web trial for Fri 1 Jan: 128 spills out of a red number badge because its width is fixed; min-width, padding and a big radius turn it into a neat pill.",
