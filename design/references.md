@@ -203,6 +203,11 @@ Ref 77 (29 Dec 2026, owner upload 13:25 IST, any channel). One small black butto
 - RS-77-2 proposed, not chosen: re.toggle, Sun 10 Jan, a round object in a real material, three touches about 2.5 s apart, each changing the middle and the light of the scene, about 12 s
 - Not taken: the dial itself, tiny and sideways words, the rainbow glow, the drawn hand, the song, its pace
 
+Ref 78 (29 Dec 2026, owner upload 15:44 IST, any channel; note, dictated, read as: use it for better visualisation of data). uxmurad: four leave days in a white bar are dragged beside two days off, yellow fills the gained days, the 4 rolls to 10; about 7.8 s, loops, 264 likes, 636 saves, 117 sends (views and age unknown). LOOKED at 1 frame a second, 4 full-size stills, strips at 8 and moments at 15 frames a second:
+- RS-78-1 the lesson: one thing is moved, the gain fills in with ONE colour that means only the gain, one large number rolls at the same moment, then about a second of rest; back to the first picture
+- RS-78-2 proposed, not chosen: web, after 137 and after 138 has been read: drag bedtime earlier, the gained sleep fills in, 5 rolls to 7.5 hours
+- Not taken: the calendar, the leave-days idea, the orange glow, tiny grey words, the paper pieces, the still first half second
+
 ## R-ref 6 Dec 2026 · ids 31, 32, 34-38 (owner uploads 5-6 Dec; asks refs run 47633251742, 8-frame sheets only, not lab-measured; report design/archive/refs-report-2026-12-06b.md)
 Fit by theme (client rule 6 Dec, we pick the channel): web 31, 34, 36, 37, 38; tech 32; Turns Out 35 (web second). Pattern refs for the 7 Dec reels: web 37 (one component through its states, one headline a beat, dark), tech 32 (chapter rail with a sliding pill, look-alike cards edge to edge at 0 s, compare table that loops back), Turns Out 35 (one beam under the object that tips per beat with a mono readout; on Turns Out the red pencil line is the beam). Refs 34, 36, 38 carry "AI content" or AI-profile labels: motion ideas only. Ref 34 (client): toggle animations as transition elements, a later kit test. Not lab-measured yet: run refs-study on 32, 35, 37 when a number is needed.
 
