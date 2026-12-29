@@ -1,0 +1,110 @@
+{
+ "name": "showreel-144-splitstars",
+ "seek": "scripts/explainer/144-splitstars.html",
+ "style": "Dark ink page, one real-looking object: a hotel in a booking app on a phone with five big gold stars; the fifth star falls to a second line, on a smaller phone two fall, and one line keeps all five in a row at every width",
+ "dur": 22.3,
+ "fps": 60,
+ "grain": 4,
+ "vignette": true,
+ "cover": 0.7,
+ "voice": {
+  "text": "Why does this five star hotel look like four? On a smaller phone, it looks like three. Stars wrap like words, and the last ones fall. Here's the fix: put them in a flex row. Now they all get smaller, and share one line. Five stars, on every phone.",
+  "voice": "af_heart",
+  "speed": 0.85,
+  "gap": [
+   0.66,
+   0.74,
+   0.7,
+   0.66,
+   0.66
+  ]
+ },
+ "sound": "real",
+ "caption": "A five star hotel that looks like four? ⭐ The last star has dropped to a line of its own, and on a smaller phone two of them drop.\n\nSmall icons in a row behave like words in a sentence. When the line is full, the next one goes to a new line.\n\nOne line keeps them together:\n\n.stars {\n  display: flex;\n}\n\nNow the five share one row, and when the screen gets narrow they all shrink a little instead.\n\nThat works for stars drawn as SVG icons. If yours are image files, add this too:\n\n.stars img {\n  min-width: 0;\n  object-fit: contain;\n}\n\nSource: MDN, flex.\n\nFollow for a one-line fix every day.\nWhat did an app get wrong on your last hotel booking? 👇",
+ "keywords": [
+  "star rating css",
+  "stars wrap to second line",
+  "css display flex row",
+  "five star rating icons",
+  "flex shrink icons",
+  "keep icons on one line css"
+ ],
+ "hashtags": [
+  "#css",
+  "#flexbox",
+  "#webdev",
+  "#uidesign",
+  "#frontend"
+ ],
+ "sources": [
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/flex-shrink",
+   "note": "MDN flex-shrink. Measured in Chromium 29 Dec: five 32 px SVG stars in 160 px stand on 2 rows; with display: flex they stand on 1 row, and in 130 px each becomes 26 px wide. The same with img does not shrink (30 px over) until min-width: 0."
+  }
+ ],
+ "series": {
+  "label": "BOOKING APP, PICKING A HOTEL"
+ },
+ "qa": {
+  "subject": [
+   36,
+   138,
+   504,
+   618
+  ],
+  "palette": {
+   "look": "none",
+   "ground": [
+    "#121110"
+   ],
+   "lead": "#ffb02a",
+   "support": [
+    "#1f2c38",
+    "#d9cfc0",
+    "#3f7f9c",
+    "#35323c"
+   ],
+   "text": "#f2efe8",
+   "hot": "#d9593a"
+  }
+ },
+ "max_len": 25.5,
+ "calm": {
+  "dur": 19.572799999999997,
+  "beats": [
+   [
+    0,
+    9.5738,
+    "four and one, then three and two"
+   ],
+   [
+    9.5738,
+    11.5998,
+    "one row"
+   ],
+   [
+    11.5998,
+    19.572799999999997,
+    "every width, five in a row"
+   ]
+  ],
+  "steps": [
+   [
+    0,
+    9.473799999999999
+   ],
+   [
+    9.473799999999999,
+    19.572799999999997,
+    "loop"
+   ]
+  ],
+  "moves": [
+   [
+    9.4238,
+    9.9238,
+    "the rule arrives"
+   ]
+  ]
+ }
+}

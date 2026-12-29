@@ -13266,6 +13266,47 @@
   },
   "askNote": "New reel. Please play it with sound. The studio checked the picture and the cover, but nobody has listened to the sound."
  },
+ "showreel-144-splitstars": {
+  "channel": "web",
+  "postOn": "2026-12-31",
+  "postAt": "12:00",
+  "hidden": true,
+  "askNote": "New trial. Please play it with sound. The studio checked the picture and the cover, but nobody has listened to the sound.",
+  "caption": "A five star hotel that looks like four? ⭐ The last star has dropped to a line of its own, and on a smaller phone two of them drop.\n\nSmall icons in a row behave like words in a sentence. When the line is full, the next one goes to a new line.\n\nOne line keeps them together:\n\n.stars {\n  display: flex;\n}\n\nNow the five share one row, and when the screen gets narrow they all shrink a little instead.\n\nThat works for stars drawn as SVG icons. If yours are image files, add this too:\n\n.stars img {\n  min-width: 0;\n  object-fit: contain;\n}\n\nSource: MDN, flex.\n\nFollow for a one-line fix every day.\nWhat did an app get wrong on your last hotel booking? 👇",
+  "aiLabel": false,
+  "about": "Web trial for Thu 31 Dec, second of six from an outside list of ideas: a five star hotel looks like four because the last star drops to a second line; display: flex keeps the five in one row.",
+  "concept": "A hotel by the sea in a booking app on a phone, five big gold stars; the fifth hops for the gap and drops back, on a smaller phone two fall, then one row at every width.",
+  "hashtags": [
+   "#css",
+   "#flexbox",
+   "#webdev",
+   "#uidesign",
+   "#frontend"
+  ],
+  "keywords": [
+   "star rating css",
+   "stars wrap to second line",
+   "css display flex row",
+   "five star rating icons",
+   "flex shrink icons",
+   "keep icons on one line css"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "five glossy gold stars under a photo of a seaside hotel, the fifth fallen to its own line",
+   "hookType": "question",
+   "lengthS": 22,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.5
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-144-splitstars.jpg"
+  }
+ },
  "showreel-136-badgespill": {
   "channel": "web",
   "postOn": "2027-01-01",

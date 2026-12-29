@@ -8,6 +8,10 @@ Format (at most 6 lines):
 
 
 
+## 29 Dec 2026 ~20:30 IST · claude/trial-splitstars · 144-splitstars, the second of six web trials, into its render
+- A five star hotel in a booking app looks like four: the fifth star drops to a second line. For Thu 31 Dec 12:00; 106-photoburst stays that day's stand-in. scripts/blender/fivestar.py makes the hotel and the star.
+- Lesson: a pale app screen fails the near-white check at phone size; use a dark app screen, or a photo at about 0.9 brightness.
+
 ## 29 Dec 2026 ~19:00 IST · claude/project-thread-oy02ej · 142-whichcancel in the app for Mon 11 Jan
 - 142 is up for approval; 107-innerradius (hidden until 4 Jan) stands in for it. npm run check accepts one more follow line, only for web films posting from 6 Jan: "Follow for small details that make apps feel good." (design/follow-fix.md).
 
