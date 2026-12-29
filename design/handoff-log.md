@@ -8,6 +8,10 @@ Format (at most 6 lines):
 
 
 
+## 29 Dec 2026 ~15:30 IST · claude/tech-toothbrush · new Tech film: tired eyes (Tue 12 Jan)
+- showreel-tech-tired-eyes, scene scripts/blender/ey.py, words and mix in voiced/ (ey.json, mix_ey.py; no new recordings). In the render queue, hidden until it is stored and checked.
+- Health topic: worded "may not help", with the Cochrane review and the American Academy of Ophthalmology named in the post. Nobody has heard the sound.
+
 ## 29 Dec 2026 ~14:45 IST · claude/tech-toothbrush · new Tech film: two watches (Mon 11 Jan)
 - showreel-tech-two-watches, scene scripts/blender/hr.py, words and mix in voiced/ (hr.json, mix_hr.py; recordings 273401 and 154795 are CC0). In the render queue, hidden until it is stored and checked.
 - Rough draft passed by the coordinator; its four changes are in (a wooden hand from the first picture, "wrong by 3% / 6%", the arm runs at 6%, the strap picture waits for its words). Nobody has heard the sound.

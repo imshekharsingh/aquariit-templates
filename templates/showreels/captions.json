@@ -15482,5 +15482,55 @@
   "format": "quickmyth",
   "device": "wearables",
   "askNote": "Please play it with the sound on. The studio could only measure the sound, not hear it."
+ },
+ "showreel-tech-tired-eyes": {
+  "channel": "tech",
+  "engine": "blender",
+  "title": "Tired eyes after a day on the laptop?",
+  "note": "29 Dec 2026, thread 'Run Tech': made in Blender. Uploads only on the client's approval in the app.",
+  "postOn": "2027-01-12",
+  "postAt": "14:00",
+  "hidden": true,
+  "status": "finishing",
+  "aiLabel": false,
+  "caption": "Do blue light glasses work for tired eyes? They may not help. 👓\n\nA Cochrane review looked at 17 trials. Over a short time, blue light glasses may make no difference to tired eyes compared with plain lenses. The trials were small, so nobody can be sure yet.\n\nWhat eye doctors suggest instead:\n1. Every 20 minutes, look at something about 20 feet (6 m) away, for 20 seconds.\n2. Blink on purpose. We blink less when we stare at a screen, and eyes dry out.\n3. Sit about an arm's length from the screen, and look slightly down at it.\n\nGood to know:\nAlready own a pair? Wear them if you like them. Check what you own before you buy new.\nEyes still sore, red or blurry after a few days? See an eye doctor.\n\nThe eyes in the video are models.\n\nNot sponsored. Sources: Cochrane review 2023 and the American Academy of Ophthalmology.\n\nFollow to get more out of the gadgets you already own.\nLook up for 20 seconds now. What is the furthest thing you can see? 👇",
+  "about": "Why blue light glasses may not help tired eyes, and the free 20-20-20 habit eye doctors suggest.",
+  "keywords": [
+   "do blue light glasses work",
+   "tired eyes from screen",
+   "eye strain from laptop",
+   "20 20 20 rule",
+   "blue light glasses worth it",
+   "dry eyes from computer"
+  ],
+  "hashtags": [
+   "#bluelightglasses",
+   "#eyestrain",
+   "#202020rule",
+   "#laptoptips",
+   "#techtips"
+  ],
+  "sources": [
+   {
+    "title": "Cochrane review 2023: Blue-light filtering spectacle lenses",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37593770/"
+   },
+   {
+    "title": "aao.org: Are Blue Light-Blocking Glasses Worth It?",
+    "url": "https://www.aao.org/eye-health/tips-prevention/are-computer-glasses-worth-it"
+   }
+  ],
+  "cover": {
+   "image": "scripts/cover/art/showreel-tech-tired-eyes.jpg"
+  },
+  "style": {
+   "hookType": "question",
+   "look": "dark",
+   "hero": "two tired eyes behind a laptop",
+   "payoff": "check"
+  },
+  "format": "quickmyth",
+  "device": "laptop",
+  "askNote": "Please play it with the sound on. The studio could only measure the sound, not hear it."
  }
 }
