@@ -1,0 +1,64 @@
+{
+ "slides": [
+  {
+   "scene": "slow",
+   "head": [
+    "Is your website slow,",
+    "or just {o:far away?}"
+   ],
+   "foot": [
+    "Here is how to tell."
+   ],
+   "size": 90
+  },
+  {
+   "scene": "road",
+   "head": [
+    "Every click has",
+    "{o:to travel}"
+   ],
+   "foot": [
+    "The further away your customer is,",
+    "the longer each page takes."
+   ],
+   "size": 84
+  },
+  {
+   "scene": "clock",
+   "head": [
+    "Try it on",
+    "{b:mobile data}"
+   ],
+   "foot": [
+    "Turn Wi-Fi off, open your own site",
+    "and count the seconds."
+   ],
+   "size": 84
+  },
+  {
+   "scene": "near",
+   "head": [
+    "Put {b:copies} near",
+    "your customers"
+   ],
+   "foot": [
+    "The nearest copy answers.",
+    "{o:Often free.}"
+   ],
+   "size": 84
+  },
+  {
+   "scene": "endfast",
+   "head": [
+    "Does yours feel slow?",
+    "{b:Send us your website.}"
+   ],
+   "foot": [
+    "We'll tell you what",
+    "to fix first."
+   ],
+   "size": 84,
+   "logo": true
+  }
+ ]
+}

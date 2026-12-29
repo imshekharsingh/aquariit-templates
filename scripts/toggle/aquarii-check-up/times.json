@@ -1,0 +1,496 @@
+{
+ "scenes": [
+  {
+   "scene": "check",
+   "line": 0,
+   "at": 0.12,
+   "d": 2.82,
+   "w": [
+    [
+     "when",
+     0.12
+    ],
+    [
+     "did",
+     0.3
+    ],
+    [
+     "you",
+     0.42
+    ],
+    [
+     "last",
+     0.52
+    ],
+    [
+     "check",
+     0.68
+    ],
+    [
+     "your",
+     0.86
+    ],
+    [
+     "website",
+     1.0
+    ],
+    [
+     "here",
+     1.68
+    ],
+    [
+     "are",
+     1.78
+    ],
+    [
+     "three",
+     1.9
+    ],
+    [
+     "things",
+     2.04
+    ],
+    [
+     "to",
+     2.22
+    ],
+    [
+     "look",
+     2.4
+    ],
+    [
+     "at",
+     2.54
+    ]
+   ],
+   "from": 0,
+   "to": 3.1667
+  },
+  {
+   "scene": "lock",
+   "line": 1,
+   "at": 3.49,
+   "d": 3.68,
+   "w": [
+    [
+     "one",
+     3.49
+    ],
+    [
+     "does",
+     4.21
+    ],
+    [
+     "your",
+     4.29
+    ],
+    [
+     "browser",
+     4.43
+    ],
+    [
+     "say",
+     4.65
+    ],
+    [
+     "not",
+     5.19
+    ],
+    [
+     "secure",
+     5.43
+    ],
+    [
+     "fix",
+     6.29
+    ],
+    [
+     "that",
+     6.39
+    ],
+    [
+     "first",
+     6.61
+    ]
+   ],
+   "from": 3.1667,
+   "to": 7.4167
+  },
+  {
+   "scene": "cal",
+   "line": 2,
+   "at": 7.72,
+   "d": 3.95,
+   "w": [
+    [
+     "two",
+     7.72
+    ],
+    [
+     "when",
+     8.32
+    ],
+    [
+     "does",
+     8.38
+    ],
+    [
+     "your",
+     8.5
+    ],
+    [
+     "web",
+     8.6
+    ],
+    [
+     "address",
+     8.74
+    ],
+    [
+     "run",
+     8.92
+    ],
+    [
+     "out",
+     9.12
+    ],
+    [
+     "if",
+     9.52
+    ],
+    [
+     "it",
+     9.62
+    ],
+    [
+     "lapses",
+     9.72
+    ],
+    [
+     "your",
+     10.2
+    ],
+    [
+     "website",
+     10.28
+    ],
+    [
+     "and",
+     10.56
+    ],
+    [
+     "your",
+     10.8
+    ],
+    [
+     "email",
+     10.9
+    ],
+    [
+     "can",
+     11.08
+    ],
+    [
+     "stop",
+     11.28
+    ]
+   ],
+   "from": 7.4167,
+   "to": 9.3333
+  },
+  {
+   "scene": "lapse",
+   "at": 9.52,
+   "d": 2.15,
+   "w": [
+    [
+     "if",
+     9.52
+    ],
+    [
+     "it",
+     9.62
+    ],
+    [
+     "lapses",
+     9.72
+    ],
+    [
+     "your",
+     10.2
+    ],
+    [
+     "website",
+     10.28
+    ],
+    [
+     "and",
+     10.56
+    ],
+    [
+     "your",
+     10.8
+    ],
+    [
+     "email",
+     10.9
+    ],
+    [
+     "can",
+     11.08
+    ],
+    [
+     "stop",
+     11.28
+    ]
+   ],
+   "cut": 1,
+   "from": 9.3333,
+   "to": 11.9167
+  },
+  {
+   "scene": "racksok",
+   "line": 3,
+   "at": 12.22,
+   "d": 2.81,
+   "w": [
+    [
+     "three",
+     12.22
+    ],
+    [
+     "who",
+     12.7
+    ],
+    [
+     "has",
+     12.82
+    ],
+    [
+     "your",
+     12.94
+    ],
+    [
+     "backup",
+     13.06
+    ],
+    [
+     "and",
+     13.28
+    ],
+    [
+     "when",
+     13.62
+    ],
+    [
+     "did",
+     13.74
+    ],
+    [
+     "somebody",
+     13.86
+    ],
+    [
+     "last",
+     14.08
+    ],
+    [
+     "try",
+     14.42
+    ],
+    [
+     "it",
+     14.7
+    ]
+   ],
+   "from": 11.9167,
+   "to": 15.25
+  },
+  {
+   "scene": "endcheck",
+   "line": 4,
+   "at": 15.58,
+   "d": 3.42,
+   "w": [
+    [
+     "not",
+     15.58
+    ],
+    [
+     "sure",
+     15.76
+    ],
+    [
+     "about",
+     15.94
+    ],
+    [
+     "one",
+     16.1
+    ],
+    [
+     "of",
+     16.24
+    ],
+    [
+     "them",
+     16.34
+    ],
+    [
+     "send",
+     16.76
+    ],
+    [
+     "us",
+     16.86
+    ],
+    [
+     "your",
+     16.98
+    ],
+    [
+     "website",
+     17.1
+    ],
+    [
+     "and",
+     17.38
+    ],
+    [
+     "well",
+     17.7
+    ],
+    [
+     "tell",
+     17.92
+    ],
+    [
+     "you",
+     18.02
+    ],
+    [
+     "what",
+     18.16
+    ],
+    [
+     "to",
+     18.24
+    ],
+    [
+     "fix",
+     18.36
+    ],
+    [
+     "first",
+     18.52
+    ]
+   ],
+   "from": 15.25,
+   "to": 20.7
+  }
+ ],
+ "caps": [
+  {
+   "from": 0,
+   "to": 1.62,
+   "lines": [
+    "When did you last",
+    "{o:check your website?}"
+   ]
+  },
+  {
+   "from": 1.62,
+   "to": 3.1667,
+   "lines": [
+    "Here are {b:three things}",
+    "to look at."
+   ]
+  },
+  {
+   "from": 3.1667,
+   "to": 6.23,
+   "lines": [
+    "One. Does your browser",
+    "say, {o:not secure?}"
+   ]
+  },
+  {
+   "from": 6.23,
+   "to": 7.4167,
+   "lines": [
+    "{b:Fix that first.}"
+   ]
+  },
+  {
+   "from": 7.4167,
+   "to": 9.46,
+   "lines": [
+    "Two. When does your",
+    "{o:web address} run out?"
+   ]
+  },
+  {
+   "from": 9.46,
+   "to": 10.5,
+   "lines": [
+    "If it lapses, your website"
+   ]
+  },
+  {
+   "from": 10.5,
+   "to": 11.9167,
+   "lines": [
+    "and your email {o:can stop.}"
+   ]
+  },
+  {
+   "from": 11.9167,
+   "to": 13.22,
+   "lines": [
+    "Three. Who has",
+    "your {b:backup,}"
+   ]
+  },
+  {
+   "from": 13.22,
+   "to": 15.25,
+   "lines": [
+    "and when did somebody",
+    "{o:last try it?}"
+   ]
+  },
+  {
+   "from": 15.25,
+   "to": 16.7,
+   "lines": [
+    "Not sure about",
+    "one of them?"
+   ]
+  },
+  {
+   "from": 16.7,
+   "to": 17.32,
+   "lines": [
+    "{b:Send us your website,}"
+   ]
+  },
+  {
+   "from": 17.32,
+   "to": 19.15,
+   "lines": [
+    "and we'll tell you",
+    "what to {b:fix first.}"
+   ]
+  },
+  {
+   "from": 19.15,
+   "to": 21.7,
+   "lines": [
+    "{b:Message us}",
+    "your website link."
+   ]
+  }
+ ],
+ "end": 20.7,
+ "frames": 249
+}

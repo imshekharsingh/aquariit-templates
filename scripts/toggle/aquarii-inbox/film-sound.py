@@ -17,13 +17,13 @@ for k,q in enumerate(T['scenes']):
     n=q['scene']; a,b=q['from'],q['to']; W=lambda w:[x for x in q['w'] if x[0].startswith(w)][0][1]
     if k: pencil(a,.7)
     if n in('slow','endfast'): m.put(a,m.smp('clock_tick',0,b-a,1.,fi=.1,fo=.3),.12)
-    if n in('road','near') or n.startswith('end'): steps(a+.5,b-.4)
+    if n in('road','near') or n.startswith('end'): steps(a+.5,b-.4) if n!='road' else [m.hit(a+.4+i*.2,'wood1',.035,pre=.01,d=.12,rate=1.2+.05*(i%2)) for i in range(int((b-a-.6)/.2))]
     if n in('fake','hundred'): crowd(a,b,.16 if n=='fake' else .08)
     if n=='fake': pencil(W('arent')-.3,.9,.08,.9)
     if n=='hundred':
-        for i in range(8): m.hit(W('forty')-.1+i*.14,'tap1',.05,pre=.01,d=.12,rate=.9+.03*i)
+        for i in range(12): m.hit(W('in')+.4+i*.15,'tap1',.05,pre=.01,d=.12,rate=.9+.03*i)
     if n in('clock','phone'):
-        c=W('count')-.1
+        c=W('count')-.1 if n=='clock' else W('open')+.4
         for i in range(int((b-c)*2.5)): m.hit(c+(i+1)*.4,'tap2',.13,pre=.01,d=.12,rate=1.1-.12*(i%2))
         m.hit(W('off')+.05,'tap1',.1,pre=.01,d=.15)
     if n=='two': m.put(W('write')-.12,m.smp('pencil_write',.4,1.05,1.,lo=250,hi=6500,fi=.03,fo=.15),.16); m.hit(W('proof')+.15,'tap2',.2,pre=.01,d=.18,rate=.8)
@@ -34,10 +34,10 @@ for k,q in enumerate(T['scenes']):
             for i in range(4): m.hit(z+.1+i*.1,'tap1',.07,pre=.005,d=.09,rate=1.1)
             m.hit(z+.5,'metal_tap',.12,pre=.01,d=.25,rate=.8); z+=.75
     if n=='lapse': m.hit(W('website')+.2,'thud',.24,pre=.01,d=.4,hi=2500); pencil(W('email')-.05,.35,.14); 
-    if n=='racksok': m.hit(W('somebody')+.12,'tap2',.18,pre=.01,d=.18,rate=.8)
+    if n=='racksok': m.hit(W('when')+.32,'tap2',.18,pre=.01,d=.18,rate=.8)
     if n=='near':
         for i in range(3): m.hit(W('copies')+.05+i*.28,'wood1',.1,pre=.01,d=.25,rate=1+.06*i)
-    if n=='fakeline': crowd(a,b,.07); steps(W('buy'),b-.2,.06)
+    if n=='fakeline': crowd(a,b,.14); steps(W('buy'),b-.2,.06); m.hit(W('buy')+.12,'tap2',.2,pre=.01,d=.18,rate=.8)
     if n=='gate': m.hit(W('gate')-.2,'metal_tap',.12,pre=.01,d=.35,rate=.8); m.hit(W('gate')+.05,'wood2',.14,pre=.01,d=.3); steps(W('people')-.2,b-.2,.05)
     if n in('mail','mailgood'):
         s0,g=(.5+.12,.42) if n=='mail' else (.5+.12,.34); N=5 if n=='mail' else 8
@@ -47,8 +47,8 @@ for k,q in enumerate(T['scenes']):
     if n=='signed': m.hit(W('signature')+.08,'thud',.24,pre=.01,d=.35,hi=3000); m.hit(W('signature')+.08,'paper_slide1',.06,pre=.02,d=.25)
     if n=='lock': m.hit(W('fix')+.22,'metal_tap',.24,pre=.01,d=.35,rate=.75); m.hit(W('fix')+.23,'wood2',.14,pre=.01,d=.25)
     if n=='cal':
-        r=W('run'); z=(r-a-.5)/13
-        for i in range(13): m.hit(a+.5+(i+1)*z,'tap1',.045,pre=.01,d=.1,rate=1.1+.02*(i%3))
+        r=W('address')-.35; z=(r-a-.35)/13
+        for i in range(13): m.hit(a+.35+(i+1)*z,'tap1',.045,pre=.01,d=.1,rate=1.1+.02*(i%3))
         pencil(r,.5,.12)
     if n=='racksok': m.hit(W('backup')-.1,'metal_tap',.12,pre=.01,d=.3); m.hit(W('backup')+.45,'tap2',.14,pre=.01,d=.15,rate=.8)
     if n in('check','endcheck'): m.put(a+.4,m.smp('cloth1',0,.7,.8,fi=.15,fo=.3),.06)
