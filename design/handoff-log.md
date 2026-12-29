@@ -8,6 +8,10 @@ Format (at most 6 lines):
 
 
 
+## 29 Dec 2026 ~21:20 IST · claude/trial-cutdot · 145-cutdot, the third of six web trials, into its render
+- A cat's round chat photo cuts its red message dot in half, and a party hat loses its top. For Fri 1 Jan 12:00; 136-badgespill stays that day's stand-in. scripts/blender/partycat.py makes the cat and the hat.
+- Lesson: a cut "1" is not readable, open on a 3 with the slice falling. TEXT CLEAR can hit on edge pixels of a scaled round badge: will-change: transform on it settles them.
+
 ## 29 Dec 2026 ~19:45 IST · claude/trial-mappin · 143-pondpin, the first of six web trials from an outside list of ideas
 - Client 29 Dec: the daily web trials test the ideas of an outside analysis he pasted, from Wed 30 Dec; main reels keep our direction. 143-pondpin (a cafe's map pin stands in the duck pond, then in the sea) is for Wed 30 Dec 13:00; 105-menugap stays that day's stand-in.
 - scripts/blender/pondtown.py makes the town, the pin and the duck. A pin's place is the real CSS arithmetic: 100 x 134 px, left and top on the roof.

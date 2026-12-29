@@ -251,6 +251,14 @@
    "house": "web-nov-classic"
   },
   {
+   "scene": "145-cutdot.html",
+   "set": "#121110 ground, a ginger cat on teal in a dark blue chat; red only on the dot and the hat ball",
+   "hero": "#d8392c",
+   "ground": "#121110",
+   "date": "2027-01-01",
+   "house": "web-nov-classic"
+  },
+  {
    "scene": "136-badgespill.html",
    "set": "web-nov-classic (the November look: #121110 ground, amber #ffb547, fault red #ff5a4a)",
    "hero": "#ffb547",

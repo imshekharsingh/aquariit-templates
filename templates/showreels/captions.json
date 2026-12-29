@@ -13313,6 +13313,47 @@
    "image": "scripts/cover/art/showreel-143-pondpin.jpg"
   }
  },
+ "showreel-145-cutdot": {
+  "channel": "web",
+  "postOn": "2027-01-01",
+  "postAt": "12:00",
+  "hidden": true,
+  "askNote": "New trial. Please play it with sound. The studio checked the picture and the cover, but nobody has listened to the sound.",
+  "caption": "The red dot on your friend's photo is cut in half? ✂️ Even a New Year hat loses its top.\n\nSomeone made the photo round by cutting everything that sticks out of its box. The dot sits on the edge of that box, so it gets cut too.\n\nCut the photo, not the box:\n\n.pic {\n  position: relative;\n  overflow: visible;\n}\n\n.pic img {\n  border-radius: 50%;\n}\n\nThe photo stays round by itself, and whatever sits on top of it stays whole.\n\nIf the dot is still cut, look one box further out: a list that scrolls cuts whatever sticks out of it as well. Give that list a little padding.\n\nSource: MDN, overflow.\n\nFollow for a one-line fix every day.\nFive new messages. A, open them now, or B, leave the dot? 👇",
+  "aiLabel": false,
+  "about": "Web trial for Fri 1 Jan, third of six from an outside list of ideas: the red message dot on a round photo is cut in half; overflow: visible on the box and the round corners on the photo itself keep it whole.",
+  "concept": "A chat on New Year's Day: a ginger cat in a round photo, its red dot sliced by the circle, a New Year hat that loses its top, then both whole.",
+  "hashtags": [
+   "#css",
+   "#webdev",
+   "#uidesign",
+   "#avatar",
+   "#frontend"
+  ],
+  "keywords": [
+   "notification badge cut off css",
+   "overflow hidden cuts badge",
+   "avatar with notification dot css",
+   "round avatar border radius",
+   "css overflow visible",
+   "badge on profile picture css"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a cat in a round chat photo with its red message dot sliced off at the edge",
+   "hookType": "question",
+   "lengthS": 20,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.5
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-145-cutdot.jpg"
+  }
+ },
  "showreel-136-badgespill": {
   "channel": "web",
   "postOn": "2027-01-01",
