@@ -326,6 +326,33 @@
       "first_line": "Clock widget hand swings all the way back at 12? 🕛 For a moment the clock runs backwards, once a lap, every lap.",
       "why": "Experiment one-part (morning audit 28 Dec, kit K19): one big part repeats its fault until the fix; read Tue 5 Jan at 48 h: 55 %+ watched and 35 % or fewer leaving in 3 s = a normal shape (open-items 95)",
       "since": "2026-12-29T06:40:00Z"
+    },
+    {
+      "day": "2027-01-05",
+      "at": "12:00",
+      "reel": "showreel-108-flipback",
+      "kind": "experiment",
+      "first_line": "Coffee card shows its text backwards? ☕ The front should be on top, but you get the back, mirrored.",
+      "why": "Finished former main web reel used as the previous-style trial of the day (one trial a day, client 29 Dec); opening words name an everyday thing, no series number. Judge at 48 h against the new-look trials of the days beside it",
+      "since": "2026-12-29T09:15:00Z"
+    },
+    {
+      "day": "2027-01-07",
+      "at": "12:00",
+      "reel": "showreel-111-ringstart",
+      "kind": "experiment",
+      "first_line": "Timer ring filling from the side? ⏲️ You expect it to start at the top, like a clock.",
+      "why": "Finished former main web reel used as the previous-style trial of the day (one trial a day, client 29 Dec); opening words name an everyday thing, no series number. Judge at 48 h against the new-look trials of the days beside it",
+      "since": "2026-12-29T09:15:00Z"
+    },
+    {
+      "day": "2027-01-09",
+      "at": "12:00",
+      "reel": "showreel-112-photogap",
+      "kind": "experiment",
+      "first_line": "Small gap under your image that no margin explains? 🖼️ You set everything to 0 and it's still there.",
+      "why": "Finished former main web reel used as the previous-style trial of the day (one trial a day, client 29 Dec); opening words name an everyday thing, no series number. Judge at 48 h against the new-look trials of the days beside it",
+      "since": "2026-12-29T09:15:00Z"
     }
   ]
 }

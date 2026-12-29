@@ -1,4 +1,4 @@
-# showreel-108-flipback (main web reel Nº 90, post Fri 1 Jan 14:00 IST)
+# showreel-108-flipback (web trial, post Tue 5 Jan 12:00 IST)
 
 ## REEL CARD (studio-handover)
 IDEA: a flip card shows its back reversed instead of its front, because every side can be seen from behind and the back comes last. Fix: backface-visibility: hidden.
@@ -21,7 +21,7 @@ SCOUT: DONE 24 Dec
 
 ## SCRIPT
 SCRIPT: TIMED 24 Dec 59 words, 22.62 s, 2.61 w/s (voice pack 0c71988ea489, af_heart .86)
-SCRIPT: Why is your flip card backwards? The front should be here, but you're reading the back, through the card. / Every side is see-through from behind, like print on glass. / Here's the fix: hide the side that faces away. / Now the front shows first, and when you flip it, the back reads right. / Works on flashcards, menus and price cards.
+SCRIPT: Why is your coffee card backwards? The front should be here, but you're reading the back, through the card. / Every side is see-through from behind, like print on glass. / Here's the fix: hide the side that faces away. / Now the front shows first, and when you flip it, the back reads right. / Works on flashcards, menus and price cards.
 
 ## GATE (18 items)
 1. Topic: PASS: a finish fault visible in one glance, one line fixes it
@@ -34,7 +34,7 @@ SCRIPT: Why is your flip card backwards? The front should be here, but you're re
 8. Sound: PASS: real recorded sounds, no music
 9. Payoff: PASS: the front shows, the flip reads right
 10. Facts: PASS: MDN backface-visibility, tested in Chromium
-11. Post data: PASS: captions.json showreel-108-flipback, channel web, postOn 2027-01-01 14:00, hidden true until the finish render; series Nº 90
+11. Post data: PASS: captions.json showreel-108-flipback, channel web, postOn 2027-01-05 12:00, hidden true until the new render is stored; no series number
 12. Review file: PASS: this file
 13. After the render: PASS: rendered with the new opening as a preview (run 51627019811), sound gate -14 LUFS, every word heard; frames compared with a clean capture, no wrong patch; promoted to v/showreel-108-flipback.mp4
 14. Cuts: PASS: AUTO FLOW: cuts 0
@@ -46,22 +46,21 @@ SCRIPT: Why is your flip card backwards? The front should be here, but you're re
 STILLS CHECK: APPROVED (builder, 24 Dec): 30 stills across the reel opened
 WAIVED: TEXT-SIZE RENDER-SIZE-SPREAD SPREAD DEMO LOOK (owner chat 23 Dec, client 09:00 IST: November look, design/nov-look.md)
 
-LOCAL DRAFT: PASS a07307d1 voice 0c71988ea489 (showreel-108-flipback; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-24T10:41Z, 250 s)
-UI CLEAN: PASS (showreel-108-flipback; 2026-12-24T10:37Z)
-SCRIPT CLEAR: PASS (showreel-108-flipback; 2026-12-24T10:37Z)
-HERO IDLE: PASS (showreel-108-flipback; 2026-12-24T10:38Z)
+LOCAL DRAFT: PASS d6a8fc88 voice a63ebd76e3f6 (showreel-108-flipback; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-29T09:40Z, 112 s)
+UI CLEAN: PASS (showreel-108-flipback; 2026-12-29T09:39Z)
+SCRIPT CLEAR: PASS (showreel-108-flipback; 2026-12-29T09:39Z)
+HERO IDLE: PASS (showreel-108-flipback; 2026-12-29T09:39Z)
 HERO ACTS: FAIL HERO STANDS 9.0-12.3 s
 
-## LAB lines (2026-12-24, report only: never NOT READY by themselves)
-- LAB keyword jump: largest word 156 px at 1080 wide, 1.9x the median word (81 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
-- LAB still gap: longest stretch with no new action in the picture 2.2 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.25
-- LAB ticks: 0.24 high-band ticks a second against 2.61 picture actions a second; 20 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
-- LAB sound timing: median hit offset +23 ms against its frame (sound LATE; rule: on the frame or up to about 20 ms before; references median -41 ms)
-- LAB hits over bed: median hit -14.0 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +10.7 dB, mostly the voice)
+## LAB lines (2026-12-29, report only: never NOT READY by themselves)
+- LAB keyword jump: largest word 146 px at 1080 wide, 2.1x the median word (68 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
+- LAB still gap: longest stretch with no new action in the picture 2.2 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.27
+- LAB ticks: 0.20 high-band ticks a second against 2.11 picture actions a second; 21 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+- LAB sound timing: median hit offset +53 ms against its frame (sound LATE; rule: on the frame or up to about 20 ms before; references median -41 ms)
+- LAB hits over bed: median hit -13.6 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +10.4 dB, mostly the voice)
 - LAB effects against voice: not measured (speech covers the track so the lab cannot separate effects; read SOUND DETAIL in the Output QA log)
-- LAB bed under voice: -35 dB (estimate) - more than 14 dB under the rule (8-14 dB under); references about -12 dB
+- LAB bed under voice: -36 dB (estimate) - more than 14 dB under the rule (8-14 dB under); references about -12 dB
 - LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 0 deg, saturation 10 %))
 - OWNERCHECK N7 PASS: median move 0.47 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
-- OWNERCHECK N14 PASS: median hit offset +23 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
-- OWNERCHECK N5 PASS: 20 % of actions have a hit, 0.24 high ticks a second (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
-PREFLIGHT-ALL: PASS a07307d1 (showreel-108-flipback, 65 s)
+- OWNERCHECK N14 FAIL: hit offset +53 ms (rule -60 to +45; owner 4 Dec: +20 was stricter than viewers notice) (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
+- OWNERCHECK N5 PASS: 21 % of actions have a hit, 0.20 high ticks a second (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
