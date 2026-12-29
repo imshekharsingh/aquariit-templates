@@ -74,8 +74,8 @@ def _(x,z):        # an aquarium with one fish that is far too big
 @life(0,1)
 def _(x,z):        # washing on the line
     tube('ln',[(x-.8,.55,z+1.02),(x,.55,z+.97),(x+.8,.55,z+1.02)],.01,frame,6); L=[]
-    for i,(m,w,h) in enumerate(((RED,.30,.42),(cream,.34,.52),(cloth_,.30,.36))): e=empty('wash'); e.location=(x-.50+.48*i,.55,z+.98); box('w',0,0,-h,w,.02,h,m,.005,par=e); L.append(e)
-    p=peg(x+.35,1.2,z,sagem)
+    for i,(m,w,h) in enumerate(((RED,.30,.42),(cream,.34,.52),(cloth_,.30,.36))): e=empty('wash'); e.location=(x-.62+.40*i,.55,z+.98); box('w',0,0,-h,w,.02,h,m,.005,par=e); L.append(e)
+    p=peg(x+.52,.95,z,sagem)
     def g(t,on): [setattr(e,'rotation_euler',(.38*math.sin(3.3*t+.8*i)*on,0,.05*math.sin(2*t+i))) for i,e in enumerate(L)]; hop(p,t,on,1.2,.05)
     return g
 SHP=[]
@@ -111,18 +111,20 @@ def _(x,z):        # a cot under a mobile
     def g(t,on): m_.rotation_euler[2]=TAU*.25*t*on; c.rotation_euler[1]=.07*math.sin(TAU*.5*t)*on; bl.scale=(1,1,1+.18*math.sin(TAU*.4*t)*on)
     return g
 @life(0,3)
-def _(x,z):        # a trampoline, too little ceiling
-    cyl('tr',x,.8,z+.14,.42,.03,frame,.01); [cyl('tl',x+.36*math.cos(a),.8+.36*math.sin(a),z,.02,.15,frame,0,10) for a in np.linspace(0,TAU,6)[:-1]]; p=peg(x,.8,z+.17,RED)
-    cr=[ball('cr',0,0,0,.022,white,1,8) for _ in range(5)]
+def _(x,z):        # a sheep on a trampoline
+    cyl('tr',x,.8,z+.14,.42,.03,frame,.01); [cyl('tl',x+.36*math.cos(a),.8+.36*math.sin(a),z,.02,.15,frame,0,10) for a in np.linspace(0,TAU,6)[:-1]]
+    e=empty('shb'); bd=empty('shbd',e); bd.location=(0,0,.20); ball('a',.02,0,0,.14,wool,.88,par=bd); ball('a',-.09,0,.01,.12,wool,.88,par=bd); ball('h',.18,0,.10,.066,frame,1.1,par=bd); [ball('er',.155,q*.075,.125,.026,frame,.6,10,bd) for q in(-1,1)]; [ball('ew',.232,q*.030,.115,.015,white,1,8,bd) for q in(-1,1)]; ball('ta',-.215,0,.02,.040,wool,1,10,bd); lg=[]
+    for a in(-.08,.07):
+        for b in(-.05,.05): q=empty('lg',bd); q.location=(a,b,-.07); cyl('lgc',0,0,-.13,.019,.13,frame,0,10,q); lg.append((q,a,b))
     def g(t,on):
-        u=((t-PT)*1.35+.10)%1; a=abs(u-.5); p.location=(x,.8,z+.17+.50*4*u*(1-u)*on); p.scale=(1,1,1-(.25*max(0,1-6*min(u,1-u))+.20*max(0,1-a/.07))*on)
-        b=ROOM[(0,3)]['b']; q=max(0,1-((u-.5)%1)/.45)*on; b.location=(x+.42+.09*math.sin(28*((u-.5)%1))*q,.95,z+WH_-.10+.04*q)
-        for i,o in enumerate(cr): v=((u-.5)%1)/1.35; o.location=(x+(i-2)*.09+(i-2)*.25*v,.62,z+1.28-4.9*v*v); o.hide_render=on<.5 or v>.5 or u*0>1
+        u=((t-PT)*1.35+.10)%1; up=4*u*(1-u); n_=math.floor((t-PT)*1.35+.10); sq=max(0,1-6*min(u,1-u))*on; e.location=(x,.8,z+.17+.35*up*on); e.scale=(1.42*(1+.10*sq),1.42*(1+.10*sq),1.42*(1-.22*sq))
+        w=smooth(u); e.rotation_euler=(0,0,-.55+(TAU/8*math.sin(TAU*(t*3/16)))*on); bd.rotation_euler=(0,(.30 if n_%2 else -.30)*math.sin(math.pi*u)*on,0)
+        for q,a,b in lg: f=up*on; q.rotation_euler=((1 if b>0 else -1)*.75*f,(-1 if a>0 else 1)*.95*f,0)
     return g
 @life(0,4)
 def _(x,z):        # a small party
-    b=ball('disco',x,.85,z+.98,.15,mat('mir',(.8,.8,.82),.12,1.),1,16); b.data.shade_flat(); L=[peg(x-.45+.42*i,.75+.14*(i%2),z,m) for i,m in enumerate((cloth_,RED,cream))]
-    def g(t,on): b.rotation_euler[2]=TAU*.4*t; [hop(e,t,on,1.9,.14,i*1.05) for i,e in enumerate(L)]; [setattr(e,'rotation_euler',(0,.16*math.sin(TAU*.95*t+i*2)*on,0)) for i,e in enumerate(L)]
+    b=ball('disco',x,.85,z+.98,.15,mat('mir',(.8,.8,.82),.12,1.),1,16); b.data.shade_flat(); L=[peg(x+(-.52,-.24,.40)[i],.75+.14*(i%2),z,m) for i,m in enumerate((cloth_,RED,cream))]
+    def g(t,on): b.rotation_euler[2]=TAU*.4*t; [hop(e,t,on,1.9,.09,i*1.05) for i,e in enumerate(L)]; [setattr(e,'rotation_euler',(0,.16*math.sin(TAU*.95*t+i*2)*on,0)) for i,e in enumerate(L)]
     return g
 @life(1,4)
 def _(x,z):        # a telescope looking for the moon
