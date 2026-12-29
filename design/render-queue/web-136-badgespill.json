@@ -1,0 +1,14 @@
+{
+  "workflow": "showreel.yml",
+  "posts": "2027-01-01T12:00",
+  "since": "2026-12-29T11:35",
+  "order": 20,
+  "machines": 3,
+  "minutes": 20,
+  "inputs": {
+    "config": "scripts/explainer/136-badgespill.json",
+    "seconds": "23.9",
+    "parts": "3",
+    "finish": "no"
+  }
+}

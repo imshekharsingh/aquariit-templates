@@ -1,4 +1,4 @@
-# showreel-138-tvcinema (main web reel Nº 95, post Wed 6 Jan 14:00 IST)
+# showreel-138-tvcinema (main web reel Nº 92, post Sun 3 Jan 14:00 IST)
 
 ## REEL CARD (studio-handover)
 IDEA: a TV menu feels like cinema when the picked film grows, the others go dark and the screen takes the film's colours.
@@ -34,7 +34,7 @@ SCRIPT: Why do good TV menus feel like cinema? One: the film you pick grows, so 
 8. Sound: PASS: real recorded sounds, no music
 9. Payoff: PASS: "Three small motions: grow, go dark, take the colour"; the voice says to send them to whoever builds your TV app
 10. Facts: PASS: Android Developers, TV focus system; MDN :focus, :not()
-11. Post data: PASS: captions.json showreel-138-tvcinema, channel web, postOn 2027-01-06 14:00, hidden true until the finish render; series Nº 95
+11. Post data: PASS: captions.json showreel-138-tvcinema, channel web, postOn 2027-01-03 14:00, hidden true until the finish render; series Nº 92
 12. Review file: PASS: this file
 13. After the render: pending: not rendered yet
 14. Cuts: PASS: AUTO FLOW: cuts 0
@@ -46,20 +46,20 @@ SCRIPT: Why do good TV menus feel like cinema? One: the film you pick grows, so 
 STILLS CHECK: APPROVED (builder, 28 Dec): 24 stills across the reel opened
 
 ## LAB lines (2026-12-29, report only: never NOT READY by themselves)
-- LAB keyword jump: largest word 172 px at 1080 wide, 3.3x the median word (52 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
+- LAB keyword jump: largest word 84 px at 1080 wide, 1.6x the median word (58 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
 - LAB still gap: longest stretch with no new action in the picture 2.6 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.49
-- LAB ticks: 0.43 high-band ticks a second against 2.40 picture actions a second; 22 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
-- LAB sound timing: median hit offset -3 ms against its frame (on target; rule: on the frame or up to about 20 ms before; references median -41 ms)
+- LAB ticks: 0.43 high-band ticks a second against 2.40 picture actions a second; 24 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+- LAB sound timing: median hit offset -10 ms against its frame (on target; rule: on the frame or up to about 20 ms before; references median -41 ms)
 - LAB hits over bed: median hit -15.1 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads -6.4 dB, mostly the voice)
 - LAB effects against voice: -18.6 dB (estimate; the Output QA SOUND DETAIL line is the gate; rule: effects level with the voice or quieter)
 - LAB bed under voice: -37 dB (estimate) - more than 14 dB under the rule (8-14 dB under); references about -12 dB
-- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 300 deg, saturation 10 %))
+- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 260 deg, saturation 14 %))
 - OWNERCHECK N7 PASS: median move 0.30 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
-- OWNERCHECK N14 PASS: median hit offset -3 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
-- OWNERCHECK N5 PASS: 22 % of actions have a hit, 0.43 high ticks a second (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
+- OWNERCHECK N14 PASS: median hit offset -10 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
+- OWNERCHECK N5 PASS: 24 % of actions have a hit, 0.43 high ticks a second (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
 
-LOCAL DRAFT: PASS 00243226 voice b2b8afd8cb1e (showreel-138-tvcinema; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-29T05:37Z, 83 s)
-UI CLEAN: PASS (showreel-138-tvcinema; 2026-12-29T05:36Z)
-SCRIPT CLEAR: PASS (showreel-138-tvcinema; 2026-12-29T05:36Z)
+LOCAL DRAFT: PASS 8eb12e36 voice b2b8afd8cb1e (showreel-138-tvcinema; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-29T05:44Z, 112 s)
+UI CLEAN: PASS (showreel-138-tvcinema; 2026-12-29T05:42Z)
+SCRIPT CLEAR: PASS (showreel-138-tvcinema; 2026-12-29T05:42Z)
 HERO IDLE: FAIL HERO STILL 5.7-15.5 s
 HERO ACTS: FAIL HERO ACTS 59 %; HERO STANDS 6.8-9.8 s

@@ -1,0 +1,82 @@
+{
+ "lines": [
+  {
+   "scene": "mail",
+   "cap": [
+    [
+     "Your emails",
+     "{o:land in spam.}"
+    ],
+    [
+     "Often, just one thing",
+     "is missing."
+    ]
+   ],
+   "say": "Your emails land in spam. Often, just one thing is missing."
+  },
+  {
+   "scene": "two",
+   "cap": [
+    [
+     "Anyone can write",
+     "{o:your name} on an email."
+    ],
+    [
+     "So a mailbox",
+     "needs {b:proof}"
+    ],
+    [
+     "that it's really you."
+    ]
+   ],
+   "say": "Anyone can write your name on an email. So a mailbox needs proof that it's really you."
+  },
+  {
+   "scene": "trays",
+   "cap": [
+    [
+     "That proof is",
+     "a kind of {b:signature.}"
+    ],
+    [
+     "Gmail asks",
+     "every sender for it,"
+    ],
+    [
+     "and it's {o:usually free}",
+     "to set up."
+    ]
+   ],
+   "say": "That proof is a kind of signature. Gmail asks every sender for it, and it's usually free to set up."
+  },
+  {
+   "scene": "mailgood",
+   "cap": [
+    [
+     "With it, your emails",
+     "have a better chance"
+    ],
+    [
+     "of {b:reaching the inbox.}"
+    ]
+   ],
+   "say": "With it, your emails have a better chance of reaching the inbox."
+  },
+  {
+   "scene": "endmail",
+   "cap": [
+    [
+     "Not sure you have it?"
+    ],
+    [
+     "{b:Send us your website,}"
+    ],
+    [
+     "and we'll tell you",
+     "{b:what's missing.}"
+    ]
+   ],
+   "say": "Not sure you have it? Send us your website, and we'll tell you what's missing."
+  }
+ ]
+}
