@@ -6080,3 +6080,4 @@ showreel-c3-why-escalator-brushes (Blender finish run 51511564870, 26.0 s, 38,63
 - 29 Dec (app thread): re.toggle goes up to five times a day, 7, 9, 11 AM, 1 and 5 PM, approved films only (queue_slots in design/auto-post.json; sketch films 4 PM, New year 11 PM). After the audit cup goes before domino; typing and how many not before 10 Jan.
 - 29 Dec (app thread): re.toggle Mark all as read waits behind the new films, but goes on 31 Dec at the latest: its words say "before the year ends" (queueFrom).
 - 30 Dec (uploads thread): refs-test and review-test run on the clock of 29 Dec. The calmer messages began at midnight (CALM_FROM) and both tests still expected a message at once, which stopped every release, #5191 too.
+- 30 Dec (app thread): re.toggle No 40, Toy town, for approval: today 1 PM, else 5 PM (showreel-toggle-40-toytown).
