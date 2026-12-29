@@ -64,3 +64,4 @@ All CC0 1.0 (public domain), from Freesound through FSD50K; licence read from it
 - card_pop: "handle-tear-cardboard-box.wav" by newagesoup, https://freesound.org/s/364734/
 - box_drop: "CardboardBoxes_05.wav" by JoeNovice, https://freesound.org/s/215476/
 - train_pass: "Train Passing with Birdsong.wav" by totalcult, https://freesound.org/s/388569/
+- foil_snap: "tinfoil 02.wav" by Anthousai, https://freesound.org/s/337522/

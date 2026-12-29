@@ -13577,7 +13577,7 @@
   "postAt": "13:00",
   "hidden": true,
   "aiLabel": true,
-  "caption": "Don't smack the ketchup bottle. Do this instead. 🍟\n\n1. Lid on.\n2. Shake it hard.\n3. Tilt, and pour.\n\nWhy it works: ketchup acts like a solid until something pushes it hard enough. Then it gets much thinner, and it runs. So a smack does nothing, nothing, nothing, and then the whole lot lands on your chips. A good shake gets it moving before you pour.\n\nThis film is computer-made. No chips were drowned.\n\nSources: Dr Anthony Stickland, University of Melbourne, and NPR.\n\nFollow for the next everyday why.\nGlass bottle or squeezy, which one is in your kitchen? 👇",
+  "caption": "Don't smack the ketchup bottle. Do this instead. 🍟\n\n1. Lid on.\n2. Shake it hard.\n3. Tilt, and pour.\n\nWhy it works: ketchup acts like a solid until something pushes it hard enough. Then it gets much thinner, and it runs. So a smack does nothing, nothing, nothing, and then the whole lot lands on your chips. A good shake gets it moving before you pour.\n\nThis film is computer-made. No chips were drowned.\n\nSources: Dr Anthony Stickland, University of Melbourne, and NPR.\n\nFollow for the real reason behind things you use every day, and how to use it.\nGlass bottle or squeezy, which one is in your kitchen? 👇",
   "keywords": [
    "how to get ketchup out of a glass bottle",
    "why is ketchup so hard to pour",
@@ -13615,6 +13615,110 @@
   },
   "cover": {
    "image": "scripts/cover/art/showreel-c3-why-ketchup-pours.jpg"
+  },
+  "askNote": "Play this one with sound. The studio checked the picture and the cover, but nobody has listened to the sound."
+ },
+ "showreel-c3-why-foil-box": {
+  "channel": "c3",
+  "engine": "blender",
+  "concept": "Turns Out · Why is it like that? Nº 19: why is there a little tab in the end of the foil box? Pushed in, it holds the roll, so the roll stays put when you pull.",
+  "note": "29 Dec 2026: made by thread 'Run Turns Out (ongoing)' in Blender (scripts/blender/foil_box.py, the sheet worked out by foil_sheet.py, words in foil_box.captions.json, sound by snd_foil_box.py, real recordings only). AI label on. Uploads only on the client's approval in the app.",
+  "postOn": "2027-01-10",
+  "postAt": "13:00",
+  "hidden": true,
+  "aiLabel": true,
+  "caption": "Foil roll jumps out of the box every time you pull? Look at the ends. 📦\n\n1. Find the little tab on each end. Many boxes have one.\n2. Push both in.\n3. Pull. The roll stays put.\n\nThe tabs reach into the cardboard tube and hold the roll down. They've been on some boxes since 1995, and even the maker called them \"somewhat of a hidden feature\".\n\nMost things that look badly designed aren't.\n\nThis film is computer-made. No foil was wasted.\n\nSources: Today and Mental Floss.\n\nFollow for the real reason behind things you use every day, and how to use it.\nDoes your box have them, yes or no? 👇",
+  "keywords": [
+   "foil box tabs",
+   "how to stop foil roll coming out of the box",
+   "aluminium foil hack",
+   "kitchen hacks",
+   "hidden features of everyday things",
+   "how things work"
+  ],
+  "hashtags": [
+   "#kitchenhacks",
+   "#lifehacks",
+   "#hiddenfeatures",
+   "#didyouknow",
+   "#foil"
+  ],
+  "sources": [
+   {
+    "title": "Today: the foil box trick, with the maker's spokeswoman",
+    "url": "https://www.today.com/money/hack-your-4th-july-bbq-nifty-aluminum-foil-trick-1D79814603"
+   },
+   {
+    "title": "Mental Floss: why there are tabs on the sides of aluminium foil boxes",
+    "url": "https://www.mentalfloss.com/live-smarter/home/why-are-there-tabs-sides-aluminum-foil-boxes"
+   }
+  ],
+  "style": {
+   "lengthS": 17.9,
+   "wordsPerS": 2.4,
+   "shotChanges": 3,
+   "hookType": "question",
+   "look": "light",
+   "hero": "a box of kitchen foil",
+   "firstSecondTension": "yes",
+   "payoff": "tip"
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-c3-why-foil-box.jpg"
+  },
+  "askNote": "Play this one with sound. The studio checked the picture and the cover, but nobody has listened to the sound."
+ },
+ "showreel-c3-why-platform-bumps": {
+  "channel": "c3",
+  "engine": "blender",
+  "concept": "Turns Out · Why is it like that? Nº 20: why are there bumps along the edge of a platform? They warn people who can't see the edge: they feel them with a cane or through their shoes.",
+  "note": "29 Dec 2026: made by thread 'Run Turns Out (ongoing)' in Blender (scripts/blender/platform_bumps.py, words in platform_bumps.captions.json, sound by snd_platform_bumps.py, real recordings only). AI label on. The first line is settled after the first-line test on Tue 5 Jan. Uploads only on the client's approval in the app.",
+  "postOn": "2027-01-11",
+  "postAt": "13:00",
+  "hidden": true,
+  "aiLabel": true,
+  "caption": "The bumps along the platform edge are for people who can't see it. 🟡\n\nThey can feel them with a cane, or right through their shoes. The message is simple: stop, the edge is close.\n\nSo wait behind them. It's safer for you too.\n\nThey're often yellow, but not everywhere. What matters is that you can feel them, and that they stand out from the floor around them.\n\nThis film is computer-made.\n\nSources: US Access Board, UK Department for Transport and Network Rail.\n\nFollow for the real reason behind things you use every day, and how to use it.\nWhat colour are they where you live? 👇",
+  "keywords": [
+   "what are the yellow bumps on train platforms for",
+   "tactile paving",
+   "platform edge bumps",
+   "why are there bumps on the ground",
+   "accessibility explained",
+   "how things work"
+  ],
+  "hashtags": [
+   "#tactilepaving",
+   "#accessibility",
+   "#didyouknow",
+   "#trains",
+   "#everydaydesign"
+  ],
+  "sources": [
+   {
+    "title": "US Access Board: detectable warnings",
+    "url": "https://www.access-board.gov/prowag/detectable-warnings-update.html"
+   },
+   {
+    "title": "UK Department for Transport: guidance on the use of tactile paving surfaces",
+    "url": "https://assets.publishing.service.gov.uk/media/61df0c91e90e07037794fe90/guidance-on-the-use-of-tactile-paving-surfaces.pdf"
+   },
+   {
+    "title": "Network Rail NR/GN/CIV/300/06: tactile paving and wayfinding",
+    "url": "https://www.networkrail.co.uk/wp-content/uploads/2024/05/NR-GN-CIV-300-06-Tactile-Paving-wayfinding.pdf"
+   }
+  ],
+  "style": {
+   "lengthS": 16.0,
+   "wordsPerS": 2.4,
+   "shotChanges": 4,
+   "hookType": "question",
+   "look": "light",
+   "hero": "yellow bumps on a platform",
+   "firstSecondTension": "yes",
+   "payoff": "reveal"
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-c3-why-platform-bumps.jpg"
   },
   "askNote": "Play this one with sound. The studio checked the picture and the cover, but nobody has listened to the sound."
  },

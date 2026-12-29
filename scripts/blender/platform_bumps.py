@@ -1,5 +1,5 @@
 """The yellow bumps on a platform are a warning you can feel (Turns Out). The shoe is the one from laces_undone.py. Moves in state(), camera in CK. 1 unit = 1 cm; the track is at -y
-    python platform_bumps.py still 0,5.3 30 12      python platform_bumps.py anim 0 370 16 0 8"""
+    python platform_bumps.py still 0,5.3 30 12      python platform_bumps.py anim 0 384 16 0 8"""
 import laces_undone as LU
 from workbench import *
 FPS_=24; e=lambda x,a,b: smooth(x,a,b)
@@ -13,6 +13,11 @@ def yellow():
     "painted rubber: scuffed on the tops, a little dirt round every bump"
     m=mat('yellow',(1.,.56,.015),.5,coat=.12); k=N(m); tc=k.n('ShaderNodeTexCoord').outputs['Object']; f=k.n('ShaderNodeTexNoise',{'Vector':tc,'Scale':1.6,'Detail':6.}).outputs[0]; g=k.n('ShaderNodeTexNoise',{'Vector':tc,'Scale':.07,'Detail':3.}).outputs[0]; d=k.n('ShaderNodeAttribute',attribute_name='dirt').outputs['Fac']
     q=k.math('ADD',k.math('MULTIPLY',d,.55),k.math('MULTIPLY',k.math('ADD',f,g),.35)); k.l(k.ramp(q,[(.25,(1.,.60,.025)),(.45,(.97,.52,.015)),(.75,(.60,.30,.02)),(1.,(.33,.17,.02))]),k.b.inputs['Base Color']); k.bump(f,.18,.04); return m
+def stones():
+    "track stones, about four centimetres, dark so that words read on them"
+    m=mat('ballast2',(.05,.055,.05),.9); k=N(m); tc=k.n('ShaderNodeTexCoord').outputs['Object']; w=k.n('ShaderNodeTexNoise',{'Vector':tc,'Scale':.5,'Detail':3.}).outputs[1]; v=k.n('ShaderNodeVectorMath',{0:tc,1:k.n('ShaderNodeVectorMath',{0:w,1:(1.6,1.6,1.6)},operation='MULTIPLY').outputs[0]},operation='ADD').outputs[0]
+    a=k.n('ShaderNodeTexVoronoi',{'Vector':v,'Scale':.24},feature='DISTANCE_TO_EDGE').outputs['Distance']; c=k.n('ShaderNodeSeparateXYZ',{'Vector':k.n('ShaderNodeTexVoronoi',{'Vector':v,'Scale':.24}).outputs['Color']}).outputs[0]
+    edge=k.math('MINIMUM',k.math('MULTIPLY',a,4.),1.); k.l(k.ramp(k.math('MULTIPLY',edge,k.math('ADD',k.math('MULTIPLY',c,.6),.4)),[(0.,(.006,.007,.006)),(.45,(.035,.038,.034)),(1.,(.085,.087,.075))]),k.b.inputs['Base Color']); k.bump(k.math('ADD',edge,k.math('MULTIPLY',c,.7)),1.,1.4); return m
 YEL=yellow()
 def slab(name,x0,x1,y0,y1,z0,z1,m,b=.25): o=rbox(name,x1-x0,y1-y0,z1-z0,.3,m,b,3); o.location=((x0+x1)/2,(y0+y1)/2,z0); return o
 for i in range(-5,6): slab(f'cope{i}',i*76-37.8,i*76+37.8,EDGE,Y0-.2,-30,0,COPE,.7)
@@ -40,12 +45,12 @@ def dome_h(x,y,r=1.75):
         if not 0<=q<6: continue
         cy=-W6/2+PX*(q+.5); sh=PX/2*(q%2)-PX/4; cx=round((x-sh-PX/2)/PX)*PX+PX/2+sh; d=math.hypot(x-cx,y-cy); z=max(z,HD if d<1.2 else HD-(r-math.sqrt(max(0,r*r-(d-1.2)**2))) if d-1.2<r else 0)
     return max(0.,z)
-plane('ballast',-900,900,-1200,EDGE,-95,BAL); slab('wall',-600,600,EDGE-.5,EDGE+3,-95,-30.2,stone('face',(.22,.25,.21)),.2)
+plane('ballast',-900,900,-1200,EDGE,-95,stones()); slab('wall',-600,600,EDGE-.5,EDGE+3,-95,-30.2,stone('face',(.22,.25,.21)),.2)
 for y in(-98,-242): slab('rail',-700,700,y-3.4,y+3.4,-80,-65,RAIL,1.)
 r2=random.Random(4)
 for i in range(-9,10): slab(f'sl{i}',i*62-12,i*62+12,-300,-66,-88,-80,stone('sleeper',(.085,.08,.065)) if i==-9 else bpy.data.materials['sleeper'],.6)
 # ---------- a leg in each shoe ----------
-DEN=LU.cloth('denim',(.006,.012,.028),(.020,.036,.075),(.085,.115,.17),.13,.4); from mathutils import noise as nz
+DEN=LU.cloth('denim',(.004,.011,.034),(.013,.032,.092),(.060,.105,.20),.13,.4); from mathutils import noise as nz
 NA=96; ZS=np.concatenate([[8.9,8.7,8.75],np.linspace(9.2,112,170)]); LEGS=[]
 class Leg:
     "a trouser leg from the shoe to the hip; it follows both, so it never tears while stepping"
@@ -72,9 +77,12 @@ SB.scale=(-1,1,1)
 # ---------- the white cane ----------
 CANE=empty('cane'); CANE.rotation_mode='QUATERNION'; WH_=mat('canew',(.93,.93,.90),.28,coat=.7,coat_r=.08); TIPM=mat('tipm',(.88,.88,.85),.5); GRIP=mat('grip',(.02,.022,.022),.7)
 for o in(lathe('ball',[(0,-1.75)]+[(1.75*math.sin(a)*(1.12 if .6<a<2.5 else 1),-1.75*math.cos(a)) for a in np.linspace(.12,2.85,30)]+[(.62,1.95),(.62,3.2),(0,3.2)],m=TIPM,seg=64,sharp=60),lathe('ferr',[(0,3.),(.95,3.),(.98,3.1),(.98,6.2),(.78,6.5),(0,6.5)],m=GRIP,seg=48),lathe('shaft',[(0,6.2),(.64,6.2),(.66,150),(0,150)],m=WH_,seg=48)): o.parent=CANE
-TRAIN=empty('train')
-for nm,z0,z1,m in(('t1',-42,2,mat('under',(.02,.03,.025),.6)),('t2',2,34,FOREST),('t3',34,40,CREAM),('t4',40,330,FOREST)): o=slab(nm,-900,900,EDGE-300,EDGE-9,z0,z1,m,.4); o.parent=TRAIN
-CUTS=[0,2.35,6.1,8.4,11.4,15.4]; END=CUTS[-1]; NS=len(CUTS)-1
+TRAIN=empty('train')      # it gives the legs no light of its own, or they change colour as it passes
+for nm,z0,z1,m in(('t1',-42,2,mat('under',(.02,.03,.025),.6)),('t2',2,34,FOREST),('t3',34,40,CREAM),('t4',40,330,FOREST)): o=slab(nm,-900,900,EDGE-300,EDGE-9,z0,z1,m,.4); o.parent=TRAIN; o.visible_diffuse=o.visible_shadow=False
+CUTS=[0,2.45,6.35,9.1,11.95,16.0]; END=CUTS[-1]; NS=len(CUTS)-1
+def tip(u):
+    "where the cane's tip is: it sweeps over smooth stone, runs onto the bumps, stops and stays"
+    k=1-e(u,2.1,3.3); return (11*math.sin(u*math.pi-.9)+4)*k+1.5*(1-k),40-14*e(u,.0,2.2)-13.5*e(u,2.0,3.3)
 def hold_cane(x,y,z,lx=0.): CANE.location=(x,y,z+1.75); CANE.rotation_quaternion=Vector((lx,.72,.92)).to_track_quat('Z','Y')
 def step(u,a,b,p0,p1,h,ob,tw=0.):
     "one step from p0 to p1; heel first going forward, ball first going back"
@@ -92,21 +100,21 @@ def state(t):
     if n==0:      # a step onto the yellow
         SB.location=(10,36,0); step(u,-.4,.42,(-9,34),(-9,-3),9.,SA,-.35); step(u,.7,1.5,(10,36),(10,0),7.,SB,-.30)
     if n==1:      # the cane sweeps over smooth stone, meets the bumps, clatters, stops
-        th=u*2*math.pi/2.0; k=1-e(u,2.8,3.5); x=17*math.sin(th-.9)*k-2*(1-k); y=39-35.3*e(u,.0,2.2); hold_cane(x,y,dome_h(x,y),-x*.010)
+        x,y=tip(u); hold_cane(x,y,dome_h(x,y),-x*.010)
     if n==2: q=u; SA.location=(0,-2,HD+3.2*(1-e(q,.0,.55))); SA.rotation_euler=(-.16*(1-e(q,.1,.75))+.05*math.sin(math.pi*min(1,max(0,(q-1.)/.8))),0,0)      # the sole comes down on them
-    if n==3: q=5*(1-e(u,.0,.9)); hold_cane(-2+q,12.,dome_h(-2+q,12.),0.); SB.location=SA.location=(0,500,0)
+    if n==3: x,y=tip(9.); hold_cane(x,y,dome_h(x,y),0.); SB.location=SA.location=(0,500,0)
     if n==4:
         step(u,.1,.9,(-9,-3),(-9,42),7.,SA,.22); step(u,.75,1.55,(10,0),(10,43),7.,SB,.22); TRAIN.location=(-2600+1500*max(0,u-1.0),0,0) if u<2.4 else (-2600+1500*1.4+1500*(1-math.exp(-(u-2.4)*.8))/.8,0,0)
     return n
-CK={0:[(0,(5,6,152.),(0,-34,0),27,(0,-5,3),.5,-1),(2.35,(2,-3,150.),(0,-39,0),27,(0,-5,3),.5,0)],
- 1:[(2.35,(46,82,62.),(-2,8,4),44,(0,25,1),.6,0),(6.1,(42,76,58.),(-2,-1,3),46,(0,6,1),.6,0)],
- 2:[(6.1,(44,52,17.),(2,-1,1.5),43,(2,4,1),.5,0),(8.4,(42,49,15.),(2,-1,1.2),45,(2,4,1),.5,0)],
- 3:[(8.4,(96,54,74.),(11,3,-2),33,(0,5,0),.6,0),(11.4,(90,46,68.),(11,-3,-4),33,(0,0,0),.6,0)],
- 4:[(11.4,(2,-3,150.),(0,-39,0),27,(0,-5,3),.5,0),(13.0,(2,38,151.),(0,0,0),27,(0,40,3),.5,0),(15.4,(2,41,152.),(0,2,0),27,(0,40,3),.5,0)]}
+CK={0:[(0,(5,6,152.),(0,-34,0),27,(0,-5,3),.5,-1),(2.45,(2,-3,150.),(0,-39,0),27,(0,-5,3),.5,0)],
+ 1:[(2.45,(46,82,62.),(-2,8,4),44,(0,25,1),.6,0),(6.35,(42,76,58.),(-2,-1,3),46,(0,6,1),.6,0)],
+ 2:[(6.35,(44,52,17.),(2,-1,1.5),43,(2,4,1),.5,0),(9.1,(42,49,15.),(2,-1,1.2),45,(2,4,1),.5,0)],
+ 3:[(9.1,(96,54,74.),(9,-4,-2),31,(0,5,0),.6,0),(11.95,(90,46,68.),(9,-9,-4),31,(0,0,0),.6,0)],
+ 4:[(11.95,(2,-3,150.),(0,-39,0),27,(0,-5,3),.5,0),(13.55,(2,38,151.),(0,0,0),27,(0,40,3),.5,0),(16.0,(2,41,152.),(0,2,0),27,(0,40,3),.5,0)]}
 KS={n:[spline([k[0] for k in K],[np.ravel(k[i]) for k in K]) for i in range(1,7)] for n,K in CK.items()}
 def legs(t,n,which):
     'the hips are just behind the eyes in the two shots looking down, above the shoe in the close one'
-    if n in(0,4): y=float(KS[n][0](t)[1]); LA.put(SA,(-9.5,y+27,104),which); LB.put(SB,(9.5,y+27,104),which)
+    if n in(0,4): y=float(KS[n][0](t)[1]); LA.put(SA,(-9.5,y+36,106),which); LB.put(SB,(9.5,y+36,106),which)
     if n==2: LA.put(SA,(SA.location[0],14,112),which)
 def camera_(t,n): p,g,l,f,a,r=[k(t) for k in KS[n]]; view(p,g,float(l[0]),f,float(a[0]),float(r[0]))
 MOV=[SA,SB,CANE,TRAIN,CAM]
@@ -121,7 +129,7 @@ def frame(f,pct,spp,path_):
     for L in LEGS: L.o.data.update()
     S.frame_set(f); S.render.resolution_percentage=pct; S.cycles.samples=spp; S.render.filepath=path_; q=time.time(); bpy.ops.render.render(write_still=True); print('FR',f,round(time.time()-q,1),flush=True)
 if __name__=='__main__':
-    light((.70,-.28,-.78),2.4); LU.haze(); bg.inputs[0].default_value=(.86,.92,.90,1); bg.inputs[1].default_value=.5; sun.energy=3.4; sun.angle=.05; bpy.context.preferences.edit.keyframe_new_interpolation_type='LINEAR'; S.render.use_motion_blur=True; S.render.motion_blur_shutter=.35
+    light((.70,-.28,-.78),2.4); LU.haze(); next(n for n in S.world.node_tree.nodes if n.type=='BACKGROUND' and n!=bg).inputs[0].default_value=(.66,.50,.36,1); bg.inputs[0].default_value=(.86,.92,.90,1); bg.inputs[1].default_value=.5; sun.energy=3.4; bpy.data.lights['kick'].energy*=.15; bpy.data.lights['kick'].color=(1,.95,.9); sun.angle=.05; bpy.context.preferences.edit.keyframe_new_interpolation_type='LINEAR'; S.render.use_motion_blur=True; S.render.motion_blur_shutter=.35
     a=sys.argv[1:]; base=os.environ.get('BL_OUT','/tmp/w')
     if a[0]=='still': fr=[round(float(x)*FPS_) for x in a[1].split(',')]; pct,spp,o=int(a[2]),int(a[3]),f'{base}/still'
     else: p,m=(int(a[4]),int(a[5])) if len(a)>5 else (0,1); fr=range(int(a[1])+p,int(a[2]),m); pct,spp,o=int(os.environ.get('BL_PCT','100')),int(a[3]),f'{base}/fr_platform_bumps'
