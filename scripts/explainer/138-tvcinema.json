@@ -1,0 +1,178 @@
+{
+ "name": "showreel-138-tvcinema",
+ "seek": "scripts/explainer/138-tvcinema.html",
+ "style": "Main web reel Wed 6 Jan, one real 3D object. A television in a dark living room: the picked film grows, the others go dark, then the screen takes the film's colours and its light falls on the cabinet and the wall.",
+ "dur": 20.9,
+ "fps": 60,
+ "grain": 4,
+ "vignette": true,
+ "cover": 1.2,
+ "voice": {
+  "text": "Why do good TV menus feel like cinema? One: the film you pick grows, so you never lose your place. Two: the others go dark, like the lights before a film. Three: the screen takes its colours, and so does your room. Send these to whoever builds your TV app.",
+  "voice": "af_heart",
+  "speed": 0.88,
+  "gap": [
+   0.58,
+   0.76,
+   0.79,
+   0.74
+  ]
+ },
+ "caption": "Three small motions that make a menu feel like cinema 🎬\n\n1. The film you pick grows\n.film { transition: scale .25s, opacity .4s; }\n.film:focus { scale: 1.25; }\n\n2. The others go dark, like the lights before a film\n.row:focus-within .film:not(:focus) { opacity: .3; }\n\n3. The screen takes its colours. Lay the pictures over each other and fade in the picked one\n.back { opacity: 0; transition: opacity .8s; }\n.back.on { opacity: 1; }\n\nMake each film a real link or button, so arrow keys and the Tab key can reach it. Works for shops, galleries and playlists too: swap :focus for :hover with a mouse.\n\nSource: Android Developers, Focus system for TV.\n\nSend these to whoever builds your TV app.\n\nFollow for a one-line fix every day.\nWhich TV app has the best menu? 👇",
+ "keywords": [
+  "tv app ui",
+  "css focus scale",
+  "focus-within css",
+  "card hover animation",
+  "ui micro interactions",
+  "web design",
+  "css"
+ ],
+ "hashtags": [
+  "#uidesign",
+  "#microinteractions",
+  "#webdev",
+  "#cssanimation",
+  "#frontend"
+ ],
+ "sources": [
+  {
+   "url": "https://developer.android.com/design/ui/tv/guides/styles/focus-system",
+   "note": "the focused element is scaled up, 1.025 to 1.1 by default; glow and border as further signs"
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/:focus-within",
+   "note": ":focus-within matches when a descendant is focused"
+  }
+ ],
+ "series": {
+  "n": 95,
+  "label": "THREE SMALL MOTIONS",
+  "hot": "#ffb547"
+ },
+ "qa": {
+  "subject": [
+   22,
+   262,
+   518,
+   552
+  ],
+  "palette": {
+   "look": "none",
+   "ground": [
+    "#141c2c",
+    "#0b0f18"
+   ],
+   "lead": "#ffb547",
+   "support": [
+    "#0a0b0f",
+    "#7a4a2c",
+    "#4c2a1c"
+   ],
+   "text": "#f6f2ea",
+   "hot": "#e2493a"
+  },
+  "focus": {
+   "demo": [
+    22,
+    262,
+    518,
+    552
+   ],
+   "subject": [
+    22,
+    262,
+    518,
+    552
+   ],
+   "from": 2.6,
+   "to": 8.6
+  },
+  "edges_ok": [
+   {
+    "from": 0,
+    "to": 25,
+    "sides": [
+     "left",
+     "right"
+    ],
+    "why": "one real room: the cabinet and the wall run off the picture, as they would in a photo; no words near the edge"
+   }
+  ]
+ },
+ "max_len": 25,
+ "sound": "real",
+ "capture": {
+  "noGpu": true
+ },
+ "calm": {
+  "dur": 18.183954545454544,
+  "beats": [
+   [
+    0,
+    2.336931818181818,
+    "the question"
+   ],
+   [
+    2.336931818181818,
+    13.835329545454544,
+    "three small motions"
+   ],
+   [
+    13.835329545454544,
+    18.183954545454544,
+    "all together"
+   ]
+  ],
+  "steps": [
+   [
+    0,
+    2.336931818181818
+   ],
+   [
+    2.336931818181818,
+    6.212329545454546
+   ],
+   [
+    6.212329545454546,
+    9.866034090909091
+   ],
+   [
+    9.866034090909091,
+    13.835329545454544
+   ],
+   [
+    13.835329545454544,
+    18.183954545454544,
+    "loop"
+   ]
+  ],
+  "moves": [
+   [
+    2.1869318181818183,
+    2.7369318181818185,
+    "headline: the caption takes its place"
+   ],
+   [
+    0,
+    0.65,
+    "the picked film grows"
+   ],
+   [
+    3.5031931818181823,
+    4.253193181818182,
+    "the picked film grows"
+   ],
+   [
+    7.3068977272727285,
+    8.206897727272729,
+    "the others go dark"
+   ],
+   [
+    10.800602272727273,
+    12.050602272727273,
+    "the colours fill the screen"
+   ]
+  ]
+ }
+}
