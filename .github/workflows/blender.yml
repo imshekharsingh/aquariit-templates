@@ -63,8 +63,47 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
 
-  frames:
+  # a scene may need something worked out once and shared by all parts (a liquid: worked out on two machines it would not match). If scripts/blender/<scene>.prep.sh
+  # exists it runs here with BL_KEEP = the folder to fill, and every part gets that folder as BL_KEEP. A kept run (keep_from) hands its own folder on.
+  prep:
     needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    outputs:
+      have: ${{ steps.see.outputs.have }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: see
+        run: |
+          have=no; [ ! -f "scripts/blender/$SCENE.prep.sh" ] || have=yes
+          echo "have=$have" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-python@v5
+        if: steps.see.outputs.have == 'yes' && inputs.keep_from == ''
+        with:
+          python-version: '3.13'
+      - name: Work it out
+        if: steps.see.outputs.have == 'yes' && inputs.keep_from == ''
+        run: |
+          export BL_KEEP="$RUNNER_TEMP/prep"; mkdir -p "$BL_KEEP"
+          bash "scripts/blender/$SCENE.prep.sh"
+          du -sh "$BL_KEEP"
+      - uses: actions/download-artifact@v4
+        if: steps.see.outputs.have == 'yes' && inputs.keep_from != ''
+        with:
+          name: blender-prep
+          path: ${{ runner.temp }}/prep
+          run-id: ${{ inputs.keep_from }}
+          github-token: ${{ github.token }}
+      - uses: actions/upload-artifact@v4
+        if: steps.see.outputs.have == 'yes'
+        with:
+          name: blender-prep
+          path: ${{ runner.temp }}/prep
+          retention-days: 1
+          if-no-files-found: error
+
+  frames:
+    needs: [plan, prep]
     runs-on: ubuntu-24.04
     timeout-minutes: 240
     strategy:
@@ -85,9 +124,15 @@ jobs:
         run: |
           pip install --quiet bpy==5.3.1 scipy==1.16.3 pillow==12.0.0 scikit-image==0.26.0
           sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libxkbcommon0 libsm6 >/dev/null
+      - uses: actions/download-artifact@v4
+        if: needs.prep.outputs.have == 'yes'
+        with:
+          name: blender-prep
+          path: ${{ runner.temp }}/prep
       - name: Render
         run: |
           set -o pipefail
+          [ ! -d "$RUNNER_TEMP/prep" ] || export BL_KEEP="$RUNNER_TEMP/prep"
           export BL_OUT="$RUNNER_TEMP/bl"; mkdir -p "$BL_OUT"; lscpu | grep 'Model name'
           START=$(date +%s)
           python scripts/blender/"$SCENE".py anim "$FIRST" "$FRAMES" "$SAMPLES" "$PART" "$PARTS" 2>&1 | tee run.log | grep -E '^FR|Error|line '

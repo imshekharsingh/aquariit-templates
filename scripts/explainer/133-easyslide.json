@@ -20,7 +20,7 @@
    0.72
   ]
  },
- "caption": "You want 21°, you get 24°, because your finger was hiding the number 🌡️ Three small motions fix that.\n\n1. The number rises above your finger, so your finger doesn't hide it\n.value { transition: translate .25s, scale .25s; }\n.slider:active .value { translate: 0 -76px; scale: 3.4; }\n\n2. The knob clicks into whole steps\n<input type=\"range\" min=\"16\" max=\"26\" step=\"1\">\n\n3. Pull past the end: it gives a little, then springs back when you let go\n.knob { transition: translate .4s cubic-bezier(.3, 1.6, .6, 1); }\nThe pull itself needs a few lines of JavaScript: move the knob less and less, the further the finger goes.\n\nKeep the real input under your own design, so the arrow keys still work.\n\nSource: MDN, input type=\"range\".\n\nSend these to whoever built your slider.\n\nFollow for small motions that feel good.\nWhich slider annoys you most? 👇",
+ "caption": "You want 21°, you get 24°, because your finger was hiding the number 🌡️ Three small motions fix that.\n\n1. The number rises above your finger, so your finger doesn't hide it\n.value { transition: translate .25s, scale .25s; }\n.slider:active .value { translate: 0 -76px; scale: 3.4; }\n\n2. The knob clicks into whole steps\n<input type=\"range\" min=\"16\" max=\"26\" step=\"1\">\n\n3. Pull past the end: it gives a little, then springs back when you let go\n.knob { transition: translate .4s cubic-bezier(.3, 1.6, .6, 1); }\nThe pull itself needs a few lines of JavaScript: move the knob less and less, the further the finger goes.\n\nKeep the real input under your own design, so the arrow keys still work.\n\nSource: MDN, input type=\"range\".\n\nSend these to whoever built your slider.\n\nFollow for a one-line fix every day.\nWhich slider annoys you most? 👇",
  "keywords": [
   "css range slider",
   "slider ux",
@@ -47,7 +47,7 @@
   "n": 90,
   "label": "THREE SMALL MOTIONS",
   "hot": "#ffb547",
-  "follow": "small motions that feel good"
+  "follow": "a one-line fix every day"
  },
  "qa": {
   "subject": [

@@ -53,13 +53,13 @@ STILLS CHECK: APPROVED (builder, 28 Dec): 24 stills across the reel opened
 - LAB hits over bed: median hit -17.1 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +11.1 dB, mostly the voice)
 - LAB effects against voice: -1.8 dB (estimate; the Output QA SOUND DETAIL line is the gate; rule: effects level with the voice or quieter)
 - LAB bed under voice: -36 dB (estimate) - more than 14 dB under the rule (8-14 dB under); references about -12 dB
-- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 20 deg, saturation 63 %))
+- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 255 deg, saturation 8 %))
 - OWNERCHECK N7 WARN: median move 0.28 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
 - OWNERCHECK N14 FAIL: hit offset +77 ms (rule -60 to +45; owner 4 Dec: +20 was stricter than viewers notice) (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
 - OWNERCHECK N5 FAIL: only 17 % of picture actions have a hit within 80 ms (rule 20 % or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
 
-LOCAL DRAFT: PASS 4a2c5943 voice 1c3fe88ca71c (showreel-133-easyslide; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-29T06:43Z, 286 s)
-UI CLEAN: PASS (showreel-133-easyslide; 2026-12-29T06:42Z)
-SCRIPT CLEAR: PASS (showreel-133-easyslide; 2026-12-29T06:42Z)
+LOCAL DRAFT: PASS bb61d0ac voice 1c3fe88ca71c (showreel-133-easyslide; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-29T07:57Z, 121 s)
+UI CLEAN: PASS (showreel-133-easyslide; 2026-12-29T07:56Z)
+SCRIPT CLEAR: PASS (showreel-133-easyslide; 2026-12-29T07:56Z)
 HERO IDLE: FAIL HERO STILL 3.2-9.2 s
 HERO ACTS: FAIL HERO ACTS 72 %; HERO STANDS 4.3-8.3 s

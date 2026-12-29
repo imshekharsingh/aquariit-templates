@@ -8,6 +8,17 @@ Format (at most 6 lines):
 
 
 
+## 29 Dec 2026 ~13:50 IST · claude/project-thread-hz8qq0 · 138-tvcinema, the one big web film, goes to its final render
+- New film: a living room split into a lifeless and a living TV menu; the room goes dark, then the film's colours fill it. Hidden until the finished film is stored and passed. No fixed day: the first web day after approval ("Run web" moves that day's film).
+- Calm check exception for this film only: coordinator's decision, client answered "Good" when asked about its pace. Its badge names the place, no number.
+- New recording room_swell (a slowed CC0 fire being lit).
+
+## 29 Dec 2026 ~13:30 IST · claude/project-thread-hz8qq0 · 133 keeps the follow line of the running test
+- Film and caption say "Follow for a one-line fix every day." again, because the follow test runs until Tue 5 Jan (coordinator). The queue renders it from about 14:30 with this line; captions.json changes when the new film is stored.
+
+## 29 Dec 2026 ~12:55 IST · claude/project-thread-hubgp9 · fine living room for 138
+- scripts/blender/sofa.py: a mug on the table, stronger wall glow, dark TV edge, checked blanket; the screen corners are unchanged. Fine pictures: project files web-send/objects/sofa/. Film pictures, shoes, places and records with their scripts: web-send/build/films138/fine/.
+
 ## 29 Dec 2026 ~12:30 IST · claude/project-thread-hz8qq0 · Render queue: a run GitHub never started no longer holds the line
 - Showreel run 52462365859 (an old 138, not needed) sat "queued" without one job from 11:41; GitHub refuses cancel and force-cancel ("has not been queued yet"). The queue now skips a run that is queued over 30 minutes with no job at all.
 - Never store that run's film if it ever starts: it is the old 138.
@@ -5941,6 +5952,7 @@ showreel-c3-why-escalator-brushes (Blender finish run 51511564870, 26.0 s, 38,63
 - 29 Dec 04:34 IST (app thread): re.toggle From sketch to breeze (showreel-toggle-39-sketch-fan), 2027-01-06 19:00, for approval.
 - 29 Dec (access thread): the uploader list (render queue, every 10 min) asks the app about all approvals in one question, not one per reel: about 250 fewer app calls an hour. The database had read 3.6 of its free 5 million rows on 28 Dec, twice the day before. Test: scripts/qa/uploader-list-test.mjs.
 - 29 Dec (access thread): approved by the client 29 Dec 9:28 IST: MODE "live" for the small upload timer (wrangler.uploads.jsonc). Trial 28-29 Dec: 16 of 16 starts matched the app timer. Back: MODE "dry".
+- 29 Dec ~11:30 IST (Turns Out): wobbly table to Mon 4 Jan, teapot to Fri 8 Jan (channel direction 30 Dec-5 Jan: tricks people can use go first). Eight captions not approved yet now open with the useful part; film, sources and closing lines unchanged. The ketchup film (scripts/blender/ketchup.py, not rendered) waits.
 - 29 Dec (desktop app thread): cleaner studio app, part 1 (client 29 Dec 10:30: "add cleaner ops experience to mobile and desktop"). Today: reels that need an OK first, approved ones one quiet line, three or more approved pieces of a channel in one row, one day at a time on a phone, channel pills and order behind one button. Red only for a failure or under 2 hours left (was 6). Uploads (when nothing is paused) and To set up moved to Growth; last posts, Stories and the approved-first-time counts left Today and Calendar. No new database reads.
 - 29 Dec 2026 ~11:15 IST (web build thread): showreel-136-badgespill, the one-big-part web trial for Fri 1 Jan 12:00 (128 spills out of a red badge; three small CSS changes), hidden and in the render queue. The bell is one Blender still (scripts/blender/bellstill.py). Its series tag reads "THREE-LINE FIX" (series.label).
 - 29 Dec 10:20 IST (app thread): Aquarii Technologies film 1 (showreel-aquarii-1-busiest-day), today Tue 29 Dec 18:30, for approval. Its uploads are still off: the app says an approved film waits until they are on (auto-post.json "soon"; take it off when "on" becomes true). Made with Toggle film like the Blender pieces.
@@ -5961,3 +5973,4 @@ showreel-c3-why-escalator-brushes (Blender finish run 51511564870, 26.0 s, 38,63
 - 29 Dec 12:35 IST (app thread): Aquarii film 2 (reach the inbox) hidden, its topic is out (client 12:31 PM); film 4 takes Wed 30 Dec at 1 PM.
 - 29 Dec 12:35 IST (app thread): Aquarii Technologies film 3 (showreel-aquarii-3-stop-the-fakes), 2027-01-02 13:00, for approval.
 - 29 Dec 12:35 IST (app thread): Aquarii Technologies film 4 (showreel-aquarii-4-load-fast), 2026-12-30 13:00, for approval.
+- 29 Dec (desktop app thread): one "Web trial" row, filter and name for every web trial (client 29 Dec 12:31: "just call it web trial"); lanes web-new and web-repost left studio.json, keys and uploader unchanged. The older web Shorts have no filter any more: they stand under Web main, today and tomorrow. Seven filters instead of ten.
