@@ -822,7 +822,8 @@ function byTime(){ try { return SCREEN === 'today' && localStorage.getItem('toda
 function inOrder(a, b){ var ta = a.at || '99:99', tb = b.at || '99:99', r = function(x){ return x.st === 'posted' ? 2 : x.at ? 0 : 1; }, row = rowIx(a) - rowIx(b), at = ta < tb ? -1 : ta > tb ? 1 : 0; return (byTime() ? r(a) - r(b) || at || row : row || at) || (String(a.name) < String(b.name) ? -1 : 1); }
 // THE SAME ORDER EVERY DAY (client 24 Dec 2026 22:20 IST: ordered by upload time, "it becomes confusing which one I'm actually looking at"): the rows of
 // studio.json `lanes`, top to bottom, on Today, in the calendar and for Next. The time is written on the reel; the next upload is marked.
-function rowId(x){ if (x.kind === 'trial') return x.repost ? 'web-repost' : x.look ? 'web-new' : 'web-trial'; var L = lanes().filter(function(l){ return l.kind === 'main' && l.ch === x.ch; })[0]; return L ? L.id : x.ch; }
+function rowId(x){ if (x.kind === 'trial') return 'web-trial';   // one row and one name for every web trial (client 29 Dec 2026: "just call it web trial"); which style runs when is ours
+  var L = lanes().filter(function(l){ return l.kind === 'main' && l.ch === x.ch; })[0]; return L ? L.id : x.ch; }
 function rowIx(x){ var id = rowId(x), l = lanes(); for (var i = 0; i < l.length; i++) if (l[i].id === id) return i; return 99; }
 // every reel that waits for him from today on, in that order; row = one row's reels only
 var AHEAD = 21;
@@ -835,7 +836,7 @@ function shortsText(name){ var w = (S.ytWords || {})[name]; if (w && w.title && 
   var h = (m.hashtags || []).filter(function(x){ return /^#\w+$/.test(x) && !/^#shorts$/i.test(x); }).slice(0, 3); h.push('#Shorts'); return { title: (w && w.title) || title, desc: (body ? body + '\n\n' : '') + h.join(' ') }; }
 function itemTitle(x){ return titleOf(x.name, x.kind === 'trial' ? x.first : null); }
 function chName(k){ return (CH[k] && CH[k].name) || k; }
-function chLabel(x){ return x.kind === 'trial' ? chName(x.ch) + (x.repost ? ' repost' : x.look ? ' new look' : ' trial') : chName(x.ch) + (x.ch === trialCh() ? ' main' : ''); }
+function chLabel(x){ return x.kind === 'trial' ? chName(x.ch) + ' trial' : chName(x.ch) + (x.ch === trialCh() ? ' main' : ''); }
 
 // ---------- pieces ----------
 function pill(x){ var p = el('span', 'pill' + (x.kind === 'trial' ? ' trial' : ''), chLabel(x)); p.setAttribute('data-ch', x.ch); return p; }
@@ -880,7 +881,7 @@ function paint(){ var ra = document.getElementById('ref-add'); if (ra) ra.hidden
 // TODAY = the day view (client 23 Dec 2026: "It should be easy for me to look at it and understand where we stand for the day. There shouldn't be any
 // gaps"): one line on what needs him, then each day of the coming week with one row per lane (web main, web trial, Tech, Turns Out, storytelling) and
 // Instagram and YouTube Shorts side by side. An empty row still shows, saying what is missing and who has it. One main button per reel.
-var LANES_DEF = [{ id: 'web', ch: 'web', kind: 'main', name: 'Web main' }, { id: 'web-trial', ch: 'web', kind: 'trial', name: 'Web trial' }, { id: 'web-new', ch: 'web', kind: 'trial', look: 'new', name: 'Web new look' }, { id: 'web-repost', ch: 'web', kind: 'trial', look: 'repost', name: 'Web repost' }, { id: 'web-old', ch: 'web', kind: 'short', name: 'Web old Shorts' }, { id: 'tech', ch: 'tech', kind: 'main', name: 'Tech' }, { id: 'c3', ch: 'c3', kind: 'main', name: 'Turns Out' }, { id: 'story', ch: 'story', kind: 'main', name: 'Storytelling' }];
+var LANES_DEF = [{ id: 'web', ch: 'web', kind: 'main', name: 'Web main' }, { id: 'web-trial', ch: 'web', kind: 'trial', name: 'Web trial' }, { id: 'web-old', ch: 'web', kind: 'short', name: 'Web old Shorts' }, { id: 'tech', ch: 'tech', kind: 'main', name: 'Tech' }, { id: 'c3', ch: 'c3', kind: 'main', name: 'Turns Out' }, { id: 'story', ch: 'story', kind: 'main', name: 'Storytelling' }];
 function lanes(){ return (S.cfg && Array.isArray(S.cfg.lanes) && S.cfg.lanes.length) ? S.cfg.lanes : LANES_DEF; }
 function setupOf(id){ var st = (S.lab && S.lab.state) || {}; return st[id] && st[id].answer ? st[id].answer : null; }
 // the items of one lane on one day
@@ -984,7 +985,7 @@ function isLater(c){ return !!c.x && !c.note && !S.failed[c.key] && istDay(new D
 function soonCards(){ return needCards().filter(function(c){ return !isLater(c); }); }
 function dayLow(t){ return /^(Today|Tomorrow|Yesterday)/.test(t) ? t.charAt(0).toLowerCase() + t.slice(1) : t; }
 function isRead(c){ return !!c.ask && c.ask.kind === 'read'; }
-// which kind went out: Web main, Web trial, Web repost, Web new look, or the channel's own name
+// which kind went out: Web main, Web trial, or the channel's own name
 function outKind(o){ if (!o.trial) return chLabel(o); var k = o.key.slice(6); return chLabel(trialsOn(k.slice(0, 10)).filter(function(x){ return x.trialDay === k; })[0] || { ch: o.ch, kind: 'trial' }); }
 // what went out: after the asks, newest first; one that failed is urgent and leads the row, with no Done until it is fixed. S.ticked = marked done just now
 // EVERY CARD IN THE ROW IS CLOSED AND HOLDS NO ACTION (client 24 Dec 2026 15:30 IST: "in the minified view, there shouldn't be any action, so that no accidents
@@ -1143,14 +1144,14 @@ function needSig(){ return JSON.stringify([urgent(), S.crit, S.review, S.asks, S
 function quick(){ if (S.checking || Object.keys(S.pend).length || Object.keys(S.ticked).length) return Promise.resolve(); S.checking = true; stamp(); var was = S.caps ? needSig() : '', ups = JSON.stringify(S.out); return Promise.all([reviewLoad(), asksLoad(), outLoad(), critLoad()]).then(function(){ S.checking = false; if (ups !== JSON.stringify(S.out) && !busy()) load(); if (S.caps && !typing() && !playing() && needSig() !== was) draw(); stamp(); }); }
 // ONE ROW AT A TIME (client 24 Dec 2026 22:20 IST: "select web main, web trial ... if I want to approve one particular segment"): the chips over the days, each
 // with how many wait. The pick is kept on this phone; while one is on, a line says so with the way back, and Next stays inside it.
-function rowPick(){ var v = null; try { v = localStorage.getItem('today-row'); } catch (e) {} return lanes().some(function(l){ return l.id === v; }) ? v : ''; }
+function rowPick(){ var v = null; try { v = localStorage.getItem('today-row'); } catch (e) {} return lanes().some(function(l){ return l.id === v && l.kind !== 'short'; }) ? v : ''; }
 function setRow(id){ try { id ? localStorage.setItem('today-row', id) : localStorage.removeItem('today-row'); } catch (e) {} var b = document.querySelector('.rows'), y = b ? b.getBoundingClientRect().top + window.scrollY - document.querySelector('.top').offsetHeight : 0; paint(); if (window.scrollY > y) window.scrollTo(0, y); }
 function rowBar(box){ var row = rowPick(), all = waiting(), known = !needErr(), bar = el('div', 'rows'), st = el('div', 'rows-in'); bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', 'Show');
-  [{ id: '', name: 'All' }].concat(lanes()).forEach(function(L){ var n = all.filter(function(x){ return !L.id || rowId(x) === L.id; }).length, c = el('button', 'row-c', L.name); c.type = 'button'; c.setAttribute('data-row', L.id || 'all'); if (L.ch) c.setAttribute('data-ch', L.ch); c.setAttribute('aria-pressed', String(L.id === row));
+  [{ id: '', name: 'All' }].concat(lanes().filter(function(l){ return l.kind !== 'short'; })).forEach(function(L){ var n = all.filter(function(x){ return !L.id || rowId(x) === L.id; }).length, c = el('button', 'row-c', L.name); c.type = 'button'; c.setAttribute('data-row', L.id || 'all'); if (L.ch) c.setAttribute('data-ch', L.ch); c.setAttribute('aria-pressed', String(L.id === row));
     if (known && n) { c.appendChild(el('i', null, String(n))); c.setAttribute('aria-label', L.name + ', ' + n + ' to approve'); } c.addEventListener('click', function(){ S.rowX = st.scrollLeft; setRow(L.id); }); st.appendChild(c); });
   bar.appendChild(st); box.appendChild(bar); var on = st.querySelector('[aria-pressed=true]'); st.scrollLeft = S.rowX || 0; st.addEventListener('scroll', function(){ S.rowX = st.scrollLeft; }, { passive: true });
   if (on && (on.offsetLeft < st.scrollLeft || on.offsetLeft + on.offsetWidth > st.scrollLeft + st.clientWidth)) st.scrollLeft = on.offsetLeft - 20;
-  if (row) { var L = lanes().filter(function(l){ return l.id === row; })[0], n = waiting(row).length, h = el('div', 'rows-on'), x = el('button', 'btn', 'Show all'); h.setAttribute('data-ch', L.ch); var w = el('p'); w.appendChild(el('b', null, 'Only ' + L.name)); w.appendChild(el('span', null, row === 'web-old' ? 'Approved, one each morning' : !known ? 'Can\u2019t check right now' : n ? n + ' to approve' : 'Nothing to approve')); h.appendChild(w); x.type = 'button'; x.addEventListener('click', function(){ S.rowX = 0; setRow(''); }); h.appendChild(x); box.appendChild(h); }
+  if (row) { var L = lanes().filter(function(l){ return l.id === row; })[0], n = waiting(row).length, h = el('div', 'rows-on'), x = el('button', 'btn', 'Show all'); h.setAttribute('data-ch', L.ch); var w = el('p'); w.appendChild(el('b', null, 'Only ' + L.name)); w.appendChild(el('span', null, !known ? 'Can\u2019t check right now' : n ? n + ' to approve' : 'Nothing to approve')); h.appendChild(w); x.type = 'button'; x.addEventListener('click', function(){ S.rowX = 0; setRow(''); }); h.appendChild(x); box.appendChild(h); }
   return row; }
 // the approved reel that goes out next
 function nextUp(){ var now = Date.now() - 6e4, best = null, off = pausedChans(); for (var k = 0; k < 7 && !best; k++) dayItems(addDays(today(), k)).forEach(function(x){ if (x.st !== 'ready' || off.indexOf(x.ch) >= 0 || Date.parse(x.day + 'T' + x.at + ':00+05:30') < now) return; if (!best || x.at < best.at) best = x; }); return best ? rkey(best) : null; }
@@ -1199,7 +1200,7 @@ function drawToday(box){
     var empty = [], none = [], soon = [];   // soon: a channel that has not started says so once, on today, and is no gap
       // none: the lanes with nothing chosen share one line
     var line = [];   // the day's rows, in his order
-    lanes().forEach(function(L){ if (row && L.id !== row) return; var its = laneItems(L, d); if (!its.length) { if (row || L.look === 'repost' || L.kind === 'short' || (L.id === 'web-trial' && dayItems(d).some(function(x){ return x.repost; }))) return;   // a repost takes the trial's slot, so neither is a gap
+    lanes().forEach(function(L){ if (row && L.id !== row && !(L.kind === 'short' && row === L.ch && k < 2)) return; var its = laneItems(L, d); if (!its.length) { if (row || L.kind === 'short') return;   // the older Shorts ask for nothing: no filter of their own, they stand with their channel's main reels
         if (L.soon && igCell(L, null, d).st === 'none') { if (k === k0) soon.push(L); return; } if (igCell(L, null, d).st === 'none' && !(L.instagram && !setupOf('setup-ig-' + L.ch)) && igCell(L, null, d).line !== 'Paused') none.push(L); else empty.push(laneRow(L, d, null)); return; }
             its.forEach(function(x){ line.push([L, x]); }); });
     if (byTime()) line.sort(function(a, b){ return inOrder(a[1], b[1]); });
@@ -1213,7 +1214,7 @@ function drawToday(box){
     if (none.length) { var nr = el('div', 'lane-none'); nr.appendChild(el('span', 'lane-why', 'Not chosen yet')); none.forEach(function(L){ var np = el('span', 'pill' + (L.kind === 'trial' ? ' trial' : ''), L.name); np.setAttribute('data-ch', L.ch); np.setAttribute('data-lane', L.id); np.setAttribute('data-day', d); np.setAttribute('data-ig', 'none'); np.setAttribute('data-shorts', 'none'); nr.appendChild(np); }); sec.appendChild(nr); }
     soon.forEach(function(L){ var sr = el('div', 'lane-soon'), sp = el('span', 'pill', L.name); sp.setAttribute('data-ch', L.ch); sr.setAttribute('data-lane', L.id); sr.setAttribute('data-day', d); sr.setAttribute('data-ig', 'none'); sr.appendChild(sp); sr.appendChild(el('span', 'lane-why', L.soon)); sec.appendChild(sr); });
     days.appendChild(sec); }
-  if (row === 'web-old') oldOut().forEach(function(n){ var r = el('div', 'setup-row'), b = el('button', 'cell-add', 'Put it back'); r.appendChild(el('span', null, titleOf(n) + ' \u00b7 taken out')); b.type = 'button'; b.addEventListener('click', function(){ holdOld(n, false, b); }); r.appendChild(b); box.appendChild(r); });
+  if (row === 'web') oldOut().forEach(function(n){ var r = el('div', 'setup-row'), b = el('button', 'cell-add', 'Put it back'); r.appendChild(el('span', null, titleOf(n) + ' \u00b7 taken out')); b.type = 'button'; b.addEventListener('click', function(){ holdOld(n, false, b); }); r.appendChild(b); box.appendChild(r); });
   if (row) { if (!days.querySelector('.lane')) days.lastChild.lastChild.textContent = 'No reels planned here yet.'; return; }
 }
 function secH(box, t, more, fn){ var h = el('div', 'sec-h'); h.appendChild(el('h2', null, t)); if (more) { var b = el('button', 'more', more + ' \u203a'); b.addEventListener('click', fn); h.appendChild(b); } box.appendChild(h); }
@@ -1889,7 +1890,7 @@ function viewer(name, file, pic){ var src = file || videoUrl(name); if (!src) { 
 // a posted reel: its numbers against the channel's usual
 // one platform's part of an opened reel: name, when it went up, its link, its numbers
 function platBlock(q, many){ var m = q.m, box = el('section', 'pn'), h = el(m.permalink ? 'a' : 'div', 'pn-h'), t = el('span');
-  t.appendChild(el('b', null, q.yt ? 'YouTube' : 'Instagram' + (many ? { main: '', repost: ', repost', trial: ', trial', look: ', new look trial' }[q.type] || '' : ''))); t.appendChild(el('small', null, relDay(istDay(m.posted_at)) + ', ' + istTime(m.posted_at))); h.appendChild(t);
+  t.appendChild(el('b', null, q.yt ? 'YouTube' : 'Instagram' + (many ? { main: '', repost: ', repost', trial: ', trial', look: ', trial' }[q.type] || '' : ''))); t.appendChild(el('small', null, relDay(istDay(m.posted_at)) + ', ' + istTime(m.posted_at))); h.appendChild(t);
   if (m.permalink) { h.href = m.permalink; h.target = '_blank'; h.rel = 'noopener'; h.setAttribute('aria-label', 'Open on ' + (q.yt ? 'YouTube' : 'Instagram')); var o = el('span', 'pn-o', 'Open'); o.appendChild(svg(I.ext)); h.appendChild(o); }
   box.appendChild(h);
   if (!q.yt && q.fresh && m.views == null) box.appendChild(el('div', 'vs', 'Its numbers arrive with the next Instagram read, ' + nextRead() + '.'));
