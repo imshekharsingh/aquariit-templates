@@ -21,6 +21,7 @@ import { isPics, mediaKey, picsSig, PIC_FILE, CH_NAME, chOfReel, POST_REPO, POST
   autoEntries, autoWindow, autoPostPlan, marksOf, approvalsOf, uploadState, SPACED, queueGap, queueOrder, queueOf, OVER, pairOf, startUpload, dropLost, STARTED, UPLOAD_DDL, beatsOf, beat, mustStandIn, logStart } from './upload-core.js';   // shared with the small upload timer (src/uploads.js)
 export { wakeToken, REVIEW_KEY, reviewStale, trialOnly, reviewTarget, capSig, reviewSig, reviewState, reviewValid, autoEntries, autoWindow, autoPostPlan, queueGap, queueOrder };
 import { comments } from './comments.js';
+import { peopleGate } from './people.js';   // other people in the app (29 Dec 2026): off until PEOPLE in wrangler.jsonc is "on"; design/people.md
 import { readComments } from './comments-read.js';
 import { calm, soon, hold, drop, calmTick } from './calm.js';
 import { criticalList, setCritical, readItems, phones, triesCritical, keyCritical, dbBlocked, limitsTick, cleanupTick, storeApi, limitsApi, saveLimits } from './critical.js';
@@ -2763,6 +2764,10 @@ async function trialApi(request, env, p) {
   return jres({ error: 'not-found' }, 404);
 }
 
+// what src/people.js needs from here (guests, 29 Dec 2026). isOwner reads the owner's cookie only: a password sent with the request is not looked at there
+const peopleTools = (request, env, secure) => ({ secure, isOwner: async () => cookieOf(request).startsWith('v1.') && validSession(env, cookieOf(request)), caps: () => captionsOf(env), tell: reviewTell, lateSlot, file: (r, name) => reelFile(r, env, name),
+  db: async () => { await uploadedDb(env); await trialDb(env); await postDbOf(env); return reviewDb(env); },
+  tryTake: async () => tryTake(env, 'join:' + await tryKey(request)), tryClear: async () => tryClear(env, 'join:' + await tryKey(request)) });   // a counter of its own: joining never eases or slows the main sign-in
 export { projectsApi };
 export default {
   async scheduled(controller, env, ctx) { ctx.waitUntil(runCron(env, controller.cron, controller.scheduledTime)); },
@@ -2771,6 +2776,7 @@ export default {
     const configured = accounts(env).length > 0;
     const secure = url.protocol === 'https:' ? '; Secure' : '';
 
+    if (env.PEOPLE === 'on') { const g = await peopleGate(request, env, ctx, url, peopleTools(request, env, secure)); if (g) return g; }   // guests and invitations
     if (p === '/logout') return go('/login', { 'Set-Cookie': `${COOKIE}=; Path=/; Max-Age=0; HttpOnly; SameSite=Lax${secure}` });
 
     if (p === '/login') {
