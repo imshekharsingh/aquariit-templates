@@ -23,10 +23,15 @@ FIN=[]
 for sg in(-1,1): e=empty('fin'); q=[(0,.16),(.30,.10),(.72,-.22),(.62,-.30),(.26,-.16),(0,-.12)]; q=[(sg*x,y) for x,y in q]; o=slab('fn',q if sg>0 else q[::-1],-.02,.045,whb,.015); o.parent=e; FIN.append((e,sg))
 EYE=[ball('eye',0,0,0,.060,dark,1,10) for _ in(0,1)]
 GLM=mat('glm',(.8,.95,1.),.4,emit=5.,ecol=(.62,.90,1.)); RG=random.Random(5); GLOW=[(ball('gl',0,0,0,RG.choice((.022,.030,.042)),GLM,1,10),2+int(38*RG.random()),RG.choice((-1,1))*RG.uniform(.45,1.75)) for _ in range(64)]
+def upline():        # the whale's back, carried along the path without a twist, easing to the sky where it swims level
+    S=np.linspace(0,WL[-1],1200); D=np.array([wat(min(WL[-1],a+.04))-wat(max(0,a-.04)) for a in S]); D/=np.linalg.norm(D,axis=1)[:,None]; want=np.array([0,-.35,1.]); n=len(S); O=np.zeros((n,3)); m=int(np.argmin(abs(D[n//4:3*n//4,2])))+n//4
+    u=want-D[m]*want.dot(D[m]); O[m]=u/np.linalg.norm(u)
+    for rng,dr in((range(m+1,n),-1),(range(m-1,-1,-1),1)):
+        for k in rng: v=O[k+dr]-D[k]*O[k+dr].dot(D[k]); q=want-D[k]*want.dot(D[k]); v=v+q*.012*np.linalg.norm(q)**2; O[k]=v/np.linalg.norm(v)
+    return S,O
+US,UO=upline()
 def frame_(s):
-    p=wat(s); d=wat(s+.04)-wat(s-.04); d=d/np.linalg.norm(d); up=np.array([-.25*0,-.35,1.]); up=up-d*up.dot(d); 
-    if np.linalg.norm(up)<.25: up=up+np.array([0,-1.,0])*.5; up=up-d*up.dot(d)
-    up/=np.linalg.norm(up); return p,d,up,np.cross(d,up)
+    p=wat(s); d=wat(s+.04)-wat(s-.04); d=d/np.linalg.norm(d); up=np.array([np.interp(s,US,UO[:,k]) for k in range(3)]); up=up-d*up.dot(d); up/=np.linalg.norm(up); return p,d,up,np.cross(d,up)
 def put_(o,p,d,u,r,rot=None):
     M=Matrix((( *r,),( *d,),( *u,))).transposed(); o.rotation_mode='QUATERNION'; o.rotation_quaternion=(M.to_quaternion() if rot is None else (M.to_quaternion()@rot)); o.location=p
 def whale(t):
@@ -60,7 +65,7 @@ for o in trs:
     c=min(crs,key=lambda q:(q.location.x-o.location.x)**2+(q.location.y-o.location.y)**2); x,y=o.location[:2]; e=empty('tre'); e.location=o.location; 
     for q in(o,c): q.location=q.location-e.location; q.parent=e
     flo(e,1.0+.17*math.hypot(x,y-2)+R.uniform(0,.7),R.uniform(.35,1.5) if y<11 else R.uniform(.2,.7),.45)
-for i,e in enumerate((B1,B2,B3)): e.location={0:(1.2,6.9,-.21),1:(.35,7.05,-.21),2:(2.7,7.7,-.21)}[i]; flo(e,1.5+.25*i,(1.7,2.5,1.5)[i],.40)
+for i,e in enumerate((B1,B2,B3)): e.location={0:(.30,6.95,-.21),1:(.75,7.65,-.21),2:(2.95,7.6,-.21)}[i]; flo(e,1.5+.25*i,(1.7,2.5,1.5)[i],.40)
 SP=[(2.25,2.45),(2.62,2.35),(3.0,2.52),(3.38,2.38)]
 WB=[(ball('wb',0,0,0,R.uniform(.11,.22),dropm,1.,14),R.uniform(.2,3.0),R.uniform(5.9,7.9),R.uniform(1.6,3.8),R.uniform(1.2,4.2),R.random()*6) for _ in range(9)]
 for o in top:
