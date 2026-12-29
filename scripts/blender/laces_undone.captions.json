@@ -1,0 +1,80 @@
+{
+ "series": "c3",
+ "ep": 16,
+ "plain": true,
+ "size": 1.2,
+ "shade": 0.8,
+ "hook": [
+  [
+   "Your lace came undone.",
+   "You did tie it."
+  ],
+  0,
+  3.55
+ ],
+ "title": [
+  [],
+  3.6,
+  3.6
+ ],
+ "captions": [
+  [
+   3.85,
+   4.55,
+   "Turns out,"
+  ],
+  [
+   4.55,
+   6.3,
+   "your own steps untie it."
+  ],
+  [
+   6.6,
+   8.25,
+   "Every time your foot lands,"
+  ],
+  [
+   8.25,
+   10.0,
+   "the knot loosens a little."
+  ],
+  [
+   10.1,
+   11.5,
+   "Then your leg swings,"
+  ],
+  [
+   11.5,
+   13.6,
+   "and the loose ends\npull it open."
+  ],
+  [
+   14.4,
+   16.95,
+   "If your bow points\nalong the shoe,"
+  ],
+  [
+   17.0,
+   18.35,
+   "wrap the lace\nround the loop"
+  ],
+  [
+   18.35,
+   21.05,
+   "the other way."
+  ],
+  [
+   21.85,
+   24.55,
+   "Send this to the friend\nwho’s always tripping."
+  ]
+ ],
+ "end": [
+  [
+   "Same laces.",
+   "Better knot."
+  ],
+  "top",
+  24.7
+ ]
+}

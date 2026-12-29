@@ -71,6 +71,9 @@ ok('a trial: tries are counted per day key, not per reel', act(due + 60e3, S({ a
 ok('a trial approval, web off: skip', act(due + 60e3, S({ approvals: [{ ...OK, key: 'trial:2026-12-23', reel: W }] }), { ...cfg, channels: { ...cfg.channels, web: { on: false } } }, { [W]: WM }).act === 'skip');
 ok('hidden: warn', act(due + 60e3, S(), cfg, { [R]: { ...M, hidden: true } }).act === 'warn');
 ok('entries: a bad time or key is ignored', autoEntries([{ ...OK, time: '8pm' }, { ...OK, key: 'x', reel: 'x' }], caps).length === 0);
+{ const t = { ...M, channel: 'toggle' }, n = ['showreel-toggle-a', 'showreel-toggle-b'], c = { ...cfg, channels: { ...cfg.channels, toggle: { on: true } } }, cp = Object.fromEntries(n.map((k) => [k, t])), st = (rows = {}) => S({ rows, approvals: n.map((k) => ({ ...OK, key: k, reel: k })), video: { [n[0]]: true, [n[1]]: true } }), plan = (now, rows) => autoPostPlan(now, c, cp, st(rows)).map((x) => x.act).join();
+  ok('re.toggle: two due at once, one goes and the other waits', plan(due + 60e3) === 'post,wait', plan(due + 60e3)); const R1 = (min) => ({ [n[0]]: { reel: n[0], ch: 'toggle', state: 'posted', at: new Date(due).toISOString() }, x: min });
+  ok('re.toggle: the second waits while the first is fresh, then goes', autoPostPlan(due + 30 * 60e3, c, cp, st({ [n[0]]: R1()[n[0]] }))[1].act === 'wait' && autoPostPlan(due + 90 * 60e3, c, cp, st({ [n[0]]: R1()[n[0]] }))[1].act === 'post'); }
 ok('two approved reels on one channel at one time: both post (each checked against Instagram on its own)', autoPostPlan(due + 60e3, cfg, { [R]: M, 'showreel-c3-b': M }, S({ approvals: [OK, { ...OK, key: 'showreel-c3-b', reel: 'showreel-c3-b' }], video: { [R]: true, 'showreel-c3-b': true } })).every((x) => x.act === 'post'));
 
 // ---------- part 2b: his approval as the app stores it reaches the plan; a changed file stops it ----------
@@ -154,12 +157,17 @@ const TG = { id: AUTO_YT.channels.toggle.id, title: 're.toggle', customUrl: '@re
 ok('YouTube connect: re.toggle fits only its own exact channel', ytPickOk('toggle', TG, { web: 'UCW' }, undefined, IDS).ok && !ytPickOk('toggle', { id: 'UCX', title: 're.toggle' }, {}, undefined, IDS).ok
   && !ytPickOk('web', TG, {}, undefined, IDS).ok && ytPickOk('web', TW, {}, undefined, IDS).ok);
 { const Y = AUTO_YT.channels, all = Object.fromEntries(Object.entries(Y).map(([k, c]) => [k, c.id])), own = (k) => ({ id: Y[k].id, title: Y[k].name, customUrl: '' }), ks = Object.keys(Y);
-  ok('YouTube connect: every channel has its own exact id and the name Google lists', ks.length === 5 && ks.every((k) => /^UC[\w-]{22}$/.test(all[k]) && Y[k].name) && new Set(Object.values(all)).size === 5);
+  ok('YouTube connect: every channel has its own exact id and the name Google lists', ks.length === 6 && ks.every((k) => /^UC[\w-]{22}$/.test(all[k]) && Y[k].name) && new Set(Object.values(all)).size === 6);
   ok('YouTube connect: an old channel of his is refused for all five, even with the right name, and he is told which one to pick', ks.every((k) => ['My old channel', Y[k].name].every((title) => { const r = ytPickOk(k, { id: 'UCoooooooooooooooooooooo', title }, {}, AUTO_YT.match, all); return !r.ok && r.why.includes(`"${Y[k].name}"`); })));
   ok('YouTube connect: each channel reconnects as itself and as nothing else', ks.every((k) => ks.every((q) => ytPickOk(k, own(q), all, AUTO_YT.match, all).ok === (k === q)))); }
 ok('YouTube connect asks once for uploads, playlists, comments and numbers', ['youtube.upload', 'youtube.readonly', 'youtube', 'youtube.force-ssl', 'yt-analytics.readonly'].every((s) => YT_SCOPES.split(' ').includes('https://www.googleapis.com/auth/' + s)));
 ok('YouTube reconnect: a box left unticked saves nothing, so the old key stays', ytAllGranted(YT_SCOPES.split(' ').reverse().join(' ')) && !ytAllGranted(YT_SCOPES.replace(/ \S*force-ssl/, '')) && !ytAllGranted(YT_SCOPES.split(' ').slice(1).join(' ')) && !ytAllGranted(''));
-ok('YouTube channels in auto-post.json: web, tech, c3, story, toggle', ['web', 'tech', 'c3', 'story', 'toggle'].every((c) => AUTO_YT.channels && AUTO_YT.channels[c] && typeof AUTO_YT.channels[c].on === 'boolean'));
+{ const live = JSON.parse(readFileSync(new URL('../../design/auto-post.json', import.meta.url), 'utf8')), a = live.channels.aquarii, R6 = 'showreel-aquarii-1-busiest-day', m6 = { channel: 'aquarii', caption: 'Busiest day' }, yes = { state: 'approved', valid: true }, on = { channels: { aquarii: { on: true } } };
+  ok('Aquarii: slot 6, its own account and key, no queue', a.slot === 6 && a.account === 'aquariitechnologies' && a.secret === 'INSTAGRAM_TOKEN_6' && !a.queue_gap_min);
+  ok('Aquarii: off = refused; on = only with his approval', approvalProblems({ channels: { aquarii: { on: false } } }, 'aquarii', R6, m6, yes).some((x) => /switched off/.test(x)) && !approvalProblems(on, 'aquarii', R6, m6, yes).length && approvalProblems(on, 'aquarii', R6, m6, null).length > 0);
+  const AQ = { id: AUTO_YT.channels.aquarii.id, title: 'Aquarii Technologies', customUrl: '@aquariitechnologies' }, ids = { toggle: TG.id, aquarii: AQ.id };
+  ok('YouTube connect: Aquarii fits only its own exact channel, and nothing else fits there', ytPickOk('aquarii', AQ, {}, undefined, ids).ok && !ytPickOk('toggle', AQ, {}, undefined, ids).ok && !ytPickOk('web', AQ, {}, undefined, ids).ok && !ytPickOk('aquarii', TG, {}, undefined, ids).ok); }
+ok('YouTube channels in auto-post.json: web, tech, c3, story, toggle, aquarii', ['web', 'tech', 'c3', 'story', 'toggle', 'aquarii'].every((c) => AUTO_YT.channels && AUTO_YT.channels[c] && typeof AUTO_YT.channels[c].on === 'boolean'));
 const ytRun = (env) => spawnSync(process.execPath, ['scripts/yt-publish.mjs'], { env: { PATH: process.env.PATH, SITE_BASE: 'http://127.0.0.1:9', ...env }, encoding: 'utf8' });
 r = ytRun({ MODE: 'test', REEL: 'not-a-reel' });
 ok('yt-publish refuses a bad reel name before any network', r.status === 1 && /showreel name/.test(r.stderr));

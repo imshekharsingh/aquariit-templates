@@ -6,7 +6,7 @@
 <title>Why do your cards jump when you pick one?</title>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Inter:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
-/* @webin20sec main web reel Nº 93 (Mon 4 Jan 2027): "Why do your cards jump when you pick one?" in the November look (design/nov-look.md, house
+/* @webin20sec main web reel Nº 95 (Wed 6 Jan 2027): "Why do your cards jump when you pick one?" in the November look (design/nov-look.md, house
    web-nov-classic; type from 106-headshake.html, its own scene).
    The fault: the picked card gets a border, a border is part of the box, so the card grows and pushes the ones below. Fix: an outline, which takes no
    space (MDN outline). Opening: two sets side by side, the same pick at the same moment, one shoves and one stays. The cards are real boxes in normal
@@ -123,8 +123,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     // ---- the question: holds until it is complete, then leaves ----
     var gone = io(P(t, A.leave, A.leave + .35));
     [].forEach.call($('hook').querySelectorAll('.ln > span'), function(sp, i){
-      var s = WORDS[i] ? WORDS[i].s - LEAD : 0, k = out(P(t, s, s + .26));
-      sp.style.opacity = (.62 + .38 * cl((t - s) * 9)) * (1 - gone); sp.style.transform = 'translateY(' + (-(k * (1 - k)) * 24 - gone * 24) + 'px)'; });   // the whole question stands at frame 0, each word lights as it is said
+      sp.style.opacity = 1 - gone; sp.style.transform = 'translateY(' + (-gone * 24) + 'px)'; });   // the whole question stands still, at full strength, from frame 0
     // ---- the card: small under the question, full width from the tap on ----
     var rise = io(P(t, A.leave + .1, A.leave + .55)), pk = pickAt(t), fixed = io(P(t, A.instead - .1, A.instead + .2));
     // the left set grows to the full width, the right one slides away

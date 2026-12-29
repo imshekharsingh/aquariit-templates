@@ -1,0 +1,14 @@
+{
+  "workflow": "showreel.yml",
+  "posts": "2026-12-30T14:00",
+  "since": "2026-12-28T18:30",
+  "order": 32,
+  "machines": 3,
+  "minutes": 20,
+  "inputs": {
+    "config": "scripts/explainer/125-darkhalf.json",
+    "seconds": "22.7",
+    "parts": "3",
+    "finish": "no"
+  }
+}

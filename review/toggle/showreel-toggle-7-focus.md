@@ -1,4 +1,4 @@
-# Review: showreel-toggle-7-focus (toggle, postOn 2026-12-30 postAt 20:30 IST)
+# Review: showreel-toggle-7-focus (toggle, postOn 2026-12-30 postAt 13:30 IST)
 
 IDEA: A camera lens looks at blurred city lights. One turn of the ring brings a rainy street and an umbrella into sharp focus, and the rain is heard clearly with it.
 

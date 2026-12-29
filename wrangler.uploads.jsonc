@@ -1,0 +1,13 @@
+{
+  // the small upload timer (src/uploads.js): no web address, on the odd minutes, so it and the app's timer (even minutes) take turns.
+  // MODE "dry" only writes down what it would start; "live" starts uploads. pipeline.yml adds the database, the store and RELEASE at each deploy.
+  "name": "aquarii-uploads",
+  "main": "src/uploads.js",
+  "compatibility_date": "2026-10-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "observability": { "enabled": true },
+  "assets": { "directory": "./upload-list", "binding": "ASSETS", "run_worker_first": true },
+  "vars": { "MODE": "live" },
+  "triggers": { "crons": ["1-59/2 * * * *"] }
+}

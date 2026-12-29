@@ -1,7 +1,7 @@
 {
  "name": "showreel-119-picknudge",
  "seek": "scripts/explainer/119-picknudge.html",
- "style": "Main web reel Mon 4 Jan, the November look (design/nov-look.md, house web-nov-classic). Two sets of popcorn sizes side by side: the same pick shoves one set and leaves the other still; then one set, the border that takes space, and the outline that does not.",
+ "style": "Main web reel Wed 6 Jan, the November look (design/nov-look.md, house web-nov-classic). Two sets of popcorn sizes side by side: the same pick shoves one set and leaves the other still; then one set, the border that takes space, and the outline that does not.",
  "dur": 24.9,
  "fps": 60,
  "grain": 4,
@@ -44,7 +44,7 @@
   }
  ],
  "series": {
-  "n": 93
+  "n": 95
  },
  "qa": {
   "subject": [

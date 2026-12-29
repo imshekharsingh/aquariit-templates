@@ -35,7 +35,7 @@ Stage board (owner, 24 Nov 2026): at every stage change of a reel build (researc
    the same 05:45 IST numbers.
    **YouTube too (client, 25 Dec 2026: "Are we auditing YouTube?"):** the same run's next step prints AUDIT_YT (per channel: subscribers, median views, the same
    reels on Instagram at the same age), one YT line per Short and YT_WATCH (watch time, share still there at 3 s, 2-3 days late). Act on every "WRONG:" that
-   day (tell "Upload every reel to Shorts"). Under 10 Shorts on a channel, or a Short younger than 48 h, is too early for a verdict: never change a reel on it.
+   day (tell "Upload every reel to Shorts"). YT_WATCH and YT_SHARES are locked in the public log (YT_LOCK): `node scripts/yt-numbers.mjs open <saved log> /mnt/project-files/app-copy/key.pem`. Under 10 Shorts on a channel, or a Short younger than 48 h, is too early for a verdict: never change a reel on it.
    YouTube counts a view when a Short starts playing, Instagram shows plays: compare the direction, not the exact number. The card gets one YouTube line.
    **What you write (plain words only):** the card is at most 6 lines, dispatched with the "Audit card" workflow (kind audit, id audit-YYYY-MM-DD; format in
    scripts/post-card.mjs: `points` = the lines, no `channels` needed):
@@ -195,3 +195,9 @@ Cost: inside the audit's cap; a piece that needs more than about $5 is asked fir
 - From 05:00 to 11:00 IST the app's Today shows one small card, "Weekly usage this morning?", until the client answers that day. His answer goes to the open GitHub issue labelled `usage-log` ("Weekly usage (from the app each morning)") as a comment `USAGE <n>%`.
 - Read it first: `gh api "repos/imshekharsingh/aquariit-templates/issues?state=open&labels=usage-log&per_page=1" --jq '.[0].number'`, then the newest comment on that issue (`/issues/<n>/comments?per_page=100`, last one). Use only today's answer; with none by 10:30 IST, go ahead with all reels and say so in the round-up (never ask in chat).
 - The client's rule (Monday morning, before any reel starts; the weekly limit resets Wednesday 04:30 IST): **80 % or below = all reels go ahead. Over 85 % = pause the least engaging channel for the rest of the week until the reset, judged on the last 7 days' reach and engagement. Web and the web trial are never paused** (they are doing well), so the choice is Tech or Turns Out. Between 80 % and 85 %: all reels go ahead, light versions where the plan has them. Write the pause (channel, until when, why) in design/open-items.md and tell the coordinator; the 11:00 build of a paused channel stops at start.
+
+## Platform rules check (client, 27 Dec 2026: "look through terms and conditions regularly"): Mondays, inside the 06:00 morning audit
+- Read the list first: /mnt/project-files/platform-rules/platform-rules.md (official pages, the date each was last read, what we do because of it). Not in this public repository.
+- Open only pages that can have changed since that date; compare with the noted line. Official pages only. A page that cannot be opened is written as not read, never as unchanged.
+- A change that touches us: the fix goes to the thread that owns the area, and the client gets two or three lines. Nothing changed: update the dates, tell him nothing.
+- Also before anything new on a platform (a new channel, permission, kind of post, or use of viewers' data): read the matching pages first.

@@ -4,9 +4,10 @@ name: Upkeep
 #   limits  every 3 hours: Cloudflare's own usage figures; from 70% of a free limit the app shows it as the first card on Today, and it goes away by itself (scripts/cf-limits.mjs)
 #   copy    once a day: the app's data, locked, kept outside Cloudflare in the DRAFT release "app-data" (only people with write access see a draft):
 #           the last 30 days and the first of each month (scripts/app-copy.mjs; the key that opens it is in the project files, app-copy/)
-#   clear   once a day, only after that day's copy worked: test and older versions of reels, 3 days after upload, unless a reel still uses them
-#           (scripts/store-cleanup.mjs). Finished films, covers, kept winners, references and look boards are never touched
-# By hand: Actions -> Upkeep -> job (list = what would be cleared, changes nothing; week = the lines for the Monday report)
+#   clear   once a day, only after that day's copy worked: what the rules at the top of scripts/store-cleanup.mjs pick
+#           (scripts/store-cleanup.mjs). Finished films go at 15 days, once posted (26 Dec 2026); covers, kept winners and look boards are never touched
+#   refs    once a day, beside it: a studied reference recording becomes a small copy (scripts/ref-copies.mjs)
+# By hand: Actions -> Upkeep -> job (list = what would be cleared or made smaller, changes nothing; week = the lines for the Monday report)
 run-name: "Upkeep ${{ inputs.job || 'timer' }}"
 on:
   schedule:
@@ -14,10 +15,11 @@ on:
     - cron: '25 20 * * *'   # 01:55 IST
   workflow_dispatch:
     inputs:
-      job: { type: choice, options: [limits, week, list, copy, copy-and-clear], default: limits }
+      job: { type: choice, options: [limits, week, list, copy, copy-and-clear, refs], default: limits }
 
 permissions:
   contents: write
+  actions: read
 
 concurrency:
   group: upkeep
@@ -37,9 +39,14 @@ jobs:
         with: { ref: main }
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
+      - name: Keep the video store under the free 10 GB
+        if: inputs.job != 'week'
+        continue-on-error: true   # the limit check below must run whatever happens here
+        run: node scripts/store-cleanup.mjs guard
       - run: node scripts/cf-limits.mjs ${{ inputs.job == 'week' && 'week' || '' }}
         env:
           STAGE_KEY: ${{ secrets.STAGE_KEY }}
+          GH_TOKEN: ${{ github.token }}
   daily:
     if: github.event.schedule == '25 20 * * *' || inputs.job == 'list' || inputs.job == 'copy' || inputs.job == 'copy-and-clear'
     runs-on: ubuntu-latest
@@ -69,3 +76,19 @@ jobs:
       - name: Clear old test versions
         if: github.event_name == 'schedule' || inputs.job == 'copy-and-clear'
         run: node scripts/store-cleanup.mjs clear
+  # studied reference recordings become small copies (scripts/ref-copies.mjs). Its own job, so a slow clip never holds up the copy or the clean-up
+  refs:
+    if: github.event.schedule == '25 20 * * *' || inputs.job == 'refs' || inputs.job == 'list'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: |
+          if [ "$JOB" = list ]; then node scripts/ref-copies.mjs list; exit; fi
+          which ffmpeg >/dev/null || { sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg >/dev/null; }
+          node scripts/ref-copies.mjs make
+        env:
+          JOB: ${{ inputs.job }}

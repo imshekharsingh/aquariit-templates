@@ -8,15 +8,15 @@
 //   node scripts/app-inbox.mjs sweep                  -> closes inbox PRs untouched for 4 days
 // env: GH_TOKEN (contents, pull-requests, issues write), GITHUB_REPOSITORY (owner/name).
 const [cmd, reel, ...rest] = process.argv.slice(2), text = rest.join(' ').trim();
-const REPO = process.env.GITHUB_REPOSITORY || 'imshekharsingh/aquariit-templates', TOKEN = process.env.GH_TOKEN || process.env.GITHUB_TOKEN || '';
+export const REPO = process.env.GITHUB_REPOSITORY || 'imshekharsingh/aquariit-templates', TOKEN = process.env.GH_TOKEN || process.env.GITHUB_TOKEN || '';
 const API = process.env.GH_API || 'https://api.github.com';
 export const REEL_RX = /^showreel-[a-z0-9-]{1,60}$/;
 // The standing inboxes, never swept. One session can listen to a pull request, so each has ONE owner (26 Dec 2026: a "Not fit" of Friday 16:47 was lost because the
-// references inbox had moved to another thread): references = the thread that studies them, comments = the comments thread, app = the Studio app thread, and one per
+// references inbox had moved to another thread): references = the thread that studies them, comments = the comments thread, uploads = the thread that uploads approved reels (scripts/studio-alert.mjs), app = the Studio app thread, and one per
 // channel = the thread that makes that channel's reels. A reel sent back goes to its channel's inbox AND to app.
-export const STANDING = ['references', 'comments', 'app', 'web', 'tech', 'c3', 'story', 'toggle'];
-export const channelOf = (r) => (/^showreel-(tech|c3|story|toggle)-/.exec(r) || [])[1] || 'web';
-const gh = async (method, path, body) => {
+export const STANDING = ['references', 'comments', 'uploads', 'app', 'web', 'tech', 'c3', 'story', 'toggle', 'aquarii'];
+export const channelOf = (r) => (/^showreel-(tech|c3|story|toggle|aquarii)-/.exec(r) || [])[1] || 'web';
+export const gh = async (method, path, body) => {
   const r = await fetch(API + path, { method, headers: { Authorization: 'Bearer ' + TOKEN, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', 'User-Agent': 'studio-inbox', ...(body ? { 'Content-Type': 'application/json' } : {}) }, body: body ? JSON.stringify(body) : undefined });
   const t = await r.text(); let j = null; try { j = t ? JSON.parse(t) : null; } catch { j = t; }
   return { s: r.status, j };
@@ -55,7 +55,9 @@ export function verdictComment(r, t, when = istNow()) {
   return `**The client answered in the app (${when}): ${what}: ${(m[3] || t).trim()}**\n\n\`${t}\`\n\nBuilder of ${r}: act on this now (design/runbook-reels.md "App verdicts"). A Good on a finish draft posts that file; a Good on a quick draft starts the finish render; a Not yet carries the note to fix.`;
 }
 // a comment on a standing inbox, opened first when it is not there
-async function say(box, body) {
+// the newest comments of a standing inbox (none when it is not open yet)
+export async function comments(box) { const p = await findPr(box); if (!p) return []; const n = Math.max(1, Math.ceil(((await gh('GET', `/repos/${REPO}/issues/${p.number}`)).j.comments || 0) / 100)), l = await gh('GET', `/repos/${REPO}/issues/${p.number}/comments?per_page=100&page=${n}`); return Array.isArray(l.j) ? l.j : []; }
+export async function say(box, body) {
   const p = await findPr(box) || await open(box), c = await gh('POST', `/repos/${REPO}/issues/${p.number}/comments`, { body }); if (c.s !== 201) throw new Error('HTTP ' + c.s);
   console.log(`-> inbox/${box} PR #${p.number}`);
 }
@@ -69,6 +71,13 @@ async function verdict(r, t) {
       try { await say(box, `**Not fit: ${r}** (the client, in the app, ${istNow()})\n\n\`${t}\`\n\n${what}`); } catch (e) { lost.push(box + ' (' + e.message + ')'); }
     if (lost.length) throw new Error('sent back, but not told: ' + lost.join(', ')); }
   console.log(pr ? `VERDICT -> inbox PR #${target}: ${t}` : `VERDICT -> no inbox for ${r}; App verdicts issue #${target}: ${t}`);
+}
+export function batchComment(box, t, when = istNow()) {
+  const l = t.split(/\n(?=(?:REVIEW|REF|ASK) )/), has = (w) => l.some((x) => x.startsWith(w));
+  return `**${l.length === 1 ? 'One answer' : l.length + ' answers'} from the client, in the app (sent together, ${when})**\n\n` + l.map((x) => '- `' + x.replace(/`/g, "'").replace(/\s*\n\s*/g, ' ') + '`').join('\n') + '\n\n'
+    + [has('REVIEW') && 'SEND BACK: start from his words, then look for anything else a viewer would feel; the new version goes up under the same name and waits for his review again. Tell the coordinator in one line. APPROVED or undone after that: stop, and leave the film as it is.',
+      has('REF') && 'References: read them with asks.yml (action refs), mark them at once with refs-done, state new, note "Being studied", study them into design/references.md, then refs-done with state studied and one or two plain lines he can read.',
+      has('ASK') && 'Asks: read them with asks.yml (action read), pass each on to the thread that asked, then clear it (action clear).'].filter(Boolean).join('\n\n');
 }
 // the morning usage answer (client 21 Dec 2026): one comment a day on the open "Weekly usage" issue (label usage-log); the 06:00 audit and each 11:00 build read the newest
 async function usage(t) {
@@ -96,11 +105,14 @@ async function ref(t) {
   const ask = /^ASK ([a-z0-9-]{1,60})$/.exec(t || '');   // an ask answered in the "Needs you" row (24 Dec 2026): the id only, the answer stays in the app
   if (ask) { const p = await findPr('app') || await open('app'), k = await gh('POST', `/repos/${REPO}/issues/${p.number}/comments`, { body: `**Ask answered: ${ask[1]}** (the client, in the app, ${istNow()})\n\nRead it with the "Owner answers" workflow (asks.yml, action read: ANSWER ${ask[1]}), pass it on to the thread that asked, then clear it (action clear, ["${ask[1]}"]).` });
     if (k.s !== 201) throw new Error('comment: HTTP ' + k.s); console.log(`ASK ${ask[1]} -> inbox PR #${p.number}`); return; }
+  // several answers in one message, after he has been quiet for 10 minutes (src/calm.js, from 30 Dec 2026): one comment on one inbox
+  const bt = /^BATCH ([a-z0-9]+)\n([\s\S]+)$/.exec(t || '');
+  if (bt) { if (!STANDING.includes(bt[1])) throw new Error('no such inbox: ' + bt[1]); await say(bt[1], batchComment(bt[1], bt[2])); return; }
   if (/^STUDIO CARD: /.test(t || '')) { await say('app', `**${t}** (${istNow()})\n\nApp thread: look at the red card in the app and tell the coordinator. No details here: this is public.`); return; }
   // "Ask Claude to draft" in the Library's comments (client 25 Dec 2026): its own standing pull request, inbox/comments. Never a comment's words, id or writer.
   if (t === 'COMMENTS draft') { const p = await findPr('comments') || await open('comments'), k = await gh('POST', `/repos/${REPO}/issues/${p.number}/comments`, { body: `**The client asked for drafted replies** (in the app, ${istNow()})\n\nComments thread: run \`node scripts/comments.mjs todo\`, draft the ones marked "asked", and send them back with \`draft\` (scripts/comments.mjs). Never write a comment here: this is public.` });
     if (k.s !== 201) throw new Error('comment: HTTP ' + k.s); console.log(`COMMENTS -> inbox PR #${p.number}`); return; }
-  const m = /^REF (\d{1,9}) (web|tech|c3|app|story|toggle|any) (link|screenshot|clip)$/.exec(t || ''); if (!m) throw new Error('ref needs "REF <id> <channel> <link|screenshot|clip>"');
+  const m = /^REF (\d{1,9}) (web|tech|c3|app|story|toggle|aquarii|any) (link|screenshot|clip)$/.exec(t || ''); if (!m) throw new Error('ref needs "REF <id> <channel> <link|screenshot|clip>"');
   const pr = await findPr('references') || await open('references');
   const c = await gh('POST', `/repos/${REPO}/issues/${pr.number}/comments`, { body: `**New reference ${m[1]}** (${m[3]}, channel: ${m[2]}; sent by the client in the app, ${istNow()})\n\nRead it with the "Owner answers" workflow (asks.yml, action refs), mark it at once with refs-done {"ids":[${m[1]}],"state":"new","note":"Being studied"}, study it into design/references.md, then refs-done with state studied and one or two plain lines on what we took from it: the app shows that note under the reference.` });
   if (c.s !== 201) throw new Error('comment: HTTP ' + c.s);

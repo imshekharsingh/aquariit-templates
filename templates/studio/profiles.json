@@ -618,6 +618,117 @@
      ]
     }
    ]
+  },
+  {
+   "key": "aquarii",
+   "name": "Aquarii Technologies",
+   "platforms": [
+    {
+     "key": "instagram",
+     "name": "Instagram",
+     "open": "https://www.instagram.com/aquariitechnologies/",
+     "items": [
+      {
+       "id": "logo",
+       "label": "Logo",
+       "file": "/channels/aquarii-logo-1080.png",
+       "where": "Instagram app > your profile > Edit profile > Edit picture",
+       "use": "The round picture beside every post and comment.",
+       "state": "ok",
+       "note": "Read 29 Dec, 00:20"
+      },
+      {
+       "id": "name",
+       "label": "Name",
+       "text": "Aquarii Technologies",
+       "where": "Instagram app > your profile > Edit profile > Name",
+       "use": "The bold line on the profile. Instagram search reads it.",
+       "state": "ok",
+       "note": "Read 29 Dec, 00:20"
+      },
+      {
+       "id": "handle",
+       "label": "Handle",
+       "text": "@aquariitechnologies",
+       "where": "Instagram app > your profile > Edit profile > Username",
+       "use": "The address people tag and search.",
+       "state": "ok",
+       "note": "Read 29 Dec, 00:20"
+      },
+      {
+       "id": "bio",
+       "label": "Bio",
+       "text": "Websites, explained for the people who own them.\nWhy sites go down, slow down or get attacked.\nOne idea in 30 seconds.",
+       "where": "Instagram app > your profile > Edit profile > Bio",
+       "use": "Tells a new visitor what they get if they follow.",
+       "state": "ok",
+       "note": "Read 29 Dec, 00:20"
+      }
+     ]
+    },
+    {
+     "key": "youtube",
+     "name": "YouTube",
+     "open": "https://studio.youtube.com/channel/UCXcfrN_BeX3VbMtfHBAFToA",
+     "view": "https://www.youtube.com/@aquariitechnologies",
+     "items": [
+      {
+       "id": "logo",
+       "label": "Logo",
+       "file": "/channels/aquarii-logo-1080.png",
+       "where": "YouTube Studio > Customization > Profile > Picture",
+       "use": "The round picture beside every Short.",
+       "state": "ok",
+       "note": "Read 29 Dec, 00:20"
+      },
+      {
+       "id": "banner",
+       "label": "Banner",
+       "file": "/channels/aquarii-banner.png",
+       "where": "YouTube Studio > Customization > Profile > Banner image",
+       "use": "The wide picture at the top of the channel page.",
+       "state": "ok",
+       "note": "Read 29 Dec, 00:20"
+      },
+      {
+       "id": "name",
+       "label": "Name",
+       "text": "Aquarii Technologies",
+       "where": "YouTube Studio > Customization > Profile > Name",
+       "use": "The channel title in YouTube search.",
+       "state": "ok",
+       "note": "Read 29 Dec, 00:20"
+      },
+      {
+       "id": "handle",
+       "label": "Handle",
+       "text": "@aquariitechnologies",
+       "where": "YouTube Studio > Customization > Profile > Handle",
+       "use": "The address of the channel, shown on every Short.",
+       "state": "ok",
+       "note": "Read 29 Dec, 00:20"
+      },
+      {
+       "id": "description",
+       "label": "Description",
+       "text": "Websites, explained for the people who own them.\n\nWhy sites go down on their busiest day, why they get slow, and how they get attacked. One idea at a time, in about 30 seconds, without the jargon.",
+       "where": "YouTube Studio > Customization > Profile > Description",
+       "use": "Tells a new visitor what they get if they subscribe.",
+       "state": "ok",
+       "note": "Read 29 Dec, 00:20"
+      },
+      {
+       "id": "playlist",
+       "label": "Playlist",
+       "text": "Aquarii Technologies",
+       "where": "YouTube Studio > Content > Playlists",
+       "use": "The studio puts every new Short in this playlist. Do not rename it, or that stops.",
+       "state": "todo",
+       "note": "Make a public playlist with exactly this name, so the studio can put every Short in it."
+      }
+     ]
+    }
+   ]
   }
  ],
  "other": [

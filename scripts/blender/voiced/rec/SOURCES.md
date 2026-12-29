@@ -73,3 +73,6 @@ All CC0 1.0 (public domain) from Freesound through FSD50K (huggingface.co/datase
 - 269744: "computer fan" by Sevin7, https://freesound.org/s/269744/
 - 320456: "Notebook close" by Kukensius, https://freesound.org/s/320456/
 - 157766: "Keyboard click" by Enok123, https://freesound.org/s/157766/
+- 406648: "Blowing Out Candle_more airy.wav" by tlcolbe, https://freesound.org/s/406648/
+- 406642: "Blowing Out Candle_medium.wav" by tlcolbe, https://freesound.org/s/406642/
+- 204531: "Candle flicker/ blown out x4" by peridactyloptrix, https://freesound.org/s/204531/

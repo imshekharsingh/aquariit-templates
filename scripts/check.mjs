@@ -8,6 +8,7 @@ import { KITS, kitText, kitCopy } from './channel3/kit-inline.mjs';
 import { gateProblems } from './review-gate.mjs';
 import { cardGate } from './client-gate.mjs';
 import { isLean, LEAN_ON } from './lean.mjs';
+import { labelProblems } from './ai-label.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const T = join(root, 'templates');
@@ -116,6 +117,10 @@ if (caps) {
     if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(j.postAt || '')) { err(`captions.json ${name}: add "postAt" (HH:MM IST, the exact slot: 13:00 for every channel from 8 Nov 2026)`); continue; }
     // posting window (owner, 20 Nov 2026): any slot from 12:00 (client, 24 Dec 2026: 12 to 2 PM) to 21:00 IST is fine without a note; a reel that fails is fixed and posted inside it
     const inWindow = j.postAt >= '12:00' && j.postAt <= '21:00';
+    if (j.standsInFor != null) { const o = caps[j.standsInFor], twin = Object.entries(caps).some(([n, k]) => n !== name && k && k.standsInFor === j.standsInFor);
+      if (!o || o === j || o.channel !== j.channel || o.standsInFor || twin || j.channel === 'toggle' || (!o.hidden && o.postOn !== j.postOn)) err(`captions.json ${name}: standsInFor names one other reel of the same channel and day (not re.toggle, which has a queue), and only one reel stands in for it`); }
+    if (j.onlyOn != null && !/^\d{4}-\d{2}-\d{2}$/.test(j.onlyOn)) err(`captions.json ${name}: onlyOn is a day, YYYY-MM-DD`);
+    if (j.queueFrom != null && !(/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/.test(j.queueFrom) && (!j.onlyOn || j.queueFrom.startsWith(j.onlyOn)))) err(`captions.json ${name}: queueFrom is "YYYY-MM-DD HH:MM", on its onlyOn day`);
     if (j.postOn >= '2026-11-08' && j.postAt !== '13:00' && !inWindow && !j.slotNote) err(`captions.json ${name}: postAt ${j.postAt}: every channel posts at 13:00 IST from 8 Nov 2026 (owner); a deliberate one-off slot needs "slotNote" with the reason`);
     const [h, m] = j.postAt.split(':').map(Number), utc = (((h * 60 + m - 10 - 330) % 1440) + 1440) % 1440;
     // a one-off late slot may skip the push reminder: "noReminder": true next to its "slotNote" (owner, 18 Nov 2026: Turns Out at 14:00, no new cron)
@@ -137,6 +142,9 @@ if (caps) for (const [name, j] of Object.entries(caps)) {
   if (!j || j.hidden || j.sample || !j.postOn || j.postOn < '2026-11-27') continue;
   if (typeof j.aiLabel !== 'boolean') err(`captions.json ${name}: add "aiLabel": true or false (true when anything looks realistic enough to pass as real footage; runbook-reels.md "AI label")`);
 }
+
+// 4d2b. Instagram's AI info label, per reel (27 Dec 2026; scripts/ai-label.mjs)
+if (caps) for (const p of labelProblems(JSON.parse(readFileSync(join(root, 'design/auto-post.json'), 'utf8')), caps, readFileSync(join(root, 'templates/index.html'), 'utf8'))) err(p);
 
 // 4d3. follow fix (client yes, 23 Dec 2026; design/follow-fix.md): every visible web reel posting from 24 Dec carries the series tag + follow line
 // ("series" in its config: { "n": <next number> } for main reels, {} for trials; scripts/kit/series.js via seek.mjs) and a caption that says "one-line fix".

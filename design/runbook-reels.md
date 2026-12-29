@@ -72,7 +72,7 @@ Channel briefs: web design/archive/rules-web.md, tech design/archive/rules-tech.
   goes to the GitHub releases, which stay empty; scripts/r2.sh, Worker binding REELS, only the signed-in app serves it). The Showreels page
   lists them. The contact sheet is also the run's "review" artifact for 2 days (scripts/reel-status.mjs reads it).
 - Versions and status (owner, 4 Dec 2026): every full render of a name is the next version (c/versions/<name>.json in R2, scripts/showreel/versions.mjs;
-  older MP4s stay playable at v/ver/<name>-v<N>.mp4 for 15 days). The app shows "v3 · 5 Dec, 06:40 IST", plays the newest and lists older ones
+  a replaced MP4 stays playable at v/ver/<name>-v<N>.mp4 for 1 day; what the store keeps and for how long: top of scripts/store-cleanup.mjs). The app shows "v3 · 5 Dec, 06:40 IST", plays the newest and lists older ones
   as replaced. Each reel has ONE status with its next action (src/journey.js reelState): Checks failed — being fixed (top 3 reasons), Checks
   running, Waiting for review, Ready to post at 14:00 IST, Held — not posting (not clear by 21:00 IST), Posted. The public issue is
   "Showreel rendered: <name> vN (checks pending)", retitled "(checks passed)" or "(checks failed)" when Output QA and the owner checks finish;
@@ -117,10 +117,12 @@ Channel briefs: web design/archive/rules-web.md, tech design/archive/rules-tech.
 - Settings (gear) > "What to be told about": one switch per type (GET/PUT /api/push/prefs, D1 push_prefs; all on until switched off). Every send has a key in D1 notif_log, so a reel
   never gets more than 1 nudge and 1 last call. The old "10 minutes before" reminder is gone; the 12:50 cron stays only so old 13:00 entries pass `npm run check`.
 
-## AI label (owner plan, 24 Nov 2026; built 25 Nov)
-- Every reel posting from 27 Nov has `"aiLabel": true|false` in its captions.json entry (npm run check fails without it). **true when anything looks realistic enough to pass as real footage** (photoreal 3D or media, a real-looking person, place or screen, a voice that could pass as a real person); false for clearly drawn or flat graphics. The builder sets it; the critic checks it (design/archive/critic.md item 0b).
-- The reel card and the Post now confirm sheet show it. Post now sends `is_ai_generated=true` with the container when it is true (Meta changelog 22 Jun 2026, Instagram API with Instagram login; scripts/ig-publish.mjs); if Instagram refuses it nothing is posted and the app says to post by hand and turn on AI info. For a post made by hand the card says to turn on AI info in Instagram for that reel.
-- YouTube is reserved for later: its field is `containsSyntheticMedia`; nothing sends it yet.
+## AI label (owner plan, 24 Nov 2026; Instagram and YouTube split, 27 Dec)
+- **Instagram ("AI info"), rule: scripts/ai-label.mjs.** Its help page (help.instagram.com/761121959519495) asks for a label on photorealistic video and on realistic-sounding audio, and gives a reel with a realistic AI voiceover as an example. So every web, Tech and Turns Out reel gets it by default, because our computer voice speaks in it, flat or 3D. A drawn reel without a voice doesn't need it.
+- **Per reel:** `"igAiLabel": true|false` in captions.json wins over the default. Set true on a film without our voice when anything in it could pass for real footage or a photo (several re.toggle pieces). false on web, Tech or Turns Out needs `"igAiLabelWhy"`. re.toggle reels from 5 Jan must have it (npm run check).
+- **Switch:** design/auto-post.json `"instagram_ai_label"`, with IG_AI_LABEL in templates/index.html in the same push. Off = nothing changes on real posts; only a dry run sends the label. It changes no approval: the video, cover and caption stay the same.
+- It is sent with the upload (`is_ai_generated`, Meta changelog 22 Jun 2026). Instagram's API can't change it on a post that is already up. If Instagram refuses it, nothing is posted.
+- **YouTube:** `"aiLabel": true|false` (required on every reel) goes to YouTube as `containsSyntheticMedia`: true when a scene could pass as real footage. `"aiLabel": true` turns on Instagram's label too, switch or not.
 
 ## Weekly scorecard (owner plan, 24 Nov 2026; built 25 Nov)
 - Growth > All channels opens with "This week": one card per channel, the last 7 days against the 7 before: reach per reel, watched on average (% of the reel), saves per 1,000 reached, new followers, the critic's average score and changes kept or dropped. Anything missing says "not measured yet".
@@ -134,7 +136,7 @@ Channel briefs: web design/archive/rules-web.md, tech design/archive/rules-tech.
 ## Archiving
 - A reel marked uploaded leaves the main list at once for its channel's compact "Posted" list (cover, title, posted date, its numbers once
   the collector has them; no video) (owner, 1 Nov 2026).
-- An R2 lifecycle rule deletes every file under v/ (MP4, review/contact-sheet PNG) 15 days after upload (owner, 3 Nov 2026); caption/post
+- Files under v/ (MP4, review/contact-sheet PNG) go 15 days after upload (owner, 3 Nov 2026), a finished film only once it has posted (scripts/store-cleanup.mjs, 26 Dec 2026; an R2 rule drops what is left at 30 days, and the app warns at 22). Never upload a film again just to keep it: that cancels his approval; caption/post
   text, sources, cover (c/), config json, scene code and numbers stay.
 - Replaced code moves to attic/ in the change that replaces it. `attic/` holds retired tooling; nothing in it runs or deploys; don't build on it.
 - The app's GitHub minutes meter comes from the same workflow; set the repo variable ACTIONS_MINUTES_ALLOWANCE for Pro (3000).

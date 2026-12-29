@@ -1,0 +1,145 @@
+{
+ "name": "showreel-126-glasswords",
+ "seek": "scripts/explainer/126-glasswords.html",
+ "style": "Main web reel Mon 4 Jan, the November look (design/nov-look.md, house web-nov-classic). A glass concert ticket on an evening photo: its white words vanish each time a bright balloon drifts behind them; one line slides over the same card, leaves darker glass, and the words stay.",
+ "dur": 22.7,
+ "fps": 60,
+ "grain": 4,
+ "vignette": true,
+ "cover": 0.3,
+ "voice": {
+  "text": "Why can't you read the words on your glass card? White words look fine, until something bright slides behind them. Here's the fix: a darker tint on the glass. Yes, it hides a little more of the photo. But now you can read every word, whatever passes behind. Works on players, tickets and maps.",
+  "voice": "af_heart",
+  "speed": 0.86,
+  "gap": [
+   0.33,
+   0.45,
+   0.5,
+   0.4,
+   0.51
+  ]
+ },
+ "caption": "Can't read the words on your glass card? 🎈 White text on light glass looks fine on a dark photo. Then something bright passes behind it, and the words are gone.\n\nMore blur doesn't fix that: bright stays bright. A darker tint does.\n\n.card {\n  color: white;\n  background: rgb(10 12 24 / 62%);\n  backdrop-filter: blur(14px);\n}\n\nIn our test the words went from 1.2:1 to 6.2:1 contrast. 4.5:1 is the minimum for normal text. The trade: the glass looks darker and hides more of the photo.\n\nWorks on players, tickets and maps.\n\nSource: WCAG 2.2, contrast (minimum), and MDN, backdrop-filter.\n\nSend this to whoever loves glass.\n\nFollow for a one-line fix every day.\nWhich bug should we fix next? Tell us in the comments 👇",
+ "keywords": [
+  "glassmorphism css",
+  "glass card css",
+  "backdrop-filter blur",
+  "text contrast on image",
+  "readable text over image",
+  "web design",
+  "css"
+ ],
+ "hashtags": [
+  "#css",
+  "#glassmorphism",
+  "#webdesign",
+  "#uidesign",
+  "#frontend"
+ ],
+ "sources": [
+  {
+   "url": "https://www.w3.org/TR/WCAG22/#contrast-minimum",
+   "note": "WCAG 2.2 SC 1.4.3: 4.5:1 for normal text"
+  },
+  {
+   "url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/backdrop-filter",
+   "note": "MDN backdrop-filter: the effect applies to the area behind the element"
+  }
+ ],
+ "series": {
+  "n": 93
+ },
+ "qa": {
+  "subject": [
+   36,
+   166,
+   504,
+   538
+  ],
+  "palette": {
+   "look": "web-nov-classic",
+   "ground": [
+    "#121110"
+   ],
+   "lead": "#ffb547",
+   "support": [
+    "#1c1a1f",
+    "#24222a",
+    "#34303c"
+   ],
+   "text": "#f2efe8",
+   "hot": "#ff5a4a"
+  },
+  "focus": {
+   "demo": [
+    36,
+    166,
+    504,
+    538
+   ],
+   "subject": [
+    36,
+    166,
+    504,
+    538
+   ],
+   "from": 3.8,
+   "to": 8.6
+  },
+  "textclear_ok": [
+   [
+    0,
+    24.9,
+    "white words on glass with a bright balloon behind them: that is the subject; the amber line crosses them once on purpose"
+   ]
+  ]
+ },
+ "max_len": 25,
+ "sound": "real",
+ "capture": {
+  "noGpu": true
+ },
+ "calm": {
+  "dur": 21.109313953488368,
+  "beats": [
+   [
+    0,
+    7.74996511627907,
+    "the words vanish each time the balloon comes behind them"
+   ],
+   [
+    7.74996511627907,
+    13.113279069767442,
+    "the fix: one line leaves darker glass"
+   ],
+   [
+    13.113279069767442,
+    21.109313953488368,
+    "the balloon passes and the words stay"
+   ]
+  ],
+  "steps": [
+   [
+    0,
+    7.649965116279071
+   ],
+   [
+    7.649965116279071,
+    21.109313953488368,
+    "loop"
+   ]
+  ],
+  "moves": [
+   [
+    3.089988372093023,
+    3.559988372093023,
+    "the photo rises"
+   ],
+   [
+    8.190569767441861,
+    10.807837209302326,
+    "the line slides over the card"
+   ]
+  ]
+ }
+}

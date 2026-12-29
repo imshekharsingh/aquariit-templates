@@ -1,0 +1,29 @@
+{
+  "updated": "2026-12-26",
+  "rules": "Never suggest sharing a trial here: the app adds \"Ready to share\" by itself. After Done, check it on the public page (ids under SUGGESTIONS done in scripts/studio-status.mjs); not done = new id with one line on what was seen. Keep why under 110 characters. After an edit, message Studio app (ongoing): it goes in with the next release. At most three live. recommended = our own numbers support it. good = small help, no rush. A skipped or done id never comes back. No suggestion may change a reel that is inside a running test (templates/studio/tests.json).",
+  "live": [
+    {
+      "id": "link-dad-to-dog",
+      "kind": "good",
+      "channel": "story",
+      "platform": "youtube",
+      "reel": "showreel-story-1-dad-texts",
+      "title": "Link the Dad story to the bus stop story",
+      "why": "The Dad story has 1,271 views on YouTube. A link on it takes viewers to the next story.",
+      "steps": [
+        "Open YouTube Studio, then Content, then the Dad story",
+        "Under Related video, choose the bus stop story",
+        "Tap Save"
+      ],
+      "link": "https://studio.youtube.com/video/y7lPtCGdL30/edit"
+    }
+  ],
+  "waiting": [],
+  "closed": [
+    {
+      "id": "share-email-trial",
+      "on": "2026-12-26",
+      "why": "already shared with everyone (Prashant, 26 Dec 1:21 PM)"
+    }
+  ]
+}

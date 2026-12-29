@@ -1,0 +1,19 @@
+{
+  "workflow": "blender.yml",
+  "posts": "2026-12-31T14:00",
+  "since": "2026-12-27T06:00",
+  "inputs": {
+    "scene": "pur",
+    "name": "tech-air-purifier",
+    "frames": "696",
+    "samples": "26",
+    "parts": "16",
+    "at_once": "8",
+    "preview": "false"
+  },
+  "finish": {
+    "name": "tech-air-purifier",
+    "captions": "pur.captions.json",
+    "sound": "private"
+  }
+}

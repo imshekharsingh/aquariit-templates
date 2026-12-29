@@ -1,0 +1,165 @@
+[
+ {
+  "from": 0.0,
+  "to": 5.37,
+  "pill": "Is your air purifier {o:big enough?}",
+  "y": 106,
+  "size": 46
+ },
+ {
+  "from": 0.0,
+  "to": 1.54,
+  "lines": [
+   "Your air purifier",
+   "is {o:on.}"
+  ],
+  "y": 232
+ },
+ {
+  "from": 1.54,
+  "to": 3.75,
+  "lines": [
+   "So why is the air",
+   "{o:still dusty?}"
+  ],
+  "y": 232
+ },
+ {
+  "from": 3.75,
+  "to": 5.37,
+  "lines": [
+   "It may be {o:too small}",
+   "for the room."
+  ],
+  "y": 232
+ },
+ {
+  "from": 5.37,
+  "to": 6.17,
+  "lines": [
+   "Swap in a",
+   "{o:bigger one,}"
+  ],
+  "y": 130
+ },
+ {
+  "from": 6.17,
+  "to": 6.86,
+  "lines": [
+   "give it {o:an hour...}"
+  ],
+  "y": 130
+ },
+ {
+  "from": 6.86,
+  "to": 9.3,
+  "lines": [
+   "and {o:look.}"
+  ],
+  "y": 130
+ },
+ {
+  "from": 9.65,
+  "to": 10.89,
+  "lines": [
+   "So before you buy,"
+  ],
+  "y": 130
+ },
+ {
+  "from": 10.89,
+  "to": 12.63,
+  "lines": [
+   "find {o:this number}",
+   "on the box."
+  ],
+  "y": 130
+ },
+ {
+  "from": 12.63,
+  "to": 13.49,
+  "lines": [
+   "{o:C-A-D-R.}"
+  ],
+  "y": 130
+ },
+ {
+  "from": 13.49,
+  "to": 15.55,
+  "lines": [
+   "It's how much",
+   "{o:clean air} it makes."
+  ],
+  "y": 130
+ },
+ {
+  "from": 15.85,
+  "to": 16.72,
+  "lines": [
+   "You want about",
+   "{o:two thirds}"
+  ],
+  "y": 130
+ },
+ {
+  "from": 16.72,
+  "to": 18.35,
+  "lines": [
+   "of your floor,",
+   "in square feet."
+  ],
+  "y": 130
+ },
+ {
+  "from": 18.35,
+  "to": 20.95,
+  "lines": [
+   "So {o:200} needs",
+   "about {o:130.}"
+  ],
+  "y": 130
+ },
+ {
+  "from": 21.25,
+  "to": 22.41,
+  "lines": [
+   "Already have",
+   "a {o:small one?}"
+  ],
+  "y": 130
+ },
+ {
+  "from": 22.41,
+  "to": 23.05,
+  "lines": [
+   "Don't bin it."
+  ],
+  "y": 130
+ },
+ {
+  "from": 23.05,
+  "to": 25.25,
+  "lines": [
+   "Move it to",
+   "a {o:smaller room.}"
+  ],
+  "y": 130
+ },
+ {
+  "from": 25.55,
+  "to": 26.55,
+  "lines": [
+   "And no..."
+  ],
+  "y": 130
+ },
+ {
+  "from": 26.55,
+  "to": 29.0,
+  "lines": [
+   "it won't dust",
+   "{o:the shelf} for you."
+  ],
+  "y": 130
+ }
+]

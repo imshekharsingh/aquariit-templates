@@ -32,10 +32,11 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   for (let i = 0; i < 5 && !posted; i++) { if (i) await new Promise((r) => setTimeout(r, 6e3));
     try { const r = await fetch(SITE + '/api/shorts', { headers: { Cookie: cookie, 'X-Requested-With': 'reel' } }); if (r.ok) posted = (await r.json()).posted || null; } catch { /* again */ } }
   if (!posted) die('The app did not say what is uploaded. Nothing was picked.');
-  let held = null;   // the ones he took out in the app (Today, Web old Shorts); a fault is never read as "none"
+  let held = null, paused = false;   // the ones he took out in the app (Today, Web old Shorts); a fault is never read as "none"
   for (let i = 0; i < 5 && !held; i++) { if (i) await new Promise((r) => setTimeout(r, 6e3));
-    try { const r = await fetch(SITE + '/api/auto', { headers: { Cookie: cookie, 'X-Requested-With': 'reel' } }), j = r.ok ? await r.json() : null; if (j && Array.isArray(j.held)) held = j.held; } catch { /* again */ } }
+    try { const r = await fetch(SITE + '/api/auto', { headers: { Cookie: cookie, 'X-Requested-With': 'reel' } }), j = r.ok ? await r.json() : null; if (j && Array.isArray(j.held)) { held = j.held; paused = !!(j.channels && j.channels.web && j.channels.web.app === false); } } catch { /* again */ } }
   if (!held) die('The app did not say what was taken out. Nothing was picked.');
+  if (paused) { console.log('BACKLOG: nothing today, uploads for web are paused in the app.'); if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, 'reel=\n'); process.exit(0); }
   const now = new Date(Date.now() + 5.5 * 3600e3), sh = JSON.parse(readFileSync(new URL('../templates/studio/shorts.json', import.meta.url), 'utf8'));
   const n = nextUp(sh, posted, now.toISOString().slice(0, 10), now.getUTCHours(), held);
   if (n.bad) die(n.why);

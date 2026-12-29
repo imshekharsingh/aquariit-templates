@@ -259,6 +259,7 @@
   "shareNote": "Client 20 Dec 2026: the app shows each trial's Instagram settings as one marker line: 'Trial ON · Auto-share OFF' (auto-share off keeps each test clean). When the studio decides a posted trial won (24 h / 72 h numbers vs our usual reels), add {day, reel, why} here: the app then shows 'Share to followers' on that trial (Instagram: the reel's Insights > Share to followers). Set done: true once it shows on the grid.",
   "share": [],
   "repostRhythm": {
+    "paused": "27 Dec 2026 (coordinator): no new winner reposts; 27 Dec 26-longname is the last one, already approved. Instagram says it is less likely to recommend a repost of a reel that is already on Instagram, and 35-list (24 Dec) reached 106 at 50 h against 2,796 in November. Thu 31 Dec goes to a new previous-style trial (crooked menu X); Sun 3 Jan stays empty unless something good is ready. Review Mon 4 Jan (open-items 85).",
     "from": "2026-12-24",
     "days": [
       "Thu",
@@ -319,20 +320,20 @@
       "why": "Experiment 7: sound = voice + soft UI clicks, no music bed (Ref 49 RS-49-7), November look; topic from the web study's Thu 7 Jan slot; judge skip < 50 % and reach > 1,140 against 96-ticker and 97-toggle. Moved from Sun 27 to Tue 29 Dec (client 24 Dec plan)"
     },
     {
-      "day": "2026-12-31",
-      "at": "12:00",
-      "reel": "showreel-46-tabwiggle",
-      "kind": "winner",
-      "first_line": "You tap one tab and all the others shuffle sideways. Why? 👆",
-      "why": "Repost 1 of week 1: 24 Nov reel, 3,692 views / 2,504 reach. Same family as our best reel ever (numbers wiggle): something moves when it shouldn't. Not on Sun 3 Jan: 119-picknudge (cards jump when you pick one) is the main reel a day later"
+     "day": "2026-12-31",
+     "at": "12:00",
+     "reel": "showreel-128-crookedx",
+     "kind": "experiment",
+     "first_line": "Menu icon turns into a crooked X? 🪴 You tap the three lines, and the X lands lopsided and off to the left, every time.",
+     "why": "New previous-style trial in the slot of the 46-tabwiggle repost (coordinator 26 Dec: a fault you can see moving, clear within 1.5 s with the words covered, like the ticker and the toggle); read against 96-ticker (1,200) and 97-toggle (1,286)"
     },
     {
-      "day": "2027-01-03",
-      "at": "12:00",
-      "reel": "showreel-23-sideways",
-      "kind": "winner",
-      "first_line": "One long link, and the whole page slides sideways under your thumb. Seen it? 📱",
-      "why": "Repost 2 of week 1: 4 Nov reel, 3,545 views / 2,559 reach; a fault people feel on their own phone. 15-transform reached slightly more (2,704) but its topic (animation stutter) is a developer's, so it is the spare"
+     "day": "2027-01-02",
+     "at": "12:00",
+     "reel": "showreel-129-clockhand",
+     "kind": "experiment",
+     "first_line": "Clock hand swings all the way back at 12? 🕛 For a moment the clock runs backwards, once a lap, every lap.",
+     "why": "Experiment one-part (morning audit 28 Dec, kit K19): one big part repeats its fault until the fix; read Mon 4 Jan at 48 h: 55 %+ watched and 35 % or fewer leaving in 3 s = a normal shape (open-items 95)"
     }
   ]
 }

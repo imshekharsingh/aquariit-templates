@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=540, initial-scale=1">
+<title>Why does your typing effect cut letters in half?</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Inter:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* @webin20sec main web reel Nº 93 (Mon 4 Jan 2027): "Why can't you read the words on your glass card?" in the November look
+   (design/nov-look.md, house web-nov-classic). The fault: white words on light glass vanish each time something bright drifts behind them. Fix: a
+   darker tint, background: rgb(10 12 24 / 62%). The balloon comes back again and again until one line slides over the same card and leaves the darker
+   glass behind it. The glass is drawn as a blurred copy of the photo with a tint on it, the light tint right of the line, the dark one left of it.
+   Every frame a pure function of t. */
+:root{--ink:#121110;--paper:#f2efe8;--dim:#8d877c;--surface:#1c1a1f;--rule:#34303c;--row:#24222a;--acc:#ffb547;--red:#ff5a4a;--f:'Bricolage Grotesque',system-ui,sans-serif;--m:'JetBrains Mono',ui-monospace,monospace;--u:'Inter',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:var(--paper);font-family:var(--f);-webkit-font-smoothing:antialiased}
+.a{position:absolute}
+#lbl{left:36px;top:130px;font:700 18px/1 var(--m);letter-spacing:.14em;color:var(--dim);white-space:nowrap}
+#hud{right:62px;top:130px;font:700 18px/1 var(--m);letter-spacing:.06em;white-space:nowrap;color:var(--dim);text-align:right}
+#hud b{font-weight:700;color:var(--paper)}#hud .r{color:var(--red)}#hud .y{color:var(--acc)}
+#hook{left:35px;top:134px;font-weight:800;font-size:44px;line-height:1.05;letter-spacing:-.03em;font-variation-settings:'wdth' 95,'opsz' 96}
+#hook .ln{display:block;white-space:nowrap}
+#hook .ln > span{display:inline-block;transform-origin:0 80%}
+#hook .acc{color:var(--acc)}
+/* the sheet in a typewriter */
+#scr{left:36px;top:166px;width:468px;height:372px;border-radius:28px;background:radial-gradient(90% 90% at 50% 45%,#211e26,#17151a);overflow:hidden;box-shadow:inset 0 0 0 1px var(--rule)}
+#cv{position:absolute;left:0;top:0;width:468px;height:372px}
+#cv text{font-family:var(--u);font-weight:700}
+/* the deck: the scroll line and where you are -> the rule -> once, and it stays -> where it applies */
+#deck{left:36px;width:468px;border-radius:20px;background:var(--surface);overflow:hidden;box-shadow:inset 0 0 0 1px var(--rule)}
+#deck > .lay{position:absolute;left:0;top:0;right:0;bottom:0}
+#sp .n1{position:absolute;top:22px;font:700 58px/1 var(--u);letter-spacing:-.03em;white-space:nowrap;font-variant-numeric:tabular-nums}
+#sp .n2{position:absolute;top:92px;font:600 20px/1 var(--u);color:var(--dim);white-space:nowrap}
+#cd{padding:22px 24px;font:500 20px/1.3 var(--m);white-space:pre;color:var(--paper)}
+#cd b{font-weight:500;color:var(--acc)}#cd i{font-style:normal;color:var(--red)}#cd .dim{color:var(--dim)}
+#rule{display:flex;align-items:center;padding:0 24px;font:700 36px/1 var(--u);letter-spacing:-.02em;color:var(--acc);opacity:0;white-space:nowrap}
+#uses{display:flex;gap:12px;align-items:center;padding:0 22px}
+#uses span{height:40px;padding:0 16px;border-radius:20px;background:rgba(255,181,71,.12);color:var(--acc);font:600 18px/40px var(--u);white-space:nowrap}
+#deckL{left:36px;top:712px;font:700 34px/1.05 var(--f);font-variation-settings:'opsz' 36;letter-spacing:-.015em;white-space:nowrap}
+#cap{left:36px;right:60px;top:712px;font:700 34px/1.05 var(--f);font-variation-settings:'opsz' 36;letter-spacing:-.015em}
+#cap span{display:inline-block;margin-right:.24em}
+</style>
+</head>
+<body>
+<div id="lbl" class="a">CONCERT TICKET</div>
+<div id="hud" class="a"></div>
+
+<div id="hook" class="a" data-hook><span class="ln"><span>Why</span> <span>can't</span> <span>you</span> <span>read</span> <span>the</span></span><span class="ln"><span>words</span> <span>on</span> <span>your</span> <span class="acc">glass</span> <span class="acc">card?</span></span></div>
+<div id="scr" class="a" data-subject data-ui><svg id="cv" viewBox="0 0 468 372"></svg></div>
+<div id="deck" class="a">
+  <div id="sp" class="lay"><div class="n1" id="nA" style="left:26px"></div><div class="n2" id="lA" style="left:30px"></div><div class="n1" id="nB" style="left:236px"></div><div class="n2" id="lB" style="left:240px"></div></div>
+  <div id="cd" class="lay"></div>
+  <div id="rule" class="lay">Darken the glass</div>
+  <div id="uses" class="lay"><span>Players</span><span>Tickets</span><span>Maps</span></div>
+</div>
+<div id="deckL" class="a"></div>
+<div id="cap" class="a" data-subs data-band></div>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var cl = function(v){ return v < 0 ? 0 : v > 1 ? 1 : v; }, P = function(t, a, b){ return cl((t - a) / (b - a)); }, mix = function(a, b, k){ return a + (b - a) * k; };
+  var out = function(k){ return 1 - Math.pow(1 - k, 3); }, io = function(k){ return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; };
+  var win = function(t, a, b, f){ return Math.min(P(t, a - f, a), 1 - P(t, b - f, b)); };
+  var TEXT = "Why can't you read the words on your glass card? White words look fine, until something bright slides behind them. Here's the fix: a darker tint on the glass. Yes, it hides a little more of the photo. But now you can read every word, whatever passes behind. Works on players, tickets and maps.";
+  var WORDS = [], DUR = 22, LEAD = .15, HOOK_N = 10;
+  (function(){ var t = .2; TEXT.split(/\s+/).forEach(function(w){ var d = .14 + w.length * .03; WORDS.push({ w: w, s: t, e: t + d }); t += d + (/[.?:,;]$/.test(w) ? .32 : .06); }); })();
+  var norm = function(w){ return w.toLowerCase().replace(/[^a-z0-9]/g, ''); };
+  function at(word, nth){ var n = nth || 1; for (var i = 0; i < WORDS.length; i++) if (norm(WORDS[i].w) === word && --n === 0) return WORDS[i].s - LEAD; return 99; }
+  function align(){ var T = TEXT.split(/\s+/), j = 0;
+    WORDS.forEach(function(w){ w.d = w.w; for (var k = j; k < Math.min(T.length, j + 4); k++) if (norm(T[k]) === norm(w.w)) { w.d = T[k]; j = k + 1; break; } }); }
+  // the photo: an evening sky, one big balloon that drifts, one small one that stays; the card lies on it
+  var X0 = 215, X1 = 516, LOOP = 3.4, CL = 44, CR = 424, CT = 94;
+  function balloon(id, x, y, k, a, b){ return '<g ' + (id ? 'class="' + id + '" ' : '') + 'transform="translate(' + x + ' ' + y + ') scale(' + k + ')"><path d="M0 -100C62 -100 96 -56 96 -6C96 46 44 78 22 112H-22C-44 78 -96 46 -96 -6C-96 -56 -62 -100 0 -100Z" fill="' + a + '"/><path d="M0 -100C26 -100 40 -56 40 -6C40 46 18 78 9 112H-9C-18 78 -40 46 -40 -6C-40 -56 -26 -100 0 -100Z" fill="' + b + '"/><path d="M-20 116L-14 140M20 116L14 140" stroke="#2a1d18" stroke-width="3"/><rect x="-17" y="140" width="34" height="24" rx="5" fill="#8a5a3a"/></g>'; }
+  var PHOTO = '<rect x="-40" y="-40" width="548" height="452" fill="url(#sk)"/>' + balloon('bal', X0, 180, 1.45, '#f6d992', '#fbeab0') + balloon('', 70, 70, .36, '#c9572f', '#e98a3c') + '<path d="M-40 340L90 290l80 34 110-52 90 44 98-30 40-10v136H-40z" fill="#171a36"/>';
+  $('cv').innerHTML = '<defs><linearGradient id="sk" x2="0" y2="1"><stop stop-color="#1b2450"/><stop offset=".7" stop-color="#5b4377"/><stop offset="1" stop-color="#b5656a"/></linearGradient><filter id="bl" x="-60" y="-60" width="588" height="492" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="14"/></filter><clipPath id="cc"><rect x="44" y="94" width="380" height="186" rx="28"/></clipPath></defs>'
+    + PHOTO + '<g clip-path="url(#cc)"><g filter="url(#bl)">' + PHOTO + '</g><rect id="tl" y="94" height="186" fill="rgba(255,255,255,.14)"/><rect id="td" x="44" y="94" height="186" fill="rgba(10,12,24,.62)"/></g>'
+    + '<rect x="44.75" y="94.75" width="378.5" height="184.5" rx="27.5" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.5"/>'
+    + '<g fill="#fff"><text x="72" y="141" font-size="22" style="font-weight:600">Tonight, 8 pm</text><text x="71" y="197" font-size="42" letter-spacing="-.8">Lake concert</text><text x="72" y="242" font-size="22" style="font-weight:600">Row C, seat 14</text></g>'
+    + '<rect id="sl" y="76" width="5" height="222" rx="2.5" fill="#ffb547"/>';
+  var BAL = [].slice.call($('cv').querySelectorAll('.bal'));
+  var A = {}, SW = [], PH = [], WAY = [];
+  function anchors(){
+    align();
+    A = { the: at('white'), until: at('until'), bright: at('bright'), fix: at('fix'), one: at('darker'), tint: at('tint'), glass: at('glass', 2), yes: at('yes'), hides: at('hides'), now: at('but'), read: at('read', 2), works: at('works'), players: at('players'), tickets: at('tickets'), art: at('maps') };
+    A.hookIn = (WORDS[HOOK_N - 1] ? WORDS[HOOK_N - 1].s - LEAD : 2) + .3; A.leave = Math.max(A.the - .5, A.hookIn + .2);
+    A.codeEnd = A.yes - .3; A.turn = A.now - .05; A.l0 = A.one - .1; A.l1 = A.one + .75; A.l2 = A.glass + .55; A.l3 = A.glass + 1.45;   // the line: half way, a short rest, then across
+    var lastW = WORDS[WORDS.length - 1]; DUR = Math.min(24.9, Math.max(20, lastW.e + 1.9)); window.DURATION = DUR;
+    window.COVER = +(A.hookIn + .1).toFixed(2);
+    window.HOLDS = [[DUR - 1.7, DUR, 'keep frame: the balloon passes and the words stay']];
+    PH = []; var cur = [];
+    WORDS.forEach(function(w, i){ cur.push(i); if (/[.?!]$/.test(w.d) || i === WORDS.length - 1) {
+      // long lines break at every comma, so a caption is never more than two rows
+      if (cur.length > 8) { var part = []; cur.forEach(function(j, kk){ part.push(j); if (/[,;]$/.test(WORDS[j].d) && part.length > 2 && kk < cur.length - 2) { PH.push(part); part = []; } }); PH.push(part); }
+      else PH.push(cur);
+      cur = []; } });
+    // the balloon starts behind the words, drifts off and is back as the question ends; it is away on "look fine" and slides in on "something bright"
+    WAY = [[0, 0], [.4, 0], [1.25, 1], [1.4, 1], [A.leave - .3, 0], [A.leave + .1, 0], [A.the + .5, 1], [A.bright - .35, 1], [A.bright + .55, 0], [A.fix, 0]];
+    window.CALM = { dur: DUR, beats: [[0, A.fix - .2, 'the words vanish each time the balloon comes behind them'], [A.fix - .2, A.turn, 'the fix: one line leaves darker glass'], [A.turn, DUR, 'the balloon passes and the words stay']],
+      steps: [[0, A.fix - .3], [A.fix - .3, DUR, 'loop']],
+      moves: [[A.leave + .28, A.leave + .75, 'the photo rises'], [A.l0, A.l3, 'the line slides over the card']] };
+    buildCues();
+  }
+  // where the balloon is: a rest behind the words, slowly off to the right, and back
+  function drift(t){ if (t < A.fix - .1) { var v = 0, i; for (i = 1; i < WAY.length; i++) if (t >= WAY[i - 1][0]) v = mix(WAY[i - 1][1], WAY[i][1], io(P(t, WAY[i - 1][0], WAY[i][0]))); return v; }
+    if (t < A.turn) return 0; var u = ((t - A.turn) % (LOOP + .3)) / (LOOP + .3); return io(P(u, .16, .54)) * (1 - io(P(u, .6, .98))); }
+  function show(el, o, y, s){ el.style.opacity = o; el.style.transform = 'translateY(' + (y || 0) + 'px) scale(' + (s === undefined ? 1 : s) + ')'; }
+  // the rule is already there; only its value changes
+  function code(t){ var a = 'rgb(255 255 255 / 14%)', b = 'rgb(10 12 24 / 62%)', d = P(t, A.fix + .1, A.one - .05), k = P(t, A.one, A.codeEnd);
+    return '<span class="dim">.card {</span>\n  background:\n    ' + (k > 0 ? '<b>' + b.slice(0, Math.ceil(b.length * k)) + '</b>' : '<i>' + a.slice(0, Math.round(a.length * (1 - d))) + '</i>') + ';\n<span class="dim">}</span>'; }
+  function seek(t){
+    t = Math.max(0, t);
+    // ---- the question: holds until it is complete, then leaves ----
+    var gone = io(P(t, A.leave, A.leave + .35));
+    [].forEach.call($('hook').querySelectorAll('.ln > span'), function(sp, i){
+      sp.style.opacity = 1 - gone; sp.style.transform = 'translateY(' + (-gone * 24) + 'px)'; });   // the whole question stands still, at full strength, from frame 0
+    // ---- the photo: up once when the title leaves, then it keeps its place ----
+    show($('scr'), 1, mix(90, 0, io(P(t, A.leave + .28, A.leave + .75))), 1);
+    var bad = t < A.l3, dr = drift(t), bx = mix(X0, X1, dr) + 5 * Math.sin(t * 1.1), by = 180 - 14 * dr + 3 * Math.sin(t * .9);
+    BAL.forEach(function(g){ g.setAttribute('transform', 'translate(' + bx.toFixed(2) + ' ' + by.toFixed(2) + ') scale(1.45)'); });
+    var lx = t < A.l2 ? mix(CL, 236, io(P(t, A.l0, A.l1))) : mix(236, CR, io(P(t, A.l2, A.l3)));
+    $('td').setAttribute('width', (lx - CL).toFixed(2)); $('tl').setAttribute('x', lx.toFixed(2)); $('tl').setAttribute('width', (CR - lx).toFixed(2));
+    $('sl').setAttribute('x', (lx - 2.5).toFixed(2)); $('sl').setAttribute('opacity', win(t, A.l0, A.l3 + .1, .12).toFixed(2));
+    // ---- the deck: the line and where you are, the rule, once, uses ----
+    var dIn = out(P(t, A.fix - .3, A.fix + .05)), m2 = io(P(t, A.now - .4, A.now - .05)), codeK = 1 - m2;
+    var m4 = io(P(t, A.works - .35, A.works - .05));
+    var dTop = 560, dH = 128 + 10 * codeK - 38 * m4, dk2 = $('deck');
+    dk2.style.top = dTop + 'px'; dk2.style.height = dH + 'px'; dk2.style.opacity = dIn; dk2.style.transform = 'translateY(' + ((1 - dIn) * 30) + 'px)';
+    $('sp').style.opacity = win(t, A.now - .1, A.works - .34, .12);
+    $('nA').textContent = '1.2:1'; $('nB').textContent = '6.2:1'; $('lA').textContent = 'Light glass'; $('lB').textContent = 'Darker glass';
+    $('nA').style.color = 'var(--red)'; $('nB').style.color = 'var(--acc)';
+    $('cd').style.opacity = win(t, A.fix, A.now - .2, .12);
+    $('cd').innerHTML = code(t);
+    $('uses').style.opacity = (P(t, A.works - .3, A.works - .15) * (1 - P(t, A.art + .7 - .15, A.art + .7))).toFixed(2); var rk = out(P(t, A.art + .7 + .05, A.art + .7 + .4)); $('rule').style.opacity = rk.toFixed(2); $('rule').style.transform = 'translateY(' + ((1 - rk) * 14).toFixed(1) + 'px)';
+    [A.players, A.tickets, A.art].forEach(function(a, i){ var s = $('uses').children[i], k = out(P(t, a - .05, a + .25)); s.style.opacity = k; s.style.transform = 'translateY(' + (1 - k) * 10 + 'px)'; });
+    var dl2 = $('deckL'); dl2.textContent = 'Send to whoever loves glass'; dl2.style.color = '#f2efe8'; dl2.style.opacity = P(t, A.art + .85, A.art + 1.05);   // takes the caption's place once the last word is said
+    // ---- the readout top right ----
+    var H;
+    if (t < A.fix - .2 || t >= A.now - .2) H = 'CONTRAST ' + (bad && dr < .4 ? '<b class="r">LOW</b>' : '<b class="y">GOOD</b>');
+    else H = 'CSS <b>1 LINE</b>';
+    $('hud').innerHTML = H; $('hud').style.opacity = $('lbl').style.opacity = P(t, A.leave + .4, A.leave + .6);   // the side labels wait for the title to go
+    // ---- captions (from line 2), then the send line in the deck label ----
+    var ph0 = null;
+    for (var i = 0; i < PH.length; i++) { if (t >= WORDS[PH[i][0]].s - LEAD - .05 && (i === PH.length - 1 || t < WORDS[PH[i + 1][0]].s - LEAD - .05)) ph0 = PH[i]; }
+    var html = '';
+    if (ph0 && ph0[0] >= HOOK_N)
+      ph0.forEach(function(j){ var w = WORDS[j], on = t >= w.s - LEAD, k = out(P(t, w.s - LEAD, w.s - LEAD + .2));
+        var col = /^(darker|every)/i.test(w.d) ? 'var(--acc)' : /^(bright|vanish)/i.test(w.d) && t < A.fix ? 'var(--red)' : 'var(--paper)';
+        html += '<span style="opacity:' + (on ? 1 : 0) + ';transform:translateY(' + (1 - k) * 12 + 'px);color:' + col + '">' + w.d.replace(/</g, '') + '</span>'; });
+    $('cap').innerHTML = html; $('cap').style.opacity = 1 - P(t, A.art + .7, A.art + .85);
+  }
+  window.setVoice = function(v){ if (v && v.words && v.words.length) { WORDS = v.words; anchors(); } };
+  // sound: a breath of paper as the balloon comes back, a slide under the line; keys while the value changes
+  function buildCues(){
+    var Q = [], c, t1;
+    WAY.forEach(function(w, i){ if (i && w[1] !== WAY[i - 1][1]) Q.push({ t: WAY[i - 1][0] + .1, k: 'swish', take: w[1] ? 'paper_slide1' : 'paper_slide2', d: .9, g: w[1] ? .2 : .28 }); });
+    for (c = A.turn; c < DUR - 1.6; c += LOOP + .3) Q.push({ t: c + .7, k: 'swish', take: 'paper_slide1', d: 1.1, g: .2 }); 
+    Q.push({ t: A.leave, k: 'swish', d: .4, g: .3 }, { t: A.fix - .2, k: 'swish', d: .4, g: .26 }, { t: A.l0, k: 'swish', take: 'paper_open', d: .8, g: .4 }, { t: A.l1, k: 'tick', take: 'paper_touch1', g: .3 }, { t: A.l2, k: 'swish', take: 'paper_open', d: .8, g: .4 }, { t: A.l3, k: 'tap', take: 'paper_snap', g: .4 });
+    for (c = 0, t1 = A.one; t1 + c * .12 < A.codeEnd; c++) Q.push({ t: t1 + c * .12, k: 'tick', take: c % 2 ? 'key2' : 'key1', g: .1, p: (c * 5) % 7 });
+    [A.tickets, A.art].forEach(function(a, i){ Q.push({ t: a, k: 'tap', g: .28, p: 3 + i * 2 }); });
+    Q.forEach(function(q){ q.t = Math.max(0, q.t - 0.02); });   // each sound a frame early, so it is heard with its move
+    Q.sort(function(a, b){ return a.t - b.t; });
+    window.CUES = { dur: DUR, cues: Q, mix: { fx_db: -10 }, bed: { bpm: 240 / (DUR / 8), origin: 0, gain: .3, chords: [[45, 57, 64, 67, 71], [41, 57, 60, 64, 69], [43, 55, 62, 67, 71], [40, 55, 59, 64, 67]] } };
+  }
+  window.seek = seek; window.render = seek; window.DURATION = DUR;
+  document.fonts.load("800 72px 'Bricolage Grotesque'").then(function(){ return document.fonts.load("500 22px 'JetBrains Mono'"); }).then(function(){ return document.fonts.load("600 20px Inter"); }).then(function(){ return document.fonts.ready; })
+    .then(function(){ window.ELEMENT_SOUND = true; [].forEach.call(document.body.children, function(c){ if (!/^(SCRIPT|STYLE)$/.test(c.tagName)) c.setAttribute('data-sfx', 'tree'); });
+      anchors(); seek(+(new URLSearchParams(location.search).get('t') || 0)); document.documentElement.dataset.ready = 1; });
+})();
+</script>
+</body>
+</html>

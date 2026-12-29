@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25",
+ "updated": "2026-12-28",
  "states": [
   "running",
   "worked",
@@ -110,13 +110,13 @@
    "question": "Does the calmer opening, with a small question and a big card, stop more people leaving?",
    "with": [
     {
-     "reel": "showreel-92-kbcover",
-     "name": "Keyboard covers the button",
+     "reel": "showreel-93-tabmono",
+     "name": "Timer wiggles",
      "day": "2026-12-25"
     },
     {
-     "reel": "showreel-93-tabmono",
-     "name": "Timer wiggles",
+     "reel": "showreel-109-glowbox",
+     "name": "Icon glows in a square",
      "day": "2026-12-26"
     },
     {
@@ -128,29 +128,14 @@
      "reel": "showreel-96-popjump",
      "name": "Page jumps sideways",
      "day": "2026-12-28"
-    },
-    {
-     "reel": "showreel-97-listsort",
-     "name": "List teleports",
-     "day": "2026-12-29"
-    },
-    {
-     "reel": "showreel-106-headshake",
-     "name": "Header shakes",
-     "day": "2026-12-30"
-    },
-    {
-     "reel": "showreel-107-innerradius",
-     "name": "Rounded corners",
-     "day": "2026-12-31"
     }
    ],
    "without": [],
    "withoutNote": "47 earlier web reels that open with a question",
    "start": "2026-12-25",
-   "answer": "2027-01-03",
+   "answer": "2027-01-01",
    "measure": "Who leaves in the first 3 seconds, 3 days after each post. It worked if the middle reel is at 44% or lower; it was 48%",
-   "note": "Compared with older reels, so topic and season can play a part too.",
+   "note": "Only a hint: four reels, because web moves on to its stronger films from 29 December. Compared with older reels, so topic and season can play a part too.",
    "state": "running",
    "result": "",
    "change": ""
@@ -168,7 +153,7 @@
     {
      "reel": "showreel-c3-why-can-dent",
      "name": "Drink can",
-     "day": "2026-12-30"
+     "day": "2026-12-31"
     },
     {
      "reel": "showreel-c3-why-jeans-rivets",
@@ -188,11 +173,6 @@
      "day": "2026-12-27"
     },
     {
-     "reel": "showreel-c3-why-popcorn-pops",
-     "name": "Popcorn",
-     "day": "2026-12-31"
-    },
-    {
      "reel": "showreel-c3-why-toast-falls",
      "name": "Toast",
      "day": "2027-01-02"
@@ -201,7 +181,7 @@
    "start": "2026-12-26",
    "answer": "2027-01-05",
    "measure": "Who leaves in the first 3 seconds, 3 days after each post. It worked if that is at least 8 points lower, and 42% or less",
-   "note": "Only a hint: three reels against four, and each has its own topic.",
+   "note": "Only a hint: three reels against three, and each has its own topic.",
    "state": "running",
    "result": "",
    "change": ""

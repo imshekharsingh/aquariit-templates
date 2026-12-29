@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # Reel media in a PRIVATE Cloudflare R2 bucket (owner, 3 Nov 2026: the repo is public, so the GitHub releases showed every reel, posted
 # or not). Only the signed-in app serves the bucket (src/worker.js, binding REELS); it has no public access and no r2.dev URL.
-# Keys: v/<file> = MP4 and review/contact-sheet PNG (an R2 lifecycle rule deletes them 15 days after upload),
+# Keys: v/<file> = MP4 and review/contact-sheet PNG (scripts/store-cleanup.mjs deletes them 15 days after upload, a film only once it has posted; an R2 rule deletes what is left at 30 days),
 #       c/<file> = cover JPG, config JSON, QA text, the minutes meter, rendered-at.json (kept). techreel/ and study/ files sit in
 #       a folder of that name under v/ or c/ (v/techreel/<slug>.mp4 ...); the app lists only the top level.
 # Needs CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID in the environment and `npm ci` done (wrangler from package.json).
 # Usage:
-#   bash scripts/r2.sh ensure                 bucket exists, r2.dev access off, the 15-day rule on v/ (pipeline, every deploy)
+#   bash scripts/r2.sh ensure                 bucket exists, r2.dev access off, the 30-day rule on v/ (pipeline, every deploy)
 #   bash scripts/r2.sh check                  ensure, then write, read back and delete a test object: prints R2_OK=yes or R2_OK=no
 #   bash scripts/r2.sh put <file> [key]       upload one file (key defaults to v/ or c/ + its name, by extension)
 #   bash scripts/r2.sh get <key> <file>       download one object
@@ -27,7 +27,8 @@
 #                                             (downloaded back, same bytes); with --delete, then remove the verified assets from the releases
 set -uo pipefail
 B=${R2_BUCKET:-aquarii-reels}
-RULE=expire-v-15d
+RULE=expire-v-30d   # only a backstop since 26 Dec 2026: scripts/store-cleanup.mjs clears v/ after 15 days, but never a film that has not posted yet
+OLD_RULE=expire-v-15d
 REPO=${REPO:-imshekharsingh/aquariit-templates}
 w() { npx --no-install wrangler "$@"; }
 
@@ -50,16 +51,29 @@ ensure() {
   if ! grep -q "is disabled" <<<"$out"; then echo "r2.dev access was on: turning it off"; w r2 bucket dev-url disable "$B" --force || return 1; fi
   out=$(w r2 bucket lifecycle list "$B" 2>&1) || { echo "$out"; return 1; }
   if ! grep -qE "^name:\s+$RULE\s*$" <<<"$out"; then
-    echo "Adding the lifecycle rule $RULE (objects under v/ expire 15 days after upload)"
-    w r2 bucket lifecycle add "$B" "$RULE" v/ --expire-days 15 --force || { echo "::error::R2: could not add the lifecycle rule"; return 1; }
+    echo "Adding the lifecycle rule $RULE (objects under v/ expire 30 days after upload)"
+    w r2 bucket lifecycle add "$B" "$RULE" v/ --expire-days 30 --force || { echo "::error::R2: could not add the lifecycle rule"; return 1; }
     out=$(w r2 bucket lifecycle list "$B" 2>&1)
   fi
-  grep -A4 -E "^name:\s+$RULE\s*$" <<<"$out" || true
-  echo "R2 bucket $B ready (private, v/ expires after 15 days)"
+  # a problem here only warns: failing would deploy the app without its video store
+  if ! grep -A4 -E "^name:\s+$RULE\s*$" <<<"$out"; then echo "::warning::R2: the 30-day rule is not listed, so the old 15-day rule stays"
+  elif grep -qE "^name:\s+$OLD_RULE\s*$" <<<"$out"; then   # only once the new rule is in place
+    echo "Removing the old rule $OLD_RULE"
+    w r2 bucket lifecycle remove "$B" --name "$OLD_RULE" </dev/null || echo "::warning::R2: could not remove the old 15-day rule: a film can still go before it posts"
+  fi
+  echo "R2 bucket $B ready (private, v/ expires after 30 days at the latest)"
 }
 
 put() { # file [key]
-  local f=$1 key=${2:-$(keyfor "$(basename "$1")")} i
+  local f=$1 key=${2:-$(keyfor "$(basename "$1")")} i hold
+  if [[ "$key" == v/study/* ]]; then   # the store is full (scripts/store-cleanup.mjs guard): tests of posted reels wait, a reel still to post never does
+    hold=$(mktemp); rm -f "$hold"
+    if get critical/store-full.json "$hold" && [ -s "$hold" ]; then
+      local rc=0; node "$(dirname "${BASH_SOURCE[0]}")/store-hold.mjs" "$key" || rc=$?
+      if [ "$rc" -eq 3 ]; then rm -f "$hold"; echo "::error::R2: $key was not uploaded. The video store is at its free limit, so test uploads wait until it is under 9.5 GB (it is looked at every hour)"; return 1; fi
+    fi
+    rm -f "$hold"
+  fi
   for i in 1 2 3; do
     w r2 object put "$B/$key" --file "$f" --content-type "$(ctype "$key")" --remote --force </dev/null >/dev/null 2>"$RUNNER_TMP_ERR" && { echo "R2 put $key ($(stat -c%s "$f") bytes)"; return 0; }
     echo "R2 put $key failed (try $i):"; tail -5 "$RUNNER_TMP_ERR"; sleep $((i * 5))

@@ -1,4 +1,4 @@
-# Review: showreel-c3-why-can-dent (c3, postOn 2026-12-30 postAt 13:00 IST)
+# Review: showreel-c3-why-can-dent (c3, postOn 2026-12-31 postAt 13:00 IST)
 
 IDEA: Why is the bottom of a can pushed in? "You paid for a full can. So why the dent?" The fizz pushes hard on every side; a flat bottom would bulge out and the can would rock. The dent works like a dam and holds the pressure back. Brushed green cans, a clear fizzing drink. End line: "Not to cheat you. It holds the fizz."
 STEP: Made in Blender (24 Dec). The coordinator passed the stills and the motion on 24 Dec; the opening was changed the same afternoon (first line about the viewer, from the channel's own numbers); the full render comes next.
@@ -22,5 +22,5 @@ Items 3, 4, 6, 7, 11 and 17 were checked on the finished film.
 4. Overlap: PASS: OVERLAP: none; no words on top of each other; words stay off the can
 6. Subtitles: PASS: every spoken line is on screen, matched to the voice
 7. Voice: PASS: one voice, every line fits its scene, pauses as planned; measured, not listened to by a person yet
-11. Post data: PASS: title, caption, cover and time (30 Dec, 13:00 IST) are in captions.json
+11. Post data: PASS: title, caption, cover and time (31 Dec, 13:00 IST) are in captions.json
 17. Strobes: PASS: FLOW: strobes 0 by eye; no flashes; the large steps between frames are the three cuts and the last caption change

@@ -1,4 +1,4 @@
-# Review: showreel-tech-4k-couch (tech, postOn 2026-12-31 postAt 14:00 IST)
+# Review: showreel-tech-4k-couch (tech, postOn 2027-01-08 postAt 14:00 IST)
 
 IDEA: A 4K TV is worth it only if you sit close enough. On a 55 inch, past about 11 feet (3.4 m) the average eye can't tell it from plain HD. Measure to your couch first; sitting far away, a bigger screen does more.
 STEP: Made in Blender (24 Dec) by thread "Rethink the Tech channel". The coordinator passed the small cut and the earlier opening (25 Dec). Final render and finish done 25 Dec.

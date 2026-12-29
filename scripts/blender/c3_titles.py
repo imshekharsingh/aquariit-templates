@@ -2,7 +2,7 @@
 the three.js episodes). Used by finish.py when the captions file is an object with "series": "c3":
   {"series": "c3", "ep": 3, "hook": ["line", from, to], "title": [["line", "line"], from, to], "captions": [[from, to, "line\\nline"], ...], "end": [["Next:", "question"], "Source: ...", from], "fade": [from, to]}
 "plain": true sets every line in white with a soft shadow instead of boxes, and centres the end line (the Turns Out standard for reels made from 24 Dec 2026); "shade": true makes that shadow stronger, for busy cloth behind the words (0.5 = half of that);
-"dim": .4 darkens the picture softly behind the top words; "size": 1.2 sets the captions and the end line larger; "hook_y" moves the first line; "title_x", "title_y" move the question; "close": [[from, to], ...] puts the captions of a close-up in the lower third (or at "close_y"; [from, to, y] or [from, to, y, px to the right] for one of them).
+"dim": .4 darkens the picture softly behind the top words; "size": 1.2 sets the captions and the end line larger; "hook_y" moves the first line; "title_x", "title_y" move the question; "close": [[from, to], ...] puts the captions of a close-up in the lower third (or at "close_y"; [from, to, y] or [from, to, y, px to the right] for one of them); "labels": [[from, to, "line\\nline", x or null, y, size], ...] adds small words of their own at a place (null = centred).
 The font ships with the repository (scripts/cover/InterDisplay-Bold.otf), so a render machine cannot fall back to another one."""
 import os
 from functools import lru_cache
@@ -48,6 +48,10 @@ class Titles:
         elif kind == 'cap':
             f = font(px(48)); L = key[1].split('\n'); tw = max(d.textlength(s, font=f) for s in L); y0 = px(330); d.rounded_rectangle([(w - tw) / 2 - px(30), y0, (w + tw) / 2 + px(30), y0 + px(58 * len(L) + 32)], px(18), fill=INK)
             for i, s in enumerate(L): d.text(((w - d.textlength(s, font=f)) / 2, y0 + px(12 + 58 * i)), s, font=f, fill='#ffffff')
+        if kind == 'label':
+            _, s, x, y, z = key; f = font(px(z))
+            for i, l in enumerate(s.split('\n')): d.text(((w - d.textlength(l, font=f)) / 2 if x is None else px(x), px(y + 1.2 * z * i)), l, font=f, fill=PAPER)
+            im = shadowed(im, k, *self.deep)
         if kind == 'end' and self.s.get('plain'):
             z = self.s.get('size', 1); f = font(px(60 * z))
             for i, s in enumerate(self.s['end'][0]): d.text(((w - d.textlength(s, font=f)) / 2, px((326 if self.s['end'][1] == 'top' else self.s.get('end_y', 1330)) + 72 * z * i)), s, font=f, fill=PAPER)
@@ -77,5 +81,7 @@ class Titles:
         if c <= t < e: put(('title',), min(r((t - c) / .15), r((e - t) / .12)), 26 * (1 - r((t - c) / .3)) ** 2)
         for x, y, s in S['captions']:
             if x <= t < y: put(('cap', s, low, dx) if low else ('cap', s), .4 + r((t - x) / .1))
+        for x, y, *l in S.get('labels', []):
+            if x <= t < y: put(('label', *l), min(r((t - x) / .25), r((y - t) / .25)))
         if t >= S['end'][2]: put(('end',), r((t - S['end'][2]) / .2), 50 * (1 - r((t - S['end'][2]) / .35)) ** 2)
         return frame

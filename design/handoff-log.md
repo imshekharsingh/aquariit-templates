@@ -8,6 +8,121 @@ Format (at most 6 lines):
 
 
 
+## 29 Dec 2026 ~07:20 IST · GitHub took an upload job and never ran it: the studio now starts it once more
+- re.toggle's 7 AM piece: run 52424322980 stayed in GitHub's queue for good. Started again by hand, up once at 7:03 on both sites.
+- src/upload-core.js dropLost: no word from a job 5 min after GitHub's yes = it is started once more (the second try). Two jobs at once are safe: "Never twice" lets one through.
+- Tests: uploads-test, queue-test, post-once-test. Runbook: design/auto-post.md. Both timers use it.
+## 29 Dec 2026 ~07:25 IST · claude/project-thread-oy02ej · 120-samewait up for approval on Fri 8 January
+- Same film as before with Nº 97 in film and cover, stored; the old one is kept as study/showreel-120-samewait-28dec-b. 121-tenjump stays hidden for good (130 tells the same story). Thu 7 January is for 113 or 97, whichever steps back.
+
+## 29 Dec 2026 ~06:45 IST · claude/project-thread-y52fwk · Morning audit: the follow line can't be cut off any more (K20)
+- scripts/showreel/seek.mjs places the follow line against the film's real end and prints a LENGTH line when a config's "dur" and its scene differ. Films whose lengths agree are unchanged.
+- Numbers in design/archive/grade-ledger.md; Tech study of other channels' titles in design/archive/kit-upgrades.md; two lines for the Mon 4 Jan review in core-proposals.md.
+
+## 28 Dec 2026 ~23:20 IST · claude/project-thread-oy02ej · 130 approved for Tue 5 January; 120 moves to Fri 8 January
+- The client approved 130-biketen at 22:48 IST and called the look "good to start with". 120-samewait gets Nº 97 in film and cover and renders again, hidden until stored.
+
+## 29 Dec 2026 ~00:55 IST · claude/project-thread-hubgp9 · 134 and 135 rebuilt on the dark ground, still on hold
+- New scenes and covers with the dark glass and popcorn pictures; calm plan and local drafts pass. Contrast in 134 measured again: 1.1:1 on the light glass, 5.4:1 on the darker one (screen and caption).
+- Hidden and NOT in the render queue: they render only after the client's yes to the dark samples.
+
+## 29 Dec 2026 ~00:45 IST · claude/project-thread-hubgp9 · Glass, popcorn and parking meter relit for web's dark look
+- objectset.py: those three now stand on a near-black ground with dark bodies; the lit part is the brightest thing, as in 130-biketen. The other nine keep their bright walls and are marked as not to be used on web (OBJECTS.md).
+- The queue started a render of the bright 134-glasssheet seconds before the hold was merged. That file (study/showreel-134-glasssheet-preview) is hidden and must not be promoted.
+
+## 29 Dec 2026 ~00:20 IST · claude/project-thread-hubgp9 · 134 and 135 out of the render queue
+- The client saw the sheet of twelve objects (29 Dec 00:18 IST): "these do not go with web's dark theme". 134-glasssheet and 135-popcornpick are not rendered and stay hidden; 126 and 119 keep their days. Don't use the coloured backgrounds of objectset.py on web.
+
+## 29 Dec 2026 ~00:15 IST · claude/project-thread-hubgp9 · Two web films on real objects: 134-glasssheet and 135-popcornpick
+- 134-glasssheet is 126-glasswords on a real sheet of glass (Mon 4 Jan, Nº 93); 135-popcornpick is 119-picknudge on a cinema snack counter (Wed 6 Jan, Nº 95). Same words, voice and length. Hidden until each film is stored and looked at; 126 and 119 stay in the app as the fallback until the client approves the new one.
+- The glass film renders first; the popcorn film waits in the queue ("ready": false) until that one is done.
+- Lessons: `backdrop-filter` shows no blur at double size, so blur a copy of the picture instead. A plain white balloon fails the near-white check; a pale lemon one passes and still hides the words (1.06:1).
+
+## 28 Dec 2026 ~23:50 IST · claude/project-thread-hubgp9 · Twelve real objects for web reels
+- scripts/blender/objectset.py makes popcorn counter, glass sheet, typewriter, ticket machine, till, lift panel, card reader, parking meter, kitchen display, laptop, e-reader and phone: one lit picture each, a flat area for a live page part, light layers. How to use them and which topic each one fits: scripts/blender/OBJECTS.md. Finished pictures: project files, web-objects/.
+- Next: 126 (glass card, Mon 4 Jan) and 119 (cards jump, Wed 6 Jan) again with the glass sheet and the popcorn counter, once their stills are passed. The flat films stay until the client approves the new ones.
+
+## 28 Dec 2026 ~21:50 IST · claude/project-thread-hz8qq0 · 131-noask up for approval on Sat 2 January
+- Rendered in about 7 minutes and stored. 113-typecut keeps that day until 131 is approved (standsInFor), then "Run web" moves it to Thu 7 Jan as Nº 96.
+- 133-easyslide's draft passes every check; hidden, its render waits for the reading of 127 on Fri 1 Jan. 132-mapglide stays out of the repo until the coordinator decides on the calm check (the car drives the whole time).
+
+## 28 Dec 2026 ~20:55 IST · claude/project-thread-oy02ej · 130-biketen up for approval on Tue 5 January
+- Rendered in about 7 minutes, like a flat reel, and stored. 120-samewait keeps that day until 130 is approved (standsInFor), then moves to Fri 8 Jan as Nº 97 with a new film and cover.
+- Web from 7 January: 131-noask Thu 7 (Nº 96), 120 Fri 8 (97), 132-mapglide Sat 9 (98), 97-listsort Sun 10 (99), 133-easyslide Mon 11 (100), 106 Tue 12 (101), 107 Wed 13 (102). 131 to 133 are made by thread "Make web reels people send".
+## 28 Dec 2026 ~21:15 IST · claude/project-thread-hz8qq0 · Web films made to be sent: 131-noask for Sat 2 January, 133-easyslide as a draft
+- Three small motions again (the format that was sent most), each on one real object made in Blender (scripts/blender/webobjects.py: camera, thermostat, car screen; one picture each). Only the screen, its light and the finger move.
+- 131-noask "Why do good apps skip Are you sure?" (Nº 91) renders now, hidden until the film is stored; 113-typecut stays in the app as the fallback for that day.
+- 133-easyslide (Mon 11 Jan, Nº 100) stays hidden and is not queued: it renders only if 127-goodtap does well (read Fri 1 Jan after 2 PM). 132-mapglide is not in the repo yet (calm check to be decided).
+
+## 28 Dec 2026 ~20:20 IST · claude/project-thread-oy02ej · Web reel with one real 3D object: 130-biketen for Tue 5 January
+- The bike speed reel again, but the flat card is a bike computer modelled and lit in Blender (scripts/blender/bikecomputer.py, about 1 minute, one picture). Only its screen, the light on its case and the road move, so it renders as fast as a flat reel. Hidden until the film is stored; the client approves it in the app.
+- It takes the place of 121-tenjump (same topic, flat), which stays hidden. If it takes Tue 5 Jan (Nº 94), 120 moves to Fri 8 Jan with a new number, film and cover.
+- Only this one film changes until its saves and sends are known. Use it only where the topic has a natural object.
+
+## 28 Dec 2026 ~20:15 IST · claude/project-thread-oy02ej · Web reels 113, 120 and 119 up for approval on 2, 5 and 6 January
+- New films (numbers 91, 94, 95; full title from frame 1; the follow line keeps its full time) and covers are stored; old films kept as study/<reel>-28dec.
+- Next: a film of the bike speed reel with a real 3D bike computer (130-biketen, one picture made in Blender, only its screen moves), instead of the flat 121. If it takes Tue 5 Jan, 120 is the fallback.
+
+## 28 Dec 2026 ~19:35 IST · claude/project-thread-oy02ej · Web reels for 1 to 8 January
+- Up for approval: 124 (Fri 1 Jan, new film), 122-barhide (Sun 3, Nº 92), 126-glasswords (Mon 4, Nº 93).
+- Rendering again, hidden until stored: 113 (Sat 2, Nº 91; its length was a second too long, so the follow line was cut), 120 (Tue 5, Nº 94), 119 (Wed 6, Nº 95), 121 (Fri 8, Nº 97). Thu 7 is for one of 97, 106, 107: whichever stayed back, with Nº 96 and the bright title.
+
+## 28 Dec 2026 ~19:10 IST · claude/project-thread-oy02ej · 127, 125 and 110 up for approval on 29, 30 and 31 December
+- New films (own numbers 87, 88, 89; full title from frame 1) and covers are stored; old films kept as study/<reel>-28dec and -28dec-b. 97, 106 and 107 are approved for those days and stand in until the new one is approved.
+
+## 28 Dec 2026 ~18:20 IST · claude/project-thread-oy02ej · Titles at full strength from the first frame
+- 127, 125 and 124: the whole question stands still and bright from frame 1 (coordinator, 28 Dec 18:09 IST; it was half grey until each word was said). They render once more. 97, 106, 107, 119, 120 and 121 still have the old title and get the same change with their new numbers.
+
+## 28 Dec 2026 ~16:45 IST · claude/project-thread-oy02ej · Main web reels: the stronger films move up to tomorrow
+- Client, 28 Dec 16:22 IST: web never waits, rework from the next reel that posts. New 14:00 order: 29 Dec 127, 30 Dec 125, 31 Dec 110, 1 Jan 124 (as before), 2 Jan 113, 3 Jan 122, 4 Jan 126, then 120, 119, 97, 121, 106, 107 (5 to 10 Jan).
+- The number in the corner follows the new order (87 to 93), so 127, 125, 110, 113, 122 and 126 render again. 110 also types only its one new code line. The visible dates change in the next commit, once the films are stored.
+- 97-listsort stays approved for 29 Dec as the fallback until 127 is approved (stand-in rule: Studio app thread). The opening test ends early.
+
+## 28 Dec 2026 ~16:00 IST · claude/project-thread-oy02ej · Web reels for 6, 9 and 10 January
+- 113-typecut (Wed 6 Jan) reworked: one big word, its edge slices it until the fix; hidden until the new film is stored. New: 122-barhide (Sat 9 Jan, Nº 98) and 126-glasswords (Sun 10 Jan, Nº 99), hidden until their films are stored.
+- All three keep the fault coming back until the fix (a hint from two reels); if the clock trial or the 4 January review says otherwise, 9 and 10 January change then.
+## 28 Dec 2026 ~16:20 IST · claude/project-thread-bauu45 · One Last Thing: "Papa never waits up" goes to the render queue
+- New story in the deeper look (scripts/blender/story_papa.py, 756 frames), with Papa from "Dad learns to text". people.py builds him so that he can come back. The coordinator passed the rough cut. Meant for Sun 10 Jan 13:00; nothing in the app until the film is stored and looked at.
+- With the finished film: "Eaten?" becomes a spare (hidden, no date), its words, cover and Shorts text stay.
+- Lesson: BL_FAST=1 (Blender's persistent data) is for single stills only. Over many frames it dropped thin parts (his glasses) and left loose sleeves in the picture. Full renders never use it.
+
+## 28 Dec 2026 ~06:45 IST · claude/project-thread-oosmfb · Morning audit and Monday review
+- 28 Dec ~11:15 IST (Turns Out): oil fire film (Nº 17) finished and shown for approval, Sun 3 Jan 13:00; the wobbling table moves to Fri 8 Jan; the zip's closing line now offers ketchup, not the oil fire. Lesson: put the words on every shot before the render and look for props under them (a lid's knob was behind one line).
+- Numbers, review outcome and next reads: design/archive/grade-ledger.md, core-proposals.md, open-items 85 / 90 / 94 / 95. No new reference.
+- Kit K19: `node scripts/starter.mjs web <slug> --nov --one` (one big part repeats its fault until the fix). First use: clock hand web trial for Sat 2 Jan 12:00 IST, built by today's 10:51 web build.
+
+## 27 Dec 2026 ~23:50 IST · claude/night-photos-render-fix · Night photo film: the render that failed twice
+- Cause: nit.py loaded ui_zoom.png, which is git-ignored and only existed on the builder's machine. The scene no longer needs it; checked in a clean checkout. A newer "since" in its queue entry starts the render again.
+- Before queuing a scene, render one small frame from a clean checkout (git worktree), not from the working folder.
+
+## 27 Dec 2026 ~21:20 IST · claude/project-thread-rl0kbu · Reference 72 studied
+- 27 Dec 23:40 IST (Turns Out): the oil fire render was refused by GitHub because its queue entry asked for 20 parts; now 16, and the queue check says so before an entry reaches main.
+- A clip of a switch whose handle turns from solid white to clear glass while it is touched. One lesson for re.toggle's "Pairing", which is still not chosen. Notes RS-72 in design/references.md; nothing built.
+
+## 27 Dec 2026 ~13:20 IST · claude/tech-night-photos · New Tech film: "Dark photos? You may not need a new phone" (aimed at Sat 2 Jan 14:00)
+- Our first film set at night: a birthday cake lit by its own candles, the phone shows the same cake dark, smeared and clear. The coordinator passed the moving test; four fixes followed (room stays dark, bigger opening line, bigger captions, softer smoke).
+- Row showreel-tech-night-photos is hidden; the coordinator passed stills of the fixes, so the render is released in the queue, behind web and the air purifier. It takes Sat 2 Jan only if the soundbar isn't approved, else Sat 9 Jan. Scene scripts/blender/nit.py (flames, smoke, cake, a phone whose picture changes), sound voiced/nit.json + mix_nit.py, made privately (reel nit, name tech-night-photos).
+
+## 27 Dec 2026 ~11:40 IST · claude/ai-label-voice · Instagram's AI label per reel, switched off
+- Done: Instagram asks for its label on realistic-sounding voices, so scripts/ai-label.mjs puts it on every web, Tech and Turns Out reel by default, plus six re.toggle pieces ("igAiLabel": true). YouTube keeps its own "aiLabel". Dry runs send the label; real posts don't until the switch is on.
+- Left: a dry run once this is live; the client's answer; then "on": true in design/auto-post.json and IG_AI_LABEL = true in templates/index.html, in one push.
+## 27 Dec 2026 ~07:45 IST · claude/project-thread-qystso · Laptop lid reel (7 Jan): three wide lines split in two
+- scripts/blender/lap.captions.json: "and make sure it says sleep." ran 1050 px wide on a 1080 px picture; it and two other wide lines now break into two. Only the finishing step ran again; picture and sound are unchanged.
+- scripts/blender/rv.captions.json (robot vacuum, 5 Jan): the opening lines and "The number only tells you" are size 70 instead of 80, for the same reason. Finished again the same way.
+## 27 Dec 2026 ~08:40 IST · claude/project-thread-yzztvf · References 67, 68 and 69 studied
+- Ref 67 (before and after app screen): dark that spreads out of the switch, for the web dark mode reel (tested in Chromium). Ref 68 (brand film with a still logo): one thing never moves while scenes change round it, for the story "One move a year". Ref 69 (cartoon story with umbrellas): set aside by the client as an idea for a new channel, nothing built. Notes RS-67 to RS-69 in design/references.md.
+## 27 Dec 2026 ~11:55 IST · claude/project-thread-oy02ej · Web Nº 94 "Why do some apps feel so good to tap?" for the render queue
+- 127-goodtap (Tue 5 Jan, replaces 112-photogap once approved): three motions, each at real speed, then slowed 4x, with 1.6 to 2 s of rest after each. Draft check passed. Exempt by name in calm-check.mjs (coordinator's decision, two moves per step); run that check by hand on the full render.
+## 27 Dec 2026 ~12:50 IST · claude/project-thread-bauu45 · One Last Thing Nº 18 "Look up" (Sat 9 Jan 13:00 IST)
+- scripts/blender/story_lift.py + story_lift/ (lift, corridor, three people whose arms bend to where the hand is, a small modelled hand for the close-up), snd_story_lift.py, six new CC0 recordings, cover, post words. Hidden; last in the render queue. Same man as in The green pen.
+
+## 27 Dec 2026 ~11:50 IST · claude/project-thread-bauu45 · One Last Thing Nº 17 "The green pen", first story in the deeper look
+- scripts/blender/story_pen.py + story_pen/ (train carriage, two rows of seats, real cloth, metal and light), snd_story_pen.py, four new CC0 recordings, cover, post words. Hidden; joins the render queue for Sat 2 Jan 13:00 IST, where "Eaten?" stays until this film passes.
+- The coordinator passed the moving cut on frames. Nobody has listened to the sound.
+## 27 Dec 2026 ~12:15 IST · claude/tech-air-purifier · New Tech film: is your air purifier big enough for the room? (aimed at Thu 31 Dec 14:00)
+- Client, 27 Dec: improvements in the look every day, more real and alive. New here: a real sunbeam in dusty air (one box of haze per room, `haze()` and `Motes` in scripts/blender/pur.py) that clears while a wall clock runs an hour. The coordinator passed the small moving test.
+- Row showreel-tech-air-purifier is hidden; the 4K TV keeps the slot until the new film is approved, then moves to Fri 8 Jan. Sound: voiced/pur.json + mix_pur.py, made privately by Blender sound (reel pur, name tech-air-purifier) before the finish step.
+
 ## 26 Dec 2026 ~14:20 IST · claude/project-thread-yzztvf · References 64, 65 and 66 studied
 - Taken: one line sliding over the same screen, fault on one side and fix on the other, for the glass card web reel (Sat 9 or Sun 10 Jan, not chosen by the client yet). Ref 65 (salmon farm screen) repeats the air purifier lesson. Ref 66 (night and day switch): a sign that breaks into dots and gathers as the next one, for the planned re.toggle piece "Tuning". Notes RS-64 to RS-66 in design/references.md.
 
@@ -5659,3 +5774,108 @@ showreel-c3-why-escalator-brushes (Blender finish run 51511564870, 26.0 s, 38,63
 - 26 Dec 18:40 IST (app thread): showreel-tech-new-drive (Tech, 2027-01-04 14:00) unhidden for approval, passed from stills; Today shows the older web Shorts row like every other row.
 - 26 Dec 19:00 IST (app thread): showreel-c3-why-teapot-dribble (Turns Out, 2027-01-04 13:00) unhidden for approval, passed on the picture.
 - 27 Dec 06:20 IST (new-look web trials, from the morning audit): 104-eggphoto and 105-menugap show the whole question from the first frame instead of half of it (captions only; neither was approved yet). Finish both again from main once this is merged: blender-finish.yml with the inputs in design/render-queue/, before the client approves them.
+- 27 Dec 2026 ~11:40 IST (Turns Out, shoelaces): new film for Wed 30 Dec 13:00, first with woven cloth, stitches and a lace worked out as a rope (scripts/blender/laces_undone.py: cloth(), Braid, simulate() can be reused). Joined the render queue; hidden until it is finished, looked at and approved.
+- 27 Dec 2026 ~14:00 IST (Turns Out, oil fire): new film for Sun 3 Jan 13:00, first with real moving fire. scripts/blender/gas.py works the fire out in plain numpy (Blender's own smoke tool does not start here) and can be reused for steam, smoke and flames. Joined the render queue; hidden until finished, looked at and approved. AI label on.
+- 27 Dec 2026 ~11:15 IST (web main reels): 124-popvanish (popup vanishes on close, Nº 90) is in the render queue, to replace 108-flipback on Fri 1 Jan; the old reel keeps its slot until the new one is approved. New caption for 113-typecut (Wed 6 Jan). Phone test page templates/bartest/ removed: 100dvh moved the button 40 px on the client's iPhone, 100svh 0. 125-darkhalf (dark page with white fields, Nº 96, to replace 92-kbcover on Thu 7 Jan) is queued too; it opens on the fixed page for 0.4 s, then rewinds.
+- 27 Dec 06:50 IST (app thread): For you is one line per thing that waits, the rest is behind a bell with suggestions (templates/studio/suggestions.json); uploads can be paused per channel; the last two days of reels are read every hour (src/numbers.js RECENT); showreel-c3-why-zip-splits (2027-01-05 13:00) up for approval.
+- 27 Dec 07:45 IST (app thread): showreel-c3-why-jeans-rivets (2027-01-01 13:00) and showreel-c3-why-tape-splits (2027-01-06 13:00) unhidden for approval, passed from stills.
+- 27 Dec 08:00 IST (app thread): showreel-tech-robot-vacuum (2027-01-05 14:00) and showreel-tech-laptop-lid (2027-01-07 14:00) unhidden for approval, passed from stills.
+- 27 Dec 08:50 IST (app thread): title test on five Turns Out Shorts (client yes 27 Dec 08:42), titles only in templates/studio/shorts.json; read Sat 9 Jan (design/post-words.md).
+- 27 Dec 2026 ~11:20 IST (web trial thread): winner reposts paused until Mon 4 Jan; 46-tabwiggle (Thu 31 Dec) and 23-sideways (Sun 3 Jan) taken out of the trial plan, neither was approved. A new previous-style trial, the crooked menu X, is being built for Thu 31 Dec 12:00.
+- 27 Dec 14:08 IST (app thread): new showreel-toggle-14-tuning (re.toggle, 2027-01-01 13:30) and showreel-toggle-15-bass (2027-01-05 13:30) unhidden for approval, passed on frames by the coordinator; showreel-toggle-9-lock moves to 2027-01-02 and showreel-toggle-10-undo to 2027-01-06 (neither approved). Focus keeps 30 Dec: approved.
+- 27 Dec 2026 ~11:40 IST (Turns Out, shoelaces): new film for Wed 30 Dec 13:00, first with woven cloth, stitches and a lace worked out as a rope (scripts/blender/laces_undone.py: cloth(), Braid, simulate() can be reused). Joined the render queue; hidden until it is finished, looked at and approved.
+- 27 Dec 2026 ~11:50 IST (web trial thread): showreel-128-crookedx, a crooked menu X, is the new previous-style web trial for Thu 31 Dec 12:00 (scene, words, cover, plan row).
+- 27 Dec 15:00 IST (app thread): re.toggle every two hours "for now" (client, 27 Dec 14:24; this channel only): 27 Dec 18:30 tuning, 20:30 undo, 22:30 one day; 28 Dec 11:30 airplane mode, 13:30 record, 15:30 lion, 17:30 bass; lock 1 Jan 13:30. A piece approved after its time takes the next free slot, 2 h or more from the others, 11:30 to 22:30 (freeSlot in src/worker.js and templates/studio/index.html); captions.json `onlyOn` keeps a piece to one day (airplane mode says "It's Monday").
+- 27 Dec 15:00 IST (app thread): re.toggle Dark mode (showreel-toggle-16-dark-mode), Mon 28 Dec 19:30, for approval.
+- 27 Dec 15:00 IST (app thread): the client set undo to 17:30 and one day to 19:30 in the app and asked for a third piece tonight: the lion moves to 27 Dec 21:30.
+- 27 Dec 15:15 IST (app thread): re.toggle: the day can be picked while approving (index.html freeOn), with that day's next free time; pieces under 2 h from an approved one move by themselves. Dark mode for approval.
+- 27 Dec 2026 ~15:30 IST · claude/studio-alert · A failed upload or release wakes the uploads thread: Client, 27 Dec: "if something fails, you get to know about it". New: .github/workflows/studio-alert.yml, scripts/studio-alert.mjs, standing inbox "uploads" (design/auto-post.md). src/upload-late.js: approved reels past their time with nothing uploading them, or with a lapsed approval, are told too.
+- 27 Dec 15:50 IST (app thread): seven re.toggle pieces on Mon 28 Dec: airplane 10:00, bass 12:00, brightness 14:00, record 16:00, dark mode 18:00, tuning 20:00, focus 22:00. captions.json `newSlot` {day, at, since} asks him to move a piece he already approved; the old approval stays until his new OK. A reel sent back leaves every day list after 8 s and waits behind the bell (client, 27 Dec).
+- 27 Dec 15:55 IST (app thread): Tuning is a new film (one smooth surface, no sand), Mon 28 Dec 20:00, for a fresh OK.
+- 27 Dec 16:20 IST (app thread): Library: one channel row (a tap drops the follower counts down), two rows of reels in view on a phone. Dark mode, approved for 19:30 before the plan changed, asks for 18:00 (newSlot).
+- 27 Dec 16:16 IST (app thread): re.toggle Shuffle (showreel-toggle-17-shuffle), 2026-12-28 12:00 (Bass, being reworked, to 30 Dec 13:30), for approval.
+- 27 Dec ~16:30 IST (One Last Thing): The spare key has three short lines on screen in her parents' voice (story_key.captions.json; same picture and sound, Blender finish only) and asks for a fresh OK for Mon 28 Dec 13:00. Lesson: a story told only by objects needs a line at each turn (who, what changed, why).
+- 27 Dec ~16:50 IST: references 70 (hand-drawn lightning, steam, cup) and 71 (open loops) studied; notes RS-70, RS-71 in design/references.md.
+- 27 Dec 17:16 IST (app thread): re.toggle Timer (showreel-toggle-18-timer), 2026-12-29 13:30, for approval.
+- 27 Dec 17:40 IST (app thread): the arrow on a "Sent back" row behind the bell was drawn huge (missing class); the UI test now measures it.
+- 27 Dec 17:35 IST (Turns Out): shoelaces film (No 16) finished, passed and shown for approval, Wed 30 Dec 13:00; the drink can moves to Thu 31 Dec, popcorn to Thu 7 Jan. The oil fire film (No 17) stays hidden until rendered and checked.
+- 27 Dec 17:45 IST (app thread): re.toggle Bass rebuilt after the client sent it back (new film, real bass guitar), Wed 30 Dec 13:30, for a fresh OK.
+- 27 Dec 17:42 IST (app thread): re.toggle Private (showreel-toggle-19-private), 2026-12-29 17:00, for approval.
+- 27 Dec 18:10 IST (app thread): Tech router reel (showreel-tech-router-spot) shown for approval, Wed 6 Jan 14:00.
+- 27 Dec 19:45 IST (app thread): re.toggle goes to at least five a day from Tue 29 Dec (client, 19:36 IST): Timer 12:00, Bass 14:00, Private 16:00 on Tue 29 Dec; Refresh 18:00 and Weather 20:00 follow. One release a day with the next day's five.
+- 27 Dec 20:50 IST (app thread): re.toggle runs as a queue (client, 20:44 IST): the next approved piece goes up two hours after the last upload, day or night; nothing approved, nothing goes up. design/auto-post.md 'The queue', queue_gap_min in auto-post.json. Snooze and Lock keep their own days (onlyOn, queueFrom).
+- 27 Dec 21:20 IST (app thread): the app shows the re.toggle queue (no time to set, when each piece goes up, 'Goes up once you approve it' when nothing is approved); new search words for Timer, Bass and Private; new Shorts titles for Tuning and Shuffle.
+- 27 Dec 21:21 IST (app thread): re.toggle Refresh (showreel-toggle-20-refresh), 2026-12-29 18:00, for approval.
+- 27 Dec 21:21 IST (app thread): re.toggle Charging (showreel-toggle-25-charging), 2026-12-29 20:00, for approval.
+- 27 Dec 21:21 IST (app thread): re.toggle New year (showreel-toggle-27-newyear), 2026-12-31 about 23:00, for approval.
+- 27 Dec 21:30 IST (app thread): re.toggle Zoom (showreel-toggle-26-zoom), 2026-12-30 12:00, for approval.
+- 27 Dec 21:40 IST (app thread): re.toggle Mark all as read (showreel-toggle-28-read), 2026-12-29 22:00, for approval.
+- 27 Dec 21:40 IST (app thread): re.toggle Like (showreel-toggle-24-like), 2026-12-30 16:00, for approval.
+- 27 Dec 21:40 IST (app thread): re.toggle Typing (showreel-toggle-23-typing), 2026-12-30 18:00, for approval.
+- 27 Dec 21:56 IST (app thread): re.toggle Sunny soon (showreel-toggle-21-weather), 2026-12-30 14:00, for approval.
+- 27 Dec 22:01 IST (app thread): re.toggle Syncing (showreel-toggle-30-cradle), 2026-12-30 15:00, for approval.
+- 27 Dec 22:01 IST (app thread): re.toggle Pairing (showreel-toggle-31-pairing), 2026-12-30 13:00, for approval.
+- 27 Dec 22:26 IST (app thread): re.toggle Private (showreel-toggle-19-private), 2026-12-29 17:00, for approval.
+- 27 Dec 22:26 IST (app thread): re.toggle Downloading (showreel-toggle-29-marble), 2026-12-30 19:00, for approval.
+- 27 Dec 22:26 IST (app thread): re.toggle Loading (showreel-toggle-22-loading), 2026-12-30 20:00, for approval.
+- 27 Dec 22:34 IST (app thread): re.toggle Delivered (showreel-toggle-32-domino), 2026-12-30 21:00, for approval.
+- 27 Dec 23:06 IST (app thread): re.toggle Private is parked and hidden (client: the curtain doesn't look good). Files stay.
+- 28 Dec 00:27 IST (app thread): re.toggle Pairing (showreel-toggle-31-pairing), 2026-12-29 17:00, for approval.
+- 28 Dec 00:27 IST (app thread): re.toggle Sunny soon (showreel-toggle-21-weather), 2026-12-29 18:00, for approval.
+- 28 Dec 00:27 IST (app thread): re.toggle Syncing (showreel-toggle-30-cradle), 2026-12-29 19:00, for approval.
+- 28 Dec 00:27 IST (app thread): re.toggle Loading (showreel-toggle-22-loading), 2026-12-29 20:00, for approval.
+- 28 Dec 00:27 IST (app thread): re.toggle Typing (showreel-toggle-23-typing), 2026-12-29 21:00, for approval.
+- 28 Dec 00:27 IST (app thread): re.toggle Delivered (showreel-toggle-32-domino), 2026-12-29 22:00, for approval.
+- 28 Dec 00:28 IST (app thread): re.toggle Downloading (showreel-toggle-29-marble), 2026-12-30 12:00, for approval.
+- 28 Dec 00:28 IST (app thread): re.toggle New year (showreel-toggle-27-newyear), 2026-12-31 23:00, for approval.
+- 27 Dec 21:45 IST (app thread): Uploads run first in the 2-minute timer; a start cut off between the claim and GitHub ("Starting (studio)") is started again after 4 min, once; a hand post with an edited first line is recognised by the words below it.
+- "He always said no." and "Years earlier, he lost a button." (story_button.captions.json), so the jump back in time is clear. finish.py has a new "serif" option: the story films' own type, laid on without a new 3D render. The new film needs a fresh approval for Tue 29 Dec 13:00.
+- The finished film passed the coordinator's look, so it shows in the app and needs the client's approval. "Eaten?" moves from Sat 2 to Tue 12 Jan (date only; it had no approval yet). Look up (Sat 9 Jan) renders next.
+- 28 Dec 06:25 IST (app thread): for approval: Tech air purifier (Thu 31 Dec 14:00; 4K TV moves to Fri 8 Jan, one reel a slot), web 124-popvanish (1 Jan), 127-goodtap (5 Jan), 125-darkhalf (7 Jan). 108-flipback and 112-photogap are hidden and 92-kbcover moves to 2027-01-09, because two approved reels in one slot would both upload; unhide one if its new reel is not approved.
+- 28 Dec 06:40 IST (app thread): the app's timer wakes the uploads thread when an approved reel is missed (alert-2; the re.toggle queue's own times count), ig-publish looks once more that a reel is only once on the account, and private-view refuses to print keys (no-keys-in-logs).
+- 28 Dec 06:40 IST (app thread): Tech night photos for approval, Sat 2 Jan 14:00; the soundbar moves to Sat 9 Jan (one reel a slot).
+- 110-menuunder: no tilt any more; one flat page repeats the fault until the fix. Same voice and caption, new cover. Hidden until its new film is stored; the queue renders it again.
+- 92-kbcover is hidden: its stored film would be deleted about three hours before its Sat 9 Jan slot, and 122-barhide has that day.
+- Lab: the keyboard comparison row is gone with it, and the look row's V5 shows the timer reel (25 Dec, same look).
+- 28 Dec 06:50 IST (app thread): One Last Thing 'Look up' for approval, Sat 9 Jan 13:00.
+- 28 Dec (messages): src/messages.js: read from Instagram when the client opens them, never stored; the database keeps a count and times per channel (message_mark). Main sign-in only.
+- 28 Dec (messages): Once a day the 6 PM number read knocks on /api/messages/check (scripts/messages-check.mjs); a new message = a line on Today, a number on the button, one phone notice naming the channel only. Nothing on the timer.
+- 28 Dec (messages): Privacy page changed in the same release. Library bar: the reel count gives way to the Messages button, and "Sort: " is dropped beside it.
+- 28 Dec (messages): To check live: the first daily look, a test message, whether "Open in Instagram" (ig.me/m/<name>) opens the chat on an iPhone.
+- 28 Dec 07:20 IST (app thread): ig-collect.yml did not load after #5070 (a ": " in a one-line run:); fixed, and npm run check now reads every workflow file (scripts/qa/workflows-parse-test.mjs). The alert now really looks at every finished upload.
+- 28 Dec 07:25 IST (app thread): a release now waits by itself for an upload that is close, never goes out without the database or the video store, and steps back when the app can't do an upload (scripts/release-gate.mjs).
+- 28 Dec 07:45 IST (app thread): 110-menuunder shown for approval again, Sun 3 Jan 14:00.
+- 28 Dec 08:00 IST (app thread): a small upload timer of its own (Worker aquarii-uploads), in DRY mode: it starts nothing. Compare a full day, then the uploads and access threads decide on live.
+- 28 Dec 08:10 IST (app thread): the store stays under 10 GB by itself (films go only once posted; Prashant's yes 26 Dec 4:50 PM), studied references become small copies, Growth shows "Limits and storage".
+- 28 Dec 08:25 IST (app thread): Library comments: hide and bring back a viewer's comment, correct our own YouTube reply. Only on the client's tap; privacy page says so.
+- 27 Dec 12:22 IST (app thread): new showreel-toggle-15-bass (re.toggle, 2027-01-02 13:30) unhidden for approval, passed on frames by the coordinator; only the date of showreel-toggle-10-undo moves, to 2027-01-06 (not approved).
+- 27 Dec 07:00 IST (app thread): Library > Web has Main reels | Trials; a trial that is ready to share shows behind the bell with its link, and Done is checked on Instagram first (ig_media.shared).
+- 28 Dec 08:55 IST (app thread): calmer messages from Wed 30 Dec 00:00 (src/calm.js; client 24 Dec "keep it in moderation"): an approval wakes nobody; not fit, references and answers wait 10 quiet minutes, then one comment (BATCH) on one inbox; within 2 h of its time at once; re.toggle joins 4 Jan. Off: CALM_FROM.
+- 28 Dec 08:50 IST (app thread): the storage card is red only from 10 GB, after the clearing has run (it showed at 9.0 this morning).
+- 28 Dec 2026 ~11:20 IST (web trial thread): showreel-129-clockhand, the one-big-part web trial for Sat 2 Jan 12:00 (scene, words, cover, plan row); the 10:51 build stopped early, so this thread built it. Its film is stored and it is up for approval. The November starter now shows the whole question at full strength from frame 0 (coordinator, 28 Dec).
+- 28 Dec 12:19 IST (app thread): re.toggle Typing (showreel-toggle-23-typing), 2026-12-29 21:00, for approval.
+- 28 Dec 12:21 IST (app thread): re.toggle Not yet (showreel-toggle-33-cup), 2026-12-29 23:00, for approval.
+- 28 Dec 12:45 IST (uploads thread): the posted check knows the re.toggle queue: a waiting piece is never overdue.
+- 28 Dec 12:46 IST (app thread): re.toggle Wind (showreel-toggle-34-wind), 2026-12-30 19:00, for approval.
+- 28 Dec 1:05 PM IST (references thread): study note 73 (snowy houses clip) added to design/references.md.
+- 28 Dec 2:45 PM IST (Studio app thread): Notifications is a page behind the bell (#inbox, own address, back step returns to the same place), "For you" lives there; a row he deals with stays in place, marked, with Undo or Change until he leaves (S.did, stay(), fate() in templates/studio/index.html). Today keeps one slim line only for a limit, a failed upload, a reel within 6 h without his OK or a question within 2 h (urgent()). The number of what needs him is on the bell only. Eight unused functions removed.
+- 28 Dec 2:35 PM IST (references thread): study note 74 added to design/references.md.
+- 28 Dec 14:57 IST (app thread): re.toggle Stop it at your time (showreel-toggle-35-clock), 2026-12-28 21:00, for approval.
+- 28 Dec 14:58 IST (app thread): re.toggle New year (showreel-toggle-27-newyear), 2026-12-31 23:00, for approval.
+- 28 Dec 3:18 PM IST (app thread): re.toggle: the clock (35) approved 3:14 PM, goes 9 PM today; Mark all as read (28) waits until Tue 29 Dec 8:30 PM (queueFrom), its approval kept, so it follows Wind.
+- 28 Dec 5:05 PM IST (Studio app thread): client yes to a shorter Today: only today and tomorrow, reels up on both sides in one thin row (bothUp, upRow), one line for later days; that line and the bell's later line open the calendar at the right day (calGo). captions.json `standsInFor`: an approved reel gives its slot to a new one once that is approved, never both (standIns in src/upload-core.js, design/auto-post.md "A stand-in", scripts/qa/queue-test.mjs).
+- 28 Dec 15:38 IST (app thread): re.toggle How many things change? (showreel-toggle-36-howmany), 2026-12-29 21:00, for approval.
+- 28 Dec 3:15 PM IST (references thread): study note 75 added to design/references.md.
+- 28 Dec 6:20 PM IST (app thread): Tech laptop lid moves to Fri 1 Jan and 200 megapixels to Thu 7 Jan, both unapproved, dates only.
+- 28 Dec 6:36 PM IST (app thread): the app timer was cut off 5 times after the stand-in release: it walked the whole reel list once per approval (1.3 to 2 ms). Now one pass (standIns in src/upload-core.js).
+- 28 Dec 11:55 PM IST (marble film thread): scene scripts/blender/busyday.py (marbles baked in busyday/marbles.npz so every machine shows the same) and its place in the render queue, behind every film with a post date. No channel or app entry; captions and sound are added outside the repo.
+- 29 Dec 12:30 AM IST (app thread, patch by the uploads thread): public run logs of scripts/yt-publish.mjs name public videos and playlists only; the rest is just counted.
+- 29 Dec 12:50 AM IST (app thread; uploads thread wrote it): sixth channel "aquarii" (@aquariitechnologies, slot 6, INSTAGRAM_TOKEN_6, approved times) in the upload, collect and Shorts parts. Switched off in design/auto-post.json until its keys are tested. The app view follows.
+- 29 Dec 2026 ~1:15 AM IST (desktop thread, client 28 Dec "enhance desktop app experience"): the studio app has a desktop layout of its own: one CSS block at the end of the styles in templates/studio/index.html and desk() in its script, both on the same test (760 wide or more WITH a mouse), so touch never gets it. A reel opens as a window, film at the left, answers in view; Library, Calendar (seven columns from 1200), Growth and Lab use the width; Esc, Space, 1 to 5, the calendar's arrows, Back between tabs; Save downloads. No new request, timer or database read. A new desktop rule goes in that block, never above it. Test: scripts/qa/studio-desktop-test.mjs (15 s, in npm run check).
+- 29 Dec 1 AM IST (app thread): Aquarii Technologies in the app: day view, approval, Library, channel details, notices, references and its own inbox (inbox/aquarii). About 25,000 rows a day with one film a day (0.5% of the limit), measured on a copy.
+- 29 Dec 1:55 AM IST (app thread): release gate keeps waiting when the app stops answering near an upload it knows of (before: it went on after three 503s). An approved reel that replaces another says so; titles for web 127, 113, 131, 133 (title only, no caption). Studio shots takes all desktop screens in one opening.
+- 29 Dec 01:47 IST (app thread): re.toggle From sketch to light (showreel-toggle-37-sketch-lamp), 2027-01-02 19:00, for approval.
+- 29 Dec 03:08 IST (app thread): re.toggle From sketch to steam (showreel-toggle-38-sketch-kettle), 2027-01-04 19:00, for approval.
+- 29 Dec 04:34 IST (app thread): re.toggle From sketch to breeze (showreel-toggle-39-sketch-fan), 2027-01-06 19:00, for approval.
+- 29 Dec (access thread): the uploader list (render queue, every 10 min) asks the app about all approvals in one question, not one per reel: about 250 fewer app calls an hour. The database had read 3.6 of its free 5 million rows on 28 Dec, twice the day before. Test: scripts/qa/uploader-list-test.mjs.
+- 29 Dec (access thread): approved by the client 29 Dec 9:28 IST: MODE "live" for the small upload timer (wrangler.uploads.jsonc). Trial 28-29 Dec: 16 of 16 starts matched the app timer. Back: MODE "dry".

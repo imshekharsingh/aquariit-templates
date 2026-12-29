@@ -3,13 +3,15 @@
 Client, 23 Dec 2026 20:27 IST: "I look at the reel first, I give a quick feedback, and I decide the time when it needs to be uploaded. You take care
 of the upload." This replaces the 15:29 IST arrangement (an `armed` list in this repo plus a studio review line). **The only release is his approval
 in the app** (Approve with his day and time, kept in the app's reel_review table; any change to the video, cover or caption voids it). Every channel is
-covered: web, Tech, Turns Out, the storytelling channel and re.toggle. Each channel also has a studio switch in design/auto-post.json:
+covered: web, Tech, Turns Out, the storytelling channel, re.toggle and Aquarii Technologies. Each channel also has a studio switch in design/auto-post.json:
 - web: ON from 23 Dec 21:10 IST (approval path live; token check and a dry run of 91-iconwords-nov passed). Web trials are still posted by hand.
 - tech: ON (coordinator, 23 Dec: his approval is the guard; a held Tech reel is simply never approved).
 - c3 (Turns Out): ON.
 - story (One Last Thing, @onelastthing.stories; slot 4, secret INSTAGRAM_TOKEN_4): account connected 24 Dec; ON from 24 Dec (token check and dry run OK).
 - toggle (re.toggle, @re.toggle; slot 5, secret INSTAGRAM_TOKEN_5; reels named showreel-toggle-<n>-<name>): account made 24 Dec; ON from 24 Dec evening
   (client: first piece today; key check OK), Instagram and Shorts.
+- aquarii (Aquarii Technologies, @aquariitechnologies; slot 6, secret INSTAGRAM_TOKEN_6; reels named showreel-aquarii-<n>-<name>): account made 29 Dec;
+  OFF until its key check, YouTube connection and a dry run pass. Approved times, no queue.
 Web trials: `"trials"` in design/auto-post.json. When true, an approved trial key (trial:YYYY-MM-DD = the daily trial, trial:YYYY-MM-DD-r = a
 winner repost; reel and first line from design/trial-plan.json) is posted as an Instagram TRIAL reel (trial_params, graduation from the plan, MANUAL):
 shown to non-followers, off the grid. Its lock and state are the day's ig_trial row (not the reel's own Posted mark, which may be weeks old); its tries
@@ -52,6 +54,14 @@ steps 4 and 7, autoTwice in src/worker.js. Test: scripts/qa/post-once-test.mjs (
   no push, no try used, no Short; the cron starts it again when it should. Moved to an earlier time: it goes up at the next question.
 - ig-publish: approval again -> not already on Instagram -> container -> processed -> publish once -> **live check** -> app marked Posted
   ("Posted by the studio") + push with the link. Any failure = push with the plain reason at once.
+- A timer run cut off between its claim and GitHub's yes leaves the line "Starting (studio)"; after 4 min the next run starts the job again (no push, no try
+  used). Once GitHub accepts, the line is "Started (studio)". If both jobs do run, "Never twice" lets one through.
+- GitHub can accept a job and never run it (29 Dec 2026, 7 AM). No word from the job 5 min after "Started (studio)" = it is started once more (that is the second try).
+  By hand: do not wait for the stuck run (it can't be cancelled); dispatch ig-publish.yml again with reel, channel and auto=1.
+- Two timers (26 Dec 2026), one set of rules (src/upload-core.js) and one claim. The small one (src/uploads.js, its own Worker "aquarii-uploads", odd minutes) only
+  starts uploads. The app's timer (even minutes) sends the pushes, and starts uploads only when the small one gave no sign of life for 5 min, runs dry, has
+  another release, or could not get a start past GitHub (mode "failed", e.g. a bad key: it lets its claim go, uncounted). Cloudflare had cut the app's timer off for processor time. MODE in wrangler.uploads.jsonc: "dry" writes what it would start, "live" starts.
+  re.toggle's queue (queueOf in src/upload-core.js) is worked out by both from the same code; the small one reads the channel's reels from upload-list/queue.json. GET /api/auto "timer" shows both signs of life and the last starts of each. Back to one timer: MODE "dry". Test: scripts/qa/uploads-test.mjs.
 - A job silent for 30 min is marked failed (push); a retry starts 10 min after a failure, at most 2 tries, and always checks Instagram first.
 - The app does not answer (a 503, a timeout, a database fault): never read as "not approved" or "not posted yet". The Worker's tick ends and the next one
   starts over; ig-publish asks 6 times over about a minute, then stops with nothing sent, that try is not counted, he gets one "upload delayed" push.
@@ -73,6 +83,21 @@ stopped: Web, Tech". No answer, a limit or a server error is not a refusal and s
 - When he reports the push: run the token check above for each channel first (the uploader also tries the GitHub secret). Ask him for a new token only if it fails.
 - By hand: upload-watch.yml mode=now (every channel's real keys) or mode=test (made-up keys must be refused and must make one alert per site; nothing is sent).
 
+## When something fails, a thread is woken (client, 27 Dec 2026)
+.github/workflows/studio-alert.yml starts by itself when "Instagram publish", "YouTube Short" or "Template pipeline" finishes, so it works while the app is broken. A failed
+upload, a Short that did not go up, a failed release or the same reel twice on an account = one comment on the standing pull request inbox/uploads. The uploads thread
+subscribes to it (`node scripts/app-inbox.mjs open uploads` prints it). Quiet: good uploads, dry runs, key checks, a branch that fails its own checks, and what the client stopped
+himself. The same alert is written once in two hours. Rules: scripts/studio-alert.mjs. Test: scripts/qa/studio-alert-test.mjs.
+- Missed reels: every 10 minutes the app's timer looks for an approved reel 6 to 26 minutes past its time with nothing uploading it (LATE), or one whose approval lapsed within
+  the hour before its time (LAPSED), and starts the same workflow (src/upload-late.js).
+- Try it: ig-publish.yml reel=showreel-alert-test channel=tech auto=1 dry=1. It fails on purpose, posts nothing, and the comment says TEST.
+- Not covered: all of Cloudflare down. Then no timer runs, and only the upload jobs already started can tell.
+
+## Releases and uploads stay apart (27 Dec 2026)
+The pipeline waits by itself before it merges, from 13 min before to 5 min after an approved upload, so nobody has to hold a release back (scripts/release-gate.mjs;
+"[release now]" in the commit message skips the wait). A release without its database or video store is refused. Right after a release the app is asked for its approvals and upload list; if
+it cannot answer, the previous version is put back and the run goes red, which wakes the uploads thread. Measured 23-27 Dec: 436 releases, 3 during a real upload, no harm.
+
 ## Off switches
 - Studio: set the channel `"on": false` in design/auto-post.json (deploys in a few minutes).
 - Client, any time: the channel button in the app, or Hold on one reel. Both are read by the Worker at his time.
@@ -90,3 +115,11 @@ new key is in. New key: same GitHub secret, then ig-publish.yml auto=1 dry=check
 ## Storytelling channel (One Last Thing)
 Channel key `story`, @onelastthing.stories, slot 4, secret `INSTAGRAM_TOKEN_4`. Before it is switched on: token check, a dry run of its first reel, that
 reel's approval row in the app. Every token must open its own channel's account (ig-publish compares the username), or nothing is posted.
+
+## The queue: re.toggle (client, 27 Dec 2026 20:44 IST)
+A channel with `queue_gap_min` in design/auto-post.json has no clock times. The next approved piece goes up that many minutes (120) after the channel's last upload, day or night. Nothing approved = nothing goes up, and it carries on with his next yes.
+- src/worker.js `queueOf` works out each approved piece's time and gives it to `listApprovals`, `reviewOf` and GET /api/review, so the timer, the last question before publishing, the 24-hour window and the app agree. The stored approvals are never changed.
+- **A stand-in (28 Dec):** to offer a better reel for a slot whose reel he already approved, put `"standsInFor": "<the new reel>"` on the approved one and give the new one the same `postOn`. The new one goes once he approves it for that day; not approved, sent back, held or changed = the approved one goes as approved. Never both (standIns in src/upload-core.js, also asked right before publishing). Skipped = no alert. Afterwards take the field off and give the reel that stayed behind a new day.
+- Order: first approved, first out. captions.json `onlyOn` = that day only, and first on it; `queueFrom` ("YYYY-MM-DD HH:MM") = not before.
+- The two hours count from the last real upload: a post, one he posted by hand, one running now, or the last try of a piece that failed twice (it may have reached Instagram).
+- Back to approved times: remove `queue_gap_min`. Test: scripts/qa/queue-test.mjs.

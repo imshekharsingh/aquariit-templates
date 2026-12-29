@@ -12,7 +12,8 @@
   "lines": [
    "This robot vacuum claims"
   ],
-  "y": 222
+  "y": 222,
+  "size": 70
  },
  {
   "from": 1.45,
@@ -20,7 +21,8 @@
   "lines": [
    "{o:20,000 pascals} of suction."
   ],
-  "y": 222
+  "y": 222,
+  "size": 70
  },
  {
   "from": 3.45,
@@ -28,7 +30,8 @@
   "lines": [
    "This one, {o:8,000.}"
   ],
-  "y": 222
+  "y": 222,
+  "size": 70
  },
  {
   "from": 5.6,
@@ -63,7 +66,8 @@
    "The number only tells you",
    "{o:how hard it pulls.}"
   ],
-  "y": 130
+  "y": 130,
+  "size": 70
  },
  {
   "from": 13.01,

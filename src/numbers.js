@@ -36,6 +36,22 @@ export async function numbersTick(db, token, repo, now = Date.now(), fetchFn = f
   if (!ok) await db.prepare('UPDATE num_starts SET ok = 0 WHERE slot = ?1').bind(slot.key).run();
   return { slot: slot.key, ok };
 }
+// The reels of the last two days, once an hour through the day (client yes, 26 Dec 2026), between the full reads. One start per hour, not repeated: the next hour
+// brings the next one. Costs about 13 short GitHub runs and a few thousand database rows a day (design/handoff-log.md).
+export const RECENT = { on: true, first: 8, last: 22, minute: 30, not: [12, 18] };
+export function recentSlot(now, c = RECENT) {
+  const t = new Date(now + IST), h = t.getUTCHours(), m = t.getUTCMinutes();
+  return h >= c.first && h <= c.last && !c.not.includes(h) && m >= c.minute && m < c.minute + 20 ? `${t.toISOString().slice(0, 10)} recent ${String(h).padStart(2, '0')}` : null;
+}
+export async function recentTick(db, token, repo, now = Date.now(), fetchFn = fetch, c = RECENT) {
+  const key = c.on ? recentSlot(now, c) : null; if (!key || !db || !token) return null;
+  await db.prepare('CREATE TABLE IF NOT EXISTS num_starts (slot TEXT PRIMARY KEY, at INTEGER NOT NULL, tries INTEGER NOT NULL, ok INTEGER NOT NULL)').run();
+  const got = await db.prepare('INSERT OR IGNORE INTO num_starts (slot, at, tries, ok) VALUES (?1, ?2, 1, 1)').bind(key, now).run(); if (!(got.meta && got.meta.changes)) return null;
+  let ok = false; try { const r = await fetchFn(`https://api.github.com/repos/${repo}/actions/workflows/ig-collect.yml/dispatches`, { method: 'POST',
+    headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json', 'User-Agent': 'studio-app', 'Content-Type': 'application/json' }, body: JSON.stringify({ ref: 'main', inputs: { read: 'recent' } }), signal: AbortSignal.timeout(8000) }); ok = r.status === 204; } catch { /* the next hour */ }
+  if (!ok) await db.prepare('UPDATE num_starts SET ok = 0 WHERE slot = ?1').bind(key).run();
+  return { slot: key, ok };
+}
 // when each account's numbers were last read (a post check, 5 posts, does not count)
 export const READS_SQL = 'CREATE TABLE IF NOT EXISTS ig_reads (username TEXT PRIMARY KEY, at TEXT NOT NULL, posts INTEGER)';
 

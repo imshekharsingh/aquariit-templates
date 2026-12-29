@@ -29,13 +29,21 @@ for (const s of ['today', 'lab', 'calendar', 'library', 'growth']) {
   await page.screenshot({ path: `probe-studio/${s}.png` }); await page.screenshot({ path: `probe-studio/${s}-full.png`, fullPage: true });
   // the artifact store is not reachable from every session: each screen also goes to the log as a JPEG (read-only look, nothing tapped that writes)
   console.log(`SHOT ${s} ` + (await page.screenshot({ type: 'jpeg', quality: 70, fullPage: true })).toString('base64'));
-  console.log(`SCREEN ${s}:`, (await txt('main .nc, main .need-err, main #upd, main h2, .lane, .lab-card h3, .gcard .gtop b')).join(' | ').slice(0, 900));
+  console.log(`SCREEN ${s}:`, (await txt('main .slim, main .need-err, main #upd, main h2, .lane, .lab-card h3, .gcard .gtop b')).join(' | ').slice(0, 900));
 }
 await page.click('.tab[data-s=today]'); await page.waitForTimeout(800);
 // the review sheet (23 Dec 2026): opened only to look; nothing is approved or sent back from here
-const rvb = await page.$('.nc[data-key^="showreel-"], .nc[data-key^="trial:"], .needs .btn.go'); if (rvb) { await rvb.click(); await page.waitForTimeout(600); const go = await page.$('#sheet [data-act=reel]'); if (go) await go.click(); await page.waitForTimeout(2500); console.log('SHOT review-sheet ' + (await page.screenshot({ type: 'jpeg', quality: 70 })).toString('base64')); console.log('REVIEW SHEET:', (await txt('#sheet.on')).join(' ').slice(0, 400)); await page.click('#sh-x').catch(() => {}); await page.waitForTimeout(600); } else console.log('REVIEW SHEET: nothing waits for his OK');
+await page.click('#bell'); await page.waitForTimeout(900); console.log('SHOT bell ' + (await page.screenshot({ type: 'jpeg', quality: 75 })).toString('base64')); console.log('BELL:', (await txt('.inb .nc, .inb .fy-r, .inb .sg, .inb h2')).join(' | ').slice(0, 900));
+const rvb = await page.$('.inb .nc[data-key^="showreel-"], .inb .nc[data-key^="trial:"], .fy-r[data-kind=later]'); if (rvb) { await rvb.click(); await page.waitForTimeout(900); const go = await page.$('.cal-reel[data-st=review]'); if (go) await go.click(); await page.waitForTimeout(2500); console.log('SHOT review-sheet ' + (await page.screenshot({ type: 'jpeg', quality: 70 })).toString('base64')); console.log('REVIEW SHEET:', (await txt('#sheet.on')).join(' ').slice(0, 400)); await page.click('#sh-x').catch(() => {}); await page.waitForTimeout(600); } else console.log('REVIEW SHEET: nothing waits for his OK');
 // a card of a reel that went out, opened (24 Dec 2026): both links and Done are only looked at, never pressed
-const outc = await page.$('.nc[data-key^="out:"]'); if (outc) { await outc.click(); await page.waitForTimeout(900); console.log('SHOT out-open ' + (await page.screenshot({ type: 'jpeg', quality: 75 })).toString('base64')); console.log('OUT CARD:', (await txt('#sheet.on')).join(' ').slice(0, 400)); await page.click('#sh-x').catch(() => {}); await page.waitForTimeout(600); } else console.log('OUT CARD: none');
+const outc = await page.$('.inb .nc[data-key^="out:"]'); if (outc) { await outc.click(); await page.waitForTimeout(900); console.log('SHOT out-open ' + (await page.screenshot({ type: 'jpeg', quality: 75 })).toString('base64')); console.log('OUT CARD:', (await txt('#sheet.on')).join(' ').slice(0, 400)); await page.click('#sh-x').catch(() => {}); await page.waitForTimeout(600); } else console.log('OUT CARD: none');
+// a row marked Done keeps him on the page at the same place (client 28 Dec 2026). The write is caught here in this browser: nothing of it reaches the app
+{ let caught = 0; await page.route('**/api/out', (r) => r.request().method() === 'POST' ? (caught++, r.fulfill({ contentType: 'application/json', body: '{"ok":true}' })) : r.continue());
+  const all = await page.$$('.inb .nc[data-key^="out:"]'), last = all[all.length - 1];
+  if (last) { const key = await last.getAttribute('data-key'); await last.scrollIntoViewIfNeeded(); const y = await page.evaluate(() => scrollY); await last.click(); await page.waitForTimeout(700); const d = await page.$('#sheet [data-act=done]');
+    if (d) { await d.click(); await page.waitForTimeout(1200); console.log(`STAYS: ${key} marked, screen ${await page.getAttribute('#main', 'data-s')}, scroll ${y} -> ${await page.evaluate(() => scrollY)}, row in place ${!!(await page.$('.inb [data-did="' + key + '"]'))}, writes caught ${caught}`); console.log('SHOT inbox-done ' + (await page.screenshot({ type: 'jpeg', quality: 75 })).toString('base64')); }
+    else await page.click('#sh-x').catch(() => {}); } }
+await page.click('.tab[data-s=today]'); await page.waitForTimeout(800);
 // one row picked (24 Dec 2026), then every row again: the pick is kept on this browser only
 const rc = await page.$('.row-c[data-row=toggle]'); if (rc) { console.log('ROWS:', (await txt('.row-c')).join(' | ')); await rc.click(); await page.waitForTimeout(1200); console.log('SHOT rows ' + (await page.screenshot({ type: 'jpeg', quality: 75 })).toString('base64')); console.log('ONE ROW:', (await txt('.rows-on, .lane')).join(' | ').slice(0, 700)); await page.click('.row-c[data-row=all]'); await page.waitForTimeout(600); }
 // one named reel's row in the next 7 days and its sheet (OPEN_REEL): is the Approve button there? Opened only to look, never pressed
@@ -43,7 +51,8 @@ const openName = process.env.OPEN_REEL || '';
 if (openName) {
   let hit = null;
   for (const r of await page.$$('.lane[data-day]')) if ((await r.innerHTML()).includes(openName + '-cover')) { hit = r; break; }
-  if (!hit) console.log('OPEN REEL ' + openName + ': no row in the next 7 days');
+  if (!hit) { await page.click('.tab[data-s=calendar]'); for (let k = 0; k < 3 && !hit; k++) { await page.waitForTimeout(700); hit = await page.$(`.cal-reel[data-reel="${openName}"]`); if (!hit) await page.click('.weeknav [aria-label="Next week"]'); } }   // after tomorrow a reel is in the calendar
+  if (!hit) console.log('OPEN REEL ' + openName + ': not in the next three weeks');
   else {
     console.log('OPEN REEL ' + openName + ' (' + await hit.getAttribute('data-day') + ', ' + await hit.getAttribute('data-lane') + '):', (await hit.textContent()).trim());
     await hit.click(); await page.waitForTimeout(4000);
@@ -85,6 +94,14 @@ console.log('COVERS LOADED:', await page.$$eval('img', (l) => l.filter((i) => i.
   // Stories (watch only): each one's cover loads and its video opens (first bytes only)
   for (const st of await mp.evaluate(async () => { const c = (await (await fetch('/studio/studio.json', { cache: 'no-store' })).json()).stories || {}; return Promise.all((c.items || []).filter((x) => x.video).map(async (x) => { const v = await fetch(x.video, { headers: { Range: 'bytes=0-999' } }), k = await fetch(x.cover), len = await new Promise((r) => { const m = document.createElement('video'); m.preload = 'metadata'; m.onloadedmetadata = () => r(m.duration); m.onerror = () => r(0); setTimeout(() => r(0), 20000); m.src = x.video; }); return { t: x.title, video: v.status, range: v.headers.get('content-range'), cover: k.status, seconds: len, shown: !!document.querySelector('[data-story="' + x.reel + '"]') }; })); })) console.log('STORY:', JSON.stringify(st));
   await mp.evaluate(() => window.scrollTo(0, 0)); await mp.waitForTimeout(500);
-  console.log('SHOT today-mac ' + (await mp.screenshot({ type: 'jpeg', quality: 60, fullPage: true })).toString('base64')); await mc.close(); }
+  console.log('SHOT today-mac ' + (await mp.screenshot({ type: 'jpeg', quality: 60, fullPage: true })).toString('base64'));
+  // every other screen on a computer, from the same opening (no second load), at three window widths; only GETs leave the page, so nothing can be decided here
+  await mp.route('**/*', (r) => (r.request().method() === 'GET' ? r.continue() : r.abort())); const bad = []; mp.on('pageerror', (e) => bad.push(e.message));
+  const pic = async (n) => console.log('SHOT mac-' + n + ' ' + (await mp.screenshot({ type: 'jpeg', quality: 60 })).toString('base64')), wide = async (n) => { const o = await mp.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth); if (o > 0) bad.push(n + ' is ' + o + ' px too wide'); };
+  for (const w of [1440, 1024, 1920]) { await mp.setViewportSize({ width: w, height: w === 1920 ? 1080 : 800 });
+    for (const t of ['today', 'lab', 'calendar', 'library', 'growth']) { await mp.click(`.tab[data-s=${t}]`); await mp.waitForTimeout(w === 1440 ? 2500 : 1200); await wide(t + ' at ' + w); if (w !== 1920 || t === 'calendar' || t === 'today') await pic(t + '-' + w); }
+    await mp.click('.tab[data-s=today]'); await mp.waitForTimeout(800); const l = mp.locator('.lane[data-ig=review], .lane .lane-go, .lane[data-reel]').first(); if (await l.count()) { await l.click(); await mp.waitForTimeout(2500); await pic('reel-' + w);
+      const f = await mp.evaluate(() => { const q = (x) => { const e = document.querySelector(x); if (!e) return null; const r = e.getBoundingClientRect(); return r.width > 0 && r.top >= 0 && r.bottom <= innerHeight + 1 && r.right <= innerWidth + 1; }; return { film: q('#sheet .sh-media .player'), approve: q('#sheet [data-act=approve]'), notfit: q('#sheet [data-act=notfit]') }; }); console.log('MAC REEL ' + w + ':', JSON.stringify(f)); await mp.keyboard.press('Escape'); await mp.waitForTimeout(600); if (await mp.locator('#sheet.on').count()) bad.push('Esc did not close the reel at ' + w); } }
+  await mp.click('#bell'); await mp.waitForTimeout(1200); await pic('bell'); console.log('MAC:', bad.length ? bad.join(' | ') : 'no errors, nothing too wide'); await mc.close(); }
 console.log('ERRORS:', errs.length ? errs.join(' | ') : 'none');
 await b.close();

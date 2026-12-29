@@ -1,7 +1,7 @@
 // Instagram publisher (owner, 24 Nov 2026): posts ONE reel to its channel's Instagram account when the owner taps "Post now" in the app. Nothing posts by itself.
 // Started by the workflow ig-publish.yml (dispatched by the Worker, POST /api/post). Instagram API with Instagram Login (graph.instagram.com),
 // permission instagram_business_content_publish: create a REELS container (video_url, caption, cover_url, share_to_feed) -> wait for status FINISHED -> media_publish.
-// The Instagram tokens stay in GitHub secrets (INSTAGRAM_TOKEN web, INSTAGRAM_TOKEN_2 tech, INSTAGRAM_TOKEN_3 Turns Out, INSTAGRAM_TOKEN_4 One Last Thing, INSTAGRAM_TOKEN_5 re.toggle), like scripts/ig-collect.mjs, which
+// The Instagram tokens stay in GitHub secrets (INSTAGRAM_TOKEN web, INSTAGRAM_TOKEN_2 tech, INSTAGRAM_TOKEN_3 Turns Out, INSTAGRAM_TOKEN_4 One Last Thing, INSTAGRAM_TOKEN_5 re.toggle, INSTAGRAM_TOKEN_6 Aquarii Technologies), like scripts/ig-collect.mjs, which
 // also keeps a refreshed copy on the site (preferred first). The reel's video and cover reach Instagram through 1-hour signed links from the Worker
 // (POST /api/post/sign). Each stage is reported to the app (POST /api/post/status); the Worker marks the reel Posted when "posted" arrives.
 //   env: REEL, CHANNEL (or --reel / --channel), INSTAGRAM_TOKEN[_2|_3], BASIC_AUTH_USER / BASIC_AUTH_PASS,
@@ -11,6 +11,7 @@ import { readFileSync } from 'node:fs';
 import { norm, SLOT_CHANNEL, CHANNEL_ACCOUNT } from './reel-match.mjs';
 import { AUTO_CHANNELS, approvalProblems, loadCfg, loadCaps } from './auto-post-gate.mjs';
 import { isRepost } from '../src/post-once.js';
+import { wantsLabel, labelOn } from './ai-label.mjs';
 
 const args = process.argv.slice(2), opt = (n, d) => { const i = args.indexOf(n); return i > -1 ? args[i + 1] : d; };
 const REEL = String(opt('--reel', process.env.REEL || '')).trim(), CH = String(opt('--channel', process.env.CHANNEL || '')).trim();
@@ -94,7 +95,7 @@ async function ig(path, { method = 'GET', params = {} } = {}) {
   return { ok: true, json: j };
 }
 
-if (!/^showreel-[a-z0-9-]{1,60}$/.test(REEL) || !SLOT) { console.error('✗ Needs REEL (showreel-...) and CHANNEL (web, tech, c3, story or toggle).'); process.exit(1); }
+if (!/^showreel-[a-z0-9-]{1,60}$/.test(REEL) || !SLOT) { console.error('✗ Needs REEL (showreel-...) and CHANNEL (web, tech, c3, story, toggle or aquarii).'); process.exit(1); }
 // the release again at post time, on main's files plus his approval as the app holds it now (read right after sign-in below)
 const AUTO_CAP = AUTO && !CHECK ? (loadCaps()[REEL] || null) : null, REVIEW_KEY = TRIAL ? 'trial:' + TRIAL_DAY : REEL;
 
@@ -156,10 +157,11 @@ if (caption.length > 2200) await fail('The post text is longer than Instagram al
 // (src/post-once.js). Neither can be read = nothing is posted. A planned repost of an old winner only looks 36 h back; any other reel goes up once, ever.
 const RUN = (process.env.GITHUB_RUN_ID || 'local-' + process.pid + '-' + Date.now()) + '.' + (process.env.GITHUB_RUN_ATTEMPT || '1'), RECENT_MS = 36 * 3600e3;
 const REPOST = !!TRIAL && isRepost(JSON.parse(readFileSync(new URL('../design/trial-plan.json', import.meta.url), 'utf8')), REEL, TRIAL_DAY);
-const bodyOf = (t) => norm(String(t || '').split('\n').slice(1).join('\n'));
+// every word below the first line (26 Dec 2026: norm() reads one line only, and ours is empty there, so a post with an edited first line was not recognised)
+const words = (t) => norm(String(t || '').replace(/\s+/g, ' ')), bodyOf = (t) => words(String(t || '').split('\n').slice(1).join('\n'));
 function sameReel(c) {   // this reel's post: its first line (as posted, or the reel's own), or the same words below it
   const n = norm(c), mine = [norm(caption), norm(m.caption)], b = bodyOf(m.caption);
-  return mine.some((k) => n === k || (n.length >= 20 && k.length >= 20 && (n.startsWith(k) || k.startsWith(n)))) || (b.length >= 20 && bodyOf(c) === b);
+  return mine.some((k) => n === k || (n.length >= 20 && k.length >= 20 && (n.startsWith(k) || k.startsWith(n)))) || (b.length >= 20 && (bodyOf(c) + ' ').startsWith(b + ' '));
 }
 // -> { read: false } | { read: true, post: the newest post of this reel, or null, old: true when it is older than 36 h }
 async function onAccount() {
@@ -209,10 +211,14 @@ const links = await sr.json();
 const params = { media_type: 'REELS', video_url: links.video, caption, share_to_feed: 'true' };
 if (TRIAL) { delete params.share_to_feed; params.trial_params = JSON.stringify({ graduation_strategy: TRIAL }); console.log(`Trial reel, graduation ${TRIAL}`); }
 if (links.cover) params.cover_url = links.cover;
-if (m.aiLabel === true) params.is_ai_generated = 'true';   // the AI info label (Meta changelog, 22 Jun 2026: is_ai_generated on POST /{ig-user}/media); set per reel as "aiLabel" in captions.json
+// Instagram's AI info label (Meta changelog, 22 Jun 2026: is_ai_generated on POST /{ig-user}/media), decided per reel in scripts/ai-label.mjs. It can only be set here:
+// Instagram's API can't change it on a post that is already up.
+const wants = wantsLabel(CH, m), LABEL = wants && (DRY || m.aiLabel === true || labelOn(loadCfg()));
+if (LABEL) params.is_ai_generated = 'true';
+console.log(`AI LABEL: ${LABEL ? 'sent' : wants ? 'this reel needs it, but the switch is off (design/auto-post.json "instagram_ai_label")' : 'not needed for this reel'}`);
 const made = await ig('/me/media', { method: 'POST', params });
 if (!made.ok && TRIAL) await fail(`Instagram would not make a trial reel on ${ACCOUNT}, so nothing was posted (${plain(made.error)}) It may not be eligible yet (Instagram's follower minimum).`);
-if (!made.ok) await fail(m.aiLabel === true ? 'Instagram would not take the AI label, so nothing was posted. Post it by hand and turn on AI info in Instagram for this reel.' : plain(made.error));
+if (!made.ok) { if (LABEL) console.error('Instagram, with the AI label: ' + plain(made.error)); await fail(LABEL && /is_ai_generated/i.test(made.error.message || '') ? 'Instagram would not take the AI label, so nothing was posted. Post it by hand and turn on AI info in Instagram for this reel.' : plain(made.error)); }
 const cid = made.json.id;
 
 // 6. wait until Instagram has processed the video
@@ -246,7 +252,7 @@ async function hisTime(ask) {
 }
 if (AUTO) await hisTime(DRY ? { dry: true, until: Date.now() + +(process.env.DRY_WAIT_MS || 60e3) } : { auto: { sig: SIG } });
 
-if (DRY) { console.log(`DRY RUN OK: ${ACCOUNT} took the video and Instagram processed it (container ${cid}, ${Math.round((Date.now() - t0) / 1000)} s); caption ${caption.length} chars; cover ${links.cover ? 'yes' : 'no (Instagram picks a frame)'}. NOTHING WAS PUBLISHED (the container expires unused in 24 h).`); process.exit(0); }
+if (DRY) { console.log(`DRY RUN OK: ${ACCOUNT} took the video and Instagram processed it (container ${cid}, ${Math.round((Date.now() - t0) / 1000)} s); caption ${caption.length} chars; cover ${links.cover ? 'yes' : 'no (Instagram picks a frame)'}. AI label ${LABEL ? 'taken' : 'not sent'}. NOTHING WAS PUBLISHED (the container expires unused in 24 h).`); process.exit(0); }
 
 // 7. publish (once): the account again, then the app's row for this reel, then Instagram
 await lookFirst();
@@ -279,6 +285,7 @@ if (!mediaId) {
   }
 }
 await once('posted', { id: mine.id, media_id: String(mediaId) });   // from here nothing can post it a second time
+if (LABEL) { const a = await ig('/' + mediaId, { params: { fields: 'is_ai_generated' } }); console.log('AI LABEL on the post: ' + (a.ok ? a.json.is_ai_generated : 'not readable (' + plain(a.error) + ')')); }
 // 8. confirm it is live (23 Dec 2026, studio auto-post): the post must show on the account itself before the app is told "Posted"
 let live = null, pl = null;
 for (let i = 0; i < 6 && !live; i++) {
@@ -290,4 +297,7 @@ if (!live) await refuse(`Instagram said it published (id ${mediaId}) but the pos
 pl = live.permalink ? { ok: true, json: live } : await ig('/' + mediaId, { params: { fields: 'permalink' } });
 if (pl.ok && pl.json.permalink) await once('posted', { id: mine.id, media_id: String(mediaId), permalink: pl.json.permalink });   // the row keeps the link too
 console.log(`LIVE: ${ACCOUNT} ${live.media_product_type || ''} ${live.timestamp || ''} ${pl.ok ? pl.json.permalink : ''}`);
+// 9. only once? (27 Dec 2026) The guards above should make a second one impossible; this looks at the account itself afterwards. It only tells (scripts/studio-alert.mjs)
+try { const l = await ig('/me/media', { params: { fields: 'id,caption,permalink,timestamp', limit: '50' } }), same = ((l.ok && l.json.data) || []).filter((x) => x.caption && sameReel(x.caption) && (!REPOST || Date.now() - Date.parse(x.timestamp) < RECENT_MS));
+  console.log(same.length > 1 ? 'POSTED TWICE: ' + same.map((x) => x.permalink || x.id).join(' and ') : 'ONCE ON THE ACCOUNT: ' + (l.ok ? 'yes' : 'not readable')); } catch { /* the post itself is fine */ }
 await report('posted', { line: AUTO ? 'Posted by the studio' : 'Posted', media_id: String(mediaId), permalink: pl.ok ? pl.json.permalink : undefined });

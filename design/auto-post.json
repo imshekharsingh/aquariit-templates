@@ -3,6 +3,10 @@
   "release": "approval",
   "trials": true,
   "trials_why": "on 23 Dec ~21:45 IST (coordinator): trial dry runs 51375070325 (35-list repost, 24-r) and 51375075839 (91-btnwiggle, 24) both DRY RUN OK with trial_params MANUAL accepted, nothing published",
+  "instagram_ai_label": {
+    "on": true,
+    "why": "Instagram's AI info label, per reel (scripts/ai-label.mjs). On from 27 Dec 2026 (client, 11:39 IST: yes, turn it on; 11:46 IST: today). Change IG_AI_LABEL in templates/index.html in the same push."
+  },
   "channels": {
     "web": {
       "on": true,
@@ -36,7 +40,16 @@
       "slot": 5,
       "account": "re.toggle",
       "secret": "INSTAGRAM_TOKEN_5",
+      "queue_gap_min": 120,
+      "queue_why": "client 27 Dec 2026 20:44 IST: no clock times on this channel for now; the next approved piece goes up two hours after the last upload, day or night; nothing approved = nothing goes up. Remove this line to go back to approved times.",
       "why": "On from 24 Dec 2026 (client 18:49 IST: first piece today); key check run 51592954717 OK. His approval in the app is still the only release."
+    },
+    "aquarii": {
+      "on": false,
+      "slot": 6,
+      "account": "aquariitechnologies",
+      "secret": "INSTAGRAM_TOKEN_6",
+      "why": "sixth channel (client 29 Dec 2026 00:32 IST: automate it too). Off until its key check and a dry run pass. His approval in the app is the only release."
     }
   },
   "window_min": 45,
@@ -70,9 +83,15 @@
         "id": "UCY9kAGeCvNWaqBQWkYrlAGg", "name": "re.toggle",
         "playlist": "re.toggle",
         "why": "fifth channel (client 24 Dec 18:11 IST). On from 24 Dec: connected 18:46 IST."
+      },
+      "aquarii": {
+        "on": false,
+        "id": "UCXcfrN_BeX3VbMtfHBAFToA", "name": "Aquarii Technologies",
+        "playlist": "Aquarii Technologies",
+        "why": "sixth channel (client 29 Dec 2026). Off until it is connected and the check names the channel and its playlist."
       }
     },
-    "why": "Every reel from 23 Dec also goes to its channel's Shorts channel (client 23 Dec 20:36 IST); his approval in the app covers both. id = only that YouTube channel can be connected there; name = what Google's own list calls it (change it when the channel is renamed). Connect: /yt/connect?ch=<web|tech|c3|story|toggle> in the signed-in app. Uploads: .github/workflows/yt-publish.yml (mode test = one unlisted upload that reads back whether Google locks it to private; mode post = public Short). Words: templates/studio/shorts.json. Owner: thread \"Upload every reel to Shorts\"."
+    "why": "Every reel from 23 Dec also goes to its channel's Shorts channel (client 23 Dec 20:36 IST); his approval in the app covers both. id = only that YouTube channel can be connected there; name = what Google's own list calls it (change it when the channel is renamed). Connect: /yt/connect?ch=<web|tech|c3|story|toggle|aquarii> in the signed-in app. Uploads: .github/workflows/yt-publish.yml (mode test = one unlisted upload that reads back whether Google locks it to private; mode post = public Short). Words: templates/studio/shorts.json. Owner: thread \"Upload every reel to Shorts\"."
   },
   "again": [
     {

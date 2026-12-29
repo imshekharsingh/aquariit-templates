@@ -1,0 +1,164 @@
+{
+ "name": "showreel-130-biketen",
+ "seek": "scripts/explainer/130-biketen.html",
+ "style": "Main web reel Tue 5 Jan, one real 3D object. a bike computer reads speeds around 10. Each time the number gains a digit, the unit beside it jumps and the light on the case turns red; with room kept for the longest number it stays.",
+ "dur": 23.9,
+ "fps": 60,
+ "grain": 4,
+ "vignette": true,
+ "cover": 1,
+ "voice": {
+  "text": "Why does your number still jump; at 10? Tabular nums made every digit the same width. But ten has one digit more, so everything beside it moves. Here's the fix: keep room for the longest number, and line it up on the right. Now it crosses ten, and nothing moves. Works on speeds, prices and scores.",
+  "voice": "af_heart",
+  "speed": 0.87,
+  "gap": [
+   0.5,
+   0.55,
+   0.55,
+   0.55,
+   0.55
+  ]
+ },
+ "caption": "Your number still jumps at 10? 🚲 tabular-nums isn't enough: it gives every digit the same width, but 10.1 has one digit more than 9.9. So whatever stands beside it moves.\n\nKeep room for the longest number, and line it up on the right:\n\n.speed {\n  display: inline-block;\n  font-variant-numeric: tabular-nums;\n  min-width: 4ch;\n  text-align: right;\n}\n\nKeep the inline-block: min-width does nothing on a plain span.\n\n1ch is as wide as a zero, so count the characters: 10.1 is four. Expecting 100.0? Use 5ch.\n\nWorks on speeds, prices and scores.\n\nSource: MDN, min-width and the ch unit.\n\nYou asked for this one under our number wiggle reel. Thank you!\n\nSend this to whoever built your app.\n\nFollow for a one-line fix every day.\nWhat should we fix next? Tell us what bugs you on your phone 👇",
+ "keywords": [
+  "css min-width",
+  "ch unit css",
+  "tabular-nums",
+  "number layout shift",
+  "text-align right",
+  "web design",
+  "css"
+ ],
+ "hashtags": [
+  "#css",
+  "#webdev",
+  "#uxdesign",
+  "#frontend",
+  "#csstips"
+ ],
+ "sources": [
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/length",
+   "note": "ch: the width of the glyph 0 in the element's font"
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/min-width",
+   "note": "min-width sets the smallest width of an element"
+  }
+ ],
+ "series": {
+  "n": 94
+ },
+ "qa": {
+  "subject": [
+   30,
+   268,
+   510,
+   614
+  ],
+  "palette": {
+   "look": "none",
+   "ground": [
+    "#1a1f2a",
+    "#10131b"
+   ],
+   "lead": "#ffb547",
+   "support": [
+    "#20242f",
+    "#161922",
+    "#ffe9c4"
+   ],
+   "text": "#f6f2ea",
+   "hot": "#ff6656"
+  },
+  "focus": {
+   "demo": [
+    30,
+    268,
+    510,
+    614
+   ],
+   "subject": [
+    30,
+    268,
+    510,
+    614
+   ],
+   "from": 2.6,
+   "to": 8.6
+  },
+  "edges_ok": [
+   {
+    "from": 0,
+    "to": 24,
+    "sides": [
+     "left",
+     "right"
+    ],
+    "why": "one real object: its handlebar runs off both sides of the picture, as it would in a photo; no words or numbers near the edge"
+   }
+  ]
+ },
+ "max_len": 25,
+ "sound": "real",
+ "capture": {
+  "noGpu": true
+ },
+ "calm": {
+  "dur": 21.13993103448275,
+  "beats": [
+   [
+    0,
+    5.333620689655172,
+    "the unit jumps every time the speed crosses ten"
+   ],
+   [
+    5.333620689655172,
+    9.387551724137928,
+    "the extra digit pushes it"
+   ],
+   [
+    9.387551724137928,
+    21.13993103448275,
+    "the fix, and it stays"
+   ]
+  ],
+  "steps": [
+   [
+    0,
+    5.333620689655172
+   ],
+   [
+    5.333620689655172,
+    9.287551724137927
+   ],
+   [
+    9.287551724137927,
+    21.13993103448275,
+    "loop"
+   ]
+  ],
+  "moves": [
+   [
+    2.3964827586206896,
+    2.9464827586206894,
+    "the caption takes over from the title"
+   ],
+   [
+    6.104275862068963,
+    6.604275862068963,
+    "the extra digit is marked"
+   ],
+   [
+    10.111103448275859,
+    10.711103448275859,
+    "the room opens"
+   ],
+   [
+    12.406620689655167,
+    13.8153448275862,
+    "the rule types"
+   ]
+  ]
+ }
+}

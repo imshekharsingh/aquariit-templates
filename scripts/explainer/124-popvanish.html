@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=540, initial-scale=1">
+<title>Why does your popup vanish when you close it?</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Inter:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* @webin20sec main web reel Nº 90 (Fri 1 Jan 2027): "Why does your popup vanish when you close it?" in the November look (design/nov-look.md, house
+   web-nov-classic). The sequel to Nº 03 (popup.html, @starting-style: the popup glides IN). On close the element turns to display: none in the first frame,
+   so the fade-out has nothing to show; transition: .4s allow-discrete keeps it displayed until the fade is over (measured in Chromium 159, 27 Dec: without it
+   display is none 1 ms after close(); with it opacity runs 1, .59, .20, .04 and only then none). Every frame a pure function of t. */
+:root{--ink:#121110;--paper:#f2efe8;--dim:#8d877c;--surface:#1c1a1f;--rule:#34303c;--row:#24222a;--acc:#ffb547;--red:#ff5a4a;--f:'Bricolage Grotesque',system-ui,sans-serif;--m:'JetBrains Mono',ui-monospace,monospace;--u:'Inter',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:var(--paper);font-family:var(--f);-webkit-font-smoothing:antialiased}
+.a{position:absolute}
+#lbl{left:36px;top:130px;font:700 18px/1 var(--m);letter-spacing:.14em;color:var(--dim);white-space:nowrap}
+#hud{right:62px;top:130px;font:700 18px/1 var(--m);letter-spacing:.06em;white-space:nowrap;color:var(--dim);text-align:right}
+#hud b{font-weight:700;color:var(--paper)}#hud .r{color:var(--red)}#hud .y{color:var(--acc)}
+#hook{left:35px;top:146px;font-weight:800;font-size:46px;line-height:1.04;letter-spacing:-.03em;font-variation-settings:'wdth' 95,'opsz' 96}
+#hook .ln{display:block;white-space:nowrap}
+#hook .ln > span{display:inline-block;transform-origin:0 80%}
+#hook .acc{color:var(--acc)}
+/* the page: places to eat, and the popup that stands on it */
+#dev{border-radius:30px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--rule);overflow:hidden}
+#pop,#out{position:absolute;left:64px;width:340px;height:276px;border-radius:28px}
+#pop{background:#f0dfbb;color:#1b1718;box-shadow:0 18px 44px rgba(0,0,0,.5);text-align:center}
+#pop svg{position:absolute;left:122px;top:18px;width:96px;height:96px}
+#pop b{position:absolute;left:0;right:0;top:126px;font:700 32px/1 var(--u);letter-spacing:-.02em}
+#pop span{position:absolute;left:0;right:0;top:168px;font:500 20px/1 var(--u);color:#5d5140}
+#pop i{position:absolute;left:24px;right:24px;bottom:20px;height:52px;border-radius:25px;background:#1b1718;color:#f0dfbb;font:600 21px/52px var(--u);font-style:normal}
+#out{border:3px dashed var(--red)}
+#out em{position:absolute;left:0;right:0;top:119px;text-align:center;font:700 32px/1 var(--m);font-style:normal;color:var(--red)}
+#tap{position:absolute;left:207px;width:54px;height:54px;border-radius:50%;background:rgba(255,181,71,.5);box-shadow:0 0 0 3px var(--acc)}
+/* the deck: the scroll line and where you are -> the rule -> once, and it stays -> where it applies */
+#deck{left:36px;width:468px;border-radius:20px;background:var(--surface);overflow:hidden;box-shadow:inset 0 0 0 1px var(--rule)}
+#deck > .lay{position:absolute;left:0;top:0;right:0;bottom:0}
+#sp .n1{position:absolute;top:22px;font:700 58px/1 var(--u);letter-spacing:-.03em;white-space:nowrap;font-variant-numeric:tabular-nums}
+#sp .n2{position:absolute;top:92px;font:600 20px/1 var(--u);color:var(--dim);white-space:nowrap}
+#cd{padding:22px 24px;font:500 20px/1.3 var(--m);white-space:pre;color:var(--paper)}
+#cd b{font-weight:500;color:var(--acc)}#cd .dim{color:var(--dim)}
+#rule{display:flex;align-items:center;padding:0 24px;font:700 26px/1 var(--u);letter-spacing:-.02em;color:var(--acc);opacity:0;white-space:nowrap}
+#uses{display:flex;gap:12px;align-items:center;padding:0 22px}
+#uses span{height:40px;padding:0 16px;border-radius:20px;background:rgba(255,181,71,.12);color:var(--acc);font:600 18px/40px var(--u);white-space:nowrap}
+#deckL{left:36px;font:700 18px/1 var(--m);letter-spacing:.12em;white-space:nowrap}
+#cap{left:36px;right:60px;top:712px;font:700 34px/1.05 var(--f);font-variation-settings:'opsz' 36;letter-spacing:-.015em}
+#cap span{display:inline-block;margin-right:.24em}
+</style>
+</head>
+<body>
+<div id="lbl" class="a">TABLE BOOKING</div>
+<div id="hud" class="a"></div>
+
+<div id="hook" class="a" data-hook><span class="ln"><span>Why</span> <span>does</span> <span>your</span> <span>popup</span></span><span class="ln"><span class="acc">vanish</span> <span>when</span> <span>you</span> <span>close</span> <span>it?</span></span></div>
+<div id="dev" class="a" data-subject data-ui><div id="pg"></div><div id="out"><em>display: none</em></div><div id="pop"><svg width="100" height="100" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#d9c08c"/><circle cx="50" cy="50" r="36" fill="#c9572f"/><circle cx="50" cy="50" r="29" fill="#e98a3c"/><path d="M34 46c8-10 18-10 26-2s10 14 4 20" fill="none" stroke="#f6d58a" stroke-width="6" stroke-linecap="round"/><circle cx="42" cy="62" r="6" fill="#4f7d46"/><circle cx="62" cy="38" r="5" fill="#4f7d46"/><circle cx="52" cy="54" r="5" fill="#f6d58a"/></svg><b>Table booked</b><span>Friday, 1 pm, for two</span><i>Close</i></div><div id="tap"></div></div>
+<div id="deck" class="a">
+  <div id="sp" class="lay"><div class="n1" id="nA" style="left:26px"></div><div class="n2" id="lA" style="left:30px"></div><div class="n1" id="nB" style="left:236px"></div><div class="n2" id="lB" style="left:240px"></div></div>
+  <div id="cd" class="lay"></div>
+  <div id="rule" class="lay">close it as softly as you open it</div>
+  <div id="uses" class="lay"><span>Popups</span><span>Menus</span><span>Messages</span></div>
+</div>
+<div id="deckL" class="a"></div>
+<div id="cap" class="a" data-subs data-band></div>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var cl = function(v){ return v < 0 ? 0 : v > 1 ? 1 : v; }, P = function(t, a, b){ return cl((t - a) / (b - a)); }, mix = function(a, b, k){ return a + (b - a) * k; };
+  var out = function(k){ return 1 - Math.pow(1 - k, 3); }, io = function(k){ return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; };
+  var win = function(t, a, b, f){ return Math.min(P(t, a - f, a), 1 - P(t, b - f, b)); };
+  var TEXT = "Why does your popup vanish; when you close it? You gave it a fade, and it opens softly. But on close, it turns to display none right away, so nobody sees the fade. Here's the fix: add allow discrete to the transition. Now the popup stays until the fade is done. Works on popups, menus and messages.";
+  var WORDS = [], DUR = 22, LEAD = .15, HOOK_N = 9;
+  (function(){ var t = .2; TEXT.split(/\s+/).forEach(function(w){ var d = .14 + w.length * .03; WORDS.push({ w: w, s: t, e: t + d }); t += d + (/[.?:,;]$/.test(w) ? .32 : .06); }); })();
+  var norm = function(w){ return w.toLowerCase().replace(/[^a-z0-9]/g, ''); };
+  function at(word, nth){ var n = nth || 1; for (var i = 0; i < WORDS.length; i++) if (norm(WORDS[i].w) === word && --n === 0) return WORDS[i].s - LEAD; return 99; }
+  function align(){ var T = TEXT.split(/\s+/), j = 0;
+    WORDS.forEach(function(w){ w.d = w.w; for (var k = j; k < Math.min(T.length, j + 4); k++) if (norm(T[k]) === norm(w.w)) { w.d = T[k]; j = k + 1; break; } }); }
+  var A = {}, SW = [], PH = [], HIT = [];
+  function anchors(){
+    align();
+    A = { gave: at('gave'), fade: at('fade'), opens: at('opens'), softly: at('softly'), but: at('but'), close: at('close', 2), turns: at('turns'), disp: at('display'), none: at('none'), so: at('so'), sees: at('sees'),
+      fix: at('fix') - .3, add: at('add'), allow: at('allow'), trans: at('transition'), now: at('now'), stays: at('stays'), done: at('done'), works: at('works'), up: at('popups'), dn: at('menus'), ck: at('messages') };
+    A.hookIn = (WORDS[HOOK_N - 1] ? WORDS[HOOK_N - 1].s - LEAD : 2) + .3; A.leave = Math.max(A.gave - .45, A.hookIn + .2);
+    A.codeEnd = A.trans + .3;
+    var lastW = WORDS[WORDS.length - 1]; DUR = Math.min(24.9, Math.max(20, lastW.e + 1.9)); window.DURATION = DUR;
+    window.COVER = +(A.hookIn + .1).toFixed(2);
+    window.HOLDS = [[DUR - 1.7, DUR, 'keep frame: the popup keeps closing softly']];
+    PH = []; var cur = [];
+    WORDS.forEach(function(w, i){ cur.push(i); if (/[.?!]$/.test(w.d) || i === WORDS.length - 1) {
+      // long lines break at every comma, so a caption is never more than two rows
+      if (cur.length > 8) { var part = []; cur.forEach(function(j, kk){ part.push(j); if (/[,;]$/.test(WORDS[j].d) && part.length > 2 && kk < cur.length - 2) { PH.push(part); part = []; } }); PH.push(part); }
+      else PH.push(cur);
+      cur = []; } });
+    events();
+    window.CALM = { dur: DUR, beats: [[0, A.but - .1, 'the popup opens softly and vanishes on close'], [A.but - .1, A.fix - .2, 'display none hides the fade'], [A.fix - .2, DUR, 'the fix: it stays until the fade is done']],
+      steps: [[0, A.but - .1], [A.but - .1, A.fix - .3], [A.fix - .3, DUR, 'loop']],
+      moves: [[A.leave, A.leave + .55, 'the card moves into place'], [A.stays, A.done + .3, 'the slow fade'], [A.allow, A.codeEnd, 'the rule types']] };
+    buildCues();
+  }
+  // opening and closing: { t, k: 'o' opens over d, 'x' gone in one frame, 'f' fades over d }
+  var E = [];
+  function events(){
+    E = [{ t: -1, k: 'o', d: .1 }, { t: .55, k: 'x' }, { t: 1.2, k: 'o', d: .5 }, { t: 2.35, k: 'x' }];
+    if (A.leave > 3.6) E.push({ t: 3, k: 'o', d: .4 }, { t: A.leave + .1, k: 'x' });
+    E.push({ t: A.fade - .1, k: 'o', d: 1.2 }, { t: A.turns, k: 'x' }, { t: A.so - .1, k: 'o', d: .4 }, { t: A.sees + .1, k: 'x' }, { t: A.fix, k: 'o', d: .5 }, { t: A.stays, k: 'f', d: A.done + .25 - A.stays });
+    for (var q = A.done + .75; q < DUR; q += 2) E.push({ t: q, k: 'o', d: .5 }, { t: q + 1.1, k: 'f', d: .5 });
+  }
+  function pop(t){ var i = 0; while (i < E.length - 1 && E[i + 1].t <= t) i++; var e = E[i], n = E[i + 1];
+    return { e: e, n: n, p: e.k === 'o' ? io(P(t, e.t, e.t + e.d)) : e.k === 'x' ? 0 : 1 - P(t, e.t, e.t + e.d), dt: t - e.t }; }
+  function show(el, o, y, s){ el.style.opacity = o; el.style.transform = 'translateY(' + (y || 0) + 'px) scale(' + (s === undefined ? 1 : s) + ')'; }
+  $('pg').innerHTML = '<svg width="468" height="432" viewBox="0 0 468 432"><rect width="468" height="432" fill="#24222a"/><path d="M-10 300C90 250 120 330 220 300S360 210 480 250V440H-10z" fill="#24384a"/><path d="M300 -10H480V150L330 130z" fill="#2c4634"/>'
+    + '<g fill="#322e3a"><rect x="24" y="22" width="112" height="78" rx="12"/><rect x="164" y="22" width="112" height="78" rx="12"/><rect x="24" y="128" width="112" height="100" rx="12"/><rect x="164" y="128" width="136" height="100" rx="12"/><rect x="330" y="170" width="118" height="46" rx="12"/><rect x="250" y="340" width="150" height="70" rx="12" fill="#2b4256"/></g>'
+    + '<path d="M150 -10V440M-10 114H310L480 160M314 -10V240" stroke="#4a4454" stroke-width="13" fill="none"/><path d="M150 114H262" stroke="#ffb547" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 13"/>'
+    + '<g fill="#4f7d46"><circle cx="372" cy="40" r="15"/><circle cx="420" cy="70" r="19"/><circle cx="376" cy="92" r="12"/></g><circle cx="150" cy="114" r="11" fill="#f0dfbb"/><path d="M262 118c-26-30-34-42-34-58a34 34 0 0 1 68 0c0 16-8 28-34 58z" fill="#c9572f"/><circle cx="262" cy="60" r="13" fill="#f0dfbb"/></svg>';
+  var CODE = '<span class="dim">.popup {</span>\n  opacity: 0;\n  transition: .4s <b>allow-discrete</b>;\n<span class="dim">}</span>';
+  var CODE_TXT = CODE.replace(/<[^>]+>/g, '');
+  function typed(src, n){ var o = '', k = 0, open = [];
+    for (var i = 0; i < src.length; i++) { if (src[i] === '<') { var e = src.indexOf('>', i), tag = src.slice(i, e + 1); o += tag; if (tag[1] === '/') open.pop(); else open.push(tag.match(/<(\w+)/)[1]); i = e; continue; }
+      if (k >= n) break; o += src[i]; k++; }
+    while (open.length) o += '</' + open.pop() + '>'; return o; }
+  function seek(t){
+    t = Math.max(0, t);
+    // ---- the question: holds until it is complete, then leaves ----
+    var gone = io(P(t, A.leave, A.leave + .35));
+    [].forEach.call($('hook').querySelectorAll('.ln > span'), function(sp, i){
+      sp.style.opacity = 1 - gone; sp.style.transform = 'translateY(' + (-gone * 24) + 'px)'; });   // the whole question stands still, at full strength, from frame 0
+    // ---- the card: under the question first, up to the top when it leaves ----
+    var rise = io(P(t, A.leave + .05, A.leave + .5)), S = pop(t), fixed = t >= A.fix, dev = $('dev');
+    var top = mix(270, 176, rise), H0 = mix(404, 364, rise), py = (H0 - 276) / 2;
+    dev.style.cssText = 'left:36px;width:468px;top:' + top.toFixed(1) + 'px;height:' + H0.toFixed(1) + 'px';
+    $('pg').style.transform = 'translateY(' + (-14 * rise).toFixed(1) + 'px)';
+    // the popup: rises and fades in; before the fix it is gone in one frame, after it it sinks and fades out
+    var p = S.p, pe = $('pop'); pe.style.top = py.toFixed(1) + 'px'; pe.style.opacity = p.toFixed(3); pe.style.visibility = p > 0 ? 'visible' : 'hidden';
+    pe.style.transform = 'translateY(' + ((1 - p) * 46).toFixed(1) + 'px) scale(' + (.9 + .1 * p).toFixed(4) + ')';
+    // where it stood: a red outline, from the very frame it is gone until it opens again
+    var o = $('out'), oo = S.e.k === 'x' ? 1 - (S.n ? P(t, S.n.t - .2, S.n.t) : 0) : 0, say = win(t, A.disp, A.so - .2, .12); o.style.top = py.toFixed(1) + 'px'; o.style.opacity = oo.toFixed(2);
+    o.style.background = 'rgba(18,17,16,' + (.9 * say).toFixed(2) + ')'; o.firstChild.style.opacity = say;
+    // the finger: comes down on Close just before each close
+    var tp = $('tap'), c = S.e.k === 'o' && S.n && S.n.k !== 'o' ? P(t, S.n.t - .4, S.n.t - .12) : 0, c2 = S.e.k !== 'o' && S.e.t > 0 ? 1 - P(S.dt, 0, .25) : 0, co = Math.max(c, c2);
+    tp.style.top = (py + 204).toFixed(1) + 'px'; tp.style.opacity = co.toFixed(2); tp.style.transform = 'scale(' + (c2 ? .82 : mix(1.35, .82, io(c))).toFixed(3) + ')';
+    // ---- the deck: the line and where you are, the rule, once, uses ----
+    var dIn = out(P(t, A.opens - .3, A.opens + .05)), m1 = io(P(t, A.fix - .35, A.fix + .15)), m2 = io(P(t, A.now - .4, A.now - .05)), codeK = m1 * (1 - m2);
+    var m4 = io(P(t, A.works - .35, A.works - .05));
+    var dTop = 560, dH = 128 + 10 * codeK - 38 * m4, dk2 = $('deck');
+    dk2.style.top = dTop + 'px'; dk2.style.height = dH + 'px'; dk2.style.opacity = dIn * rise; dk2.style.transform = 'translateY(' + ((1 - dIn) * 30) + 'px)';
+    $('sp').style.opacity = Math.max(win(t, A.leave + .3, A.fix - .12, .12), win(t, A.now - .1, A.works - .34, .12));
+    var k0 = P(t, A.opens, A.opens + .25), k1 = P(t, A.turns, A.turns + .25), ph = t >= A.fix;
+    $('nA').textContent = '0.4 s'; $('nB').textContent = ph ? '0.4 s' : '0.0 s'; $('lA').textContent = 'Opening'; $('lB').textContent = 'Closing';
+    $('nA').style.opacity = $('lA').style.opacity = (ph ? 1 : k0).toFixed(2); $('nB').style.opacity = $('lB').style.opacity = (ph ? 1 : k1).toFixed(2);
+    $('nA').style.color = 'var(--paper)'; $('nB').style.color = ph ? 'var(--acc)' : 'var(--red)';
+    $('cd').style.opacity = win(t, A.fix, A.now - .2, .12);
+    $('cd').innerHTML = typed(CODE, 8 + Math.floor((CODE_TXT.length - 8) * P(t, A.fix + .15, A.codeEnd)));
+    $('uses').style.opacity = (P(t, A.works - .3, A.works - .15) * (1 - P(t, A.ck + .8 - .15, A.ck + .8))).toFixed(2); var rk = out(P(t, A.ck + .8 + .05, A.ck + .8 + .4)); $('rule').style.opacity = rk.toFixed(2); $('rule').style.transform = 'translateY(' + ((1 - rk) * 14).toFixed(1) + 'px)';
+    [A.up, A.dn, A.ck].forEach(function(a, i){ var s = $('uses').children[i], k = out(P(t, a - .05, a + .25)); s.style.opacity = k; s.style.transform = 'translateY(' + (1 - k) * 10 + 'px)'; });
+    var dl2 = $('deckL'); dl2.style.top = (dTop + dH + 14) + 'px';
+    dl2.textContent = 'SEND TO WHOEVER BUILDS YOUR UI'; dl2.style.color = '#f2efe8'; dl2.style.opacity = P(t, A.ck + .8 + .05, A.ck + .8 + .4);   // one label under the deck, and only at the end
+    // ---- the readout top right ----
+    var H;
+    if (t < A.fix - .2) H = 'CLOSE <b class="r">CUTS OFF</b>';
+    else if (t >= A.now - .2) H = t < A.done + .4 ? 'CLOSE <b class="y">SLOWED DOWN</b>' : 'CLOSE <b class="y">FADES</b>';
+    else H = 'FIX <b class="y">ONE WORD</b>';
+    $('hud').innerHTML = H; $('hud').style.opacity = $('lbl').style.opacity = P(t, A.leave + .4, A.leave + .6);   // the side labels wait for the title to go
+    // ---- captions (from line 2), then the send line in the deck label ----
+    var ph0 = null;
+    for (var i = 0; i < PH.length; i++) { if (t >= WORDS[PH[i][0]].s - LEAD - .05 && (i === PH.length - 1 || t < WORDS[PH[i + 1][0]].s - LEAD - .05)) ph0 = PH[i]; }
+    var html = '';
+    if (ph0 && ph0[0] >= HOOK_N && t >= A.leave + .5)
+      ph0.forEach(function(j){ var w = WORDS[j], on = t >= w.s - LEAD, k = out(P(t, w.s - LEAD, w.s - LEAD + .2));
+        var col = /^(allow|discrete|stays)/i.test(w.d) ? 'var(--acc)' : /^(display|none|nobody)/i.test(w.d) && t < A.fix ? 'var(--red)' : 'var(--paper)';
+        html += '<span style="opacity:' + (on ? 1 : 0) + ';transform:translateY(' + (1 - k) * 12 + 'px);color:' + col + '">' + w.d.replace(/</g, '') + '</span>'; });
+    $('cap').innerHTML = html;
+  }
+  window.setVoice = function(v){ if (v && v.words && v.words.length) { WORDS = v.words; anchors(); } };
+  // sound: a finger tap on every Close; paper as it opens and as it fades; a lid shutting when it is cut off
+  function buildCues(){
+    var Q = [{ t: A.leave, k: 'swish', d: .4, g: .3 }], c;
+    E.forEach(function(e){ if (e.t < .1 || e.t > DUR - .9) return; if (e.k === 'x') Q.push({ t: e.t, k: 'tap', take: 'lid', g: .34, p: 0 }); else { if (e.k === 'f') Q.push({ t: e.t, k: 'tap', g: .26, p: 3 }); Q.push({ t: e.t, k: 'swish', take: 'paper_slide1', d: Math.min(.9, e.d), g: .22 }); } });
+    var t1; for (c = 0, t1 = A.fix + .3; t1 + c * .09 < A.codeEnd; c++) Q.push({ t: t1 + c * .09, k: 'tick', take: c % 2 ? 'key2' : 'key1', g: .1, p: (c * 5) % 7 });
+    [A.up, A.dn, A.ck].forEach(function(a, i){ Q.push({ t: a, k: 'tap', g: .28, p: 3 + i * 2 }); });
+    Q.sort(function(a, b){ return a.t - b.t; });
+    window.CUES = { dur: DUR, cues: Q, mix: { fx_db: -10 }, bed: { bpm: 240 / (DUR / 8), origin: 0, gain: .3, chords: [[45, 57, 64, 67, 71], [41, 57, 60, 64, 69], [43, 55, 62, 67, 71], [40, 55, 59, 64, 67]] } };
+  }
+  window.seek = seek; window.render = seek; window.DURATION = DUR;
+  document.fonts.load("800 72px 'Bricolage Grotesque'").then(function(){ return document.fonts.load("500 22px 'JetBrains Mono'"); }).then(function(){ return document.fonts.load("600 20px Inter"); }).then(function(){ return document.fonts.ready; })
+    .then(function(){ window.ELEMENT_SOUND = true; [].forEach.call(document.body.children, function(c){ if (!/^(SCRIPT|STYLE)$/.test(c.tagName)) c.setAttribute('data-sfx', 'tree'); });
+      anchors(); seek(+(new URLSearchParams(location.search).get('t') || 0)); document.documentElement.dataset.ready = 1; });
+})();
+</script>
+</body>
+</html>

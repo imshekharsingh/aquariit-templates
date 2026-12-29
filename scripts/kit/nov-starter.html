@@ -7,7 +7,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Inter:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
 /* THE NOVEMBER OPENING (design/nov-look.md, house web-nov-classic). Made by: node scripts/starter.mjs web <slug> --nov
-   What is ready: the whole question dim at frame 0 and lit word by word, the small card under it already doing the fault, the card rising when the
+   What is ready: the whole question at full strength from frame 0, each word rising a little as it is said, the small card under it already doing the fault, the card rising when the
    question leaves, the deck, the rule typing itself, captions, sound cues, and every time taken from the spoken words (window.setVoice).
    What is yours: the object, the fault and the fix. The object here (a price that loads late and shoves the button) is only an example.
    Every frame is a pure function of t. */
@@ -85,13 +85,13 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
   var RED = /^(late|pushes|down)$/i, ACC = /^(min|height|kept|stays|put)$/i;
   // OPEN 'fault': the page is already broken at frame 0. 'rewind': the FIXED page for a second, the picture runs back, then it breaks (97-toggle, 26 Dec: 25 % left in 3 s)
   var OPEN = 'fault';                                                                         // CHANGE: 'fault' or 'rewind' (starter flag --rewind)
-  var DECK = 'number';                                                                        // CHANGE: 'number' or 'split'
+  var DECK = 'number';                                                                        // CHANGE: 'number' or 'split' (one big part instead: starter flag --one)
   var FAULT = { big: '56 px', side: 'PUSHED\nDOWN', label: 'THE BUTTON MOVES' }, FIXED = { big: '0 px', side: 'NOTHING\nMOVES', label: 'THE SPACE WAITS' };   // CHANGE
   var HUD = ['PAGE · <b>LIVE</b>', 'BUTTON MOVES <b class="r">56 PX</b>', 'CSS <b>1 RULE</b>', 'BUTTON MOVES <b class="y">0 PX</b>'];                           // CHANGE
   var TAG = ['WATCH THE BUTTON', 'THE FIX', 'SPACE KEPT'];                                       // CHANGE
   var CODE = '<span class="dim">.price {</span>\n  <b>min-height: 56px;</b>\n<span class="dim">}</span>';   // CHANGE: the rule, 3 lines or fewer
   var CODE_WHERE = 'ONE RULE, ON THE PRICE ROW', USES = ['Prices', 'Badges', 'Banners'], SEND = 'SEND TO WHOEVER BUILT YOUR SHOP';                              // CHANGE
-  var PER = 1.5;                                                                               // seconds between two faults while the page is broken
+  var PER = 1.5, HIT = .03;                                                                              // seconds between two faults while the page is broken
   // CHANGE: the object. k = how far the fault has gone (0 = calm, 1 = fully broken; it keeps trying after the fix); fixed = the rule is in
   function drawObject(k, fixed, t){
     var y = fixed ? 56 : 56 * k;
@@ -145,29 +145,32 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     var gone = io(P(t, A.leave, A.leave + .35));
     [].forEach.call($('hook').querySelectorAll('.ln > span'), function(sp, i){
       var s = WORDS[i] ? WORDS[i].s - LEAD : 0, k = out(P(t, s, s + .22));
-      sp.style.opacity = (mix(.62, 1, k) * (1 - gone)).toFixed(3); sp.style.transform = 'translateY(' + ((1 - k) * 6 - gone * 24).toFixed(1) + 'px)'; });
+      sp.style.opacity = (1 - gone).toFixed(3); sp.style.transform = 'translateY(' + ((1 - k) * 6 - gone * 24).toFixed(1) + 'px)'; });
     var rise = io(P(t, A.leave + .25, A.leave + .7)), fixed = t >= A.now - .3, codeK = io(P(t, A.fix - .35, A.fix + .15)) * (1 - io(P(t, A.now - .45, A.now - .1)));
-    $('scr').style.transform = 'translateY(' + ((1 - rise) * 131 + Math.sin(t * .9) * 3 * (1 - rise)).toFixed(1) + 'px)';
+    var one = DECK === 'one', codeIn = io(P(t, A.fix - .35, A.fix + .15)) * (1 - io(P(t, A.now - .45, A.now - .1))), endIn = io(P(t, A.works - .35, A.works - .05)), H = one ? 420 - 134 * codeIn - 86 * endIn : 286;
+    if (one) { $('scr').style.height = $('rw').style.height = H.toFixed(1) + 'px'; $('zm').style.height = '420px'; $('zm').style.transformOrigin = '50% 0'; $('zm').style.transform = 'scale(' + (H / 420).toFixed(4) + ')'; }   // one big part: the card gives way only to the code
+    $('scr').style.transform = 'translateY(' + ((1 - rise) * (one ? 68 : 131) + Math.sin(t * .9) * 3 * (1 - rise)).toFixed(1) + 'px)';
     if (RW && t < R.t1) drawObject(t < R.t0 ? out(P(t, .15, .45)) : 1 - P(t, R.t0, R.mid), t < R.mid, t);   // the fixed page: it arrives in its own place, nothing is pushed
     else drawObject(faultK(t), fixed, t);
     var rb = RW && t > R.t0 && t < R.t1 ? Math.sin(Math.PI * P(t, R.t0, R.t1)) : 0;
     $('rw').style.opacity = (rb * .9).toFixed(3); $('rw').style.backgroundPosition = '0 ' + (-((t - R.t0) * 260) % 46).toFixed(1) + 'px';
     $('scr').style.filter = rb ? 'saturate(' + (1 - .55 * rb).toFixed(3) + ') brightness(' + (1 + .08 * rb).toFixed(3) + ')' : 'none';
     var dIn = out(P(t, A.leave + .75, A.leave + 1.1)), m4 = io(P(t, A.works - .35, A.works - .05)), dH = 132 + 8 * codeK - 40 * m4, dk = $('deck');
-    dk.style.top = '510px'; dk.style.height = dH + 'px'; dk.style.opacity = dIn * rise; dk.style.transform = 'translateY(' + ((1 - dIn) * 30) + 'px)';
+    dk.style.top = (224 + H) + 'px'; dk.style.height = dH + 'px'; dk.style.opacity = dIn * rise * (one ? P(Math.max(codeIn, endIn), .6, 1) : 1); dk.style.transform = 'translateY(' + ((1 - dIn) * 30) + 'px)';
     $('sp').style.opacity = Math.max(win(t, A.leave + .75, A.fix - .12, .12), win(t, A.now - .05, A.works - .1, .12));
+    if (one) $('sp').style.opacity = 0;
     var kept = t >= A.now - .1, S = kept ? FIXED : FAULT, col = kept ? 'var(--acc)' : 'var(--red)';
     if (DECK === 'split') $('sp').children[1].style.opacity = kept ? 1 : 0;
-    else { var bg = $('big'), bk = kept ? out(P(t, A.now, A.now + .4)) : out(P(t, A.leave + .5, A.leave + .8)); bg.textContent = S.big; bg.style.color = col; var bwid = bg.offsetWidth;
+    else if (!one) { var bg = $('big'), bk = kept ? out(P(t, A.now, A.now + .4)) : out(P(t, A.leave + .5, A.leave + .8)); bg.textContent = S.big; bg.style.color = col; var bwid = bg.offsetWidth;
       $('br').style.width = bwid + 'px'; $('br').style.borderColor = col; $('br').style.opacity = bk;
       $('bw').style.left = (50 + bwid) + 'px'; $('bw').style.color = col; $('bw').style.opacity = bk; $('bw').textContent = S.side; }
     $('cd').style.opacity = win(t, A.fix, A.now - .15, .12);
     $('cd').innerHTML = typed(CODE, 4 + Math.floor((CODE_LEN - 4) * P(t, A.fix + .15, A.codeEnd)));
     $('uses').style.opacity = P(t, A.works - .22, A.works - .1);
     USES.forEach(function(u, i){ var a = A.works + .25 + i * .5, s = $('uses').children[i], k = out(P(t, a - .05, a + .25)); s.style.opacity = k; s.style.transform = 'translateY(' + (1 - k) * 10 + 'px)'; });
-    var last = t >= DUR - 2.4, dl = $('deckL'); dl.style.top = (510 + dH + 14) + 'px';
+    var last = t >= DUR - 2.4, dl = $('deckL'); dl.style.top = (one ? 640 + 24 * Math.max(codeIn, endIn) : 510 + dH + 14) + 'px';
     dl.textContent = t < A.fix - .12 ? FAULT.label : t < A.now - .15 ? CODE_WHERE : last ? SEND : FIXED.label;
-    dl.style.color = t < A.fix - .12 ? '#ff5a4a' : last ? '#f2efe8' : '#ffb547'; dl.style.opacity = dIn * rise;
+    dl.style.color = t < A.fix - .12 ? '#ff5a4a' : last ? '#f2efe8' : '#ffb547'; dl.style.opacity = dIn * rise * (one ? Math.max(0, 1 - 5 * Math.max(codeIn, endIn), 10 * Math.max(codeIn, endIn) - 9) : 1);   // one big part: the label waits while the deck passes it
     $('hud').innerHTML = HUD[t < A.leave + .2 ? 0 : t < A.fix - .2 ? 1 : t < A.now - .2 ? 2 : 3]; $('hud').style.opacity = $('lbl').style.opacity = P(t, A.leave + .4, A.leave + .6).toFixed(2);   // the side labels wait for the title to go
     $('tag').style.opacity = P(t, A.leave + .35, A.leave + .55).toFixed(2); $('tag').textContent = TAG[t < A.fix - .2 ? 0 : t < A.now - .2 ? 1 : 2];
     var ph0 = null; for (var i = 0; i < PH.length; i++) if (t >= WORDS[PH[i][0]].s - LEAD - .05) ph0 = PH[i];
@@ -178,7 +181,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
   // CHANGE: the fault's own sound if a thud is wrong for it. A hit per fault while broken, keys for the rule, soft ticks once it is calm
   function buildCues(){
     var Q = [{ t: 0, k: 'swish', d: .5, g: .5, p: -.5 }, { t: A.leave, k: 'swish', d: .4, g: .5 }, { t: A.fix - .3, k: 'swish', d: .5, g: .5, p: .2 }, { t: A.now - .45, k: 'swish', d: .4, g: .45, p: .3 }, { t: A.works - .2, k: 'swish', d: .35, g: .4, p: -.2 }];
-    for (var n = 0; T0 + n * PER < DUR - .3; n++) { var h = T0 + n * PER + .03; if (h < A.fix - .3) Q.push({ t: h, k: 'thud', g: .32, p: -1 }); else if (h > A.now) Q.push({ t: h, k: 'tick', g: .12, p: 8 }); }
+    for (var n = 0; T0 + n * PER < DUR - .3; n++) { var h = T0 + n * PER + HIT - (DECK === 'one' && !RW ? HIT - .3 : 0); if (h < A.fix - .3) Q.push({ t: h, k: 'thud', g: .32, p: -1 }); else if (h > A.now) Q.push({ t: h, k: 'tick', g: .12, p: 8 }); }
     for (var c = 0, t1 = A.fix + .15; t1 + c * .08 < A.codeEnd; c++) Q.push({ t: t1 + c * .08, k: 'tick', g: .1, p: (c * 5) % 7 });
     USES.forEach(function(u, i){ Q.push({ t: A.works + .25 + i * .5, k: 'tap', g: .4, p: 3 + i * 2 }); });
     Q.sort(function(a, b){ return a.t - b.t; });

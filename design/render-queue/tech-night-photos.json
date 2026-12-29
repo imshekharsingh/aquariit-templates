@@ -1,0 +1,19 @@
+{
+  "workflow": "blender.yml",
+  "posts": "2027-01-02T14:00",
+  "since": "2026-12-27T23:30",
+  "inputs": {
+    "scene": "nit",
+    "name": "tech-night-photos",
+    "frames": "696",
+    "samples": "26",
+    "parts": "16",
+    "at_once": "8",
+    "preview": "false"
+  },
+  "finish": {
+    "name": "tech-night-photos",
+    "captions": "nit.captions.json",
+    "sound": "private"
+  }
+}

@@ -93,6 +93,8 @@
     "showreel-100-timetable": { "title": "Where did the station names go? 🚉 #Shorts" },
     "showreel-93-tabmono": { "title": "Why does your timer wiggle? 🔢 #Shorts" },
     "showreel-96-ticker": { "title": "Why does your ticker jump back on every loop? 📰 #Shorts" },
+    "showreel-122-barhide": {"title": "100dvh makes your page jump: use 100svh #Shorts"},
+    "showreel-126-glasswords": {"title": "Glass card you can't read? Darken the tint #Shorts"},
     "showreel-46-tabwiggle": {
       "key": "trial:2026-12-31-r",
       "title": "Why your tabs wiggle when you tap them, and the CSS fix #Shorts",
@@ -141,7 +143,7 @@
     "showreel-toggle-5-record": {
       "key": "showreel-toggle-5-record",
       "title": "Every piano note lights up this vinyl record #Shorts",
-      "description": "A black record, one press, and every note runs out as a ring of light.\n\nA real old piano, a real needle and real crackle, so turn your sound on. Next: an oil lamp, or a sundial? Tell me in the comments.\n\nSubscribe for everyday controls, made beautiful.\n\n#uianimation #satisfying #vinyl #Shorts"
+      "description": "A black record, one press, and every note runs out as a ring of light.\n\nA real old piano, a real needle and real crackle, so turn your sound on. What should it play next? Tell us in the comments.\n\nSubscribe for everyday controls, made beautiful.\n\n#uianimation #satisfying #vinyl #Shorts"
     },
     "showreel-toggle-6-brightness": {
       "key": "showreel-toggle-6-brightness",
@@ -151,7 +153,7 @@
     "showreel-toggle-7-focus": {
       "key": "showreel-toggle-7-focus",
       "title": "Turn the camera lens and a blurry city comes sharp #Shorts",
-      "description": "Only lights at first. Turn the ring, and there is a street, the rain, and someone under an umbrella.\n\nThe lens clicks and the rain are real recordings, so turn your sound on. Next: a zip, or a sundial? Tell us in the comments.\n\nSubscribe for everyday controls, made beautiful.\n\n#uianimation #satisfying #cameralens #Shorts"
+      "description": "Only lights at first. Turn the ring, and there is a street, the rain, and someone under an umbrella.\n\nThe lens clicks and the rain are real recordings, so turn your sound on. What should come into focus next? Tell us in the comments.\n\nSubscribe for everyday controls, made beautiful.\n\n#uianimation #satisfying #cameralens #Shorts"
     },
     "showreel-toggle-8-snooze": {
       "key": "showreel-toggle-8-snooze",
@@ -238,11 +240,42 @@
       "title": "Someone eats Sam's lunch every day, and leaves reviews #Shorts",
       "description": "Somebody keeps eating Sam's lunch.\nAnd leaving reviews.\n\nSend this to the person who eats yours. What is the best note you ever saw on a work fridge? Tell us in the comments.\n\nAn original story by One Last Thing.\n\nSubscribe for short stories with an ending you won't see coming.\n\n#shortstory #officelife #funny #Shorts"
     },
+    "showreel-story-17-green-pen": {
+      "key": "showreel-story-17-green-pen",
+      "title": "Someone kept finishing his crossword on the train #Shorts",
+      "description": "He never finished the crossword.\nEvery morning, somebody else had.\n\nSend this to someone you'd sit opposite. Would you have written back? Tell us in the comments.\n\nAn original story by One Last Thing.\n\nSubscribe for short stories with an ending you won't see coming.\n\n#shortstory #animation #strangers #Shorts"
+    },
     "showreel-toggle-13-lion": {
       "key": "showreel-toggle-13-lion",
       "title": "Tap to focus: a lion's eyes in the dark #Shorts",
       "description": "Something is out there in the dark, and one tap shows you what.\n\nThe lens motor and the night crickets are real recordings, so turn your sound on. What should be hiding in the next one? Tell us in the comments.\n\nSubscribe for everyday controls, made beautiful.\n\n#uianimation #satisfying #lion #Shorts"
     },
+    "showreel-toggle-16-dark-mode": { "title": "Flip to dark mode and the whole wall turns over #Shorts", "description": "One switch, and tile after tile turns from ivory to midnight blue. Flip it back and the light returns.\n\nEvery sound is a real recording, so turn yours on. Light or dark: which one are you? Tell us in the comments.\n\nSubscribe for everyday controls, made beautiful.\n\n#uianimation #satisfying #darkmode #Shorts" },
+    "showreel-toggle-17-shuffle": { "title": "Shuffle button: satisfying colour rings that line up again #Shorts", "description": "Tap shuffle and the rings glide round until every colour is mixed. Tap again and they all slide back into place.\n\nEvery sound is a real recording, so turn yours on. Mixed or sorted: which one feels better? Tell us in the comments.\n\nSubscribe for everyday controls, made beautiful.\n\n#uianimation #satisfying #coloursorting #Shorts" },
+    "showreel-toggle-18-timer": { "title": "5 second timer, but it's a satisfying paper fan #Shorts", "description": "A timer that folds itself away. Watch the paper fan close as five real seconds run out, then sweep open again.\n\nEvery sound is a real recording, so turn yours on. What do you set a timer for most? Tell us in the comments.\n\nSubscribe for everyday controls, made beautiful.\n\n#timer #satisfying #3danimation #Shorts" },
+    "showreel-toggle-20-refresh": { "title": "Satisfying jelly you pull down to refresh #Shorts", "description": "Pull it down, let go, and a new colour runs through the whole screen.\n\nEvery sound is a real recording, so turn yours on. Which colour should come next? Tell us in the comments.\n\nSubscribe for everyday screens, made beautiful.\n\n#jelly #satisfying #3danimation #Shorts" },
+    "showreel-toggle-25-charging": { "title": "Battery charging animation, but it's honey #Shorts", "description": "Honey fills the glass and the whole room turns gold.\n\nEvery sound is a real recording, so turn yours on. What charges you up? Tell us in the comments.\n\nSubscribe for everyday screens, made beautiful.\n\n#honey #satisfying #3danimation #Shorts" },
+    "showreel-toggle-26-zoom": { "title": "Water drop as a magnifying glass: watch the words grow #Shorts", "description": "A drop slides down the page and every line opens up under it.\n\nEvery sound is a real recording, so turn yours on. Which small thing made your day today? Tell us in the comments.\n\nSubscribe for everyday screens, made beautiful.\n\n#waterdrop #satisfying #3danimation #Shorts" },
+    "showreel-toggle-28-read": { "title": "Bubble wrap popping, but it's your notifications #Shorts", "description": "Nine red badges, nine pops, and a clean screen.\n\nEvery sound is a real recording, so turn yours on. How many unread messages do you have right now? Tell us in the comments.\n\nSubscribe for everyday screens, made beautiful.\n\n#bubblewrap #satisfying #3danimation #Shorts" },
+    "showreel-toggle-24-like": { "title": "Heart balloon: one deep breath fills this like button #Shorts", "description": "A flat little heart, one deep breath, and it is full.\n\nEvery sound is a real recording, so turn yours on. Who gets this one? Tell us in the comments.\n\nSubscribe for everyday screens, made beautiful.\n\n#heart #satisfying #3danimation #Shorts" },
+    "showreel-toggle-19-private": { "title": "Satisfying curtain on a switch: open or closed? #Shorts", "description": "One switch, one satin curtain, and soft light glowing through the cloth.\n\nEvery sound is a real recording, so turn yours on. Would you leave it open or closed? Tell us in the comments.\n\nSubscribe for everyday controls, made beautiful.\n\n#curtain #satisfying #3danimation #Shorts" },
+    "showreel-toggle-31-pairing": { "title": "Two liquid drops touch, and what's inside shows #Shorts", "description": "They're milky apart and clear together.\n\nEvery sound is a real recording, so turn yours on. Who would you pair with right now? Tell us in the comments.\n\nSubscribe for everyday screens, made beautiful.\n\n#liquid #satisfying #3danimation #Shorts" },
+    "showreel-toggle-21-weather": { "title": "Weather app animation: wait for the sun to come out #Shorts", "description": "A cloud slides off the sun, the whole wall warms up and a blackbird begins.\n\nEvery sound is a real recording, so turn yours on. What's the weather where you are? Tell us in the comments.\n\nSubscribe for everyday screens, made beautiful.\n\n#weather #satisfying #3danimation #Shorts" },
+    "showreel-toggle-30-cradle": { "title": "Newton's cradle, but the colour does the knocking #Shorts", "description": "One orange ball swings in, and another one leaves.\n\nEvery sound is a real recording, so turn yours on. Which two things in your life need to sync? Tell us in the comments.\n\nSubscribe for everyday screens, made beautiful.\n\n#newtonscradle #satisfying #3danimation #Shorts" },
+    "showreel-toggle-22-loading": { "title": "Loading animation in thick paint: stay for the 100% #Shorts", "description": "Two ends of blue paint are about to meet. The last bit is the best bit.\n\nEvery sound is a real recording, so turn yours on. Did you wait for the 100%? Tell us in the comments.\n\nSubscribe for everyday screens, made beautiful.\n\n#loading #satisfying #3danimation #Shorts" },
+    "showreel-toggle-32-domino": { "title": "Falling dominoes that end on a tick: a satisfying domino effect #Shorts", "description": "Seventeen dominoes, one small push, and a message that arrives.\n\nEvery sound is a real recording, so turn yours on. What are you waiting to hear back about? Tell us in the comments.\n\nSubscribe for everyday screens, made beautiful.\n\n#dominoes #satisfying #3danimation #Shorts" },
+    "showreel-toggle-29-marble": { "title": "Marble run that paints as it rolls: a satisfying download #Shorts", "description": "One white ball, one long groove, and a trail of orange behind it.\n\nEvery sound is a real recording, so turn yours on. What are you waiting for right now? Tell us in the comments.\n\nSubscribe for everyday screens, made beautiful.\n\n#marblerun #satisfying #3danimation #Shorts" },
+    "showreel-toggle-23-typing": { "title": "Typing dots, but soft enough to squeeze #Shorts", "description": "Someone is typing, and nobody minds waiting.\n\nEvery sound is a real recording, so turn yours on. Who do you hope it is? Tell us in the comments.\n\nSubscribe for everyday screens, made beautiful.\n\n#typing #satisfying #3danimation #Shorts" },
+    "showreel-toggle-33-cup": { "title": "One cup of coffee, one whole day: a satisfying day to night loop #Shorts", "description": "From the first cup to the moonlight in 13 seconds.\n\nEvery sound is a real recording, so turn yours on. What time is your first cup? Tell us in the comments.\n\nSubscribe for everyday moments, made beautiful.\n\n#coffee #satisfying #3danimation #Shorts" },
+    "showreel-toggle-34-wind": { "title": "Turn the wind down and watch the sea go still #Shorts", "description": "Waves, then ripples, then a mirror.\n\nEvery sound is a real recording, so turn yours on. What would you turn down today? Tell us in the comments.\n\nSubscribe for everyday moments, made beautiful.\n\n#sea #satisfying #3danimation #Shorts" },
+    "showreel-toggle-35-clock": { "title": "Can you pause it at your time? Stop the clock challenge #Shorts", "description": "Twelve hours in 14 seconds. Tap to stop it at your time, to the nearest five minutes.\n\nEvery sound is a real recording, so turn yours on. What time did you stop it at? Tell us in the comments.\n\nSubscribe for everyday moments, made beautiful.\n\n#pausechallenge #satisfying #3danimation #Shorts" },
+    "showreel-toggle-27-newyear": { "title": "New Year countdown on a flip clock: the last minute #Shorts", "description": "The last four cards of the year, one after another.\n\nEvery sound is a real recording, so turn yours on. What's the first thing you'll do in the new year? Tell us in the comments.\n\nSubscribe for everyday screens, made beautiful.\n\n#newyear #satisfying #3danimation #Shorts" },
+    "showreel-toggle-36-howmany": { "title": "How many things change? Spot the difference, 3D observation test #Shorts", "description": "Watch closely. Some things here change slowly. The answer comes at the end.\n\nEvery sound is a real recording, so turn yours on. How many did you catch? Tell us in the comments.\n\nSubscribe for everyday moments, made beautiful.\n\n#spotthedifference #satisfying #3danimation #Shorts" },
+    "showreel-toggle-37-sketch-lamp": { "title": "Desk lamp from sketch to product, satisfying 3D animation #Shorts", "description": "One pencil line becomes a desk lamp. The lamp and its brand are made up.\n\nEvery sound is a real recording, so turn yours on. What should we draw next? Tell us in the comments.\n\nSubscribe for everyday moments, made beautiful.\n\n#productdesign #satisfying #3danimation #Shorts" },
+    "showreel-toggle-38-sketch-kettle": { "title": "Tea kettle from sketch to first boil, satisfying 3D animation #Shorts", "description": "A pencil sketch becomes a kettle and comes to the boil. The kettle and its brand are made up.\n\nEvery sound is a real recording, so turn yours on. Tea or coffee first? Tell us in the comments.\n\nSubscribe for everyday moments, made beautiful.\n\n#productdesign #satisfying #3danimation #Shorts" },
+    "showreel-toggle-39-sketch-fan": { "title": "A desk fan’s first breeze blows its own drawing away, 3D animation #Shorts", "description": "A pencil sketch becomes a desk fan, and its first breeze takes the drawing away. The fan and its brand are made up.\n\nEvery sound is a real recording, so turn yours on. Fan on or off at night? Tell us in the comments.\n\nSubscribe for everyday moments, made beautiful.\n\n#productdesign #satisfying #3danimation #Shorts" },
+    "showreel-toggle-15-bass": { "title": "Ferrofluid style bass visualizer: it only moves with the bass #Shorts", "description": "Turn the bass down and the liquid becomes a mirror. Turn it back up and it rises into a crown.\n\nEvery sound is a real recording, so turn yours on; headphones make it deeper. Which song would you play through it? Tell us in the comments.\n\nSubscribe for everyday controls, made beautiful.\n\n#ferrofluid #satisfying #3danimation #Shorts" },
+    "showreel-toggle-14-tuning": { "title": "Radio tuning dial: the moment a station comes in clear #Shorts", "description": "Off the station, everything blurs. Turn the dial slowly and the ripples fall into perfect rings.\n\nEvery sound is a real recording, so turn yours on. What would be playing on your station? Tell us in the comments.\n\nSubscribe for everyday controls, made beautiful.\n\n#uianimation #satisfying #radio #Shorts" },
     "showreel-toggle-12-one-day": {
       "key": "showreel-toggle-12-one-day",
       "title": "Drag this day and night dial and a lighthouse wakes up #Shorts",
@@ -339,31 +372,34 @@
       "title": "Why do golf balls have dimples? #Shorts"
     },
     "showreel-c3-why-egg-dent": {
-      "title": "Why does a boiled egg have a dent? Start peeling there #Shorts"
+      "title": "A boiled egg tells you where to peel it. Look for the dent #Shorts"
     },
     "showreel-c3-why-can-dent": {
       "title": "Why is the bottom of a soda can curved in? #Shorts"
     },
     "showreel-c3-why-popcorn-pops": {
-      "title": "Why does popcorn pop, and why do some kernels never do? #Shorts"
+      "title": "Popcorn is a seed turned inside out. So what flips it? #Shorts"
     },
     "showreel-c3-why-jeans-rivets": {
       "title": "Why do jeans have tiny metal rivets? #Shorts"
     },
     "showreel-c3-why-toast-falls": {
-      "title": "Why does toast land butter side down? #Shorts"
+      "title": "Toast usually lands butter side down. And it isn't bad luck #Shorts"
     },
     "showreel-c3-why-table-wobbles": {
       "title": "How to fix a wobbly table without a napkin #Shorts"
     },
     "showreel-c3-why-teapot-dribble": {
-      "title": "Why does your teapot dribble when you pour slowly? #Shorts"
+      "title": "Pour tea slowly and the teapot dribbles. Pour faster and it stops #Shorts"
     },
     "showreel-c3-why-zip-splits": {
       "title": "Zipper splits open? How to fix it with pliers #Shorts"
     },
+    "showreel-c3-why-laces-undone": {
+      "title": "Why do shoelaces come undone? The knot that stays tied longer #Shorts"
+    },
     "showreel-c3-why-tape-splits": {
-      "title": "Why does tape tear into a triangle when you peel it? #Shorts"
+      "title": "Nobody cuts packing tape to a point. So why does it tear that way? #Shorts"
     },
     "showreel-tech-power-bank": {
       "title": "Is a 20,000 mAh power bank worth it? How many charges you get #Shorts"
@@ -404,11 +440,45 @@
     "showreel-tech-router-spot": {
       "title": "Best place to put your Wi-Fi router (before you buy a new one) #Shorts"
     },
+    "showreel-tech-air-purifier": {
+      "title": "What size air purifier do you need? CADR and room size #Shorts"
+    },
     "showreel-tech-laptop-lid": {
       "title": "Should you shut down your laptop every night, or just close it? #Shorts"
     },
     "showreel-26-longname": {
       "title": "text-overflow: ellipsis not working in flexbox? min-width: 0 #Shorts"
+    },
+    "showreel-124-popvanish": {
+      "title": "CSS popup close animation: why the fade never shows #Shorts"
+    },
+    "showreel-125-darkhalf": {
+      "title": "Dark mode input fields still white? color-scheme fixes it #Shorts"
+    },
+    "showreel-127-goodtap": {
+      "title": "CSS micro animations worth copying: button press, shake, stagger #Shorts"
+    },
+    "showreel-129-clockhand": {
+      "title": "CSS clock animation: why the hand spins back at 12 #Shorts"
+    },
+    "showreel-128-crookedx": {
+      "title": "Hamburger menu to X in CSS: why the X looks crooked #Shorts"
+    },
+    "showreel-story-18-look-up": {
+      "key": "showreel-story-18-look-up",
+      "title": "Why does the lift always stop at floor four? #Shorts",
+      "description": "Every evening, the lift stops at floor four.\nNobody ever gets in.\n\nSend this to a neighbour you should say hello to. Who do you always wave to? Tell us in the comments.\n\nAn original story by One Last Thing.\n\nSubscribe for short stories with an ending you won't see coming.\n\n#shortstory #animation #neighbours #Shorts"
+    },
+    "showreel-tech-night-photos": {
+      "title": "Dark, blurry night photos? Try this before a new phone #Shorts"
+    },
+    "showreel-story-19-papa-waits": {
+      "key": "showreel-story-19-papa-waits",
+      "title": "Papa never waits up. He is just reading at 1:20 AM #Shorts",
+      "description": "Papa never waits up.\nHe just happens to be reading at 1:20 in the morning.\n\nSend this to the one who listens for your key in the door. Should Papa come back? Tell us in the comments.\n\nAn original story by One Last Thing.\n\nSubscribe for short stories with an ending you won't see coming.\n\n#shortstory #animation #dad #Shorts"
+    },
+    "showreel-c3-why-oil-fire": {
+      "title": "Pan on fire? Why water makes it explode #Shorts"
     }
   }
 }
