@@ -8,6 +8,10 @@ Format (at most 6 lines):
 
 
 
+## 29 Dec 2026 ~11:15 IST · claude/project-thread-hubgp9 · 135 moves to Thu 7 Jan, Nº 96
+- 135-popcornpick: Thu 7 Jan, Nº 96 in film and cover (Wed 6 belongs to 138-tvcinema, coordinator). Hidden until the new render is stored; the stored film still says Nº 95. It no longer stands against 119.
+- 134-glasssheet stays on Mon 4 Jan, Nº 93, in the app for approval; 126 stands in.
+
 ## 29 Dec 2026 ~11:00 IST · claude/project-thread-hubgp9 · all twelve web objects dark
 - objectset.py and OBJECTS.md: the other nine objects are relit in the same dark look as glass, popcorn and meter. They serve the coming topics; no remakes of single-fix films (coordinator, 29 Dec).
 - 134-glasssheet and 135-popcornpick are rendered, stored and shown in the app for the client's approval (Mon 4 and Wed 6 Jan). 126 and 119 stand in until each is approved. Nobody has heard the sound.
