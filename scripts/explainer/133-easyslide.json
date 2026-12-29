@@ -1,7 +1,7 @@
 {
  "name": "showreel-133-easyslide",
  "seek": "scripts/explainer/133-easyslide.html",
- "style": "Main web reel Mon 11 Jan, one real 3D object. A round thermostat on a green wall: the number rises above the finger, the knob clicks from degree to degree, and at the end of the track it gives a little and springs back; the glass and the wall warm up with it.",
+ "style": "Main web reel Fri 1 Jan, one real 3D object. A round thermostat on a dark wall: the number rises above the finger, the knob clicks from degree to degree, and at the end of the track it gives a little and springs back; the glass and the wall warm up with it.",
  "dur": 20.9,
  "fps": 60,
  "grain": 4,
@@ -18,7 +18,7 @@
    0.72
   ]
  },
- "caption": "Three small motions that make a slider easy to set 🌡️\n\n1. The number rises above your finger, so your finger doesn't hide it\n.value { transition: translate .25s; }\n.slider:active .value { translate: 0 -76px; }\n\n2. The knob clicks into whole steps\n<input type=\"range\" min=\"16\" max=\"26\" step=\"1\">\n\n3. Pull past the end: it gives a little, then springs back when you let go\n.knob { transition: translate .5s cubic-bezier(.3, 1.6, .6, 1); }\nThe pull itself needs a few lines of JavaScript: move the knob less and less, the further the finger goes.\n\nKeep the real input under your own design, so the arrow keys still work.\n\nSource: MDN, input type=\"range\".\n\nSend these to whoever built your slider.\n\nFollow for a one-line fix every day.\nWhich slider annoys you most? 👇",
+ "caption": "Three small motions that make a slider easy to set 🌡️\n\n1. The number rises above your finger, so your finger doesn't hide it\n.value { transition: translate .25s, scale .25s; }\n.slider:active .value { translate: 0 -76px; scale: 3.4; }\n\n2. The knob clicks into whole steps\n<input type=\"range\" min=\"16\" max=\"26\" step=\"1\">\n\n3. Pull past the end: it gives a little, then springs back when you let go\n.knob { transition: translate .4s cubic-bezier(.3, 1.6, .6, 1); }\nThe pull itself needs a few lines of JavaScript: move the knob less and less, the further the finger goes.\n\nKeep the real input under your own design, so the arrow keys still work.\n\nSource: MDN, input type=\"range\".\n\nSend these to whoever built your slider.\n\nFollow for a one-line fix every day.\nWhich slider annoys you most? 👇",
  "keywords": [
   "css range slider",
   "slider ux",
@@ -42,7 +42,7 @@
   }
  ],
  "series": {
-  "n": 100,
+  "n": 90,
   "label": "THREE SMALL MOTIONS",
   "hot": "#ffb547"
  },
@@ -56,8 +56,8 @@
   "palette": {
    "look": "none",
    "ground": [
-    "#3a5a48",
-    "#22392f"
+    "#1b2030",
+    "#0f131d"
    ],
    "lead": "#ffb547",
    "support": [
