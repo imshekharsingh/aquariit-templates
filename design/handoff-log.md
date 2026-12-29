@@ -8,6 +8,10 @@ Format (at most 6 lines):
 
 
 
+## 29 Dec 2026 ~12:30 IST · claude/project-thread-hz8qq0 · Render queue: a run GitHub never started no longer holds the line
+- Showreel run 52462365859 (an old 138, not needed) sat "queued" without one job from 11:41; GitHub refuses cancel and force-cancel ("has not been queued yet"). The queue now skips a run that is queued over 30 minutes with no job at all.
+- Never store that run's film if it ever starts: it is the old 138.
+
 ## 29 Dec 2026 ~12:15 IST · claude/project-thread-hz8qq0 · 133 gets a new opening and renders again for Fri 1 January
 - It now opens on the annoyance: you want 21, you get 24, because your finger was hiding the number. The app keeps the old version until the new film is stored; then film, cover and caption change in one release and the client approves the new one.
 - preflight-all: a web config may carry max_len up to 45 (client, 29 Dec: longer is fine when the viewer needs it to follow). Turns Out keeps 25.
@@ -5945,5 +5949,15 @@ showreel-c3-why-escalator-brushes (Blender finish run 51511564870, 26.0 s, 38,63
 - 29 Dec ~11:30 IST (Turns Out): wobbly table to Mon 4 Jan, teapot to Fri 8 Jan (channel direction 30 Dec-5 Jan: tricks people can use go first). Eight captions not approved yet now open with the useful part; film, sources and closing lines unchanged. The ketchup film (scripts/blender/ketchup.py, not rendered) waits.
 - 29 Dec (uploads thread): re.toggle goes from every two hours to one approved piece a day at 7 PM IST ("queue_at" in design/auto-post.json); 31 Dec has two (Snooze 7 PM, New Year 11 PM). The studio order is queueNo in captions.json. Approvals stay valid. Back: remove "queue_at".
 - 29 Dec (uploads thread): Aquarii Technologies is switched on for Instagram and Shorts after its key check, YouTube check and the first film's dry run passed. Only his approval in the app releases a film.
+- 29 Dec (reference lookup thread): scripts/channel-lookup.mjs + channel-lookup.yml read other professional accounts' public numbers through Instagram's official lookup; names in and answers out are locked. Waits for the secret IG_LOOKUP_TOKEN (a Meta app of its own; the upload keys are not used). Nothing in the app changes.
 - 29 Dec 11:42 IST (app thread): Aquarii Technologies film 2 (showreel-aquarii-2-reach-the-inbox), 2026-12-30 18:30, for approval.
 - 29 Dec 12:35 IST (Run web): 136-nightphone has a new opening and plain words (a finger switches dark mode on in bed, four boxes stay bright); renders again. First caption line of 122, 134, 135 and 120 now names the place. Web to 10 Jan runs on finished films; all new thought goes into 138. A stranger test (fresh viewer, first 5 s) finds unclear words but does not tell our hits from our flops.
+- 29 Dec (desktop app thread): cleaner studio app, part 2: Library has one row of controls (platform, sort, comments, messages); Growth shows the total, the audit and one row a channel, the rest one tap in; Lab shows ideas and tests as a plain list, a running test keeps its note one tap in. Today and Calendar count only reels due by three days from now, the rest as "later".
+- 29 Dec 12:35 IST (Run web): 136-nightphone has a new opening and plain words (a finger switches dark mode on in bed, four boxes stay bright); renders again. First caption line of 122, 134, 135 and 120 now names the place. Web to 10 Jan runs on finished films; all new thought goes into 138. A stranger test (fresh viewer, first 5 s) finds unclear words but does not tell our hits from our flops.
+- 29 Dec (access thread): the app's timer checks only the approvals it can act on now, each file once a run, and reads captions.json once: about 320 store questions a run became about 40 on the test data (it had been cut off 24 times since 4:30 AM). Its decisions are the same: scripts/qa/timer-light-test.mjs. src/upload-core.js and the small upload timer are unchanged.
+- 29 Dec (uploads thread): re.toggle sketch films (lamp 2 Jan, kettle 4 Jan, fan 6 Jan) go at 11 AM on top of the 7 PM piece ("queueExtra" in captions.json, "queue_extra_at" in design/auto-post.json; change it there to move them all). New 7 PM order: domino, snooze, lock, cup, wind, howmany, read, typing. Approvals stay valid.
+- 29 Dec (uploads thread): picture posts, step 2: 2 to 10 slides go up as one Instagram carousel after his OK, which covers every picture, their order and the words. No Short, never a trial. Test: scripts/qa/pictures-test.mjs.
+- 29 Dec (app thread): picture posts in the app: swipe the pictures in the row's window, count on the cover, Instagram only, ready once every picture is stored. /api/showreels brings them ("pics"). Test: scripts/qa/pictures-view-test.mjs.
+- 29 Dec 12:35 IST (app thread): Aquarii film 2 (reach the inbox) hidden, its topic is out (client 12:31 PM); film 4 takes Wed 30 Dec at 1 PM.
+- 29 Dec 12:35 IST (app thread): Aquarii Technologies film 3 (showreel-aquarii-3-stop-the-fakes), 2027-01-02 13:00, for approval.
+- 29 Dec 12:35 IST (app thread): Aquarii Technologies film 4 (showreel-aquarii-4-load-fast), 2026-12-30 13:00, for approval.

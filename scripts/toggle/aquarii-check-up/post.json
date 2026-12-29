@@ -1,0 +1,67 @@
+{
+ "slides": [
+  {
+   "scene": "check",
+   "head": [
+    "When did you last",
+    "{o:check your website?}"
+   ],
+   "foot": [
+    "Three things to look at today."
+   ],
+   "size": 90
+  },
+  {
+   "scene": "lock",
+   "head": [
+    "Does it say",
+    "{o:“Not secure”?}"
+   ],
+   "foot": [
+    "Open your site in a browser. If you see",
+    "this warning, fix it first."
+   ],
+   "size": 84,
+   "n": 1
+  },
+  {
+   "scene": "cal",
+   "head": [
+    "When does your",
+    "{o:address} run out?"
+   ],
+   "foot": [
+    "Your .com is rented by the year. If it",
+    "lapses, website and email can stop."
+   ],
+   "size": 84,
+   "n": 2
+  },
+  {
+   "scene": "racksok",
+   "head": [
+    "Where is",
+    "the {b:backup?}"
+   ],
+   "foot": [
+    "Ask who has it, and when somebody",
+    "last tried to restore it."
+   ],
+   "size": 84,
+   "n": 3
+  },
+  {
+   "scene": "endcheck",
+   "head": [
+    "Not sure about one?",
+    "{b:Send us your website.}"
+   ],
+   "foot": [
+    "We'll tell you what",
+    "to fix first."
+   ],
+   "size": 84,
+   "logo": true
+  }
+ ]
+}

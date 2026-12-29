@@ -1,0 +1,446 @@
+{
+ "scenes": [
+  {
+   "scene": "slow",
+   "line": 0,
+   "at": 0.12,
+   "d": 2.88,
+   "w": [
+    [
+     "your",
+     0.12
+    ],
+    [
+     "website",
+     0.28
+    ],
+    [
+     "might",
+     0.6
+    ],
+    [
+     "not",
+     0.8
+    ],
+    [
+     "be",
+     0.96
+    ],
+    [
+     "slow",
+     1.12
+    ],
+    [
+     "it",
+     1.66
+    ],
+    [
+     "might",
+     1.78
+    ],
+    [
+     "just",
+     1.92
+    ],
+    [
+     "be",
+     2.1
+    ],
+    [
+     "far",
+     2.28
+    ],
+    [
+     "away",
+     2.46
+    ]
+   ],
+   "from": 0,
+   "to": 3.25
+  },
+  {
+   "scene": "road",
+   "line": 1,
+   "at": 3.55,
+   "d": 3.34,
+   "w": [
+    [
+     "every",
+     3.55
+    ],
+    [
+     "click",
+     3.79
+    ],
+    [
+     "has",
+     4.01
+    ],
+    [
+     "to",
+     4.21
+    ],
+    [
+     "travel",
+     4.37
+    ],
+    [
+     "to",
+     4.57
+    ],
+    [
+     "the",
+     4.75
+    ],
+    [
+     "machine",
+     4.85
+    ],
+    [
+     "that",
+     5.09
+    ],
+    [
+     "holds",
+     5.27
+    ],
+    [
+     "your",
+     5.47
+    ],
+    [
+     "website",
+     5.63
+    ],
+    [
+     "and",
+     5.99
+    ],
+    [
+     "back",
+     6.51
+    ]
+   ],
+   "from": 3.25,
+   "to": 7.0833
+  },
+  {
+   "scene": "phone",
+   "line": 2,
+   "at": 7.44,
+   "d": 3.6,
+   "w": [
+    [
+     "try",
+     7.44
+    ],
+    [
+     "this",
+     7.6
+    ],
+    [
+     "turn",
+     8.24
+    ],
+    [
+     "off",
+     8.4
+    ],
+    [
+     "wifi",
+     8.56
+    ],
+    [
+     "open",
+     9.26
+    ],
+    [
+     "your",
+     9.36
+    ],
+    [
+     "own",
+     9.52
+    ],
+    [
+     "site",
+     9.66
+    ],
+    [
+     "and",
+     10.08
+    ],
+    [
+     "count",
+     10.16
+    ],
+    [
+     "the",
+     10.3
+    ],
+    [
+     "seconds",
+     10.44
+    ]
+   ],
+   "from": 7.0833,
+   "to": 11.25
+  },
+  {
+   "scene": "near",
+   "line": 3,
+   "at": 11.59,
+   "d": 4.2,
+   "w": [
+    [
+     "one",
+     11.59
+    ],
+    [
+     "fix",
+     11.83
+    ],
+    [
+     "keep",
+     12.41
+    ],
+    [
+     "copies",
+     12.49
+    ],
+    [
+     "of",
+     12.81
+    ],
+    [
+     "your",
+     12.99
+    ],
+    [
+     "pages",
+     13.09
+    ],
+    [
+     "near",
+     13.31
+    ],
+    [
+     "your",
+     13.53
+    ],
+    [
+     "customers",
+     13.69
+    ],
+    [
+     "that",
+     14.41
+    ],
+    [
+     "part",
+     14.61
+    ],
+    [
+     "is",
+     14.81
+    ],
+    [
+     "often",
+     14.99
+    ],
+    [
+     "free",
+     15.29
+    ]
+   ],
+   "from": 11.25,
+   "to": 16.0
+  },
+  {
+   "scene": "endfast",
+   "line": 4,
+   "at": 16.34,
+   "d": 3.68,
+   "w": [
+    [
+     "still",
+     16.34
+    ],
+    [
+     "feels",
+     16.58
+    ],
+    [
+     "slow",
+     16.76
+    ],
+    [
+     "send",
+     17.58
+    ],
+    [
+     "us",
+     17.62
+    ],
+    [
+     "your",
+     17.74
+    ],
+    [
+     "website",
+     17.88
+    ],
+    [
+     "and",
+     18.22
+    ],
+    [
+     "well",
+     18.52
+    ],
+    [
+     "tell",
+     18.72
+    ],
+    [
+     "you",
+     18.84
+    ],
+    [
+     "what",
+     19.0
+    ],
+    [
+     "to",
+     19.12
+    ],
+    [
+     "fix",
+     19.26
+    ],
+    [
+     "first",
+     19.44
+    ]
+   ],
+   "from": 16.0,
+   "to": 21.72
+  }
+ ],
+ "caps": [
+  {
+   "from": 0,
+   "to": 1.6,
+   "lines": [
+    "Your website might",
+    "not be slow."
+   ]
+  },
+  {
+   "from": 1.6,
+   "to": 3.25,
+   "lines": [
+    "It might just be",
+    "{o:far away.}"
+   ]
+  },
+  {
+   "from": 3.25,
+   "to": 4.51,
+   "lines": [
+    "Every click {o:has to travel}"
+   ]
+  },
+  {
+   "from": 4.51,
+   "to": 5.93,
+   "lines": [
+    "to the machine that",
+    "holds your website,"
+   ]
+  },
+  {
+   "from": 5.93,
+   "to": 7.0833,
+   "lines": [
+    "and back."
+   ]
+  },
+  {
+   "from": 7.0833,
+   "to": 9.2,
+   "lines": [
+    "Try this. {b:Turn off Wi-Fi,}"
+   ]
+  },
+  {
+   "from": 9.2,
+   "to": 10.02,
+   "lines": [
+    "open your own site,"
+   ]
+  },
+  {
+   "from": 10.02,
+   "to": 11.25,
+   "lines": [
+    "and {b:count the seconds.}"
+   ]
+  },
+  {
+   "from": 11.25,
+   "to": 13.25,
+   "lines": [
+    "One fix: keep {b:copies}",
+    "of your pages"
+   ]
+  },
+  {
+   "from": 13.25,
+   "to": 14.35,
+   "lines": [
+    "{b:near your customers.}"
+   ]
+  },
+  {
+   "from": 14.35,
+   "to": 16.0,
+   "lines": [
+    "That part is",
+    "{o:often free.}"
+   ]
+  },
+  {
+   "from": 16.0,
+   "to": 17.52,
+   "lines": [
+    "Still feels slow?"
+   ]
+  },
+  {
+   "from": 17.52,
+   "to": 18.16,
+   "lines": [
+    "{b:Send us your website,}"
+   ]
+  },
+  {
+   "from": 18.16,
+   "to": 20.17,
+   "lines": [
+    "and we'll tell you",
+    "what to {b:fix first.}"
+   ]
+  },
+  {
+   "from": 20.17,
+   "to": 22.72,
+   "lines": [
+    "{b:Message us}",
+    "your website link."
+   ]
+  }
+ ],
+ "end": 21.72,
+ "frames": 261
+}

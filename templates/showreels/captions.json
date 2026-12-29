@@ -15277,6 +15277,98 @@
    "at": "2026-12-29T05:40:00Z"
   },
   "askNote": "Play it with sound; the studio can only measure sound, not hear it.",
+  "hidden": true,
+  "noReminder": true
+ },
+ "showreel-aquarii-3-stop-the-fakes": {
+  "channel": "aquarii",
+  "title": "Are your visitors even real?",
+  "postOn": "2027-01-02",
+  "postAt": "13:00",
+  "aiLabel": false,
+  "igAiLabel": true,
+  "caption": "Fake website visitors: how many of yours are real people?\n\nIn 2025, 40% of the web traffic measured by the security firm Thales was bad bots: programs that copy prices, try stolen passwords or fill up a checkout (Thales Bad Bot Report 2026). Your own share can be higher or lower.\n\nA check at the front lets people in and turns most fakes away. The basic version is often free.\n\nOdd visits lately? Send us your website and we'll tell you what to fix first.\n\nFollow for websites, explained for the people who own them.",
+  "concept": "Aquarii Technologies: A crowd stands outside a shop called yourwebsite.com, and many of the people turn out to be bots. A gate at the door lets people in and turns most of the fakes away.",
+  "about": "A crowd stands outside a shop called yourwebsite.com, and many of the people turn out to be bots. A gate at the door lets people in and turns most of the fakes away.",
+  "hashtags": [
+   "#badbots",
+   "#websitesecurity",
+   "#websitetraffic",
+   "#ecommerce",
+   "#smallbusiness"
+  ],
+  "keywords": [
+   "fake website traffic",
+   "bad bots",
+   "bot traffic",
+   "website visitors not real",
+   "block bots website",
+   "website security small business"
+  ],
+  "sources": [
+   {
+    "title": "Checked source",
+    "url": "https://www.imperva.com/resources/reports/2026-Thales-Bad-Bot-Report.pdf"
+   }
+  ],
+  "style": {
+   "lengthS": 21.8,
+   "hero": "A crowd stands outside a shop called yourwebsite",
+   "look": "pen drawing on cream paper, navy ink, orange for orders and problems, light blue for other visitors"
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-aquarii-3-stop-the-fakes.jpg"
+  },
+  "looked": {
+   "ok": true,
+   "line": "Looked at one frame per second on 29 Dec, 12:05 PM IST: the story is clear without sound, words readable, no visible faults. Sound not heard.",
+   "by": "the coordinator, 29 Dec (picture, not sound)",
+   "at": "2026-12-29T06:35:00Z"
+  },
+  "askNote": "Play it with sound; the studio can only measure sound, not hear it.",
+  "hidden": false
+ },
+ "showreel-aquarii-4-load-fast": {
+  "channel": "aquarii",
+  "title": "Is your website slow, or just far away?",
+  "postOn": "2026-12-30",
+  "postAt": "13:00",
+  "aiLabel": false,
+  "igAiLabel": true,
+  "caption": "Is your website slow, or are your customers just far away?\n\nEvery click has to travel to the machine that holds your website and back. The further it goes, the longer the page takes. Copies of your pages kept in many places fix that part, and that is often free.\n\nTry it: turn Wi-Fi off, open your own site and count the seconds.\n\nFeels slow? Send us your website and we'll tell you what to fix first.\n\nFollow for websites, explained for the people who own them.",
+  "concept": "Aquarii Technologies: Every click travels to the machine that holds a website and back. A pen drawing shows why far-away customers wait longer and how copies of the pages near them help.",
+  "about": "Every click travels to the machine that holds a website and back. A pen drawing shows why far-away customers wait longer and how copies of the pages near them help.",
+  "hashtags": [
+   "#slowwebsite",
+   "#websitespeed",
+   "#pagespeed",
+   "#smallbusiness",
+   "#ecommerce"
+  ],
+  "keywords": [
+   "slow website",
+   "why is my website slow",
+   "website speed",
+   "page load time",
+   "website speed test",
+   "speed up website"
+  ],
+  "sources": [],
+  "style": {
+   "lengthS": 21.7,
+   "hero": "Every click travels to the machine that holds a website and back",
+   "look": "pen drawing on cream paper, navy ink, orange for orders and problems, light blue for other visitors"
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-aquarii-4-load-fast.jpg"
+  },
+  "looked": {
+   "ok": true,
+   "line": "Looked at one frame per second on 29 Dec, 12:05 PM IST: the story is clear without sound, words readable, no visible faults. Sound not heard.",
+   "by": "the coordinator, 29 Dec (picture, not sound)",
+   "at": "2026-12-29T06:35:00Z"
+  },
+  "askNote": "Play it with sound; the studio can only measure sound, not hear it.",
   "hidden": false
  }
 }
