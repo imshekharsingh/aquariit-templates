@@ -8,6 +8,9 @@ Format (at most 6 lines):
 
 
 
+## 29 Dec 2026 ~12:55 IST · claude/project-thread-hubgp9 · fine living room for 138
+- scripts/blender/sofa.py: a mug on the table, stronger wall glow, dark TV edge, checked blanket; the screen corners are unchanged. Fine pictures: project files web-send/objects/sofa/. Film pictures, shoes, places and records with their scripts: web-send/build/films138/fine/.
+
 ## 29 Dec 2026 ~12:30 IST · claude/project-thread-hz8qq0 · Render queue: a run GitHub never started no longer holds the line
 - Showreel run 52462365859 (an old 138, not needed) sat "queued" without one job from 11:41; GitHub refuses cancel and force-cancel ("has not been queued yet"). The queue now skips a run that is queued over 30 minutes with no job at all.
 - Never store that run's film if it ever starts: it is the old 138.
