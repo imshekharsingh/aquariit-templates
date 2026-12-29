@@ -55,3 +55,13 @@ All CC0 1.0 (public domain), from Freesound through FSD50K; licence read from it
 - steam_burst: "steam_burst.wav" by pengo_au, https://freesound.org/s/90143/
 - gas_burner: "cooking-gas-burner.wav" by cynthia_1968, https://freesound.org/s/342637/
 - pan_down: "Setting Pan Down.wav" by Kane53126, https://freesound.org/s/257937/
+- splat: "splat2.ogg" by gprosser, https://freesound.org/s/361030/
+- squelch: "Squelch_4.wav" (fruit being squashed) by Adam_N, https://freesound.org/s/148972/
+- bottle_slosh: "Water + glass bottle , sloshing 1" by giddster, https://freesound.org/s/386427/
+- foil_fly: "Foil.wav" by MikeRat, https://freesound.org/s/188229/
+- foil_pull: "tinfoil 05.wav" by Anthousai, https://freesound.org/s/337524/
+- foil_settle: "tinfoil 03.wav" by Anthousai, https://freesound.org/s/337521/
+- card_pop: "handle-tear-cardboard-box.wav" by newagesoup, https://freesound.org/s/364734/
+- box_drop: "CardboardBoxes_05.wav" by JoeNovice, https://freesound.org/s/215476/
+- train_pass: "Train Passing with Birdsong.wav" by totalcult, https://freesound.org/s/388569/
+- foil_snap: "tinfoil 02.wav" by Anthousai, https://freesound.org/s/337522/
