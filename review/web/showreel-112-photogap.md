@@ -1,4 +1,4 @@
-# showreel-112-photogap (main web reel Nº 94, post Tue 5 Jan 14:00 IST)
+# showreel-112-photogap (web trial, post Sat 9 Jan 12:00 IST)
 
 ## REEL CARD (studio-handover)
 IDEA: the thin strip under a photo is room for the tails of letters, because an image stands on a text line. Fix: display: block.
@@ -34,9 +34,9 @@ SCRIPT: Why is there a gap underneath your photo? The browser treats a photo lik
 8. Sound: PASS: real recorded sounds, no music
 9. Payoff: PASS: the card closes
 10. Facts: PASS: MDN img and vertical-align, measured in Chromium
-11. Post data: PASS: captions.json showreel-112-photogap, channel web, postOn 2027-01-05 14:00, hidden true until the finish render; series Nº 94
+11. Post data: PASS: captions.json showreel-112-photogap, channel web, postOn 2027-01-09 12:00, new render stored, shown for approval; no series number
 12. Review file: PASS: this file
-13. After the render: PASS: rendered with the new opening as a preview (run 51648909327), sound gate -14 LUFS, every word heard; frames compared with a clean capture, no wrong patch; promoted to v/showreel-112-photogap.mp4
+13. After the render: PASS: rendered 29 Dec as a preview (run 52494300846), sound gate -14 LUFS, 57 of 57 words heard; promoted to v/showreel-112-photogap.mp4, stored film and cover looked at in frames
 14. Cuts: PASS: AUTO FLOW: cuts 0
 15. Dead runs: PASS: AUTO FLOW: dead runs none
 16. Continuity: PASS: one card from 0 to the end
@@ -46,22 +46,21 @@ SCRIPT: Why is there a gap underneath your photo? The browser treats a photo lik
 STILLS CHECK: APPROVED (builder, 24 Dec): 30 stills across the reel opened
 WAIVED: TEXT-SIZE RENDER-SIZE-SPREAD SPREAD DEMO LOOK (owner chat 23 Dec, client 09:00 IST: November look, design/nov-look.md)
 
-## LAB lines (2026-12-24, report only: never NOT READY by themselves)
-- LAB keyword jump: largest word 118 px at 1080 wide, 1.8x the median word (66 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
-- LAB still gap: longest stretch with no new action in the picture 2.7 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.41
-- LAB ticks: 0.17 high-band ticks a second against 1.44 picture actions a second; 32 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
-- LAB sound timing: median hit offset +19 ms against its frame (sound LATE; rule: on the frame or up to about 20 ms before; references median -41 ms)
-- LAB hits over bed: median hit -16.3 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +11.2 dB, mostly the voice)
+## LAB lines (2026-12-29, report only: never NOT READY by themselves)
+- LAB keyword jump: largest word 118 px at 1080 wide, 1.9x the median word (62 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
+- LAB still gap: longest stretch with no new action in the picture 2.7 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.40
+- LAB ticks: 0.21 high-band ticks a second against 1.36 picture actions a second; 46 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+- LAB sound timing: median hit offset +5 ms against its frame (sound LATE; rule: on the frame or up to about 20 ms before; references median -41 ms)
+- LAB hits over bed: median hit -16.5 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +11.0 dB, mostly the voice)
 - LAB effects against voice: not measured (speech covers the track so the lab cannot separate effects; read SOUND DETAIL in the Output QA log)
 - LAB bed under voice: -36 dB (estimate) - more than 14 dB under the rule (8-14 dB under); references about -12 dB
 - LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 330 deg, saturation 10 %))
 - OWNERCHECK N7 PASS: median move 0.37 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
-- OWNERCHECK N14 PASS: median hit offset +19 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
-- OWNERCHECK N5 PASS: 32 % of actions have a hit, 0.17 high ticks a second (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
+- OWNERCHECK N14 PASS: median hit offset +5 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
+- OWNERCHECK N5 PASS: 46 % of actions have a hit, 0.21 high ticks a second (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
 
-LOCAL DRAFT: PASS cc22260c voice 702206914858 (showreel-112-photogap; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-24T10:47Z, 138 s)
+LOCAL DRAFT: PASS 97e731c7 voice 702206914858 (showreel-112-photogap; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-29T09:33Z, 99 s)
 UI CLEAN: FAIL 
-SCRIPT CLEAR: PASS (showreel-112-photogap; 2026-12-24T10:45Z)
-HERO IDLE: PASS (showreel-112-photogap; 2026-12-24T10:45Z)
-HERO ACTS: PASS (showreel-112-photogap; 2026-12-24T10:45Z)
-PREFLIGHT-ALL: PASS cc22260c (showreel-112-photogap, 38 s)
+SCRIPT CLEAR: PASS (showreel-112-photogap; 2026-12-29T09:32Z)
+HERO IDLE: PASS (showreel-112-photogap; 2026-12-29T09:32Z)
+HERO ACTS: PASS (showreel-112-photogap; 2026-12-29T09:32Z)

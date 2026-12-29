@@ -1,7 +1,7 @@
 {
  "name": "showreel-112-photogap",
  "seek": "scripts/explainer/112-photogap.html",
- "style": "Main web reel Tue 5 Jan, the November look (design/nov-look.md, house web-nov-classic). A photo in a card with a striped gap under it; letters join it on the same text line and their tails hang into the gap; display: block takes the photo off the line and the card closes.",
+ "style": "Web trial Sat 9 Jan, the November look (design/nov-look.md, house web-nov-classic). A photo in a card with a striped gap under it; letters join it on the same text line and their tails hang into the gap; display: block takes the photo off the line and the card closes.",
  "dur": 23.7,
  "fps": 60,
  "grain": 4,
@@ -46,9 +46,7 @@
    "note": "MDN vertical-align; measured in Chromium 24 Dec: 4 px under the image at 16 px text, 0 with display: block"
   }
  ],
- "series": {
-  "n": 94
- },
+ "series": {},
  "qa": {
   "subject": [
    36,
@@ -97,58 +95,58 @@
  "max_len": 25,
  "sound": "real",
  "calm": {
-  "dur": 20.11174418604651,
+  "dur": 20.3875,
   "beats": [
    [
     0,
-    10.569046511627906,
+    10.844802325581394,
     "the gap is room for the tails of letters"
    ],
    [
-    10.569046511627906,
-    12.677220930232558,
+    10.844802325581394,
+    12.952976744186046,
     "the fix: the photo becomes a block"
    ],
    [
-    12.677220930232558,
-    20.11174418604651,
+    12.952976744186046,
+    20.3875,
     "the gap is closed"
    ]
   ],
   "steps": [
    [
     0,
-    7.263302325581394
+    7.539058139534882
    ],
    [
-    7.263302325581394,
-    10.469046511627905
+    7.539058139534882,
+    10.744802325581393
    ],
    [
-    10.469046511627905,
-    20.11174418604651,
+    10.744802325581393,
+    20.3875,
     "loop"
    ]
   ],
   "moves": [
    [
-    2.138476744186047,
-    4.873313953488371,
+    2.414232558139535,
+    5.14906976744186,
     "the card rises, a letter joins the photo"
    ],
    [
-    8.962081395348836,
-    9.702686046511626,
+    9.237837209302324,
+    9.978441860465114,
     "the tails hang into the gap"
    ],
    [
-    11.85146511627907,
-    12.551465116279068,
+    12.127220930232557,
+    12.827220930232556,
     "the letters leave"
    ],
    [
-    14.741453488372091,
-    15.341453488372093,
+    15.017209302325579,
+    15.61720930232558,
     "the gap closes"
    ]
   ]
