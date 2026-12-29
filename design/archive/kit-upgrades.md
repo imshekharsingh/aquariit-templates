@@ -140,3 +140,12 @@ The two web reels people stayed with longest (95-spinwobble 66 % watched, 97-tog
 the rule is in, and then makes it right. The bulb (109) stops being broken at 3 s and turns into a star and a ring; the timer (93) sits in a full card. `node scripts/starter.mjs web <slug> --nov --one [--rewind] [--trial]`
 writes that page: one part fills a tall card, no second card until the code comes, the fault back every ~2.3 s. Example inside: a clock hand that swings back all the way when it passes 12.
 Files scripts/kit/nov-one.html (the part) + nov-one.mjs (puts it into nov-starter.html). Test in scripts/qa/nov-starter-test.mjs. Two reels are a hint: the clock trial is the test. Stills: project files kit-upgrades/K19-one-big-part/.
+
+## K20 the follow line can't be cut off (29 Dec 2026, morning audit)
+A film ends where its sound ends (the finish step uses ffmpeg -shortest), but the follow line was placed against the config's "dur". On 113-typecut (28 Dec) the config was a second too long, the line was cut and the
+film had to be rendered again. scripts/showreel/seek.mjs now places it against the real end (scripts/showreel/length.mjs) and prints a LENGTH line with the right number when config and scene differ by more than
+0.15 s, in both directions. Nothing for a builder to call; films whose lengths agree are drawn exactly as before. Test scripts/qa/film-length-test.mjs (npm run check) runs the real capture on a 3 s page.
+
+## Market library, 29 Dec 2026 (Tech): what other channels' own viewers pick
+5,917 Shorts of 176 other tech channels (YouTube, collected 27 Dec): each title compared with the same channel's other Shorts. "X vs Y" titles did better in 40 of 48 channels (chance alone gives about 28), typically 1.4 times
+the channel's usual views; "is it worth it" titles did not differ from the rest (14 of 23), nor did question marks; AI titles did worse in 24 of 35. Views only: it says nothing about saves or sends, and it is YouTube.

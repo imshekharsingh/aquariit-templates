@@ -14,7 +14,7 @@
 //     error     null, or 'token' | 'permission' | 'limit' | 'gone' | 'hidden' | 'network' | 'too-long' | 'other'
 //   'token', 'permission' and 'limit' concern the whole account: the posts after it are returned incomplete with the same code, without being asked for.
 const IG = 'https://graph.instagram.com', YT = 'https://www.googleapis.com/youtube/v3';
-export const OUR_NAMES = ['webin20sec', 'techin20sec', 'itturns.out', 'onelastthing.stories', 're.toggle'];
+export const OUR_NAMES = ['webin20sec', 'techin20sec', 'itturns.out', 'onelastthing.stories', 're.toggle', 'aquariitechnologies'];
 const CSS_AT = new Set(['media', 'container', 'supports', 'keyframes', 'layer', 'property', 'import', 'charset', 'namespace', 'page', 'scope', 'view-transition', 'starting-style',
   'position-try', 'font-face', 'counter-style']); // viewers of a web channel write CSS: "@media" is not a person
 const STOP = new Set(['token', 'permission', 'limit']), PAGES = 20, TIMEOUT_MS = 10000;

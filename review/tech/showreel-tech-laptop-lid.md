@@ -1,4 +1,4 @@
-# Review: showreel-tech-laptop-lid (tech, postOn 2027-01-07 postAt 14:00 IST)
+# Review: showreel-tech-laptop-lid (tech, postOn 2027-01-01 postAt 14:00 IST)
 
 IDEA: You do not have to shut a laptop down every night: closing the lid puts it to sleep and your work waits. Away for days, shut it down. On Windows, check what the lid is set to do.
 STEP: Made in Blender by thread "Rethink the Tech channel". The coordinator passed the small cut. Final render done 27 Dec; three wide caption lines were then split in two and the film finished again.

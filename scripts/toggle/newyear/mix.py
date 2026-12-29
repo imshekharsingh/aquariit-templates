@@ -37,11 +37,8 @@ ck=start(flt(load('418229')[int(.62*SR):],250,9000))[:int(.30*SR)];u=np.arange(l
 dr=flt(load('426266'),110,2500);j=int(1.95*SR);dr=start(dr[j:j+int(.45*SR)])[:int(.22*SR)];u=np.arange(len(dr))/SR;dr=dr*np.exp(-u/.05)[:,None];dr/=abs(dr).max()
 def flip(t0,s_,pan,v_):
     pn=np.array([1-pan,1+pan]);x=pitch(np.pad(ck,((0,6000),(0,0))),-3+s_)[:int(.30*SR)];add('catch',x*pn*db(-8+v_),t0+.50);x=pitch(np.pad(dr,((0,6000),(0,0))),s_)[:int(.22*SR)];add('drawer',x*pn*db(-9+v_),t0+.50)
-for k in range(4):flip(.12+.42*k,k,[.25,-.25,.25,-.25][k],k*.8);flip(5.25+.30*k,3-k,[-.25,.25,-.25,.25][k],-2)
-b=start(flt(load('388310')[int(2.9*SR):],250,9000));b/=abs(b).max();n=int(3.2*SR);u=np.arange(n)/SR;add('chime',b[:n]*(1-ss(1.6,3.1,u))[:,None]*db(-7),1.95)
-f=flt(load('394174'),110,3500);f/=abs(f).max()
-for d,s_,v_,p_ in((2.35,0,-6,-.3),(3.05,-3,-7,.35),(3.45,2,-8,-.1),(4.15,-1,-9,.2)):
-    x=pitch(f,s_)[:int(1.2*SR)];u=np.arange(len(x))/SR;x=x*(1-ss(.8,1.15,u))[:,None];add('fireworks',x*np.array([1-p_,1+p_])*db(v_),d)
+for k in range(4):flip(-.17+.44*k,k,[.25,-.25,.25,-.25][k],k*.8);flip(5.15+.32*k,3-k,[-.25,.25,-.25,.25][k],-2)
+b=start(flt(load('388310')[int(2.9*SR):],250,9000));b/=abs(b).max();n=int(3.2*SR);u=np.arange(n)/SR;add('chime',b[:n]*(1-ss(1.6,3.1,u))[:,None]*db(-7),1.70)
 m=sum(lay.values());G=10**(float(open('gain').read())/20)
 e=maximum_filter1d(abs(m*G).max(1),int(.060*SR),mode='wrap');q=uniform_filter1d(np.minimum(1,.70/np.maximum(e,1e-9)),int(.060*SR),mode='wrap');m=np.clip(m*G*q[:,None],-.76,.76)
 assert np.isfinite(m).all();print('limiter',round(20*np.log10(q.min()),1),'seam',abs(m[0]-m[-1]).max());wavfile.write('mix.wav',SR,(m*32767).astype('int16'))

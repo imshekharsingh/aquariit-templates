@@ -1,4 +1,4 @@
-# Review: showreel-tech-megapixels (tech, postOn 2027-01-01 postAt 14:00 IST)
+# Review: showreel-tech-megapixels (tech, postOn 2027-01-07 postAt 14:00 IST)
 
 IDEA: Why a 200 megapixel phone usually saves 12 megapixel photos: sixteen tiny pixels work as one to catch more light. The full 200 is for bright daylight, cropping and big prints, so the number alone isn't worth paying for.
 STEP: Made in Blender by thread "Build the power bank Tech reel" (24 Dec); every shot checked in larger stills 25 Dec.

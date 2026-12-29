@@ -62,7 +62,7 @@ const cat = catalogue(), marks = await safe('posted marks', async () => (await s
 const board = await safe('stage board', async () => (await site('/api/stage')).rows || [], []);
 const perf = {};   // channel -> media rows
 await safe('suggestions', async () => { const st = (await site('/api/suggest')).state || {}, of = (k) => Object.keys(st).filter((i) => st[i] === k).sort().join(', ') || 'none'; say(`SUGGESTIONS done: ${of('done')}; skipped: ${of('skip')}`); });   // what the client did with templates/studio/suggestions.json
-await safe('instagram numbers', async () => { for (const [ch, acc] of Object.entries({ web: 'webin20sec', tech: 'techin20sec', c3: 'itturns.out', story: 'onelastthing.stories', toggle: 're.toggle' })) perf[ch] = (await site('/api/perf?days=3&account=' + encodeURIComponent(acc))).media || []; }, null);
+await safe('instagram numbers', async () => { for (const [ch, acc] of Object.entries({ web: 'webin20sec', tech: 'techin20sec', c3: 'itturns.out', story: 'onelastthing.stories', toggle: 're.toggle', aquarii: 'aquariitechnologies' })) perf[ch] = (await site('/api/perf?days=3&account=' + encodeURIComponent(acc))).media || []; }, null);
 let runs = [];
 try { runs = gh(`repos/${REPO}/actions/runs?per_page=100`).workflow_runs || []; } catch (e) { blind.push('runs'); say(`  runs: cannot read (${String(e.message).split('\n')[0].slice(0, 80)})`); }
 const WF = { Showreel: 'render', 'Tech reel': 'render', 'Output QA': 'qa', 'Template pipeline': 'pipeline' };

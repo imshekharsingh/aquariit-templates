@@ -1,4 +1,4 @@
-# showreel-110-menuunder (main web reel Nº 92, post Sun 3 Jan 14:00 IST)
+# showreel-110-menuunder (main web reel Nº 89, post Thu 31 Dec 14:00 IST)
 
 ## REEL CARD (studio-handover)
 IDEA: a menu with z-index 9999 opens under a card, because the number only counts inside its header. Fix: give the header the number.
@@ -35,9 +35,9 @@ SCRIPT: Why is your menu stuck under the card? Its z-index is huge, but it only 
 8. Sound: PASS: real recorded sounds, no music
 9. Payoff: PASS: the menu opens on top
 10. Facts: PASS: MDN stacking context, tested in Chromium
-11. Post data: PASS: captions.json showreel-110-menuunder, channel web, postOn 2027-01-03 14:00, hidden true until the finish render; series Nº 92
+11. Post data: PASS: captions.json showreel-110-menuunder, channel web, postOn 2026-12-31 14:00, hidden true until the finish render; series Nº 89
 12. Review file: PASS: this file
-13. After the render: PASS: rendered with the new opening as a preview (run 52204118359), sound gate -14 LUFS, every word heard; every frame compared with a clean capture, no wrong patch; promoted to v/showreel-110-menuunder.mp4
+13. After the render: PASS: rendered again with its new number (run 52295847824), sound gate -14.0 LUFS, every word heard; frames compared with a clean capture; promoted to v/showreel-110-menuunder.mp4 (run 52298836681)
 14. Cuts: PASS: AUTO FLOW: cuts 0
 15. Dead runs: PASS: AUTO FLOW: dead runs none
 16. Continuity: PASS: one card from 0 to the end
@@ -50,18 +50,18 @@ WAIVED: TEXT-SIZE RENDER-SIZE-SPREAD SPREAD DEMO LOOK (owner chat 23 Dec, client
 ## LAB lines (2026-12-28, report only: never NOT READY by themselves)
 - LAB keyword jump: largest word 86 px at 1080 wide, 1.6x the median word (54 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
 - LAB still gap: longest stretch with no new action in the picture 2.4 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.42
-- LAB ticks: 0.37 high-band ticks a second against 2.50 picture actions a second; 34 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+- LAB ticks: 0.37 high-band ticks a second against 2.50 picture actions a second; 33 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
 - LAB sound timing: median hit offset +37 ms against its frame (sound LATE; rule: on the frame or up to about 20 ms before; references median -41 ms)
 - LAB hits over bed: median hit -20.7 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +7.8 dB, mostly the voice)
 - LAB effects against voice: -0.2 dB (estimate; the Output QA SOUND DETAIL line is the gate; rule: effects level with the voice or quieter)
 - LAB bed under voice: -35 dB (estimate) - more than 14 dB under the rule (8-14 dB under); references about -12 dB
 - LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 300 deg, saturation 10 %))
-- OWNERCHECK N7 PASS: median move 0.47 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
+- OWNERCHECK N7 PASS: median move 0.45 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
 - OWNERCHECK N14 PASS: median hit offset +37 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
-- OWNERCHECK N5 PASS: 34 % of actions have a hit, 0.37 high ticks a second (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
+- OWNERCHECK N5 PASS: 33 % of actions have a hit, 0.37 high ticks a second (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
 
-LOCAL DRAFT: PASS 3ccccd74 voice 3004848e9e20 (showreel-110-menuunder; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-28T01:07Z, 91 s)
-UI CLEAN: PASS (showreel-110-menuunder; 2026-12-28T01:06Z)
-SCRIPT CLEAR: PASS (showreel-110-menuunder; 2026-12-28T01:06Z)
-HERO IDLE: PASS (showreel-110-menuunder; 2026-12-28T01:06Z)
-HERO ACTS: PASS (showreel-110-menuunder; 2026-12-28T01:06Z)
+LOCAL DRAFT: PASS 1c0171a8 voice 3004848e9e20 (showreel-110-menuunder; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-28T11:00Z, 146 s)
+UI CLEAN: PASS (showreel-110-menuunder; 2026-12-28T10:58Z)
+SCRIPT CLEAR: PASS (showreel-110-menuunder; 2026-12-28T10:58Z)
+HERO IDLE: PASS (showreel-110-menuunder; 2026-12-28T10:58Z)
+HERO ACTS: PASS (showreel-110-menuunder; 2026-12-28T10:58Z)

@@ -10,6 +10,10 @@ let t = D - 12 * M, asked = 0; const io = { log: () => {}, sleep: async (ms) => 
 ok('it waits until 5 min after, then goes', (await wait(async () => { asked++; return { reels: [r()] }; }, io)) === 'clear' && t >= D + 5 * M && t < D + 6 * M && asked > 10);
 t = D - 60 * M; ok('nothing near: no waiting', (await wait(async () => ({ reels: [r()] }), io)) === 'clear' && t === D - 60 * M);
 t = D - 12 * M; ok('the app is broken: the release goes on within a minute, it may be the repair', (await wait(async () => { throw new Error('503'); }, io)) === 'no-answer' && t < D - 11 * M);
+{ let n = 0; const down = (at, o) => async () => { if (n++ < 2) return { reels: [r({ postAt: at, ...o })] }; throw new Error('503'); };
+  t = D - 12 * M; ok('503s during an upload: it waits until 5 min after its time, then goes', (await wait(down('14:00', { state: 'posting' }), io)) === 'no-answer' && t >= D + 5 * M && t < D + 7 * M);
+  n = 0; t = D - 12 * M; ok('... also when the upload had not started yet', (await wait(down('14:00'), io)) === 'no-answer' && t >= D + 5 * M);
+  n = 1; t = D + 30 * M; ok('503s with no upload close (one approved late was on its way): the release goes on within two minutes', (await wait(down('14:00', { state: 'posting' }), io)) === 'no-answer' && t < D + 32 * M); }
 t = D; ok('an upload that never ends does not hold a release for ever', (await wait(async () => ({ reels: [r({ state: 'posting' })] }), io)) === 'stuck');
 const app = (o = {}) => async (p) => { const v = { '/api/auto': { reels: [r()], channels: {} }, '/api/review': { reviews: {} }, '/showreels/captions.json': { a: 1 }, ...o }[p]; if (v instanceof Error) throw v; return v; }, q = { log: () => {}, sleep: async () => {} };
 ok('core: a healthy app passes, also with nothing approved', await core(app(), q) && await core(app({ '/api/auto': { reels: [], channels: {} } }), q));

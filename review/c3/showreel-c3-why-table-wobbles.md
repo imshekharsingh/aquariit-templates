@@ -1,4 +1,4 @@
-# Review: showreel-c3-why-table-wobbles (c3, postOn 2027-01-03 postAt 13:00 IST)
+# Review: showreel-c3-why-table-wobbles (c3, postOn 2027-01-08 postAt 13:00 IST)
 
 IDEA: Why does a table wobble? Often the floor is uneven, not the legs. Three legs always stand, the fourth hangs. Turned slowly on the spot, it lands on all four within a quarter turn. Sugar cubes stacked on it stay up.
 STEP: Full-size render done (588 frames, run 51863500031) and finished (run 51872368637). Checked on small frames (three a second, the fast moves closer) and four full-size frames.
@@ -18,5 +18,5 @@ CURRENT DRAFT: #1
 7. Voice: PASS: Kokoro, voice run 51569917114; every line fits its scene
 8. Sound: PASS: 6 CC0 recordings, no music; effects 17.0 dB or more under the voice; -14.0 LUFS, peak -2.6 dB. Measured, not listened to by a person yet
 10. Facts: PASS: Smithsonian Magazine (quarter turn); Baritompa, Löwen, Polster, Ross 2005 (proof for a rectangular table with even legs on continuous ground). The voice says "if the legs are even"; the caption says not over a step or a loose tile
-11. Post data: PASS: captions.json row (2027-01-03 13:00, caption, keywords, sources, cover)
+11. Post data: PASS: captions.json row (2027-01-08 13:00, caption, keywords, sources, cover)
 17. Strobes: PASS: FLOW: strobes 0, measured from the brightness of every small frame

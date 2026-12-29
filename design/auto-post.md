@@ -3,13 +3,15 @@
 Client, 23 Dec 2026 20:27 IST: "I look at the reel first, I give a quick feedback, and I decide the time when it needs to be uploaded. You take care
 of the upload." This replaces the 15:29 IST arrangement (an `armed` list in this repo plus a studio review line). **The only release is his approval
 in the app** (Approve with his day and time, kept in the app's reel_review table; any change to the video, cover or caption voids it). Every channel is
-covered: web, Tech, Turns Out, the storytelling channel and re.toggle. Each channel also has a studio switch in design/auto-post.json:
+covered: web, Tech, Turns Out, the storytelling channel, re.toggle and Aquarii Technologies. Each channel also has a studio switch in design/auto-post.json:
 - web: ON from 23 Dec 21:10 IST (approval path live; token check and a dry run of 91-iconwords-nov passed). Web trials are still posted by hand.
 - tech: ON (coordinator, 23 Dec: his approval is the guard; a held Tech reel is simply never approved).
 - c3 (Turns Out): ON.
 - story (One Last Thing, @onelastthing.stories; slot 4, secret INSTAGRAM_TOKEN_4): account connected 24 Dec; ON from 24 Dec (token check and dry run OK).
 - toggle (re.toggle, @re.toggle; slot 5, secret INSTAGRAM_TOKEN_5; reels named showreel-toggle-<n>-<name>): account made 24 Dec; ON from 24 Dec evening
   (client: first piece today; key check OK), Instagram and Shorts.
+- aquarii (Aquarii Technologies, @aquariitechnologies; slot 6, secret INSTAGRAM_TOKEN_6; reels named showreel-aquarii-<n>-<name>): account made 29 Dec;
+  OFF until its key check, YouTube connection and a dry run pass. Approved times, no queue.
 Web trials: `"trials"` in design/auto-post.json. When true, an approved trial key (trial:YYYY-MM-DD = the daily trial, trial:YYYY-MM-DD-r = a
 winner repost; reel and first line from design/trial-plan.json) is posted as an Instagram TRIAL reel (trial_params, graduation from the plan, MANUAL):
 shown to non-followers, off the grid. Its lock and state are the day's ig_trial row (not the reel's own Posted mark, which may be weeks old); its tries
@@ -115,6 +117,7 @@ reel's approval row in the app. Every token must open its own channel's account 
 ## The queue: re.toggle (client, 27 Dec 2026 20:44 IST)
 A channel with `queue_gap_min` in design/auto-post.json has no clock times. The next approved piece goes up that many minutes (120) after the channel's last upload, day or night. Nothing approved = nothing goes up, and it carries on with his next yes.
 - src/worker.js `queueOf` works out each approved piece's time and gives it to `listApprovals`, `reviewOf` and GET /api/review, so the timer, the last question before publishing, the 24-hour window and the app agree. The stored approvals are never changed.
+- **A stand-in (28 Dec):** to offer a better reel for a slot whose reel he already approved, put `"standsInFor": "<the new reel>"` on the approved one and give the new one the same `postOn`. The new one goes once he approves it for that day; not approved, sent back, held or changed = the approved one goes as approved. Never both (standIns in src/upload-core.js, also asked right before publishing). Skipped = no alert. Afterwards take the field off and give the reel that stayed behind a new day.
 - Order: first approved, first out. captions.json `onlyOn` = that day only, and first on it; `queueFrom` ("YYYY-MM-DD HH:MM") = not before.
 - The two hours count from the last real upload: a post, one he posted by hand, one running now, or the last try of a piece that failed twice (it may have reached Instagram).
 - Back to approved times: remove `queue_gap_min`. Test: scripts/qa/queue-test.mjs.

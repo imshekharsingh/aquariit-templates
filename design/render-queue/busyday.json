@@ -1,0 +1,7 @@
+{
+  "workflow": "blender.yml",
+  "posts": "2027-01-15T14:00",
+  "since": "2026-12-28T18:00",
+  "order": 101,
+  "inputs": { "scene": "busyday", "name": "busyday", "frames": "696", "samples": "18", "parts": "16", "at_once": "8", "preview": "false" }
+}

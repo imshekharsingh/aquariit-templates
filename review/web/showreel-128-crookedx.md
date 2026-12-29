@@ -44,21 +44,21 @@ SCRIPT: Why is the X on your menu button crooked? Each line turns first, then sl
 STILLS CHECK: APPROVED (builder, 27 Dec): 23 stills across the reel opened
 WAIVED: TEXT-SIZE RENDER-SIZE-SPREAD SPREAD DEMO LOOK (owner chat 23 Dec, client 09:00 IST: November look, design/nov-look.md)
 
-LOCAL DRAFT: PASS abb9a158 voice 7b831edddaf1 (showreel-128-crookedx; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-27T06:07Z, 108 s)
-UI CLEAN: PASS (showreel-128-crookedx; 2026-12-27T06:06Z)
+LOCAL DRAFT: PASS e04942a2 voice 7b831edddaf1 (showreel-128-crookedx; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-28T05:56Z, 87 s)
+UI CLEAN: PASS (showreel-128-crookedx; 2026-12-28T05:55Z)
 SCRIPT CLEAR: FAIL REPEAT
-HERO IDLE: PASS (showreel-128-crookedx; 2026-12-27T06:06Z)
-HERO ACTS: PASS (showreel-128-crookedx; 2026-12-27T06:06Z)
+HERO IDLE: PASS (showreel-128-crookedx; 2026-12-28T05:55Z)
+HERO ACTS: PASS (showreel-128-crookedx; 2026-12-28T05:55Z)
 
-## LAB lines (2026-12-27, report only: never NOT READY by themselves)
-- LAB keyword jump: largest word 134 px at 1080 wide, 1.8x the median word (39 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
+## LAB lines (2026-12-28, report only: never NOT READY by themselves)
+- LAB keyword jump: largest word 124 px at 1080 wide, 1.8x the median word (38 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
 - LAB still gap: longest stretch with no new action in the picture 2.2 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.33
-- LAB ticks: 0.26 high-band ticks a second against 2.69 picture actions a second; 14 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
-- LAB sound timing: median hit offset +9 ms against its frame (sound LATE; rule: on the frame or up to about 20 ms before; references median -41 ms)
+- LAB ticks: 0.26 high-band ticks a second against 2.73 picture actions a second; 12 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+- LAB sound timing: median hit offset +0 ms against its frame (on target; rule: on the frame or up to about 20 ms before; references median -41 ms)
 - LAB hits over bed: median hit -12.4 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +9.8 dB, mostly the voice)
 - LAB effects against voice: -20.7 dB (estimate; the Output QA SOUND DETAIL line is the gate; rule: effects level with the voice or quieter)
 - LAB bed under voice: -36 dB (estimate) - more than 14 dB under the rule (8-14 dB under); references about -12 dB
-- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 0 deg, saturation 11 %))
+- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 270 deg, saturation 9 %))
 - OWNERCHECK N7 PASS: median move 0.33 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
-- OWNERCHECK N14 PASS: median hit offset +9 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
-- OWNERCHECK N5 WARN: only 14 % of picture actions have a hit within 80 ms (rule 20 % or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
+- OWNERCHECK N14 PASS: median hit offset +0 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
+- OWNERCHECK N5 FAIL: only 12 % of picture actions have a hit within 80 ms (rule 20 % or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)

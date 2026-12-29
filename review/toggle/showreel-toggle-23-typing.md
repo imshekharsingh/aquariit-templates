@@ -6,7 +6,7 @@ IDEA: Three violet dots swell out of a soft white speech bubble one after anothe
 4. No overlap: PASS: OVERLAP: none (frames looked at full size)
 6. Subtitles: PASS: no narration; the title is on screen
 7. Voice: PASS: VOICE: none. No narrator: fits, nothing to pace
-8. Sound: PASS: 1 real recordings, all CC0 (single keys on a computer keyboard), placed on the frames they belong to. -19.0 LUFS, peak -3.1 dBFS. Read on meters; nobody in the studio has heard it
+8. Sound: PASS: 1 real recordings, all CC0 (one drop of water, slowed and bent), placed on the frames they belong to. -19.2 LUFS, peak -3.0 dBFS. Read on meters; nobody in the studio has heard it
 10. Facts: PASS: no claims; an invented screen, no real product or brand
 11. Post data: PASS: caption, concept, 6 keywords, 5 hashtags, cover and Shorts words in app.json
 17. Strobes: PASS: FLOW: strobes 0 (three dots rise and sink one after another, about a second each way; nothing flashes, and the loop's join is no bigger than an ordinary frame step)

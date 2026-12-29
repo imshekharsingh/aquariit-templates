@@ -1,0 +1,179 @@
+{
+ "name": "showreel-131-noask",
+ "seek": "scripts/explainer/131-noask.html",
+ "style": "Main web reel Sat 2 Jan, one real 3D object. On the back of a camera a finger taps Yes in the same popup until no photos are left. Then the undo way in three small motions: the photo shrinks into its place, a line runs down for five seconds, undo brings the photo back to the same spot.",
+ "dur": 20.7,
+ "fps": 60,
+ "grain": 4,
+ "vignette": true,
+ "cover": 1,
+ "voice": {
+  "text": "Why do good apps skip; are you sure? Because we tap yes without reading. One: the photo shrinks, so you see what went. Two: a line gives you five seconds. Three: undo puts it back in the same place. Send this to whoever added that question.",
+  "voice": "af_heart",
+  "speed": 0.88,
+  "gap": [
+   0.35,
+   0.75,
+   0.92,
+   0.89,
+   0.81
+  ]
+ },
+ "caption": "Skip the \"Are you sure?\" popup. Offer undo instead 📷 Ask too often and people press Yes without reading, so the question protects nobody.\n\nThree small motions do the job:\n\n1. The photo shrinks, and its place stays empty\n.photo { transition: scale .3s; }\n.photo.gone { scale: 0; }\n\n2. A line shows how long undo is there\n.line { transform-origin: left; animation: shrink 5s linear forwards; }\n@keyframes shrink { to { scale: 0 1; } }\n\n3. Undo takes the class off, and the photo grows back in the same place\nphoto.classList.remove('gone');\n\nDelete it for real only when the line has run out. Stop the line while someone's finger, mouse or keyboard is on the message, and give people longer if they need it.\n\nIt can't be undone, like a payment? Then do ask, and say what will happen.\n\nSource: Nielsen Norman Group, Confirmation Dialogs.\n\nSend this to whoever added that popup.\n\nFollow for a one-line fix every day.\nWhich popup would you delete first? 👇",
+ "keywords": [
+  "undo instead of confirm",
+  "confirmation dialog ux",
+  "css scale transition",
+  "undo toast css",
+  "ui micro interactions",
+  "web design",
+  "css"
+ ],
+ "hashtags": [
+  "#uxdesign",
+  "#uidesign",
+  "#microinteractions",
+  "#webdev",
+  "#css"
+ ],
+ "sources": [
+  {
+   "url": "https://www.nngroup.com/articles/confirmation-dialog/",
+   "note": "warn too often and people stop paying attention and press Yes without thinking; offer undo"
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/scale",
+   "note": "the scale property and its transition"
+  }
+ ],
+ "series": {
+  "n": 91,
+  "label": "THREE SMALL MOTIONS",
+  "hot": "#ffb547"
+ },
+ "qa": {
+  "subject": [
+   18,
+   262,
+   522,
+   646
+  ],
+  "palette": {
+   "look": "none",
+   "ground": [
+    "#17131a",
+    "#1b1512"
+   ],
+   "lead": "#ffb547",
+   "support": [
+    "#202128",
+    "#f0dfbb",
+    "#6b4230"
+   ],
+   "text": "#f6f2ea",
+   "hot": "#e2493a"
+  },
+  "focus": {
+   "demo": [
+    18,
+    262,
+    522,
+    646
+   ],
+   "subject": [
+    18,
+    262,
+    522,
+    646
+   ],
+   "from": 2.6,
+   "to": 8.6
+  },
+  "edges_ok": [
+   {
+    "from": 0,
+    "to": 25,
+    "sides": [
+     "left",
+     "right"
+    ],
+    "why": "one real object: the camera runs off both sides of the picture, as it would in a photo; no words or buttons near the edge"
+   }
+  ]
+ },
+ "max_len": 25,
+ "sound": "real",
+ "capture": {
+  "noGpu": true
+ },
+ "calm": {
+  "dur": 18,
+  "beats": [
+   [
+    0,
+    4.588272727272727,
+    "the question"
+   ],
+   [
+    4.588272727272727,
+    12.964659090909091,
+    "three small motions"
+   ],
+   [
+    12.964659090909091,
+    18,
+    "all together"
+   ]
+  ],
+  "steps": [
+   [
+    0,
+    4.588272727272727
+   ],
+   [
+    4.588272727272727,
+    7.690795454545456
+   ],
+   [
+    7.690795454545456,
+    10.056034090909092
+   ],
+   [
+    10.056034090909092,
+    12.964659090909091
+   ],
+   [
+    12.964659090909091,
+    18,
+    "loop"
+   ]
+  ],
+  "moves": [
+   [
+    2.109647727272727,
+    2.659647727272727,
+    "headline: the caption takes its place"
+   ],
+   [
+    0,
+    3.0382727272727275,
+    "six quick yes taps"
+   ],
+   [
+    5.188272727272727,
+    6.088272727272727,
+    "the photo shrinks"
+   ],
+   [
+    7.790795454545456,
+    8.140795454545456,
+    "the line comes in"
+   ],
+   [
+    10.086034090909092,
+    11.28603409090909,
+    "undo"
+   ]
+  ]
+ }
+}

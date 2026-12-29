@@ -6,7 +6,7 @@
 <title>Why do some apps feel so good to tap?</title>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Inter:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
-/* @webin20sec main web reel Nº 94 (Tue 5 Jan 2027): "Why do some apps feel so good to tap?" in the November look (design/nov-look.md, house
+/* @webin20sec main web reel Nº 87 (Tue 5 Jan 2027): "Why do some apps feel so good to tap?" in the November look (design/nov-look.md, house
    web-nov-classic). The return of three small motions in slow motion (30-alive, 31-menus, 32-waiting, 40-expensive; last made 18 Nov): each one once at real
    speed, then four times slower, with its CSS. The curves drawn here are the ones in the caption (checked in Chromium 159, 27 Dec): a button that gives
    (scale .92, back on cubic-bezier(.34,1.56,.64,1)), a wrong code that shakes, cards that arrive 70 ms apart. Every frame a pure function of t. */
@@ -126,8 +126,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     // ---- the question: holds until it is complete, then leaves ----
     var gone = io(P(t, A.leave, A.leave + .35));
     [].forEach.call($('hook').querySelectorAll('.ln > span'), function(sp, i){
-      var s = WORDS[i] ? WORDS[i].s - LEAD : 0, k = out(P(t, s, s + .26));
-      sp.style.opacity = (.62 + .38 * cl((t - s) * 9)) * (1 - gone); sp.style.transform = 'translateY(' + (-(k * (1 - k)) * 24 - gone * 24) + 'px)'; });   // the whole question stands at frame 0, each word lights as it is said
+      sp.style.opacity = 1 - gone; sp.style.transform = 'translateY(' + (-gone * 24) + 'px)'; });   // the whole question stands still, at full strength, from frame 0
     // ---- the card: under the question first, up to the top when it leaves ----
     var rise = io(P(t, A.leave + .05, A.leave + .5)), dev = $('dev'), top = mix(270, 176, rise), ph = -1;
     dev.style.cssText = 'left:36px;width:468px;top:' + top.toFixed(1) + 'px;height:364px';

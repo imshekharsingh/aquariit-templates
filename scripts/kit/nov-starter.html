@@ -7,7 +7,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Inter:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
 /* THE NOVEMBER OPENING (design/nov-look.md, house web-nov-classic). Made by: node scripts/starter.mjs web <slug> --nov
-   What is ready: the whole question dim at frame 0 and lit word by word, the small card under it already doing the fault, the card rising when the
+   What is ready: the whole question at full strength from frame 0, each word rising a little as it is said, the small card under it already doing the fault, the card rising when the
    question leaves, the deck, the rule typing itself, captions, sound cues, and every time taken from the spoken words (window.setVoice).
    What is yours: the object, the fault and the fix. The object here (a price that loads late and shoves the button) is only an example.
    Every frame is a pure function of t. */
@@ -145,7 +145,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     var gone = io(P(t, A.leave, A.leave + .35));
     [].forEach.call($('hook').querySelectorAll('.ln > span'), function(sp, i){
       var s = WORDS[i] ? WORDS[i].s - LEAD : 0, k = out(P(t, s, s + .22));
-      sp.style.opacity = (mix(.62, 1, k) * (1 - gone)).toFixed(3); sp.style.transform = 'translateY(' + ((1 - k) * 6 - gone * 24).toFixed(1) + 'px)'; });
+      sp.style.opacity = (1 - gone).toFixed(3); sp.style.transform = 'translateY(' + ((1 - k) * 6 - gone * 24).toFixed(1) + 'px)'; });
     var rise = io(P(t, A.leave + .25, A.leave + .7)), fixed = t >= A.now - .3, codeK = io(P(t, A.fix - .35, A.fix + .15)) * (1 - io(P(t, A.now - .45, A.now - .1)));
     var one = DECK === 'one', codeIn = io(P(t, A.fix - .35, A.fix + .15)) * (1 - io(P(t, A.now - .45, A.now - .1))), endIn = io(P(t, A.works - .35, A.works - .05)), H = one ? 420 - 134 * codeIn - 86 * endIn : 286;
     if (one) { $('scr').style.height = $('rw').style.height = H.toFixed(1) + 'px'; $('zm').style.height = '420px'; $('zm').style.transformOrigin = '50% 0'; $('zm').style.transform = 'scale(' + (H / 420).toFixed(4) + ')'; }   // one big part: the card gives way only to the code
