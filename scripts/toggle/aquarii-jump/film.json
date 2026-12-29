@@ -1,0 +1,81 @@
+{
+ "pictures": "scenes7.py",
+ "lines": [
+  {
+   "scene": "jumpq",
+   "say": "Ever tapped the wrong button?",
+   "cap": [
+    [
+     "Ever tapped the",
+     "wrong button?"
+    ]
+   ]
+  },
+  {
+   "scene": "misstap",
+   "say": "Why do pages jump? Something arrives late, like this advert.",
+   "cap": [
+    [
+     "Why do pages {o:jump?}"
+    ],
+    [
+     "Something arrives late,"
+    ],
+    [
+     "like {o:this advert.}"
+    ]
+   ]
+  },
+  {
+   "scene": "shove",
+   "say": "Nobody kept a place for it, so everyone else has to move.",
+   "cap": [
+    [
+     "Nobody kept",
+     "a place for it,"
+    ],
+    [
+     "so everyone else",
+     "{o:has to move.}"
+    ]
+   ]
+  },
+  {
+   "scene": "kept",
+   "say": "So keep its place free. When it turns up, nothing moves.",
+   "cap": [
+    [
+     "So {b:keep its place free.}"
+    ],
+    [
+     "When it turns up,",
+     "{b:nothing moves.}"
+    ]
+   ]
+  },
+  {
+   "scene": "landed",
+   "say": "Now your tap lands where you meant it.",
+   "cap": [
+    [
+     "Now {b:your tap lands}",
+     "where you meant it."
+    ]
+   ]
+  },
+  {
+   "scene": "calm",
+   "say": "Does your website jump around? Message us your website link.",
+   "cap": [
+    [
+     "Does your website",
+     "{o:jump around?}"
+    ],
+    [
+     "{b:Message us}",
+     "your website link."
+    ]
+   ]
+  }
+ ]
+}
