@@ -19,7 +19,7 @@
    0.8
   ]
  },
- "caption": "Three small motions for the seconds your app needs to load ⏳\n\n1. The button fills while it works\n.fill { scale: var(--done) 1; transform-origin: left; transition: scale .3s; }\nSet --done from 0 to 1 as the work moves on.\n\n2. Grey shapes hold every place, so nothing jumps\np:empty { min-height: 1lh; background: #343a47; }\n\n3. The photo starts as its own colours, then it sharpens. Load a tiny copy first and blur it\n.photo { filter: blur(20px); transition: filter 1s; }\n.photo.loaded { filter: none; }\n\nNone of them makes the app faster. They show that something is happening, and where it will land.\n\nSources: MDN, :empty, lh and filter.\n\nSend these to whoever built the app you wait for.\n\nFollow for a one-line fix every day.\nWhich app keeps you waiting the most? 👇",
+ "caption": "Three small motions for the seconds your app needs to load ⏳\n\n1. The button fills while it works\n.fill { scale: var(--done) 1; transform-origin: left; transition: scale .3s; }\nSet --done from 0 to 1 as the work moves on.\n\n2. Grey shapes hold every place, so nothing jumps\np:empty { min-height: 1lh; background: #343a47; }\n\n3. The photo starts as its own colours, then it sharpens. Load a tiny copy first and blur it\n.photo { filter: blur(20px); transition: filter 1s; }\n.photo.loaded { filter: none; }\n\nNone of them makes the app faster. They show that something is happening, and where it will land.\n\nSources: MDN, :empty, lh and filter.\n\nSend these to whoever built the app you wait for.\n\nFollow for small motions that feel good.\nWhich app keeps you waiting the most? 👇",
  "keywords": [
   "loading animation css",
   "skeleton screen css",
@@ -47,9 +47,9 @@
   }
  ],
  "series": {
-  "n": 97,
   "label": "THREE SMALL MOTIONS",
-  "hot": "#ffb547"
+  "hot": "#ffb547",
+  "follow": "small motions that feel good"
  },
  "qa": {
   "subject": [
@@ -107,51 +107,51 @@
   "noGpu": true
  },
  "calm": {
-  "dur": 21.29,
+  "dur": 21.282,
   "beats": [
    [
     0,
-    2.928,
+    2.9259999999999997,
     "the question"
    ],
    [
-    2.928,
-    16.49,
+    2.9259999999999997,
+    16.482,
     "three small motions"
    ],
    [
-    16.49,
-    21.29,
+    16.482,
+    21.282,
     "all together"
    ]
   ],
   "steps": [
    [
     0,
-    2.928
+    2.9259999999999997
    ],
    [
-    2.928,
-    7.308999999999999
+    2.9259999999999997,
+    7.302
    ],
    [
-    7.308999999999999,
-    11.66
+    7.302,
+    11.652000000000001
    ],
    [
-    11.66,
-    16.49
+    11.652000000000001,
+    16.482
    ],
    [
-    16.49,
-    21.29,
+    16.482,
+    21.282,
     "loop"
    ]
   ],
   "moves": [
    [
-    2.778,
-    3.3280000000000003,
+    2.776,
+    3.3259999999999996,
     "headline: the caption takes its place"
    ],
    [
@@ -160,28 +160,28 @@
     "one search at real speed"
    ],
    [
-    17.29,
-    18.54,
+    17.282,
+    18.532,
     "the search again"
    ],
    [
-    19.439999999999998,
-    20.689999999999998,
+    19.432,
+    20.682,
     "and back to the first recipe, so the film loops"
    ],
    [
-    3.865,
-    5.765000000000001,
+    3.864,
+    5.764,
     "the button fills"
    ],
    [
-    8.534,
-    9.734,
+    8.527,
+    9.726999999999999,
     "grey shapes hold the places, the words land in them"
    ],
    [
-    13.51,
-    15.422,
+    13.502,
+    15.414,
     "colours first, then the photo sharpens"
    ]
   ]
