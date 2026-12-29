@@ -13270,7 +13270,13 @@
   "channel": "web",
   "postOn": "2026-12-30",
   "postAt": "13:00",
-  "hidden": true,
+  "hidden": false,
+  "looked": {
+   "ok": true,
+   "line": "The café's pin stands in the duck pond, and in the sea when you zoom out. One line puts its tip on the café and keeps it there. Please play it with sound.",
+   "by": "coordinator 29 Dec 20:01 IST (frames)",
+   "at": "2026-12-29T14:31:00Z"
+  },
   "askNote": "New trial. Please play it with sound. The studio checked the picture and the cover, but nobody has listened to the sound.",
   "caption": "The café pin is standing in the duck pond? 🦆 Zoom out, and the same pin is standing in the sea.\n\nThe map knows where the café is. But the web places a box by its top left corner, and the tip of a pin is at the bottom, in the middle. The gap between the two never shrinks when you zoom out, so on a small map it's a whole beach.\n\nOne line moves the tip onto the spot:\n\n.pin {\n  position: absolute;\n  left: 40%;\n  top: 30%;\n  translate: -50% -100%;\n}\n\nleft and top are the café. Then half the pin's own width to the left, and its full height up.\n\nThis is for pins you place yourself. Map libraries often have a setting for it, look for \"anchor\".\n\nSource: MDN, translate.\n\nFollow for a one-line fix every day.\nYou're lost and the pin looks wrong. A, trust the map, or B, trust your own eyes? 👇",
   "aiLabel": false,

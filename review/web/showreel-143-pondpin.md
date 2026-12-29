@@ -35,6 +35,7 @@ SCRIPT: Why is the café pin standing in the pond? Zoom right out, it lands in t
 10. Facts: PASS: MDN translate; measured in Chromium 29 Dec
 11. Post data: PASS: captions.json showreel-143-pondpin, channel web, postOn 2026-12-30 13:00; trial, no series number
 12. Review file: PASS: this file
+13. After the render: PASS: builder opened six frames and the cover of the stored film, 29 Dec; 46 of 46 words heard, -14.0 LUFS, true peak -2.8 dBTP; coordinator passed the frames 20:01 IST; sound not heard by anyone
 16. Continuity: PASS: the same pin and town from 0 to the end
 17. Strobes: PASS: AUTO FLOW: strobes 0
 18. Element sound (web): PASS: every move has a cue (buildCues)
@@ -60,3 +61,5 @@ UI CLEAN: FAIL
 SCRIPT CLEAR: PASS (showreel-143-pondpin; 2026-12-29T14:11Z)
 HERO IDLE: PASS (showreel-143-pondpin; 2026-12-29T14:11Z)
 HERO ACTS: PASS (showreel-143-pondpin; 2026-12-29T14:11Z)
+
+WATCHED: OK (builder, 29 Dec): 24 moments of the draft and six frames of the finished film, as stills; sound checked by meters only, nobody has listened to it
