@@ -17,10 +17,17 @@ Format (at most 6 lines):
 - All three stay hidden until the finished film is checked.
 ## 29 Dec 2026 ~11:30 IST · claude/project-thread-hubgp9 · 135 back on Wed 6 Jan, Nº 95
 - 135-popcornpick keeps Wed 6 Jan and Nº 95: the move to Thu 7 Jan is undone, no new render needed, the stored film is right. From 1 Jan web's main films show three small motions (coordinator, "Run web"); 135 will stand in for the popups film that day and 134 for 137-goodpause on Mon 4 Jan. Those threads set standsInFor in their own releases.
+## 29 Dec 2026 ~11:25 IST · claude/tech-check-captions · Tech: captions end on a check to do now, two dates change
+- Direction for the week (growth thread, agreed with the coordinator): one finished Tech film a day, nothing new built. Judged Wed 6 Jan on sends per 1,000 reached.
+- The ten captions not approved yet (31 Dec to 9 Jan) drop "Send this to ..." (one send from the last five films) and end on a check people can do at once. Approved captions stay as they are.
+- Router film moves to Sun 3 Jan, air fryer to Wed 6 Jan. Films, covers and render dates are unchanged.
 
 ## 29 Dec 2026 ~11:15 IST · claude/project-thread-hubgp9 · 135 moves to Thu 7 Jan, Nº 96
 - 135-popcornpick: Thu 7 Jan, Nº 96 in film and cover (Wed 6 belongs to 138-tvcinema, coordinator). Hidden until the new render is stored; the stored film still says Nº 95. It no longer stands against 119.
 - 134-glasssheet stays on Mon 4 Jan, Nº 93, in the app for approval; 126 stands in.
+## 29 Dec 2026 ~11:20 IST · claude/project-thread-bauu45 · One Last Thing: life questions in the captions, two films swap days
+- New direction (coordinator, 29 Dec): stories of two people, a misunderstanding and a kind turn. "First night alone" moves to Sun 3 Jan, the red glove to Tue 5 Jan. Films, covers and Shorts text are unchanged.
+- Eleven captions of films not yet approved lose "Send this to ..." and end with one question people can answer from their own life. Approved captions (wrong button, Mum's soup) are untouched. Judged Wed 6 Jan by sends per 1,000 reached.
 
 ## 29 Dec 2026 ~11:15 IST · claude/project-thread-hz8qq0 · 133 up for approval on Fri 1 January; two more films to send into the queue
 - 133-easyslide (Nº 90) is stored and shown for the client's approval; 124-popvanish steps back once it is approved (standsInFor).
@@ -5915,3 +5922,6 @@ showreel-c3-why-escalator-brushes (Blender finish run 51511564870, 26.0 s, 38,63
 - 29 Dec (access thread): approved by the client 29 Dec 9:28 IST: MODE "live" for the small upload timer (wrangler.uploads.jsonc). Trial 28-29 Dec: 16 of 16 starts matched the app timer. Back: MODE "dry".
 - 29 Dec 10:20 IST (app thread): Aquarii Technologies film 1 (showreel-aquarii-1-busiest-day), today Tue 29 Dec 18:30, for approval. Its uploads are still off: the app says an approved film waits until they are on (auto-post.json "soon"; take it off when "on" becomes true). Made with Toggle film like the Blender pieces.
 - 29 Dec (uploads thread): picture posts, step 1: pictures.yml and scripts/pictures.mjs bring a locked set of slides into the private store. Nothing uses them yet; no upload code changes.
+- 29 Dec ~11:30 IST (Turns Out): wobbly table to Mon 4 Jan, teapot to Fri 8 Jan (channel direction 30 Dec-5 Jan: tricks people can use go first). Eight captions not approved yet now open with the useful part; film, sources and closing lines unchanged. The ketchup film (scripts/blender/ketchup.py, not rendered) waits.
+- 29 Dec (uploads thread): re.toggle goes from every two hours to one approved piece a day at 7 PM IST ("queue_at" in design/auto-post.json); 31 Dec has two (Snooze 7 PM, New Year 11 PM). The studio order is queueNo in captions.json. Approvals stay valid. Back: remove "queue_at".
+- 29 Dec (uploads thread): Aquarii Technologies is switched on for Instagram and Shorts after its key check, YouTube check and the first film's dry run passed. Only his approval in the app releases a film.
