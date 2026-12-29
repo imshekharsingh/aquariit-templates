@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Join the studio</title>
+<meta name="theme-color" content="#0c0c0e">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Studio team">
+<link rel="manifest" href="/team/manifest.webmanifest">
+<link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,650&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<!-- The invitation: the code sits after # in the link, so it never reaches a log or a link preview. src/people.js -->
+<style>
+:root { --bg: #0c0c0e; --s1: #151518; --s2: #1c1c20; --s3: #26262b; --line: #2a2a30; --tx: #f4f2ee; --tx2: #b9b6b0; --mut: #96938d; --good: #5fd39a; --warn: #f2be4a; --bad: #ff8a7a;
+  --web: #ff5b3a; --tech: #6b93ff; --c3: #f2be4a; --story: #c9a2ff; --toggle: #7fd8d0; --disp: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif; --ui: 'Instrument Sans', ui-sans-serif, -apple-system, system-ui, sans-serif; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; }
+html, body { margin: 0; background: var(--bg); color: var(--tx); font: 400 16px/1.45 var(--ui); -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p { margin: 0; }
+h1, h2 { font-family: var(--disp); font-weight: 650; letter-spacing: -.02em; line-height: 1.1; text-wrap: balance; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { border: 0; background: none; padding: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--tx); outline-offset: 2px; }
+.btn { min-height: 48px; padding: 0 20px; border-radius: 999px; background: var(--s3); font-weight: 600; }
+.btn.go { background: var(--tx); color: #111; }
+.btn:disabled { opacity: .5; }
+.quiet { min-height: 44px; color: var(--tx2); text-decoration: underline; text-underline-offset: 3px; }
+input, select, textarea { min-height: 48px; width: 100%; padding: 10px 14px; border-radius: 12px; border: 1px solid #45454d; background: var(--s2); }
+textarea { min-height: 84px; resize: vertical; }
+.err { color: var(--bad); }
+.toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 20px); max-width: calc(100vw - 32px); padding: 12px 18px; border-radius: 14px; background: var(--tx); color: #111; font-weight: 500; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; z-index: 9; }
+.toast.on { opacity: 1; transform: translate(-50%, 0); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+main { min-height: 100vh; min-height: 100dvh; display: grid; align-content: center; gap: 16px; width: min(420px, 100%); margin: auto; padding: 32px 22px; }
+h1 { font-size: 2.2rem; }
+form { display: grid; gap: 14px; margin-top: 8px; }
+label { display: grid; gap: 6px; font-weight: 500; }
+label input { font-size: 1.2rem; letter-spacing: .06em; }
+main > p { color: var(--tx2); }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="h">Join the studio</h1>
+  <p id="sub">Type the code you were given.</p>
+  <form id="f">
+    <label id="lab">Code<input id="code" name="code" type="text" autocomplete="one-time-code" autocapitalize="characters" spellcheck="false" maxlength="30" placeholder="ABCD-EFGH-JKMN"></label>
+    <p class="err" id="err" role="alert"></p>
+    <button class="btn go" id="go" type="submit">Join</button>
+  </form>
+</main>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); }, link = '';
+  function read(){ var c = decodeURIComponent(location.hash.slice(1)); if (!c) return; link = c; $('lab').hidden = true; $('sub').textContent = 'You\u2019ve been invited. Press Join and this device stays signed in, with no password.'; }
+  read(); addEventListener('hashchange', read);
+  $('f').addEventListener('submit', function(e){ e.preventDefault(); var b = $('go'); $('err').textContent = '';
+    var code = link || $('code').value.trim(); if (!code) { $('err').textContent = 'Type the code first.'; $('code').focus(); return; }
+    b.disabled = true; b.textContent = 'Joining\u2026';
+    fetch('/team/api/join', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'reel' }, body: JSON.stringify({ code: code }) })
+      .then(function(r){ return r.json().then(function(j){ if (!r.ok) throw j; return j; }); })
+      .then(function(){ location.replace('/team/'); })
+      .catch(function(j){ b.disabled = false; b.textContent = 'Join'; $('err').textContent = (j && j.error && j.message) || 'No connection. Try again.'; if (j && j.error === 'code') { link = ''; $('lab').hidden = false; $('sub').textContent = 'Type a new code, or open a new link.'; } }); });
+})();
+</script>
+</body>
+</html>
