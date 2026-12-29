@@ -6005,3 +6005,4 @@ showreel-c3-why-escalator-brushes (Blender finish run 51511564870, 26.0 s, 38,63
 - 29 Dec 13:36 IST (app thread): Aquarii Technologies film 6 (showreel-aquarii-6-padlock), 2027-01-01 13:00, for approval.
 - 29 Dec 13:55 IST (app thread): Aquarii Technologies film 7 (showreel-aquarii-7-password), 2027-01-03 13:00, for approval.
 - 29 Dec 14:26 IST (app thread): Aquarii Technologies film 8 (showreel-aquarii-8-allow), 2027-01-05 13:00, for approval.
+- 29 Dec 2026 ~15:00 IST (web build thread): showreel-136-badgespill rendered, stored and shown in the app for approval, web trial Fri 1 Jan 12:00.
