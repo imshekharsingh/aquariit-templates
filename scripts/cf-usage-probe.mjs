@@ -1,13 +1,8 @@
-import { open } from './store-cleanup.mjs';
 const API='https://api.cloudflare.com/client/v4',H={Authorization:'Bearer '+process.env.CLOUDFLARE_API_TOKEN,'Content-Type':'application/json'};
 const A=(await(await fetch(API+'/accounts',{headers:H})).json()).result[0].id;
-const bad=[];const g=async q=>{let t='';for(let i=0;i<5;i++){try{const r=await fetch(API+'/graphql',{method:'POST',headers:H,body:JSON.stringify({query:`{viewer{accounts(filter:{accountTag:"${A}"}){${q}}}}`})});t=await r.text();const j=JSON.parse(t);if(j.data)return j;bad.push(t.slice(0,200))}catch(e){bad.push(String(e.message).slice(0,80)+' '+t.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').slice(0,200))}await new Promise(r=>setTimeout(r,4000))}return{errors:t.slice(0,300)}};
-const out={now:new Date().toISOString(),s:[],q:[]};const t0=Date.parse('2026-12-28T03:30:00Z');
-for(let t=t0;t<Date.now();t+=4*36e5)out.s.push(await g(`workersInvocationsScheduled(limit:2000,filter:{datetime_geq:"${new Date(t).toISOString().slice(0,19)}Z",datetime_lt:"${new Date(t+4*36e5).toISOString().slice(0,19)}Z"}){scriptName cron status cpuTimeUs datetime}`));
-out.w=await g(`workersInvocationsAdaptive(limit:3000,filter:{datetime_geq:"2026-12-28T03:30:00Z"}){dimensions{scriptName status datetimeHour}sum{requests errors}quantiles{cpuTimeP50 cpuTimeP99}}`);
-for(const d of ['2026-12-28','2026-12-29'])out.q.push(await g(`d1QueriesAdaptiveGroups(limit:1000,filter:{date:"${d}"},orderBy:[sum_rowsRead_DESC]){count dimensions{query}sum{rowsRead rowsWritten}}`));
-out.d=await g(`d1AnalyticsAdaptiveGroups(limit:100,filter:{date_geq:"2026-12-27"}){dimensions{date}sum{rowsRead rowsWritten}}`);
-const c=await open();const f=await c.list();out.store={n:f.length,gb:f.reduce((s,x)=>s+x.size,0)/1e9};
-out.beat=await c.q('SELECT * FROM upload_beat');out.log=await c.q('SELECT * FROM upload_log ORDER BY at');
-out.pub=await c.q("SELECT reel, ch, state, at, started FROM ig_publish WHERE at > '2026-12-28T03:00'");out.tri=await c.q("SELECT day, reel, state, at, started FROM ig_trial WHERE at > '2026-12-28T03:00'");out.n=await c.q("SELECT state, count(*) n FROM reel_review GROUP BY state");
-out.bad=bad;console.log('USAGE w.json '+Buffer.from(JSON.stringify(out).replaceAll(A,'x').padEnd(400)).toString('base64'));
+const g=async q=>{for(let i=0;i<5;i++){try{const j=await(await fetch(API+'/graphql',{method:'POST',headers:H,body:JSON.stringify({query:`{viewer{accounts(filter:{accountTag:"${A}"}){${q}}}}`})})).json();if(j.data)return j;if(i==4)return j}catch{}await new Promise(r=>setTimeout(r,3000))}};
+const out={now:new Date().toISOString(),h:[]};
+out.r=await g(`workersInvocationsAdaptive(limit:3000,filter:{datetime_geq:"2026-12-27T00:00:00Z"}){dimensions{scriptName datetimeHour}sum{requests}}`);
+out.d=await g(`d1AnalyticsAdaptiveGroups(limit:200,filter:{date_geq:"2026-12-27"}){dimensions{datetimeHour}sum{rowsRead readQueries}}`);
+for(let t=Date.parse('2026-12-27T00:00:00Z');t<Date.now();t+=36e5){const h=new Date(t).toISOString().slice(0,19)+'Z';out.h.push([h,await g(`d1QueriesAdaptiveGroups(limit:12,filter:{datetimeHour:"${h}"},orderBy:[sum_rowsRead_DESC]){count dimensions{query}sum{rowsRead}}`)])}
+console.log('USAGE w.json '+Buffer.from(JSON.stringify(out).replaceAll(A,'x').padEnd(400)).toString('base64'));
