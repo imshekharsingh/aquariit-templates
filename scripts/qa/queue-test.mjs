@@ -28,10 +28,11 @@ if (DatabaseSync) {
     return t; };
   // runs the 2-minute timer from a to b; a started job asks autoReady every minute, like ig-publish.mjs, and posts when it says yes
   const run = async (t, a, b, each = async () => {}) => { const log = [], jobs = []; const f = globalThis.fetch;
-    globalThis.fetch = async (u, o) => { if (!/ig-publish/.test(String(u))) return { status: 204, ok: true, json: async () => ({}) }; const i = JSON.parse(o.body).inputs; jobs.push({ reel: i.reel, ch: i.channel, at: now, sig: await W.reviewSig(t.env, i.reel, t.caps[i.reel]) }); return { status: 204 }; };
+    globalThis.fetch = async (u, o) => { if (!/ig-publish/.test(String(u))) return { status: 204, ok: true, json: async () => ({}) }; const i = JSON.parse(o.body).inputs; if (t.stuck && t.stuck-- > 0) return { status: 204 }; jobs.push({ reel: i.reel, ch: i.channel, at: now, sig: await W.reviewSig(t.env, i.reel, t.caps[i.reel]) }); return { status: 204 }; };
     let now = a; for (; now <= b; now += MIN) { await each(now);
       if (((now - a) / MIN) % 2 === 0) await W.autoPost(t.env, now);
       for (const j of jobs.splice(0)) { if (now - j.at < 2 * MIN) { jobs.push(j); continue; }
+        t.sql.prepare("UPDATE ig_publish SET state = 'processing', line = 'Processing' WHERE reel = ? AND state = 'queued'").run(j.reel);
         const r = await W.autoReady(t.env, t.env.DB, { key: j.reel, reel: j.reel, ch: j.ch, sig: j.sig, now }); if (r.code === 'wait') { jobs.push(j); continue; }
         if (!r.ok) { log.push(`${j.reel.slice(16)} STOP ${r.why}`); t.sql.prepare("DELETE FROM ig_publish WHERE reel = ? AND state <> 'posted'").run(j.reel); continue; }
         const st = t.outcome(j.reel, now); await t.row(j.reel, st, now + 20e3, j.ch); log.push(`${j.reel.replace('showreel-toggle-', '')} ${st === 'posted' ? '' : st + ' '}${hm(now)}`); } }
@@ -43,6 +44,7 @@ if (DatabaseSync) {
     ok('tonight: every approval still counts, with its new time', l.length === 7 && l.every((x) => x.valid) && by[SH].day + by[SH].time === '2026-12-2723:00' && by[PL].time === '01:00' && by[FO].time === '09:00', JSON.stringify(l)); ok('other channels keep the time he set', by[WEB].time === '14:00' && !by[WEB].queued);
     ok('the stored approvals are untouched', t.sql.prepare('SELECT time FROM reel_review WHERE reel = ?').get(SH).time === '12:00'); const r = await W.reviewOf(t.env, SH, t.caps, T('2026-12-27 21:20')); ok('the question before publishing has the same time', r.valid && r.time === '23:00' && r.queued && !!r.currentSig);
     const g = await run(t, T('2026-12-27 21:10'), T('2026-12-28 15:00')); ok('the night: one every two hours from 11 PM, each once, then it rests', g.join(', ') === 'shuffle 12-27 23:00, plane 12-28 01:00, brightness 12-28 03:00, record 12-28 05:00, tuning 12-28 07:00, focus 12-28 09:00, ' + WEB + ' 12-28 14:00', g.join(', ')); }
+  { const t = make(); await night(t); t.stuck = 1; const g = await run(t, T('2026-12-27 21:10'), T('2026-12-28 04:00')); ok('GitHub never ran the first job: the same piece still goes on time, the next two hours later', g.join(', ') === 'shuffle 12-27 23:00, plane 12-28 01:00, brightness 12-28 03:00', g.join(', ')); }
   { const t = make(); await t.row('showreel-toggle-lion', 'posted', T('2026-12-27 21:00')); const g = await run(t, T('2026-12-28 02:00'), T('2026-12-28 12:00'), async (n) => { if (n === T('2026-12-28 08:03')) await t.approve(TU, '2026-12-28', '20:00', '2026-12-28 08:03'); if (n === T('2026-12-28 08:20')) await t.approve(BR, '2026-12-28', '14:00', '2026-12-28 08:20'); });
     ok('nothing approved: nothing goes up; his first yes goes at once, the next two hours later', g.length === 2 && /^tuning 12-28 08:0[4-9]$/.test(g[0]) && /^brightness 12-28 10:(05|10)$/.test(g[1]), g.join(', ')); }
   { const t = make(); await night(t); t.outcome = (n) => (n === SH ? 'failed' : 'posted'); const g = await run(t, T('2026-12-27 21:10'), T('2026-12-28 04:00')); const f = g.filter((x) => /failed/.test(x)), p = g.filter((x) => !/failed/.test(x));

@@ -56,6 +56,8 @@ steps 4 and 7, autoTwice in src/worker.js. Test: scripts/qa/post-once-test.mjs (
   ("Posted by the studio") + push with the link. Any failure = push with the plain reason at once.
 - A timer run cut off between its claim and GitHub's yes leaves the line "Starting (studio)"; after 4 min the next run starts the job again (no push, no try
   used). Once GitHub accepts, the line is "Started (studio)". If both jobs do run, "Never twice" lets one through.
+- GitHub can accept a job and never run it (29 Dec 2026, 7 AM). No word from the job 5 min after "Started (studio)" = it is started once more (that is the second try).
+  By hand: do not wait for the stuck run (it can't be cancelled); dispatch ig-publish.yml again with reel, channel and auto=1.
 - Two timers (26 Dec 2026), one set of rules (src/upload-core.js) and one claim. The small one (src/uploads.js, its own Worker "aquarii-uploads", odd minutes) only
   starts uploads. The app's timer (even minutes) sends the pushes, and starts uploads only when the small one gave no sign of life for 5 min, runs dry, has
   another release, or could not get a start past GitHub (mode "failed", e.g. a bad key: it lets its claim go, uncounted). Cloudflare had cut the app's timer off for processor time. MODE in wrangler.uploads.jsonc: "dry" writes what it would start, "live" starts.
