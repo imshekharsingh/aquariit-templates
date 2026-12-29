@@ -1,0 +1,11 @@
+{
+  "workflow": "showreel.yml",
+  "posts": "2027-01-04T13:00",
+  "since": "2026-12-29T11:30",
+  "machines": 3,
+  "minutes": 45,
+  "inputs": {
+    "config": "design/story-samples/showreel-story-20-k.json",
+    "parts": "3"
+  }
+}
