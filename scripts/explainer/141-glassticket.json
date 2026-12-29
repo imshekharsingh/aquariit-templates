@@ -1,0 +1,172 @@
+{
+ "name": "showreel-141-glassticket",
+ "seek": "scripts/explainer/141-glassticket.html",
+ "style": "Main web reel Mon 4 Jan, one real 3D object: a sheet of glass in a brass stand. Its white words vanish each time a bright balloon drifts behind it; one line leaves the glass darker and the words stay; then both tickets stand one above the other, the same balloon passing behind both.",
+ "dur": 24.8,
+ "fps": 60,
+ "grain": 4,
+ "vignette": true,
+ "cover": 0.3,
+ "voice": {
+  "text": "Why can't you read your concert ticket? White words look fine, until something bright slides behind them. Here's the fix: a darker tint on the glass. Yes, it hides more of the view. But now you can read every word, whatever passes behind. Now look at both: same ticket, same light. Only the dark one shows your seat.",
+  "voice": "af_heart",
+  "speed": 0.86,
+  "gap": [
+   0.33,
+   0.45,
+   0.5,
+   0.4,
+   0.5,
+   0.4
+  ]
+ },
+ "caption": "You're at the concert door, your ticket is open, and you can't read your seat 🎈 White text on light glass looks fine on a dark photo. Then something bright passes behind it, and the words are gone.\n\nMore blur doesn't fix that: bright stays bright. A darker tint does.\n\n.ticket {\n  color: white;\n  background: rgb(10 12 24 / 62%);\n  backdrop-filter: blur(14px);\n}\n\nIn our test the words went from 1.1:1 to 5.4:1 contrast. 4.5:1 is the minimum for normal text. The trade: the glass looks darker and hides more of the photo.\n\nWorks on players, tickets and maps.\n\nSource: WCAG 2.2, contrast (minimum), and MDN, backdrop-filter.\n\nFollow for a one-line fix every day.\nWhich bug should we fix next? Tell us in the comments 👇",
+ "keywords": [
+  "glassmorphism css",
+  "glass card css",
+  "backdrop-filter blur",
+  "text contrast on image",
+  "readable text over image",
+  "web design",
+  "css"
+ ],
+ "hashtags": [
+  "#css",
+  "#glassmorphism",
+  "#webdesign",
+  "#uidesign",
+  "#frontend"
+ ],
+ "sources": [
+  {
+   "url": "https://www.w3.org/TR/WCAG22/#contrast-minimum",
+   "note": "WCAG 2.2 SC 1.4.3: 4.5:1 for normal text"
+  },
+  {
+   "url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/backdrop-filter",
+   "note": "MDN backdrop-filter: the effect applies to the area behind the element"
+  }
+ ],
+ "series": {
+  "label": "CONCERT DOOR, 7:55 PM",
+  "hot": "#ffb547"
+ },
+ "qa": {
+  "subject": [
+   30,
+   322,
+   506,
+   622
+  ],
+  "palette": {
+   "look": "none",
+   "ground": [
+    "#14171e",
+    "#0d0f14"
+   ],
+   "lead": "#ffb547",
+   "support": [
+    "#20242f",
+    "#161922",
+    "#ffd98a"
+   ],
+   "text": "#f6f2ea",
+   "hot": "#ff6656"
+  },
+  "focus": {
+   "demo": [
+    30,
+    322,
+    506,
+    622
+   ],
+   "subject": [
+    30,
+    322,
+    506,
+    622
+   ],
+   "from": 3.8,
+   "to": 8.6
+  },
+  "textclear_ok": [
+   [
+    0,
+    26,
+    "white words on glass with a bright balloon behind them: that is the subject; the amber line crosses them once on purpose"
+   ]
+  ],
+  "edges_ok": [
+   {
+    "from": 0,
+    "to": 26,
+    "sides": [
+     "left",
+     "right"
+    ],
+    "why": "one real object: the balloon drifts out of the picture on the right and the table runs through; no words near the edge"
+   }
+  ]
+ },
+ "max_len": 26,
+ "sound": "real",
+ "capture": {
+  "noGpu": true
+ },
+ "calm": {
+  "dur": 24.837999999999997,
+  "beats": [
+   [
+    0,
+    7.218999999999999,
+    "the words vanish each time the balloon comes behind them"
+   ],
+   [
+    7.218999999999999,
+    13.121,
+    "the fix: one line leaves darker glass"
+   ],
+   [
+    13.121,
+    17.316,
+    "the balloon passes and the words stay"
+   ],
+   [
+    17.316,
+    24.837999999999997,
+    "light and dark glass together, the same light behind both"
+   ]
+  ],
+  "steps": [
+   [
+    0,
+    7.119
+   ],
+   [
+    7.119,
+    17.215999999999998
+   ],
+   [
+    17.215999999999998,
+    24.837999999999997
+   ]
+  ],
+  "moves": [
+   [
+    2.063,
+    2.563,
+    "the caption takes the title's place"
+   ],
+   [
+    8.307,
+    10.732,
+    "the line slides over the glass"
+   ],
+   [
+    17.316,
+    18.016,
+    "the view makes room for a second one"
+   ]
+  ]
+ }
+}
