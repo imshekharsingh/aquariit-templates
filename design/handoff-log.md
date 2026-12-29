@@ -8,6 +8,10 @@ Format (at most 6 lines):
 
 
 
+## 29 Dec 2026 ~21:40 IST · 145-cutdot, the third of six web trials, for approval
+- Fri 1 Jan 12:00: a cat's round chat photo cuts its message dot in half, and a party hat loses its top. Rendered, stored, passed by the coordinator on twelve frames. 136-badgespill stands in for it; it is not approved yet, so one yes for either is enough.
+- Lesson: a cut "1" is not readable, open on a 3 with the slice falling. TEXT CLEAR can hit on edge pixels of a scaled round badge: will-change: transform on it settles them.
+
 ## 29 Dec 2026 ~21:30 IST · claude/project-thread-bauu45 · One Last Thing: "Grandad breaks his phone every Sunday" and "Wrong number, every night" are in the app for approval
 - Both full films are stored and passed; planned Tue 5 Jan and Thu 7 Jan, 1 PM. The red glove and the gate stand in until they are approved; then those two need later days (12 and 13 Jan are kept for them).
 
@@ -6062,3 +6066,4 @@ showreel-c3-why-escalator-brushes (Blender finish run 51511564870, 26.0 s, 38,63
 - 29 Dec (app thread): day names keep their capital inside a sentence on the approve page ("it goes up Mon 4 Jan").
 - 29 Dec (app thread): re.toggle No 42, the headphones sketch film, for approval: Fri 8 Jan, 4 PM only (extra piece; showreel-toggle-42-sketch-headphones).
 - 29 Dec (app thread): two web trials on one day: `"standsIn": true` in design/trial-plan.json on the approved one; the new one goes once approved, else the approved one, never both (design/auto-post.md).
+- 29 Dec (app thread): two pieces for one time and neither approved: the app says "one of these two goes up, one OK is enough" on both.

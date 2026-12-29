@@ -118,6 +118,14 @@
       "standsIn": true
     },
     {
+      "day": "2027-01-01",
+      "at": "12:00",
+      "reel": "showreel-145-cutdot",
+      "kind": "experiment",
+      "first_line": "The red dot on your friend's photo is cut in half? ✂️ Even a New Year hat loses its top.",
+      "why": "Third of six web trials from an outside list of ideas (client 29 Dec): the red message dot on a round chat photo is cut in half. Has the A or B question at the end; the six are read at 48 h and judged together"
+    },
+    {
       "day": "2027-01-02",
       "reel": "showreel-114-nightlogo",
       "kind": "experiment",
@@ -334,7 +342,8 @@
       "reel": "showreel-136-badgespill",
       "kind": "experiment",
       "first_line": "Number spills out of your notification badge? 🔔 9 fits, 42 just fits, and at 128 the digits hang over both sides of the red circle.",
-      "why": "Experiment one-part, second film (morning audit 29 Dec): a fault builders meet in most projects on one big part; read Tue 5 Jan beside the clock hand: 55 %+ watched, 35 % or fewer leaving in 3 s, and saves beside 7-10 per 1,000 (open-items 95)"
+      "why": "Experiment one-part, second film (morning audit 29 Dec): a fault builders meet in most projects on one big part; read Tue 5 Jan beside the clock hand: 55 %+ watched, 35 % or fewer leaving in 3 s, and saves beside 7-10 per 1,000 (open-items 95)",
+      "standsIn": true
     },
     {
       "day": "2027-01-03",
