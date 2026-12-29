@@ -1,7 +1,7 @@
 {
  "name": "showreel-107-innerradius",
  "seek": "scripts/explainer/107-innerradius.html",
- "style": "Main web reel Thu 31 Dec, the November look (design/nov-look.md, house web-nov-classic). A photo inside a rounded card; a steel ball rolls round the gap and rattles in the corners, where the gap is 28 px instead of 20; inner radius = outer radius - gap makes the lane even and the ball runs clean.",
+ "style": "Main web reel Mon 11 Jan, the November look (design/nov-look.md, house web-nov-classic). A photo inside a rounded card; a steel ball rolls round the gap and rattles in the corners, where the gap is 28 px instead of 20; inner radius = outer radius - gap makes the lane even and the ball runs clean.",
  "dur": 24.8,
  "fps": 60,
  "grain": 4,
@@ -48,7 +48,7 @@
   }
  ],
  "series": {
-  "n": 89
+  "label": "PHOTO CARD, UP CLOSE"
  },
  "qa": {
   "subject": [
