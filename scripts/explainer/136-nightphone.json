@@ -1,0 +1,161 @@
+{
+ "name": "showreel-136-nightphone",
+ "seek": "scripts/explainer/136-nightphone.html",
+ "style": "Main web reel Wed 30 Dec with one real 3D object (scripts/blender/nightphone.py): a phone on a bed in a dark room. Four parts of its dark page are white and light up the folds of the duvet; with color-scheme: dark they go dark one by one, and so does the room.",
+ "dur": 22.7,
+ "fps": 60,
+ "grain": 4,
+ "vignette": true,
+ "cover": 1.5,
+ "voice": {
+  "text": "Why is half of your dark page; still white? You painted the background. But the date, the list and the tick box are drawn by the browser, and it thinks your page is light. Here's the fix: color scheme, dark. Now the browser draws them dark too. Works on fields, lists and scroll bars.",
+  "voice": "af_heart",
+  "speed": 0.87,
+  "gap": [
+   0.5,
+   0.55,
+   0.55,
+   0.55,
+   0.55
+  ]
+ },
+ "caption": "Dark mode done, but your form fields are still white? 🌙 You painted the background. You didn't paint the date, the list, the tick box or the scroll bar.\n\nThe browser draws those, and it thinks your page is light until you say otherwise:\n\n:root {\n  color-scheme: dark;\n}\n\nNow it draws them dark too, with no extra styling. Anything you gave your own colours stays as you made it.\n\nPage has a light and a dark version? Use color-scheme: light dark, and it follows the visitor's setting.\n\nWorks in every major browser.\n\nSource: MDN, color-scheme.\n\nSend this to whoever built your dark mode.\n\nFollow for a one-line fix every day.\nWhat should we fix next? Tell us what bugs you on your phone 👇",
+ "keywords": [
+  "css color-scheme",
+  "dark mode form fields",
+  "dark mode white input",
+  "date picker dark mode",
+  "dark scrollbar css",
+  "web design",
+  "css"
+ ],
+ "hashtags": [
+  "#css",
+  "#darkmode",
+  "#webdev",
+  "#uidesign",
+  "#csstips"
+ ],
+ "sources": [
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/color-scheme",
+   "note": "color-scheme sets which colour schemes an element is drawn in: form controls, scroll bars and the canvas; support from MDN browser-compat-data 8.1.14: Chrome 81, Safari 13, Firefox 96"
+  }
+ ],
+ "series": {
+  "n": 88
+ },
+ "qa": {
+  "subject": [
+   60,
+   275,
+   485,
+   632
+  ],
+  "palette": {
+   "look": "none",
+   "ground": [
+    "#0a0d14",
+    "#131c28"
+   ],
+   "lead": "#ffb547",
+   "support": [
+    "#20242f",
+    "#161922",
+    "#263242"
+   ],
+   "text": "#f6f2ea",
+   "hot": "#ff6656"
+  },
+  "focus": {
+   "demo": [
+    60,
+    275,
+    485,
+    632
+   ],
+   "subject": [
+    60,
+    275,
+    485,
+    632
+   ],
+   "from": 2.6,
+   "to": 8.6
+  },
+  "edges_ok": [
+   {
+    "from": 0,
+    "to": 24,
+    "sides": [
+     "left",
+     "right",
+     "bottom"
+    ],
+    "why": "one real object: the phone and the duvet run off the picture, as in a photo; no words or numbers near the edge"
+   }
+  ]
+ },
+ "max_len": 25,
+ "sound": "real",
+ "capture": {
+  "noGpu": true
+ },
+ "calm": {
+  "dur": 20.47475862068965,
+  "beats": [
+   [
+    0,
+    4.662965517241379,
+    "four white parts on a dark page"
+   ],
+   [
+    4.662965517241379,
+    11.192413793103448,
+    "the browser draws them"
+   ],
+   [
+    11.192413793103448,
+    20.47475862068965,
+    "the fix: all of it dark"
+   ]
+  ],
+  "steps": [
+   [
+    0,
+    4.662965517241379
+   ],
+   [
+    4.662965517241379,
+    11.092413793103447
+   ],
+   [
+    11.092413793103447,
+    20.47475862068965,
+    "loop"
+   ]
+  ],
+  "moves": [
+   [
+    2.4564827586206897,
+    3.00648275862069,
+    "the caption takes over from the title"
+   ],
+   [
+    5.210068965517241,
+    7.454931034482759,
+    "each white part is marked"
+   ],
+   [
+    11.915965517241379,
+    13.175655172413794,
+    "the rule types"
+   ],
+   [
+    13.643724137931034,
+    15.193724137931035,
+    "the parts turn dark"
+   ]
+  ]
+ }
+}
