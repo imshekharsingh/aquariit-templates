@@ -13108,6 +13108,48 @@
   },
   "askNote": "Meant to replace the shaking header reel you approved for Wednesday. Approve this one and the shaking header reel stays back by itself; only one goes up. If you don't, the shaking header reel goes up as planned. Please play it with sound: nobody has listened to it yet."
  },
+ "showreel-136-nightphone": {
+  "channel": "web",
+  "postOn": "2026-12-30",
+  "postAt": "14:00",
+  "hidden": true,
+  "caption": "Dark mode done, but your form fields are still white? 🌙 You painted the background. You didn't paint the date, the list, the tick box or the scroll bar.\n\nThe browser draws those, and it thinks your page is light until you say otherwise:\n\n:root {\n  color-scheme: dark;\n}\n\nNow it draws them dark too, with no extra styling. Anything you gave your own colours stays as you made it.\n\nPage has a light and a dark version? Use color-scheme: light dark, and it follows the visitor's setting.\n\nWorks in every major browser.\n\nSource: MDN, color-scheme.\n\nSend this to whoever built your dark mode.\n\nFollow for a one-line fix every day.\nWhat should we fix next? Tell us what bugs you on your phone 👇",
+  "aiLabel": false,
+  "about": "Dark page with white fields: the browser draws the date, list, tick box and scroll bar and thinks the page is light; color-scheme: dark. Main web reel for Wed 30 Dec, the same words as 125-darkhalf with a real object.",
+  "concept": "Main web reel Wed 30 Dec with one real 3D object (scripts/blender/nightphone.py): a phone on a bed in a dark room. Four parts of its dark page are white and light up the folds of the duvet; with color-scheme: dark they go dark one by one, and so does the room.",
+  "hashtags": [
+   "#css",
+   "#darkmode",
+   "#webdev",
+   "#uidesign",
+   "#csstips"
+  ],
+  "keywords": [
+   "css color-scheme",
+   "dark mode form fields",
+   "dark mode white input",
+   "date picker dark mode",
+   "dark scrollbar css",
+   "web design",
+   "css"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a phone on a bed at night; the white parts of its page light up the room, then it goes dark",
+   "hookType": "question",
+   "lengthS": 25,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.4
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-136-nightphone.jpg"
+  },
+  "askNote": "New look for the dark page reel you approved for Wednesday: a real phone that lights up a dark room. Same words. Approve this one and the flat one stays back by itself; if you don't, the flat one goes up as planned. Please play it with sound: nobody has listened to it yet."
+ },
  "showreel-127-goodtap": {
   "channel": "web",
   "postOn": "2026-12-29",
@@ -14855,5 +14897,48 @@
   "noReminder": true,
   "onlyOn": "2027-01-06",
   "queueFrom": "2027-01-06 19:00"
+ },
+ "showreel-aquarii-1-busiest-day": {
+  "channel": "aquarii",
+  "title": "Website down on sale day?",
+  "postOn": "2026-12-29",
+  "postAt": "18:30",
+  "aiLabel": false,
+  "igAiLabel": true,
+  "caption": "Website down on your biggest sale day?\n\nMost of the year one machine answers everyone. Then a sale starts, everyone comes at once, and it stops answering.\n\nThree places to fix it:\n1. The front: copies of your pages answer the people who only look. This part is often free.\n2. The checkout: a waiting line keeps orders safe when too many people pay at once. This one usually costs more.\n3. The back: a second machine takes over if the first one stops. Low cost for a small shop.\n\nNot sure which one yours is missing? Send us your website and we'll tell you what to fix first.\n\nFollow for websites, explained for the people who own them.",
+  "concept": "Aquarii Technologies No 1: A shop's website goes down on its biggest sale of the year. The roof comes off and a pen drawing shows the three places to fix it: copies of the pages at the front, a waiting line at the checkout, a second machine at the back.",
+  "about": "A shop's website goes down on its biggest sale of the year. The roof comes off and a pen drawing shows the three places to fix it: copies of the pages at the front, a waiting line at the checkout, a second machine at the back.",
+  "hashtags": [
+   "#websitedown",
+   "#onlinestore",
+   "#ecommerce",
+   "#smallbusiness",
+   "#webhosting"
+  ],
+  "keywords": [
+   "website down",
+   "website crash",
+   "high traffic website",
+   "online store sale",
+   "website for small business",
+   "web hosting"
+  ],
+  "style": {
+   "lengthS": 39.4,
+   "hero": "a small shop called yourwebsite.com with its roof taken off",
+   "look": "pen drawing on cream paper, navy ink, orange only for orders, light blue for people who only look"
+  },
+  "sources": [],
+  "cover": {
+   "image": "scripts/cover/art/showreel-aquarii-1-busiest-day.jpg"
+  },
+  "looked": {
+   "ok": true,
+   "line": "Looked at in frames: the crowd and the DOWN sign show the problem at once, each fix shows its cost, and the words read at phone size. Nobody has listened to it yet, so please play it with sound.",
+   "by": "coordinator 29 Dec 10:02 IST",
+   "at": "2026-12-29T04:32:05Z"
+  },
+  "askNote": "The first film of this channel. Play it with sound; the studio can only measure sound, not hear it.",
+  "hidden": false
  }
 }
