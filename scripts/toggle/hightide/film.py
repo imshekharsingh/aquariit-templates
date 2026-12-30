@@ -70,12 +70,15 @@ hi_=n.ramp(ox,[(.62,(0,0,0)),(.74,(1,1,1))]); sp=n.ramp(vo,[(.16,(1,1,1)),(.20,(
 b1=n.ramp(ox,[(.18,(.90,.66,.46)),(.42,(.86,.20,.05))]); mx=n.n('ShaderNodeMix'); mx.data_type='RGBA'; n.l(mu.outputs[0],mx.inputs[0]); n.l(b1,mx.inputs[6]); mx.inputs[7].default_value=(.95,.50,.26,1); n.l(mx.outputs[2],n.b.inputs['Base Color']); o.data.materials.clear(); o.data.materials.append(shl)
 MOU=empty('mouth',CB); MOU.location=(0,0,.118); q_=[math.radians(200+14*i) for i in range(11)]; tube('mo',[(.062*math.cos(a),-.2185*math.sqrt(max(0,1-(.062*math.cos(a)/.2875)**2-(.03/.143)**2))-.002,.030*(math.sin(a)+.65)) for a in q_],.0075,dark,8).parent=MOU
 OH=ball('oh',0,-.207,.118,.030,dark,1.25,16,CB)
-CE=[]
-for g in(-1,1): tube('st',[(g*.09,-.10,.24),(g*.10,-.14,.38)],.018,crm,8).parent=CB; e=empty('ey',CB); e.location=(g*.10,-.15,.42); ball('w',0,0,0,.062,white,1.,16,e); ball('p',0,-.040,.005,.034,mat('pu',(.01,.01,.015),.1),1.,12,e); CE.append(e)
+def bm_cut(o):      # keep the upper half of a ball: an eyelid
+    import bmesh; bm=bmesh.new(); bm.from_mesh(o.data); bmesh.ops.bisect_plane(bm,geom=bm.verts[:]+bm.edges[:]+bm.faces[:],plane_co=(0,0,0),plane_no=(0,0,1),clear_inner=True); bm.to_mesh(o.data); bm.free()
+CE=[]; LI=[]
+for g in(-1,1): tube('st',[(g*.09,-.10,.24),(g*.10,-.14,.38)],.018,crm,8).parent=CB; e=empty('ey',CB); e.location=(g*.10,-.15,.42); ball('w',0,0,0,.062,white,1.,16,e); ball('p',0,-.040,.005,.034,mat('pu',(.01,.01,.015),.1),1.,12,e); l=empty('lid',e); bm_cut(ball('lid',0,0,0,.068,crm,1.,24,l)); LI.append(l); CE.append(e)
 CC=[]; CL_=[]
 for g in(-1,1):
     e=empty('cl',CB); e.location=(g*.27,-.08,.18); tube('ar',[(0,0,0),(g*.13,-.05,.05)],.032,crm,8).parent=e; h=empty('ha',e); h.location=(g*.17,-.07,.09); ball('c1',0,0,.04,.085,crm,1.15,16,h); o=slab('c2',[(-.05,0),(.05,0),(.07,.10),(.015,.17),(.0,.07),(-.03,.16),(-.075,.09)],-.03,.06,crm,.015); o.rotation_euler[0]=math.pi/2; o.location=(0,0,.07); o.parent=h; CC.append((e,g))
     for k in range(3): e=empty('lg',CB); e.location=(g*.24,.02+.07*k-.05,.12); tube('l',[(0,0,0),(g*.12,0,.05),(g*.17,0,-.11)],.018,crm,8).parent=e; CL_.append((e,g,k))
+CX,CY=LX+.30,LY-.62     # in front of the ladder, holding on to its near side
 STEP=[]          # when the crab goes up to each rung: just before the water gets there
 for z in RZ[1:-1]:
     STEP.append(next(k/60 for k in range(0,480) if level(k/60)>=z-.36)-.10)
@@ -88,17 +91,19 @@ def crab(t):
     w=t-(TS+.33); jp=.34*math.sin(math.pi*min(1,w/.34)) if 0<w<.34 else 0.; sh=smooth(t,TS+.30,TS+.40)*(1-smooth(t,TW-.15,TW))   # wet feet
     an=smooth(t,TW-.10,TW+.05)*(1-smooth(t,8.15,8.5)); shoo=math.sin(TAU*4.5*(t-TW))*an*(t<8.0)                          # shoo!
     ok=smooth(t,8.15,8.45)*(1-smooth(t,8.7,9.0))
-    CB.scale=(1.32*(1+.06*ah),1.32*(1+.06*ah),1.32*(1-.16*ah+.10*sh)); CB.location=(LX+.36+hop,LY-.02-.05*an,z+.03+jp); CB.rotation_euler=(-.14*an-.05*ah,.10*step+.07*shoo,.35)
+    CB.scale=(1.32*(1+.06*ah),1.32*(1+.06*ah),1.32*(1-.16*ah+.10*sh)); CB.location=(CX,CY-hop-.05*an,z+.03+jp); CB.rotation_euler=(-.14*an-.05*ah,.10*step+.07*shoo,.35)
     look=-.5*(1-smooth(t,TC,TC+.2)) if t<TC+.2 else .75*smooth(t,TS+.22,TS+.32)*(1-smooth(t,TW-.25,TW-.10))-.75*smooth(t,TW-.25,TW-.10)*(1-smooth(t,8.6,9.0))
     ey=1-.72*ah+.32*sh-.30*an-.45*ok
-    for e in CE: e.rotation_euler=(look+.10*math.sin(TAU*2*t/DUR)*(1-an),0,.25*math.sin(TAU*3*t/DUR)*(1-an)+.12*an); e.scale=(1+.18*sh,1+.18*sh,max(.22,ey))
+    for e in CE: e.rotation_euler=(look+.10*math.sin(TAU*2*t/DUR)*(1-an),0,.25*math.sin(TAU*3*t/DUR)*(1-an)+.12*an); e.scale=(1+.18*sh,1+.18*sh,max(1.,ey))
+    lc=min(.95,.95*ah+.42*an+.55*ok)
+    for l in LI: l.rotation_euler=(-1.75+1.75*lc,0,0)
     mo=smooth(t,TC+.25,TC+.5)*(1-smooth(t,TS+.28,TS+.36))+ok; MOU.scale=(1,1,max(-1.,min(1.,.35+.9*mo-1.5*max(an,0)))); MOU.hide_render=False; OH.scale=(max(.001,sh*(1-an)),)*3
     for m_ in MOU.children: m_.hide_render=sh*(1-an)>.5
     up=max(.42*sh*(1-an),.34*an); lo=ah
     for e,g in CC: e.rotation_euler=(-.35*up,-g*(.35+.9*up-.75*lo+.06*math.sin(TAU*26*t/DUR)*(1-an)*(1-lo)+(.50*shoo if g>0 else -.35*shoo)),0)
     for e,g,k in CL_: e.rotation_euler=(0,g*.25*math.sin(TAU*3*t+k*2+g)*(1 if abs(step)>0 or sh>.1 else .12),0)
     q=t-(TS+.33)
-    for o,vx,vz,vy,d in DR: k=q-d; o.location=(LX+.36+.20*vx/abs(vx)+vx*k,LY-.02+vy*k,.10+vz*k-4.9*k*k) if 0<k<.7 else (0,0,-9); o.scale=(.8,.8,1.5)
+    for o,vx,vz,vy,d in DR: k=q-d; o.location=(CX+.20*vx/abs(vx)+vx*k,CY+vy*k,.10+vz*k-4.9*k*k) if 0<k<.7 else (0,0,-9); o.scale=(.8,.8,1.5)
 cam=camera(40)
 def update(t):
     t=t%DUR; m=moon(t); lv=level(t); WATER.location.z=lv; wtr.inputs['W'].default_value=2.2*math.sin(TAU*t/DUR); mp.inputs['Location'].default_value=(.4*math.cos(TAU*t/DUR),.6*math.sin(TAU*t/DUR),0)
@@ -110,6 +115,6 @@ def update(t):
         e.location=(x+.05*k*s(TAU*2*t/DUR+i),y,z+k*.025*s(TAU*7*t/DUR+i*2)); e.rotation_euler=(.03*k*s(TAU*6*t/DUR+i),roll*(1-k)+k*.05*s(TAU*8*t/DUR+i*1.7)+.12*math.sin(9*max(0,0))*0,yaw+.10*k*s(TAU*2*t/DUR+i))
     b=bed(-.35,3.1)+.22; f=lv+.02; k=smooth(f-b,-.12,.28); BU.location=(-.35,3.1,max(b,f)); BU.rotation_euler=(1.35*(1-k)+.09*k*math.sin(TAU*9*t/DUR),.10*k*math.sin(TAU*7*t/DUR+1),.5); setc(BB,4*k*(1 if (t*1.1)%1<.5 else .1))
     crab(t)
-    z=smooth(t,1.2,5.9)*(1-smooth(t,8.3,12.3)); cam.data.lens=40+LENS*z; aim(cam,V((.20,-8.5,1.25)).lerp(V(CP),z),V((-.40,3.,-.02)).lerp(V(CT),z))
-LENS=21; CP=(-.35,-7.4,.95); CT=(-1.32,3.,1.12)
+    z=smooth(t,1.2,5.9)*(1-smooth(t,8.3,12.3)); cam.data.lens=40+LENS*z; aim(cam,V((.14,-8.5,1.25)).lerp(V(CP),z),V((-.48,3.,-.02)).lerp(V(CT),z))
+LENS=21; CP=(-.62,-7.4,.95); CT=(-1.60,3.,1.12)
 if __name__=='__main__': run(update,'/tmp/toy/h')
