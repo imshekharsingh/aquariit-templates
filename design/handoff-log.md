@@ -8,6 +8,10 @@ Format (at most 6 lines):
 
 
 
+## 30 Dec 2026 ~14:15 IST · claude/project-thread-oy02ej · Thu 31 Dec and Fri 1 Jan: quicker films after the audit
+- 151-nightglare (Thu 31) and 150-hiddendegree (Fri 1) are up for approval; the approved 136 and 133 stand in, so one of each pair goes up, never both.
+- 110, 124 are hidden spares (20 Jan is a placeholder): each needs a new day and a render without its number. 152-thumbmiss (Sun 3) is hidden until it is looked at; 122 keeps that day.
+
 ## 30 Dec 2026 ~01:20 IST · claude/project-thread-oy02ej · 149-groundrun in the app for Fri 8 Jan
 - 149 ("Chrome's dinosaur isn't running") is up for approval for Fri 8 Jan, 2 PM; 120-samewait stands in for it. It can't move before 6 Jan because of its follow line.
 

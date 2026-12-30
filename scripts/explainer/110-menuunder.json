@@ -19,7 +19,7 @@
    0.77
   ]
  },
- "caption": "Menu opens under the card, even with z-index: 9999? 😤 You add another 9 and nothing moves.\n\nA sticky header is its own little stack. The menu's 9999 only competes with things inside that header. Outside, the page compares the header with the card, and the header has no number. The card comes later, so it wins.\n\nNumber the header, not the menu:\n\nheader {\n  position: sticky;\n  z-index: 1;\n}\n\nThe header goes one step up and the menu goes with it. If your card has its own z-index, give the header a higher one.\n\nWorks on dropdowns, popups and banners.\n\nSource: MDN, stacking context.\n\nSend this to whoever typed 9999.\n\nFollow for a one-line fix every day.\n\nWhat's the highest z-index you've ever typed? 👇",
+ "caption": "z-index not working? 😤 The menu opens under the card, even at z-index: 9999. You add another 9 and nothing moves.\n\nA sticky header is its own little stack. The menu's 9999 only competes with things inside that header. Outside, the page compares the header with the card, and the header has no number. The card comes later, so it wins.\n\nNumber the header, not the menu:\n\nheader {\n  position: sticky;\n  z-index: 1;\n}\n\nThe header goes one step up and the menu goes with it. If your card has its own z-index, give the header a higher one.\n\nWorks on popups, tooltips and dropdowns.\n\nSource: MDN, stacking context.\n\nFollow for a one-line fix every day.\nWhat's the highest z-index you've ever typed? 👇",
  "keywords": [
   "z-index not working",
   "stacking context",

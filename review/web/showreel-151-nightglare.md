@@ -36,7 +36,7 @@ SCRIPT: You book a cabin in bed; why does it still glare? Turn the brightness do
 10. Facts: PASS: MDN color-scheme; both states seen in Chromium 159, 27 Dec
 11. Post data: PASS: captions.json showreel-151-nightglare, channel web, postOn 2026-12-31 14:00, hidden true until the render; series label only, no number
 12. Review file: PASS: this file
-13. After the render: pending: not rendered yet
+13. After the render: PASS: run 52666238876: 47 of 47 words heard, -14.0 LUFS, true peak -2.7; pictures and words looked through (every-second sheet, four full frames, coordinator 30 Dec 08:45 IST)
 14. Cuts: PASS: AUTO FLOW: cuts 0
 15. Dead runs: PASS: AUTO FLOW: dead runs none
 16. Continuity: PASS: the same cabin page from 0 to the end
