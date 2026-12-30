@@ -14,7 +14,8 @@ import { ask, lock, unlock } from './private-view.mjs';
 import { studioKey } from './pictures.mjs';
 
 const API = (process.env.LOOKUP_API_BASE || 'https://graph.facebook.com/v26.0').replace(/\/$/, '');
-const POST = 'caption,timestamp,permalink,media_type,like_count,comments_count,view_count', LOOK = ',shortcode,thumbnail_url,media_url';
+const POST = 'caption,timestamp,permalink,media_type,like_count,comments_count,view_count', LOOKS = [',thumbnail_url,media_url', ',media_url', ',thumbnail_url'];   // the first set Instagram accepts here is used
+const code = (p) => (/\/(?:reel|p|tv)\/([\w-]+)/.exec(p.permalink || '') || [])[1] || '';
 export const goodName = (n) => /^[a-z0-9._]{1,30}$/.test(n);
 export function names(text) {
   const l = [...new Set(String(text).split(/[\s,]+/).map((x) => x.replace(/^@/, '').toLowerCase()).filter(Boolean))], bad = l.filter((x) => !goodName(x));
@@ -45,10 +46,10 @@ async function get(path, fields, token) {
 }
 // what a public log may say about a fault: Instagram's number for it and its meaning, never its words (they can hold a name)
 export const fault = (e) => `code ${e.code || 'none'}${e.sub ? '/' + e.sub : ''}: ` + (e.code === 190 ? 'the key is refused' : e.code === 10 || (e.code >= 200 && e.code < 300) ? 'a permission is missing' : [4, 17, 32, 613].includes(e.code) ? 'the limit for now is used up' : e.code === 110 || e.sub === 2207013 ? 'not a professional account, or no such name' : 'see the locked answer');
-export async function read(me, name, want, token, look = false) {
+export async function read(me, name, want, token, look = '') {
   const posts = []; let after = '', a = null;
   while (posts.length < want) {
-    const j = (await get(me, `business_discovery.username(${name}){username,followers_count,media_count,media${after ? `.after(${after})` : ''}.limit(${Math.min(50, want - posts.length)}){${POST}${look ? LOOK : ''}}}`, token)).business_discovery;
+    const j = (await get(me, `business_discovery.username(${name}){username,followers_count,media_count,media${after ? `.after(${after})` : ''}.limit(${Math.min(50, want - posts.length)}){${POST}${look || ''}}}`, token)).business_discovery;
     a ||= { name: j.username, followers: j.followers_count, posts_in_all: j.media_count }; const d = (j.media && j.media.data) || []; posts.push(...d);
     after = (j.media && j.media.paging && j.media.paging.cursors && j.media.paging.cursors.after) || ''; if (!d.length || !after) break;
   }
@@ -56,7 +57,7 @@ export async function read(me, name, want, token, look = false) {
 }
 // which reels to look at: the ones asked for, or the breakouts of the last 60 days (at most 3) and the two most ordinary ones of the same time
 export function pick(posts, codes, now = Date.now()) {
-  const v = posts.filter((p) => Number.isFinite(p.view_count)); if (codes && codes.length) return v.filter((p) => codes.includes(p.shortcode)).map((p) => ({ ...p, kind: 'asked' }));
+  const v = posts.filter((p) => Number.isFinite(p.view_count)); if (codes && codes.length) return v.filter((p) => codes.includes(code(p))).map((p) => ({ ...p, kind: 'asked' }));
   const near = v.filter((p) => now - Date.parse(p.timestamp) < 60 * 864e5), up = near.filter((p) => p.times >= 5).slice(0, 3); if (!up.length) return [];
   const plain = near.filter((p) => p.times < 5 && now - Date.parse(p.timestamp) > 3 * 864e5).sort((a, b) => Math.abs(a.times - 1) - Math.abs(b.times - 1)).slice(0, 2);
   return [...up.map((p) => ({ ...p, kind: 'breakout' })), ...plain.map((p) => ({ ...p, kind: 'ordinary' }))];
@@ -78,19 +79,20 @@ async function run() {
   const look = process.env.LOOK === 'true', asked = process.env.BOX ? wanted(unlock(Buffer.from(process.env.BOX, 'base64'), studioKey(process.env.STAGE_KEY).pem)) : { list: ['instagram'], codes: {} }, list = asked.list, want = Math.max(1, Math.min(300, +process.env.POSTS || 100));
   let own; try { own = (await get('me/assigned_instagram_accounts', 'id,username', token)).data || []; } catch (e) { console.log(`::error::LOOKUP: our own account could not be read, ${fault(e)}`); return 1; }
   if (own.length !== 1) { console.log(`::error::LOOKUP: the key opens ${own.length} accounts, expected 1`); return 1; }
-  const out = []; let stop = '';
+  const out = []; let stop = '', extra = '';
+  if (look) { for (const l of LOOKS) { try { await read(own[0].id, list[0], 2, token, l); extra = l; break; } catch (e) { if (e.code !== 100) break; } } console.log('LOOKUP: picture fields given: ' + (extra.slice(1) || 'none')); }
   for (const n of list) {
     if (!stop && full.now >= 85) stop = 'the allowance is nearly used up';
     if (stop) { out.push({ name: n, fault: 'not asked: ' + stop }); continue; }
-    try { out.push(await read(own[0].id, n, want, token, look)); } catch (e) { const f = fault(e); out.push({ name: n, fault: f, words: String(e.message).replaceAll(token, '***') }); console.log('LOOKUP: one account not read, ' + f); if (/refused|permission|limit/.test(f)) stop = f; }
+    try { out.push(await read(own[0].id, n, want, token, extra)); } catch (e) { const f = fault(e); out.push({ name: n, fault: f, words: String(e.message).replaceAll(token, '***') }); console.log('LOOKUP: one account not read, ' + f); if (/refused|permission|limit/.test(f)) stop = f; }
   }
   if (look) {
     const dir = mkdtempSync(tmpdir() + '/look-'); let films = 0, covers = 0, none = 0;
     for (const a of out.filter((x) => !x.fault)) {
       a.seen = []; for (const p of pick(a.posts, asked.codes[a.name]).slice(0, 12)) {
         let r; try { r = await sheet(p, dir); } catch { r = { from: 'nothing' }; }
-        r.from === 'film' ? films++ : r.from === 'cover' ? covers++ : none++; const { jpg, ...rest } = r; a.seen.push({ code: p.shortcode, kind: p.kind, times: p.times, views: p.view_count, ...rest });
-        if (jpg) console.log(`LOOKUP ${a.name}_${p.kind}_${p.times}x_${p.shortcode}.jpg ` + jpg.toString('base64'));
+        r.from === 'film' ? films++ : r.from === 'cover' ? covers++ : none++; const { jpg, ...rest } = r; a.seen.push({ code: code(p), kind: p.kind, times: p.times, views: p.view_count, ...rest });
+        if (jpg) console.log(`LOOKUP ${a.name}_${p.kind}_${p.times}x_${code(p)}.jpg ` + jpg.toString('base64'));
       }
       for (const p of a.posts) { delete p.media_url; delete p.thumbnail_url; }
     }
