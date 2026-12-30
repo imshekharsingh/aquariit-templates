@@ -16378,7 +16378,60 @@
    "at": "2026-12-29T07:57:42Z"
   },
   "askNote": "Play it with sound; the studio can only measure sound, not hear it.",
-  "hidden": false
+  "hidden": false,
+  "standsInFor": "showreel-aquarii-6b-which-scam"
+ },
+ "showreel-aquarii-6b-which-scam": {
+  "channel": "aquarii",
+  "title": "Which one is the scam?",
+  "postOn": "2027-01-01",
+  "postAt": "13:00",
+  "aiLabel": false,
+  "igAiLabel": true,
+  "caption": "Two addresses, two padlocks. One of them is a scam: its o is a zero.\n\nScam websites have a padlock too. The padlock does one good thing: it seals what you send, so nobody can read along on the way. It doesn't tell you who is at the other end.\n\nSo before you type a password or a card number, read the address letter by letter.\n\n(Some browsers, such as Chrome, now show a small settings sign where the padlock used to be. The same goes for that.)\n\nWant people to trust your own website? Message us your link and we'll tell you what to fix first.\n\nFollow for what goes on behind the websites and apps you use, in plain words.",
+  "about": "Two web addresses stand one above the other, both with a padlock, and one hides a zero in the word shop. A pen drawing then shows what the padlock does, sealing a letter on its way through a pipe, and what it can't: tell you who takes the letter out.",
+  "concept": "Aquarii Technologies: two web addresses stand one above the other, both with a padlock, and one hides a zero in the word shop. A pen drawing then shows what the padlock does, sealing a letter on its way through a pipe, and what it can't: tell you who takes the letter out.",
+  "hashtags": [
+   "#onlinesafety",
+   "#scamalert",
+   "#websitesecurity",
+   "#onlineshopping",
+   "#cybersecurity"
+  ],
+  "keywords": [
+   "which website is fake",
+   "spot a scam website",
+   "does the padlock mean a website is safe",
+   "https padlock",
+   "fake website address",
+   "website security"
+  ],
+  "sources": [
+   {
+    "title": "Checked source",
+    "url": "https://consumer.ftc.gov/articles/are-public-wi-fi-networks-safe-what-you-need-know"
+   },
+   {
+    "title": "Checked source",
+    "url": "https://blog.chromium.org/2023/05/an-update-on-lock-icon.html"
+   }
+  ],
+  "noReminder": true,
+  "style": {
+   "lengthS": 20.0,
+   "hero": "Two web addresses stand one above the other, both with a padlock, and one hides a zero in the word shop",
+   "look": "pen drawing on cream paper, navy ink, orange for orders and problems, light blue for other visitors"
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-aquarii-6b-which-scam.jpg"
+  },
+  "looked": {
+   "ok": true,
+   "line": "Coordinator, 30 Dec 2026, 3:33 PM IST: looked at the finished film, one picture a second, and the cover. Pictures and words pass. Sound judged by meters only, nobody has listened.",
+   "by": "the coordinator, 30 Dec (picture, not sound)",
+   "at": "2026-12-30T10:03:00Z"
+  },
+  "askNote": "Play it with sound; the studio can only measure sound, not hear it."
  },
  "showreel-tech-toothbrush": {
   "channel": "tech",
