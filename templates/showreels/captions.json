@@ -17104,7 +17104,56 @@
    "at": "2026-12-29T09:32:00Z"
   },
   "askNote": "Play it with sound; the studio can only measure sound, not hear it.",
-  "hidden": false
+  "hidden": false,
+  "standsInFor": "showreel-aquarii-10b-wrong-button"
+ },
+ "showreel-aquarii-10b-wrong-button": {
+  "channel": "aquarii",
+  "title": "Ever tapped the wrong button?",
+  "postOn": "2027-01-09",
+  "postAt": "13:00",
+  "aiLabel": false,
+  "igAiLabel": true,
+  "caption": "You go to tap Cancel. The page jumps, you hit Buy, and it's ordered.\n\nWhy? Something arrived late, often a photo or an advert, and the page had kept no place for it. So everything below had to move.\n\nThe fix is simple for whoever builds the page: say how big the photo or advert will be, and keep that place free. When it turns up, nothing moves.\n\nDoes your website jump around? Message us your link and we'll tell you what to fix first.\n\nFollow for what goes on behind the websites and apps you use, in plain words.",
+  "about": "A finger goes for Cancel, a late advert pushes the page down, and it lands on Buy: ordered. A pen drawing shows an advert barging into a row of people, then one place kept free so nobody has to move and the tap lands on Cancel.",
+  "concept": "Aquarii Technologies: a finger goes for Cancel, a late advert pushes the page down, and it lands on Buy: ordered. A pen drawing shows an advert barging into a row of people, then one place kept free so nobody has to move and the tap lands on Cancel.",
+  "hashtags": [
+   "#websitetips",
+   "#webperformance",
+   "#whywebsitesjump",
+   "#webdesign",
+   "#smallbusiness"
+  ],
+  "keywords": [
+   "why do pages jump",
+   "page moves when i tap",
+   "website jumps while loading",
+   "tapped wrong button",
+   "layout shift",
+   "website speed"
+  ],
+  "sources": [
+   {
+    "title": "Checked source",
+    "url": "https://web.dev/articles/optimize-cls"
+   }
+  ],
+  "noReminder": true,
+  "style": {
+   "lengthS": 19.5,
+   "hero": "A finger goes for Cancel, a late advert pushes the page down, and it lands on Buy: ordered",
+   "look": "pen drawing on cream paper, navy ink, orange for orders and problems, light blue for other visitors"
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-aquarii-10b-wrong-button.jpg"
+  },
+  "looked": {
+   "ok": true,
+   "line": "Coordinator, 30 Dec 2026, 4:28 PM IST: looked at the finished film, one picture a second, and the cover. Pictures and words pass. Sound judged by meters only, nobody has listened.",
+   "by": "the coordinator, 30 Dec (picture, not sound)",
+   "at": "2026-12-30T10:58:00Z"
+  },
+  "askNote": "Play it with sound; the studio can only measure sound, not hear it."
  },
  "showreel-aquarii-post-7-four-habits": {
   "channel": "aquarii",
