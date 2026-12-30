@@ -8,6 +8,9 @@ Format (at most 6 lines):
 
 
 
+## 31 Dec 2026 ~01:50 IST · app thread · re.toggle: the lamp with a new opening
+- showreel-toggle-37b-sketch-lamp, Sat 2 Jan 16:00, waits for the client's OK. The lamp he approved (37) stands in: it goes at 16:00 only if the new one has no OK. Dated pairs in this queue need `queueNo` (new 1, old 99), or the new one slips two hours; test in queue-test.mjs.
+
 ## 31 Dec 2026 ~01:40 IST · app thread · LinkedIn posts in the Calendar
 - New: a finished LinkedIn post stands on its day in the Calendar with a filter of its own; the card saves the picture, copies text and first comment, opens LinkedIn, and "I posted it" takes it off (Undo). Nothing posts, signs in or connects to LinkedIn. Words and pictures are in the app's private storage, never in this repository.
 - To load or change one: `node scripts/linkedin-load.mjs load <folder>` (package.json + PNG), `remove <id>`; src/linkedin.js, .github/workflows/linkedin.yml, tests linkedin-test.mjs and `studio-app-test.mjs --linkedin`. Read once per visit to the Calendar, a handful of rows.

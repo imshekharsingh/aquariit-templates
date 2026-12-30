@@ -15751,7 +15751,58 @@
   "slotNote": "27 Dec 2026: re.toggle runs at least five pieces a day from Tue 29 Dec, every two hours (client, 27 Dec 19:36 IST). The studio uploads it, so no push reminder.",
   "noReminder": true,
   "onlyOn": "2027-01-02",
-  "queueFrom": "2027-01-02 16:00"
+  "queueFrom": "2027-01-02 16:00",
+  "standsInFor": "showreel-toggle-37b-sketch-lamp",
+  "queueNo": 99
+ },
+ "showreel-toggle-37b-sketch-lamp": {
+  "channel": "toggle",
+  "title": "From sketch to light",
+  "note": "31 Dec 2026: the lamp film with a new opening, made by thread 'Run re.toggle (ongoing)' after the audit of 30 Dec. Film made by toggle-film.yml. Uploads only on the client's approval in the app.",
+  "postOn": "2027-01-02",
+  "postAt": "16:00",
+  "hidden": false,
+  "aiLabel": false,
+  "igAiLabel": true,
+  "caption": "It all started with one pencil line.\n\nA desk lamp goes from a sketch to loose parts to its first evening, in a satisfying 3D animation. The lamp and its brand are made up.\n\nWhat should we draw next?\n\nSound on, every sound is a real recording. Follow for one ordinary thing a day, made beautiful.",
+  "concept": "re.toggle No 37: A white desk lamp lights a dark desk. Then the film goes back to the first pencil line: the drawing grows into metal parts, the parts into the finished lamp. The light comes on again, turns to the wall and shows the logo of an invented brand, and goes out.",
+  "about": "A white desk lamp lights a dark desk. Then the film goes back to the first pencil line: the drawing grows into metal parts, the parts into the finished lamp. The light comes on again, turns to the wall and shows the logo of an invented brand, and goes out.",
+  "hashtags": [
+   "#productdesign",
+   "#satisfying",
+   "#3danimation",
+   "#uidesign",
+   "#motiondesign"
+  ],
+  "keywords": [
+   "product design",
+   "industrial design sketch",
+   "exploded view animation",
+   "desk lamp design",
+   "sketch to product",
+   "satisfying 3d animation"
+  ],
+  "style": {
+   "lengthS": 16.6,
+   "hero": "a white desk lamp drawn, built and lit",
+   "look": "a dark warm evening, soft grey daylight for the drawing, then evening again"
+  },
+  "sources": [],
+  "cover": {
+   "image": "scripts/cover/art/showreel-toggle-37b-sketch-lamp.jpg"
+  },
+  "looked": {
+   "ok": true,
+   "line": "The light clicking on is a clear start, the parts of the lamp head are the best moment, and the logo on the wall ends it cleanly. No faults seen in the stills; sound measured, not heard.",
+   "by": "the coordinator, 31 Dec (stills, not sound)",
+   "at": "2026-12-30T19:10:39Z"
+  },
+  "askNote": "You approved an earlier version. In this one the lamp clicks on right at the start, and it is shorter, 16.6 seconds instead of 20. Play it with sound; the studio can only measure sound, not hear it.",
+  "slotNote": "27 Dec 2026: re.toggle runs at least five pieces a day from Tue 29 Dec, every two hours (client, 27 Dec 19:36 IST). The studio uploads it, so no push reminder.",
+  "noReminder": true,
+  "onlyOn": "2027-01-02",
+  "queueFrom": "2027-01-02 16:00",
+  "queueNo": 1
  },
  "showreel-toggle-38-sketch-kettle": {
   "channel": "toggle",
