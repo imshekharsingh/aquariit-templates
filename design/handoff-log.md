@@ -8,6 +8,9 @@ Format (at most 6 lines):
 
 
 
+## 30 Dec 2026 ~15:20 IST · claude/trial-liststretch · 170-liststretch, web trial for Thu 7 Jan, rough film
+- Fourth trial with the creator's research method: why the iPhone's list stretches at the top. The reason is the designer's own (Bas Ording, oral history, Computer History Museum). Hidden until rendered and passed; ends on "Follow for small motions that feel good.".
+
 ## 30 Dec 2026 ~14:15 IST · claude/trial-waits · 164-waits, web trial for Tue 5 Jan, into the render
 - Third of the three trials with the creator's research method: five waits in a food app, all 2.0 s long (one clock in the scene), told only at the end. Hidden until rendered and passed; ends on "Follow for small motions that feel good.", outside the follow test. 120-samewait (main) makes a similar point and is kept away from this day.
 

@@ -299,6 +299,14 @@
    "house": "web-nov-classic"
   },
   {
+   "scene": "170-liststretch.html",
+   "set": "#121110 ground, two dark blue phones with picture lists, honey yellow finger dots, red edge only at the dead stop",
+   "hero": "#ffb547",
+   "ground": "#121110",
+   "date": "2027-01-07",
+   "house": "web-nov-classic"
+  },
+  {
    "scene": "136-badgespill.html",
    "set": "web-nov-classic (the November look: #121110 ground, amber #ffb547, fault red #ff5a4a)",
    "hero": "#ffb547",
