@@ -63,7 +63,7 @@ export function gifts(env, deps) {
   // for the app: every film that is ready, the message he approves (his own words once he changed them), and how many got it
   async function list() {
     const db = await store(), o = await oks(db), n = {}; for (const r of (await db.prepare('SELECT reel, state, COUNT(*) AS n FROM comment_gift GROUP BY reel, state').all()).results || []) (n[r.reel] ||= {})[r.state] = r.n;
-    return { off: !!o['*'], gifts: ready.map((g) => { const k = yes(g, o), c = n[g.reel] || {}; return { reel: g.reel, ch: g.ch, word: g.word, page: g.page, text: k ? k.text : g.text, sig: sigOf(g), approved: k ? k.at : null, changed: !!o[g.reel] && !k, sent: c.sent || 0, failed: (c.refused || 0) + (c.unclear || 0) }; }) };
+    return { off: !!o['*'], gifts: ready.map((g) => { const k = yes(g, o), c = n[g.reel] || {}; return { reel: g.reel, ch: g.ch, word: g.word, test: g.test === true, page: g.page, text: k ? k.text : g.text, sig: sigOf(g), approved: k ? k.at : null, changed: !!o[g.reel] && !k, sent: c.sent || 0, failed: (c.refused || 0) + (c.unclear || 0) }; }) };
   }
   async function api(request, p) {
     const json = (x, status = 200) => new Response(JSON.stringify(x), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } }), no = (error, why, s = 400) => json({ error, why }, s);

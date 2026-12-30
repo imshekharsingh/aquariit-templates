@@ -8,6 +8,37 @@ Format (at most 6 lines):
 
 
 
+## 30 Dec 2026 ~15:15 IST · claude/project-thread-iesdyf · our own pages open inside the studio app, with Back
+- Client, 30 Dec: a page of ours opened over the installed app without a way back. Every link in the studio app to our own site now opens in pageView (templates/studio/index.html); /yt/connect and other sites are left alone. The comment message card names its film and where the word is asked for (test: true in design/comment-gifts.json = nobody is asked). Test: scripts/qa/gifts-view-test.mjs.
+
+## 30 Dec 2026 ~14:10 IST · claude/release-30dec · re.toggle: posting without an OK switched on, four films marked
+- design/no-ok.json is on (client 29 Dec 23:31 IST). Marked after the coordinator's look at the stored films and covers: 41 Good evening, 45 Sundial, 47 High tide, 44 Gravity. 46 Sparrows and all older numbers still need his OK; his own answer always wins.
+
+## 30 Dec 2026 ~13:35 IST · claude/release-trial-days · New order of web trials: one day the outside list, next day the creator's method
+- Client 30 Dec 13:29: one trial a day, alternating, as soon as possible. Days: 148-noheads Fri 1 Jan (holds it until 163, five tab bars, is finished), 145-cutdot Mon 4, 147-cookiebar Wed 6, 153-burgerstairs Thu 7 (111 stands in), 136-badgespill Tue 12. 144 (approved) and 146 keep their days; 129-clockhand holds Sun 3 for 162. Films, covers and captions unchanged; none of the moved ones had an approval.
+
+## 30 Dec 2026 ~13:15 IST · claude/release-105-day · 105-menugap moves to Mon 11 Jan
+- The map pin (143) went up as today's web trial at 13:00, so its stand-in 105-menugap gets a new day, Mon 11 Jan 12:00. Film, cover and caption unchanged; the new day needs a new approval in the app.
+
+## 30 Dec 2026 · claude/project-thread-rc961b · Turns Out: foil box and ketchup's second shot
+- Foil box lid letters use the repository's font, queued again. Ketchup's second shot redrawn (frames 80-236): two jolts wobble, the third gives way.
+- ketchup.prep.sh works out only the shots a redo touches.
+
+## 30 Dec 2026 ~09:20 IST · claude/release-trials-30dec-b · 153-burgerstairs, web trial for Wed 6 Jan, for approval
+- Wed 6 Jan 12:00: the Add buttons under three burgers hang like stairs; margin-top: auto puts them in one row, and each burger can grow. Rework of 107-lineup after the morning audit, rendered, stored, passed by the coordinator on twelve frames. 107-lineup stands in until it is approved.
+
+## 30 Dec 2026 ~08:30 IST · claude/release-trials-30dec · 148-noheads, web trial for Mon 4 Jan, for approval
+- Mon 4 Jan 12:00: a photo app keeps only the middle of a tall family photo, so everyone loses their head; object-position: top brings the faces back, and half the dog. Our own idea in place of the share menu. Rendered, stored, passed by the coordinator on twelve frames. 115-chatup stands in until it is approved.
+- Lesson: test the first picture with the title covered before building; a crop through the faces reads as a bad crop, a crop at the collars as bodies without heads.
+
+## 30 Dec 2026 ~08:20 IST · claude/release-trials-30dec · 147-cookiebar, the fifth of six web trials, for approval
+- Sun 3 Jan 12:00: a cookie bar hides the last line of a hotel booking even at the end of the page; padding-bottom on body, as high as the bar, brings it out: "Pool closed all week". Rendered, stored, passed by the coordinator on twelve frames. 129-clockhand stands in until it is approved.
+- Lesson: a teasing first picture shows that there are words, not what they say.
+## 30 Dec 2026 ~08:00 IST · claude/tired-eyes-word · why three Tech films failed at captions and sound
+- With sound=private in a render-queue entry, run Blender sound (reel, name) BEFORE the render ends: the finish stops when no checked sound is stored. It was missed for tech-toothbrush, tech-two-watches and tech-tired-eyes; the pictures were fine.
+- voiced/ey.json: the reference had "like" where the voice says "light" (the listener misheard on the day it was written). voiced/sound.py: a hum counts as one word however it is spelled (hmm, hmmm changes from run to run); a reel can list a word its listener writes two ways under "same" (tired eyes: like = light, the t is swallowed before "glasses"). Voice and mix unchanged.
+- The three films are finished and shown for approval (10, 11, 12 Jan). Claims read again at the sources; toothbrush: the dead Which? link replaced, NHS added; tired eyes: the Academy page on blinking and dry eyes added.
+
 ## 30 Dec 2026 ~14:15 IST · claude/project-thread-oy02ej · Thu 31 Dec and Fri 1 Jan: quicker films after the audit
 - 151-nightglare (Thu 31) and 150-hiddendegree (Fri 1) are up for approval; the approved 136 and 133 stand in, so one of each pair goes up, never both.
 - 110, 124 are hidden spares (20 Jan is a placeholder): each needs a new day and a render without its number. 152-thumbmiss is up for Sun 3 Jan, 122 stands in (neither approved yet). 156-flapboard (Sat 9 Jan) is hidden, render queued. 157-taxiprice (Thu 14 Jan) is hidden, render queued.
@@ -23,6 +54,8 @@ Format (at most 6 lines):
 ## 30 Dec 2026 ~07:50 IST · claude/project-thread-hz8qq0 · 150-hiddendegree, a quicker rework of the heating film, queued for its full-size film
 - For Fri 1 Jan 2 PM; the approved 133-easyslide keeps the day until the client approves 150. Same object and same three motions; 19 s instead of 26, first motion at 4 s instead of 8, ends on the 21 degrees the title wanted. Hidden until its frames are passed.
 - Lessons: a knob that "gives" stays invisible under a finger, so the finger pulls further than the knob and the last mark stays behind; let a motion happen on its own word, not before it.
+## 30 Dec 2026 ~07:40 IST · claude/project-thread-bauu45 · One Last Thing: "The baker can't count" is in the app for approval
+- The full film is stored and passed; planned Fri 8 Jan, 1 PM. The fridge stands in until it is approved; then the fridge moves (11 Jan is kept for it).
 
 ## 30 Dec 2026 ~06:20 IST · claude/project-thread-a4reip · Morning audit: seconds watched, and a check for subtitles that wrap
 - Numbers in design/archive/grade-ledger.md, lesson in design/experiments.md, review dates in open-items row 90. No new reference. No web build due today: main films are planned to Mon 11 Jan, trials to Sun 10 Jan.
@@ -31,6 +64,9 @@ Format (at most 6 lines):
 ## 30 Dec 2026 ~00:30 IST · claude/project-thread-hz8qq0 · 149-groundrun "Chrome's dinosaur isn't running", queued for its full-size film
 - Main web film, hidden, no day yet (22 Jan is a placeholder). Tests "one measured fact about something everybody knows". The coordinator allowed the name Chrome in words for this film only; our own dinosaur (scripts/blender/dino.py), no Google artwork. It waits for the client's OK.
 - Lessons: a stopped picture looks like a hung video unless something clearly keeps moving; a colour flip that fades goes grey halfway, so it spreads as a circle; very short lines ("The ground is.") are measured too fast at any speed, so use longer words.
+## 30 Dec 2026 · Studio app: approving is clear and steady
+- One film per time in the list (a stand-in is only named inside the film's page), one number everywhere, in time order. After an answer the row stays with what happened and Undo, and no other row moves until the client leaves the screen.
+- No redraw within 20 s of a touch, new data after a quiet minute (every 3 minutes at most), a page reload after three. Urgent news shows as a message with Look. Each film is checked to be the current one before an answer is sent; a changed film says what changed.
 
 ## 29 Dec 2026 ~22:10 IST · 146-cartbar, the fourth of six web trials, for approval
 - Sat 2 Jan 12:00: a food app's free delivery bar grows out of the cart once the order is over the limit; max-width: 100% stops it. Rendered, stored, passed by the coordinator on twelve frames. 114-nightlogo stands in until it is approved.
@@ -6102,3 +6138,10 @@ showreel-c3-why-escalator-brushes (Blender finish run 51511564870, 26.0 s, 38,63
 - 30 Dec (uploads thread): refs-test and review-test run on the clock of 29 Dec. The calmer messages began at midnight (CALM_FROM) and both tests still expected a message at once, which stopped every release, #5191 too.
 - 30 Dec (app thread): re.toggle No 40, Toy town, for approval: today 1 PM, else 5 PM (showreel-toggle-40-toytown).
 - 30 Dec (uploads thread): the render queue counts every machine a drawn re.toggle film holds (filmBusy). It counted 1 for 8, so two films and a render filled all 20 machines and other jobs waited 4.5 minutes; uploads start only 10 minutes early.
+- 30 Dec (app thread): re.toggle No 46, Sparrows, for Sun 3 Jan 1 PM; always waits for Prashant's OK in the app (showreel-toggle-46-sparrows).
+- 30 Dec (app thread): re.toggle No 41, Good evening, for today 5 PM; the client chose to add it (card, 30 Dec 7:19 AM IST) (showreel-toggle-41-goodevening).
+- 30 Dec (app thread): re.toggle No 45, Sundial, for Fri 1 Jan 7 AM; the client chose to add it (card, 30 Dec 7:19 AM IST) (showreel-toggle-45-sundial).
+- 30 Dec (messages thread, client 29 Dec 10:21 AM IST "you draft, I ack and you send"): replies to people who write to Aquarii Technologies. A new message wakes the messages thread (inbox/messages, no words), the draft comes back locked (scripts/messages-draft.mjs, messages.yml) and waits under the message in the Library; only the client's tap on Send sends, within 24 hours, never under a suspected scam. MESSAGE_DRAFTS in src/worker.js switches the drafts off; writing a reply by hand works without them. The new privacy page goes live with it, never later.
+- 29 Dec (app thread): new re.toggle films can go up without his OK once the re.toggle audit is done: one line per exact film in design/no-ok.json, switched off for now (design/auto-post.md "Without an OK").
+- 30 Dec (app thread): re.toggle No 47, High tide, for Sat 2 Jan 1 PM; looked at by the coordinator (showreel-toggle-47-hightide).
+- 30 Dec (app thread): re.toggle No 44, Gravity, for Tue 5 Jan 1 PM; looked at by the coordinator (showreel-toggle-44-gravity).

@@ -7,11 +7,12 @@ export const lateTurn = (now) => new Date(now).getUTCMinutes() % 10 === 4;   // 
 const dueOf = (r) => Date.parse(`${r.day}T${r.time}:00+05:30`);
 // the rows of reel_review worth a closer look; nearly always none, so the look costs one small read
 export const lateRows = (rows, now) => rows.filter((r) => { const d = dueOf(r); return r.state === 'approved' && d > now - 26 * MIN && (d <= now - 6 * MIN || (d > now && d <= now + 60 * MIN)); });
-// approvals: those rows checked against the files; plan: autoPostPlan's answer for them; posted(key): already up -> ["LATE <key> <HH:MM>", "LAPSED ..."]
-export function lateNotes(now, approvals, plan, posted = () => false) {
+// approvals: those rows checked against the files; plan: autoPostPlan's answer for them; posted(key): already up; moved(a): hidden and planned for a later day than he approved it for, so it is not missed -> ["LATE <key> <HH:MM>", "LAPSED ..."]
+export function lateNotes(now, approvals, plan, posted = () => false, moved = () => false) {
   const out = [];
   for (const a of approvals) {
     const key = a.key, past = now - dueOf(a); if (posted(key)) continue;
+    if (!a.valid && moved(a)) continue;
     if (!a.valid) { out.push(`${past < 0 ? 'LAPSED' : 'LATE'} ${key} ${a.time}`); continue; }
     if (past < 0) continue;
     const p = plan.find((x) => x.key === key);
