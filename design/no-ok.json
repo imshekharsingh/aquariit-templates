@@ -18,18 +18,18 @@
       "passed": "Coordinator 30 Dec: film and cover pass as stored, judged by pictures only; nobody has listened to the sound."
     },
     {
-      "reel": "showreel-toggle-47-hightide",
-      "sig": "v1798601311931.c1798602795737.tbjf726",
-      "at": "2026-12-30T08:58:33.346Z",
-      "how": "pictures checked by the studio, sound not listened to",
-      "passed": "Coordinator 30 Dec: film and cover pass as stored, judged by pictures only; nobody has listened to the sound."
-    },
-    {
       "reel": "showreel-toggle-44-gravity",
       "sig": "v1798600417282.c1798602703875.t19a1yey",
       "at": "2026-12-30T08:58:33.387Z",
       "how": "pictures checked by the studio, sound not listened to",
       "passed": "Coordinator 30 Dec: film and cover pass as stored, judged by pictures only; nobody has listened to the sound."
+    },
+    {
+      "reel": "showreel-toggle-47-hightide",
+      "sig": "v1798653401517.c1798602795737.tbjf726",
+      "at": "2026-12-30T18:29:02.177Z",
+      "how": "pictures checked by the studio, sound not listened to",
+      "passed": "Coordinator, 30 Dec 2026, 11:20 PM IST: pictures pass. Sound measured at -19.3 LUFS, peak -1.9, nobody has listened."
     }
   ]
 }
