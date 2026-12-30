@@ -1,16 +1,17 @@
 {
   "workflow": "blender.yml",
   "posts": "2027-01-09T13:00",
-  "since": "2026-12-29T14:30",
-  "minutes": 220,
+  "since": "2026-12-30T09:00",
+  "minutes": 110,
   "inputs": {
     "scene": "ketchup",
     "name": "c3-why-ketchup-pours",
-    "frames": "473",
+    "frames": "237",
     "samples": "16",
     "parts": "16",
     "at_once": "8",
-    "preview": "false"
+    "preview": "false",
+    "first": "80"
   },
   "finish": {
     "name": "c3-why-ketchup-pours",
