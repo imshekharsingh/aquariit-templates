@@ -36,7 +36,7 @@ SCRIPT: Why did this recipe say two hundred grams of salt? It said one pinch. Th
 10. Facts: PASS: MDN aspect-ratio; support from MDN browser-compat-data
 11. Post data: PASS: captions.json showreel-159-recipejump, channel web, postOn 2027-01-10 14:00, hidden true until the render; series label only, no number
 12. Review file: PASS: this file
-13. After the render: pending: not rendered yet
+13. After the render: PASS: run 52718121446: 44 of 44 words heard, -13.9 LUFS, true peak -3.0; pictures and words looked through (every-second sheet, four full frames, every frame against a clean copy; coordinator 30 Dec 15:25 IST)
 14. Cuts: PASS: AUTO FLOW: cuts 0
 15. Dead runs: PASS: AUTO FLOW: dead runs none
 16. Continuity: PASS: the same kitchen from 0 to the end; the soup is clean again when the film goes back and with the fix
