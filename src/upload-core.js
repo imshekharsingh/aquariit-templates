@@ -4,6 +4,7 @@ import AUTO_CONFIG from '../design/auto-post.json' with { type: 'json' };
 import TRIAL_PLAN from '../design/trial-plan.json' with { type: 'json' };
 import { plannedTrial, isRepost, againFor } from './post-once.js';
 import { isPics } from './pics.js';
+import { passRows, NO_OK_CHANNEL } from './no-ok.js';
 export const POST_REPO = 'imshekharsingh/aquariit-templates', POST_STALE_MS = 30 * 60e3, POST_REEL = /^showreel-[a-z0-9-]{1,60}$/;
 export const wakeToken = (env) => [env.GH_WAKE_TOKEN, env.GH_DISPATCH_TOKEN].map((t) => (typeof t === 'string' ? t.trim() : '')).find(Boolean) || '';
 // a claim says "Starting (studio)" until GitHub has taken the job, then "Started (studio)". One that still says Starting after 4 minutes belongs to a run
@@ -55,19 +56,24 @@ export async function reviewSig(env, reel, m, first = '') {
 // { reel: { state, day, time, note, at, sig } } for the given reels (all when names is null)
 export async function reviewRows(db, names) {
   const results = await listOf(db.prepare('SELECT * FROM reel_review'), 'reel_review');   // a read fault throws (503 / next tick): it must never look like "not approved"
-  const out = {}; for (const r of results) if ((!names || names.includes(r.reel)) && !reviewStale(r) && !trialOnly(r.reel)) out[r.reel] = r; return out;
+  const out = {}; for (const r of results) if ((!names || names.includes(r.reel)) && !reviewStale(r) && !trialOnly(r.reel)) out[r.reel] = r;
+  // a re.toggle film the studio may put up without his OK (src/no-ok.js): only where he has not answered himself
+  const p = passRows(Object.fromEntries(results.map((r) => [r.reel, r]))); for (const k in p) if (!names || names.includes(k)) out[k] = p[k]; return out;
 }
 // the state he sees: an approval whose files changed is 'changed'; a reel sent back whose video, cover or caption has since been
 // replaced (a new upload) is 'back' = reworked, waiting for his OK again on its day
-export function reviewState(row, sig) { if (!row) return 'waiting'; if (row.state === 'approved') return reviewValid(row, sig).ok ? 'approved' : 'changed';
+export function reviewState(row, sig, m = null) { if (!row) return 'waiting'; if (row.state === 'approved') return reviewValid(row, sig, m).ok ? 'approved' : row.pass ? 'waiting' : 'changed';
   if (row.state === 'rework' && sig && row.sig && sig !== row.sig) return 'back'; return row.state; }
 // what changed since his OK, in the app's words: [] when nothing did or it can't be told
 export function sigDiff(a, b) { const of = (s) => Object.fromEntries(String(s || '').split('.').map((x) => [x[0], x])), x = of(a), y = of(b); if (!a || !b) return []; return [['video', 'v'], ['pics', 'p'], ['cover', 'c'], ['text', 't']].filter(([, k]) => x[k] && y[k] && x[k] !== y[k]).map(([n]) => n); }
 // an approval that still matches the files: { ok, day, time, why }
-export function reviewValid(row, sig) {
+// m: the film's captions entry, needed for a film without an OK (row.pass): without it, or on another channel, that one never counts
+export function reviewValid(row, sig, m = null) {
   if (!row) return { ok: false, why: 'not reviewed in the app yet' };
   if (row.state !== 'approved') return { ok: false, why: row.state === 'rework' ? 'sent back for rework in the app' : 'not approved in the app' };
   if (!sig) return { ok: false, why: 'the video is not in the store' };
+  if (row.pass && !(m && m.channel === NO_OK_CHANNEL)) return { ok: false, why: 'not approved in the app' };
+  if (row.pass && row.sig !== sig) return { ok: false, why: 'the film, cover or words changed after the studio passed it: it waits for his OK' };
   if (row.sig !== sig) return { ok: false, why: 'the video, cover or caption changed after it was approved: approve it again' };
   return { ok: true, day: row.day, time: row.time };
 }
@@ -266,7 +272,7 @@ async function trialStandIns(env, l, caps, now, dbOf) {
     if (!p.second) { x.stand = posted && istAt(Date.parse(up.at)).day === x.day ? { act: 'warn', why: 'the trial it was to replace already went up that day: give it a new day', up: true } : live ? { act: 'wait', why: 'the trial it replaces is just stepping back' } : null; continue; }
     if (posted || live) { x.stand = { act: 'skip', why: STOOD }; continue; }
     const r = rows[o], tg = r && r.day === x.day ? reviewTarget(o, caps) : null; if (!tg) continue;
-    if (reviewValid(r, await reviewSig(env, tg.reel, tg.m, tg.first)).ok && !(await db.prepare('SELECT reel FROM auto_hold WHERE reel = ?1').bind(o).first())) x.stand = { act: 'skip', why: STOOD };
+    if (reviewValid(r, await reviewSig(env, tg.reel, tg.m, tg.first), tg.m).ok && !(await db.prepare('SELECT reel FROM auto_hold WHERE reel = ?1').bind(o).first())) x.stand = { act: 'skip', why: STOOD };
   }
 }
 async function standIns(env, l, caps, now, dbOf) {
@@ -281,15 +287,15 @@ async function standIns(env, l, caps, now, dbOf) {
     if (!p.second) { x.stand = posted && istAt(Date.parse(posted)).day === x.day ? { act: 'warn', why: 'the reel it was to replace already went up that day: give it a new day', up: true } : live ? { act: 'wait', why: 'the reel it replaces is just stepping back' } : null; continue; }
     if (posted || live) { x.stand = { act: 'skip', why: STOOD }; continue; }
     const r = rows[o], tg = r && r.day === x.day ? reviewTarget(o, caps) : null; if (!tg || tg.m.hidden) continue;
-    if (reviewValid(r, await reviewSig(env, tg.reel, tg.m, tg.first)).ok && !(await db.prepare('SELECT reel FROM auto_hold WHERE reel = ?1').bind(o).first())) x.stand = { act: 'skip', why: STOOD };
+    if (reviewValid(r, await reviewSig(env, tg.reel, tg.m, tg.first), tg.m).ok && !(await db.prepare('SELECT reel FROM auto_hold WHERE reel = ?1').bind(o).first())) x.stand = { act: 'skip', why: STOOD };
   }
 }
 export const STOOD = 'the new reel has its slot';
 // the approvals (rows of reel_review) checked against the files now
 // `done`: keys posted long ago (settledOf in src/worker.js): nothing can happen to them any more, so their files aren't looked at again
 export async function approvalsOf(env, rows, caps, now, dbOf, known = null, done = null) {
-  const l = await Promise.all(rows.map(async (r) => { const tg = reviewTarget(r.reel, caps), sig = !tg ? null : done && done.has(r.reel) ? r.sig : await reviewSig(env, tg.reel, tg.m, tg.first), v = reviewValid(r, sig);
-    return { key: r.reel, reel: tg ? tg.reel : null, state: v.ok ? 'approved' : 'changed', day: r.day, time: r.time, at: r.at, valid: v.ok, why: v.ok ? '' : v.why }; }));
+  const l = await Promise.all(rows.map(async (r) => { const tg = reviewTarget(r.reel, caps), sig = !tg ? null : done && done.has(r.reel) ? r.sig : await reviewSig(env, tg.reel, tg.m, tg.first), v = reviewValid(r, sig, tg && tg.m);
+    return { ...(r.pass ? { pass: true } : {}), key: r.reel, reel: tg ? tg.reel : null, state: v.ok ? 'approved' : 'changed', day: r.day, time: r.time, at: r.at, valid: v.ok, why: v.ok ? '' : v.why }; }));
   const q = await queueOf(dbOf, caps, l.filter((x) => x.valid), now, false, known);
   for (const x of l) { if (q.times[x.key]) Object.assign(x, q.times[x.key], { queued: true }); else if (q.over.includes(x.key)) Object.assign(x, { valid: false, why: OVER }); }
   await standIns(env, l, caps, now, dbOf); await trialStandIns(env, l, caps, now, dbOf); return l;

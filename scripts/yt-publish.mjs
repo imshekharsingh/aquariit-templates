@@ -72,7 +72,7 @@ if (MODE === 'post') {
   const rv = await read('/api/review/' + encodeURIComponent(KEY));
   const approved = rv.state === 'approved' && rv.valid === true;
   if (!approved && !words.ok) await halt(`No approval in the app for ${KEY} (state ${rv.state || '?'}${rv.why ? ', ' + rv.why : ''}) and no catch-up line in templates/studio/shorts.json. Nothing was uploaded.`);
-  console.log(`Released by: ${approved ? `his approval in the app (${rv.day} ${rv.time})` : words.ok}`);
+  console.log(`Released by: ${approved ? `${rv.pass ? 'the studio, without his OK (design/no-ok.json)' : 'his approval in the app'} (${rv.day} ${rv.time})` : words.ok}`);
   const sh = await read('/api/shorts');
   const done = sh.posted && sh.posted[KEY];
   if (done) { console.log(`YT ALREADY: the app marks ${KEY} uploaded${done.url ? ' (' + done.url + ')' : ''}; nothing uploaded.`); process.exit(0); }

@@ -126,7 +126,7 @@ w = await world(); w.env.MODE = 'dry'; await w.tickApp(-10); await w.tickSmall(-
 w = await world(); w.env.MODE = 'dry'; await w.tickSmall(-9); ok('dry on its own starts nothing and claims nothing', w.sent.length === 0 && !w.row() && w.tries() === 0 && w.beat().mode === 'dry');
 // ---------- it stays small ----------
 { const src = ['uploads', 'upload-core', 'post-once', 'pics'].map((f) => readFileSync(new URL(`../../src/${f}.js`, import.meta.url), 'utf8')).join('\n'), imports = [...src.matchAll(/^import .* from '([^']+)'/gm)].map((x) => x[1]);
-  ok('it loads only its own rules and two settings files, and makes no tables', imports.every((x) => ['./upload-core.js', './post-once.js', './pics.js', '../design/auto-post.json', '../design/trial-plan.json'].includes(x)) && !/CREATE TABLE|UPLOAD_DDL/.test(readFileSync(new URL('../../src/uploads.js', import.meta.url), 'utf8')));
+  ok('it loads only its own rules and three settings files, and makes no tables', imports.every((x) => ['./upload-core.js', './post-once.js', './pics.js', './no-ok.js', '../design/no-ok.json', '../design/auto-post.json', '../design/trial-plan.json'].includes(x)) && !/CREATE TABLE|UPLOAD_DDL/.test(readFileSync(new URL('../../src/uploads.js', import.meta.url), 'utf8')));
   // the version number that ties the two timers together is made from every file the small one is built of (pipeline.yml)
   const line = readFileSync(new URL('../../.github/workflows/pipeline.yml', import.meta.url), 'utf8').split('\n').find((x) => /echo "release=/.test(x)) || '', files = ['src/uploads.js', ...imports.map((x) => (x.startsWith('./') ? 'src/' + x.slice(2) : x.slice(3)))];
   ok('the release number covers every file it loads', files.every((x) => line.includes(' ' + x)));

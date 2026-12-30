@@ -76,7 +76,7 @@ async function films(env, T, me, now, only = null) {
   for (const r of await all('SELECT day, state, at FROM ig_trial WHERE day IN (#)', days)) seen(r, 'trial:' + r.day);
   const by = {}; for (const r of await all('SELECT id, name, reel, at FROM people_log WHERE reel IN (#)', list.filter((s) => rows[s.key]).map((s) => s.key))) if (rows[r.reel].at === r.at) by[r.reel] = r;
   const out = await Promise.all(list.map(async (s) => { const { m, reel, first } = s.t, r = rows[s.key] || null, posted = up.has(s.key), sig = posted ? null : await reviewSig(env, reel, m, first);
-    const st = reviewState(r, sig), look = m.looked, w = by[s.key], hasFilm = !!sig || posted;
+    const st = reviewState(r, sig, m), look = m.looked, w = by[s.key], hasFilm = !!sig || posted;
     let now1 = posted ? 'posted' : busy.has(s.key) ? 'uploading' : !sig ? 'soon' : st === 'approved' ? 'approved' : st === 'rework' ? 'rework' : st === 'back' && !(look && Date.parse(look.at) > Date.parse(r.at)) ? 'rework' : !look || look.ok == null ? 'soon' : look.ok === false ? 'rework' : 'review';
     const show = hasFilm && now1 !== 'soon' && !(now1 === 'rework' && !(r && r.state === 'rework' && st === 'rework'));   // an unfinished film is a line of text, never a film
     const x = { key: s.key, ch: s.ch, kind: s.kind, title: titleOf(m, first), day: s.day, time: (r && r.state === 'approved' && r.time) || s.time, turn: !!queueGap(s.ch) && s.kind === 'main', st: now1, changed: st === 'changed', again: st === 'back' };

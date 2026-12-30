@@ -19,6 +19,7 @@ import TOOL_POCS from '../design/tool-pocs.json' with { type: 'json' };
 import AUTO_CONFIG from '../design/auto-post.json' with { type: 'json' };   // studio upload (client 23 Dec 2026: his approval releases each reel); design/auto-post.json
 import SHORTS_WORDS from '../templates/studio/shorts.json' with { type: 'json' };   // only its backlog: the older web reels, one a day
 import TRIAL_PLAN from '../design/trial-plan.json' with { type: 'json' };   // the daily trial reel (client 19 Dec 2026): Today > Trial reel, /api/trial   // "Tools we tried" (client 17 Dec 2026): one entry per outside tool or skill trial, kept by the kit thread   // the one notification plan (task 6)
+import { passRows } from './no-ok.js';
 import { isPics, mediaKey, picsSig, PIC_FILE, CH_NAME, chOfReel, POST_REPO, POST_STALE_MS, POST_REEL, wakeToken, REVIEW_KEY, reviewStale, trialOnly, reviewTarget, capSig, reviewSig, reviewRows, reviewState, reviewValid, sigDiff, AUTO_PRE_MS, AUTO_EARLY_MS, AUTO_STOP, autoDue,
   autoEntries, autoWindow, autoPostPlan, marksOf, approvalsOf, uploadState, SPACED, queueGap, queueOrder, queueOf, OVER, pairOf, trialPair, startUpload, dropLost, STARTED, UPLOAD_DDL, beatsOf, beat, mustStandIn, logStart } from './upload-core.js';   // shared with the small upload timer (src/uploads.js)
 export { wakeToken, REVIEW_KEY, reviewStale, trialOnly, reviewTarget, capSig, reviewSig, reviewState, reviewValid, autoEntries, autoWindow, autoPostPlan, queueGap, queueOrder };
@@ -1187,9 +1188,9 @@ async function reviewDb(env) {
 export async function reviewOf(env, key, caps = null, now = Date.now()) {
   const db = await reviewDb(env); const cp = caps || await captionsOf(env), tg = reviewTarget(key, cp);
   if (!db || !tg) return { key, reel: tg ? tg.reel : null, state: 'unknown', valid: false, why: 'unknown reel' };
-  const row = (await reviewRows(db, [key]))[key] || null, sig = await reviewSig(env, tg.reel, tg.m, tg.first), v = reviewValid(row, sig);
-  if (v.ok && !/^trial:/.test(key) && queueGap((cp[key] || {}).channel)) { const a = (await listApprovals(env, cp, now)).find((x) => x.key === key); if (a) return { key, reel: a.reel, state: a.state, day: a.day, time: a.time, at: a.at, note: row.note, sig: row.sig, currentSig: sig, valid: a.valid, why: a.why, queued: !!a.queued }; }
-  return { key, reel: tg.reel, state: reviewState(row, sig), day: row && row.day, time: row && row.time, at: row ? row.at : null, note: row && row.note, sig: row && row.sig, currentSig: sig, valid: v.ok, why: v.ok ? '' : v.why };
+  const row = (await reviewRows(db, [key]))[key] || null, sig = await reviewSig(env, tg.reel, tg.m, tg.first), v = reviewValid(row, sig, tg.m), pass = row && row.pass ? { pass: true } : {};
+  if (v.ok && !/^trial:/.test(key) && queueGap((cp[key] || {}).channel)) { const a = (await listApprovals(env, cp, now)).find((x) => x.key === key); if (a) return { ...pass, key, reel: a.reel, state: a.state, day: a.day, time: a.time, at: a.at, note: row.note, sig: row.sig, currentSig: sig, valid: a.valid, why: a.why, queued: !!a.queued }; }
+  return { ...pass, key, reel: tg.reel, state: reviewState(row, sig, tg.m), day: row && row.day, time: row && row.time, at: row ? row.at : null, note: row && row.note, sig: row && row.sig, currentSig: sig, valid: v.ok, why: v.ok ? '' : v.why };
 }
 // every approval, checked against the files now: [{ key, reel, day, time, at, valid, why }] (the poster's scan)
 export async function listApprovals(env, caps = null, now = Date.now()) {
@@ -1261,8 +1262,8 @@ async function reviewApi(request, env, p, ctx) {
   if (request.method === 'GET') {
     let rows; try { rows = await reviewRows(db, null); } catch (e) { return jres({ error: 'db-unavailable', why: String((e && e.message) || e).slice(0, 200) }, 503); }
     const reviews = {}, done = await settledOf(env, db, Object.values(rows)).catch(() => new Set());   // could not be read: every file is looked at, as before
-    await Promise.all(Object.values(rows).map(async (r) => { const tg = reviewTarget(r.reel, caps), sig = done.has(r.reel) && tg ? r.sig : (r.state === 'approved' || r.state === 'rework') && tg ? await reviewSig(env, tg.reel, tg.m, tg.first) : null, v = reviewValid(r, sig);
-      reviews[r.reel] = { state: reviewState(r, sig), day: r.day, time: r.time, note: r.note, at: r.at, valid: v.ok, why: v.ok ? '' : v.why, ...(r.state === 'approved' && !v.ok ? { what: sigDiff(r.sig, sig) } : {}) }; }));
+    await Promise.all(Object.values(rows).map(async (r) => { const tg = reviewTarget(r.reel, caps), sig = done.has(r.reel) && tg ? r.sig : (r.state === 'approved' || r.state === 'rework') && tg ? await reviewSig(env, tg.reel, tg.m, tg.first) : null, v = reviewValid(r, sig, tg && tg.m);
+      reviews[r.reel] = { ...(r.pass ? { pass: true } : {}), state: reviewState(r, sig, tg && tg.m), day: r.day, time: r.time, note: r.note, at: r.at, valid: v.ok, why: v.ok ? '' : v.why, ...(r.state === 'approved' && !r.pass && !v.ok ? { what: sigDiff(r.sig, sig) } : {}) }; }));
     const { results } = await db.prepare('SELECT reel, ch, act, at FROM review_log WHERE act IN (\'approve\', \'rework\') ORDER BY id').all().catch(() => ({ results: [] }));
     let queue = {}; try { const q = await queueOf(queueDb(env), caps, Object.entries(reviews).filter(([, v]) => v.valid).map(([key, v]) => ({ key, ...v })), Date.now(), true); queue = q.ch;
       for (const [k, t] of Object.entries(q.times)) Object.assign(reviews[k], t, { queued: true }); for (const k of q.over) Object.assign(reviews[k], { valid: false, why: OVER }); } catch (e) { return jres({ error: 'db-unavailable', why: String((e && e.message) || e).slice(0, 200) }, 503); }
@@ -1281,7 +1282,7 @@ async function reviewApi(request, env, p, ctx) {
   const key = b && typeof b.key === 'string' ? b.key : b && typeof b.reel === 'string' ? b.reel : '', tg = reviewTarget(key, caps);
   if (!tg) return jres({ error: 'bad-request', why: 'unknown reel' }, 400);
   const reel = key, m = tg.m, ch = /^trial:/.test(key) ? 'web' : chOfReel(tg.reel, m), t = new Date().toISOString(), who = /^trial:/.test(key) ? `${tg.reel} (${/-r$/.test(key) ? 'repost' : 'trial'} ${tg.postOn})` : tg.reel;
-  const had = calm(ch, Date.now()) ? await db.prepare('SELECT state, day, time FROM reel_review WHERE reel = ?1').bind(key).first().catch(() => null) : null;   // what the thread may have been told before
+  const had = calm(ch, Date.now()) ? await db.prepare('SELECT state, day, time FROM reel_review WHERE reel = ?1').bind(key).first().catch(() => null) || passRows({})[key] || null : null;   // what the thread may have been told before
   if (b.act === 'approve') {
     if (trialOnly(key)) return jres({ error: 'trial-only', why: 'this reel goes out as a trial: refresh the app and approve it there' }, 409);
     let day = REVIEW_DAY.test(b.day || '') ? b.day : tg.postOn, time = String(b.time || '');
@@ -1307,7 +1308,9 @@ async function reviewApi(request, env, p, ctx) {
     return jres({ ok: true, reel, state: 'rework', day });
   }
   if (b.act === 'undo') {
-    await db.batch([db.prepare('DELETE FROM reel_review WHERE reel = ?1').bind(reel), db.prepare('INSERT INTO review_log (reel, ch, act, note, sig, at) VALUES (?1, ?2, \'undo\', NULL, NULL, ?3)').bind(reel, ch, t)]);
+    // a film that may go up without an OK: once he has answered and taken it back it waits for him, it never goes up by itself again
+    const mine = !!passRows({})[key];
+    await db.batch([mine ? db.prepare('INSERT INTO reel_review (reel, state, day, time, sig, note, at) VALUES (?1, \'waiting\', NULL, NULL, NULL, NULL, ?2) ON CONFLICT(reel) DO UPDATE SET state = \'waiting\', day = NULL, time = NULL, sig = NULL, note = NULL, at = ?2').bind(reel, t) : db.prepare('DELETE FROM reel_review WHERE reel = ?1').bind(reel), db.prepare('INSERT INTO review_log (reel, ch, act, note, sig, at) VALUES (?1, ?2, \'undo\', NULL, NULL, ?3)').bind(reel, ch, t)]);
     const w = reviewTell(env, tg, reel, ch, `REVIEW ${who}: decision undone, waiting for review again`, had); if (w && ctx) ctx.waitUntil(w);
     return jres({ ok: true, reel, state: 'waiting' });
   }
@@ -1929,7 +1932,7 @@ async function autoApi(request, env) {
     const c = AUTO_CONFIG.channels[e.ch] || {}, m = caps[e.reel] || {}, row = e.trial ? st.trials[e.tday] : st.rows[e.reel], w = autoWindow(e, AUTO_CONFIG), id = e.trial ? e.key : e.reel;
     const p = autoPostPlan(Math.min(Math.max(now, w.due), w.to), AUTO_CONFIG, caps, st).find((x) => x.key === e.key);
     const state = (!e.trial && st.uploaded.has(e.reel)) || (row && row.state === 'posted') ? 'posted' : row && row.state !== 'failed' ? 'posting' : st.holds.has(id) ? 'held' : !c.on || st.off.has(e.ch) ? 'off' : p && p.act === 'warn' ? 'problem' : row && row.state === 'failed' ? 'failed' : 'armed';
-    return { reel: e.reel, key: e.key, ch: e.ch, postOn: e.postOn, postAt: e.postAt, title: hookLine(m.caption), state, why: p ? p.why : '', error: row && row.state === 'failed' ? row.error : null, permalink: row ? row.permalink : null, tries: st.tries[id] || 0, trial: e.trial };
+    return { reel: e.reel, key: e.key, ch: e.ch, postOn: e.postOn, postAt: e.postAt, title: hookLine(m.caption), state, why: p ? p.why : '', error: row && row.state === 'failed' ? row.error : null, permalink: row ? row.permalink : null, tries: st.tries[id] || 0, trial: e.trial, ...((approvals.find((a) => a.key === e.key) || {}).pass ? { pass: true } : {}) };
   });
   const channels = Object.fromEntries(Object.entries(AUTO_CONFIG.channels).map(([k, c]) => [k, { studio: !!c.on, soon: !c.on && !!c.soon, app: !st.off.has(k), account: c.account || null, since: st.off.get(k) || null }]));
   const beats = await beatsOf(db), log = ((await db.prepare('SELECT key, due, who, at, act FROM upload_log ORDER BY due DESC LIMIT 40').all()).results || []);   // which timer starts uploads, and the last starts of both
