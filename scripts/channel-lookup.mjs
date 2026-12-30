@@ -14,7 +14,7 @@ import { ask, lock, unlock } from './private-view.mjs';
 import { studioKey } from './pictures.mjs';
 
 const API = (process.env.LOOKUP_API_BASE || 'https://graph.facebook.com/v26.0').replace(/\/$/, '');
-const POST = 'caption,timestamp,permalink,media_type,like_count,comments_count,view_count,reposts_count', LOOK = ',shortcode,thumbnail_url,media_url';
+const POST = 'caption,timestamp,permalink,media_type,like_count,comments_count,view_count', LOOK = ',shortcode,thumbnail_url,media_url';
 export const goodName = (n) => /^[a-z0-9._]{1,30}$/.test(n);
 export function names(text) {
   const l = [...new Set(String(text).split(/[\s,]+/).map((x) => x.replace(/^@/, '').toLowerCase()).filter(Boolean))], bad = l.filter((x) => !goodName(x));
