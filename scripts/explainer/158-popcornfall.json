@@ -1,0 +1,175 @@
+{
+ "name": "showreel-158-popcornfall",
+ "seek": "scripts/explainer/158-popcornfall.html",
+ "style": "Main web reel Thu 7 Jan: three tubs of popcorn on a snack counter are the choices of an app (scripts/blender/snackcounter.py). The frame of your pick needs room and pushes the others along until the large one falls off the counter; an outline takes no room and nothing moves.",
+ "dur": 16.8,
+ "fps": 60,
+ "grain": 4,
+ "vignette": true,
+ "cover": 1.3,
+ "voice": {
+  "text": "Why does everything move when you pick one? Every pick gets a frame, and it pushes the rest, until the last one falls. Here's the fix: an outline; it takes no room. Now pick any size, and nothing moves.",
+  "voice": "af_heart",
+  "speed": 0.87,
+  "gap": [
+   0.765,
+   0.73,
+   0.92
+  ]
+ },
+ "caption": "You pick a popcorn size, and everything next to it moves 🍿 In many apps your pick gets a border. A border is part of the box, so the box grows and pushes the others along.\n\nIf you built it, draw an outline instead:\n\n.picked {\n  outline: 6px solid gold;\n}\n\nAn outline is painted around the box and never takes up space. It follows your rounded corners too.\n\nKeep a different outline for keyboard focus, so people can still tell the two apart.\n\nWorks in every major browser.\n\nSource: MDN, outline.\n\nFollow for small details that make apps feel good.\nSmall, medium or large? 👇",
+ "keywords": [
+  "css outline",
+  "border vs outline",
+  "layout shift css",
+  "selected card css",
+  "css tips",
+  "web design",
+  "css"
+ ],
+ "hashtags": [
+  "#css",
+  "#webdev",
+  "#uidesign",
+  "#frontend",
+  "#webdesign"
+ ],
+ "sources": [
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/outline",
+   "note": "Outlines never take up space, as they are drawn outside of an element content"
+  }
+ ],
+ "series": {
+  "label": "AT THE SNACK COUNTER",
+  "follow": "small details that make apps feel good"
+ },
+ "qa": {
+  "subject": [
+   10,
+   380,
+   530,
+   730
+  ],
+  "palette": {
+   "look": "none",
+   "ground": [
+    "#0a0d14",
+    "#161b26"
+   ],
+   "lead": "#ffb547",
+   "support": [
+    "#20242f",
+    "#161922",
+    "#222a38",
+    "#38425a"
+   ],
+   "text": "#f6f2ea",
+   "hot": "#ff6656"
+  },
+  "focus": {
+   "demo": [
+    10,
+    380,
+    530,
+    730
+   ],
+   "subject": [
+    10,
+    380,
+    530,
+    730
+   ],
+   "from": 3.6,
+   "to": 8.6
+  },
+  "edges_ok": [
+   {
+    "from": 0,
+    "to": 26,
+    "sides": [
+     "left",
+     "right",
+     "top",
+     "bottom"
+    ],
+    "why": "one real object: the counter runs off the picture, as in a photo; no words or numbers near the edge"
+   }
+  ]
+ },
+ "max_len": 26,
+ "sound": "real",
+ "capture": {
+  "noGpu": true
+ },
+ "calm": {
+  "dur": 16.806,
+  "beats": [
+   [
+    0,
+    4.873,
+    "every pick shoves the row nearer to the edge"
+   ],
+   [
+    4.873,
+    8.578,
+    "the large one falls"
+   ],
+   [
+    8.578,
+    16.806,
+    "the fix: any pick, nothing moves"
+   ]
+  ],
+  "steps": [
+   [
+    0,
+    2.898
+   ],
+   [
+    2.898,
+    4.873
+   ],
+   [
+    4.873,
+    9.491
+   ],
+   [
+    9.491,
+    12.331
+   ],
+   [
+    12.331,
+    16.806,
+    "loop"
+   ]
+  ],
+  "moves": [
+   [
+    0,
+    1.34,
+    "three picks shove the row"
+   ],
+   [
+    3.1980000000000004,
+    3.3480000000000003,
+    "the next pick shoves it again"
+   ],
+   [
+    4.973,
+    7.523000000000001,
+    "the frame grows, the large one tips over and falls"
+   ],
+   [
+    9.541,
+    10.741,
+    "the rule types, and a first pick shows it"
+   ],
+   [
+    12.431,
+    14.530999999999999,
+    "four picks, nothing moves"
+   ]
+  ]
+ }
+}

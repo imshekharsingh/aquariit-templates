@@ -66,6 +66,8 @@ if (app.lateTick) {
   ok('real app: all well before its time', await look(-36) === ''); ok('real app: its time passed and no job ran: told', await look(14) === `LATE ${K} 14:00`); ok('real app: looked at every 10 minutes only', await look(16) === '');
   sql.prepare('INSERT INTO auto_hold VALUES (?1, ?2)').run(K, 'x'); ok('real app: held by him: quiet', await look(14) === ''); sql.exec('DELETE FROM auto_hold');
   sql.prepare('INSERT INTO reel_uploaded VALUES (?1, ?2)').run(K, 'x'); ok('real app: marked posted: quiet', await look(14) === ''); sql.exec('DELETE FROM reel_uploaded');
-  sql.prepare("UPDATE reel_review SET sig = 'other'").run(); ok('real app: a release changed its words, 36 min to go: told', await look(-36) === `LAPSED ${K} 14:00`); ok('real app: nothing was started or changed', sql.prepare('SELECT COUNT(*) AS n FROM ig_publish').get().n === 0);
+  sql.prepare("UPDATE reel_review SET sig = 'other'").run(); ok('real app: a release changed its words, 36 min to go: told', await look(-36) === `LAPSED ${K} 14:00`);
+  for (const [x, want, why] of [[{ hidden: true, postOn: '2027-02-09' }, '', 'hidden and moved to a later day: quiet (106-headshake, 30 Dec 2026)'], [{ hidden: true, postOn: '2027-02-01' }, `LAPSED ${K} 14:00`, 'hidden by mistake on its own day: told'], [{ postOn: '2027-02-09' }, `LAPSED ${K} 14:00`, 'another day but still shown: told']]) { Object.assign(cp[K], { hidden: false }, x); const g = await look(-36); ok('real app: changed, ' + why, g === want, g); } Object.assign(cp[K], { hidden: false });
+  ok('real app: nothing was started or changed', sql.prepare('SELECT COUNT(*) AS n FROM ig_publish').get().n === 0);
 }
 console.log(bad ? `STUDIO ALERT TEST: ${bad} FAILED` : 'STUDIO ALERT TEST: PASS'); process.exit(bad ? 1 : 0);

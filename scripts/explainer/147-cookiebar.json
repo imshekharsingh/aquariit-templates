@@ -1,0 +1,112 @@
+{
+ "name": "showreel-147-cookiebar",
+ "seek": "scripts/explainer/147-cookiebar.html",
+ "style": "Dark ink page, one real-looking object: a hotel booking on a phone with a pool and a flamingo swim ring; a cookie bar covers the last line, room under the page lets it scroll out, and it says the pool is closed",
+ "dur": 20.3,
+ "fps": 60,
+ "grain": 4,
+ "vignette": true,
+ "cover": 0.1,
+ "voice": {
+  "text": "What is this cookie bar hiding? You scroll to the end, but the last line stays under it. Here's the fix: leave room at the bottom, as high as the bar. Now you scroll, and it comes out. The pool is closed, all week.",
+  "voice": "af_heart",
+  "speed": 0.85,
+  "gap": [
+   0.74,
+   0.74,
+   0.74,
+   0.74
+  ]
+ },
+ "sound": "real",
+ "caption": "What is this cookie bar hiding? 🍪 The one line that matters: the pool is closed all week. 🦩\n\nYou scroll to the very end of your booking, and the last line stops right under the bar. Pull a little further and it peeks out, then slides back.\n\nThe bar floats over the page, so the page doesn't know it's there. Leave room at the bottom, as high as the bar:\n\nbody {\n  padding-bottom: 80px;\n}\n\n80px is the height of our bar, use yours. If the text wraps to two lines on a small phone, take that height. And take the room away again once someone closes the bar.\n\nJust press OK? Sure, but a bar shouldn't hide anything before you've answered it.\n\nWorks for chat buttons and \"Buy now\" bars too.\n\nSource: MDN, padding-bottom.\n\nFollow for a one-line fix every day.\nA cookie bar. A, at the top, or B, at the bottom? 👇",
+ "keywords": [
+  "cookie banner covers content css",
+  "padding bottom fixed footer",
+  "fixed bar hides last line",
+  "sticky footer overlaps content",
+  "cookie bar css",
+  "position fixed bottom bar content hidden"
+ ],
+ "hashtags": [
+  "#css",
+  "#webdev",
+  "#uidesign",
+  "#cookies",
+  "#frontend"
+ ],
+ "sources": [
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/padding-bottom",
+   "note": "MDN padding-bottom; MDN position: a fixed element is removed from the normal flow and no space is created for it. Measured in Chromium 29 Dec: scrolled to the end, the last line stands under a fixed bottom bar; with padding-bottom on body equal to the bar's height it stands above it."
+  }
+ ],
+ "series": {
+  "label": "HOTEL BOOKING, ON YOUR PHONE"
+ },
+ "qa": {
+  "subject": [
+   36,
+   138,
+   504,
+   618
+  ],
+  "palette": {
+   "look": "none",
+   "ground": [
+    "#121110"
+   ],
+   "lead": "#2f9fc4",
+   "support": [
+    "#1f2c38",
+    "#5b3a22",
+    "#24222a",
+    "#e8748c"
+   ],
+   "text": "#f2efe8",
+   "hot": "#d8392c"
+  }
+ },
+ "max_len": 25.5,
+ "mix": {
+  "fx_db": -11
+ },
+ "calm": {
+  "dur": 17.678,
+  "beats": [
+   [
+    0,
+    6.410800000000001,
+    "scroll, and the line stays under"
+   ],
+   [
+    6.410800000000001,
+    9.2658,
+    "room under the page"
+   ],
+   [
+    9.2658,
+    17.678,
+    "the line comes out"
+   ]
+  ],
+  "steps": [
+   [
+    0,
+    6.310800000000001
+   ],
+   [
+    6.310800000000001,
+    17.678,
+    "loop"
+   ]
+  ],
+  "moves": [
+   [
+    6.2608000000000015,
+    6.7608000000000015,
+    "the rule arrives"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three motions that feel good to tap</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; align-content: start; justify-items: center; gap: 18px; padding: 24px 20px; box-sizing: border-box; background: #0f131d; color: #f6f2ea; font: 600 17px system-ui, sans-serif; }
+  button { font: inherit; border: 0; cursor: pointer; }
+
+  /* 1. the button gives, then springs back */
+  .button { min-width: 230px; padding: 18px 28px; border-radius: 18px; background: #ffb547; color: #1d1a17; font-weight: 800; transition: scale .4s cubic-bezier(.34, 1.56, .64, 1); }
+  .button:active { scale: .92; transition-duration: .08s; }
+
+  /* 2. a wrong code shakes */
+  .code { display: flex; gap: 10px; padding: 0; background: none; color: inherit; }
+  .code span { width: 46px; line-height: 56px; border-radius: 12px; background: #24222a; border: 2px solid #34303c; font-size: 24px; }
+  .wrong { animation: shake .35s; }
+  .wrong span { border-color: #ff5a4a; }
+  @keyframes shake {
+    20% { translate: -12px; }
+    40% { translate: 10px; }
+    60% { translate: -7px; }
+    80% { translate: 4px; }
+  }
+
+  /* 3. cards arrive one by one */
+  .cards { width: min(100%, 300px); display: grid; gap: 10px; }
+  .card { padding: 14px 18px; border-radius: 14px; background: #24222a; animation: arrive .4s cubic-bezier(.2, 0, 0, 1) backwards; animation-delay: calc(var(--i) * 70ms); }
+  @keyframes arrive { from { opacity: 0; translate: 0 28px; } }
+
+  @media (prefers-reduced-motion: reduce) { .button, .wrong, .card { animation: none; transition: none; } }
+</style>
+<!-- ontouchstart: without it, Safari on iPhone ignores :active -->
+<body ontouchstart="">
+<button class="button" type="button">Order now</button>
+<button class="code" type="button" aria-label="Try the wrong code 4 2 7 1"><span>4</span><span>2</span><span>7</span><span>1</span></button>
+<div class="cards">
+  <div class="card" style="--i: 0">Tomato soup</div>
+  <div class="card" style="--i: 1">Garlic bread</div>
+  <div class="card" style="--i: 2">Lemon cake</div>
+</div>
+<script>
+  // play an animation again: take it off, let the browser notice, put it back
+  const again = (el, run) => { run(false); void el.offsetWidth; run(true); };
+  const code = document.querySelector('.code'), cards = document.querySelector('.cards');
+  code.onclick = () => again(code, (on) => code.classList.toggle('wrong', on));
+  code.onanimationend = () => code.classList.remove('wrong');
+  document.querySelector('.button').onclick = () => again(cards, (on) => { cards.style.display = on ? '' : 'none'; });
+</script>
+</body>
+</html>
