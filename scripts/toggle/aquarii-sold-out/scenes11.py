@@ -1,5 +1,5 @@
 """New opening of "stop the fakes": tickets sold out in seconds, and who bought them. The other scenes are the ones in anim.py."""
-exec(open(HERE+'common.py').read())
+exec(open(HERE+POST+'/common.py').read())
 X2={'sold','bots','fakeline','pwd','gate','bump'}; LENS.update(bump=57,sold=60,bots=57)
 XZ=(math.radians(90),0,0)
 def stand(x,w,h): return [B('fr',(x,.20,h/2),(w,.18,h),dark,'navy',.10),B('wl',(x,.08,h/2),(w-.24,.06,h-.30),glow,'',.03)]
