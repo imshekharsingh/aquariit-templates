@@ -2,7 +2,7 @@
  "name": "showreel-162-tabstay",
  "seek": "scripts/explainer/162-tabstay.html",
  "style": "Dark ink page, one browser window with eight open tabs, each a thing somebody was looking up; five close under a mouse that never moves, and the rest stretch only when it leaves",
- "dur": 18.1,
+ "dur": 17.3,
  "fps": 60,
  "grain": 4,
  "vignette": true,
@@ -43,7 +43,8 @@
  ],
  "series": {
   "label": "CHROME, TOO MANY TABS",
-  "follow": "small motions that feel good"
+  "follow": "small motions that feel good",
+  "end": 1.9
  },
  "qa": {
   "subject": [
@@ -73,7 +74,7 @@
   "fx_db": -11
  },
  "calm": {
-  "dur": 16.821600000000004,
+  "dur": 15.971600000000002,
   "beats": [
    [
     0,
@@ -87,7 +88,7 @@
    ],
    [
     13.736800000000002,
-    16.821600000000004,
+    15.971600000000002,
     "the tabs stretch"
    ]
   ],
@@ -98,7 +99,7 @@
    ],
    [
     11.4524,
-    16.821600000000004,
+    15.971600000000002,
     "loop"
    ]
   ],
