@@ -8,6 +8,9 @@ Format (at most 6 lines):
 
 
 
+## 30 Dec 2026 ~13:15 IST · claude/release-105-day · 105-menugap moves to Mon 11 Jan
+- The map pin (143) went up as today's web trial at 13:00, so its stand-in 105-menugap gets a new day, Mon 11 Jan 12:00. Film, cover and caption unchanged; the new day needs a new approval in the app.
+
 ## 30 Dec 2026 · claude/project-thread-rc961b · Turns Out: foil box and ketchup's second shot
 - Foil box lid letters use the repository's font, queued again. Ketchup's second shot redrawn (frames 80-236): two jolts wobble, the third gives way.
 - ketchup.prep.sh works out only the shots a redo touches.
