@@ -298,7 +298,7 @@ main { position: relative; }
 .chip[aria-pressed=true] { background: var(--tx); color: var(--bg); }
 .chip.sort { margin-left: auto; background: transparent; border: 1px solid var(--line); }
 .wall { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin: 0 -16px; }
-.wall .cover { border-radius: 6px; width: 100%; }
+.wall .cover { border-radius: 6px; width: 100%; aspect-ratio: 3 / 4; }
 .wall button { display: flex; flex-direction: column; min-width: 0; text-align: left; } .wall .badge { padding: 5px 6px 8px; font-size: 17px; font-weight: 650; line-height: 1.15; font-variant-numeric: tabular-nums; color: var(--tx); } .wall .badge.none { font-size: 13px; font-weight: 500; color: var(--tx2); } .wall .badge small { display: block; font-size: 12.5px; font-weight: 500; color: var(--tx2); }   /* names and numbers stand under the picture: a cover's own words stay free (30 Dec) */
 .wall .cover .ph { font-size: 12px; padding: 8px; align-items: center; text-align: left; }
 .tot { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 4px 0 6px; }
