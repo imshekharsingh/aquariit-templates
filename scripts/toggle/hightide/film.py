@@ -1,6 +1,7 @@
 """High tide: pull the moon along its arc and the sea follows; a small crab keeps one rung ahead of the water. python tide.py still t1,t2 pct spp | anim a b spp [part parts]"""
 import kit
 from kit import *
+from mathutils import Matrix
 DUR=12.5; kit.DUR=DUR
 # ------------------------------------------------------------ the tide: m = how far the moon has been pulled (0 left, 1 top, 2 right)
 MS=spline([0,.15,1.,2.,3.,4.,5.,5.9,6.15,6.5,7.45,7.75,8.7,9.7,10.6,11.4,12.1,12.5],[(0,),(.04,),(.21,),(.39,),(.545,),(.68,),(.765,),(.785,),(.79,),(1.,),(1.,),(1.04,),(1.27,),(1.52,),(1.75,),(1.92,),(1.985,),(2.,)])
@@ -11,7 +12,7 @@ L0,L1=-2.55,-.27
 TC,TS,TW=5.15,6.15,7.15     # the crab sits down on the last rung; the moon takes one more step; the crab shoos it away
 def level(t): return L0+(L1-L0)*high(moon(t-.18 if t>.2 else t))+.43*smooth(t,TS+.12,TS+.50)*(1-smooth(t,7.7,8.7))
 # ------------------------------------------------------------ sand, with a channel, so the shoreline draws itself
-def bed(x,y): return -2.05-.16*y*.55+.22*math.sin(.8*x+.5)*math.cos(.55*y)+.12*math.sin(1.9*x-1.1*y)+.75*math.exp(-((x+3.6)**2+(y-3.)**2)/3.)+.45*math.exp(-((x-2.4)**2+(y-1.6)**2)/2.2)-.55*math.exp(-((x-.2+.35*y)**2)/.9)
+def bed(x,y): return -2.05-.16*y*.55+.22*math.sin(.8*x+.5)*math.cos(.55*y)+.12*math.sin(1.9*x-1.1*y)+.75*math.exp(-((x+3.6)**2+(y-3.)**2)/3.)+.45*math.exp(-((x-2.4)**2+(y-1.6)**2)/2.2)-.55*math.exp(-((x-.2+.35*y)**2)/.9)-0.43*math.exp(-(((x+1.28)/1.0)**4+((y+1.55)/.75)**4))
 sand=mat('sand',(.62,.52,.42),.85); n=N(sand); tc=n.n('ShaderNodeTexCoord').outputs['Object']; wv=n.n('ShaderNodeTexWave',{'Vector':tc,'Scale':1.7,'Distortion':5.,'Detail':2.}); n.bump(wv.outputs[1],.35,.05)
 GX_,GY_=np.linspace(-13,13,150),np.linspace(-7,26,170); V_=[(float(x),float(y),bed(x,y)-.02*max(0,y-6)) for y in GY_ for x in GX_]; nx=len(GX_); mesh('sand',V_,[(j*nx+i,j*nx+i+1,(j+1)*nx+i+1,(j+1)*nx+i) for j in range(len(GY_)-1) for i in range(nx-1)],[sand])
 wat=mat('water',(.010,.060,.085),.05,coat=.5,coat_r=.03); n=N(wat); tc=n.n('ShaderNodeTexCoord').outputs['Object']; mp=n.n('ShaderNodeMapping',{0:tc}); mp.inputs['Scale'].default_value=(1.,2.6,1.); nz=n.n('ShaderNodeTexNoise',{'Vector':mp.outputs[0],'Scale':1.6,'Detail':3.}); nz.noise_dimensions='4D'; n.bump(nz.outputs[0],.30,.10); wtr=nz
@@ -38,9 +39,11 @@ JX=-1.75; JZ=.10
 for i in range(15): box('pl',JX-1.55+.0*i,-.9+.62*i,JZ,2.9,.56,.10,wood,.02)
 for y in(-.9,1.6,4.1,6.6):
     for x in(JX-2.7,JX-.18): cyl('po',x,y,-3.4,.12,3.95,wood,.03); cyl('po2',x,y,.55,.135,.05,white,.02)
-LX=JX+.02; LY=-.55; NR=8; RZ=[-2.30+.335*i for i in range(NR)]
-for g in(-.27,.27): tube('rail',[(LX+.14,LY+g,-2.9),(LX+.14,LY+g,.62)],.035,white,10)
-for z in RZ: tube('rung',[(LX+.14,LY-.27,z),(LX+.14,LY+.27,z)],.030,white,10)
+LX=-1.28; LY=-1.17; RW=.52; NR=8; RZ=[-2.30+.335*i for i in range(NR)]      # a small landing beside the jetty; the ladder hangs on its front and faces us
+for i in range(4): box('pl',-1.24,-.80+.31*i,JZ,1.22,.28,.10,wood,.02)
+cyl('po',-.64,-.86,-3.4,.10,3.75,wood,.03); cyl('po2',-.64,-.86,.35,.112,.05,white,.02)
+for g in(-RW,RW): tube('rail',[(LX+g,LY,-2.9),(LX+g,LY,.42),(LX+g,LY+.05,.52),(LX+g,LY+.16,.56),(LX+g,LY+.27,.52),(LX+g,LY+.32,.42),(LX+g,LY+.32,.12)],.033,white,12)
+for z in RZ: tube('rung',[(LX-RW,LY,z),(LX+RW,LY,z)],.030,white,10)
 LMP=[]
 for i,y in enumerate((.35,2.85,5.35)):
     x=JX-.30; cyl('lpo',x,y,JZ+.1,.030,1.15,dark,.01); o=ball('lb',x,y,JZ+1.36,.14,bulbM,1.,20); LMP.append(o); a=bpy.data.lights.new('lp','POINT'); a.color=(1.,.62,.28); a.shadow_soft_size=.12; b=link(bpy.data.objects.new('lp',a)); b.location=(x+.0,y-.02,JZ+1.36); LMP[-1]=(o,a,i)
@@ -75,10 +78,14 @@ def bm_cut(o):      # keep the upper half of a ball: an eyelid
 CE=[]; LI=[]
 for g in(-1,1): tube('st',[(g*.09,-.10,.24),(g*.10,-.14,.38)],.018,crm,8).parent=CB; e=empty('ey',CB); e.location=(g*.10,-.15,.42); ball('w',0,0,0,.062,white,1.,16,e); ball('p',0,-.040,.005,.034,mat('pu',(.01,.01,.015),.1),1.,12,e); l=empty('lid',e); bm_cut(ball('lid',0,0,0,.068,crm,1.,24,l)); LI.append(l); CE.append(e)
 CC=[]; CL_=[]
+def bar(m,rad): o=cyl('bar',0,0,0,rad,1.,m,.0); o.parent=CB; o.rotation_mode='QUATERNION'; o.location=(0,0,0); return o
+def put(o,p,q): d=V(q)-V(p); o.location=p; o.rotation_quaternion=d.to_track_quat('Z','Y'); o.scale=(1,1,d.length)
 for g in(-1,1):
-    e=empty('cl',CB); e.location=(g*.27,-.08,.18); tube('ar',[(0,0,0),(g*.13,-.05,.05)],.032,crm,8).parent=e; h=empty('ha',e); h.location=(g*.17,-.07,.09); ball('c1',0,0,.04,.085,crm,1.15,16,h); o=slab('c2',[(-.05,0),(.05,0),(.07,.10),(.015,.17),(.0,.07),(-.03,.16),(-.075,.09)],-.03,.06,crm,.015); o.rotation_euler[0]=math.pi/2; o.location=(0,0,.07); o.parent=h; CC.append((e,g))
-    for k in range(3): e=empty('lg',CB); e.location=(g*.24,.02+.07*k-.05,.12); tube('l',[(0,0,0),(g*.12,0,.05),(g*.17,0,-.11)],.018,crm,8).parent=e; CL_.append((e,g,k))
-CX,CY=LX+.30,LY-.62     # in front of the ladder, holding on to its near side
+    h=empty('ha',CB); ball('c1',0,0,.04,.085,crm,1.12,16,h); o=slab('c2',[(-.05,0),(.05,0),(.102,.08),(.095,.15),(.05,.20),(.052,.12),(.0,.06),(-.052,.12),(-.045,.18),(-.092,.14),(-.10,.08)],-.03,.06,crm,.015); o.rotation_euler[0]=math.pi/2; o.location=(0,0,.07); o.parent=h; CC.append((h,bar(crm,.032),ball('sh',0,0,0,.036,crm,1.,12,CB),g))
+    for k in range(3): CL_.append((bar(crm,.018),bar(crm,.018),ball('kn',0,0,0,.0185,crm,1.,10,CB),ball('ft',0,0,0,.020,crm,1.,10,CB),g,k))
+def grip(z,ph):      # which rung a limb is on: it lets go, swings and holds the next one, each limb a little after the other
+    r=(z-RZ[0])/.335+ph; k=math.floor(r+1e-6); f=smooth(r-k,.45,.98); return k+f,math.sin(math.pi*f)
+CX,CY=LX,LY-.36     # in front of the ladder, holding on to its near side
 STEP=[]          # when the crab goes up to each rung: just before the water gets there
 for z in RZ[1:-1]:
     STEP.append(next(k/60 for k in range(0,480) if level(k/60)>=z-.36)-.10)
@@ -91,7 +98,7 @@ def crab(t):
     w=t-(TS+.33); jp=.34*math.sin(math.pi*min(1,w/.34)) if 0<w<.34 else 0.; sh=smooth(t,TS+.30,TS+.40)*(1-smooth(t,TW-.15,TW))   # wet feet
     an=smooth(t,TW-.10,TW+.05)*(1-smooth(t,8.15,8.5)); shoo=math.sin(TAU*4.5*(t-TW))*an*(t<8.0)                          # shoo!
     ok=smooth(t,8.15,8.45)*(1-smooth(t,8.7,9.0))
-    CB.scale=(1.32*(1+.06*ah),1.32*(1+.06*ah),1.32*(1-.16*ah+.10*sh)); CB.location=(CX,CY-hop-.05*an,z+.03+jp); CB.rotation_euler=(-.14*an-.05*ah,.10*step+.07*shoo,.35)
+    CB.scale=(1.32*(1+.06*ah),1.32*(1+.06*ah),1.32*(1-.16*ah+.10*sh)); CB.location=(CX,CY-hop-.05*an,z+.03+jp); CB.rotation_euler=(-.14*an-.05*ah,.10*step+.07*shoo,.10)
     look=-.5*(1-smooth(t,TC,TC+.2)) if t<TC+.2 else .75*smooth(t,TS+.22,TS+.32)*(1-smooth(t,TW-.25,TW-.10))-.75*smooth(t,TW-.25,TW-.10)*(1-smooth(t,8.6,9.0))
     ey=1-.72*ah+.32*sh-.30*an-.45*ok
     for e in CE: e.rotation_euler=(look+.10*math.sin(TAU*2*t/DUR)*(1-an),0,.25*math.sin(TAU*3*t/DUR)*(1-an)+.12*an); e.scale=(1+.18*sh,1+.18*sh,max(1.,ey))
@@ -100,8 +107,14 @@ def crab(t):
     mo=smooth(t,TC+.25,TC+.5)*(1-smooth(t,TS+.28,TS+.36))+ok; MOU.scale=(1,1,max(-1.,min(1.,.35+.9*mo-1.5*max(an,0)))); MOU.hide_render=False; OH.scale=(max(.001,sh*(1-an)),)*3
     for m_ in MOU.children: m_.hide_render=sh*(1-an)>.5
     up=max(.42*sh*(1-an),.34*an); lo=ah
-    for e,g in CC: e.rotation_euler=(-.35*up,-g*(.35+.9*up-.75*lo+.06*math.sin(TAU*26*t/DUR)*(1-an)*(1-lo)+(.50*shoo if g>0 else -.35*shoo)),0)
-    for e,g,k in CL_: e.rotation_euler=(0,g*.25*math.sin(TAU*3*t+k*2+g)*(1 if abs(step)>0 or sh>.1 else .12),0)
+    M=Matrix.LocRotScale(CB.location,CB.rotation_euler,CB.scale).inverted(); zr=max(RZ[0],z); fly=sh*(1-an)
+    for h,arm,sho,g in CC:
+        n_,b_=grip(zr,.0 if g<0 else .34); G=M@V((LX+g*RW,LY,RZ[0]+.335*n_+.30-.06*ah)); tl=-1.0; hold=G-Matrix.Rotation(tl,3,'X')@V((0,0,.185)); hold.y-=.10*b_
+        a=(.25+.55*fly+(.45*shoo+.35*an if g>0 else 0)); free=V((g*(.27+.24*math.cos(a)),-.16,.20+.24*math.sin(a)+.05*fly)); k=max(fly,an if g>0 else 0.)
+        k=min(1.,k); h.location=hold.lerp(free,k); h.rotation_euler=(tl*(1-k),-g*.35*k+(.55*shoo if g>0 else 0),0); p=V((g*.255,-.05,.17)); sho.location=p; put(arm,p,h.location+h.rotation_euler.to_matrix()@V((0,0,.0)))
+    for a1,a2,kn,ft,g,j in CL_:
+        n_,b_=grip(zr,.06+.11*j+(.17 if g>0 else 0)); F=M@V((LX+g*(.20+.085*j),LY-.02,RZ[0]+.335*n_+.045)); F.y-=.12*b_
+        P0=V((g*.23,.04+.04*j,.11)); fr=V((g*(.40+.03*j),-.02+.07*j,-.02+.05*math.sin(TAU*5*t+2*j+g))); F=F.lerp(fr,fly); K=(P0+F)/2; K.x=g*(.37+.035*j); K.z=max(P0.z,F.z)+.055; kn.location=K; ft.location=F; put(a1,P0,K); put(a2,K,F)
     q=t-(TS+.33)
     for o,vx,vz,vy,d in DR: k=q-d; o.location=(CX+.20*vx/abs(vx)+vx*k,CY+vy*k,.10+vz*k-4.9*k*k) if 0<k<.7 else (0,0,-9); o.scale=(.8,.8,1.5)
 cam=camera(40)
