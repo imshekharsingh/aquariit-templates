@@ -8,6 +8,10 @@ Format (at most 6 lines):
 
 
 
+## 30 Dec 2026 · claude/project-thread-rc961b · Turns Out: foil box and ketchup's second shot
+- Foil box lid letters use the repository's font, queued again. Ketchup's second shot redrawn (frames 80-236): two jolts wobble, the third gives way.
+- ketchup.prep.sh works out only the shots a redo touches.
+
 ## 30 Dec 2026 ~09:20 IST · claude/release-trials-30dec-b · 153-burgerstairs, web trial for Wed 6 Jan, for approval
 - Wed 6 Jan 12:00: the Add buttons under three burgers hang like stairs; margin-top: auto puts them in one row, and each burger can grow. Rework of 107-lineup after the morning audit, rendered, stored, passed by the coordinator on twelve frames. 107-lineup stands in until it is approved.
 
