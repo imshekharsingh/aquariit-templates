@@ -8,6 +8,9 @@ Format (at most 6 lines):
 
 
 
+## 31 Dec 2026 ~05:00 IST · claude/project-thread-bauu45 · One Last Thing Nº 24, "Who turned the heating down?"
+- New Blender film (scripts/blender/story_heat, showreel-story-24-heating), its sound, cover and post words. Hidden and without a date; the full film comes from the render queue. No further new films before the reading of Sun 3 Jan.
+
 ## 31 Dec 2026 ~03:45 IST · claude/project-thread-bauu45 · One Last Thing: no film without people on Mon 4 Jan
 - The half pencil is held (hidden, no date): it shows nobody. The red glove takes Mon 4 Jan; Look up stands in for Grandad on Tue 5 Jan and goes back to Sat 9 Jan once Grandad is approved.
 

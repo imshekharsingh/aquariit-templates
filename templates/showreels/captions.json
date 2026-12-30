@@ -14073,6 +14073,36 @@
   },
   "askNote": "Please play this one with sound. All its sounds are real recordings, and the studio could only check them on meters."
  },
+ "showreel-story-24-heating": {
+  "channel": "story",
+  "title": "Who turned the heating down?",
+  "note": "31 Dec 2026: made by thread 'Run One Last Thing', which sends the video, cover and words. Uploads only on the client's approval in the app. No date yet; at least a week after One word was missing.",
+  "postOn": null,
+  "postAt": null,
+  "hidden": true,
+  "aiLabel": false,
+  "caption": "He always turns the heating down. I said he didn't care that I was cold.\n\nA short animated story about two people and one bed.\n\nFollow for short stories about people who care and don't know how to say it.\nWhat does somebody do for you that you only noticed when they were away?",
+  "concept": "One Last Thing Nº 24: every night he turns the heating down, and she thinks he doesn't care that she is cold. Then he is away for one night: the heating is up, and she is still cold. He had been going to bed first, on her side, to warm it. The next night she does the same for him.",
+  "hashtags": [
+   "#animatedshort",
+   "#shortstory",
+   "#kindness",
+   "#animation",
+   "#shortfilm"
+  ],
+  "keywords": [
+   "animated short film",
+   "short animated story",
+   "married life",
+   "small acts of love",
+   "couple story",
+   "heartwarming short film"
+  ],
+  "cover": {
+   "image": "scripts/cover/art/showreel-story-24-heating.jpg"
+  },
+  "askNote": "Please play this one with sound. All its sounds are real recordings, with a soft live piano, and the studio could only check them on meters."
+ },
  "showreel-story-19-papa-waits": {
   "channel": "story",
   "title": "Papa never waits up",
