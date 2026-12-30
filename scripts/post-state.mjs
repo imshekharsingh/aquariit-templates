@@ -5,7 +5,7 @@
 //   env: BASIC_AUTH_USER / BASIC_AUTH_PASS (site sign-in), SITE_BASE (default https://templates.aquariit.com)
 //   node scripts/post-state.mjs [--fresh]    --fresh: Instagram data was collected just now (else only marks older than the last collect day are judged)
 import { appendFileSync, readFileSync } from 'node:fs';
-import { catalogue, CHANNEL_ACCOUNT, istDay } from './reel-match.mjs';
+import { catalogue, CHANNEL_ACCOUNT, istDay, slotNames } from './reel-match.mjs';
 
 const SITE = (process.env.SITE_BASE || 'https://templates.aquariit.com').replace(/\/$/, ''), U = process.env.BASIC_AUTH_USER, P = process.env.BASIC_AUTH_PASS;
 const FRESH = process.argv.includes('--fresh'), DAY = 864e5, now = Date.now(), today = istDay(new Date(now).toISOString());
@@ -31,7 +31,7 @@ const judgedUntil = FRESH ? now : updated ? Date.parse(updated + 'T00:00:00+05:3
 const cat = catalogue(), from = istDay(new Date(now - 7 * DAY).toISOString()), to = istDay(new Date(now + 2 * DAY).toISOString());
 const hm = (iso) => new Date(Date.parse(iso) + 5.5 * 3600e3).toISOString().slice(5, 16).replace('T', ' ');
 const yn = (b) => (b ? 'yes' : 'NO');
-const problems = [];
+const problems = [], CAPS = JSON.parse(readFileSync('templates/showreels/captions.json', 'utf8')), PLAN = JSON.parse(readFileSync('design/trial-plan.json', 'utf8'));
 // a channel in a queue (queue_gap_min in design/auto-post.json, re.toggle since 27 Dec 2026) has no set times: never overdue, no slots to share
 const QCFG = JSON.parse(readFileSync('design/auto-post.json', 'utf8')).channels || {}, queued = (ch) => (QCFG[ch] || {}).queue_gap_min > 0;
 say(`Posting state ${today} IST (reels due ${from} .. ${to}; Instagram data ${FRESH ? 'fresh' : 'as of ' + (updated || '?')})`);
@@ -51,7 +51,8 @@ for (const ch of Object.keys(CHANNEL_ACCOUNT)) {
     if (!ig && !mk && !r.hidden && r.postOn <= today && (!video || !text)) p(`due ${r.postOn} ${r.postAt} but ${!video ? 'no video in R2' : ''}${!video && !text ? ' and ' : ''}${!text ? 'no post text' : ''}`);
     if (!ig && !mk && !r.hidden && !queued(ch) && due < now - 3 * 3600e3 && due < judgedUntil) p(`overdue since ${r.postOn} ${r.postAt} and not on Instagram`);
   }
-  for (const [slot, names] of Object.entries(slots)) if (names.length > 1) problems.push(`PROBLEM ${ch} slot ${slot}: ${names.length} reels (${names.join(', ')})`);
+  // a film that stands in for another one (captions standsInFor, or standsIn in the trial plan) shares its day on purpose: only one of the two goes up
+  for (const [slot, all] of Object.entries(slots)) { const names = slotNames(all, slot.slice(0, 10), CAPS, PLAN); if (names.length > 1) problems.push(`PROBLEM ${ch} slot ${slot}: ${names.length} reels (${names.join(', ')})`); }
 }
 say('');
 for (const p of problems) say(p);
