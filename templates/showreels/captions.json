@@ -17085,8 +17085,8 @@
   "hidden": true,
   "caption": "An old taxi meter counts all night and its price never shakes 🚕 Every number has a slot of its own. In many apps a 1 is thin and an 8 is wide, so the whole price jumps sideways each time it changes.\n\nIf you built it, give every number the same width:\n\n.price {\n  font-variant-numeric: tabular-nums;\n}\n\nGood for prices, timers, scores and columns of numbers. Leave it off in normal sentences, there the usual widths look better.\n\nIt only works if the font has numbers of equal width; most system fonts do. In any other font nothing changes.\n\nWorks in every major browser.\n\nSource: MDN, font-variant-numeric.\n\nFollow for small details that make apps feel good.\nWhich app shows you a shaking number? 👇",
   "aiLabel": false,
-  "about": "A departures board turns row by row and shows what changed; an app that swaps every row at once hides that the platform changed. Fix: animation-delay per row. Main web reel for Sat 9 Jan.",
-  "concept": "Main web reel Sat 9 Jan, a real split-flap board in a dark station hall with a phone in front of it. The board turns row by row; the app swaps all rows at once and you wait at the wrong platform; one delay per row, and at the end both turn together.",
+  "about": "An old taxi meter and an app count the same fare; the meter's number wheels hold still, the app's price jumps sideways because a 1 is thin and an 8 is wide. Fix: font-variant-numeric: tabular-nums. Main web reel for Thu 14 Jan.",
+  "concept": "Main web reel Thu 14 Jan, an old taxi meter with number wheels on a dashboard at night and a phone below it. Both count from $11.11 to $29.00; two dashed lines show how far the app's price jumps; with equal widths both hold still.",
   "hashtags": [
    "#css",
    "#webdev",
@@ -17106,18 +17106,18 @@
   "palette": "black",
   "style": {
    "firstSecondTension": "yes",
-   "hero": "a split-flap departures board turning row by row above a phone with the same trains",
+   "hero": "an old taxi meter with rolling number wheels above a phone with the same fare",
    "hookType": "question",
-   "lengthS": 22,
+   "lengthS": 24,
    "look": "dark",
    "payoff": "tip",
    "shotChanges": 0,
    "source": "plan",
-   "wordsPerS": 2.7
+   "wordsPerS": 2.5
   },
   "cover": {
-   "image": "scripts/cover/art/showreel-156-flapboard.jpg"
+   "image": "scripts/cover/art/showreel-157-taxiprice.jpg"
   },
-  "askNote": "New film: a station board, and an app that hides a changed platform. Please play it with sound: nobody has listened to it yet."
+  "askNote": "New film: a taxi meter that holds still and an app whose price keeps shaking. Please play it with sound: nobody has listened to it yet."
  }
 }
