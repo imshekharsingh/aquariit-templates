@@ -17121,5 +17121,149 @@
    "image": "scripts/cover/art/showreel-150-hiddendegree.jpg"
   },
   "askNote": "A quicker version of the heating film you approved for this day: the first motion comes at 4 seconds instead of 8. If you don't approve it, the approved one goes up. Please play it with sound: nobody has listened to it yet."
+ },
+ "showreel-toggle-46-sparrows": {
+  "channel": "toggle",
+  "title": "Sparrows",
+  "note": "30 Dec 2026: made by thread 'Run re.toggle (ongoing)' after the re.toggle audit. Film made by toggle-film.yml.",
+  "postOn": "2027-01-03",
+  "postAt": "13:00",
+  "hidden": false,
+  "aiLabel": false,
+  "igAiLabel": true,
+  "caption": "There is always room for one more. Almost.\n\nLittle round birds squeeze onto a washing line and push each other off, in a satisfying 3D animation.\n\nWhich bird are you?\n\nSound on, every sound is a real recording. Follow for one ordinary thing a day, made beautiful.",
+  "concept": "re.toggle No 46: Four birds sit on a washing line. A fifth one lands, everybody shuffles along, and the last one falls off. That bird has opinions about it. Round after round the sock, the shirt and the patience run out, until the smallest bird of all settles who gets the line.",
+  "about": "Four birds sit on a washing line. A fifth one lands, everybody shuffles along, and the last one falls off. That bird has opinions about it. Round after round the sock, the shirt and the patience run out, until the smallest bird of all settles who gets the line.",
+  "hashtags": [
+   "#birds",
+   "#satisfying",
+   "#3danimation",
+   "#uidesign",
+   "#motiondesign"
+  ],
+  "keywords": [
+   "cute birds",
+   "bird animation",
+   "funny animation",
+   "washing line",
+   "satisfying 3d animation",
+   "cozy"
+  ],
+  "style": {
+   "lengthS": 14.6,
+   "hero": "round coloured birds on a washing line over the rooftops",
+   "look": "dusky pink sky, soft colours, one orange-red bird"
+  },
+  "sources": [],
+  "cover": {
+   "image": "scripts/cover/art/showreel-toggle-46-sparrows.jpg"
+  },
+  "looked": {
+   "ok": true,
+   "line": "Looked through four pictures a second. The cross yellow bird and the tiny blue one carry the joke, and it reads without words. Sound measured, not heard.",
+   "by": "coordinator",
+   "at": "2026-12-30T00:19:00Z"
+  },
+  "askNote": "Little birds push each other off a washing line, and the smallest one wins. Birds in a row may remind people of an old Pixar short; the story and the birds are ours. Play it with sound.",
+  "slotNote": "30 Dec 2026: re.toggle goes up at 7, 9 and 11 AM, 1 and 5 PM (queue_slots in design/auto-post.json). The studio uploads it, so no push reminder.",
+  "noReminder": true,
+  "queueNo": 7,
+  "queueFrom": "2027-01-03 13:00"
+ },
+ "showreel-toggle-41-goodevening": {
+  "channel": "toggle",
+  "title": "Good evening",
+  "note": "30 Dec 2026: made by thread 'Run re.toggle (ongoing)' after the re.toggle audit. Film made by toggle-film.yml.",
+  "postOn": "2026-12-30",
+  "postAt": "17:00",
+  "hidden": false,
+  "aiLabel": false,
+  "igAiLabel": true,
+  "caption": "The cat does the rounds. Everyone else can come home.\n\nAn orange cat climbs a block of flats and every window it passes lights up, in a satisfying 3D animation.\n\nWhich window is yours?\n\nSound on, every sound is a real recording. Follow for one ordinary thing a day, made beautiful.",
+  "concept": "re.toggle No 41: A cat steps on a switch in the street, leaps to the first ledge and walks up a block of flats, floor by floor. Every window it passes wakes with its own small life: soup, dancers, sheep watching TV, a fish too big for its tank, one sheep on a trampoline. Then the cat takes the lift down and the floors go dark again.",
+  "about": "A cat steps on a switch in the street, leaps to the first ledge and walks up a block of flats, floor by floor. Every window it passes wakes with its own small life: soup, dancers, sheep watching TV, a fish too big for its tank, one sheep on a trampoline. Then the cat takes the lift down and the floors go dark again.",
+  "hashtags": [
+   "#cat",
+   "#satisfying",
+   "#3danimation",
+   "#uidesign",
+   "#motiondesign"
+  ],
+  "keywords": [
+   "orange cat",
+   "cat animation",
+   "cozy evening",
+   "tiny rooms",
+   "satisfying 3d animation",
+   "dollhouse"
+  ],
+  "style": {
+   "lengthS": 16.0,
+   "hero": "an orange cat and fifteen small lit rooms",
+   "look": "dusk to deep blue night, warm windows, orange-red accents"
+  },
+  "sources": [],
+  "cover": {
+   "image": "scripts/cover/art/showreel-toggle-41-goodevening.jpg"
+  },
+  "looked": {
+   "ok": true,
+   "line": "Looked through the whole film. The cat hits the switch at once, each window wakes with its own small story, and the lift ride leads back to the start. Sound measured, not heard.",
+   "by": "coordinator",
+   "at": "2026-12-29T23:14:00Z"
+  },
+  "askNote": "A cat wakes up a whole house, window by window. Play it with sound. Made after the audit, so it may go up without your OK once that is switched on. Not fit stops it.",
+  "slotNote": "30 Dec 2026: re.toggle goes up at 7, 9 and 11 AM, 1 and 5 PM (queue_slots in design/auto-post.json). The studio uploads it, so no push reminder.",
+  "noReminder": true,
+  "queueNo": 5,
+  "queueFrom": "2026-12-30 17:00"
+ },
+ "showreel-toggle-45-sundial": {
+  "channel": "toggle",
+  "title": "Sundial",
+  "note": "30 Dec 2026: made by thread 'Run re.toggle (ongoing)' after the re.toggle audit. Film made by toggle-film.yml.",
+  "postOn": "2027-01-01",
+  "postAt": "07:00",
+  "hidden": false,
+  "aiLabel": false,
+  "igAiLabel": true,
+  "caption": "One button, five kinds of light.\n\nA metal button opens into a little sun, and every press turns the whole table to another time of day, in a satisfying 3D animation.\n\nWhich light would you keep?\n\nSound on, every sound is a real recording. Follow for one ordinary thing a day, made beautiful.",
+  "concept": "re.toggle No 45: One press and a steel disc unfolds into an orange sun. Each press after that sends a new light across the table: pale morning, bright noon, amber evening, pink dusk and a blue night with stars. A butterfly, a bird and a ladybird come and go with the hours. One last press and the sun folds away.",
+  "about": "One press and a steel disc unfolds into an orange sun. Each press after that sends a new light across the table: pale morning, bright noon, amber evening, pink dusk and a blue night with stars. A butterfly, a bird and a ladybird come and go with the hours. One last press and the sun folds away.",
+  "hashtags": [
+   "#sundial",
+   "#satisfying",
+   "#3danimation",
+   "#uidesign",
+   "#motiondesign"
+  ],
+  "keywords": [
+   "sundial",
+   "color grading",
+   "golden hour",
+   "product design",
+   "satisfying 3d animation",
+   "day to night"
+  ],
+  "style": {
+   "lengthS": 12.3,
+   "hero": "a steel disc that opens into an orange sun, beside a cup of coffee",
+   "look": "five colour worlds from pale morning to deep blue night, one orange-red accent"
+  },
+  "sources": [],
+  "cover": {
+   "image": "scripts/cover/art/showreel-toggle-45-sundial.jpg"
+  },
+  "looked": {
+   "ok": true,
+   "line": "Looked through four pictures a second. One press opens a metal button into a little sun, and each press changes the whole table to another time of day. The end runs into the beginning. Sound measured, not heard.",
+   "by": "coordinator",
+   "at": "2026-12-29T22:25:00Z"
+  },
+  "askNote": "One button and five kinds of light. Play it with sound. Made after the audit, so it may go up without your OK once that is switched on. Not fit stops it.",
+  "slotNote": "30 Dec 2026: re.toggle goes up at 7, 9 and 11 AM, 1 and 5 PM (queue_slots in design/auto-post.json). The studio uploads it, so no push reminder.",
+  "noReminder": true,
+  "queueNo": 6,
+  "queueFrom": "2027-01-01 07:00"
  }
 }

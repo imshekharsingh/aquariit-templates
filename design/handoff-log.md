@@ -6104,3 +6104,6 @@ showreel-c3-why-escalator-brushes (Blender finish run 51511564870, 26.0 s, 38,63
 - 30 Dec (uploads thread): refs-test and review-test run on the clock of 29 Dec. The calmer messages began at midnight (CALM_FROM) and both tests still expected a message at once, which stopped every release, #5191 too.
 - 30 Dec (app thread): re.toggle No 40, Toy town, for approval: today 1 PM, else 5 PM (showreel-toggle-40-toytown).
 - 30 Dec (uploads thread): the render queue counts every machine a drawn re.toggle film holds (filmBusy). It counted 1 for 8, so two films and a render filled all 20 machines and other jobs waited 4.5 minutes; uploads start only 10 minutes early.
+- 30 Dec (app thread): re.toggle No 46, Sparrows, for Sun 3 Jan 1 PM; always waits for Prashant's OK in the app (showreel-toggle-46-sparrows).
+- 30 Dec (app thread): re.toggle No 41, Good evening, for today 5 PM; the client chose to add it (card, 30 Dec 7:19 AM IST) (showreel-toggle-41-goodevening).
+- 30 Dec (app thread): re.toggle No 45, Sundial, for Fri 1 Jan 7 AM; the client chose to add it (card, 30 Dec 7:19 AM IST) (showreel-toggle-45-sundial).
