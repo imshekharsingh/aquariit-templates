@@ -59,6 +59,10 @@ Format (at most 6 lines):
 ## 30 Dec 2026 ~15:30 IST · claude/share-first · studio app: All channels in the Library, notifications in order of need
 - Library: "All" first in the channel row, every channel's Instagram followers and YouTube subscribers under its picture (never added up), the channel's name on each cover. No new database read: it sorts what the app already holds.
 - Notifications: one rule for every count, dueBy() = tomorrow. Something due: Needs your OK first, then Ready to share. Nothing due: the films for later days are one folded line under Later. The order is set once per visit.
+## 31 Dec 2026 ~05:00 IST · claude/project-thread-szm8rl · channel lookup also gives pictures
+- `node scripts/channel-lookup.mjs look <names.txt> [posts]` returns covers, and three stills where Instagram gives the film, next to the numbers `read` gives. Everything travels locked, nothing is stored; pictures are deleted after reading.
+- Weekly light watch of fixed channels: how and with which names is in the private project files (reference-lookup/watch), never here.
+
 ## 30 Dec 2026 ~23:35 IST · app thread · re.toggle: two films held, Snooze at 7 AM
 - "Snooze" goes up Thu 31 Dec 07:00 instead of 13:00 (client yes, 31 Dec 00:12 IST); only its time changed.
 - "Mark all as read" (was Thu 31 Dec 07:00) and "Lock" (was Fri 1 Jan 13:00) held: `queueFrom` 31 Jan, the film, cover and words untouched, so the client's approvals stay valid. Why: both stand motionless for 2-3 s (audit of 30 Dec, coordinator's decision). Those two times stay empty. To put one back: queueFrom to its time.

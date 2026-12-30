@@ -1,13 +1,17 @@
 // scripts/channel-lookup.mjs against a stand-in for Instagram: what is asked, what comes back, and what the public log may say
 import { createServer } from 'node:http';
 import { spawn } from 'node:child_process';
-import { names, sorted, middle } from '../channel-lookup.mjs';
+import { names, sorted, middle, wanted, pick } from '../channel-lookup.mjs';
 import { newKey, keyId, lock, openLog, filesOf } from '../private-view.mjs';
 import { studioKey } from '../pictures.mjs';
 const bad = [], ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) bad.push(m); };
 const throws = (f) => { try { f(); return false; } catch { return true; } };
 ok(names('@Some.One, two_2\ntwo_2').join() === 'some.one,two_2', 'names are tidied, once each'); ok(throws(() => names('a){id}')) && throws(() => names('')), 'anything that is not a name is refused');
 ok(middle([3, 1, 2]) === 2 && middle([]) === null, 'the middle reel'); { const s = sorted([{ view_count: 100 }, { view_count: 900 }, { view_count: 300 }, { like_count: 5 }]); ok(s.posts[0].view_count === 900 && s.posts[0].times === 3 && s.posts[3].times === null, 'most viewed first, against the account\'s own middle; no views stays empty'); }
+{ const w = wanted('@One\ntwo DhVKMwOzeMP,DhW7PdXTx3u'); ok(w.list.join() === 'one,two' && w.codes.two.length === 2 && !w.codes.one, 'a line can ask for reels by their code'); }
+{ const now = Date.parse('2026-12-31T00:00:00Z'), at = (d) => new Date(now - d * 864e5).toISOString(), P = (view_count, times, d, shortcode) => ({ view_count, times, timestamp: at(d), id: shortcode, permalink: 'https://www.instagram.com/reel/' + shortcode + '/' });
+  const l = [P(900, 9, 90, 'old'), P(800, 8, 10, 'a'), P(110, 1.1, 20, 'b'), P(100, 1, 1, 'new'), P(80, 0.8, 30, 'c'), P(20, 0.2, 5, 'd')];
+  ok(pick(l, null, now).map((p) => p.id + p.kind[0]).join() === 'ab,bo,co' && !pick(l.slice(2), null, now).length && pick(l, ['old'], now).length === 1, 'breakouts of 60 days and two ordinary reels are picked; none without a breakout; asked ones always'); }
 const KEY = 'EAAfakeLookupKey123456789', STAGE = 'stand-in-stage-key-0123456789'; let mode = 'ok'; const seen = [];
 const srv = createServer((q, r) => { const u = new URL(q.url, 'http://x'), f = u.searchParams.get('fields') || ''; seen.push({ m: q.method, url: q.url, auth: q.headers.authorization });
   const say = (c, j) => { r.writeHead(c, { 'Content-Type': 'application/json', ...(mode === 'full' ? { 'x-app-usage': '{"call_count":91,"total_cputime":3,"total_time":7}' } : {}) }); r.end(JSON.stringify(j)); };
