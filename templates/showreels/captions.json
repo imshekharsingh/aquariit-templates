@@ -17119,5 +17119,89 @@
    "image": "scripts/cover/art/showreel-157-taxiprice.jpg"
   },
   "askNote": "New film: a taxi meter that holds still and an app whose price keeps shaking. Please play it with sound: nobody has listened to it yet."
+ },
+ "showreel-158-popcornfall": {
+  "channel": "web",
+  "postOn": "2027-01-07",
+  "postAt": "14:00",
+  "hidden": true,
+  "caption": "You pick a popcorn size, and everything next to it moves 🍿 In many apps your pick gets a border. A border is part of the box, so the box grows and pushes the others along.\n\nIf you built it, draw an outline instead:\n\n.picked {\n  outline: 6px solid gold;\n}\n\nAn outline is painted around the box and never takes up space. It follows your rounded corners too.\n\nKeep a different outline for keyboard focus, so people can still tell the two apart.\n\nWorks in every major browser.\n\nSource: MDN, outline.\n\nFollow for small details that make apps feel good.\nSmall, medium or large? 👇",
+  "aiLabel": false,
+  "about": "Three tubs of popcorn on a counter: the frame of your pick needs room, pushes the others along and the large one falls. Fix: outline instead of border. Main web reel for Thu 7 Jan.",
+  "concept": "Main web reel Thu 7 Jan, a snack counter in a dark foyer. Every pick shoves the row of tubs, the growing frame pushes the large tub over the edge; with an outline nothing moves.",
+  "hashtags": [
+   "#css",
+   "#webdev",
+   "#uidesign",
+   "#frontend",
+   "#webdesign"
+  ],
+  "keywords": [
+   "css outline",
+   "border vs outline",
+   "layout shift css",
+   "selected card css",
+   "css tips",
+   "web design",
+   "css"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "three real tubs of popcorn, the last one falls off the counter",
+   "hookType": "question",
+   "lengthS": 21,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.6
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-158-popcornfall.jpg"
+  },
+  "askNote": "New version of Thursday's popcorn film, made after the 30 Dec audit: the frame now pushes the large tub off the counter. Please play it with sound: nobody has listened to it yet."
+ },
+ "showreel-159-recipejump": {
+  "channel": "web",
+  "postOn": "2027-01-10",
+  "postAt": "14:00",
+  "hidden": true,
+  "caption": "You find the right line in a recipe, and the page jumps 🍲 A photo came in late. The page had kept no place for it, so every line below moved down.\n\nIf you built it, give every photo its shape before it loads:\n\n.recipe img {\n  width: 100%;\n  aspect-ratio: 4 / 3;\n}\n\nThe browser then keeps that place free, and the lines stay where they are. Use the real shape of your photos. If the shapes differ, write width and height on each <img> instead, that does the same.\n\nWorks in every major browser.\n\nSource: MDN, aspect-ratio.\n\nFollow for small details that make apps feel good.\nWhich site jumps the most while you read? 👇",
+  "aiLabel": false,
+  "about": "A tablet with a recipe behind a pot of soup: a late photo pushes the lines down and 200 g of salt go in. Fix: aspect-ratio keeps the photo's place. Main web reel for Sun 10 Jan.",
+  "concept": "Main web reel Sun 10 Jan, a dark kitchen. It opens on far too much salt in the soup, goes back to the line that said one pinch, and shows the late photo that moved it.",
+  "hashtags": [
+   "#css",
+   "#webdev",
+   "#webperf",
+   "#frontend",
+   "#webdesign"
+  ],
+  "keywords": [
+   "layout shift",
+   "aspect-ratio css",
+   "cumulative layout shift",
+   "css images",
+   "page jumps while loading",
+   "web design",
+   "css"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a pot of tomato soup with a heap of salt in it",
+   "hookType": "question",
+   "lengthS": 19,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.5
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-159-recipejump.jpg"
+  },
+  "askNote": "New film for Sunday 10 Jan: a recipe that jumps while you cook, and far too much salt. Please play it with sound: nobody has listened to it yet."
  }
 }
