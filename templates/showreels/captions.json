@@ -10256,10 +10256,10 @@
   "channel": "c3",
   "engine": "blender",
   "concept": "Turns Out · Why is it like that? Nº 11: why does toast land butter side down? It opens on the splat and runs back up; the slice slides off a kitchen table, tips, and the frozen steps of the fall show there is only height for half a turn; pushed off fast with a knife it has no time to tip and lands butter side up.",
-  "note": "24 Dec 2026: made by thread 'Build the jar pop Turns Out reel' in Blender (scripts/blender/toast.py, words in toast.captions.json, sound by snd_toast.py, real recordings only). Uploads only on the client's approval in the app.",
-  "postOn": "2027-01-02",
+  "note": "24 Dec 2026: made by thread 'Build the jar pop Turns Out reel' in Blender (scripts/blender/toast.py, words in toast.captions.json, sound by snd_toast.py, real recordings only). Uploads only on the client's approval in the app. Off 30 Dec 2026: sent back by the client as a topic nobody needs; the zip film takes Sat 2 Jan.",
+  "postOn": "2099-01-01",
   "postAt": "13:00",
-  "hidden": false,
+  "hidden": true,
   "aiLabel": false,
   "caption": "Toast slipping off the table? Push it off fast, and it usually lands butter side up. 🍞\n\nIt sounds wrong, but slow is the problem. Toast usually slides off the edge slowly, so it starts to tip on the way over. From a normal kitchen table there's only enough height for about half a turn, and half a turn puts the butter on the floor. Pushed fast, it has less time to tip.\n\nSource: physicist Robert Matthews, European Journal of Physics, 1995.\n\nFollow for the reason behind everyday things.\nWhich one first: the shower curtain that grabs your leg, or the tiny pocket in your jeans? 👇",
   "keywords": [
@@ -10301,10 +10301,9 @@
    "image": "scripts/cover/art/showreel-c3-why-toast-falls.jpg"
   },
   "looked": {
-   "ok": true,
-   "line": "The fall and the butter side read at once without the words, and the two slices side by side make a clear ending. The table leg passes behind the opening line for a moment, and the words stay readable.",
-   "by": "coordinator 26 Dec 9:34 AM IST",
-   "at": "2026-12-26T04:04:00Z"
+   "ok": false,
+   "line": "Off: who would care about this topic, and how useful is it?",
+   "by": "client 30 Dec 22:49 IST"
   },
   "askNote": "Play this one with sound. The studio checked the picture and the cover, but nobody has listened to the sound."
  },
@@ -11860,7 +11859,7 @@
   "engine": "blender",
   "concept": "Turns Out · Why is it like that? Nº 14: why does a zip split open again? A jacket zips up and bursts open behind the slider; with its front plate off you see two walls press the teeth together; worn, it lets them slip past; a gentle squeeze on each side with pliers brings it back and the zip holds.",
   "note": "24 Dec 2026: made by thread 'Build the jar pop Turns Out reel' in Blender (scripts/blender/zip_split.py, words in zip_split.captions.json, sound by snd_zip_split.py, real recordings only). Uploads only on the client's approval in the app.",
-  "postOn": "2027-01-05",
+  "postOn": "2027-01-02",
   "postAt": "13:00",
   "hidden": false,
   "aiLabel": false,
@@ -14237,7 +14236,7 @@
   "engine": "blender",
   "concept": "Turns Out · Why is it like that? Nº 18: why does ketchup come out all at once? It acts like a solid until it is pushed hard enough, then it runs. The trick: lid on, shake it hard, then pour.",
   "note": "29 Dec 2026: made by thread 'Run Turns Out (ongoing)' in Blender (scripts/blender/ketchup.py, the sauce worked out by ketchup_flow.py, words in ketchup.captions.json, sound by snd_ketchup.py, real recordings only). AI label on. Uploads only on the client's approval in the app.",
-  "postOn": "2027-01-09",
+  "postOn": "2027-01-05",
   "postAt": "13:00",
   "hidden": false,
   "aiLabel": true,
@@ -14293,7 +14292,7 @@
   "engine": "blender",
   "concept": "Turns Out · Why is it like that? Nº 19: why is there a little tab in the end of the foil box? Pushed in, it holds the roll, so the roll stays put when you pull.",
   "note": "29 Dec 2026: made by thread 'Run Turns Out (ongoing)' in Blender (scripts/blender/foil_box.py, the sheet worked out by foil_sheet.py, words in foil_box.captions.json, sound by snd_foil_box.py, real recordings only). AI label on. Uploads only on the client's approval in the app.",
-  "postOn": "2027-01-10",
+  "postOn": "2027-01-09",
   "postAt": "13:00",
   "hidden": true,
   "aiLabel": true,
@@ -14343,7 +14342,7 @@
   "engine": "blender",
   "concept": "Turns Out · Why is it like that? Nº 20: why are there bumps along the edge of a platform? They warn people who can't see the edge: they feel them with a cane or through their shoes.",
   "note": "29 Dec 2026: made by thread 'Run Turns Out (ongoing)' in Blender (scripts/blender/platform_bumps.py, words in platform_bumps.captions.json, sound by snd_platform_bumps.py, real recordings only). AI label on. The first line is settled after the first-line test on Tue 5 Jan. Uploads only on the client's approval in the app.",
-  "postOn": "2027-01-11",
+  "postOn": "2027-01-10",
   "postAt": "13:00",
   "hidden": true,
   "aiLabel": true,
