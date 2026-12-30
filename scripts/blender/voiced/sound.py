@@ -50,7 +50,7 @@ def hear(files):
     ears = WhisperModel(snapshot_download(EARS[0], revision=EARS[1]), device='cpu', compute_type='int8', cpu_threads=4)
     from scipy.signal import resample_poly
     load = lambda f: resample_poly(sf.read(f)[0], 2, 3).astype('float32')          # 24 kHz voice to the 16 kHz it listens at
-    plain = lambda w: re.sub(r'[^a-z0-9%]', '', w.lower())
+    plain = lambda w: re.sub(r'^hm+$', 'hmm', re.sub(r'[^a-z0-9%]', '', w.lower()))      # it writes one hum as hmm or hmmm from run to run
     return [[[plain(w.word), round(float(w.start), 2)] for s in ears.transcribe(load(f), word_timestamps=True, language='en')[0] for w in s.words] for f in files]
 
 
