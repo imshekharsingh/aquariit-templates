@@ -1,0 +1,191 @@
+{
+ "name": "showreel-157-taxiprice",
+ "seek": "scripts/explainer/157-taxiprice.html",
+ "style": "Main web reel Thu 14 Jan: an old taxi meter with number wheels and a phone in its holder below it (scripts/blender/taximeter.py). Both count the same fare; the wheels hold still, the price in the app jumps sideways, because a 1 is thin and an 8 is wide. With tabular-nums every number gets the same width and both hold still.",
+ "dur": 24,
+ "fps": 60,
+ "grain": 4,
+ "vignette": true,
+ "cover": 2.4,
+ "voice": {
+  "text": "Why does this price keep shaking? The taxi's meter counts just as fast, and holds still. A one is thin, an eight is wide; each change pushes the rest. On the meter, each number has its own slot. Here's the fix: give every number the same width. Now the price holds still, all the way home.",
+  "voice": "af_heart",
+  "speed": 0.87,
+  "gap": [
+   1.1,
+   0.7,
+   0.68,
+   0.66,
+   0.65
+  ]
+ },
+ "caption": "An old taxi meter counts all night and its price never shakes 🚕 Every number has a slot of its own. In many apps a 1 is thin and an 8 is wide, so the whole price jumps sideways each time it changes.\n\nIf you built it, give every number the same width:\n\n.price {\n  font-variant-numeric: tabular-nums;\n}\n\nGood for prices, timers, scores and columns of numbers. Leave it off in normal sentences, there the usual widths look better.\n\nIt only works if the font has numbers of equal width; most system fonts do. In any other font nothing changes.\n\nWorks in every major browser.\n\nSource: MDN, font-variant-numeric.\n\nFollow for small details that make apps feel good.\nWhich app shows you a shaking number? 👇",
+ "keywords": [
+  "tabular-nums",
+  "font-variant-numeric",
+  "css numbers",
+  "price animation css",
+  "typography css",
+  "web design",
+  "css"
+ ],
+ "hashtags": [
+  "#css",
+  "#webdev",
+  "#typography",
+  "#frontend",
+  "#uidesign"
+ ],
+ "sources": [
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/font-variant-numeric",
+   "note": "tabular-nums: the set of figures where all numbers are of the same size"
+  }
+ ],
+ "series": {
+  "label": "IN A TAXI, LATE",
+  "follow": "small details that make apps feel good"
+ },
+ "qa": {
+  "subject": [
+   40,
+   265,
+   500,
+   790
+  ],
+  "palette": {
+   "look": "none",
+   "ground": [
+    "#0a0d14",
+    "#161b26"
+   ],
+   "lead": "#ffb547",
+   "support": [
+    "#20242f",
+    "#161922",
+    "#222a38",
+    "#38425a"
+   ],
+   "text": "#f6f2ea",
+   "hot": "#ff6656"
+  },
+  "focus": {
+   "demo": [
+    40,
+    265,
+    500,
+    790
+   ],
+   "subject": [
+    40,
+    265,
+    500,
+    790
+   ],
+   "from": 3.6,
+   "to": 8.6
+  },
+  "edges_ok": [
+   {
+    "from": 0,
+    "to": 26,
+    "sides": [
+     "left",
+     "right",
+     "top",
+     "bottom"
+    ],
+    "why": "one real object: the phone runs off the picture, as in a photo; no words or numbers near the edge"
+   }
+  ]
+ },
+ "max_len": 26,
+ "sound": "real",
+ "capture": {
+  "noGpu": true
+ },
+ "calm": {
+  "dur": 24.006,
+  "beats": [
+   [
+    0,
+    7.13,
+    "the price in the app shakes, the meter holds still"
+   ],
+   [
+    7.13,
+    15.589,
+    "why: thin and wide numbers; the meter has slots"
+   ],
+   [
+    15.589,
+    24.006,
+    "the fix; both hold still"
+   ]
+  ],
+  "steps": [
+   [
+    0,
+    2.7319999999999998
+   ],
+   [
+    2.7319999999999998,
+    7.13
+   ],
+   [
+    7.13,
+    11.988999999999999
+   ],
+   [
+    11.988999999999999,
+    15.589
+   ],
+   [
+    15.589,
+    19.256
+   ],
+   [
+    19.256,
+    24.006,
+    "loop"
+   ]
+  ],
+  "moves": [
+   [
+    0,
+    1.2,
+    "the fare counts, the price shakes"
+   ],
+   [
+    3.9070000000000005,
+    5.107,
+    "both count, only the app shakes"
+   ],
+   [
+    9.705,
+    10.005,
+    "one change pushes the whole price"
+   ],
+   [
+    13.451,
+    13.951,
+    "the slots light up"
+   ],
+   [
+    16.614,
+    17.464000000000002,
+    "the rule types"
+   ],
+   [
+    19.356,
+    20.556,
+    "both count and hold still"
+   ],
+   [
+    21.256,
+    21.556,
+    "home"
+   ]
+  ]
+ }
+}
