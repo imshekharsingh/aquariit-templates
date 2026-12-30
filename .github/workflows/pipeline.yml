@@ -295,6 +295,7 @@ jobs:
           check "$B/tips/" 200 -H 'Accept: text/html' || exit 1         # public: the reels' fixes (owner, 27 Oct 2026)
           check "$B/tips/slider/" 200 -H 'Accept: text/html' || exit 1   # public: the page people ask for in a comment (design/comment-gifts.json)
           check "$B/tips/menu/" 200 -H 'Accept: text/html' || exit 1
+          check "$B/tips/tap/" 200 -H 'Accept: text/html' || exit 1
           check "$B/sw.js" 200 || exit 1
           check "$B/login" 401 -X POST --data-urlencode "username=$BASIC_AUTH_USER" --data-urlencode "password=wrong-$RANDOM" || exit 1
           check "$B/login" 303 -c "$J" -X POST --data-urlencode "username=$BASIC_AUTH_USER" --data-urlencode "password=$BASIC_AUTH_PASS" || exit 1

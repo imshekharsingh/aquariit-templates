@@ -1,0 +1,15 @@
+{
+ "title": "Three small motions that make an app feel good to tap",
+ "lead": "Try all three, then copy the code. It works with a finger, a mouse and the keyboard.",
+ "height": 390,
+ "tryIt": "Press the button, then tap the code.",
+ "parts": [
+  { "title": "The button gives, then springs back", "why": "It goes down almost at once and comes back slower, a little too far. That is what makes it feel soft.",
+    "code": ".button { transition: scale .4s cubic-bezier(.34, 1.56, .64, 1); }\n.button:active { scale: .92; transition-duration: .08s; }" },
+  { "title": "A wrong code shakes", "why": "Like a head saying no. Each swing is smaller than the one before.",
+    "code": ".wrong { animation: shake .35s; }\n@keyframes shake {\n  20% { translate: -12px; }\n  40% { translate: 10px; }\n  60% { translate: -7px; }\n  80% { translate: 4px; }\n}" },
+  { "title": "Cards arrive one by one", "why": "Each card waits a moment longer than the one above, so your eyes can keep up.",
+    "code": ".card {\n  animation: arrive .4s cubic-bezier(.2, 0, 0, 1) backwards;\n  animation-delay: calc(var(--i) * 70ms);\n}\n@keyframes arrive { from { opacity: 0; translate: 0 28px; } }" }
+ ],
+ "note": "Give each card its number in the HTML: style=\"--i: 0\", then 1, 2, 3. People who ask for less motion get none."
+}
