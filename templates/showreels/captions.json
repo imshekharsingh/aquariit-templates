@@ -16901,5 +16901,47 @@
   "noReminder": true,
   "queueNo": 4,
   "queueFrom": "2026-12-30 13:00"
+ },
+ "showreel-150-hiddendegree": {
+  "channel": "web",
+  "postOn": "2027-01-01",
+  "postAt": "14:00",
+  "hidden": true,
+  "caption": "You want 21°, you get 24°, because your finger hid the number 🌡️ Three small motions fix that.\n\n1. The number rises above your finger\n.value { transition: translate .25s, scale .25s; }\n.slider:active .value { translate: 0 -76px; scale: 3.4; }\n\n2. The knob clicks into whole degrees\n<input type=\"range\" min=\"16\" max=\"26\" step=\"1\">\n\n3. Pull past the end: it gives a little, then springs back when you let go\n.knob { transition: translate .5s cubic-bezier(.3, 2, .6, 1); }\nThe pull itself needs a few lines of JavaScript: move the knob less and less, the further the finger goes.\n\nKeep the real input under your own design, so the arrow keys still work.\n\nSource: MDN, input type=\"range\".\n\nFollow for a one-line fix every day.\nWhich slider annoys you most? 👇",
+  "aiLabel": false,
+  "about": "You want 21 degrees and get 24, because your finger hid the number. Three small motions fix it: rise, click, spring back. At the end you get your 21. Main web reel for Fri 1 Jan.",
+  "concept": "Main web reel Fri 1 Jan, a rework of 133-easyslide. A round thermostat on a dark wall. A finger wants 21 degrees and gets 24, because it covers the number. By four seconds the number rises above the finger; then the knob clicks from degree to degree, gives at the end and springs back; the last drag lands on 21.",
+  "hashtags": [
+   "#uidesign",
+   "#microinteractions",
+   "#webdev",
+   "#cssanimation",
+   "#frontend"
+  ],
+  "keywords": [
+   "css range slider",
+   "slider ux",
+   "input type range step",
+   "css spring animation",
+   "ui micro interactions",
+   "web design",
+   "css"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a finger covering the number on a round thermostat",
+   "hookType": "question",
+   "lengthS": 19,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.3
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-150-hiddendegree.jpg"
+  },
+  "askNote": "A quicker version of the heating film you approved for this day: the first motion comes at 4 seconds instead of 8. If you don't approve it, the approved one goes up. Please play it with sound: nobody has listened to it yet."
  }
 }
