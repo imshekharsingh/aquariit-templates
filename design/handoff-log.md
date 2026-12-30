@@ -8,6 +8,12 @@ Format (at most 6 lines):
 
 
 
+## 30 Dec 2026 ~15:00 IST · claude/release-trials-31dec-c · Five web trials for approval: 163, 162, 164, 154, 155
+- Creator's research method, all 12:00: 163-tabbars Fri 1 Jan (148-noheads stands in), 162-tabstay Sun 3 (129), 164-waits Tue 5 (108). Pleasant, no fault, "Follow for small motions that feel good.", so outside the follow test (note in design/follow-fix.md).
+- Reworks after the audit of 30 Dec: 154-duckbus Fri 8 Jan (a popup hides its own X and the bus leaves; 116 stands in), 155-pricetorn Sun 10 (a torn price tag; 118 stands in). All five rendered, stored, passed by the coordinator on twelve frames; nobody has listened.
+- Open item 93 (new look) closed: nothing is built for the 3D look alone any more.
+- Lessons: join two torn pieces first and then move them as one; the real voice can be made in the session (Kokoro) in half a minute, no cloud run needed for a rough film.
+
 ## 30 Dec 2026 ~15:30 IST · claude/share-first · studio app: All channels in the Library, notifications in order of need
 - Library: "All" first in the channel row, every channel's Instagram followers and YouTube subscribers under its picture (never added up), the channel's name on each cover. No new database read: it sorts what the app already holds.
 - Notifications: one rule for every count, dueBy() = tomorrow. Something due: Needs your OK first, then Ready to share. Nothing due: the films for later days are one folded line under Later. The order is set once per visit.
