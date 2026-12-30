@@ -41,23 +41,23 @@ SCRIPT: Five tab bars: which one is yours? The first slides. The second stretche
 
 STILLS CHECK: APPROVED (builder, 30 Dec)
 WAIVED: TEXT-SIZE RENDER-SIZE-SPREAD SPREAD DEMO LOOK (owner chat 23 Dec, client 09:00 IST: November look, design/nov-look.md)
-PREFLIGHT-ALL: PASS f7f9ae22 (showreel-163-tabbars, 18 s)
+PREFLIGHT-ALL: PASS 3a2ec2cd (showreel-163-tabbars, 18 s)
 
 ## LAB lines (2026-12-30, report only: never NOT READY by themselves)
-- LAB keyword jump: largest word 158 px at 1080 wide, 1.9x the median word (64 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
-- LAB still gap: longest stretch with no new action in the picture 2.0 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.20
-- LAB ticks: 0.21 high-band ticks a second against 2.59 picture actions a second; 17 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
-- LAB sound timing: median hit offset -14 ms against its frame (on target; rule: on the frame or up to about 20 ms before; references median -41 ms)
-- LAB hits over bed: median hit -3.5 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +5.3 dB, mostly the voice)
+- LAB keyword jump: largest word 158 px at 1080 wide, 2.0x the median word (67 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
+- LAB still gap: longest stretch with no new action in the picture 1.8 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.09
+- LAB ticks: 0.21 high-band ticks a second against 2.37 picture actions a second; 21 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+- LAB sound timing: median hit offset -35 ms against its frame (on target; rule: on the frame or up to about 20 ms before; references median -41 ms)
+- LAB hits over bed: median hit -3.1 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +12.2 dB, mostly the voice)
 - LAB effects against voice: not measured (speech covers the track so the lab cannot separate effects; read SOUND DETAIL in the Output QA log)
 - LAB bed under voice: -35 dB (estimate) - more than 14 dB under the rule (8-14 dB under); references about -12 dB
-- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 205 deg, saturation 35 %))
-- OWNERCHECK N7 PASS: median move 0.43 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
-- OWNERCHECK N14 PASS: median hit offset -14 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
-- OWNERCHECK N5 WARN: only 17 % of picture actions have a hit within 80 ms (rule 20 % or more) (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
+- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 206 deg, saturation 46 %))
+- OWNERCHECK N7 PASS: median move 0.47 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
+- OWNERCHECK N14 PASS: median hit offset -35 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
+- OWNERCHECK N5 PASS: 21 % of actions have a hit, 0.21 high ticks a second (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
 
-LOCAL DRAFT: PASS f7f9ae22 voice 987360f2415d (showreel-163-tabbars; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-30T08:31Z, 72 s)
+LOCAL DRAFT: PASS 3a2ec2cd voice 987360f2415d (showreel-163-tabbars; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-30T08:33Z, 75 s)
 UI CLEAN: FAIL HEAVY 5 of 5 hero UI texts at 700+
-SCRIPT CLEAR: PASS (showreel-163-tabbars; 2026-12-30T08:30Z)
-HERO IDLE: PASS (showreel-163-tabbars; 2026-12-30T08:30Z)
-HERO ACTS: PASS (showreel-163-tabbars; 2026-12-30T08:30Z)
+SCRIPT CLEAR: PASS (showreel-163-tabbars; 2026-12-30T08:32Z)
+HERO IDLE: PASS (showreel-163-tabbars; 2026-12-30T08:33Z)
+HERO ACTS: PASS (showreel-163-tabbars; 2026-12-30T08:33Z)

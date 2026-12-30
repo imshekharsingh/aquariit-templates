@@ -113,7 +113,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     A.hookIn = WORDS[HOOK_N - 1].s - LEAD + .3; A.leave = Math.max(WORDS[HOOK_N].s - LEAD - .3, A.hookIn + .35);
     A.f = ['first', 'second', 'third', 'fourth', 'fifth'].map(function(w){ return at(w) - .12; }); A.end = WORDS[WORDS.length - 1].e + .6; A.s1 = A.end;
     A.taps = []; for (var h = -.12; h < A.f[0] - .5; h += 1.25) A.taps.push(h);
-    var last = 0, five = 0; A.f.forEach(function(v, i){ var stop = i < 4 ? A.f[i + 1] - [.42, .56, .62, .8][i] : A.end - .85, first = v + [.5, .26, .24, .26, .3][i], step = [.6, .72, .8, .86, .84][i], n = Math.max(1, Math.floor((stop - first) / step + 1.001)), gap = n > 1 ? (stop - first) / (n - 1) : 0; if (i === 4) five = A.taps.length; for (var x = 0; x < n; x++) A.taps.push(first + x * gap); });
+    var last = 0, five = 0; A.f.forEach(function(v, i){ var stop = i < 4 ? A.f[i + 1] - [.42, .56, .62, .8][i] : A.end - .85, first = v + [.5, .26, .24, .26, .3][i], step = [.6, .72, .8, .86, .84][i], n = Math.max(1, Math.round((stop - first) / step + .12) + 1), gap = n > 1 ? (stop - first) / (n - 1) : 0; if (i === 4) five = A.taps.length; for (var x = 0; x < n; x++) A.taps.push(first + x * gap); });
     last = A.taps.length;
     for (h = A.end + .55; h < A.end + 9; h += 1.25) A.taps.push(h);
     var lastW = WORDS[WORDS.length - 1]; DUR = Math.max(15, lastW.e + 4.6); A.taps = A.taps.filter(function(x){ return x < DUR - 1.3; }); A.seq = [0]; A.taps.forEach(function(x, k){ A.seq.push(ORDER[(k + 1) % 8]); }); [0, 2, 1, 3].forEach(function(v, k){ if (last - k > five) A.seq[last - k] = v; });   // the last dish of number 5 is the burger: it stands beside "dinner"
