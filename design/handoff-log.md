@@ -8,6 +8,10 @@ Format (at most 6 lines):
 
 
 
+## 30 Dec 2026 ~15:30 IST · claude/share-first · studio app: All channels in the Library, notifications in order of need
+- Library: "All" first in the channel row, every channel's Instagram followers and YouTube subscribers under its picture (never added up), the channel's name on each cover. No new database read: it sorts what the app already holds.
+- Notifications: one rule for every count, dueBy() = tomorrow. Something due: Needs your OK first, then Ready to share. Nothing due: the films for later days are one folded line under Later. The order is set once per visit.
+
 ## 30 Dec 2026 ~14:10 IST · claude/release-30dec · re.toggle: posting without an OK switched on, four films marked
 - design/no-ok.json is on (client 29 Dec 23:31 IST). Marked after the coordinator's look at the stored films and covers: 41 Good evening, 45 Sundial, 47 High tide, 44 Gravity. 46 Sparrows and all older numbers still need his OK; his own answer always wins.
 
