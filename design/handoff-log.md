@@ -8,6 +8,9 @@ Format (at most 6 lines):
 
 
 
+## 30 Dec 2026 ~23:10 IST · access thread · films leave the store 3 days after posting
+- (access thread, client yes on the card 30 Dec 11:02 PM): a finished film leaves the store 3 days after it posted when YouTube has it, no post is ahead, and it has under 1,000 views or its own kept copy; the rest as before at 15 days. Not known = not cleared. Test: scripts/qa/store-cleanup-test.mjs.
+
 ## 30 Dec 2026 ~23:00 IST · claude/project-thread-rc961b · Turns Out: toast off, new days
 - Toast off (client: who'd care, how useful is it?); zip 2 Jan, ketchup 5 Jan, foil box 9 Jan, platform bumps 10 Jan.
 
