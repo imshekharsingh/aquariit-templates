@@ -80,7 +80,7 @@ jobs:
           PY
           fi
           bash "scripts/toggle/$PIECE/frames.sh" "$PART" "$PARTS" 2>&1 | grep -E '^FR|Error|line '
-          find "$BL_OUT/frames" -name 'f*.png' -size 0 -delete
+          if [ -n "$REDRAW" ]; then find "$BL_OUT/frames" -name 'f*.png' -size 0 -delete; fi
       - name: Lock them
         env:
           LOCK: ${{ secrets.STAGE_KEY }}
