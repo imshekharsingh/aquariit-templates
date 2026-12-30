@@ -8,6 +8,9 @@ Format (at most 6 lines):
 
 
 
+## 30 Dec 2026 ~19:15 IST · claude/project-thread-rc961b · Turns Out: ketchup visible, foil box drawn again
+- Ketchup (9 Jan) visible for approval; foil box (10 Jan): the tab gives a small press that springs back at 4.7 s, frames 110-135 queued again.
+
 ## 30 Dec 2026 ~15:00 IST · claude/release-trials-31dec-c · Five web trials for approval: 163, 162, 164, 154, 155
 - Creator's research method, all 12:00: 163-tabbars Fri 1 Jan (148-noheads stands in), 162-tabstay Sun 3 (129), 164-waits Tue 5 (108). Pleasant, no fault, "Follow for small motions that feel good.", so outside the follow test (note in design/follow-fix.md).
 - Reworks after the audit of 30 Dec: 154-duckbus Fri 8 Jan (a popup hides its own X and the bus leaves; 116 stands in), 155-pricetorn Sun 10 (a torn price tag; 118 stands in). All five rendered, stored, passed by the coordinator on twelve frames; nobody has listened.
