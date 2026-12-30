@@ -52,6 +52,8 @@ FL=[]
 def flo(o,t0,h,w=.35,late=0.,extra=None):
     t0=.20+(t0-.55)*.20; FL.append((o,o.location.copy(),o.rotation_euler.copy(),t0,h,[R.uniform(-1,1) for _ in range(6)],w,late,extra or []))
 top=[o for o in bpy.data.objects if o.parent is None]
+ob_=lambda n:bpy.data.objects[n]
+ob_('bench.001').location.x=-.86; ob_('peg.009').location=(-1.755,3.94,0); ob_('peg.008').location=(1.055,3.94,0); ob_('peg.003').location=(-.60,2.60,.16); ob_('peg.001').location=(-1.25,2.42,.16)
 for o in top:
     n=o.name.split('.')[0]; x,y=o.location[:2]; d=math.hypot(x,y-1.)
     if n=='shop': flo(o,1.0+.16*d+R.uniform(0,.5),R.uniform(1.6,2.15),.15)
@@ -76,12 +78,27 @@ def drop(t,l=0.):    # 1 while it floats, 0 when it is down again, with one smal
     if v<1: return 1-v*v
     b=(v-1)/.42; return .055*4*b*(1-b) if b<1 else 0.
 base2=base
+for n in('peg.009','peg.008','peg.001','peg.003'): ob_(n).scale=(1.8,)*3
+# four small people hold on to something: a lamp each, a bench, the edge of the station roof
+HOLD={}
+for n,g,h in(('peg.009',-1,(-1.755,3.90,.64)),('peg.008',1,(1.055,3.90,.70)),('peg.001',-1,(-1.255,2.40,.93))):
+    o=ob_(n); g=int(g)
+    for q in(-.035,.03): a=tube('hand',[(g*.035,q,.165),(g*.080,q-.008,.135),(g*.135,-.010,.082)],.0125,wall[3],8); a.parent=o
+    HOLD[n]=(o,o.location.copy(),V(h),.55+.35*len(HOLD),len(HOLD))
+for n in('peg','peg.002','peg.004','peg.010'): [setattr(c,'hide_render',True) for c in ob_(n).children]
+def people(t):
+    for n,(o,p,h,t0,i) in HOLD.items():
+        u=smooth(t,t0,t0+1.5)*drop(t,.06*i); o.location=p.lerp(h,u)+V((0,0,.035*math.sin(TAU*3*t/DUR+2*i)*min(1,u))); o.rotation_euler=(.05*math.sin(TAU*2*t/DUR+i)*u,(.13*math.sin(TAU*3*t/DUR+1.7*i)+(.10 if n=='peg.008' else -.10))*u,0)
+    b=ob_('bench.001'); o=ob_('peg.003'); b.rotation_euler=[.22*q for q in b.rotation_euler]; u=smooth(t,.35,.9)*(1-smooth(t,TDN+1.5,TDN+2.0)); k=min(1,max(0,(b.location.z-.16)/.12)); q=b.matrix_basis@V((0,0,.132/1.3)); o.location=V((-.60,2.60,.16)).lerp(q,k); o.rotation_euler=(b.rotation_euler[0]+.05*math.sin(TAU*4*t/DUR)*k,b.rotation_euler[1]+.10*math.sin(TAU*4*t/DUR+1)*k,0)
+    b=ob_('bench'); b.location=(-2.5,2.48,.16); b.rotation_euler=(0,0,0)
+    for n in('peg.005','peg.006','peg.007'): o=ob_(n); o.rotation_euler=[.2*q for q in o.rotation_euler]
 OFF=5.0
 def update(t):
     t=(t+OFF)%DUR; B1.hide_render=False; BLN.location=(1.9+.25*math.sin(TAU*t/DUR),10.5,7.9+.22*math.sin(TAU*2*t/DUR)); [setattr(c,'hide_render',False) for c in B1.children]; k=smooth(t,T0,T0+.28)*(1-smooth(t,TDN-.12,TDN+.12)); KN.location=(-.82+1.64*k,SY,.10); TR.color=(k,0,0,1)
     for o,p,r,t0,h,q,w,late,ex in FL:
         l=.10*abs(q[0])+.022*math.hypot(p.x,p.y-1.); g=drop(t,l); q_=min(1,max(0,(t-t0)/3.0))**.8; u=.68*q_*q_*(3-2*q_)+.32*(1-math.exp(-6.5*max(0,t-t0))); bob=.10*math.sin(1.25*t+6*q[1]); up=h*u*.8+h*.35*ramp(t,t0,TDN+1)+bob*u; f_=u*g
         o.location=(p.x+.22*q[2]*f_,p.y+.22*q[3]*f_,p.z+up*g); o.rotation_euler=(r[0]+w*q[4]*math.sin(.5*(t-t0)+q[1])*f_*1.3,r[1]+w*q[5]*math.sin(.55*(t-t0)+1)*f_*1.3,r[2]+w*q[0]*(t-t0)*.35*f_)
+    people(t)
     s=a0+go(t)
     for i,c in enumerate(CARS):
         v=s-.5-i*GAP; p=tat(v); d=tat(v+.30)-tat(v-.30); air=min(1,max(0,p[2]-.4)); c.location=p+np.array([0,0,.03+.10*air*math.sin(1.6*t+i)]); c.rotation_euler=(.12*air*math.sin(1.1*t+i*1.3),-math.atan2(d[2],math.hypot(d[0],d[1])),math.atan2(d[1],d[0]))
