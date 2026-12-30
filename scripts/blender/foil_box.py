@@ -37,7 +37,7 @@ for s in(1,-1):
 LT=panel('lidtop',[rect(-L-.06,L+.06,0,2*W+.12)],X_((0,0,.02),(1,0,0),(0,-1,0),(0,0,1)),FOREST,LIDE); LT[0].data.transform(Matrix.Identity(4))
 LF=panel('lidfront',[rect(-L-.06,L+.06,-2.3,.08)],X_((0,-2*W-.12,.02),(1,0,0),(0,0,1),(0,-1,0)),FOREST,LIDE)
 teeth=[(-L+.3+i*.15,-2.3-(.16 if i%2 else 0)) for i in range(int((2*L-.6)/.15))]; bl=plate('blade',[[(-L+.3,-2.0)]+teeth+[(L-.3,-2.0)]],.03,BLADE,.004); bl.data.transform(Matrix.Translation((0,0,-.02))); bl.parent=LIDE; bl.matrix_local=X_((0,-2*W-.12,.02),(1,0,0),(0,0,1),(0,-1,0))
-FONT_=bpy.data.fonts.load(__import__('finish').FONT)
+FONT_=bpy.data.fonts.load(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','cover','InterDisplay-Bold.otf'))
 def word(t,size,M,parent,m=CREAM):
     c=bpy.data.curves.new('w'+t,'FONT'); c.body=t; c.font=FONT_; c.size=size; c.align_x='CENTER'; c.align_y='CENTER'; c.extrude=.001; c.materials.append(m); o=link(bpy.data.objects.new('w'+t,c)); o.parent=parent; o.matrix_local=M; return o
 WT=word('FOIL',4.4,X_((0,-W-.03,.10),(1,0,0),(0,-1,0),(0,0,1)),LIDE); WT.matrix_local=X_((0,-W-.03,.112),(1,0,0),(0,1,0),(0,0,1)); STR=plate('stripe',[rect(-L,L,.35,.75)],.004,CREAM,.001); STR.parent=BOX; STR.matrix_local=X_((0,-W-.014,0),(1,0,0),(0,0,1),(0,-1,0))
