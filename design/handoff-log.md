@@ -8,6 +8,10 @@ Format (at most 6 lines):
 
 
 
+## 30 Dec 2026 ~08:00 IST · claude/project-thread-szm8rl · Channel lookup stops before Instagram's hourly limit
+- scripts/channel-lookup.mjs prints how full the app's hourly allowance is (percent, from Instagram's own header) and stops by itself at 85; accounts left over say "not asked". Ask for 50 posts per account: about 60 to 80 accounts an hour. Test: scripts/qa/channel-lookup-test.mjs.
+- Lesson: only one lookup can wait in the queue, a third one cancels the second; when GitHub is slow, open a finished run later with `node scripts/private-view.mjs open <run id>`.
+
 ## 30 Dec 2026 ~06:20 IST · claude/project-thread-a4reip · Morning audit: seconds watched, and a check for subtitles that wrap
 - Numbers in design/archive/grade-ledger.md, lesson in design/experiments.md, review dates in open-items row 90. No new reference. No web build due today: main films are planned to Mon 11 Jan, trials to Sun 10 Jan.
 - K21: scripts/qa/caption-room.mjs names subtitles that would need a third row with 5 % less width (draft-local prints it, never blocking). voice-pack.mjs finds the cloud voice of a config that says 1.0. post-state.mjs no longer calls a stand-in film a double booking.
