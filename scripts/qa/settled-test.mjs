@@ -1,6 +1,7 @@
 // Approvals posted long ago are not asked about in the store again (settledOf, 29 Dec 2026); everything he can still act on is. Run: node scripts/qa/settled-test.mjs
 let DatabaseSync; try { ({ DatabaseSync } = await import('node:sqlite')); } catch { console.log('SETTLED TEST: skipped (no node:sqlite)'); process.exit(0); }
 import assert from 'node:assert/strict';
+import NO_OK from '../../design/no-ok.json' with { type: 'json' }; NO_OK.on = false;   // the live marks stay out of this test (scripts/qa/no-ok-test.mjs has them)
 const W = await import('../../src/worker.js'), U = await import('../../src/upload-core.js'), sql = new DatabaseSync(':memory:');
 const stmt = (q, a = []) => ({ bind: (...b) => stmt(q, b), run: async () => ({ meta: { changes: Number(sql.prepare(q).run(...a).changes) } }), first: async () => sql.prepare(q).get(...a) || null, all: async () => ({ results: sql.prepare(q).all(...a) }) });
 const DB = { prepare: (q) => stmt(q), exec: async (q) => sql.exec(q), batch: async (l) => { const o = []; for (const s of l) o.push(await s.run()); return o; } };

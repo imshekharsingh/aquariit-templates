@@ -33,7 +33,7 @@ SCRIPT: Why is your new message dot cut in half? The photo is round, so everythi
 8. Sound: PASS: real recorded sounds, no music
 9. Payoff: PASS: dot and hat whole, photo still round, the line beside it
 10. Facts: PASS: MDN overflow; measured in Chromium 29 Dec
-11. Post data: PASS: captions.json showreel-145-cutdot, channel web, postOn 2027-01-01 12:00; trial, no series number
+11. Post data: PASS: captions.json showreel-145-cutdot, channel web, postOn 2027-01-04 12:00; trial, no series number
 12. Review file: PASS: this file
 13. After the render: PASS: builder opened twelve frames and the cover of the stored film, 29 Dec; 43 of 43 words heard, -14.0 LUFS, true peak -2.8 dBTP; coordinator passed the frames 21:32 IST; sound not heard by anyone
 16. Continuity: PASS: the same cat, dot and hat from 0 to the end

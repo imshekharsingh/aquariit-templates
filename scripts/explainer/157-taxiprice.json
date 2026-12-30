@@ -109,11 +109,11 @@
   "beats": [
    [
     0,
-    7.13,
+    7.132,
     "the price in the app shakes, the meter holds still"
    ],
    [
-    7.13,
+    7.132,
     15.589,
     "why: thin and wide numbers; the meter has slots"
    ],
@@ -126,14 +126,14 @@
   "steps": [
    [
     0,
-    2.7319999999999998
+    2.734
    ],
    [
-    2.7319999999999998,
-    7.13
+    2.734,
+    7.132
    ],
    [
-    7.13,
+    7.132,
     11.988999999999999
    ],
    [
@@ -157,18 +157,18 @@
     "the fare counts, the price shakes"
    ],
    [
-    3.9070000000000005,
-    5.107,
+    3.9090000000000003,
+    5.109,
     "both count, only the app shakes"
    ],
    [
-    9.705,
-    10.005,
+    9.706999999999999,
+    10.007,
     "one change pushes the whole price"
    ],
    [
-    13.451,
-    13.951,
+    13.452,
+    13.952,
     "the slots light up"
    ],
    [
