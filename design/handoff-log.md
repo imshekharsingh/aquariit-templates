@@ -8,6 +8,9 @@ Format (at most 6 lines):
 
 
 
+## 30 Dec 2026 ~14:10 IST · claude/release-30dec · re.toggle: posting without an OK switched on, four films marked
+- design/no-ok.json is on (client 29 Dec 23:31 IST). Marked after the coordinator's look at the stored films and covers: 41 Good evening, 45 Sundial, 47 High tide, 44 Gravity. 46 Sparrows and all older numbers still need his OK; his own answer always wins.
+
 ## 30 Dec 2026 ~13:35 IST · claude/release-trial-days · New order of web trials: one day the outside list, next day the creator's method
 - Client 30 Dec 13:29: one trial a day, alternating, as soon as possible. Days: 148-noheads Fri 1 Jan (holds it until 163, five tab bars, is finished), 145-cutdot Mon 4, 147-cookiebar Wed 6, 153-burgerstairs Thu 7 (111 stands in), 136-badgespill Tue 12. 144 (approved) and 146 keep their days; 129-clockhand holds Sun 3 for 162. Films, covers and captions unchanged; none of the moved ones had an approval.
 
