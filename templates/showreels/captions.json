@@ -17438,5 +17438,89 @@
   "noReminder": true,
   "queueNo": 9,
   "queueFrom": "2027-01-05 13:00"
+ },
+ "showreel-156-flapboard": {
+  "channel": "web",
+  "postOn": "2027-01-09",
+  "postAt": "14:00",
+  "hidden": true,
+  "caption": "A departures board turns row by row, so your eye catches what changed 🚉 Many apps swap the whole list at once. Your train moved from platform 4 to 7, and nothing on the screen told you.\n\nIf you built it, let each row start a little later than the one above:\n\n.row {\n  animation: arrive .3s both;\n  animation-delay: calc(var(--i) * 80ms);\n}\n@keyframes arrive {\n  from { opacity: 0; translate: 0 16px; }\n}\n\nGive each row its number in the HTML: style=\"--i: 0\", then 1, 2, 3. Keep the whole list under half a second, or people wait for it. And switch it off for visitors who asked for less motion.\n\nWorks in every major browser.\n\nSource: MDN, animation-delay.\n\nFollow for small details that make apps feel good.\nDoes your station still have a board like this? 👇",
+  "aiLabel": false,
+  "about": "A departures board turns row by row and shows what changed; an app that swaps every row at once hides that the platform changed. Fix: animation-delay per row. Main web reel for Sat 9 Jan.",
+  "concept": "Main web reel Sat 9 Jan, a real split-flap board in a dark station hall with a phone in front of it. The board turns row by row; the app swaps all rows at once and you wait at the wrong platform; one delay per row, and at the end both turn together.",
+  "hashtags": [
+   "#css",
+   "#webdev",
+   "#uianimation",
+   "#frontend",
+   "#uidesign"
+  ],
+  "keywords": [
+   "css stagger animation",
+   "animation-delay css",
+   "list animation css",
+   "split flap display",
+   "css custom properties",
+   "web design",
+   "css"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a split-flap departures board turning row by row above a phone with the same trains",
+   "hookType": "question",
+   "lengthS": 22,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.7
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-156-flapboard.jpg"
+  },
+  "askNote": "New film: a station board, and an app that hides a changed platform. Please play it with sound: nobody has listened to it yet."
+ },
+ "showreel-157-taxiprice": {
+  "channel": "web",
+  "postOn": "2027-01-14",
+  "postAt": "14:00",
+  "hidden": true,
+  "caption": "An old taxi meter counts all night and its price never shakes 🚕 Every number has a slot of its own. In many apps a 1 is thin and an 8 is wide, so the whole price jumps sideways each time it changes.\n\nIf you built it, give every number the same width:\n\n.price {\n  font-variant-numeric: tabular-nums;\n}\n\nGood for prices, timers, scores and columns of numbers. Leave it off in normal sentences, there the usual widths look better.\n\nIt only works if the font has numbers of equal width; most system fonts do. In any other font nothing changes.\n\nWorks in every major browser.\n\nSource: MDN, font-variant-numeric.\n\nFollow for small details that make apps feel good.\nWhich app shows you a shaking number? 👇",
+  "aiLabel": false,
+  "about": "A departures board turns row by row and shows what changed; an app that swaps every row at once hides that the platform changed. Fix: animation-delay per row. Main web reel for Sat 9 Jan.",
+  "concept": "Main web reel Sat 9 Jan, a real split-flap board in a dark station hall with a phone in front of it. The board turns row by row; the app swaps all rows at once and you wait at the wrong platform; one delay per row, and at the end both turn together.",
+  "hashtags": [
+   "#css",
+   "#webdev",
+   "#typography",
+   "#frontend",
+   "#uidesign"
+  ],
+  "keywords": [
+   "tabular-nums",
+   "font-variant-numeric",
+   "css numbers",
+   "price animation css",
+   "typography css",
+   "web design",
+   "css"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a split-flap departures board turning row by row above a phone with the same trains",
+   "hookType": "question",
+   "lengthS": 22,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.7
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-156-flapboard.jpg"
+  },
+  "askNote": "New film: a station board, and an app that hides a changed platform. Please play it with sound: nobody has listened to it yet."
  }
 }
