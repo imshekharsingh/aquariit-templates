@@ -1,0 +1,189 @@
+{
+ "name": "showreel-152-thumbmiss",
+ "seek": "scripts/explainer/152-thumbmiss.html",
+ "style": "Main web reel Sun 3 Jan, 122-barhide made again: one real 3D object (scripts/blender/trainphone.py), a phone on a train table at night, lamps passing outside. On a hotel page the browser's bar shrinks, the Book button jumps down and the thumb lands on Call: the hotel's phone rings. One value makes the photo ignore the bar, the button stays, and the room is booked.",
+ "dur": 22.5,
+ "fps": 60,
+ "grain": 4,
+ "vignette": true,
+ "cover": 2.3,
+ "voice": {
+  "text": "Why does your thumb keep missing the button? You scroll, the browser's bar shrinks, and the button jumps down. So you tap Book, and you call the hotel instead. Here's the fix: a height that ignores the bar. Now the bar shrinks, and the button stays. Tap Book, and tonight's room is yours.",
+  "voice": "af_heart",
+  "speed": 0.87,
+  "gap": [
+   0.65,
+   0.55,
+   0.65,
+   0.7,
+   0.6
+  ]
+ },
+ "caption": "You tap Book, and you call the hotel instead 📱 It isn't your thumb. While you scroll, the browser's bar shrinks, and on many pages the photo at the top grows into the free space. Everything at its foot jumps down, just as you tap.\n\nOn the iPhone we tested, the button moved 40 px in one jump.\n\nIf you built it, one value fixes it. The usual height for a full-screen photo is 100dvh, and it follows the bar. This one ignores it:\n\n.photo {\n  height: 100svh;\n}\n\nIn the same test the button moved 0 px. The trade: once the bar is small, a strip of the next section shows below your photo.\n\nIn November we told you to use 100dvh. For a photo with buttons on it, we'd pick svh now.\n\nWorks in every major browser.\n\nSource: MDN, viewport units.\n\nFollow for a one-line fix every day.\nWhat did you last tap by accident? 👇",
+ "keywords": [
+  "100dvh vs 100svh",
+  "css viewport units",
+  "button moves when scrolling mobile",
+  "layout shift mobile",
+  "svh css",
+  "web design",
+  "css"
+ ],
+ "hashtags": [
+  "#css",
+  "#webdev",
+  "#mobiledesign",
+  "#frontend",
+  "#webdesign"
+ ],
+ "sources": [
+  {
+   "url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Values/length",
+   "note": "MDN length: dvh follows the browser interfaces and resizes while scrolling; svh is the stable small viewport"
+  },
+  {
+   "url": "https://github.com/mdn/browser-compat-data/blob/main/css/types/length.json",
+   "note": "svh and dvh: Chrome 108, Firefox 101, Safari 15.4"
+  }
+ ],
+ "series": {
+  "label": "BOOKING A ROOM, ON THE TRAIN"
+ },
+ "qa": {
+  "subject": [
+   64,
+   250,
+   448,
+   782
+  ],
+  "palette": {
+   "look": "none",
+   "ground": [
+    "#0a0d14",
+    "#161b26"
+   ],
+   "lead": "#ffb547",
+   "support": [
+    "#20242f",
+    "#161922",
+    "#2a3040",
+    "#343a49"
+   ],
+   "text": "#f6f2ea",
+   "hot": "#ff6656"
+  },
+  "focus": {
+   "demo": [
+    64,
+    250,
+    448,
+    782
+   ],
+   "subject": [
+    64,
+    250,
+    448,
+    782
+   ],
+   "from": 3.6,
+   "to": 8.6
+  },
+  "edges_ok": [
+   {
+    "from": 0,
+    "to": 24,
+    "sides": [
+     "left",
+     "right",
+     "top",
+     "bottom"
+    ],
+    "why": "one real object: the table, the window, the cup and the ticket run off the picture, as in a photo; no words or numbers near the edge"
+   }
+  ]
+ },
+ "max_len": 24.9,
+ "sound": "real",
+ "capture": {
+  "noGpu": true
+ },
+ "calm": {
+  "dur": 22.488,
+  "beats": [
+   [
+    0,
+    11.26,
+    "the button jumps away and the thumb calls the hotel"
+   ],
+   [
+    11.26,
+    14.891,
+    "the fix: a photo height that ignores the bar"
+   ],
+   [
+    14.891,
+    22.488,
+    "the bar shrinks, the button stays, the room is booked"
+   ]
+  ],
+  "steps": [
+   [
+    0,
+    2.346
+   ],
+   [
+    2.346,
+    8.113
+   ],
+   [
+    8.113,
+    11.26
+   ],
+   [
+    11.26,
+    14.891
+   ],
+   [
+    14.891,
+    18.313000000000002
+   ],
+   [
+    18.313000000000002,
+    22.488,
+    "loop"
+   ]
+  ],
+  "moves": [
+   [
+    0.6,
+    0.74,
+    "the button jumps from under the thumb"
+   ],
+   [
+    2.983,
+    5.944,
+    "one scroll: the page goes up, the bar shrinks, the button jumps"
+   ],
+   [
+    8.113,
+    9.138,
+    "a tap lands on Call, and the hotel rings"
+   ],
+   [
+    12.435,
+    13.285,
+    "the value changes"
+   ],
+   [
+    14.991,
+    15.866,
+    "the same scroll: the bar shrinks, the button stays"
+   ],
+   [
+    18.413000000000004,
+    18.713000000000005,
+    "a tap on Book"
+   ]
+  ]
+ }
+}

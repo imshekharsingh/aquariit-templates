@@ -6,7 +6,7 @@ import { uploadTick } from '../../src/uploads.js';
 import { reviewSig, UPLOAD_DDL, mustStandIn, beat, STARTING } from '../../src/upload-core.js';
 import { cut } from '../upload-list.mjs';
 import CFG from '../../design/auto-post.json' with { type: 'json' };
-delete CFG.channels.toggle.queue_at;   // these cases are for a queue without a daily time; one a day has its own in queue-test.mjs (the timers read this same object)
+delete CFG.channels.toggle.queue_at; delete CFG.channels.toggle.queue_slots;   // these cases are for a queue without a daily time; one a day has its own in queue-test.mjs (the timers read this same object)
 const { autoPost } = await import('../../src/worker.js');
 const TP = JSON.parse(readFileSync(new URL('../../design/trial-plan.json', import.meta.url), 'utf8'));
 let bad = 0; const ok = (name, c) => { if (!c) bad++; console.log(`${c ? 'PASS' : 'FAIL'} ${name}`); };

@@ -1,0 +1,362 @@
+{
+ "scenes": [
+  {
+   "scene": "laterq",
+   "line": 0,
+   "at": 0.12,
+   "d": 1.15,
+   "w": [
+    [
+     "always",
+     0.12
+    ],
+    [
+     "tap",
+     0.5
+    ],
+    [
+     "later",
+     0.72
+    ]
+   ],
+   "from": 0,
+   "to": 1.5
+  },
+  {
+   "scene": "window",
+   "line": 1,
+   "at": 1.82,
+   "d": 2.1,
+   "w": [
+    [
+     "many",
+     1.82
+    ],
+    [
+     "updates",
+     2.02
+    ],
+    [
+     "close",
+     2.32
+    ],
+    [
+     "a",
+     2.58
+    ],
+    [
+     "window",
+     2.72
+    ],
+    [
+     "somebody",
+     2.86
+    ],
+    [
+     "found",
+     3.1
+    ],
+    [
+     "open",
+     3.38
+    ]
+   ],
+   "from": 1.5,
+   "to": 4.1667
+  },
+  {
+   "scene": "thief",
+   "line": 2,
+   "at": 4.47,
+   "d": 3.43,
+   "w": [
+    [
+     "once",
+     4.47
+    ],
+    [
+     "the",
+     4.69
+    ],
+    [
+     "news",
+     4.81
+    ],
+    [
+     "is",
+     4.95
+    ],
+    [
+     "out",
+     5.07
+    ],
+    [
+     "thieves",
+     5.65
+    ],
+    [
+     "know",
+     5.69
+    ],
+    [
+     "where",
+     5.97
+    ],
+    [
+     "to",
+     6.13
+    ],
+    [
+     "look",
+     6.29
+    ],
+    [
+     "later",
+     6.89
+    ],
+    [
+     "leaves",
+     7.17
+    ],
+    [
+     "it",
+     7.31
+    ],
+    [
+     "open",
+     7.43
+    ]
+   ],
+   "from": 4.1667,
+   "to": 8.0833
+  },
+  {
+   "scene": "night",
+   "line": 3,
+   "at": 8.45,
+   "d": 3.32,
+   "w": [
+    [
+     "turn",
+     8.45
+    ],
+    [
+     "on",
+     8.65
+    ],
+    [
+     "automatic",
+     8.81
+    ],
+    [
+     "updates",
+     9.15
+    ],
+    [
+     "and",
+     9.67
+    ],
+    [
+     "it",
+     9.99
+    ],
+    [
+     "closes",
+     10.13
+    ],
+    [
+     "by",
+     10.39
+    ],
+    [
+     "itself",
+     10.67
+    ],
+    [
+     "while",
+     10.99
+    ],
+    [
+     "you",
+     11.21
+    ],
+    [
+     "sleep",
+     11.35
+    ]
+   ],
+   "from": 8.0833,
+   "to": 12.0
+  },
+  {
+   "scene": "homes",
+   "line": 4,
+   "at": 12.32,
+   "d": 4.47,
+   "w": [
+    [
+     "websites",
+     12.32
+    ],
+    [
+     "need",
+     12.78
+    ],
+    [
+     "updates",
+     12.94
+    ],
+    [
+     "too",
+     13.38
+    ],
+    [
+     "when",
+     14.08
+    ],
+    [
+     "was",
+     14.16
+    ],
+    [
+     "yours",
+     14.32
+    ],
+    [
+     "last",
+     14.42
+    ],
+    [
+     "updated",
+     14.66
+    ],
+    [
+     "message",
+     15.56
+    ],
+    [
+     "us",
+     15.7
+    ],
+    [
+     "your",
+     15.9
+    ],
+    [
+     "website",
+     16.04
+    ],
+    [
+     "link",
+     16.32
+    ]
+   ],
+   "from": 12.0,
+   "to": 18.49
+  }
+ ],
+ "caps": [
+  {
+   "from": 0,
+   "to": 1.5,
+   "lines": [
+    "Always tap",
+    "Later?"
+   ]
+  },
+  {
+   "from": 1.5,
+   "to": 2.8,
+   "lines": [
+    "Many updates close",
+    "{b:a window}"
+   ]
+  },
+  {
+   "from": 2.8,
+   "to": 4.1667,
+   "lines": [
+    "somebody",
+    "{o:found open.}"
+   ]
+  },
+  {
+   "from": 4.1667,
+   "to": 5.59,
+   "lines": [
+    "Once the news is out,"
+   ]
+  },
+  {
+   "from": 5.59,
+   "to": 6.83,
+   "lines": [
+    "thieves know",
+    "{o:where to look.}"
+   ]
+  },
+  {
+   "from": 6.83,
+   "to": 8.0833,
+   "lines": [
+    "{o:Later} leaves it open."
+   ]
+  },
+  {
+   "from": 8.0833,
+   "to": 9.61,
+   "lines": [
+    "Turn on",
+    "{b:automatic updates,}"
+   ]
+  },
+  {
+   "from": 9.61,
+   "to": 10.93,
+   "lines": [
+    "and it closes by itself"
+   ]
+  },
+  {
+   "from": 10.93,
+   "to": 12.0,
+   "lines": [
+    "while you sleep."
+   ]
+  },
+  {
+   "from": 12.0,
+   "to": 14.02,
+   "lines": [
+    "Websites need",
+    "{b:updates too.}"
+   ]
+  },
+  {
+   "from": 14.02,
+   "to": 15.5,
+   "lines": [
+    "When was yours",
+    "{o:last updated?}"
+   ]
+  },
+  {
+   "from": 15.5,
+   "to": 16.94,
+   "lines": [
+    "{b:Message us}",
+    "your website link."
+   ]
+  },
+  {
+   "from": 16.94,
+   "to": 19.49,
+   "lines": [
+    "{b:Message us}",
+    "your website link."
+   ]
+  }
+ ],
+ "end": 18.49,
+ "frames": 222
+}

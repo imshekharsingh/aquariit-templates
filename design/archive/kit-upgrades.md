@@ -149,3 +149,8 @@ film had to be rendered again. scripts/showreel/seek.mjs now places it against t
 ## Market library, 29 Dec 2026 (Tech): what other channels' own viewers pick
 5,917 Shorts of 176 other tech channels (YouTube, collected 27 Dec): each title compared with the same channel's other Shorts. "X vs Y" titles did better in 40 of 48 channels (chance alone gives about 28), typically 1.4 times
 the channel's usual views; "is it worth it" titles did not differ from the rest (14 of 23), nor did question marks; AI titles did worse in 24 of 35. Views only: it says nothing about saves or sends, and it is YouTube.
+
+## K21 subtitles that would grow a third row (30 Dec 2026, morning audit)
+A subtitle that nearly fills its rows fits on our machine and wraps once more in the cloud render (29 Dec), onto the object below it. `node scripts/qa/caption-room.mjs <config.json>` reads every subtitle every 0.25 s and
+names the ones that would need a third row with 5 % less width; draft-local prints it, never blocking. Same day, two small faults: a config that says 1.0 in voice.speeds or voice.gap now finds its cloud voice (it was lost
+because the cloud reads 1.0 as 1), and the morning log no longer reports a stand-in film as two reels in one slot. Test scripts/qa/caption-room-test.mjs (npm run check).

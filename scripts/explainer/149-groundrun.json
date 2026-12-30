@@ -1,0 +1,192 @@
+{
+ "name": "showreel-149-groundrun",
+ "seek": "scripts/explainer/149-groundrun.html",
+ "style": "Main web reel. A little dinosaur runs through a desert in a window; the picture steps back and the desert is a belt on two wheels. The belt stops, the legs go on. Then night: one line flips every colour in the window.",
+ "dur": 16.2,
+ "fps": 60,
+ "grain": 4,
+ "vignette": true,
+ "cover": 0.85,
+ "voice": {
+  "text": "Chrome's dinosaur isn't running. The whole desert is. Stop the ground, and it runs on the spot. And nightfall? That's another trick. One line reverses every colour. Still not running.",
+  "voice": "af_heart",
+  "speed": 0.95,
+  "gap": [
+   0.2,
+   0.62,
+   0.2,
+   0.1,
+   0.2,
+   0.4
+  ],
+  "speeds": [
+   null,
+   0.89,
+   0.86,
+   0.85,
+   0.9,
+   0.9,
+   0.86
+  ]
+ },
+ "caption": "No internet? Then you know this game. But the dinosaur never gets anywhere. 🦕\n\nWe played it and measured: after its first step it stays in the same spot. The ground slides under it.\n\nAt 700 points it turns to night, and the colours are one line:\n\nfilter: invert(1);\n\nIt reverses every colour on the page. Chrome then adds a moon and stars.\n\nAnd the moving ground, for your own page:\n\n.ground {\n  background: url(ground.png) repeat-x;\n  animation: slide 2s linear infinite;\n}\n@keyframes slide {\n  to { background-position-x: -600px; }\n}\n\nUse the width of your picture instead of 600.\n\nFollow for small details that make apps feel good.\nWhat's your best score? 👇",
+ "keywords": [
+  "chrome dinosaur game",
+  "offline game",
+  "css animation",
+  "css filter invert",
+  "game design",
+  "web design",
+  "dark mode"
+ ],
+ "hashtags": [
+  "#css",
+  "#webdesign",
+  "#gamedev",
+  "#frontend",
+  "#chrome"
+ ],
+ "sources": [
+  {
+   "url": "https://github.com/chromium/chromium/blob/main/components/neterror/resources/offline.ts",
+   "note": "night at 700 points for 12 s; the class inverted is set on the page"
+  },
+  {
+   "url": "https://github.com/chromium/chromium/blob/main/components/neterror/resources/neterror.css",
+   "note": ".offline.inverted { filter: invert(1) }"
+  },
+  {
+   "url": "https://github.com/chromium/chromium/blob/main/components/neterror/resources/horizon_line.ts",
+   "note": "two strips of ground move left; the dinosaur keeps its place, measured in the running game 29 Dec 2026"
+  }
+ ],
+ "series": {
+  "label": "THE GAME WITHOUT INTERNET",
+  "hot": "#ffb547",
+  "follow": "small details that make apps feel good"
+ },
+ "qa": {
+  "subject": [
+   14,
+   250,
+   526,
+   800
+  ],
+  "palette": {
+   "look": "none",
+   "ground": [
+    "#0c0a10",
+    "#1b1522"
+   ],
+   "lead": "#ffb547",
+   "support": [
+    "#e9a55c",
+    "#2a6fc0",
+    "#4a7a58"
+   ],
+   "text": "#f6f2ea",
+   "hot": "#ff5a3c"
+  },
+  "focus": {
+   "demo": [
+    14,
+    250,
+    526,
+    800
+   ],
+   "subject": [
+    14,
+    250,
+    526,
+    800
+   ],
+   "from": 2.6,
+   "to": 8.6
+  },
+  "edges_ok": [
+   {
+    "from": 0,
+    "to": 17.2,
+    "sides": [
+     "left",
+     "right"
+    ],
+    "why": "the light of the window runs softly to the edges"
+   }
+  ]
+ },
+ "max_len": 25,
+ "sound": "real",
+ "capture": {
+  "noGpu": true
+ },
+ "calm": {
+  "dur": 15.59,
+  "beats": [
+   [
+    0,
+    4.248,
+    "it runs on the spot"
+   ],
+   [
+    4.248,
+    6.606,
+    "stop the ground"
+   ],
+   [
+    6.606,
+    15.59,
+    "night is one line"
+   ]
+  ],
+  "steps": [
+   [
+    0,
+    2.092
+   ],
+   [
+    2.092,
+    4.228
+   ],
+   [
+    4.228,
+    6.586
+   ],
+   [
+    6.586,
+    12.844
+   ],
+   [
+    12.844,
+    15.59
+   ]
+  ],
+  "moves": [
+   [
+    1.662,
+    2.212,
+    "headline: the caption takes its place"
+   ],
+   [
+    2.112,
+    2.662,
+    "the picture steps back and shows the belt"
+   ],
+   [
+    4.248,
+    4.648,
+    "the ground stops"
+   ],
+   [
+    7.276,
+    7.576,
+    "night"
+   ],
+   [
+    12.864,
+    13.164,
+    "day"
+   ]
+  ]
+ }
+}

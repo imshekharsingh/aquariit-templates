@@ -1,7 +1,7 @@
 # Review: showreel-story-23-wrong-number (story, postOn 2027-01-07 postAt 13:00 IST)
 
 IDEA: "A wrong number texts me every night." An old man asks the wrong person if she locked the door, if she ate. She has just moved in alone, and nobody else asks. The flat fills up night by night. When she tells him she isn't Anna, he knows: Anna is sitting next to him. "But you wrote 'thank you for asking'. So I kept asking." His last message: "Did you lock the door, Nina?" The lock clicks.
-STEP: the coordinator passed the rough moving draft on 29 Dec, on frames, with four changes, all in: a softer first line, Anna clearly his grown-up daughter, a shorter start in which she turns the lock, and the lock clicking as the last answer. Waits for its full film; hidden until then.
+STEP: the coordinator passed the rough moving draft on 29 Dec, on frames, with four changes, all in: a softer first line, Anna clearly his grown-up daughter, a shorter start in which she turns the lock, and the lock clicking as the last answer. Full film rendered and stored 29 Dec; looked at one frame a second and passed by the coordinator the same day. In the app for approval.
 BEFORE: fourth story in the direction of 29 Dec (two people, one misunderstanding, a kind turn). The gate for two keeps this day until this film is approved, then moves to Wed 13 Jan.
 Blender film (scripts/blender/story_wrong.py, 956 frames); it is rendered by blender.yml and put together by blender-finish.yml.
 

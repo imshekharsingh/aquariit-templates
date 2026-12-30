@@ -9803,7 +9803,8 @@
    "line": "The corner of a photo card looks too thick, and a rolling ball shows why. One small sum makes the gap even. Please play it with sound.",
    "by": "coordinator 29 Dec 16:02 IST (frames)",
    "at": "2026-12-29T10:32:00Z"
-  }
+  },
+  "standsInFor": "showreel-142-whichcancel"
  },
  "showreel-108-flipback": {
   "channel": "web",
@@ -10741,6 +10742,53 @@
   "format": "showdown",
   "device": "home"
  },
+ "showreel-146-cartbar": {
+  "channel": "web",
+  "postOn": "2027-01-02",
+  "postAt": "12:00",
+  "hidden": false,
+  "looked": {
+   "ok": true,
+   "line": "The free delivery bar fills up and then drives right out of the cart. One line makes it stop at the end. Please play it with sound.",
+   "by": "coordinator 29 Dec 22:02 IST (frames)",
+   "at": "2026-12-29T16:32:00Z"
+  },
+  "askNote": "New trial. Please play it with sound. The studio checked the picture and the cover, but nobody has listened to the sound.",
+  "caption": "The free delivery bar just drove out of the cart? 🛵 You're over the limit, and it doesn't know when to stop.\n\nThe bar's length is your total against the free delivery amount. $18 of $25 is 72 percent. Add a cake and it's $36, which is 144 percent, so the bar gets longer than the line it runs on.\n\nOne line gives it an end:\n\n.bar {\n  max-width: 100%;\n}\n\nNow it fills up, reaches the end and stays there, however much you order.\n\nThe same goes for any bar that can pass its goal: steps in a day, water, money saved.\n\nSource: MDN, max-width.\n\nFollow for a one-line fix every day.\nWhat do you add to the cart just to get free delivery? 👇",
+  "aiLabel": false,
+  "about": "Web trial for Sat 2 Jan, fourth of six from an outside list of ideas: the free delivery bar grows past its track and out of the cart once the order is over the limit; max-width: 100% stops it at the end.",
+  "concept": "A food app's cart with a pizza and a strawberry cake; a small scooter rides the end of the free delivery bar out of the cart, then stops at the end of its track.",
+  "hashtags": [
+   "#css",
+   "#webdev",
+   "#uidesign",
+   "#ecommerce",
+   "#frontend"
+  ],
+  "keywords": [
+   "progress bar overflow css",
+   "css max-width 100%",
+   "free shipping progress bar",
+   "progress bar over 100 percent",
+   "cart progress bar css",
+   "progress bar goes outside container"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a red delivery scooter riding a green bar out of the cart",
+   "hookType": "question",
+   "lengthS": 19,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.5
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-146-cartbar.jpg"
+  }
+ },
  "showreel-114-nightlogo": {
   "channel": "web",
   "engine": "blender",
@@ -11382,7 +11430,8 @@
    "at": "2026-12-24T14:41:00Z"
   },
   "askNote": "Play it with sound at least once: it opens on a short, soft alarm beep. The studio checked the sound only on meters; nobody has heard it yet.",
-  "onlyOn": "2026-12-31"
+  "onlyOn": "2026-12-31",
+  "queueFrom": "2026-12-31 13:00"
  },
  "showreel-toggle-9-lock": {
   "channel": "toggle",
@@ -11427,7 +11476,8 @@
   },
   "askNote": "Play it with sound at least once. The studio checked the sound only on meters; nobody has heard it yet.",
   "igAiLabel": true,
-  "onlyOn": "2027-01-01"
+  "onlyOn": "2027-01-01",
+  "queueFrom": "2027-01-01 13:00"
  },
  "showreel-toggle-10-undo": {
   "channel": "toggle",
@@ -11969,7 +12019,8 @@
    "by": "coordinator",
    "at": "2026-12-25T01:12:00Z"
   },
-  "askNote": "Please play this one with sound. All its sounds are real recordings, and the studio could only check them on meters."
+  "askNote": "Please play this one with sound. All its sounds are real recordings, and the studio could only check them on meters.",
+  "standsInFor": "showreel-story-22-grandad"
  },
  "showreel-story-13-first-night": {
   "channel": "story",
@@ -12113,7 +12164,8 @@
    "line": "Frames of the stored final passed; judged on frames, not on sound",
    "by": "coordinator",
    "at": "2026-12-25T11:58:34Z"
-  }
+  },
+  "standsInFor": "showreel-story-23-wrong-number"
  },
  "showreel-story-16-fridge": {
   "channel": "story",
@@ -13265,6 +13317,147 @@
   },
   "askNote": "New reel. Please play it with sound. The studio checked the picture and the cover, but nobody has listened to the sound."
  },
+ "showreel-143-pondpin": {
+  "channel": "web",
+  "postOn": "2026-12-30",
+  "postAt": "13:00",
+  "hidden": false,
+  "looked": {
+   "ok": true,
+   "line": "The café's pin stands in the duck pond, and in the sea when you zoom out. One line puts its tip on the café and keeps it there. Please play it with sound.",
+   "by": "coordinator 29 Dec 20:01 IST (frames)",
+   "at": "2026-12-29T14:31:00Z"
+  },
+  "askNote": "New trial. Please play it with sound. The studio checked the picture and the cover, but nobody has listened to the sound.",
+  "caption": "The café pin is standing in the duck pond? 🦆 Zoom out, and the same pin is standing in the sea.\n\nThe map knows where the café is. But the web places a box by its top left corner, and the tip of a pin is at the bottom, in the middle. The gap between the two never shrinks when you zoom out, so on a small map it's a whole beach.\n\nOne line moves the tip onto the spot:\n\n.pin {\n  position: absolute;\n  left: 40%;\n  top: 30%;\n  translate: -50% -100%;\n}\n\nleft and top are the café. Then half the pin's own width to the left, and its full height up.\n\nThis is for pins you place yourself. Map libraries often have a setting for it, look for \"anchor\".\n\nSource: MDN, translate.\n\nFollow for a one-line fix every day.\nYou're lost and the pin looks wrong. A, trust the map, or B, trust your own eyes? 👇",
+  "aiLabel": false,
+  "about": "Web trial for Wed 30 Dec, first of six from an outside list of ideas: a cafe's map pin stands in the duck pond, and in the sea when you zoom out, because it is held by its corner; one line puts the tip on the cafe.",
+  "concept": "A small town from above with a glossy red pin; pond, then sea, then the corner, then half left and full height up. Ends on a choice: trust the map or your eyes.",
+  "hashtags": [
+   "#css",
+   "#webdev",
+   "#uidesign",
+   "#maps",
+   "#frontend"
+  ],
+  "keywords": [
+   "map pin wrong position css",
+   "css translate -50% -100%",
+   "custom map marker css",
+   "map marker anchor bottom",
+   "marker moves when zooming",
+   "css position a map pin"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a glossy red map pin standing in a duck pond beside a cafe, in a small town from above",
+   "hookType": "question",
+   "lengthS": 23,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.7
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-143-pondpin.jpg"
+  }
+ },
+ "showreel-144-splitstars": {
+  "channel": "web",
+  "postOn": "2026-12-31",
+  "postAt": "12:00",
+  "hidden": false,
+  "looked": {
+   "ok": true,
+   "line": "A five star hotel looks like four, because the last star drops to a line of its own. One line keeps all five together on every phone. Please play it with sound.",
+   "by": "coordinator 29 Dec 20:55 IST (frames)",
+   "at": "2026-12-29T15:25:00Z"
+  },
+  "askNote": "New trial. Please play it with sound. The studio checked the picture and the cover, but nobody has listened to the sound.",
+  "caption": "A five star hotel that looks like four? ⭐ The last star has dropped to a line of its own, and on a smaller phone two of them drop.\n\nSmall icons in a row behave like words in a sentence. When the line is full, the next one goes to a new line.\n\nOne line keeps them together:\n\n.stars {\n  display: flex;\n}\n\nNow the five share one row, and when the screen gets narrow they all shrink a little instead.\n\nThat works for stars drawn as SVG icons. If yours are image files, add this too:\n\n.stars img {\n  min-width: 0;\n  object-fit: contain;\n}\n\nSource: MDN, flex.\n\nFollow for a one-line fix every day.\nWhat did an app get wrong on your last hotel booking? 👇",
+  "aiLabel": false,
+  "about": "Web trial for Thu 31 Dec, second of six from an outside list of ideas: a five star hotel looks like four because the last star drops to a second line; display: flex keeps the five in one row.",
+  "concept": "A hotel by the sea in a booking app on a phone, five big gold stars; the fifth hops for the gap and drops back, on a smaller phone two fall, then one row at every width.",
+  "hashtags": [
+   "#css",
+   "#flexbox",
+   "#webdev",
+   "#uidesign",
+   "#frontend"
+  ],
+  "keywords": [
+   "star rating css",
+   "stars wrap to second line",
+   "css display flex row",
+   "five star rating icons",
+   "flex shrink icons",
+   "keep icons on one line css"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "five glossy gold stars under a photo of a seaside hotel, the fifth fallen to its own line",
+   "hookType": "question",
+   "lengthS": 22,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.5
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-144-splitstars.jpg"
+  }
+ },
+ "showreel-145-cutdot": {
+  "channel": "web",
+  "postOn": "2027-01-01",
+  "postAt": "12:00",
+  "hidden": false,
+  "looked": {
+   "ok": true,
+   "line": "On New Year's Day a cat's photo cuts its own message dot in half, and then its party hat. One line stops the cutting. Please play it with sound.",
+   "by": "coordinator 29 Dec 21:32 IST (frames)",
+   "at": "2026-12-29T16:02:00Z"
+  },
+  "askNote": "New trial. Please play it with sound. The studio checked the picture and the cover, but nobody has listened to the sound.",
+  "caption": "The red dot on your friend's photo is cut in half? ✂️ Even a New Year hat loses its top.\n\nSomeone made the photo round by cutting everything that sticks out of its box. The dot sits on the edge of that box, so it gets cut too.\n\nCut the photo, not the box:\n\n.pic {\n  position: relative;\n  overflow: visible;\n}\n\n.pic img {\n  border-radius: 50%;\n}\n\nThe photo stays round by itself, and whatever sits on top of it stays whole.\n\nIf the dot is still cut, look one box further out: a list that scrolls cuts whatever sticks out of it as well. Give that list a little padding.\n\nSource: MDN, overflow.\n\nFollow for a one-line fix every day.\nFive new messages. A, open them now, or B, leave the dot? 👇",
+  "aiLabel": false,
+  "about": "Web trial for Fri 1 Jan, third of six from an outside list of ideas: the red message dot on a round photo is cut in half; overflow: visible on the box and the round corners on the photo itself keep it whole.",
+  "concept": "A chat on New Year's Day: a ginger cat in a round photo, its red dot sliced by the circle, a New Year hat that loses its top, then both whole.",
+  "hashtags": [
+   "#css",
+   "#webdev",
+   "#uidesign",
+   "#avatar",
+   "#frontend"
+  ],
+  "keywords": [
+   "notification badge cut off css",
+   "overflow hidden cuts badge",
+   "avatar with notification dot css",
+   "round avatar border radius",
+   "css overflow visible",
+   "badge on profile picture css"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a cat in a round chat photo with its red message dot sliced off at the edge",
+   "hookType": "question",
+   "lengthS": 20,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.5
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-145-cutdot.jpg"
+  }
+ },
  "showreel-136-badgespill": {
   "channel": "web",
   "postOn": "2027-01-01",
@@ -13467,7 +13660,7 @@
   "note": "29 Dec 2026: made by thread 'Run One Last Thing', which sends the video, cover and words. Uploads only on the client's approval in the app. The red glove keeps this day until this film is approved.",
   "postOn": "2027-01-05",
   "postAt": "13:00",
-  "hidden": true,
+  "hidden": false,
   "aiLabel": false,
   "caption": "Every Sunday, Grandad breaks his phone.\nFixing it takes ten seconds. I stay for three hours.\n\nA short animated story about a granddaughter, her grandad and a list she wasn't meant to find.\n\nFollow for another small story.\nWhat does someone in your family ask you to fix, just so you'll visit?",
   "concept": "One Last Thing Nº 22: every Sunday a grandad's phone is broken in a new way and his granddaughter comes to fix it. She finds his handwritten list, How to break it. She doesn't say so. She can't fix this one today, she'll have to come on Wednesday too; he crosses the next trick off and writes: Wednesday: cake.",
@@ -13489,6 +13682,12 @@
   "cover": {
    "image": "scripts/cover/art/showreel-story-22-grandad.jpg"
   },
+  "looked": {
+   "ok": true,
+   "line": "Grandad breaks his phone every Sunday so the visit lasts longer. Then the grandchild finds the list. Please play it with sound.",
+   "by": "coordinator",
+   "at": "2026-12-29T15:52:00Z"
+  },
   "askNote": "Please play this one with sound. All its sounds are real recordings, and the studio could only check them on meters."
  },
  "showreel-story-23-wrong-number": {
@@ -13497,7 +13696,7 @@
   "note": "29 Dec 2026: made by thread 'Run One Last Thing', which sends the video, cover and words. Uploads only on the client's approval in the app. The gate for two keeps this day until this film is approved.",
   "postOn": "2027-01-07",
   "postAt": "13:00",
-  "hidden": true,
+  "hidden": false,
   "aiLabel": false,
   "caption": "A wrong number texts me every night. I never told him he had the wrong person.\n\nA short animated story about a new flat, an old man and somebody who asks.\n\nFollow for short stories about people who care and don't know how to say it.\nWho still asks if you got home safe?",
   "concept": "One Last Thing Nº 23: an old man texts the wrong number every night to ask if Anna locked the door. She plays along, and her bare new flat slowly fills up. When she tells him the truth, he knows: Anna is sitting next to him. She had written 'thank you for asking', so he kept asking.",
@@ -13518,6 +13717,12 @@
   ],
   "cover": {
    "image": "scripts/cover/art/showreel-story-23-wrong-number.jpg"
+  },
+  "looked": {
+   "ok": true,
+   "line": "A stranger's nightly wrong number turns out to be no mistake. Please play it with sound.",
+   "by": "coordinator",
+   "at": "2026-12-29T15:52:00Z"
   },
   "askNote": "Please play this one with sound. All its sounds are real recordings, and the studio could only check them on meters."
  },
@@ -14250,7 +14455,8 @@
   "askNote": "Play it with sound. The studio can only measure sound, not hear it.",
   "slotNote": "27 Dec 2026: re.toggle runs at least five pieces a day from Tue 29 Dec, every two hours (client, 27 Dec 19:36 IST). The studio uploads it, so no push reminder.",
   "noReminder": true,
-  "queueNo": 5
+  "queueNo": 5,
+  "queueFrom": "2026-12-31 07:00"
  },
  "showreel-toggle-24-like": {
   "channel": "toggle",
@@ -14343,7 +14549,8 @@
   "askNote": "From your note: the keyboard and its thud are gone. Each dot now comes up with one soft, wobbly drop of water. The picture is the same.",
   "slotNote": "27 Dec 2026: re.toggle runs at least five pieces a day from Tue 29 Dec, every two hours (client, 27 Dec 19:36 IST). The studio uploads it, so no push reminder.",
   "noReminder": true,
-  "queueNo": 6
+  "queueNo": 6,
+  "queueFrom": "2027-01-10 00:00"
  },
  "showreel-toggle-21-weather": {
   "channel": "toggle",
@@ -14620,7 +14827,7 @@
   "askNote": "The music notes are gone. Only real wooden hits, one for each tile. The picture is the same.",
   "slotNote": "27 Dec 2026: re.toggle runs at least five pieces a day from Tue 29 Dec, every two hours (client, 27 Dec 19:36 IST). The studio uploads it, so no push reminder.",
   "noReminder": true,
-  "queueNo": 1
+  "queueNo": 2
  },
  "showreel-toggle-33-cup": {
   "channel": "toggle",
@@ -14667,7 +14874,7 @@
   "askNote": "Looked at in frames: one coffee cup through a whole day, with the light, shadow and colour changing all the way. Nobody has listened to it yet, so please play it with sound.",
   "slotNote": "27 Dec 2026: re.toggle runs at least five pieces a day from Tue 29 Dec, every two hours (client, 27 Dec 19:36 IST). The studio uploads it, so no push reminder.",
   "noReminder": true,
-  "queueNo": 2
+  "queueNo": 1
  },
  "showreel-toggle-34-wind": {
   "channel": "toggle",
@@ -14812,15 +15019,57 @@
   },
   "askNote": "New reel. It corrects our November tip, and the caption says so. The 40 px comes from the test on your iPhone. Please play it with sound: nobody has listened to it yet."
  },
+ "showreel-152-thumbmiss": {
+  "channel": "web",
+  "postOn": "2027-01-03",
+  "postAt": "14:00",
+  "hidden": true,
+  "caption": "You tap Book, and you call the hotel instead 📱 It isn't your thumb. While you scroll, the browser's bar shrinks, and on many pages the photo at the top grows into the free space. Everything at its foot jumps down, just as you tap.\n\nOn the iPhone we tested, the button moved 40 px in one jump.\n\nIf you built it, one value fixes it. The usual height for a full-screen photo is 100dvh, and it follows the bar. This one ignores it:\n\n.photo {\n  height: 100svh;\n}\n\nIn the same test the button moved 0 px. The trade: once the bar is small, a strip of the next section shows below your photo.\n\nIn November we told you to use 100dvh. For a photo with buttons on it, we'd pick svh now.\n\nWorks in every major browser.\n\nSource: MDN, viewport units.\n\nFollow for a one-line fix every day.\nWhat did you last tap by accident? 👇",
+  "aiLabel": false,
+  "about": "On a hotel page the browser's bar shrinks while you scroll, the Book button jumps down 40 px and the thumb taps Call. Fix: height 100svh instead of 100dvh. Main web reel for Sun 3 Jan.",
+  "concept": "Main web reel Sun 3 Jan, one real 3D object: a phone on a train table at night, lamps passing outside. The Book button jumps from under the thumb, the thumb hits Call and the hotel rings; one value later the button stays and the room is booked.",
+  "hashtags": [
+   "#css",
+   "#webdev",
+   "#mobiledesign",
+   "#frontend",
+   "#webdesign"
+  ],
+  "keywords": [
+   "100dvh vs 100svh",
+   "css viewport units",
+   "button moves when scrolling mobile",
+   "layout shift mobile",
+   "svh css",
+   "web design",
+   "css"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a phone on a train table; the Book button jumps from under the thumb and the thumb calls the hotel; then the button stays",
+   "hookType": "question",
+   "lengthS": 22,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.7
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-152-thumbmiss.jpg"
+  },
+  "askNote": "New version of Sunday's film, made after the 30 Dec audit: the thumb misses Book and calls the hotel. It takes the slot only if you approve it; otherwise the earlier one can go up. Please play it with sound: nobody has listened to it yet."
+ },
  "showreel-126-glasswords": {
   "channel": "web",
-  "postOn": "2027-01-04",
+  "postOn": "2027-01-20",
   "postAt": "14:00",
-  "hidden": false,
-  "caption": "Can't read the words on your glass card? 🎈 White text on light glass looks fine on a dark photo. Then something bright passes behind it, and the words are gone.\n\nMore blur doesn't fix that: bright stays bright. A darker tint does.\n\n.card {\n  color: white;\n  background: rgb(10 12 24 / 62%);\n  backdrop-filter: blur(14px);\n}\n\nIn our test the words went from 1.2:1 to 6.2:1 contrast. 4.5:1 is the minimum for normal text. The trade: the glass looks darker and hides more of the photo.\n\nWorks on players, tickets and maps.\n\nSource: WCAG 2.2, contrast (minimum), and MDN, backdrop-filter.\n\nSend this to whoever loves glass.\n\nFollow for a one-line fix every day.\nWhich bug should we fix next? Tell us in the comments 👇",
+  "hidden": true,
+  "caption": "Can't read the words on your glass card? 🎈 White text on light glass looks fine on a dark photo. Then something bright passes behind it, and the words are gone.\n\nMore blur doesn't fix that: bright stays bright. A darker tint does.\n\n.card {\n  color: white;\n  background: rgb(10 12 24 / 62%);\n  backdrop-filter: blur(14px);\n}\n\nIn our test the words went from 1.2:1 to 6.2:1 contrast. 4.5:1 is the minimum for normal text. The trade: the glass looks darker and hides more of the photo.\n\nWorks on players, tickets and maps.\n\nSource: WCAG 2.2, contrast (minimum), and MDN, backdrop-filter.\n\nFollow for a one-line fix every day.\nWhich bug should we fix next? Tell us in the comments 👇",
   "aiLabel": false,
-  "about": "White words on a light glass card vanish when something bright passes behind them. Fix: a darker tint, rgb(10 12 24 / 62%). Main web reel for Mon 4 Jan.",
-  "concept": "Main web reel Mon 4 Jan, the November look (design/nov-look.md, house web-nov-classic). A glass concert ticket on an evening photo: its white words vanish each time a bright balloon drifts behind them; one line slides over the same card, leaves darker glass, and the words stay.",
+  "about": "White words on a light glass card vanish when something bright passes behind them. Fix: a darker tint, rgb(10 12 24 / 62%). Main web reel for Wed 20 Jan (spare, no fixed day).",
+  "concept": "Main web reel Wed 20 Jan (spare, no fixed day), the November look (design/nov-look.md, house web-nov-classic). A glass concert ticket on an evening photo: its white words vanish each time a bright balloon drifts behind them; one line slides over the same card, leaves darker glass, and the words stay.",
   "hashtags": [
    "#css",
    "#glassmorphism",
@@ -14852,14 +15101,7 @@
   "cover": {
    "image": "scripts/cover/art/showreel-126-glasswords.jpg"
   },
-  "looked": {
-   "ok": true,
-   "line": "Looked at in frames: the words disappear over the bright balloon, then stay readable. It also says what the fix costs. Nobody has listened to it yet, so please play it with sound.",
-   "by": "coordinator 28 Dec 19:20 IST (frames)",
-   "at": "2026-12-28T13:50:29Z"
-  },
-  "askNote": "New reel: the glass card you said yes to on 27 December. Please play it with sound: nobody has listened to it yet.",
-  "standsInFor": "showreel-134-glasssheet"
+  "askNote": "Earlier version of the glass ticket film, kept as a spare."
  },
  "showreel-134-glasssheet": {
   "channel": "web",
@@ -14907,13 +15149,14 @@
    "line": "Looked at in frames: the words disappear over the bright light, then stay readable once the glass is darker. Dark like the bike film. Nobody has listened to it yet, so please play it with sound.",
    "by": "coordinator 29 Dec 10:44 IST (frames)",
    "at": "2026-12-29T05:14:50Z"
-  }
+  },
+  "standsInFor": "showreel-141-glassticket"
  },
  "showreel-141-glassticket": {
   "channel": "web",
   "postOn": "2027-01-04",
   "postAt": "14:00",
-  "hidden": true,
+  "hidden": false,
   "caption": "You're at the concert door, your ticket is open, and you can't read your seat 🎈 White text on light glass looks fine on a dark photo. Then something bright passes behind it, and the words are gone.\n\nMore blur doesn't fix that: bright stays bright. A darker tint does.\n\n.ticket {\n  color: white;\n  background: rgb(10 12 24 / 62%);\n  backdrop-filter: blur(14px);\n}\n\nIn our test the words went from 1.1:1 to 5.4:1 contrast. 4.5:1 is the minimum for normal text. The trade: the glass looks darker and hides more of the photo.\n\nWorks on players, tickets and maps.\n\nSource: WCAG 2.2, contrast (minimum), and MDN, backdrop-filter.\n\nFollow for a one-line fix every day.\nWhich bug should we fix next? Tell us in the comments 👇",
   "aiLabel": false,
   "about": "A concert ticket on light glass: a bright balloon passes behind it and the words vanish. Fix: a darker tint, rgb(10 12 24 / 62%). At the end light and dark glass stand together with the same balloon behind both. Main web reel for Mon 4 Jan.",
@@ -14949,7 +15192,13 @@
   "cover": {
    "image": "scripts/cover/art/showreel-141-glassticket.jpg"
   },
-  "askNote": "New ending for Monday's glass ticket film: the light and the dark ticket together, with the same balloon passing behind both. Approve this one and the earlier version stays back. Please play it with sound: nobody has listened to it yet."
+  "askNote": "This replaces the older glass ticket film for Monday. It keeps Monday until you approve this one. New ending: the light and the dark ticket together, with the same balloon passing behind both.",
+  "looked": {
+   "ok": true,
+   "line": "A bright balloon hides your concert ticket. The new ending shows both glasses side by side, and only the dark one stays readable. Please play it with sound. Looked at 29 Dec, 6:16 PM IST.",
+   "by": "coordinator 29 Dec 18:16 IST (frames)",
+   "at": "2026-12-29T12:46:03Z"
+  }
  },
  "showreel-toggle-36-howmany": {
   "channel": "toggle",
@@ -14996,7 +15245,8 @@
   "askNote": "Watch it once without looking for the answer, then count. Play it with sound; the studio can only measure sound, not hear it.",
   "slotNote": "27 Dec 2026: re.toggle runs at least five pieces a day from Tue 29 Dec, every two hours (client, 27 Dec 19:36 IST). The studio uploads it, so no push reminder.",
   "noReminder": true,
-  "queueNo": 4
+  "queueNo": 4,
+  "queueFrom": "2027-01-10 00:00"
  },
  "showreel-131-noask": {
   "channel": "web",
@@ -15141,7 +15391,7 @@
   "slotNote": "27 Dec 2026: re.toggle runs at least five pieces a day from Tue 29 Dec, every two hours (client, 27 Dec 19:36 IST). The studio uploads it, so no push reminder.",
   "noReminder": true,
   "onlyOn": "2027-01-02",
-  "queueExtra": true
+  "queueFrom": "2027-01-02 16:00"
  },
  "showreel-toggle-38-sketch-kettle": {
   "channel": "toggle",
@@ -15152,9 +15402,9 @@
   "hidden": false,
   "aiLabel": false,
   "igAiLabel": true,
-  "caption": "Drawn, built, and then the first cup of the morning.\n\nA tea kettle goes from a pencil sketch to polished steel to its first boil, in a satisfying 3D animation. The kettle and its brand are made up.\n\nTea or coffee first?\n\nSound on. Follow for more everyday moments, made beautiful.",
-  "concept": "re.toggle No 38: A pencil draws a kettle, the drawing fills with polished steel, a wooden handle and knob go on, and the body turns deep green. It comes to the boil, and its steam brings up the name of an invented brand.",
-  "about": "A pencil draws a kettle, the drawing fills with polished steel, a wooden handle and knob go on, and the body turns deep green. It comes to the boil, and its steam brings up the name of an invented brand.",
+  "caption": "Drawn, built, and then the first cup of the morning.\n\nAn electric kettle goes from a pencil sketch to brushed steel to its first boil, in a satisfying 3D animation. The kettle and its brand are made up.\n\nTea or coffee first?\n\nSound on. Follow for more everyday moments, made beautiful.",
+  "concept": "re.toggle No 38: A pencil draws an electric kettle, the drawing turns into brushed steel, a thin handle and a lid go on, and the body turns graphite. One orange light comes on, it boils, and its steam brings up the name of an invented brand.",
+  "about": "A pencil draws an electric kettle, the drawing turns into brushed steel, a thin handle and a lid go on, and the body turns graphite. One orange light comes on, it boils, and its steam brings up the name of an invented brand.",
   "hashtags": [
    "#productdesign",
    "#satisfying",
@@ -15163,7 +15413,7 @@
    "#motiondesign"
   ],
   "keywords": [
-   "tea kettle",
+   "electric kettle",
    "product design",
    "industrial design sketch",
    "kettle boiling sound",
@@ -15172,24 +15422,24 @@
   ],
   "style": {
    "lengthS": 20.4,
-   "hero": "a deep green kettle with a wooden handle",
-   "look": "warm morning light on a pale wall, one deep green object"
+   "hero": "a graphite electric kettle with a thin open handle",
+   "look": "cool window light on a pale blue-grey wall, one small orange light"
   },
   "sources": [],
   "cover": {
    "image": "scripts/cover/art/showreel-toggle-38-sketch-kettle.jpg"
   },
-  "looked": {
-   "ok": true,
-   "line": "the pencil sketch turns into a steel, then green kettle, and its steam brings up the name; nothing broken, end text readable; frames only, the sound has not been listened to",
-   "by": "the coordinator, 29 Dec (picture, not sound)",
-   "at": "2026-12-28T21:02:17Z"
-  },
-  "askNote": "The second longer film, after the lamp. You have not seen it yet. Play it with sound; the studio can only measure sound, not hear it.",
+  "askNote": "Reworked from your note: what looked old was the curved spout, the wood, the brown table and the warm light. It is now a modern electric kettle in cool light. Looked at one frame per second; no faults seen. Nobody has heard it yet, so please play it with sound.",
   "slotNote": "27 Dec 2026: re.toggle runs at least five pieces a day from Tue 29 Dec, every two hours (client, 27 Dec 19:36 IST). The studio uploads it, so no push reminder.",
   "noReminder": true,
   "onlyOn": "2027-01-04",
-  "queueExtra": true
+  "looked": {
+   "ok": true,
+   "line": "A few pencil lines become a modern black kettle, and its steam writes the name on the wall. Please play it with sound.",
+   "by": "the coordinator, 29 Dec 16:22 IST (picture, not sound)",
+   "at": "2026-12-29T10:52:00Z"
+  },
+  "queueFrom": "2027-01-04 16:00"
  },
  "showreel-toggle-39-sketch-fan": {
   "channel": "toggle",
@@ -15237,7 +15487,7 @@
   "slotNote": "27 Dec 2026: re.toggle runs at least five pieces a day from Tue 29 Dec, every two hours (client, 27 Dec 19:36 IST). The studio uploads it, so no push reminder.",
   "noReminder": true,
   "onlyOn": "2027-01-06",
-  "queueExtra": true
+  "queueFrom": "2027-01-06 16:00"
  },
  "showreel-138-tvcinema": {
   "channel": "web",
@@ -15376,6 +15626,48 @@
    "by": "coordinator 29 Dec 15:04 IST (frames)",
    "at": "2026-12-29T09:34:00Z"
   }
+ },
+ "showreel-151-nightglare": {
+  "channel": "web",
+  "postOn": "2026-12-31",
+  "postAt": "14:00",
+  "hidden": true,
+  "caption": "Turn the brightness down, and you can't read the booking page. Turn it up, and four boxes glare at you again 🌙\n\nDark mode is on. The app painted its own page dark, but the date, the list, the tick box and the scroll bar are drawn by your browser, and nobody told it the page is dark.\n\nIf you built it, one line fixes all four:\n\n:root {\n  color-scheme: dark;\n}\n\nPage has a light and a dark version? Use color-scheme: light dark, and it follows the visitor's setting. Anything you gave your own colours stays as you made it.\n\nWorks in every major browser.\n\nSource: MDN, color-scheme.\n\nFollow for a one-line fix every day.\nWhat bugs you on your phone at night? 👇",
+  "aiLabel": false,
+  "about": "In bed with dark mode on, four boxes still glare. Turning the brightness down makes the page unreadable, turning it up brings the glare back. Fix: color-scheme: dark. Main web reel for Thu 31 Dec.",
+  "concept": "Main web reel Thu 31 Dec, one real 3D object: a phone on a bed at night. A finger pulls the brightness down and up again, one line makes the four bright boxes dark, the cabin is booked and the phone dims.",
+  "hashtags": [
+   "#css",
+   "#darkmode",
+   "#webdev",
+   "#uidesign",
+   "#csstips"
+  ],
+  "keywords": [
+   "css color-scheme",
+   "dark mode form fields",
+   "dark mode white input",
+   "date picker dark mode",
+   "dark scrollbar css",
+   "web design",
+   "css"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a phone in bed whose four bright boxes glare; brightness down hides the words, one line makes the boxes dark",
+   "hookType": "question",
+   "lengthS": 20,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.7
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-151-nightglare.jpg"
+  },
+  "askNote": "New version of Thursday's dark mode film, made after this morning's audit: something new happens every three seconds. It takes the slot only if you approve it; otherwise the one you approved goes up. Please play it with sound: nobody has listened to it yet."
  },
  "showreel-aquarii-1-busiest-day": {
   "channel": "aquarii",
@@ -16351,5 +16643,389 @@
    "at": "2026-12-29T10:00:00Z"
   },
   "hidden": false
+ },
+ "showreel-aquarii-11-robot": {
+  "channel": "aquarii",
+  "title": "Are you a robot?",
+  "postOn": "2027-01-11",
+  "postAt": "13:00",
+  "aiLabel": false,
+  "igAiLabel": true,
+  "caption": "Why do websites ask if you're a robot?\n\nBecause many of their visitors are. They try stolen passwords and buy up tickets, far faster than any person could.\n\nThe tick alone isn't the test: the site looks for signs of a robot. Often you go straight through. If it isn't sure, it gives you a small puzzle.\n\nGood sites hardly ask. They check quietly in the background, and stop only what looks odd.\n\nDo robots bother your website? Message us your link and we'll tell you what to fix first.\n\nFollow for what goes on behind the websites and apps you use, in plain words.",
+  "about": "A person and a robot stand in front of the same page, and the robot ticks the box. A pen drawing shows robots trying stolen passwords and buying up tickets, and a gate that lets people walk through.",
+  "concept": "Aquarii Technologies: a person and a robot stand in front of the same page, and the robot ticks the box. A pen drawing shows robots trying stolen passwords and buying up tickets, and a gate that lets people walk through.",
+  "hashtags": [
+   "#imnotarobot",
+   "#captcha",
+   "#websitesecurity",
+   "#onlinesafety",
+   "#cybersecurity"
+  ],
+  "keywords": [
+   "why do websites ask if you are a robot",
+   "i'm not a robot",
+   "captcha explained",
+   "bots buying tickets",
+   "stop bots on website",
+   "website security"
+  ],
+  "sources": [
+   {
+    "title": "Checked source",
+    "url": "https://developers.google.com/recaptcha/docs/versions"
+   },
+   {
+    "title": "Checked source",
+    "url": "https://owasp.org/www-community/attacks/Credential_stuffing"
+   },
+   {
+    "title": "Checked source",
+    "url": "https://owasp.org/www-project-automated-threats-to-web-applications/assets/oats/EN/OAT-005_Scalping"
+   }
+  ],
+  "style": {
+   "lengthS": 22.0,
+   "hero": "A person and a robot stand in front of the same page, and the robot ticks the box",
+   "look": "pen drawing on cream paper, navy ink, orange for orders and problems, light blue for other visitors"
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-aquarii-11-robot.jpg"
+  },
+  "looked": {
+   "ok": true,
+   "line": "A robot ticks 'I'm not a robot', so the tick alone can't be the test. Then you see what the site really looks for. Please play it with sound. Looked at 29 Dec, 3:16 PM IST.",
+   "by": "the coordinator, 29 Dec (picture, not sound)",
+   "at": "2026-12-29T09:46:00Z"
+  },
+  "askNote": "Play it with sound; the studio can only measure sound, not hear it.",
+  "hidden": false
+ },
+ "showreel-aquarii-12-later": {
+  "channel": "aquarii",
+  "title": "Always tap Later?",
+  "postOn": "2027-01-13",
+  "postAt": "13:00",
+  "aiLabel": false,
+  "igAiLabel": true,
+  "caption": "Always tap Later when your phone wants to update?\n\nMany updates close a window somebody found open. Once the fix is public, so is the news about where the window was. Later leaves it open.\n\nThe easy way: turn on automatic updates, and it closes by itself while you sleep.\n\nWebsites need updates too, and nobody gets a message on the screen for those. When was yours last updated? Message us your link and we'll tell you what to fix first.\n\nFollow for what goes on behind the websites and apps you use, in plain words.",
+  "about": "A tap on Later leaves a window open in a house marked Your phone. A pen drawing shows the news getting out, thieves walking up, and the window closing by itself at night, just before one gets there.",
+  "concept": "Aquarii Technologies: a tap on Later leaves a window open in a house marked Your phone. A pen drawing shows the news getting out, thieves walking up, and the window closing by itself at night, just before one gets there.",
+  "hashtags": [
+   "#softwareupdate",
+   "#phonetips",
+   "#onlinesafety",
+   "#websitesecurity",
+   "#cybersecurity"
+  ],
+  "keywords": [
+   "should i update my phone",
+   "software update later",
+   "why updates matter",
+   "automatic updates",
+   "website updates",
+   "website security"
+  ],
+  "sources": [
+   {
+    "title": "Checked source",
+    "url": "https://www.cisa.gov/secure-our-world/update-software"
+   },
+   {
+    "title": "Checked source",
+    "url": "https://developer.wordpress.org/advanced-administration/security/hardening/"
+   }
+  ],
+  "style": {
+   "lengthS": 18.5,
+   "hero": "A tap on Later leaves a window open in a house marked Your phone",
+   "look": "pen drawing on cream paper, navy ink, orange for orders and problems, light blue for other visitors"
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-aquarii-12-later.jpg"
+  },
+  "looked": {
+   "ok": true,
+   "line": "Every Later leaves a window open in your phone. Turn on automatic updates and it closes at night, just before the thief gets there. Please play it with sound. Looked at 29 Dec, 3:27 PM IST.",
+   "by": "the coordinator, 29 Dec (picture, not sound)",
+   "at": "2026-12-29T09:57:00Z"
+  },
+  "askNote": "Play it with sound; the studio can only measure sound, not hear it.",
+  "hidden": false
+ },
+ "showreel-142-whichcancel": {
+  "channel": "web",
+  "postOn": "2027-01-11",
+  "postAt": "14:00",
+  "hidden": false,
+  "caption": "You want to cancel a hotel. The app asks \"Cancel this booking?\" and gives you two buttons: \"Cancel\" and \"OK\". Which one do you press? 🏨\n\n\"Cancel\" can mean two things here: cancel the booking, or close this question. So let each button say what it does.\n\nCopy these two:\n\nKeep booking\nCancel booking\n\nIt works for anything you can cancel:\n\nKeep plan / Cancel plan\nKeep order / Cancel order\n\nQuick test: cover the question and read only the buttons. If you still know what each one does, they are good.\n\nFollow for small details that make apps feel good.\nWhere did a button last confuse you? 👇",
+  "aiLabel": false,
+  "about": "A hotel app asks \"Cancel this booking?\" and offers Cancel and OK. Cancel only closes the question, so the hotel stays. Buttons that say what they do fix it. Main web reel for Mon 11 Jan.",
+  "concept": "Main web reel. A hotel booking app asks Cancel this booking? with the buttons Cancel and OK. Each press on Cancel only closes the question and the hotel grows; buttons that say what they do make it go.",
+  "hashtags": [
+   "#uidesign",
+   "#uxwriting",
+   "#uxdesign",
+   "#microcopy",
+   "#webdesign"
+  ],
+  "keywords": [
+   "cancel button ux",
+   "confirmation dialog",
+   "button labels",
+   "ux writing",
+   "microcopy",
+   "ui design",
+   "web design"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a small lit hotel that shoots up behind the phone because it was never cancelled",
+   "hookType": "question",
+   "lengthS": 17,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.0
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-142-whichcancel.jpg"
+  },
+  "askNote": "The hotel film. Please play it with sound: nobody has listened to it yet.",
+  "looked": {
+   "ok": true,
+   "line": "You press Cancel to cancel a hotel, and the hotel only gets bigger. Two clear button names fix it. Please play it with sound. Looked at 29 Dec, 6:48 PM IST.",
+   "by": "coordinator 29 Dec 18:48 IST (frames)",
+   "at": "2026-12-29T13:18:00Z"
+  }
+ },
+ "showreel-toggle-42-sketch-headphones": {
+  "channel": "toggle",
+  "title": "From sketch to silence",
+  "note": "27 Dec 2026: made by thread 'Run re.toggle (ongoing)'. Film made by toggle-film.yml. Uploads only on the client's approval in the app.",
+  "postOn": "2027-01-08",
+  "postAt": "16:00",
+  "hidden": false,
+  "aiLabel": false,
+  "igAiLabel": true,
+  "caption": "Drawn, built, and then the whole room goes quiet.\n\nHeadphones go from a pencil sketch to loose parts to one finished pair, in a satisfying 3D animation. The headphones and their brand are made up.\n\nWhat would you play first?\n\nSound on, every sound is a real recording. Follow for one ordinary thing a day, made beautiful.",
+  "concept": "re.toggle No 42: A pencil draws a pair of headphones, the drawing lifts off the wall, and the parts rain in, line up and snap together. A touch on the dial sends soft waves through the room, which turns deep blue, and the name of an invented brand appears.",
+  "about": "A pencil draws a pair of headphones, the drawing lifts off the wall, and the parts rain in, line up and snap together. A touch on the dial sends soft waves through the room, which turns deep blue, and the name of an invented brand appears.",
+  "hashtags": [
+   "#productdesign",
+   "#satisfying",
+   "#3danimation",
+   "#uidesign",
+   "#motiondesign"
+  ],
+  "keywords": [
+   "headphones",
+   "product design",
+   "industrial design sketch",
+   "exploded view animation",
+   "sketch to product",
+   "satisfying 3d animation"
+  ],
+  "style": {
+   "lengthS": 17.6,
+   "hero": "white over-ear headphones with dark cushions",
+   "look": "cool pale window light that turns deep blue, one blue accent inside"
+  },
+  "sources": [],
+  "cover": {
+   "image": "scripts/cover/art/showreel-toggle-42-sketch-headphones.jpg"
+  },
+  "looked": {
+   "ok": true,
+   "line": "A pencil sketch becomes real headphones: the parts rain in and snap together, then the room turns blue.",
+   "by": "the coordinator, 29 Dec 17:56 IST (picture, not sound)",
+   "at": "2026-12-29T12:26:00Z"
+  },
+  "askNote": "A new sketch film for Fri 8 Jan: a pencil sketch becomes real headphones. Nobody has heard it yet, so please play it with sound.",
+  "slotNote": "27 Dec 2026: re.toggle runs at least five pieces a day from Tue 29 Dec, every two hours (client, 27 Dec 19:36 IST). The studio uploads it, so no push reminder.",
+  "noReminder": true,
+  "onlyOn": "2027-01-08",
+  "queueFrom": "2027-01-08 16:00"
+ },
+ "showreel-toggle-43-sketch-bike": {
+  "channel": "toggle",
+  "title": "From sketch to street",
+  "note": "27 Dec 2026: made by thread 'Run re.toggle (ongoing)'. Film made by toggle-film.yml. Uploads only on the client's approval in the app.",
+  "postOn": "2027-01-10",
+  "postAt": "16:00",
+  "hidden": false,
+  "aiLabel": false,
+  "igAiLabel": true,
+  "caption": "Two circles and a line. By dusk it rides.\n\nA city bike goes from a pencil sketch to bare metal to its first evening ride, in a satisfying 3D animation. The bike and its brand are made up.\n\nWhere would you ride first?\n\nSound on, every sound is a real recording. Follow for one ordinary thing a day, made beautiful.",
+  "concept": "re.toggle No 43: A pencil draws two circles and a few lines, the lines grow into tyres, spokes and bare metal tubes, and the frame turns yellow. Dusk falls, the headlight comes on and writes the name of an invented brand on the wall as the bike rolls in.",
+  "about": "A pencil draws two circles and a few lines, the lines grow into tyres, spokes and bare metal tubes, and the frame turns yellow. Dusk falls, the headlight comes on and writes the name of an invented brand on the wall as the bike rolls in.",
+  "hashtags": [
+   "#bicycle",
+   "#satisfying",
+   "#3danimation",
+   "#uidesign",
+   "#motiondesign"
+  ],
+  "keywords": [
+   "city bike",
+   "bicycle design",
+   "product design",
+   "industrial design sketch",
+   "sketch to product",
+   "satisfying 3d animation"
+  ],
+  "style": {
+   "lengthS": 17.0,
+   "hero": "a yellow city bike with a round headlight",
+   "look": "cool pale window light turning to a violet dusk, one yellow object"
+  },
+  "sources": [],
+  "cover": {
+   "image": "scripts/cover/art/showreel-toggle-43-sketch-bike.jpg"
+  },
+  "looked": {
+   "ok": true,
+   "line": "A pencil sketch becomes a yellow city bike, dusk falls, and its headlight writes the name on the wall.",
+   "by": "the coordinator, 29 Dec 21:06 IST (picture, not sound)",
+   "at": "2026-12-29T15:36:00Z"
+  },
+  "askNote": "A new sketch film for Sun 10 Jan: two pencil circles become a yellow city bike. Nobody has heard it yet, so please play it with sound.",
+  "slotNote": "27 Dec 2026: re.toggle runs at least five pieces a day from Tue 29 Dec, every two hours (client, 27 Dec 19:36 IST). The studio uploads it, so no push reminder.",
+  "noReminder": true,
+  "onlyOn": "2027-01-10",
+  "queueFrom": "2027-01-10 16:00"
+ },
+ "showreel-149-groundrun": {
+  "channel": "web",
+  "postOn": "2027-01-22",
+  "postAt": "14:00",
+  "hidden": true,
+  "caption": "No internet? Then you know this game. But the dinosaur never gets anywhere. 🦕\n\nWe played it and measured: after its first step it stays in the same spot. The ground slides under it.\n\nAt 700 points it turns to night, and the colours are one line:\n\nfilter: invert(1);\n\nIt reverses every colour on the page. Chrome then adds a moon and stars.\n\nAnd the moving ground, for your own page:\n\n.ground {\n  background: url(ground.png) repeat-x;\n  animation: slide 2s linear infinite;\n}\n@keyframes slide {\n  to { background-position-x: -600px; }\n}\n\nUse the width of your picture instead of 600.\n\nFollow for small details that make apps feel good.\nWhat's your best score? 👇",
+  "aiLabel": false,
+  "about": "In Chrome's offline game the dinosaur stays in one place and the ground slides under it. At 700 points night comes from one line of CSS that flips every colour. Main web reel for Fri 22 Jan (placeholder, no day set).",
+  "concept": "Main web reel. A little dinosaur runs through a desert in a window; the picture steps back and the desert is a belt on two wheels. The belt stops, the legs go on. Then night: one line flips every colour in the window.",
+  "hashtags": [
+   "#css",
+   "#webdesign",
+   "#gamedev",
+   "#frontend",
+   "#chrome"
+  ],
+  "keywords": [
+   "chrome dinosaur game",
+   "offline game",
+   "css animation",
+   "css filter invert",
+   "game design",
+   "web design",
+   "dark mode"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "our own small dinosaur running on a desert that turns out to be a belt on two wheels, cacti hanging underneath",
+   "hookType": "question",
+   "lengthS": 16,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.1
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-149-groundrun.jpg"
+  },
+  "askNote": "The dinosaur film. It names Chrome in plain words, without a logo; tell us if you'd rather not. Please play it with sound: nobody has listened to it yet."
+ },
+ "showreel-toggle-40-toytown": {
+  "channel": "toggle",
+  "title": "Toy town",
+  "note": "30 Dec 2026: made by thread 'Run re.toggle (ongoing)' after the re.toggle audit. Film made by toggle-film.yml.",
+  "postOn": "2026-12-30",
+  "postAt": "13:00",
+  "hidden": false,
+  "aiLabel": false,
+  "igAiLabel": true,
+  "caption": "Lights on, everyone. The little train is coming home.\n\nA toy train goes round a tiny town from dusk to dawn, and the town wakes up all over again, in a satisfying 3D animation.\n\nWhat did you spot first?\n\nSound on, every sound is a real recording. Follow for one ordinary thing a day, made beautiful.",
+  "concept": "re.toggle No 40: Dusk falls on a table-top town. A toy train comes round the hill, a balloon rises, windows and street lamps come on one after another and the lighthouse starts to turn. The train gets home, night passes, and in the morning one switch sends it off again past sheep, a bridge and a whale far too big for the harbour.",
+  "about": "Dusk falls on a table-top town. A toy train comes round the hill, a balloon rises, windows and street lamps come on one after another and the lighthouse starts to turn. The train gets home, night passes, and in the morning one switch sends it off again past sheep, a bridge and a whale far too big for the harbour.",
+  "hashtags": [
+   "#toytrain",
+   "#satisfying",
+   "#3danimation",
+   "#uidesign",
+   "#motiondesign"
+  ],
+  "keywords": [
+   "toy train",
+   "miniature town",
+   "tiny world",
+   "diorama",
+   "satisfying 3d animation",
+   "cozy animation"
+  ],
+  "style": {
+   "lengthS": 14.9,
+   "hero": "an orange-red toy train on a round table-top town",
+   "look": "dusk to deep blue night to a green morning, one orange-red accent"
+  },
+  "sources": [],
+  "cover": {
+   "image": "scripts/cover/art/showreel-toggle-40-toytown.jpg"
+  },
+  "looked": {
+   "ok": true,
+   "line": "Looked through every quarter second. The town lights up from the first picture, the train is easy to follow, the whale is a good surprise, and the end runs into the beginning. Sound measured, not heard, so please play it with sound.",
+   "by": "the coordinator, 30 Dec 01:33 IST (picture, not sound)",
+   "at": "2026-12-29T20:03:00Z"
+  },
+  "askNote": "New kind: a whole little world, not one switch. It starts at dusk and runs into its own beginning. Play it with sound.",
+  "slotNote": "30 Dec 2026: re.toggle goes up at 7, 9 and 11 AM, 1 and 5 PM (queue_slots in design/auto-post.json). The studio uploads it, so no push reminder.",
+  "noReminder": true,
+  "queueNo": 4,
+  "queueFrom": "2026-12-30 13:00"
+ },
+ "showreel-150-hiddendegree": {
+  "channel": "web",
+  "postOn": "2027-01-01",
+  "postAt": "14:00",
+  "hidden": true,
+  "caption": "You want 21°, you get 24°, because your finger hid the number 🌡️ Three small motions fix that.\n\n1. The number rises above your finger\n.value { transition: translate .25s, scale .25s; }\n.slider:active .value { translate: 0 -76px; scale: 3.4; }\n\n2. The knob clicks into whole degrees\n<input type=\"range\" min=\"16\" max=\"26\" step=\"1\">\n\n3. Pull past the end: it gives a little, then springs back when you let go\n.knob { transition: translate .5s cubic-bezier(.3, 2, .6, 1); }\nThe pull itself needs a few lines of JavaScript: move the knob less and less, the further the finger goes.\n\nKeep the real input under your own design, so the arrow keys still work.\n\nSource: MDN, input type=\"range\".\n\nFollow for a one-line fix every day.\nWhich slider annoys you most? 👇",
+  "aiLabel": false,
+  "about": "You want 21 degrees and get 24, because your finger hid the number. Three small motions fix it: rise, click, spring back. At the end you get your 21. Main web reel for Fri 1 Jan.",
+  "concept": "Main web reel Fri 1 Jan, a rework of 133-easyslide. A round thermostat on a dark wall. A finger wants 21 degrees and gets 24, because it covers the number. By four seconds the number rises above the finger; then the knob clicks from degree to degree, gives at the end and springs back; the last drag lands on 21.",
+  "hashtags": [
+   "#uidesign",
+   "#microinteractions",
+   "#webdev",
+   "#cssanimation",
+   "#frontend"
+  ],
+  "keywords": [
+   "css range slider",
+   "slider ux",
+   "input type range step",
+   "css spring animation",
+   "ui micro interactions",
+   "web design",
+   "css"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a finger covering the number on a round thermostat",
+   "hookType": "question",
+   "lengthS": 19,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.3
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-150-hiddendegree.jpg"
+  },
+  "askNote": "A quicker version of the heating film you approved for this day: the first motion comes at 4 seconds instead of 8. If you don't approve it, the approved one goes up. Please play it with sound: nobody has listened to it yet."
  }
 }

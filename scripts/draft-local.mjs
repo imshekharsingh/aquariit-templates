@@ -87,6 +87,8 @@ if (scene && existsSync(join(root, scene))) {
     : /HERO ACTS: FAIL/.test(ha.out) ? `HERO ACTS: FAIL${String(caps.postOn || '') >= '2026-12-22' ? '' : ' (report only: posts before 22 Dec)'} ${haProbs.join('; ')}`.slice(0, 400) : '';
 }
 const haGate = String(caps.postOn || '') >= '2026-12-22';
+// 3f. CAPTION ROOM (30 Dec 2026, morning audit): a subtitle that would need a third row with 5 % less width; reported, never blocking (scripts/qa/caption-room.mjs)
+const crLine = scene && existsSync(join(root, scene)) ? last((await run('node', ['scripts/qa/caption-room.mjs', cfgPath])).out, /CAPTION ROOM: /) : '';
 const dr = await run('node', ['scripts/draft.mjs', cfgPath, '--local', '--lab', ...voiceArgs]);
 const drLine = last(dr.out, /^LOCAL DRAFT: /), hash = reelHash(r), secs = Math.round((Date.now() - T0) / 1000);
 // LEAN MODE (client, 23 Dec 2026; scripts/lean.mjs): for reels posting from LEAN_FROM, UI CLEAN, SCRIPT CLEAR, HERO IDLE and HERO ACTS are taste
@@ -96,7 +98,7 @@ const leanOff = isLean(caps);
 const pfOk = /^PREFLIGHT-ALL: PASS/.test(pfLine), uiOk = !(uiGate && /^UI CLEAN: FAIL/.test(uiLine)), scOk = !(!leanOff && scGate && /^SCRIPT CLEAR: FAIL/.test(scLine)), hiOk = !(!leanOff && hiGate && /^HERO IDLE: FAIL/.test(hiLine)), haOk = !(!leanOff && haGate && /^HERO ACTS: FAIL/.test(haLine)), drOk = /^LOCAL DRAFT: PASS/.test(drLine) && uiOk && scOk && hiOk && haOk;
 const verdict = pfOk && drOk ? `LOCAL DRAFT: PASS ${hash} voice ${pack.hash || 'none'} (${name}; preflight-all + draft checks at 540x960 30 fps, real voice; ${new Date().toISOString().slice(0, 16)}Z, ${secs} s)`
   : `LOCAL DRAFT: FAIL ${hash} ${!pfOk ? (pfLine.replace(/^PREFLIGHT-ALL: (FAIL )?/, 'PREFLIGHT ') || 'PREFLIGHT did not finish') : !uiOk ? uiLine : !scOk ? scLine : !hiOk ? hiLine : !haOk ? haLine : drLine.replace(/^LOCAL DRAFT: (FAIL \S+ )?/, '') || 'DRAFT CHECKS did not finish'}`.slice(0, 400);
-log(''); if (uiLine) log(uiLine); if (scLine) log(scLine); if (hiLine) log(hiLine); if (haLine) log(haLine); log(verdict);
+log(''); if (uiLine) log(uiLine); if (scLine) log(scLine); if (hiLine) log(hiLine); if (haLine) log(haLine); if (crLine) log(crLine); log(verdict);
 if (argv.includes('--write')) {
   const ch = caps.channel || kind;
   const rf = join(root, 'review', ch, `${name}.md`); mkdirSync(join(root, 'review', ch), { recursive: true });

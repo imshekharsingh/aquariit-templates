@@ -1,0 +1,450 @@
+{
+ "scenes": [
+  {
+   "scene": "askr",
+   "line": 0,
+   "at": 0.12,
+   "d": 1.05,
+   "w": [
+    [
+     "are",
+     0.12
+    ],
+    [
+     "you",
+     0.3
+    ],
+    [
+     "a",
+     0.46
+    ],
+    [
+     "robot",
+     0.6
+    ]
+   ],
+   "from": 0,
+   "to": 1.4167
+  },
+  {
+   "scene": "tickbot",
+   "line": 1,
+   "at": 1.72,
+   "d": 3.11,
+   "w": [
+    [
+     "a",
+     1.72
+    ],
+    [
+     "robot",
+     1.88
+    ],
+    [
+     "could",
+     2.1
+    ],
+    [
+     "tick",
+     2.28
+    ],
+    [
+     "that",
+     2.4
+    ],
+    [
+     "box",
+     2.58
+    ],
+    [
+     "too",
+     2.8
+    ],
+    [
+     "so",
+     3.3
+    ],
+    [
+     "the",
+     3.5
+    ],
+    [
+     "tick",
+     3.66
+    ],
+    [
+     "alone",
+     3.82
+    ],
+    [
+     "isnt",
+     4.02
+    ],
+    [
+     "the",
+     4.28
+    ],
+    [
+     "test",
+     4.36
+    ]
+   ],
+   "from": 1.4167,
+   "to": 5.0
+  },
+  {
+   "scene": "many",
+   "line": 2,
+   "at": 5.38,
+   "d": 3.87,
+   "w": [
+    [
+     "many",
+     5.38
+    ],
+    [
+     "visitors",
+     5.64
+    ],
+    [
+     "really",
+     5.92
+    ],
+    [
+     "are",
+     6.24
+    ],
+    [
+     "robots",
+     6.46
+    ],
+    [
+     "they",
+     7.14
+    ],
+    [
+     "try",
+     7.22
+    ],
+    [
+     "stolen",
+     7.4
+    ],
+    [
+     "passwords",
+     7.72
+    ],
+    [
+     "and",
+     8.08
+    ],
+    [
+     "buy",
+     8.38
+    ],
+    [
+     "up",
+     8.54
+    ],
+    [
+     "the",
+     8.64
+    ],
+    [
+     "tickets",
+     8.76
+    ]
+   ],
+   "from": 5.0,
+   "to": 9.5
+  },
+  {
+   "scene": "gatein",
+   "line": 3,
+   "at": 9.8,
+   "d": 2.9,
+   "w": [
+    [
+     "so",
+     9.8
+    ],
+    [
+     "the",
+     9.96
+    ],
+    [
+     "site",
+     10.08
+    ],
+    [
+     "looks",
+     10.24
+    ],
+    [
+     "for",
+     10.4
+    ],
+    [
+     "signs",
+     10.62
+    ],
+    [
+     "of",
+     10.84
+    ],
+    [
+     "a",
+     10.98
+    ],
+    [
+     "robot",
+     11.06
+    ],
+    [
+     "and",
+     11.38
+    ],
+    [
+     "lets",
+     11.68
+    ],
+    [
+     "people",
+     11.82
+    ],
+    [
+     "through",
+     12.1
+    ]
+   ],
+   "from": 9.5,
+   "to": 12.9167
+  },
+  {
+   "scene": "quiet",
+   "line": 4,
+   "at": 13.25,
+   "d": 3.57,
+   "w": [
+    [
+     "good",
+     13.25
+    ],
+    [
+     "sites",
+     13.43
+    ],
+    [
+     "hardly",
+     13.73
+    ],
+    [
+     "ask",
+     14.03
+    ],
+    [
+     "they",
+     14.73
+    ],
+    [
+     "check",
+     14.81
+    ],
+    [
+     "quietly",
+     14.99
+    ],
+    [
+     "and",
+     15.37
+    ],
+    [
+     "stop",
+     15.63
+    ],
+    [
+     "only",
+     15.85
+    ],
+    [
+     "what",
+     16.07
+    ],
+    [
+     "looks",
+     16.23
+    ],
+    [
+     "odd",
+     16.39
+    ]
+   ],
+   "from": 12.9167,
+   "to": 17.0
+  },
+  {
+   "scene": "gateend",
+   "line": 5,
+   "at": 17.37,
+   "d": 2.96,
+   "w": [
+    [
+     "do",
+     17.37
+    ],
+    [
+     "robots",
+     17.49
+    ],
+    [
+     "bother",
+     17.79
+    ],
+    [
+     "your",
+     18.05
+    ],
+    [
+     "website",
+     18.25
+    ],
+    [
+     "message",
+     18.95
+    ],
+    [
+     "us",
+     19.15
+    ],
+    [
+     "your",
+     19.35
+    ],
+    [
+     "website",
+     19.51
+    ],
+    [
+     "link",
+     19.81
+    ]
+   ],
+   "from": 17.0,
+   "to": 22.03
+  }
+ ],
+ "caps": [
+  {
+   "from": 0,
+   "to": 1.4167,
+   "lines": [
+    "Are you",
+    "a robot?"
+   ]
+  },
+  {
+   "from": 1.4167,
+   "to": 3.24,
+   "lines": [
+    "A robot could",
+    "{o:tick that box too.}"
+   ]
+  },
+  {
+   "from": 3.24,
+   "to": 5.0,
+   "lines": [
+    "So the tick alone",
+    "{b:isn't the test.}"
+   ]
+  },
+  {
+   "from": 5.0,
+   "to": 7.08,
+   "lines": [
+    "Many visitors",
+    "really {o:are robots.}"
+   ]
+  },
+  {
+   "from": 7.08,
+   "to": 8.02,
+   "lines": [
+    "They try",
+    "{o:stolen passwords,}"
+   ]
+  },
+  {
+   "from": 8.02,
+   "to": 9.5,
+   "lines": [
+    "and buy up",
+    "{o:the tickets.}"
+   ]
+  },
+  {
+   "from": 9.5,
+   "to": 11.32,
+   "lines": [
+    "So the site looks for",
+    "{o:signs of a robot,}"
+   ]
+  },
+  {
+   "from": 11.32,
+   "to": 12.9167,
+   "lines": [
+    "and {b:lets people through.}"
+   ]
+  },
+  {
+   "from": 12.9167,
+   "to": 14.67,
+   "lines": [
+    "Good sites",
+    "{b:hardly ask.}"
+   ]
+  },
+  {
+   "from": 14.67,
+   "to": 15.31,
+   "lines": [
+    "They check quietly,"
+   ]
+  },
+  {
+   "from": 15.31,
+   "to": 17.0,
+   "lines": [
+    "and stop only",
+    "{o:what looks odd.}"
+   ]
+  },
+  {
+   "from": 17.0,
+   "to": 18.89,
+   "lines": [
+    "Do robots bother",
+    "{o:your website?}"
+   ]
+  },
+  {
+   "from": 18.89,
+   "to": 20.48,
+   "lines": [
+    "{b:Message us}",
+    "your website link."
+   ]
+  },
+  {
+   "from": 20.48,
+   "to": 23.03,
+   "lines": [
+    "{b:Message us}",
+    "your website link."
+   ]
+  }
+ ],
+ "end": 22.03,
+ "frames": 265
+}

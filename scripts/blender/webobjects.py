@@ -121,7 +121,7 @@ def tv():
     go([(-w,Y+h,z),(w,Y+h,z),(w,Y-h,z),(-w,Y-h,z)])
     spill()
 
-def radio():
+def radio(shoot=True):
     # a table music player beside the bed at night: a square screen, one big knob, headphones in front of it
     sky((.05,.07,.12),.34);T=-1.66;Y=.33;X=-.62
     slab('wall',60,60,1,.1,nightwall(),0,z=-4.4)
@@ -143,8 +143,104 @@ def radio():
     bpy.ops.mesh.primitive_torus_add(major_radius=1.72,minor_radius=.12,major_segments=160,minor_segments=24,location=(.05,T+.13,2.95),rotation=(math.radians(-90),0,0));o=bpy.context.object;o.data.materials.append(pad);smooth_(o,60)
     L('key',(-6,6.5,6.5),(0,0,0),1.6,1.6,520,(.80,.87,1));L('rim',(6.5,4,2),(1.5,0,0),1,5,330,(.55,.70,1));L('front',(3,3,11),(1,-1,1),4,3,120,(.75,.84,1));L('strip',(-2,8,11),(0,.6,0),3.5,.8,40,(.9,.95,1))
     G['scr']=(X,Y,.09,3.56,3.46);cam(9,0,0,blur=.14,focus=0);z=.071;w,h=1.78,1.73
-    go([(X-w,Y+h,z),(X+w,Y+h,z),(X+w,Y-h,z),(X-w,Y-h,z)])
+    G['quad']=[(X-w,Y+h,z),(X+w,Y+h,z),(X+w,Y-h,z),(X-w,Y-h,z)]
+    if shoot: go(G['quad']);spill()
+
+def dawn():
+    # the same music player at first light: a dim blue room, a table of pale ash, and the window's light in passes of its own (the leaves sway from pass to pass)
+    radio(False);T=-1.66
+    for o in bpy.data.objects:   # the headphones lie to the right, half out of the picture: the player is the hero
+        if o.name.startswith(('cup','cap','Torus')): o.location=o.location+Vector((1.35,0,.55))
+    for o in list(bpy.data.objects):
+        if o.type=='LIGHT' and o.name.split('.')[0] in('key','rim','front','strip'): bpy.data.objects.remove(o)
+    for name,ramp in(('wood',[(.34,(.115,.098,.088)),(.46,(.180,.158,.142)),(.54,(.160,.140,.126)),(.66,(.235,.208,.186))]),('wall',[(.3,(.040,.050,.072)),(.7,(.062,.076,.106))])):
+        for n in bpy.data.materials[name].node_tree.nodes:
+            if n.type=='VALTORGB':
+                for e,(q,c) in zip(n.color_ramp.elements,ramp): e.position=q;e.color=(*c,1)
+    sky((.30,.42,.66),.30);L('win',(-7,6,7),(0,0,0),4,5,330,(.62,.76,1));L('rim',(6.5,4,2),(1.5,0,0),1,5,200,(.55,.70,1));L('strip',(-2,8,11),(0,.6,0),3.5,.8,30,(.9,.95,1))
+    go(G['quad']);amb=[o for o in bpy.data.objects if o.type=='LIGHT']
+    # the window: a frame with a cross in it, a branch in front, a low sun behind
+    SUN=Vector((-11,6.4,10));tgt=Vector((.2,.6,.6));d=(SUN-tgt).normalized();q=d.to_track_quat('Z','Y');mid=tgt+d*7;dark=mat('gobo',(0,0,0),1.)
+    piv=bpy.data.objects.new('piv',None);link(piv);piv.rotation_mode='QUATERNION';piv.rotation_quaternion=q;piv.location=mid
+    def pane(w,h,x,y,z=0):
+        o=slab('gb',w,h,.03,.01,dark,0,x,y,z);o.parent=piv;o.visible_camera=False;o.visible_glossy=False;return o
+    W,H=4.6,6.6
+    pane(20,20,-10-W/2,0);pane(20,20,10+W/2,0);pane(20,20,0,10+H/2);pane(20,20,0,-10-H/2);pane(.10,H,0,0);pane(W,.10,0,1.1);pane(W,.10,0,-1.3)
+    random.seed(11);lv=[]
+    for (x0,y0,x1,y1,n_) in((-2.8,3.2,1.2,.6,17),(2.6,-2.9,-.6,-1.2,13),(-2.6,-1.0,-.6,-3.2,9)):
+        for i in range(n_):
+            f=i/(n_-1);k=random.uniform(.8,1.25);K=12;v=[(j/K*k,.20*k*math.sin(math.pi*(j/K)**.8),0) for j in range(K+1)]+[(j/K*k,-.20*k*math.sin(math.pi*(j/K)**.8),0) for j in range(K-1,0,-1)]
+            o=mesh('leaf',v,[tuple(range(len(v)))],[dark],smooth=False);o.parent=piv;o.location=(x0+(x1-x0)*f,y0+(y1-y0)*f,-.9);a=math.atan2(y1-y0,x1-x0)+(1 if i%2 else -1)*.8;o.rotation_euler=(random.uniform(-.4,.4),random.uniform(-.4,.4),a);o.visible_camera=False;o.visible_glossy=False;lv.append((o,a,o.location.copy(),random.uniform(0,6)))
+    for o in amb: o.hide_render=True
+    sky((0,0,0),0);am=[m for m in bpy.data.materials if m.name.startswith('amber')]
+    for m in am: m.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value=0
+    sun=L('sun',SUN+d*6,tgt,.6,.6,16000,(1,1,1));s.render.film_transparent=False;s.render.image_settings.color_mode='RGB'
+    for k in range(4):
+        for o,a,l,ph in lv: o.rotation_euler[2]=a+.07*math.sin(ph+k*math.pi/2);o.location=l+Vector((.03*math.sin(k*math.pi/2+l.x),.02*math.cos(k*math.pi/2+l.y),0))
+        s.render.filepath=OUT+WHAT+'-sun%d.png'%k;bpy.ops.render.render(write_still=True)
     spill()
+
+def hotel():
+    # a small art deco hotel at night, and a phone standing in front of it: hotel.png (clear background, no lamps), hotel-sign.png and hotel-row0..8.png (only that light, on black),
+    # hotel-phone.png with hotel.json = the phone's screen. The page slides the hotel up and down behind the phone and switches its lights row by row.
+    HZ=-2.2;random.seed(4)
+    stone=noise(mat('stone',(.115,.125,.160),.78),9,.35,.02,6.);trim=noise(mat('trim',(.20,.205,.235),.6),30,.2,.01);iron=mat('iron',(.02,.021,.026),.4,.6);pane=mat('pane',(.012,.015,.024),.12,0,coat=1.,coat_r=.05)
+    rows=[1.42-.6*i for i in range(9)]
+    def blk(n,w,top,x,z,d=1.4): slab(n,w,top+4,d,.02,stone,.015,x,(top-4)/2,HZ+z-d/2)
+    blk('mid',2.66,1.86,0,0);blk('wl',1.0,1.22,-1.78,-.16);blk('wr',1.0,1.22,1.78,-.16);blk('crown',1.9,2.02,0,-.08);blk('crown2',1.2,2.14,0,-.16)
+    for w,y,x,z in((2.76,1.86,0,.05),(1.08,1.22,-1.78,-.11),(1.08,1.22,1.78,-.11)): slab('corn',w,.07,.22,.015,trim,.012,x,y,HZ+z-.06)
+    for x in(-1.30,-.66,.66,1.30): slab('rib',.075,5.7,.10,.012,trim,.01,x,-1.05,HZ+.05)
+    em=[]
+    for r,y in enumerate(rows):
+        for c in range(9):
+            wing=c<2 or c>6;x=(-2.03,-1.55,-.98,-.42,0,.42,.98,1.55,2.03)[c]
+            if wing and r==0: continue
+            z=HZ+(-.16 if wing else 0);w,h=(.27,.37) if wing else ((.36,.40) if c==4 else (.27,.40))
+            slab('fr',w+.075,h+.075,.05,.012,trim,.008,x,y,z+.0);slab('hole',w,h,.02,.006,pane,.002,x,y,z+.028)
+            on=random.random();k=0 if on<.16 else random.uniform(.55,1.15)
+            m=mat('w%d'%r,(0,0,0),1.,emit=0,ecol=(1.,random.uniform(.36,.48),random.uniform(.07,.13)));em.append((m,'row%d'%r,1.7*k))
+            half=on>.72;slab('gl',w-.02,(h-.02)*(.58 if half else 1),.01,.004,m,.0,x,y-((h-.02)*.21 if half else 0),z+.043)
+            slab('mu',.018,h,.02,.003,iron,.002,x,y,z+.052);slab('mu2',w,.018,.02,.003,iron,.002,x,y+.05,z+.052);slab('sill',w+.12,.035,.10,.006,trim,.006,x,y-h/2-.045,z+.04)
+            if c==4 and r<8:
+                slab('bal',.62,.03,.24,.01,trim,.008,x,y-h/2-.06,z+.12);slab('rail',.62,.018,.018,.004,iron,.002,x,y-h/2+.10,z+.23)
+                for i in range(13): cyl('bar',(x-.30+i*.05,y-h/2-.05,z+.23),(x-.30+i*.05,y-h/2+.10,z+.23),.006,iron,0,8)
+    neon=mat('neon',(.0,.0,.0),.5,emit=0,ecol=(1.,.055,.02));em.append((neon,'sign',3.6));dead=mat('tube',(.17,.07,.065),.35,coat=.4)
+    font=bpy.data.fonts.load(FONT)
+    for m,z,off in((iron,-.05,.026),(dead,.0,.0),(neon,.012,-.012)):
+        c=bpy.data.curves.new('t','FONT');c.body='HOTEL';c.font=font;c.size=.80;c.align_x='CENTER';c.space_character=1.16;c.extrude=.04 if m is not neon else .03;c.offset=off;c.materials.append(m);o=link(bpy.data.objects.new('t',c));o.location=(0,2.24,HZ+.02+z)
+    for x in(-1.0,-.5,0,.5,1.0): cyl('post',(x,1.95,HZ-.15),(x,2.72,HZ-.06),.014,iron,0,10)
+    for y in(2.30,2.70): cyl('post',(-1.15,y,HZ-.08),(1.15,y,HZ-.08),.014,iron,0,10)
+    own={}   # the light each row and the sign throw on the walls around them
+    def lamp(g,x,y,z,e,c,r=.05):
+        d=bpy.data.lights.new('spill','POINT');d.energy=e;d.color=c;d.shadow_soft_size=r;o=link(bpy.data.objects.new('spill',d));o.location=(x,y,z);o.hide_render=True;own.setdefault(g,[]).append(o)
+    for r,y in enumerate(rows):
+        for x in((-.98,0,.98) if r==0 else (-1.78,-.98,0,.98,1.78)): lamp('row%d'%r,x,y-.31,HZ+.30-(.16 if abs(x)>1.5 else 0),2.6,(1.,.50,.17))
+    for x in(-.9,-.3,.3,.9): lamp('sign',x,2.36,HZ+.42,7.,(1.,.07,.03),.1)
+    hot=list(bpy.context.scene.collection.all_objects)
+    # the phone
+    body=mat('body',(.030,.032,.038),.38,.6,coat=.4);rim=mat('rim',(.26,.265,.28),.25,1.)
+    TOP=-.06;PW=4.20;ph=[slab('ph',PW,8,.36,.56,body,.09,0,TOP-4,-.18),slab('phr',PW+.05,8.05,.20,.58,rim,.06,0,TOP-4,-.18),slab('phg',PW-.14,7.86,.03,.50,glass,.008,0,TOP-4,.005)]
+    for o in ph: o.hide_render=True
+    sky((.20,.30,.55),.55);key=L('moon',(-7,7,6),(0,0,HZ),2,2,900,(.62,.76,1));L('rim',(7,4,-1),(0,.5,HZ),1,5,300,(.50,.66,1));L('low',(0,-4,8),(0,0,HZ),6,3,60,(.6,.7,1))
+    cam(-3,0,0,blur=.02);lamps=[o for o in bpy.data.objects if o.type=='LIGHT']
+    def shot(n): s.render.filepath=OUT+n+'.png';bpy.ops.render.render(write_still=True)
+    def lit(which):
+        for g,os_ in own.items():
+            for o in os_: o.hide_render=g!=which
+        for m,g,k in em: m.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value=k if g==which else 0
+    ONLY=os.environ.get('ONLY','')
+    if ONLY in('','base'): shot('hotel')
+    for o in hot: o.hide_render=True
+    for o in ph: o.hide_render=False
+    z=.022;q=[(-2.0,TOP-.10,z),(2.0,TOP-.10,z),(2.0,TOP-5.1,z),(-2.0,TOP-5.1,z)]
+    bpy.context.view_layer.update();json.dump([[ (lambda c:[c.x*540,(1-c.y)*960])(wcv(s,s.camera,Vector(p))) ][0] for p in q],open(OUT+'hotel.json','w'))
+    if ONLY in('','base'): shot('hotel-phone')
+    for o in hot: o.hide_render=o.name.startswith('spill')
+    for o in ph+lamps: o.hide_render=True
+    sky((0,0,0),0);s.render.film_transparent=False;s.render.image_settings.color_mode='RGB'
+    for g in ['sign']+['row%d'%i for i in range(9)]:
+        if ONLY in('',g): lit(g);shot('hotel-'+g)
+FONT=os.environ.get('SIGN_FONT','/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf')
 
 def spill():      # a second picture: only the light the screen throws into the room, white on black; the page tints it
     x,y,z,w,h=G['scr']
@@ -157,4 +253,4 @@ def spill():      # a second picture: only the light the screen throws into the 
     if WHAT=='tv': c=area('floorlight',(x,y-1.2,2.6),(x,-3.9,1.4),4.6,w*h*11,(1,1,1),1.6);c.visible_camera=False;c.visible_glossy=False
     s.render.film_transparent=False;s.render.image_settings.color_mode='RGB';s.render.filepath=OUT+WHAT+'-glow.png';bpy.ops.render.render(write_still=True)
 G={}
-{'thermostat':thermostat,'camera':camera,'car':car,'tv':tv,'radio':radio}[WHAT]()
+{'thermostat':thermostat,'camera':camera,'car':car,'tv':tv,'radio':radio,'dawn':dawn,'hotel':hotel}[WHAT]()

@@ -1,0 +1,13 @@
+{
+  "workflow": "showreel.yml",
+  "posts": "2027-01-01T14:00",
+  "since": "2026-12-30T07:50",
+  "machines": 2,
+  "minutes": 20,
+  "inputs": {
+    "config": "scripts/explainer/150-hiddendegree.json",
+    "seconds": "18.9",
+    "parts": "2",
+    "finish": "no"
+  }
+}

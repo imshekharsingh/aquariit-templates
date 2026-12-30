@@ -1,0 +1,13 @@
+{
+  "workflow": "showreel.yml",
+  "posts": "2027-01-22T14:00",
+  "since": "2026-12-29T18:55",
+  "machines": 2,
+  "minutes": 20,
+  "inputs": {
+    "config": "scripts/explainer/149-groundrun.json",
+    "seconds": "16.2",
+    "parts": "2",
+    "finish": "no"
+  }
+}

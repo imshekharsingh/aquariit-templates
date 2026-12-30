@@ -39,7 +39,7 @@ SCRIPT: Why can't you read your concert ticket? White words look fine, until som
 10. Facts: PASS: measured in this scene; WCAG 2.2 SC 1.4.3; MDN backdrop-filter
 11. Post data: PASS: captions.json showreel-141-glassticket, channel web, postOn 2027-01-04 14:00, hidden until its film is stored; no number
 12. Review file: PASS: this file
-13. After the render: pending: not rendered yet
+13. After the render: PASS: rendered (run 52508140469), sound gate -14.0 LUFS, every word heard; frames looked at, one per second and the ending; promoted to v/showreel-141-glassticket.mp4 (run 52523595903)
 14. Cuts: PASS: AUTO FLOW: cuts 0
 15. Dead runs: PASS: AUTO FLOW: dead runs none
 16. Continuity: PASS: one object from start to end

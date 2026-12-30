@@ -4,7 +4,7 @@
 // MODE "dry" (wrangler.uploads.jsonc) only writes down what it would start. Runbook: design/auto-post.md. Test: scripts/qa/uploads-test.mjs
 import AUTO_CONFIG from '../design/auto-post.json' with { type: 'json' };
 import TRIAL_PLAN from '../design/trial-plan.json' with { type: 'json' };
-import { reviewRows, approvalsOf, AUTO_EARLY_MS, listOf, chOfReel, autoWindow, autoEntries, autoPostPlan, uploadState, marksOf, queueGap, queueAt, queueExtraAt, DAY_LATE_MS, startUpload, dropLost, beatsOf, beat, logStart } from './upload-core.js';
+import { reviewRows, approvalsOf, AUTO_EARLY_MS, listOf, chOfReel, autoWindow, autoEntries, autoPostPlan, uploadState, marksOf, queueGap, queueAt, queueExtraAt, queueSlots, SLOT_LATE_MS, DAY_LATE_MS, startUpload, dropLost, beatsOf, beat, logStart, trialPair } from './upload-core.js';
 
 // one small file per reel, written from templates/showreels/captions.json at every release (scripts/upload-list.mjs) -> its entry, or null when there is none
 async function capOf(env, reel) {
@@ -33,7 +33,10 @@ async function notUp(db, rows, queued) {
 // one a day at a set time (queue_at): a daily piece can start from then until 3 h later (DAY_LATE_MS); at any other hour nothing is read for the channel, except on a day with a dated
 // piece of its own (onlyOn: approved late, or a planned second one), and before the daily time only for an extra (queueExtra), from queue_extra_at on
 const dayOf = (now) => new Date(now + 5.5 * 36e5).toISOString().slice(0, 10), dayTime = (now, t) => Date.parse(`${dayOf(now)}T${t}:00+05:30`) - AUTO_EARLY_MS - 2 * 60e3;
-async function nothingNow(env, ch, now) { const at = queueAt(ch), ex = queueExtraAt(ch); if (!at) return false; const early = now < dayTime(now, at); if (!early && now <= dayTime(now, at) + DAY_LATE_MS + 15 * 60e3) return false;
+// up to five a day (queue_slots): only around each time, and on the day of a dated piece from its own time on
+async function nothingNow(env, ch, now) { const slots = queueSlots(ch); if (slots) { if (slots.some((t) => now >= dayTime(now, t) && now <= dayTime(now, t) + SLOT_LATE_MS + 15 * 60e3)) return false;
+    return !Object.values(await queueCaps(env)).some((m) => m.channel === ch && m.onlyOn === dayOf(now) && m.queueFrom && now >= dayTime(now, m.queueFrom.slice(11))); }
+  const at = queueAt(ch), ex = queueExtraAt(ch); if (!at) return false; const early = now < dayTime(now, at); if (!early && now <= dayTime(now, at) + DAY_LATE_MS + 15 * 60e3) return false;
   if (early && (!ex || now < dayTime(now, ex))) return true; return !Object.values(await queueCaps(env)).some((m) => m.channel === ch && m.onlyOn === dayOf(now) && (!early || m.queueExtra)); }
 async function queueRests(env, db, now) {
   const chs = Object.keys(AUTO_CONFIG.channels).filter((ch) => queueGap(ch)); if (!chs.length) return null;
@@ -57,7 +60,7 @@ export async function uploadTick(env, now = Date.now(), { fetchFn = fetch, clock
   if (rows.length) {
     const caps = { ...queued };
     for (const reel of new Set(rows.map((r) => reelOf(r.reel)).filter((n) => n && !caps[n]))) { const m = await capOf(env, reel); if (m) caps[reel] = m; else unknown.push(reel); }
-    for (const o of Object.values(caps).map((m) => m.standsInFor || m.stoodInBy).filter((n) => n && !caps[n])) { const m = await capOf(env, o); if (m) caps[o] = m; else unknown.push(o); }   // the other one of a pair
+    for (const o of [...Object.values(caps).map((m) => m.standsInFor || m.stoodInBy), ...rows.map((r) => trialPair(r.reel)).filter(Boolean).map((t) => reelOf(t.other))].filter((n) => n && !caps[n])) { const m = await capOf(env, o); if (m) caps[o] = m; else unknown.push(o); }   // the other one of a pair
     const approvals = await approvalsOf(env, rows, caps, now, async () => db, marks), es = autoEntries(approvals, caps);
     // the full look (every post, try and hold) only when something is due: that is a few runs an hour, not all 720 a day
     if (es.some((e) => { const w = autoWindow(e, AUTO_CONFIG); return now >= w.due - AUTO_EARLY_MS && now <= w.to; })) {

@@ -8,7 +8,7 @@ import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 
 const MIN = 6e4, IST = 5.5 * 36e5, FLOWS = { 'blender.yml': 'Blender render', 'showreel.yml': 'Showreel' };
-const SMALL = ['toggle-film.yml', 'blender-finish.yml', 'blender-sound.yml'];      // film work on one machine each: part of the 16 too (26 Dec 2026)
+const SMALL = ['toggle-film.yml', 'blender-finish.yml', 'blender-sound.yml'];      // film work, part of the 16 too (26 Dec 2026); how many machines: filmBusy
 const FIRST = ['ig-publish.yml', 'yt-publish.yml', 'app-verdict.yml', 'pipeline.yml'];      // uploads, approvals, app deploys: never kept waiting by a new render
 export const ist = (ms) => new Date(ms + IST).toISOString().slice(5, 16).replace('T', ' ');
 export const parseIst = (s) => Date.parse(`${s}:00+05:30`);
@@ -100,6 +100,11 @@ function stateAt(id, ref) {
 const runsOf = (wf) => [1, 2].flatMap((p) => gh(`actions/workflows/${wf}/runs?per_page=100&page=${p}`).workflow_runs);
 const jobsOf = (id) => gh(`actions/runs/${id}/jobs?per_page=100`).jobs;
 
+// A small film job takes one machine, but a drawn re.toggle film shares its frames over up to 16 (30 Dec 2026: two at once held 16 of our 20 machines, counted as 2). They take 30 to 60 minutes.
+export function filmBusy(run, jobs, now) {
+  const n = jobs.filter((j) => j.name.startsWith('frames') && j.status !== 'completed').length;
+  return n > 1 ? { machines: n, until: Math.max(now + 20 * MIN, Date.parse(run.run_started_at || run.created_at) + 60 * MIN) } : { machines: 1, until: now + 20 * MIN };
+}
 // A run GitHub took in but never gave a job, and can't cancel either (29 Dec 2026, "has not been queued yet"), uses no machine: after half an hour it must not hold the line
 export const neverBegan = (r, jobs, now) => r.status === 'queued' && !jobs.length && now - Date.parse(r.created_at) > 30 * MIN;
 // GitHub calls a run whose parts hit the time limit "cancelled", like one stopped by hand; only the parts' notes tell them apart (power bank, 25 Dec 2026)
@@ -114,7 +119,7 @@ async function main(cmd) {
   const list = readdirSync(dir).filter((f) => f.endsWith('.json') && f !== 'settings.json').map((f) => ({ id: f.slice(0, -5), e: JSON.parse(readFileSync(`${dir}/${f}`, 'utf8')) }));
   const say = (id, s) => console.log(`QUEUE ${id}: ${s}`), failed = [], wait = [];
   const busy = SMALL.flatMap((w) => (w === 'blender-finish.yml' ? finishes : runsOf(w)).filter((x) => x.status !== 'completed'))
-    .map((x) => { console.log(`RUNNING ${x.display_title}: 1 machine`); return { machines: 1, until: now + 20 * MIN }; });
+    .map((x) => { const b = filmBusy(x, /^Toggle film/.test(x.display_title) ? jobsOf(x.id) : [], now); console.log(`RUNNING ${x.display_title}: ${b.machines} machine${b.machines > 1 ? 's' : ''}, about until ${ist(b.until)} IST`); return b; });
   for (const [w, runs] of Object.entries(all)) for (const r of runs.filter((x) => x.status !== 'completed')) {
     const jobs = jobsOf(r.id); if (neverBegan(r, jobs, now)) { console.log(`IGNORED run ${r.id}: queued since ${ist(Date.parse(r.created_at))} IST without a single job`); continue; }
     const own = list.find((q) => q.e.workflow === w && !check(q.id, q.e) && isRunOf(q.e, r)), frames = jobs.filter((j) => j.name.startsWith('frames')), left = frames.filter((j) => j.status !== 'completed');
