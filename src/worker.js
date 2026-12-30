@@ -1784,6 +1784,7 @@ export async function autoReady(env, db, x) {
   if (st && (st.act === 'skip' || st.up)) return stop(st.why);
   const ms = autoDue({ postOn: v.day, postAt: v.time }) - x.now;
   if (!Number.isFinite(ms)) return stop('his approval has no day or time');
+  if (v.pass && ms <= 0 && !(x.now >= Date.parse(v.at))) return stop('marked again meanwhile: it is shown in the app for an hour first');   // the hour of notice holds for a job already running too
   return ms > AUTO_EARLY_MS + 2 * 60e3 ? stop('he moved it to a later time') : ms > 0 ? { ok: false, code: 'wait', ms } : { ok: true };
 }
 // the job stopped before publishing because he changed his mind or the files changed: as if it never started (no failed mark, no push, no try used)

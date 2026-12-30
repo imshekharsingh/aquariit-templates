@@ -29,6 +29,7 @@ for (const state of ['approved', 'rework', 'waiting', 'selftest']) ok(`his own r
 // ---- the whole road ----
 let DatabaseSync; try { ({ DatabaseSync } = await import('node:sqlite')); } catch { console.log('NO OK TEST: worker part skipped (no node:sqlite)'); }
 if (DatabaseSync) {
+  const real = { ...CFG.channels.toggle };
   CFG.channels.toggle.queue_gap_min = 120; delete CFG.channels.toggle.queue_at; delete CFG.channels.toggle.queue_extra_at; delete CFG.channels.toggle.queue_slots;
   const sql = new DatabaseSync(':memory:'), A = 'showreel-toggle-44-new', B = 'showreel-toggle-45-unmarked', K = 'showreel-toggle-38-sketch-kettle', WEB = 'showreel-150-web', X = 'showreel-toggle-46-wrongchannel', at = T('2027-01-03 10:00'), go = at + NOTICE_MS;
   const make = () => { for (const r of sql.prepare("SELECT name FROM sqlite_master WHERE type = 'table'").all()) sql.exec('DELETE FROM ' + r.name);
@@ -64,6 +65,17 @@ if (DatabaseSync) {
     for (const n of [B, K, WEB, X]) { const q = await ready(t, n, go + MIN, await W.reviewSig(t.env, n, t.caps[n])); ok(`the last question: no for ${n}`, q.ok === false && q.code === 'stop', JSON.stringify(q)); }
     t.up[A] = [film + 5 * MIN, film + MIN]; const q = await ready(t, A, go + MIN, await W.reviewSig(t.env, A, t.caps[A])); ok('the last question: no once the film changed', q.code === 'stop', JSON.stringify(q));
     t.up[A] = [film, film + MIN]; await post(t, { key: A, act: 'notfit', day: '2027-01-03' }); ok('the last question: no after his Not fit, also with the job running', (await ready(t, A, go + MIN, s)).code === 'stop'); }
+  // the five times a day as they are live, with one of his approved films in the same queue
+  { const c = CFG.channels.toggle, was = { ...c }; Object.assign(c, real, { queue_slots: ['07:00', '09:00', '11:00', '13:00', '17:00'], queue_day_max: 5 }); const five = T('2027-01-03 17:00');
+    const day = async (tick, t, each = async () => {}) => { const log = []; for (let n = T('2027-01-03 16:40'); n <= five + 40 * MIN; n += 2 * MIN) { await each(n); for (const l of await tick(t, n)) { log.push(l.reel + ' ' + (n - five) / MIN); sql.prepare("UPDATE ig_publish SET state = 'posted', at = ? WHERE reel = ?").run(new Date(five).toISOString(), l.reel); } } return log.join(', '); };
+    for (const [name, tick] of [['the app\'s timer', big], ['the small timer', small]]) {
+      const set = async (m = Z('2027-01-03 15:15')) => { const t = make(); await mark(t, [A]); LIVE.films[0].at = m; return t; };
+      { const t = await set(); ok(`${name}, five a day: marked at 3:15 PM, it starts for 5 PM`, await day(tick, t) === A + ' -10', await day(tick, await set())); }
+      { const t = await set(Z('2027-01-03 16:05')); ok(`${name}, five a day: its hour ends after 5 PM: not at 5 PM`, await day(tick, t) === ''); }
+      for (const [no, first] of [[undefined, B], [9, A]]) { const t = await set(); t.caps[A].queueNo = 5; t.caps[B].queueNo = no ?? 4; await post(t, { key: B, act: 'approve', day: '2027-01-03', time: '11:00' }); const l = await day(tick, t); ok(`${name}, five a day: one of the two at 5 PM, the lower number first (${first === A ? 'the marked film' : 'his approved one'})`, l === first + ' -10', l); }
+      { const t = await set(); const l = await day(tick, t, async (n) => { if (n === five - 12 * MIN) t.up[A] = [n, film + MIN]; }); ok(`${name}, five a day: the film changed two minutes before its start: nothing starts`, l === '', l); }
+      { const t = await set(); await tick(t, five - 10 * MIN); const s = await W.reviewSig(t.env, A, t.caps[A]), w = await ready(t, A, five - 5 * MIN, s), go5 = await ready(t, A, five, s); LIVE.films[0].at = new Date(five - 5 * MIN).toISOString(); const again = await ready(t, A, five, s); ok(`${name}, five a day: its job waits for 5 PM, then goes; marked again meanwhile it doesn't`, w.code === 'wait' && go5.ok === true && again.code === 'stop', JSON.stringify([w, go5, again])); } }
+    for (const k of Object.keys(c)) delete c[k]; Object.assign(c, was); }
   // what the app is told
   { const t = make(); await mark(t); const { reviews } = await list(t); ok('the app knows it goes up without an OK, and only that one', reviews[A].pass === true && reviews[A].valid && reviews[A].queued && Object.keys(reviews).every((k) => k === A || !reviews[k].valid), JSON.stringify(reviews));
     ok('nothing is written down as his approval', !sql.prepare('SELECT COUNT(*) AS n FROM reel_review').get().n && !sql.prepare("SELECT COUNT(*) AS n FROM review_log WHERE act = 'approve'").get().n);
