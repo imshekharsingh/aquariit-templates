@@ -1,0 +1,193 @@
+{
+ "name": "showreel-151-nightglare",
+ "seek": "scripts/explainer/151-nightglare.html",
+ "style": "Main web reel Thu 31 Dec, 136-nightphone made again with something happening early: one real 3D object (scripts/blender/nightphone.py), a phone on a bed in a dark room. A finger switches dark mode on and four boxes still glare. The brightness goes down and nothing can be read; it goes up and the boxes glare again; one line makes them dark, the cabin is booked and the phone dims.",
+ "dur": 19.7,
+ "fps": 60,
+ "grain": 4,
+ "vignette": true,
+ "cover": 2,
+ "voice": {
+  "text": "You book a cabin in bed; why does it still glare? Turn the brightness down, and you can't read it. Turn it up, and four boxes glare again. Here's the fix: tell the browser it's dark. Now the boxes go dark. Book the cabin, and good night.",
+  "voice": "af_heart",
+  "speed": 0.87,
+  "gap": [
+   0.5,
+   0.55,
+   0.6,
+   0.6,
+   0.65
+  ]
+ },
+ "caption": "Turn the brightness down, and you can't read the booking page. Turn it up, and four boxes glare at you again 🌙\n\nDark mode is on. The app painted its own page dark, but the date, the list, the tick box and the scroll bar are drawn by your browser, and nobody told it the page is dark.\n\nIf you built it, one line fixes all four:\n\n:root {\n  color-scheme: dark;\n}\n\nPage has a light and a dark version? Use color-scheme: light dark, and it follows the visitor's setting. Anything you gave your own colours stays as you made it.\n\nWorks in every major browser.\n\nSource: MDN, color-scheme.\n\nFollow for a one-line fix every day.\nWhat bugs you on your phone at night? 👇",
+ "keywords": [
+  "css color-scheme",
+  "dark mode form fields",
+  "dark mode white input",
+  "date picker dark mode",
+  "dark scrollbar css",
+  "web design",
+  "css"
+ ],
+ "hashtags": [
+  "#css",
+  "#darkmode",
+  "#webdev",
+  "#uidesign",
+  "#csstips"
+ ],
+ "sources": [
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/color-scheme",
+   "note": "color-scheme sets which colour schemes an element is drawn in: form controls, scroll bars and the canvas; support from MDN browser-compat-data 8.1.14: Chrome 81, Safari 13, Firefox 96"
+  }
+ ],
+ "series": {
+  "label": "BOOKING APP, LATE AT NIGHT"
+ },
+ "qa": {
+  "subject": [
+   60,
+   275,
+   485,
+   632
+  ],
+  "palette": {
+   "look": "none",
+   "ground": [
+    "#0a0d14",
+    "#131c28"
+   ],
+   "lead": "#ffb547",
+   "support": [
+    "#20242f",
+    "#161922",
+    "#263242"
+   ],
+   "text": "#f6f2ea",
+   "hot": "#ff6656"
+  },
+  "focus": {
+   "demo": [
+    60,
+    275,
+    485,
+    632
+   ],
+   "subject": [
+    60,
+    275,
+    485,
+    632
+   ],
+   "from": 2.6,
+   "to": 8.6
+  },
+  "edges_ok": [
+   {
+    "from": 0,
+    "to": 21,
+    "sides": [
+     "left",
+     "right",
+     "bottom"
+    ],
+    "why": "one real object: the phone and the duvet run off the picture, as in a photo; no words or numbers near the edge"
+   }
+  ]
+ },
+ "max_len": 24.9,
+ "sound": "real",
+ "capture": {
+  "noGpu": true
+ },
+ "calm": {
+  "dur": 19.732999999999997,
+  "beats": [
+   [
+    0,
+    3.431,
+    "in bed, dark mode on, and it glares"
+   ],
+   [
+    3.431,
+    9.764999999999999,
+    "brightness down, brightness up: neither helps"
+   ],
+   [
+    9.764999999999999,
+    19.732999999999997,
+    "the fix: all four boxes dark, the cabin booked"
+   ]
+  ],
+  "steps": [
+   [
+    0,
+    3.431
+   ],
+   [
+    3.431,
+    6.659999999999999
+   ],
+   [
+    6.659999999999999,
+    9.764999999999999
+   ],
+   [
+    9.764999999999999,
+    13.626
+   ],
+   [
+    13.626,
+    15.833000000000002
+   ],
+   [
+    15.833000000000002,
+    19.732999999999997,
+    "loop"
+   ]
+  ],
+  "moves": [
+   [
+    0.1,
+    1.1,
+    "a finger switches dark mode on: the page goes dark, four boxes stay bright"
+   ],
+   [
+    2.981,
+    3.5309999999999997,
+    "headline: the caption takes over from the title"
+   ],
+   [
+    4.181,
+    5.081,
+    "a finger turns the brightness down: nothing can be read"
+   ],
+   [
+    6.659999999999999,
+    7.459999999999999,
+    "and up again: the four boxes glare"
+   ],
+   [
+    11.003,
+    12.053,
+    "the rule types"
+   ],
+   [
+    13.626,
+    14.286,
+    "the boxes turn dark"
+   ],
+   [
+    15.833000000000002,
+    16.633000000000003,
+    "a tap on Book"
+   ],
+   [
+    17.008000000000003,
+    17.708000000000002,
+    "the phone dims"
+   ]
+  ]
+ }
+}
