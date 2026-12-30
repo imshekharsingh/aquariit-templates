@@ -45,7 +45,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
 </head>
 <body>
 <div id="hook" class="a" data-hook><span class="ln"><span>Which</span> <span>of</span> <span>these</span> <span>two</span></span><span class="ln"><span>phones</span> <span>is</span> <span class="acc">frozen?</span></span></div>
-<div id="scr" class="a" data-subject data-ui><div class="ph" id="p0"><div class="sc"><div class="hd">Friends</div><div class="vp"><div id="ct2" class="ct"></div><div class="li" id="l0"><div class="rw"><i class="q0"></i><u>Duck</u></div><div class="rw"><i class="q1"></i><u>Teapot</u></div><div class="rw"><i class="q2"></i><u>Burger</u></div><div class="rw"><i class="q3"></i><u>Cookie</u></div><div class="rw"><i class="q4"></i><u>Moped</u></div><div class="rw"><i class="q5"></i><u>Pizza</u></div><div class="rw"><i class="q6"></i><u>Cake</u></div></div></div></div><div class="nk"></div><div class="wl" id="w0"></div><div class="fg" id="f0"></div></div><div class="ph" id="p1"><div class="sc"><div class="hd">Friends</div><div class="vp"><div class="li" id="l1"><div class="rw"><i class="q0"></i><u>Duck</u></div><div class="rw"><i class="q1"></i><u>Teapot</u></div><div class="rw"><i class="q2"></i><u>Burger</u></div><div class="rw"><i class="q3"></i><u>Cookie</u></div><div class="rw"><i class="q4"></i><u>Moped</u></div><div class="rw"><i class="q5"></i><u>Pizza</u></div><div class="rw"><i class="q6"></i><u>Cake</u></div></div></div></div><div class="nk"></div><div class="wl" id="w1"></div><div class="fg" id="f1"></div></div><div class="ms" id="m0" style="background:#ffb547"></div><div class="ms" id="m1" style="background:#f2efe8"></div><div class="mt" id="n0" style="color:#ffb547">finger</div><div class="mt" id="n1" style="color:#f2efe8">list</div></div>
+<div id="scr" class="a" data-subject data-ui><div class="ph" id="p0"><div class="sc"><div class="hd">Friends</div><div class="vp"><div id="ct2" class="ct"></div><div class="li" id="l0"><div class="rw"><i class="q0"></i><u>Duck</u></div><div class="rw"><i class="q1"></i><u>Teapot</u></div><div class="rw"><i class="q2"></i><u>Burger</u></div><div class="rw"><i class="q3"></i><u>Cookie</u></div><div class="rw"><i class="q4"></i><u>Moped</u></div><div class="rw"><i class="q5"></i><u>Pizza</u></div><div class="rw"><i class="q6"></i><u>Cake</u></div></div></div></div><div class="nk"></div><div class="wl" id="w0"></div><div class="wl" id="e0" style="background:#ffb547"></div><div class="fg" id="f0"></div></div><div class="ph" id="p1"><div class="sc"><div class="hd">Friends</div><div class="vp"><div class="li" id="l1"><div class="rw"><i class="q0"></i><u>Duck</u></div><div class="rw"><i class="q1"></i><u>Teapot</u></div><div class="rw"><i class="q2"></i><u>Burger</u></div><div class="rw"><i class="q3"></i><u>Cookie</u></div><div class="rw"><i class="q4"></i><u>Moped</u></div><div class="rw"><i class="q5"></i><u>Pizza</u></div><div class="rw"><i class="q6"></i><u>Cake</u></div></div></div></div><div class="nk"></div><div class="wl" id="w1"></div><div class="wl" id="e1" style="background:#ffb547"></div><div class="fg" id="f1"></div></div><div class="ms" id="m0" style="background:#ffb547"></div><div class="ms" id="m1" style="background:#f2efe8"></div><div class="mt" id="n0" style="color:#ffb547">finger</div><div class="mt" id="n1" style="color:#f2efe8">list</div></div>
 <div id="deck" class="a"><div id="cd" class="lay"></div></div>
 <div id="cap" class="a" data-subs data-band></div>
 <script>
@@ -55,7 +55,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
   var out = function(k){ return 1 - Math.pow(1 - k, 3); }, io = function(k){ return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; };
   var win = function(t, a, b, f){ return Math.min(P(t, a - f, a), 1 - P(t, b - f, b)); };
   // ==== THE TOPIC ============================================================================================================================
-  var TEXT = "Which of these two phones is frozen? Neither, both lists are just at the top. The first iPhone list stopped dead, and it felt stuck, even to its designer. So he let it stretch, following your finger halfway.";
+  var TEXT = "Which of these two phones is frozen? Neither, both lists are just at the top. An early version stopped dead, and it felt stuck, even to its designer. So he let it stretch, following your finger halfway.";
   var RED = /^(stopped|stuck)$/i, ACC = /^(neither|stretch|halfway)$/i;
   var back = function(k){ return k <= 0 ? 0 : k >= 1 ? 1 : 1 + 2.2 * Math.pow(k - 1, 3) + 1.2 * Math.pow(k - 1, 2); };
   // one pull: the finger goes down D in .5 s, rests, lets go; returns [finger, still touching, list part 0..1]
@@ -65,7 +65,10 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     var big = io(P(t, A.one, A.one + .5)), f0 = 0, v0 = 0, o0 = 0, f1 = 0, v1 = 0, o1 = 0, y0 = 118;
     A.pulls.forEach(function(s){ var k = pull(t, s, 170, .5, .22); if (k[1] || k[2]) { f0 = f1 = k[0]; v0 = v1 = k[1]; o0 = 85 * k[2]; } });
     // neither: both scroll the other way without trouble, and come back to the top
-    var up = io(P(t, A.up, A.up + .45)), dn = io(P(t, A.dn, A.top + .35)); if (t > A.up - .1 && t < A.one) { var sc = 132 * (up - dn); o0 = o1 = -sc; f0 = f1 = 170 - sc; v0 = v1 = win(t, A.up, A.top + .7, .12); }
+    var up = io(P(t, A.up, A.up + .45)), dn = io(P(t, A.dn, A.dn + .45)); if (t > A.up - .1 && t < A.one) { var sc = 132 * (up - dn); o0 = o1 = -sc; f0 = f1 = 170 - sc; v0 = v1 = win(t, A.up, A.dn + .55, .12);
+      var q = pull(t, A.pl, 150, .42, .2); if (q[1] || q[2]) { f0 = f1 = q[0]; v0 = v1 = q[1]; o0 = 75 * q[2]; o1 = 0; } }
+    // the top edge, marked on both: this is where the lists end
+    var ed = win(t, A.dn + .5, A.one + .1, .15), pu = 1 + .8 * Math.exp(-Math.max(0, t - A.pl) * 5) * (t > A.pl ? 1 : 0); [0, 1].forEach(function(i){ var e = $('e' + i).style; e.opacity = ed.toFixed(3); e.transform = 'scale(' + ed.toFixed(3) + ',' + pu.toFixed(3) + ')'; });
     // one phone: the list flies back to the first name and stops dead, then three tugs that do nothing
     var pre = P(t, A.str - .75, A.str - .55);
     if (t >= A.one) { var fl = P(t, A.stop - .28, A.stop); o0 = -132 * io(P(t, A.one, A.one + .4)) * (1 - fl * fl); f0 = 0; v0 = 0; if (t > A.stop - .4 && t < A.stop + .2) { f0 = 20 + 150 * fl * fl; v0 = win(t, A.stop - .3, A.stop + .2, .1); }
@@ -100,7 +103,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     align();
     A = { fix: at('stretch') };
     A.hookIn = WORDS[HOOK_N - 1].s - LEAD + .3; A.leave = Math.max(WORDS[HOOK_N].s - LEAD - .3, A.hookIn + .35);
-    A.pulls = [-.34, .98, 2.1]; A.up = at('neither') + .1; A.top = at('top') - .1; A.dn = at('lists') - .1; A.one = at('the', A.top + .3) - .45; A.stop = at('stopped') + .12; A.tugs = [A.stop + .5, at('stuck') - .1, at('even') + .02, at('its') + .12, at('designer') + .3]; A.str = at('stretch') - .1;
+    A.pulls = [-.34, .98, 2.1]; A.up = at('neither') + .1; A.top = at('top') - .1; A.dn = A.up + .42; A.pl = at('just') + .02; A.one = Math.max(at('an') - .4, A.pl + 1.05); A.stop = at('stopped') + .12; A.tugs = [A.stop + .5, at('stuck') - .1, at('even') + .02, at('its') + .12, at('designer') + .32, at('designer') + .86]; A.str = at('stretch') - .1;
     var lastW = WORDS[WORDS.length - 1]; A.s1 = at('finger'); A.half = at('following'); A.more = lastW.e + .1; DUR = Math.max(15, lastW.e + 2.4); window.DURATION = DUR;
     window.COVER = .7;
     window.HOLDS = [[DUR - 1.2, DUR, 'keep frame: the stretched list and the cat']];
@@ -135,7 +138,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
   function buildCues(){
     var Q = [{ t: A.leave, k: 'swish', d: .4, g: .22 }, { t: A.fix - .3, k: 'swish', d: .5, g: .28, p: .2 }];
     A.pulls.slice(1).forEach(function(c){ Q.push({ t: c, k: 'swish', d: .5, g: .2 }, { t: c - .02, k: 'tap', take: 'glass_tap', g: .3 }); }); Q.push({ t: .38, k: 'swish', d: .4, g: .2 });
-    Q.push({ t: A.up, k: 'swish', d: .45, g: .24 }, { t: A.up - .02, k: 'tap', take: 'glass_tap', g: .26 }, { t: A.str - .02, k: 'tap', take: 'glass_tap', g: .3 }, { t: A.dn + .2, k: 'swish', d: .7, g: .22 }, { t: A.one, k: 'swish', d: .5, g: .24 }, { t: A.stop - .04, k: 'tap', take: 'soft_thud', g: .5 });
+    Q.push({ t: A.up, k: 'swish', d: .45, g: .24 }, { t: A.up - .02, k: 'tap', take: 'glass_tap', g: .26 }, { t: A.str - .02, k: 'tap', take: 'glass_tap', g: .3 }, { t: A.dn, k: 'swish', d: .45, g: .22 }, { t: A.pl - .02, k: 'tap', take: 'glass_tap', g: .3 }, { t: A.pl, k: 'swish', d: .42, g: .22 }, { t: A.one, k: 'swish', d: .5, g: .24 }, { t: A.stop - .04, k: 'tap', take: 'soft_thud', g: .5 });
     A.tugs.forEach(function(c, i){ Q.push({ t: c - .02, k: 'tap', take: i % 2 ? 'glass_tap' : 'soft_thud', g: .42, p: i * .05 }); });
     Q.push({ t: A.str, k: 'swish', d: .75, g: .32 }, { t: A.half, k: 'swish', d: .4, g: .18 }, { t: A.half + (A.more - A.half) / 2, k: 'swish', d: .4, g: .18 }, { t: A.more, k: 'swish', d: .5, g: .26 }, { t: A.more + .25, k: 'tap', take: 'soft_thud', g: .26 });
     Q.sort(function(a, b){ return a.t - b.t; });

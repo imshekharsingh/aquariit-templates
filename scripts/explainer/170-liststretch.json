@@ -2,13 +2,13 @@
  "name": "showreel-170-liststretch",
  "seek": "scripts/explainer/170-liststretch.html",
  "style": "Dark ink page, two phones with the same list of friends pulled down past the top: one stretches, one stops dead; then one big phone shows the dead stop, the stretch at half the finger's way, and a cat behind the list",
- "dur": 17.5,
+ "dur": 17.2,
  "fps": 60,
  "grain": 4,
  "vignette": true,
  "cover": 0.3,
  "voice": {
-  "text": "Which of these two phones is frozen? Neither, both lists are just at the top. The first iPhone list stopped dead, and it felt stuck, even to its designer. So he let it stretch, following your finger halfway.",
+  "text": "Which of these two phones is frozen? Neither, both lists are just at the top. An early version stopped dead, and it felt stuck, even to its designer. So he let it stretch, following your finger halfway.",
   "voice": "af_heart",
   "speed": 0.85,
   "gap": [
@@ -18,7 +18,7 @@
   ]
  },
  "sound": "real",
- "caption": "Which of these two phones is frozen? 📱 Neither. Both lists are just at the top.\n\nThe iPhone's list stretches for exactly this reason. While Bas Ording was making it at Apple, the list simply stopped at the first name, and he said it felt as if the program was just stuck. So he let it move on, about half as far as the finger, and spring back.\n\nNow you feel two things at once: the phone is listening, and there is nothing more up there.\n\nTry it: open any list on your iPhone and pull it down at the top.\n\nBuilding your own list? Don't let it stop dead:\n\nshift = finger / 2;\nAnd let it spring back when the finger lifts.\n\nSource: Bas Ording, oral history, Computer History Museum.\n\nFollow for small motions that feel good.\nDid you ever wonder why it does that? 👇",
+ "caption": "Which of these two phones is frozen? 📱 Neither. Both lists are just at the top.\n\nThe iPhone's list stretches for exactly this reason. While Bas Ording was making it at Apple, the list simply stopped at the first name, and he said it felt as if the program was just stuck. So he let it move on, about half as far as the finger, and spring back.\n\nNow you feel two things at once: the phone is listening, and there is nothing more up there.\n\nTry it: open any list on your iPhone and pull it down at the top.\n\nBuilding your own list? Don't let it stop dead:\n\nshift = finger / 2;\nAnd let it spring back when the finger lifts.\n\nSources: Bas Ording, oral history, Computer History Museum. Apple, Designing Fluid Interfaces, WWDC 2018.\n\nFollow for small motions that feel good.\nDid you ever wonder why it does that? 👇",
  "keywords": [
   "iphone scroll bounce",
   "rubber band scrolling",
@@ -77,39 +77,39 @@
   "fx_db": -11
  },
  "calm": {
-  "dur": 16.1896,
+  "dur": 15.9064,
   "beats": [
    [
     0,
-    11.1182,
+    10.834999999999999,
     "two phones, one stretches"
    ],
    [
-    11.1182,
-    13.3542,
+    10.834999999999999,
+    13.071,
     "it stretches"
    ],
    [
-    13.3542,
-    16.1896,
+    13.071,
+    15.9064,
     "half as far, and a cat"
    ]
   ],
   "steps": [
    [
     0,
-    11.018199999999998
+    10.734999999999998
    ],
    [
-    11.018199999999998,
-    16.1896,
+    10.734999999999998,
+    15.9064,
     "loop"
    ]
   ],
   "moves": [
    [
-    10.9682,
-    11.4682,
+    10.684999999999999,
+    11.184999999999999,
     "the rule arrives"
    ]
   ]
