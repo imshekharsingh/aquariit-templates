@@ -18330,5 +18330,142 @@
    "image": "scripts/cover/art/showreel-165-firstkeys.jpg"
   },
   "askNote": "New film for Wednesday 6 Jan: the secret of the first iPhone keyboard. Please play it with sound: nobody has listened to it yet."
+ },
+ "showreel-toggle-49-egg": {
+  "channel": "toggle",
+  "title": "Careful",
+  "note": "31 Dec 2026: made by thread 'Run re.toggle (ongoing)' after the re.toggle audit. Film made by toggle-film.yml. No day yet: the coordinator gives it after the numbers of Fri 1 Jan; then unhide and mark it.",
+  "postOn": null,
+  "postAt": null,
+  "hidden": true,
+  "aiLabel": false,
+  "igAiLabel": true,
+  "caption": "Careful. Careful. Oh.\n\nAn egg rolls down a wooden spoon, over a toaster and into its cup, in a satisfying 3D animation. Stay for who is inside.\n\nWho did you expect in there?\n\nSound on, every sound is a real recording. Follow for one ordinary thing a day, made beautiful.",
+  "concept": "re.toggle No 49: An egg sets off from a stack of books, wobbles down the handle of a wooden spoon and comes to rest on a toaster. Then the toast pops. The egg flies, the room turns from blue to orange, and it lands in its cup without a crack. Almost.",
+  "about": "An egg sets off from a stack of books, wobbles down the handle of a wooden spoon and comes to rest on a toaster. Then the toast pops. The egg flies, the room turns from blue to orange, and it lands in its cup without a crack. Almost.",
+  "hashtags": [
+   "#egg",
+   "#satisfying",
+   "#3danimation",
+   "#uidesign",
+   "#motiondesign"
+  ],
+  "keywords": [
+   "egg animation",
+   "cute chick",
+   "chain reaction",
+   "toaster",
+   "satisfying 3d animation",
+   "funny animation"
+  ],
+  "style": {
+   "lengthS": 13.2,
+   "hero": "one egg, rolling",
+   "look": "quiet blue that turns to warm orange, orange-red accents"
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-toggle-49-egg.jpg"
+  },
+  "looked": {
+   "ok": true,
+   "line": "Pictures, cover and words pass, on stills. Sound measured at -20.0 LUFS, peak -3.0, nobody has listened.",
+   "by": "coordinator",
+   "at": "2026-12-30T21:30:00Z"
+  },
+  "askNote": "An egg takes the long way to its cup. Play it with sound. Made after the audit, so it may go up without your OK. Not fit stops it.",
+  "slotNote": "30 Dec 2026: re.toggle goes up at 7, 9 and 11 AM, 1 and 5 PM (queue_slots in design/auto-post.json). The studio uploads it, so no push reminder.",
+  "noReminder": true
+ },
+ "showreel-toggle-50-nightdrive": {
+  "channel": "toggle",
+  "title": "The long way home",
+  "note": "31 Dec 2026: made by thread 'Run re.toggle (ongoing)' after the re.toggle audit. Film made by toggle-film.yml. No day yet: the coordinator gives it after the numbers of Fri 1 Jan; then unhide and mark it.",
+  "postOn": null,
+  "postAt": null,
+  "hidden": true,
+  "aiLabel": false,
+  "igAiLabel": true,
+  "caption": "Eighteen kilometres, one deer, and the porch light is on.\n\nA small car drives home through the night, in a satisfying 3D animation with real recorded sounds.\n\nDo you ever take the long way home?\n\nSound on, every sound is a real recording. Follow for one ordinary thing a day, made beautiful.",
+  "concept": "re.toggle No 50: The porch light goes out and a small red car follows a glowing road through the night: bends, a tunnel of coloured light, a deer that gets to go first, rain, of course, and then the light at home again.",
+  "about": "The porch light goes out and a small red car follows a glowing road through the night: bends, a tunnel of coloured light, a deer that gets to go first, rain, of course, and then the light at home again.",
+  "hashtags": [
+   "#nightdrive",
+   "#satisfying",
+   "#3danimation",
+   "#uidesign",
+   "#motiondesign"
+  ],
+  "keywords": [
+   "night drive",
+   "driving animation",
+   "cozy night drive",
+   "car animation",
+   "rain sounds",
+   "satisfying 3d animation"
+  ],
+  "style": {
+   "lengthS": 14.0,
+   "hero": "a small red car on a glowing road",
+   "look": "deep night blue, a glowing orange road, coloured light, a warm orange home"
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-toggle-50-nightdrive.jpg"
+  },
+  "looked": {
+   "ok": true,
+   "line": "Pictures, cover and words pass, on stills. Sound measured at -17.0 LUFS, peak -3.8, nobody has listened.",
+   "by": "coordinator",
+   "at": "2026-12-30T23:20:00Z"
+  },
+  "askNote": "A small red car drives home through the night. Play it with sound. Made after the audit, so it may go up without your OK. Not fit stops it.",
+  "slotNote": "30 Dec 2026: re.toggle goes up at 7, 9 and 11 AM, 1 and 5 PM (queue_slots in design/auto-post.json). The studio uploads it, so no push reminder.",
+  "noReminder": true
+ },
+ "showreel-toggle-51-lastswitch": {
+  "channel": "toggle",
+  "title": "Last switch",
+  "note": "31 Dec 2026: made by thread 'Run re.toggle (ongoing)' after the re.toggle audit. Film made by toggle-film.yml.",
+  "postOn": "2026-12-31",
+  "postAt": "17:00",
+  "hidden": false,
+  "aiLabel": false,
+  "igAiLabel": true,
+  "caption": "Just one left.\n\nA floor of switches fills itself, one click at a time, in a satisfying 3D animation. Watch the count.\n\nHow many times did you watch it go round?\n\nSound on, every sound is a real recording. Follow for one ordinary thing a day, made beautiful.",
+  "concept": "re.toggle No 51: A floor of switches with a hole in the middle. Blue ones drop in, click and light up, and the count runs down to one. Then the last gap turns out to be a whole new floor. It never ends, and it never quite closes.",
+  "about": "A floor of switches with a hole in the middle. Blue ones drop in, click and light up, and the count runs down to one. Then the last gap turns out to be a whole new floor. It never ends, and it never quite closes.",
+  "hashtags": [
+   "#satisfyingloop",
+   "#satisfying",
+   "#3danimation",
+   "#uidesign",
+   "#motiondesign"
+  ],
+  "keywords": [
+   "satisfying loop",
+   "endless zoom",
+   "switches",
+   "perfect loop",
+   "satisfying 3d animation",
+   "click sounds"
+  ],
+  "style": {
+   "lengthS": 11.0,
+   "hero": "a floor of switches with one gap",
+   "look": "warm cream, deep blue, orange-red accents"
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-toggle-51-lastswitch.jpg"
+  },
+  "looked": {
+   "ok": true,
+   "line": "Pictures, cover and words pass, on stills. Sound measured at -19.0 LUFS, peak -1.6, nobody has listened.",
+   "by": "coordinator",
+   "at": "2026-12-30T23:20:00Z"
+  },
+  "askNote": "A floor of switches with one gap left, on and on. Play it with sound. Made after the audit, so it may go up without your OK. Not fit stops it.",
+  "slotNote": "30 Dec 2026: re.toggle goes up at 7, 9 and 11 AM, 1 and 5 PM (queue_slots in design/auto-post.json). The studio uploads it, so no push reminder.",
+  "noReminder": true,
+  "queueNo": 5,
+  "queueFrom": "2026-12-31 17:00"
  }
 }
