@@ -16300,7 +16300,60 @@
    "at": "2026-12-29T06:35:00Z"
   },
   "askNote": "Play it with sound; the studio can only measure sound, not hear it.",
-  "hidden": false
+  "hidden": false,
+  "standsInFor": "showreel-aquarii-3b-sold-out"
+ },
+ "showreel-aquarii-3b-sold-out": {
+  "channel": "aquarii",
+  "postOn": "2027-01-02",
+  "postAt": "13:00",
+  "aiLabel": false,
+  "igAiLabel": true,
+  "noReminder": true,
+  "title": "Sold out in seconds?",
+  "caption": "You tap Buy, and the tickets are gone. Some of the other buyers may have been robots: programs that buy faster than any person can tap.\n\nThey don't stop at tickets. On any website they can fill the checkout, buy nothing, and try stolen passwords. In 2025, 40% of the web traffic measured for one yearly report came from bad bots (source: Thales Bad Bot Report 2026).\n\nWhat helps: a check at the gate. People walk in, most robots don't. The basic version is often free.\n\nDo robots visit your website? Message us your link and we'll tell you what to fix first.\n\nFollow for what goes on behind the websites and apps you use, in plain words.",
+  "about": "Tickets fly off a phone and a sign lands on it: sold out. A pen drawing shows the buyers were robots, what the same robots can do on an ordinary website, and a gate that turns one of them away while people walk in.",
+  "concept": "Aquarii Technologies: tickets fly off a phone and a sign lands on it: sold out. A pen drawing shows the buyers were robots, what the same robots can do on an ordinary website, and a gate that turns one of them away while people walk in.",
+  "hashtags": [
+   "#concerttickets",
+   "#badbots",
+   "#websitesecurity",
+   "#ecommerce",
+   "#cybersecurity"
+  ],
+  "keywords": [
+   "tickets sold out in seconds",
+   "ticket bots",
+   "bad bots",
+   "bots buying tickets",
+   "block bots website",
+   "website security"
+  ],
+  "sources": [
+   {
+    "title": "Checked source",
+    "url": "https://consumer.ftc.gov/consumer-alerts/2021/01/cracking-down-ticket-bots-leave-you-out-cold"
+   },
+   {
+    "title": "Checked source",
+    "url": "https://www.imperva.com/resources/reports/2026-Thales-Bad-Bot-Report.pdf"
+   }
+  ],
+  "style": {
+   "lengthS": 19.7,
+   "hero": "Tickets fly off a phone and a sign lands on it: sold out",
+   "look": "pen drawing on cream paper, navy ink, orange for orders and problems, light blue for other visitors"
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-aquarii-3b-sold-out.jpg"
+  },
+  "looked": {
+   "ok": true,
+   "line": "Coordinator, 30 Dec 2026, 4:06 PM IST: looked at the finished film, one picture a second, and the cover. Pictures and words pass. Sound judged by meters only, nobody has listened.",
+   "by": "the coordinator, 30 Dec (picture, not sound)",
+   "at": "2026-12-30T10:36:00Z"
+  },
+  "askNote": "Play it with sound; the studio can only measure sound, not hear it."
  },
  "showreel-aquarii-4-load-fast": {
   "channel": "aquarii",
