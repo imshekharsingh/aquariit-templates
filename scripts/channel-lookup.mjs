@@ -80,7 +80,7 @@ async function run() {
   let own; try { own = (await get('me/assigned_instagram_accounts', 'id,username', token)).data || []; } catch (e) { console.log(`::error::LOOKUP: our own account could not be read, ${fault(e)}`); return 1; }
   if (own.length !== 1) { console.log(`::error::LOOKUP: the key opens ${own.length} accounts, expected 1`); return 1; }
   const out = []; let stop = '', extra = '';
-  if (look) { for (const l of LOOKS) { try { await read(own[0].id, list[0], 2, token, l); extra = l; break; } catch (e) { if (e.code !== 100) break; } } console.log('LOOKUP: picture fields given: ' + (extra.slice(1) || 'none')); }
+  if (look) { for (const l of LOOKS) { try { await read(own[0].id, 'instagram', 2, token, l); extra = l; break; } catch (e) { if (e.code !== 100) break; } } console.log('LOOKUP: picture fields given: ' + (extra.slice(1) || 'none')); }
   for (const n of list) {
     if (!stop && full.now >= 85) stop = 'the allowance is nearly used up';
     if (stop) { out.push({ name: n, fault: 'not asked: ' + stop }); continue; }
