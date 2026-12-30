@@ -168,7 +168,8 @@
       "kind": "experiment",
       "first_line": "Why do these buttons look like stairs? 🍔 Even the tomato takes them one step at a time. 🍅",
       "why": "Rework after the audit of 30 Dec: the Add buttons under three burgers hang like stairs from the first picture, where 107 opened almost level. No A or B question at the end; read at 48 h",
-      "since": "2026-12-30T08:03:00Z"
+      "since": "2026-12-30T08:03:00Z",
+      "standsIn": true
     },
     {
       "day": "2027-01-08",
@@ -424,12 +425,10 @@
     {
       "day": "2027-01-07",
       "at": "12:00",
-      "reel": "showreel-111-ringstart",
+      "reel": "showreel-170-liststretch",
       "kind": "experiment",
-      "first_line": "Timer ring filling from the side? ⏲️ You expect it to start at the top, like a clock.",
-      "why": "Finished former main web reel used as the previous-style trial of the day (one trial a day, client 29 Dec); opening words name an everyday thing, no series number. Judge at 48 h against the new-look trials of the days beside it",
-      "since": "2026-12-29T09:15:00Z",
-      "standsIn": true
+      "first_line": "Which of these two phones is frozen? 📱 Neither. Both lists are just at the top.",
+      "why": "Which of these two phones is frozen? Why the iPhone's list stretches at the top. Research method of a creator the client shared (30 Dec 13:29: the outside list one day, this method the next): pleasant, no fault, made for one person to send to another. Read with 162, 163 and 164 at 48 h"
     },
     {
       "day": "2027-01-08",
@@ -464,6 +463,15 @@
       "first_line": "Number spills out of your notification badge? 🔔 9 fits, 42 just fits, and at 128 the digits hang over both sides of the red circle.",
       "why": "Experiment one-part, second film (morning audit 29 Dec): a fault builders meet in most projects on one big part; moved from Fri 1 Jan to Tue 12 Jan (client 30 Dec: new order of trials), more than a week after the cut dot; read at 48 h beside the clock hand: 55 %+ watched, 35 % or fewer leaving in 3 s, and saves beside 7-10 per 1,000 (open-items 95)",
       "since": "2026-12-30T08:03:00Z"
+    },
+    {
+      "day": "2027-01-13",
+      "at": "12:00",
+      "reel": "showreel-111-ringstart",
+      "kind": "experiment",
+      "first_line": "Timer ring filling from the side? ⏲️ You expect it to start at the top, like a clock.",
+      "why": "Finished former main web reel used as the previous-style trial of the day (one trial a day, client 29 Dec); opening words name an everyday thing, no series number. Judge at 48 h against the new-look trials of the days beside it",
+      "since": "2026-12-29T09:15:00Z"
     }
   ]
 }

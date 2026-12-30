@@ -8,6 +8,12 @@ Format (at most 6 lines):
 
 
 
+## 31 Dec 2026 ~01:55 IST · app thread · re.toggle: sunflower (48), Sun 3 Jan 09:00
+- Marked to go up without the client's OK on the coordinator's pass of that exact film and cover. 09:00 because Sparrows has 13:00 that day.
+
+## 30 Dec 2026 ~15:50 IST · claude/release-trial-170 · 170-liststretch, web trial for Thu 7 Jan, for approval
+- Thu 7 Jan 12:00: why the iPhone's list stretches at the top, in its designer's own words (Bas Ording, oral history, Computer History Museum). Rendered, stored, passed by the coordinator on twelve frames; nobody has listened. 153-burgerstairs stands in until it is approved; 111-ringstart, never approved, moves to Wed 13 Jan.
+
 ## 31 Dec 2026 ~01:50 IST · app thread · re.toggle: the lamp with a new opening
 - showreel-toggle-37b-sketch-lamp, Sat 2 Jan 16:00, waits for the client's OK. The lamp he approved (37) stands in: it goes at 16:00 only if the new one has no OK. Dated pairs in this queue need `queueNo` (new 1, old 99), or the new one slips two hours; test in queue-test.mjs.
 

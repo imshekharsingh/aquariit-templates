@@ -9657,6 +9657,53 @@
   },
   "askNote": "Play it with sound at least once. The studio checked the sound only on meters; nobody has heard it yet."
  },
+ "showreel-170-liststretch": {
+  "channel": "web",
+  "postOn": "2027-01-07",
+  "postAt": "12:00",
+  "hidden": false,
+  "looked": {
+   "ok": true,
+   "line": "Coordinator, 30 Dec 2026, 3:43 PM IST: looked at twelve frames of the finished film and the cover. Pictures and words pass. Sound judged by meters only, nobody has listened.",
+   "by": "coordinator 30 Dec 15:43 IST (frames)",
+   "at": "2026-12-30T10:13:00Z"
+  },
+  "askNote": "New trial. Please play it with sound. The studio checked the picture and the cover, but nobody has listened to the sound.",
+  "caption": "Which of these two phones is frozen? 📱 Neither. Both lists are just at the top.\n\nThe iPhone's list stretches for exactly this reason. While Bas Ording was making it at Apple, the list simply stopped at the first name, and he said it felt as if the program was just stuck. So he let it move on, about half as far as the finger, and spring back.\n\nNow you feel two things at once: the phone is listening, and there is nothing more up there.\n\nTry it: open any list on your iPhone and pull it down at the top.\n\nBuilding your own list? Don't let it stop dead:\n\nshift = finger / 2;\nAnd let it spring back when the finger lifts.\n\nSources: Bas Ording, oral history, Computer History Museum. Apple, Designing Fluid Interfaces, WWDC 2018.\n\nFollow for small motions that feel good.\nDid you ever wonder why it does that? 👇",
+  "aiLabel": false,
+  "about": "Fourth web trial made with the research method of a creator the client shared (30 Dec): one small detail of a famous product and its reason. The iPhone's list stretches at the top because a dead stop felt stuck, even to its designer.",
+  "concept": "Two phones with the same list, both pulled down at the top. One stretches, one stops dead, and neither is frozen. Then the dead stop that bothered its designer, the stretch at half the finger's way, and a cat behind the list.",
+  "hashtags": [
+   "#iphone",
+   "#uidesign",
+   "#apple",
+   "#uxdesign",
+   "#microinteractions"
+  ],
+  "keywords": [
+   "iphone scroll bounce",
+   "rubber band scrolling",
+   "bas ording",
+   "ui details",
+   "iphone design story",
+   "overscroll"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "two phones pulled down side by side, one list stretching",
+   "hookType": "question",
+   "lengthS": 17,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.5
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-170-liststretch.jpg"
+  }
+ },
  "showreel-153-burgerstairs": {
   "channel": "web",
   "postOn": "2027-01-07",
@@ -10038,7 +10085,7 @@
  },
  "showreel-111-ringstart": {
   "channel": "web",
-  "postOn": "2027-01-07",
+  "postOn": "2027-01-13",
   "postAt": "12:00",
   "hidden": false,
   "caption": "Timer ring filling from the side? ⏲️ You expect it to start at the top, like a clock.\n\nAn SVG circle is drawn from three o'clock, clockwise. So the bar you make with stroke-dasharray starts there too.\n\nTurn the ring a quarter back:\n\n.ring {\n  rotate: -90deg;\n}\n\nNow it starts at twelve. Put it on the ring only, not on the number in the middle, or the number turns as well. On a shape inside the SVG, add transform-box: fill-box and transform-origin: center.\n\nWorks on timers, scores and loaders.\n\nSource: SVG 2 (circle), MDN rotate.\n\nSend this to whoever drew your ring.\n\nFollow for a one-line fix every day.\n\nHave you ever shipped a sideways ring? yes or no 👇",
@@ -18157,5 +18204,58 @@
    "by": "coordinator 30 Dec 15:25 IST (frames)",
    "at": "2026-12-30T09:55:00Z"
   }
+ },
+ "showreel-toggle-48-sunflower": {
+  "channel": "toggle",
+  "title": "Sunflower",
+  "note": "31 Dec 2026: made by thread 'Run re.toggle (ongoing)' after the re.toggle audit. Film made by toggle-film.yml.",
+  "postOn": "2027-01-03",
+  "postAt": "09:00",
+  "hidden": false,
+  "aiLabel": false,
+  "igAiLabel": true,
+  "caption": "One day, start to finish, with the best view in the room.\n\nA sunflower follows the sun from sunrise to dusk and turns back in the dark, in a satisfying 3D animation. Only young ones really do this; full-grown sunflowers mostly stay facing east.\n\nDid you know that?\n\nSound on, every sound is a real recording. Follow for one ordinary thing a day, made beautiful.",
+  "concept": "re.toggle No 48: A sunflower in a white pot wakes at sunrise and follows the light across one day. A bee comes for breakfast, a short rain falls, dusk goes from pink to orange, and in the dark the flower quietly turns back to where the sun will come up.",
+  "about": "A sunflower in a white pot wakes at sunrise and follows the light across one day. A bee comes for breakfast, a short rain falls, dusk goes from pink to orange, and in the dark the flower quietly turns back to where the sun will come up.",
+  "hashtags": [
+   "#sunflower",
+   "#satisfying",
+   "#3danimation",
+   "#uidesign",
+   "#motiondesign"
+  ],
+  "keywords": [
+   "sunflower",
+   "sunflower animation",
+   "day to night animation",
+   "bee and flower",
+   "satisfying 3d animation",
+   "time lapse"
+  ],
+  "style": {
+   "lengthS": 13.0,
+   "hero": "one large sunflower in a white pot",
+   "look": "each hour its own colour: night blue, coral, mint, sky, rain blue, orange, plum"
+  },
+  "sources": [
+   {
+    "title": "Sunflowers move by the clock, UC Davis on Atamian and others, Science 353 (2016)",
+    "url": "https://www.ucdavis.edu/news/sunflowers-move-clock"
+   }
+  ],
+  "cover": {
+   "image": "scripts/cover/art/showreel-toggle-48-sunflower.jpg"
+  },
+  "looked": {
+   "ok": true,
+   "line": "Pictures, cover and words pass, on stills. Sound measured at -17.4 LUFS, peak -2.8, nobody has listened.",
+   "by": "coordinator",
+   "at": "2026-12-30T19:43:24Z"
+  },
+  "askNote": "A sunflower follows the light through one whole day. Play it with sound. Made after the audit, so it may go up without your OK. Not fit stops it.",
+  "slotNote": "30 Dec 2026: re.toggle goes up at 7, 9 and 11 AM, 1 and 5 PM (queue_slots in design/auto-post.json). The studio uploads it, so no push reminder.",
+  "noReminder": true,
+  "queueNo": 6,
+  "queueFrom": "2027-01-03 09:00"
  }
 }
