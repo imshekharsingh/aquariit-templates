@@ -15019,6 +15019,48 @@
   },
   "askNote": "New reel. It corrects our November tip, and the caption says so. The 40 px comes from the test on your iPhone. Please play it with sound: nobody has listened to it yet."
  },
+ "showreel-152-thumbmiss": {
+  "channel": "web",
+  "postOn": "2027-01-03",
+  "postAt": "14:00",
+  "hidden": true,
+  "caption": "You tap Book, and you call the hotel instead 📱 It isn't your thumb. While you scroll, the browser's bar shrinks, and on many pages the photo at the top grows into the free space. Everything at its foot jumps down, just as you tap.\n\nOn the iPhone we tested, the button moved 40 px in one jump.\n\nIf you built it, one value fixes it. The usual height for a full-screen photo is 100dvh, and it follows the bar. This one ignores it:\n\n.photo {\n  height: 100svh;\n}\n\nIn the same test the button moved 0 px. The trade: once the bar is small, a strip of the next section shows below your photo.\n\nIn November we told you to use 100dvh. For a photo with buttons on it, we'd pick svh now.\n\nWorks in every major browser.\n\nSource: MDN, viewport units.\n\nFollow for a one-line fix every day.\nWhat did you last tap by accident? 👇",
+  "aiLabel": false,
+  "about": "On a hotel page the browser's bar shrinks while you scroll, the Book button jumps down 40 px and the thumb taps Call. Fix: height 100svh instead of 100dvh. Main web reel for Sun 3 Jan.",
+  "concept": "Main web reel Sun 3 Jan, one real 3D object: a phone on a train table at night, lamps passing outside. The Book button jumps from under the thumb, the thumb hits Call and the hotel rings; one value later the button stays and the room is booked.",
+  "hashtags": [
+   "#css",
+   "#webdev",
+   "#mobiledesign",
+   "#frontend",
+   "#webdesign"
+  ],
+  "keywords": [
+   "100dvh vs 100svh",
+   "css viewport units",
+   "button moves when scrolling mobile",
+   "layout shift mobile",
+   "svh css",
+   "web design",
+   "css"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a phone on a train table; the Book button jumps from under the thumb and the thumb calls the hotel; then the button stays",
+   "hookType": "question",
+   "lengthS": 22,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.7
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-152-thumbmiss.jpg"
+  },
+  "askNote": "New version of Sunday's film, made after the 30 Dec audit: the thumb misses Book and calls the hotel. It takes the slot only if you approve it; otherwise the earlier one can go up. Please play it with sound: nobody has listened to it yet."
+ },
  "showreel-126-glasswords": {
   "channel": "web",
   "postOn": "2027-01-20",
