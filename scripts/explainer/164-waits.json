@@ -1,0 +1,115 @@
+{
+ "name": "showreel-164-waits",
+ "seek": "scripts/explainer/164-waits.html",
+ "style": "Dark ink page, one dark blue card with five waits of a food app: tea poured, cherries dropped, a moped on its road, a burger stacked, a cat coming up; all last two seconds, which is only told at the end",
+ "dur": 22.1,
+ "fps": 60,
+ "grain": 4,
+ "vignette": true,
+ "cover": 0.3,
+ "voice": {
+  "text": "Which of these waits feels the shortest? This elephant pours your tea. This one gets its cherries. This one brings the pizza. This one stacks up. And this one just looks at you. They all took exactly two seconds.",
+  "voice": "af_heart",
+  "speed": 0.85,
+  "gap": [
+   0.6,
+   0.5,
+   0.54,
+   0.52,
+   0.74,
+   0.52
+  ]
+ },
+ "sound": "real",
+ "caption": "Which of these waits feels the shortest? 🐱 A teapot, a cake, a moped, a burger and a cat, and all five last exactly two seconds.\n\nA plain spinner looks the same at the start and at the end, so you can't tell if it's getting anywhere. These five show you: the glass fills, the last cherry lands.\n\nTo build one:\n1. Pick a thing your app is about: a cup, a cake, a parcel.\n2. Cut it into 5 to 8 small steps.\n3. Tie the steps to the real progress, so the last one lands when the page is ready.\n\nconst step = Math.floor(loaded / total * 8);\ncake.dataset.cherries = step;\n\nAnd if it takes under a second, show nothing at all.\n\nFollow for small motions that feel good.\nWhich one felt shortest, 1 to 5? 👇",
+ "keywords": [
+  "loading animation",
+  "loading screen design",
+  "waiting ux",
+  "perceived wait time",
+  "progress indicator",
+  "micro interactions"
+ ],
+ "hashtags": [
+  "#uidesign",
+  "#uxdesign",
+  "#loadinganimation",
+  "#microinteractions",
+  "#webdev"
+ ],
+ "sources": [
+  {
+   "url": "https://www.nngroup.com/articles/progress-indicators/",
+   "note": "Nielsen Norman Group, progress indicators: show one for waits over about 1 second, none below. The two seconds are measured in our own film."
+  }
+ ],
+ "series": {
+  "label": "FOOD APP, PLEASE WAIT",
+  "follow": "small motions that feel good"
+ },
+ "qa": {
+  "subject": [
+   36,
+   138,
+   504,
+   618
+  ],
+  "palette": {
+   "look": "none",
+   "ground": [
+    "#121110"
+   ],
+   "lead": "#e3a24c",
+   "support": [
+    "#304657",
+    "#1a2630",
+    "#101a22",
+    "#7a1f2a"
+   ],
+   "text": "#f2efe8",
+   "hot": "#d8392c"
+  }
+ },
+ "max_len": 25.5,
+ "mix": {
+  "fx_db": -11
+ },
+ "calm": {
+  "dur": 19.9262,
+  "beats": [
+   [
+    0,
+    11.198200000000002,
+    "four waits, one by one"
+   ],
+   [
+    11.198200000000002,
+    13.026200000000001,
+    "the cat"
+   ],
+   [
+    13.026200000000001,
+    19.9262,
+    "all five again"
+   ]
+  ],
+  "steps": [
+   [
+    0,
+    11.0982
+   ],
+   [
+    11.0982,
+    19.9262,
+    "loop"
+   ]
+  ],
+  "moves": [
+   [
+    11.048200000000001,
+    11.548200000000001,
+    "the rule arrives"
+   ]
+  ]
+ }
+}

@@ -9854,6 +9854,53 @@
   },
   "standsInFor": "showreel-142-whichcancel"
  },
+ "showreel-164-waits": {
+  "channel": "web",
+  "postOn": "2027-01-05",
+  "postAt": "12:00",
+  "hidden": false,
+  "looked": {
+   "ok": true,
+   "line": "Coordinator, 30 Dec 2026, 2:53 PM IST: looked at the rough film two pictures a second, then twelve frames and the cover of the finished one. Pictures and words pass. Sound judged by meters only, nobody has listened.",
+   "by": "coordinator 30 Dec 14:53 IST (frames)",
+   "at": "2026-12-30T09:23:00Z"
+  },
+  "askNote": "New trial. Please play it with sound. The studio checked the picture and the cover, but nobody has listened to the sound.",
+  "caption": "Which of these waits feels the shortest? 🐱 A teapot, a cake, a moped, a burger and a cat, and all five last exactly two seconds.\n\nA plain spinner looks the same at the start and at the end, so you can't tell if it's getting anywhere. These five show you: the glass fills, the last cherry lands.\n\nTo build one:\n1. Pick a thing your app is about: a cup, a cake, a parcel.\n2. Cut it into 5 to 8 small steps.\n3. Tie the steps to the real progress, so the last one lands when the page is ready.\n\nconst step = Math.floor(loaded / total * 8);\ncake.dataset.cherries = step;\n\nAnd if it takes under a second, show nothing at all.\n\nFollow for small motions that feel good.\nWhich one felt shortest, 1 to 5? 👇",
+  "aiLabel": false,
+  "about": "Third of three web trials made with the research method of a creator the client shared (30 Dec): five waits in a food app, all exactly two seconds long, which is only told at the end. People say which one felt shortest.",
+  "concept": "An elephant teapot pours a tea, a cake gets its cherries, a moped drives to its pin, a burger stacks up, a cat comes up and looks at you. All five last two seconds.",
+  "hashtags": [
+   "#uidesign",
+   "#uxdesign",
+   "#loadinganimation",
+   "#microinteractions",
+   "#webdev"
+  ],
+  "keywords": [
+   "loading animation",
+   "loading screen design",
+   "waiting ux",
+   "perceived wait time",
+   "progress indicator",
+   "micro interactions"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "five small loading scenes: teapot, cherry cake, moped, burger, cat",
+   "hookType": "question",
+   "lengthS": 22,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.3
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-164-waits.jpg"
+  }
+ },
  "showreel-108-flipback": {
   "channel": "web",
   "postOn": "2027-01-05",
@@ -10884,6 +10931,53 @@
   },
   "askNote": "Play it with sound at least once. The studio checked the sound only on meters; nobody has heard it yet."
  },
+ "showreel-163-tabbars": {
+  "channel": "web",
+  "postOn": "2027-01-01",
+  "postAt": "12:00",
+  "hidden": false,
+  "looked": {
+   "ok": true,
+   "line": "Coordinator, 30 Dec 2026, 2:42 PM IST: looked at the rough film frame by frame, then twelve frames and the cover of the finished one. Pictures and words pass. Sound judged by meters only, nobody has listened.",
+   "by": "coordinator 30 Dec 14:42 IST (frames)",
+   "at": "2026-12-30T09:12:00Z"
+  },
+  "askNote": "New trial. Please play it with sound. The studio checked the picture and the cover, but nobody has listened to the sound.",
+  "caption": "Five tab bars, which one is yours? 🍅 Same four dishes, five ways to get to the next one.\n\nHow each one is made:\n1. Slide: one box behind the icons moves over in .4 s.\n2. Stretch: the front edge leaves first, the back edge follows .1 s later.\n3. Jump: the dish hops, and the box pops up when it lands.\n4. Tomato: one hop for every dish on the way, and each one ducks.\n5. Makes room: the bar is a drawn shape, and its hollow travels with the dish.\n\nThe stretch in CSS, going right:\n.box { transition: right .24s, left .4s .1s; }\nGoing left, swap the two.\n\nFollow for small motions that feel good.\nWhich one is yours, 1 to 5? 👇",
+  "aiLabel": false,
+  "about": "First of three web trials made with the research method of a creator the client shared (30 Dec): something pleasant instead of a fault. The bottom bar of a food app moves to the next dish in five ways, and people pick theirs.",
+  "concept": "The same four dishes in five tab bars: one slides, one stretches like gum, one lets the dish jump, one sends a tomato hopping along the top, and the last opens a hollow and lifts the chosen dish out of it.",
+  "hashtags": [
+   "#uidesign",
+   "#microinteractions",
+   "#appdesign",
+   "#cssanimation",
+   "#webdev"
+  ],
+  "keywords": [
+   "tab bar animation",
+   "bottom navigation design",
+   "app navigation animation",
+   "micro interactions",
+   "css transition",
+   "mobile ui animation"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "the bottom bar of a food app, five times, with burger, pizza, cake and a striped drink",
+   "hookType": "question",
+   "lengthS": 19,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.1
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-163-tabbars.jpg"
+  }
+ },
  "showreel-148-noheads": {
   "channel": "web",
   "postOn": "2027-01-01",
@@ -10984,6 +11078,53 @@
    "at": "2026-12-26T08:10:00+05:30"
   },
   "askNote": "Play it with sound at least once. The studio checked the sound only on meters; nobody has heard it yet."
+ },
+ "showreel-154-duckbus": {
+  "channel": "web",
+  "postOn": "2027-01-08",
+  "postAt": "12:00",
+  "hidden": false,
+  "looked": {
+   "ok": true,
+   "line": "Coordinator, 30 Dec 2026, 9:32 AM IST: looked at twelve frames of the finished film and the cover. Pictures and words pass. Sound judged by the thread's meters only, nobody has listened.",
+   "by": "coordinator 30 Dec 09:32 IST (frames)",
+   "at": "2026-12-30T04:02:00Z"
+  },
+  "askNote": "New trial. Please play it with sound. The studio checked the picture and the cover, but nobody has listened to the sound.",
+  "caption": "Why is this popup impossible to close? 🦆 All you wanted to know was when the bus leaves. It just did. 🚌\n\nThe popup is taller than the phone and sits in the middle, so a bit hangs out at the top and a bit at the bottom. The X is in the top bit.\n\nGive it a height it can't pass, and let the rest scroll inside:\n\n.popup {\n  max-height: 80dvh;\n  overflow: auto;\n}\n\ndvh is the height you can really see, with the browser's own bars taken off.\n\nTest it on the smallest phone you can find, with the text set to large.\n\nSource: MDN, max-height and viewport units.\n\nFollow for a one-line fix every day.\nWhat did a popup make you miss? 👇",
+  "aiLabel": false,
+  "about": "Rework of the popup trial for Fri 8 Jan (audit 30 Dec: the fault in the first picture): a popup taller than the phone hides its X above the edge, and the bus leaves; max-height: 80dvh and overflow: auto bring the X back.",
+  "concept": "A phone at a bus stop: a Win a duck popup covers the bus app, its X cut off by the top edge; the part outside appears, the bus drives off, then the popup gets a limit, closes, and the next bus comes.",
+  "hashtags": [
+   "#css",
+   "#webdev",
+   "#uidesign",
+   "#ux",
+   "#frontend"
+  ],
+  "keywords": [
+   "popup too tall for phone css",
+   "modal close button off screen",
+   "max-height dvh",
+   "modal overflow auto mobile",
+   "popup cut off on mobile",
+   "css modal scroll inside"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a popup with a rubber duck whose X is cut off by the phone's edge while the bus waits",
+   "hookType": "question",
+   "lengthS": 20,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.5
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-154-duckbus.jpg"
+  }
  },
  "showreel-116-popupx": {
   "channel": "web",
@@ -11100,6 +11241,53 @@
    "at": "2026-12-26T08:10:00+05:30"
   },
   "askNote": "Play it with sound at least once. The studio checked the sound only on meters; nobody has heard it yet."
+ },
+ "showreel-155-pricetorn": {
+  "channel": "web",
+  "postOn": "2027-01-10",
+  "postAt": "12:00",
+  "hidden": false,
+  "looked": {
+   "ok": true,
+   "line": "Coordinator, 30 Dec 2026, 9:42 AM IST: looked at twelve frames of the finished film and the cover. Pictures and words pass. Sound judged by the thread's meters only, nobody has listened; the automatic listener was unsure of 'tart' and 'tears'.",
+   "by": "coordinator 30 Dec 09:42 IST (frames)",
+   "at": "2026-12-30T04:12:00Z"
+  },
+  "askNote": "New trial. Please play it with sound. The studio checked the picture and the cover, but nobody has listened to the sound.",
+  "caption": "Why does this price keep tearing in half? 🍰 24 is on one line, and the euro sign is on the next. 💶\n\nWhen a line is full, the browser breaks it at a space. There is one between 24 and €, so that's where the price breaks.\n\nOne line keeps it together:\n\n.price {\n  white-space: nowrap;\n}\n\nIf there's no room, the whole price now moves down to the next line.\n\nGood for phone numbers, dates and \"5 kg\" too. Only use it on short things: a long text that can't break pushes the page sideways.\n\nSource: MDN, white-space.\n\nFollow for a one-line fix every day.\nCherry cake or lemon tart? 👇",
+  "aiLabel": false,
+  "about": "Rework of the torn price trial for Sun 10 Jan (audit 30 Dec: the fault in the first picture): a cake's paper price tag tears because the euro sign no longer fits on the line; white-space: nowrap keeps it whole.",
+  "concept": "A cherry cake and a lemon tart in a cake shop's app, prices on paper tags: the cake's tag is torn from the first frame, the tart grows to XL and its tag tears too, then both prices move down whole.",
+  "hashtags": [
+   "#css",
+   "#webdev",
+   "#uidesign",
+   "#typography",
+   "#frontend"
+  ],
+  "keywords": [
+   "white-space nowrap css",
+   "price breaks onto two lines",
+   "css prevent line break",
+   "euro sign wraps next line",
+   "keep words together css",
+   "css no wrap price"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a paper price tag torn between 24 and the euro sign, next to a cherry cake",
+   "hookType": "question",
+   "lengthS": 20,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.6
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-155-pricetorn.jpg"
+  }
  },
  "showreel-118-pricetear": {
   "channel": "web",
@@ -13379,6 +13567,53 @@
   },
   "cover": {
    "image": "scripts/cover/art/showreel-147-cookiebar.jpg"
+  }
+ },
+ "showreel-162-tabstay": {
+  "channel": "web",
+  "postOn": "2027-01-03",
+  "postAt": "12:00",
+  "hidden": false,
+  "looked": {
+   "ok": true,
+   "line": "Coordinator, 30 Dec 2026, 2:53 PM IST: looked at the rough film two pictures a second, then twelve frames and the cover of the finished one. Pictures and words pass. Sound judged by meters only, nobody has listened.",
+   "by": "coordinator 30 Dec 14:53 IST (frames)",
+   "at": "2026-12-30T09:23:00Z"
+  },
+  "askNote": "New trial. Please play it with sound. The studio checked the picture and the cover, but nobody has listened to the sound.",
+  "caption": "Can you close five tabs without moving the mouse? 🖱️ In Chrome, you can.\n\nClose one, and the others slide over but stay narrow. If they grew at once, the next X would run away from your pointer. So Chrome waits, and the tabs stretch only when your mouse leaves.\n\nTry it: open lots of tabs, put the mouse on the X of the open one and keep clicking. Checked on a computer with Chrome 158.\n\nBuilding a list people delete from? Do the same. Keep the next delete button right under the pointer, and tidy up when it leaves:\n\nlist.addEventListener(\"pointerleave\", tidyUp);\n\nSource: Chromium design docs, tab strip.\n\nFollow for small motions that feel good.\nHow many tabs do you have open right now? 👇",
+  "aiLabel": false,
+  "about": "Second of three web trials made with the research method of a creator the client shared (30 Dec): one small detail of a famous product and its reason. Chrome's tabs stay narrow after a close, so five can be closed without moving the mouse.",
+  "concept": "A browser window with eight open tabs, each something somebody looked up. The mouse rests on one X and five tabs close under it; then we see what would happen if the tabs grew, and why they wait until the mouse leaves.",
+  "hashtags": [
+   "#uidesign",
+   "#chrome",
+   "#uxdesign",
+   "#webdev",
+   "#microinteractions"
+  ],
+  "keywords": [
+   "chrome tabs",
+   "close many tabs",
+   "chrome tab design",
+   "ui details",
+   "too many tabs open",
+   "pointerleave javascript"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a Chrome-like tab bar with a mouse resting on one big X",
+   "hookType": "question",
+   "lengthS": 17,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.5
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-162-tabstay.jpg"
   }
  },
  "showreel-129-clockhand": {
