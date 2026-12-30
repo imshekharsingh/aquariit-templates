@@ -14,7 +14,11 @@ def text(t,w):
     L.putalpha(m); return L
 def do(p):
     i=int(p[-8:-4]); t=i/30; im=Image.open(p).convert('RGB'); w,h=im.size
-    y=np.linspace(0,1,h)[:,None,None]; im=Image.fromarray((np.asarray(im)*(1-.50*sm(y,.60,.80))).astype('uint8')); T=text(t,w); im.paste(T,(0,int(1318*w/1080)),T); f=np.asarray(im,np.float32)+np.random.default_rng(i).normal(0,1.1,(h,w,1)); return np.clip(f+.5,0,255).astype('uint8')
+    y=np.linspace(0,1,h)[:,None,None]; im=Image.fromarray((np.asarray(im)*(1-.50*sm(y,.60,.80))).astype('uint8')); T=text(t,w); y0=int(1318*w/1080)
+    m=Image.new('L',(w,h),0); m.paste(T.getchannel('A'),(0,y0)); k=w/1080      # a soft dark patch behind the words, so the bright road edge never runs through a letter
+    c=np.asarray(im.resize((8,8),Image.BOX),np.float32).mean((0,1)); a=.12+.76*float(np.clip((c[2]-c[0]+30)/60,0,1))      # weak on the orange ground at home, strong at night
+    q=max(2,w//135); m=m.resize((w//q,h//q),Image.BOX).filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(34*k/q)).resize((w,h),Image.BICUBIC)
+    m=np.clip(np.asarray(m,np.float32)/255*1.5,0,1)[:,:,None]; m=m*m*(3-2*m); im=Image.fromarray((np.asarray(im)*(1-a*m)).astype('uint8')); im.paste(T,(0,y0),T); f=np.asarray(im,np.float32)+np.random.default_rng(i).normal(0,1.1,(h,w,1)); return np.clip(f+.5,0,255).astype('uint8')
 if __name__=='__main__':
     fs=sorted(glob.glob(sys.argv[1]+'/f*.png')); out=sys.argv[2]
     if not out.endswith('.mp4'):
