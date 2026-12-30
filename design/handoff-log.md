@@ -8,6 +8,9 @@ Format (at most 6 lines):
 
 
 
+## 31 Dec 2026 ~00:00 IST · claude/project-thread-bauu45 · One Last Thing Nº 17 is a new story: "One word was missing"
+- Same reel name (showreel-story-17-green-pen), new Blender scene scripts/blender/story_word, new sound, cover and post words. The first version (story_pen) was sent back by the client on 30 Dec. Planned Wed 6 Jan; hidden until the full film is stored and passed.
+
 ## 30 Dec 2026 ~23:55 IST · app thread · re.toggle: High tide starts later in its loop
 - High tide (47, Sat 2 Jan 13:00): same pictures and sound, the loop now starts at 2.9 s, where the crab is already climbing. New film stored, passed by the coordinator, marked anew.
 

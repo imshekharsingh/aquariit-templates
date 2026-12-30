@@ -10587,37 +10587,31 @@
  },
  "showreel-story-17-green-pen": {
   "channel": "story",
-  "title": "The green pen",
-  "note": "27 Dec 2026: made by thread 'Run One Last Thing', which sends the video, cover and words. Uploads only on the client's approval in the app. 30 Dec 2026: the client sent it back (no emotional anchor); a new story is being made under the same name and gets a new day when it is finished.",
-  "postOn": null,
-  "postAt": null,
+  "title": "One word was missing",
+  "note": "30 Dec 2026: a new story under the old name; the client sent the first version (The green pen) back on 30 Dec: no emotional anchor. Made by thread 'Run One Last Thing', which sends the video, cover and words. Uploads only on the client's approval in the app. Is this your cat? keeps this day until this film is approved.",
+  "postOn": "2027-01-06",
+  "postAt": "13:00",
   "hidden": true,
   "aiLabel": false,
-  "caption": "He never finished the crossword.\nEvery morning, somebody else had.\n\nA short animated story about two strangers on a train.\n\nFollow for another small story.\nHave you ever talked to a stranger on a train?",
-  "concept": "One Last Thing Nº 17: every morning a man leaves half a crossword on his train seat, and every next morning it is finished in green. So he draws a puzzle of his own, eight squares and one question: \"Where do you sit?\" The answer sends the green pen, and us, across the aisle.",
+  "caption": "I cried on the train once.\nThe man opposite gave me his crossword. One word was missing.\n\nA short animated story about two strangers on the same train.\n\nFollow for short stories about people who care and don’t know how to say it.\nWhat is the kindest thing a stranger ever did for you?",
+  "concept": "One Last Thing Nº 17: a woman cries on a train and the man opposite turns his crossword to her, one word missing: It gets ... BETTER. It happens every morning, and she thinks he can't finish them, until she sees him rub out a word he had already written. When he sits there in tears himself, she gives him hers.",
   "hashtags": [
    "#animatedshort",
    "#shortstory",
-   "#strangers",
+   "#kindness",
    "#animation",
    "#shortfilm"
   ],
   "keywords": [
    "animated short film",
    "short animated story",
+   "kindness of strangers",
    "strangers on a train",
-   "crossword",
    "heartwarming short film",
    "3d animation short"
   ],
   "cover": {
    "image": "scripts/cover/art/showreel-story-17-green-pen.jpg"
-  },
-  "looked": {
-   "ok": true,
-   "line": "Frames of the stored final passed; judged on frames, not on sound",
-   "by": "coordinator",
-   "at": "2026-12-27T16:06:15Z"
   },
   "askNote": "Please play this one with sound. All its sounds are real recordings, and the studio could only check them on meters."
  },
@@ -12402,7 +12396,8 @@
    "by": "coordinator 25 Dec 8:54 AM IST",
    "at": "2026-12-25T03:24:00Z"
   },
-  "askNote": "Please play this one with sound. All its sounds are real recordings, and the studio could only check them on meters."
+  "askNote": "Please play this one with sound. All its sounds are real recordings, and the studio could only check them on meters.",
+  "standsInFor": "showreel-story-17-green-pen"
  },
  "showreel-story-15-gate": {
   "channel": "story",
