@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Three small motions that make an app feel good to tap · webin20sec</title>
+<meta name="description" content="Try all three, then copy the code. It works with a finger, a mouse and the keyboard.">
+<meta name="theme-color" content="#0f131d">
+<link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+<style>
+  :root{--bg:#0f131d;--card:#191f2d;--ink:#f6f2ea;--mute:#a9afbf;--line:#2c3447;--hot:#ffb547}
+  *{box-sizing:border-box;margin:0}
+  html{-webkit-text-size-adjust:100%}
+  body{background:var(--bg);color:var(--ink);font:400 17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+  main{max-width:600px;margin:0 auto;padding:28px 20px 72px}
+  a{color:var(--hot)}
+  :focus-visible{outline:3px solid var(--hot);outline-offset:3px;border-radius:8px}
+  h1{font:800 2.1rem/1.1 system-ui,sans-serif;letter-spacing:-.02em;margin:6px 0 12px;text-wrap:balance}
+  h2{font:800 1.3rem/1.2 system-ui,sans-serif;letter-spacing:-.01em;margin:44px 0 6px}
+  .handle{font-weight:700;color:var(--mute);font-size:.95rem}
+  .try{margin:24px -4px 0;border-radius:24px;background:radial-gradient(circle at 50% 120%,#5a3515,#1b1c26 62%);overflow:hidden}
+  iframe{display:block;width:100%;height:390px;border:0}
+  .hint{padding:0 20px 20px;text-align:center;font-weight:600}
+  .code{position:relative;margin-top:14px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+  pre{overflow:auto;padding:16px 16px 60px;font:500 .84rem/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;color:#e6e2d9}
+  pre:not(#all){white-space:pre-wrap;overflow-wrap:anywhere}
+  #all{max-height:420px}
+  .copy{position:absolute;right:10px;bottom:10px;min-height:44px;padding:0 20px;border:0;border-radius:999px;background:var(--hot);color:#1d1a17;font:700 .95rem system-ui,sans-serif;cursor:pointer}
+  .note{margin-top:14px;color:var(--mute)}
+  footer{margin-top:52px;padding-top:22px;border-top:1px solid var(--line);color:var(--mute)}
+</style>
+</head>
+<body>
+<main>
+  <p class="handle">@webin20sec</p>
+  <h1>Three small motions that make an app feel good to tap</h1>
+  <p>Try all three, then copy the code. It works with a finger, a mouse and the keyboard.</p>
+  <div class="try"><iframe title="Live demo" sandbox="allow-scripts" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;Three motions that feel good to tap&lt;/title&gt;
+&lt;style&gt;
+  body { margin: 0; min-height: 100vh; display: grid; align-content: start; justify-items: center; gap: 18px; padding: 24px 20px; box-sizing: border-box; background: transparent; color: #f6f2ea; font: 600 17px system-ui, sans-serif; }
+  button { font: inherit; border: 0; cursor: pointer; }
+
+  /* 1. the button gives, then springs back */
+  .button { min-width: 230px; padding: 18px 28px; border-radius: 18px; background: #ffb547; color: #1d1a17; font-weight: 800; transition: scale .4s cubic-bezier(.34, 1.56, .64, 1); }
+  .button:active { scale: .92; transition-duration: .08s; }
+
+  /* 2. a wrong code shakes */
+  .code { display: flex; gap: 10px; padding: 0; background: none; color: inherit; }
+  .code span { width: 46px; line-height: 56px; border-radius: 12px; background: #24222a; border: 2px solid #34303c; font-size: 24px; }
+  .wrong { animation: shake .35s; }
+  .wrong span { border-color: #ff5a4a; }
+  @keyframes shake {
+    20% { translate: -12px; }
+    40% { translate: 10px; }
+    60% { translate: -7px; }
+    80% { translate: 4px; }
+  }
+
+  /* 3. cards arrive one by one */
+  .cards { width: min(100%, 300px); display: grid; gap: 10px; }
+  .card { padding: 14px 18px; border-radius: 14px; background: #24222a; animation: arrive .4s cubic-bezier(.2, 0, 0, 1) backwards; animation-delay: calc(var(--i) * 70ms); }
+  @keyframes arrive { from { opacity: 0; translate: 0 28px; } }
+
+  @media (prefers-reduced-motion: reduce) { .button, .wrong, .card { animation: none; transition: none; } }
+&lt;/style&gt;
+&lt;!-- ontouchstart: without it, Safari on iPhone ignores :active --&gt;
+&lt;body ontouchstart=&quot;&quot;&gt;
+&lt;button class=&quot;button&quot; type=&quot;button&quot;&gt;Order now&lt;/button&gt;
+&lt;button class=&quot;code&quot; type=&quot;button&quot; aria-label=&quot;Try the wrong code 4 2 7 1&quot;&gt;&lt;span&gt;4&lt;/span&gt;&lt;span&gt;2&lt;/span&gt;&lt;span&gt;7&lt;/span&gt;&lt;span&gt;1&lt;/span&gt;&lt;/button&gt;
+&lt;div class=&quot;cards&quot;&gt;
+  &lt;div class=&quot;card&quot; style=&quot;--i: 0&quot;&gt;Tomato soup&lt;/div&gt;
+  &lt;div class=&quot;card&quot; style=&quot;--i: 1&quot;&gt;Garlic bread&lt;/div&gt;
+  &lt;div class=&quot;card&quot; style=&quot;--i: 2&quot;&gt;Lemon cake&lt;/div&gt;
+&lt;/div&gt;
+&lt;script&gt;
+  // play an animation again: take it off, let the browser notice, put it back
+  const again = (el, run) =&gt; { run(false); void el.offsetWidth; run(true); };
+  const code = document.querySelector('.code'), cards = document.querySelector('.cards');
+  code.onclick = () =&gt; again(code, (on) =&gt; code.classList.toggle('wrong', on));
+  code.onanimationend = () =&gt; code.classList.remove('wrong');
+  document.querySelector('.button').onclick = () =&gt; again(cards, (on) =&gt; { cards.style.display = on ? '' : 'none'; });
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;"></iframe><p class="hint">Press the button, then tap the code.</p></div>
+  <h2>1. The button gives, then springs back</h2>
+  <p>It goes down almost at once and comes back slower, a little too far. That is what makes it feel soft.</p>
+  <div class="code"><button class="copy" type="button">Copy</button><pre tabindex="0"><code>.button { transition: scale .4s cubic-bezier(.34, 1.56, .64, 1); }
+.button:active { scale: .92; transition-duration: .08s; }</code></pre></div>
+  <h2>2. A wrong code shakes</h2>
+  <p>Like a head saying no. Each swing is smaller than the one before.</p>
+  <div class="code"><button class="copy" type="button">Copy</button><pre tabindex="0"><code>.wrong { animation: shake .35s; }
+@keyframes shake {
+  20% { translate: -12px; }
+  40% { translate: 10px; }
+  60% { translate: -7px; }
+  80% { translate: 4px; }
+}</code></pre></div>
+  <h2>3. Cards arrive one by one</h2>
+  <p>Each card waits a moment longer than the one above, so your eyes can keep up.</p>
+  <div class="code"><button class="copy" type="button">Copy</button><pre tabindex="0"><code>.card {
+  animation: arrive .4s cubic-bezier(.2, 0, 0, 1) backwards;
+  animation-delay: calc(var(--i) * 70ms);
+}
+@keyframes arrive { from { opacity: 0; translate: 0 28px; } }</code></pre></div>
+  <h2>The complete code</h2>
+  <p>Paste it into an empty file, save it as tap.html and open it. It needs nothing else.</p>
+  <div class="code"><button class="copy" type="button">Copy</button><pre tabindex="0" id="all"><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;Three motions that feel good to tap&lt;/title&gt;
+&lt;style&gt;
+  body { margin: 0; min-height: 100vh; display: grid; align-content: start; justify-items: center; gap: 18px; padding: 24px 20px; box-sizing: border-box; background: #0f131d; color: #f6f2ea; font: 600 17px system-ui, sans-serif; }
+  button { font: inherit; border: 0; cursor: pointer; }
+
+  /* 1. the button gives, then springs back */
+  .button { min-width: 230px; padding: 18px 28px; border-radius: 18px; background: #ffb547; color: #1d1a17; font-weight: 800; transition: scale .4s cubic-bezier(.34, 1.56, .64, 1); }
+  .button:active { scale: .92; transition-duration: .08s; }
+
+  /* 2. a wrong code shakes */
+  .code { display: flex; gap: 10px; padding: 0; background: none; color: inherit; }
+  .code span { width: 46px; line-height: 56px; border-radius: 12px; background: #24222a; border: 2px solid #34303c; font-size: 24px; }
+  .wrong { animation: shake .35s; }
+  .wrong span { border-color: #ff5a4a; }
+  @keyframes shake {
+    20% { translate: -12px; }
+    40% { translate: 10px; }
+    60% { translate: -7px; }
+    80% { translate: 4px; }
+  }
+
+  /* 3. cards arrive one by one */
+  .cards { width: min(100%, 300px); display: grid; gap: 10px; }
+  .card { padding: 14px 18px; border-radius: 14px; background: #24222a; animation: arrive .4s cubic-bezier(.2, 0, 0, 1) backwards; animation-delay: calc(var(--i) * 70ms); }
+  @keyframes arrive { from { opacity: 0; translate: 0 28px; } }
+
+  @media (prefers-reduced-motion: reduce) { .button, .wrong, .card { animation: none; transition: none; } }
+&lt;/style&gt;
+&lt;!-- ontouchstart: without it, Safari on iPhone ignores :active --&gt;
+&lt;body ontouchstart=&quot;&quot;&gt;
+&lt;button class=&quot;button&quot; type=&quot;button&quot;&gt;Order now&lt;/button&gt;
+&lt;button class=&quot;code&quot; type=&quot;button&quot; aria-label=&quot;Try the wrong code 4 2 7 1&quot;&gt;&lt;span&gt;4&lt;/span&gt;&lt;span&gt;2&lt;/span&gt;&lt;span&gt;7&lt;/span&gt;&lt;span&gt;1&lt;/span&gt;&lt;/button&gt;
+&lt;div class=&quot;cards&quot;&gt;
+  &lt;div class=&quot;card&quot; style=&quot;--i: 0&quot;&gt;Tomato soup&lt;/div&gt;
+  &lt;div class=&quot;card&quot; style=&quot;--i: 1&quot;&gt;Garlic bread&lt;/div&gt;
+  &lt;div class=&quot;card&quot; style=&quot;--i: 2&quot;&gt;Lemon cake&lt;/div&gt;
+&lt;/div&gt;
+&lt;script&gt;
+  // play an animation again: take it off, let the browser notice, put it back
+  const again = (el, run) =&gt; { run(false); void el.offsetWidth; run(true); };
+  const code = document.querySelector('.code'), cards = document.querySelector('.cards');
+  code.onclick = () =&gt; again(code, (on) =&gt; code.classList.toggle('wrong', on));
+  code.onanimationend = () =&gt; code.classList.remove('wrong');
+  document.querySelector('.button').onclick = () =&gt; again(cards, (on) =&gt; { cards.style.display = on ? '' : 'none'; });
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+  <p class="note">Give each card its number in the HTML: style=&quot;--i: 0&quot;, then 1, 2, 3. People who ask for less motion get none.</p>
+  <footer>A new fix every day on <a href="https://www.instagram.com/webin20sec/" rel="noopener">Instagram</a>. <a href="/tips/">Older fixes, all running</a></footer>
+</main>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){ b.addEventListener('click', function(){ var pre = b.nextElementSibling;
+  function done(){ b.textContent = 'Copied'; setTimeout(function(){ b.textContent = 'Copy'; }, 1800); }
+  function byHand(){ var r = document.createRange(), s = getSelection(); r.selectNodeContents(pre); s.removeAllRanges(); s.addRange(r); var ok = false; try { ok = document.execCommand('copy'); } catch (e) {} if (ok) done(); else b.textContent = 'Selected, now copy'; }
+  if (navigator.clipboard) navigator.clipboard.writeText(pre.textContent).then(done, byHand); else byHand(); }); });
+</script>
+</body>
+</html>

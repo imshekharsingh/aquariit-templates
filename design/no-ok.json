@@ -1,0 +1,35 @@
+{
+  "about": "Client 29 Dec 2026 23:31 IST: after a thorough audit of re.toggle, new reels there may go up without his approval, made with study and not rushed. re.toggle only. One line per finished film, written by scripts/no-ok.mjs only after the coordinator has passed that exact film. The line holds the signature of the film, its cover and its post text: change one of them and the line counts for nothing. His own answer in the app always wins (Not fit, hold, channel pause). Rules and code: src/no-ok.js; notes: design/auto-post.md \"Without an OK\".",
+  "on": true,
+  "films_from": "2026-12-29T18:15:00Z",
+  "films": [
+    {
+      "reel": "showreel-toggle-41-goodevening",
+      "sig": "v1798585475406.c1798586131111.t1o1q96g",
+      "at": "2026-12-30T08:58:33.251Z",
+      "how": "pictures checked by the studio, sound not listened to",
+      "passed": "Coordinator 30 Dec: film and cover pass as stored, judged by pictures only; nobody has listened to the sound."
+    },
+    {
+      "reel": "showreel-toggle-45-sundial",
+      "sig": "v1798581799127.c1798583740498.t7xj5fh",
+      "at": "2026-12-30T08:58:33.300Z",
+      "how": "pictures checked by the studio, sound not listened to",
+      "passed": "Coordinator 30 Dec: film and cover pass as stored, judged by pictures only; nobody has listened to the sound."
+    },
+    {
+      "reel": "showreel-toggle-47-hightide",
+      "sig": "v1798601311931.c1798602795737.tbjf726",
+      "at": "2026-12-30T08:58:33.346Z",
+      "how": "pictures checked by the studio, sound not listened to",
+      "passed": "Coordinator 30 Dec: film and cover pass as stored, judged by pictures only; nobody has listened to the sound."
+    },
+    {
+      "reel": "showreel-toggle-44-gravity",
+      "sig": "v1798600417282.c1798602703875.t19a1yey",
+      "at": "2026-12-30T08:58:33.387Z",
+      "how": "pictures checked by the studio, sound not listened to",
+      "passed": "Coordinator 30 Dec: film and cover pass as stored, judged by pictures only; nobody has listened to the sound."
+    }
+  ]
+}

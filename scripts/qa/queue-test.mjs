@@ -4,6 +4,7 @@ import * as W from '../../src/worker.js';
 import { dailyOrder, slotOrder } from '../../src/upload-core.js';
 import { uploadTick } from '../../src/uploads.js';
 import CFG from '../../design/auto-post.json' with { type: 'json' };
+import NO_OK from '../../design/no-ok.json' with { type: 'json' }; NO_OK.on = false;   // the live marks stay out of this test (scripts/qa/no-ok-test.mjs has them)
 const LIVE = JSON.parse(JSON.stringify(CFG.channels.toggle)), AT = '13:00'; for (const k of ['queue_at', 'queue_extra_at', 'queue_slots', 'queue_day_max']) delete CFG.channels.toggle[k];   // the first part tests a queue without a daily time; the timers read this same object
 const fails = [], ok = (m, c, x = '') => { console.log((c ? 'PASS ' : 'FAIL ') + m + (c ? '' : '  -> ' + x)); if (!c) fails.push(m); };
 const MIN = 6e4, H = 60 * MIN, T = (s) => Date.parse(s.replace(' ', 'T') + ':00+05:30'), hm = (ms) => new Date(ms + 5.5 * H).toISOString().slice(5, 16).replace('T', ' ');

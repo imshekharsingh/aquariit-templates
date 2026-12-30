@@ -8187,7 +8187,7 @@
    "source": "plan",
    "wordsPerS": 2.4
   },
-  "askNote": "Same reel with a brighter title, the place on top and no number. Nobody has listened to it yet.",
+  "askNote": "You approved this one before; it asks again because the film changed. New: a brighter title, the place on top (a shop) and no number. The story and the voice are the same. Please play it with sound.",
   "looked": {
    "ok": true,
    "line": "Sort a shop list and every row jumps, so you lose the one you were watching. Two lines make the rows slide instead. Please play it with sound.",
@@ -9548,8 +9548,8 @@
  "showreel-105-menugap": {
   "channel": "web",
   "engine": "blender",
-  "postOn": "2026-12-30",
-  "postAt": "13:00",
+  "postOn": "2027-01-11",
+  "postAt": "12:00",
   "hidden": false,
   "caption": "Why does your dropdown menu close before you reach it? 🫖 You point at the button, move down to the list, and it is gone.\n\nThere is a small gap between the button and the menu. For a moment the mouse is over neither, so the menu thinks you left. An invisible strip above the menu, as tall as the gap, keeps the mouse inside all the way down.\n\n.menu { position: absolute; }\n.menu::before { content: \"\"; position: absolute; inset: -16px 0 100%; }\n\nMake the -16px match your own gap.\n\nSend this to whoever built the menu that runs away.\n\nFollow for a one-line fix every day.\nMenus that open on hover: keep or ban? 👇",
   "aiLabel": false,
@@ -9657,6 +9657,53 @@
   },
   "askNote": "Play it with sound at least once. The studio checked the sound only on meters; nobody has heard it yet."
  },
+ "showreel-153-burgerstairs": {
+  "channel": "web",
+  "postOn": "2027-01-07",
+  "postAt": "12:00",
+  "hidden": false,
+  "looked": {
+   "ok": true,
+   "line": "Coordinator, 30 Dec 2026, 9:03 AM IST: looked at twelve frames of the finished film. Pictures and words pass. Sound judged by the thread's meters only, nobody has listened.",
+   "by": "coordinator 30 Dec 09:03 IST (frames)",
+   "at": "2026-12-30T03:33:00Z"
+  },
+  "askNote": "New trial. Please play it with sound. The studio checked the picture and the cover, but nobody has listened to the sound.",
+  "caption": "Why do these buttons look like stairs? 🍔 Even the tomato takes them one step at a time. 🍅\n\nEvery button sits right under its own list. A longer list pushes its button lower, so three burgers give you three heights.\n\nLet the card stack its parts, and give the button all the room that's left above it:\n\n.card {\n  display: flex;\n  flex-direction: column;\n}\n.button {\n  margin-top: auto;\n}\n\nNow every button stands at the bottom of its card, whatever is on the burger.\n\nThe cards need the same height for this. Side by side in one grid or flex row, they already have it.\n\nSource: MDN, auto margins in flexbox.\n\nFollow for a one-line fix every day.\nWhich one are you adding: one, two or three? 👇",
+  "aiLabel": false,
+  "about": "Rework of the button trial for Wed 6 Jan (audit 30 Dec: the fault in the first picture): three burgers in a food app whose Add buttons hang like stairs; margin-top: auto puts them in one row.",
+  "concept": "Three burgers with one, three and five things on them; a cherry tomato hops down their buttons like stairs, an onion ring pushes one lower, then all stand in one row.",
+  "hashtags": [
+   "#css",
+   "#webdev",
+   "#uidesign",
+   "#flexbox",
+   "#frontend"
+  ],
+  "keywords": [
+   "align buttons at bottom of cards css",
+   "margin-top auto flexbox",
+   "css card button bottom",
+   "flex column push to bottom",
+   "equal height cards buttons",
+   "buttons not aligned cards"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "three burgers whose Add buttons hang like stairs, with a tomato hopping down",
+   "hookType": "question",
+   "lengthS": 20,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.5
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-153-burgerstairs.jpg"
+  }
+ },
  "showreel-107-lineup": {
   "channel": "web",
   "engine": "blender",
@@ -9713,13 +9760,13 @@
  },
  "showreel-106-headshake": {
   "channel": "web",
-  "postOn": "2027-01-09",
+  "postOn": "2027-01-08",
   "postAt": "14:00",
-  "hidden": true,
+  "hidden": false,
   "caption": "Sticky header flickers when you scroll? 📜 You stop at one spot and it flips between tall and short on its own.\n\nIt shrinks past a scroll line. A shorter header makes the page shorter, so the browser moves your scroll position back by the same amount, and now you're above the line again. The header grows, the position moves forward, and round it goes.\n\nGive the page back exactly what the header lost:\n\nheader.short {\n  height: 64px;\n  margin-bottom: 40px;\n}\n\nTall minus short is your margin: 104 - 64 = 40. The page keeps its length, so the header switches once. It really flips many times a second; we slowed it down so you can see it.\n\nWorks on toolbars, tabs and search bars too.\n\nSource: MDN, scroll anchoring. Tested in Chrome, 24 Dec.\n\nSend this to whoever built your header.\n\nFollow for a one-line fix every day.\nWhich bug should we fix next? Tell us in the comments 👇",
   "aiLabel": false,
-  "about": "A sticky header that shrinks past a scroll line switches between tall and short by itself: the shorter header makes the page shorter, the browser moves the scroll position back, that is above the line again, so the header grows. Fix: margin-bottom on the short header, equal to the height it lost. Measured in Chromium 24 Dec 2026: 80 switches without it, 1 with it. Main web reel for Sat 9 Jan.",
-  "concept": "Main web reel Sat 9 Jan, the November look (design/nov-look.md, house web-nov-classic). A cafe menu page under a sticky header that switches between tall and short by itself; the lost 40 px show red under it, a dot slips back over the scroll line; margin-bottom: 40px fills the gap in amber and the header shrinks once and stays.",
+  "about": "A sticky header that shrinks past a scroll line switches between tall and short by itself: the shorter header makes the page shorter, the browser moves the scroll position back, that is above the line again, so the header grows. Fix: margin-bottom on the short header, equal to the height it lost. Measured in Chromium 24 Dec 2026: 80 switches without it, 1 with it. Main web reel for Fri 8 Jan.",
+  "concept": "Main web reel Fri 8 Jan, the November look (design/nov-look.md, house web-nov-classic). A cafe menu page under a sticky header that switches between tall and short by itself; the lost 40 px show red under it, a dot slips back over the scroll line; margin-bottom: 40px fills the gap in amber and the header shrinks once and stays.",
   "hashtags": [
    "#css",
    "#webdesign",
@@ -9756,7 +9803,8 @@
    "line": "A café menu's top bar shrinks and grows again and again while you scroll. One line gives the space back and it stays still. Please play it with sound.",
    "by": "coordinator 29 Dec 16:02 IST (frames)",
    "at": "2026-12-29T10:32:00Z"
-  }
+  },
+  "standsInFor": "showreel-149-groundrun"
  },
  "showreel-107-innerradius": {
   "channel": "web",
@@ -9902,10 +9950,10 @@
  },
  "showreel-110-menuunder": {
   "channel": "web",
-  "postOn": "2026-12-31",
+  "postOn": "2027-01-20",
   "postAt": "14:00",
-  "hidden": false,
-  "caption": "z-index not working? 😤 The menu opens under the card, even at z-index: 9999. You add another 9 and nothing moves.\n\nA sticky header is its own little stack. The menu's 9999 only competes with things inside that header. Outside, the page compares the header with the card, and the header has no number. The card comes later, so it wins.\n\nNumber the header, not the menu:\n\nheader {\n  position: sticky;\n  z-index: 1;\n}\n\nThe header goes one step up and the menu goes with it. If your card has its own z-index, give the header a higher one.\n\nWorks on popups, tooltips and dropdowns.\n\nSource: MDN, stacking context.\n\nSend this to whoever typed 9999.\n\nFollow for a one-line fix every day.\nWhat's the highest z-index you've ever typed? 👇",
+  "hidden": true,
+  "caption": "z-index not working? 😤 The menu opens under the card, even at z-index: 9999. You add another 9 and nothing moves.\n\nA sticky header is its own little stack. The menu's 9999 only competes with things inside that header. Outside, the page compares the header with the card, and the header has no number. The card comes later, so it wins.\n\nNumber the header, not the menu:\n\nheader {\n  position: sticky;\n  z-index: 1;\n}\n\nThe header goes one step up and the menu goes with it. If your card has its own z-index, give the header a higher one.\n\nWorks on popups, tooltips and dropdowns.\n\nSource: MDN, stacking context.\n\nFollow for a one-line fix every day.\nWhat's the highest z-index you've ever typed? 👇",
   "aiLabel": false,
   "about": "A menu with z-index 9999 still opens under the card, because the number only counts inside its sticky header and the header has none. Fix: z-index: 1 on the header. Main web reel for Sun 3 Jan.",
   "concept": "Main web reel Thu 31 Dec, the November look (design/nov-look.md, house web-nov-classic). One flat shop page: the menu opens under a card again and again although its z-index climbs to 9999, a red dashed line marks the hidden part; z-index: 1 on the header and the same menu opens on top.",
@@ -9939,14 +9987,7 @@
   "cover": {
    "image": "scripts/cover/art/showreel-110-menuunder.jpg"
   },
-  "looked": {
-   "ok": true,
-   "line": "Looked at in frames: the menu is stuck under the card from the first moment, the fix is one line, and the menu then opens on top. Nobody has listened to it yet, so please play it with sound.",
-   "by": "coordinator 28 Dec 18:23 IST (frames)",
-   "at": "2026-12-28T12:53:52Z"
-  },
-  "askNote": "Meant to replace the rounded corners reel you approved for Thursday. Approve this one and the rounded corners reel stays back by itself; only one goes up. If you don't, the rounded corners reel goes up as planned. Please play it with sound: nobody has listened to it yet.",
-  "standsInFor": "showreel-136-nightphone"
+  "askNote": "Kept as a spare: it needs a new day and a render without its number."
  },
  "showreel-111-ringstart": {
   "channel": "web",
@@ -10842,6 +10883,53 @@
    "at": "2026-12-26T08:10:00+05:30"
   },
   "askNote": "Play it with sound at least once. The studio checked the sound only on meters; nobody has heard it yet."
+ },
+ "showreel-148-noheads": {
+  "channel": "web",
+  "postOn": "2027-01-01",
+  "postAt": "12:00",
+  "hidden": false,
+  "looked": {
+   "ok": true,
+   "line": "Coordinator, 30 Dec 2026, 8:12 AM IST: looked at twelve frames of the finished film. Pictures and words pass. Sound judged by the thread's meters only, nobody has listened.",
+   "by": "coordinator 30 Dec 08:12 IST (frames)",
+   "at": "2026-12-30T02:42:00Z"
+  },
+  "askNote": "New trial. Please play it with sound. The studio checked the picture and the cover, but nobody has listened to the sound.",
+  "caption": "Where did everyone's heads go? 📸 The dog looks great, though. 🐶\n\nThe photo is tall, the space in the app is wide. So the app keeps the middle and cuts the top and the bottom. In a photo of people, the faces are at the top.\n\nOne line tells it what to keep:\n\n.photo {\n  object-fit: cover;\n  object-position: top;\n}\n\nobject-fit: cover fills the space. object-position says which part stays. Leave it out and you get the middle.\n\nIs the face lower down? Use numbers: object-position: 50% 20%; keeps a spot a little under the top.\n\nSource: MDN, object-position.\n\nFollow for a one-line fix every day.\nWho always gets cut off in your family photos? 👇",
+  "aiLabel": false,
+  "about": "Web trial for Mon 4 Jan, our own idea in place of the share menu: a photo app keeps only the middle of a tall family photo, so everyone loses their head; one line keeps the top.",
+  "concept": "A family photo at New Year in a photo app: three people cut off above the smile, the dog perfectly in view; the whole photo appears behind the frame, the frame moves to the top, and half the dog is left.",
+  "hashtags": [
+   "#css",
+   "#webdev",
+   "#uidesign",
+   "#photos",
+   "#frontend"
+  ],
+  "keywords": [
+   "object-position css",
+   "object-fit cover cuts off head",
+   "image cropped wrong css",
+   "css crop image from top",
+   "profile photo cropped",
+   "object-fit cover position"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "three people cut off above the smile and a dog perfectly in view",
+   "hookType": "question",
+   "lengthS": 20,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.5
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-148-noheads.jpg"
+  }
  },
  "showreel-115-chatup": {
   "channel": "web",
@@ -12201,7 +12289,8 @@
    "line": "Frames of the stored final passed; judged on frames, not on sound",
    "by": "coordinator",
    "at": "2026-12-25T11:58:34Z"
-  }
+  },
+  "standsInFor": "showreel-story-21-baker"
  },
  "showreel-toggle-11-airplane-mode": {
   "channel": "toggle",
@@ -12532,13 +12621,13 @@
  },
  "showreel-119-picknudge": {
   "channel": "web",
-  "postOn": "2027-01-06",
+  "postOn": "2027-01-20",
   "postAt": "14:00",
-  "hidden": false,
-  "caption": "Layout shifts when you select a card? 🍿 The picked card gets a border, and a border is part of the box. So the card grows, and everything below it moves.\n\nBorder vs outline: use an outline here.\n\n.card.picked {\n  outline: 3px solid gold;\n}\n\nAn outline never takes up space, so nothing has to move. It follows your rounded corners too.\n\nKeep a different outline for keyboard focus, so people can still tell the two apart.\n\nWorks on sizes, plans and photos.\n\nSource: MDN, outline.\n\nSend this to whoever built your shop.\n\nFollow for a one-line fix every day.\nWhich should we fix first: the Send button you tap twice, or FAQ answers that pile up? 👇",
+  "hidden": true,
+  "caption": "Layout shifts when you select a card? 🍿 The picked card gets a border, and a border is part of the box. So the card grows, and everything below it moves.\n\nBorder vs outline: use an outline here.\n\n.card.picked {\n  outline: 3px solid gold;\n}\n\nAn outline never takes up space, so nothing has to move. It follows your rounded corners too.\n\nKeep a different outline for keyboard focus, so people can still tell the two apart.\n\nWorks on sizes, plans and photos.\n\nSource: MDN, outline.\n\nFollow for a one-line fix every day.\nWhich should we fix first: the Send button you tap twice, or FAQ answers that pile up? 👇",
   "aiLabel": false,
-  "about": "The picked card gets a border, so it grows and pushes the cards below. Fix: an outline, which takes no space. Main web reel for Wed 6 Jan.",
-  "concept": "Main web reel Wed 6 Jan, the November look (design/nov-look.md, house web-nov-classic). Two sets of popcorn sizes side by side: the same pick shoves one set and leaves the other still; then one set, the border that takes space, and the outline that does not.",
+  "about": "The picked card gets a border, so it grows and pushes the cards below. Fix: an outline, which takes no space. Main web reel for Wed 20 Jan (spare, no fixed day).",
+  "concept": "Main web reel Wed 20 Jan (spare, no fixed day), the November look (design/nov-look.md, house web-nov-classic). Two sets of popcorn sizes side by side: the same pick shoves one set and leaves the other still; then one set, the border that takes space, and the outline that does not.",
   "hashtags": [
    "#css",
    "#uidesign",
@@ -12569,13 +12658,7 @@
   "cover": {
    "image": "scripts/cover/art/showreel-119-picknudge.jpg"
   },
-  "looked": {
-   "ok": true,
-   "line": "Looked at in frames: the cards push each other down when you pick one, then stay put. Nobody has listened to it yet, so please play it with sound.",
-   "by": "coordinator 28 Dec 19:57 IST (frames)",
-   "at": "2026-12-28T14:27:02Z"
-  },
-  "askNote": "New film for this day: the whole title is bright from the first frame. Please play it with sound: nobody has listened to it yet."
+  "askNote": "Earlier version of the popcorn film, kept as a spare."
  },
  "showreel-135-popcornpick": {
   "channel": "web",
@@ -12622,7 +12705,8 @@
    "line": "Looked at one frame per second on 29 Dec, 11:38 AM IST: words readable, the jump and the fix are clear, no visible faults. Sound not heard.",
    "by": "coordinator 29 Dec 11:38 IST (frames)",
    "at": "2026-12-29T06:08:05Z"
-  }
+  },
+  "standsInFor": "showreel-158-popcornfall"
  },
  "showreel-tech-air-purifier": {
   "channel": "tech",
@@ -12740,10 +12824,10 @@
  },
  "showreel-120-samewait": {
   "channel": "web",
-  "postOn": "2027-01-08",
+  "postOn": "2027-01-20",
   "postAt": "14:00",
-  "hidden": false,
-  "caption": "You're waiting for a download. Two bars, the same seconds: why does one feel shorter? ⏳ Its stripes run backwards, against the fill, and slow down near the end.\n\nIn a small 2010 study with 20 volunteers, a striped progress bar of 5.6 seconds felt as long as a plain bar of 5 seconds. About ten percent, for free.\n\n.bar {\n  background: repeating-linear-gradient(115deg,\n    #c97a17 0 22px, #ffb547 22px 52px);\n  background-size: 200% 100%;\n  animation: stripes 5s ease-out;\n}\n@keyframes stripes {\n  to { background-position: 100% 0; }\n}\n\nMatch the 5s to your usual wait. Nothing loads faster, so fix a slow page first. And switch the stripes off for people who ask for reduced motion.\n\nWorks on uploads, downloads and checkouts.\n\nSource: Harrison, Yeo and Hudson, \"Faster Progress Bars\", CHI 2010 (numbers as reported by SBS and Gizmodo).\n\nSend this to whoever made you wait.\n\nFollow for a one-line fix every day.\nWhich one felt shorter? 👇",
+  "hidden": true,
+  "caption": "You're waiting for a download. Two bars, the same seconds: why does one feel shorter? ⏳ Its stripes run backwards, against the fill, and slow down near the end.\n\nIn a small 2010 study with 20 volunteers, a striped progress bar of 5.6 seconds felt as long as a plain bar of 5 seconds. About ten percent, for free.\n\n.bar {\n  background: repeating-linear-gradient(115deg,\n    #c97a17 0 22px, #ffb547 22px 52px);\n  background-size: 200% 100%;\n  animation: stripes 5s ease-out;\n}\n@keyframes stripes {\n  to { background-position: 100% 0; }\n}\n\nMatch the 5s to your usual wait. Nothing loads faster, so fix a slow page first. And switch the stripes off for people who ask for reduced motion.\n\nWorks on uploads, downloads and checkouts.\n\nSource: Harrison, Yeo and Hudson, \"Faster Progress Bars\", CHI 2010 (numbers as reported by SBS and Gizmodo).\n\nFollow for a one-line fix every day.\nWhich one felt shorter? 👇",
   "aiLabel": false,
   "about": "Two loading bars take the same time; stripes that run backwards and slow down make one feel about ten percent shorter in a small 2010 study. Main web reel for Fri 8 Jan.",
   "concept": "Main web reel Fri 8 Jan, the November look (design/nov-look.md, house web-nov-classic). Two loading bars that start and finish together; on one the stripes run backwards and slow down near the end, and it feels shorter.",
@@ -12777,13 +12861,7 @@
   "cover": {
    "image": "scripts/cover/art/showreel-120-samewait.jpg"
   },
-  "looked": {
-   "ok": true,
-   "line": "Looked at in frames: two bars finish together, and the striped one is there to feel quicker. It says plainly that this comes from one small study. Nobody has listened to it yet, so please play it with sound.",
-   "by": "coordinator 28 Dec 19:57 IST (frames)",
-   "at": "2026-12-28T14:27:02Z"
-  },
-  "askNote": "New film for this day: the whole title is bright from the first frame. Please play it with sound: nobody has listened to it yet."
+  "askNote": "Spare: a trial on 5 Jan makes the same point."
  },
  "showreel-toggle-13-lion": {
   "channel": "toggle",
@@ -13069,10 +13147,10 @@
  },
  "showreel-124-popvanish": {
   "channel": "web",
-  "postOn": "2027-01-01",
+  "postOn": "2027-01-20",
   "postAt": "14:00",
-  "hidden": false,
-  "caption": "Popup fades in but vanishes when you close it? 🍜 Your fade is there, it just never gets seen.\n\nThe moment a popup closes, the browser sets it to display: none. It's gone in the first frame, so there is nothing left to fade.\n\nLet display wait for the fade:\n\n.popup {\n  opacity: 0;\n  transition: .4s allow-discrete;\n}\n.popup[open] {\n  opacity: 1;\n}\n\nNow it stays on the page until the fade is done. Works on dialogs, menus and messages that open and close with display.\n\nWant it to fade in too? Add @starting-style with opacity: 0, as in our earlier popup reel.\n\nWorks in Chrome, Edge and Safari 18. In Firefox it still closes at once, nothing breaks.\n\nSource: MDN, transition-behavior.\n\nSend this to whoever builds your popups.\n\nFollow for a one-line fix every day.\nWhat should we fix next? Tell us what bugs you on your phone 👇",
+  "hidden": true,
+  "caption": "Popup fades in but vanishes when you close it? 🍜 Your fade is there, it just never gets seen.\n\nThe moment a popup closes, the browser sets it to display: none. It's gone in the first frame, so there is nothing left to fade.\n\nLet display wait for the fade:\n\n.popup {\n  opacity: 0;\n  transition: .4s allow-discrete;\n}\n.popup[open] {\n  opacity: 1;\n}\n\nNow it stays on the page until the fade is done. Works on dialogs, menus and messages that open and close with display.\n\nWant it to fade in too? Add @starting-style with opacity: 0, as in our earlier popup reel.\n\nWorks in Chrome, Edge and Safari 18. In Firefox it still closes at once, nothing breaks.\n\nSource: MDN, transition-behavior.\n\nFollow for a one-line fix every day.\nWhat should we fix next? Tell us what bugs you on your phone 👇",
   "aiLabel": false,
   "about": "Popup that fades in but vanishes on close: display none hides the fade; transition allow-discrete keeps it until the fade is over. Main web reel for Fri 1 Jan.",
   "concept": "Main web reel Fri 1 Jan, the November look (design/nov-look.md, house web-nov-classic). A table booking popup opens softly and is gone in one frame on Close; with allow-discrete it stays until its fade is done.",
@@ -13107,21 +13185,14 @@
   "cover": {
    "image": "scripts/cover/art/showreel-124-popvanish.jpg"
   },
-  "looked": {
-   "ok": true,
-   "line": "Looked at in frames: you see the popup cut off, then fade, with the two times side by side. Nobody has listened to it yet, so please play it with sound.",
-   "by": "coordinator 28 Dec 19:20 IST (frames)",
-   "at": "2026-12-28T13:50:29Z"
-  },
-  "askNote": "New film for this day: the whole title is bright from the first frame. Please play it with sound: nobody has listened to it yet.",
-  "standsInFor": "showreel-133-easyslide"
+  "askNote": "Kept as a spare: it needs a new day and a render without its number."
  },
  "showreel-125-darkhalf": {
   "channel": "web",
-  "postOn": "2026-12-30",
+  "postOn": "2027-01-20",
   "postAt": "14:00",
-  "hidden": false,
-  "caption": "Dark mode done, but your form fields are still white? 🌙 You painted the background. You didn't paint the date, the list, the tick box or the scroll bar.\n\nThe browser draws those, and it thinks your page is light until you say otherwise:\n\n:root {\n  color-scheme: dark;\n}\n\nNow it draws them dark too, with no extra styling. Anything you gave your own colours stays as you made it.\n\nPage has a light and a dark version? Use color-scheme: light dark, and it follows the visitor's setting.\n\nWorks in every major browser.\n\nSource: MDN, color-scheme.\n\nSend this to whoever built your dark mode.\n\nFollow for a one-line fix every day.\nWhat should we fix next? Tell us what bugs you on your phone 👇",
+  "hidden": true,
+  "caption": "Dark mode done, but your form fields are still white? 🌙 You painted the background. You didn't paint the date, the list, the tick box or the scroll bar.\n\nThe browser draws those, and it thinks your page is light until you say otherwise:\n\n:root {\n  color-scheme: dark;\n}\n\nNow it draws them dark too, with no extra styling. Anything you gave your own colours stays as you made it.\n\nPage has a light and a dark version? Use color-scheme: light dark, and it follows the visitor's setting.\n\nWorks in every major browser.\n\nSource: MDN, color-scheme.\n\nFollow for a one-line fix every day.\nWhat should we fix next? Tell us what bugs you on your phone 👇",
   "aiLabel": false,
   "about": "Dark page with white fields: the browser draws the date, list, tick box and scroll bar and thinks the page is light; color-scheme: dark. Main web reel for Thu 7 Jan, second result-first opening.",
   "concept": "Main web reel Wed 30 Dec, the November look (design/nov-look.md, house web-nov-classic). A dark cabin booking page, fine for a second; the picture runs back and the date, the list, the tick box and the note turn white; color-scheme: dark turns them dark again.",
@@ -13156,14 +13227,7 @@
   "cover": {
    "image": "scripts/cover/art/showreel-125-darkhalf.jpg"
   },
-  "looked": {
-   "ok": true,
-   "line": "Looked at in frames: four parts of a dark page flash white within the first second, one line fixes it, and they turn dark one by one. Nobody has listened to it yet, so please play it with sound.",
-   "by": "coordinator 28 Dec 19:06 IST (frames)",
-   "at": "2026-12-28T13:36:40Z"
-  },
-  "askNote": "Meant to replace the shaking header reel you approved for Wednesday. Approve this one and the shaking header reel stays back by itself; only one goes up. If you don't, the shaking header reel goes up as planned. Please play it with sound: nobody has listened to it yet.",
-  "standsInFor": "showreel-138-tvcinema"
+  "askNote": "Same story as the phone at night film (136), kept as a spare."
  },
  "showreel-127-goodtap": {
   "channel": "web",
@@ -13268,6 +13332,53 @@
    "line": "The cause reads clearly in the swing shot, the retie can be followed step by step, and the bow lying across the shoe is an obvious before and after.",
    "by": "coordinator 27 Dec 17:24 IST (picture, not sound)",
    "at": "2026-12-27T11:54:01Z"
+  }
+ },
+ "showreel-147-cookiebar": {
+  "channel": "web",
+  "postOn": "2027-01-06",
+  "postAt": "12:00",
+  "hidden": false,
+  "looked": {
+   "ok": true,
+   "line": "The cookie bar covers the last line of a hotel booking, however far you scroll. One line brings it out: the pool is closed. Please play it with sound.",
+   "by": "coordinator 29 Dec 22:33 IST (frames)",
+   "at": "2026-12-29T17:03:00Z"
+  },
+  "askNote": "New trial. Please play it with sound. The studio checked the picture and the cover, but nobody has listened to the sound.",
+  "caption": "What is this cookie bar hiding? 🍪 The one line that matters: the pool is closed all week. 🦩\n\nYou scroll to the very end of your booking, and the last line stops right under the bar. Pull a little further and it peeks out, then slides back.\n\nThe bar floats over the page, so the page doesn't know it's there. Leave room at the bottom, as high as the bar:\n\nbody {\n  padding-bottom: 80px;\n}\n\n80px is the height of our bar, use yours. If the text wraps to two lines on a small phone, take that height. And take the room away again once someone closes the bar.\n\nJust press OK? Sure, but a bar shouldn't hide anything before you've answered it.\n\nWorks for chat buttons and \"Buy now\" bars too.\n\nSource: MDN, padding-bottom.\n\nFollow for a one-line fix every day.\nA cookie bar. A, at the top, or B, at the bottom? 👇",
+  "aiLabel": false,
+  "about": "Web trial for Sun 3 Jan, fifth of six from an outside list of ideas: a cookie bar covers the last line of a hotel booking even at the end of the page; room under the page, as high as the bar, lets it scroll out.",
+  "concept": "A hotel booking on a phone with a pool and a flamingo swim ring; the cookie bar hides the last line, and it turns out to say the pool is closed all week.",
+  "hashtags": [
+   "#css",
+   "#webdev",
+   "#uidesign",
+   "#cookies",
+   "#frontend"
+  ],
+  "keywords": [
+   "cookie banner covers content css",
+   "padding bottom fixed footer",
+   "fixed bar hides last line",
+   "sticky footer overlaps content",
+   "cookie bar css",
+   "position fixed bottom bar content hidden"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a flamingo swim ring in a pool above a cookie bar with a line peeking out from under it",
+   "hookType": "question",
+   "lengthS": 20,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.5
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-147-cookiebar.jpg"
   }
  },
  "showreel-129-clockhand": {
@@ -13413,7 +13524,7 @@
  },
  "showreel-145-cutdot": {
   "channel": "web",
-  "postOn": "2027-01-01",
+  "postOn": "2027-01-04",
   "postAt": "12:00",
   "hidden": false,
   "looked": {
@@ -13460,7 +13571,7 @@
  },
  "showreel-136-badgespill": {
   "channel": "web",
-  "postOn": "2027-01-01",
+  "postOn": "2027-01-12",
   "postAt": "12:00",
   "hidden": false,
   "looked": {
@@ -13630,7 +13741,7 @@
   "note": "29 Dec 2026: made by thread 'Run One Last Thing', which sends the video, cover and words. Uploads only on the client's approval in the app. The office fridge keeps this day until this film is approved.",
   "postOn": "2027-01-08",
   "postAt": "13:00",
-  "hidden": true,
+  "hidden": false,
   "aiLabel": false,
   "caption": "The baker can't count.\nOne coin too many, every single day.\n\nA short animated story about a girl, a baker and a sweet bun.\n\nFollow for another small story.\nWho was quietly kind to you when you were small?",
   "concept": "One Last Thing Nº 21: a baker gives a girl one coin too many every day, and she secretly puts it back. On Saturday he lays the five coins in a row: the price of the bun she only ever looked at. He could count all along.",
@@ -13651,6 +13762,12 @@
   ],
   "cover": {
    "image": "scripts/cover/art/showreel-story-21-baker.jpg"
+  },
+  "looked": {
+   "ok": true,
+   "line": "Looked at the finished film, one picture a second. Pictures pass. Sound judged by the thread's meters only, nobody has listened.",
+   "by": "coordinator",
+   "at": "2026-12-30T02:03:26Z"
   },
   "askNote": "Please play this one with sound. All its sounds are real recordings, and the studio could only check them on meters."
  },
@@ -15017,7 +15134,56 @@
    "by": "coordinator 28 Dec 19:20 IST (frames)",
    "at": "2026-12-28T13:50:29Z"
   },
-  "askNote": "New reel. It corrects our November tip, and the caption says so. The 40 px comes from the test on your iPhone. Please play it with sound: nobody has listened to it yet."
+  "askNote": "New reel. It corrects our November tip, and the caption says so. The 40 px comes from the test on your iPhone. Please play it with sound: nobody has listened to it yet.",
+  "standsInFor": "showreel-152-thumbmiss"
+ },
+ "showreel-152-thumbmiss": {
+  "channel": "web",
+  "postOn": "2027-01-03",
+  "postAt": "14:00",
+  "hidden": false,
+  "caption": "You tap Book, and you call the hotel instead 📱 It isn't your thumb. While you scroll, the browser's bar shrinks, and on many pages the photo at the top grows into the free space. Everything at its foot jumps down, just as you tap.\n\nOn the iPhone we tested, the button moved 40 px in one jump.\n\nIf you built it, one value fixes it. The usual height for a full-screen photo is 100dvh, and it follows the bar. This one ignores it:\n\n.photo {\n  height: 100svh;\n}\n\nIn the same test the button moved 0 px. The trade: once the bar is small, a strip of the next section shows below your photo.\n\nIn November we told you to use 100dvh. For a photo with buttons on it, we'd pick svh now.\n\nWorks in every major browser.\n\nSource: MDN, viewport units.\n\nFollow for a one-line fix every day.\nWhat did you last tap by accident? 👇",
+  "aiLabel": false,
+  "about": "On a hotel page the browser's bar shrinks while you scroll, the Book button jumps down 40 px and the thumb taps Call. Fix: height 100svh instead of 100dvh. Main web reel for Sun 3 Jan.",
+  "concept": "Main web reel Sun 3 Jan, one real 3D object: a phone on a train table at night, lamps passing outside. The Book button jumps from under the thumb, the thumb hits Call and the hotel rings; one value later the button stays and the room is booked.",
+  "hashtags": [
+   "#css",
+   "#webdev",
+   "#mobiledesign",
+   "#frontend",
+   "#webdesign"
+  ],
+  "keywords": [
+   "100dvh vs 100svh",
+   "css viewport units",
+   "button moves when scrolling mobile",
+   "layout shift mobile",
+   "svh css",
+   "web design",
+   "css"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a phone on a train table; the Book button jumps from under the thumb and the thumb calls the hotel; then the button stays",
+   "hookType": "question",
+   "lengthS": 22,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.7
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-152-thumbmiss.jpg"
+  },
+  "askNote": "This is the one to approve for Sunday: the thumb misses Book and calls the hotel. The older film for this day (100dvh) only goes up if you approve that one and not this. Please play it with sound: nobody has listened to it yet.",
+  "looked": {
+   "ok": true,
+   "line": "Coordinator, 30 Dec 2026, 9:11 AM IST: looked at the finished film, one picture a second plus the opening frames. Pictures and words pass. Sound judged by the thread's meters only, nobody has listened.",
+   "by": "coordinator 30 Dec 9:11 IST (frames)",
+   "at": "2026-12-30T03:41:00Z"
+  }
  },
  "showreel-126-glasswords": {
   "channel": "web",
@@ -15301,7 +15467,8 @@
    "line": "You want 21 degrees and get 24, because your finger hides the number. Three small motions fix it. Please play it with sound. Looked at 29 Dec, 3:02 PM IST.",
    "by": "coordinator 29 Dec 15:02 IST (frames)",
    "at": "2026-12-29T09:55:00Z"
-  }
+  },
+  "standsInFor": "showreel-150-hiddendegree"
  },
  "showreel-toggle-37-sketch-lamp": {
   "channel": "toggle",
@@ -15583,13 +15750,14 @@
    "line": "Late at night in bed, dark mode goes on, but four boxes still shine. One line fixes all of them. Please play it with sound. Looked at 29 Dec, 3:04 PM IST.",
    "by": "coordinator 29 Dec 15:04 IST (frames)",
    "at": "2026-12-29T09:34:00Z"
-  }
+  },
+  "standsInFor": "showreel-151-nightglare"
  },
  "showreel-151-nightglare": {
   "channel": "web",
   "postOn": "2026-12-31",
   "postAt": "14:00",
-  "hidden": true,
+  "hidden": false,
   "caption": "Turn the brightness down, and you can't read the booking page. Turn it up, and four boxes glare at you again 🌙\n\nDark mode is on. The app painted its own page dark, but the date, the list, the tick box and the scroll bar are drawn by your browser, and nobody told it the page is dark.\n\nIf you built it, one line fixes all four:\n\n:root {\n  color-scheme: dark;\n}\n\nPage has a light and a dark version? Use color-scheme: light dark, and it follows the visitor's setting. Anything you gave your own colours stays as you made it.\n\nWorks in every major browser.\n\nSource: MDN, color-scheme.\n\nFollow for a one-line fix every day.\nWhat bugs you on your phone at night? 👇",
   "aiLabel": false,
   "about": "In bed with dark mode on, four boxes still glare. Turning the brightness down makes the page unreadable, turning it up brings the glare back. Fix: color-scheme: dark. Main web reel for Thu 31 Dec.",
@@ -15625,7 +15793,13 @@
   "cover": {
    "image": "scripts/cover/art/showreel-151-nightglare.jpg"
   },
-  "askNote": "New version of Thursday's dark mode film, made after this morning's audit: something new happens every three seconds. It takes the slot only if you approve it; otherwise the one you approved goes up. Please play it with sound: nobody has listened to it yet."
+  "askNote": "New version of Thursday's dark mode film, made after this morning's audit: something new happens every three seconds. It takes the slot only if you approve it; otherwise the one you approved goes up. Please play it with sound: nobody has listened to it yet.",
+  "looked": {
+   "ok": true,
+   "line": "Coordinator, 30 Dec 2026, 8:45 AM IST: looked at the finished film, one picture a second plus the opening frames. Pictures and words pass. Sound judged by the thread's meters only, nobody has listened.",
+   "by": "coordinator 30 Dec 8:45 IST (frames)",
+   "at": "2026-12-30T03:15:00Z"
+  }
  },
  "showreel-aquarii-1-busiest-day": {
   "channel": "aquarii",
@@ -16213,10 +16387,15 @@
   "note": "29 Dec 2026, thread 'Run Tech': made in Blender. Uploads only on the client's approval in the app.",
   "postOn": "2027-01-10",
   "postAt": "14:00",
-  "hidden": true,
-  "status": "finishing",
+  "hidden": false,
+  "looked": {
+   "ok": true,
+   "line": "Coordinator, 30 Dec 2026, 8:52 AM IST: looked at the finished film, one picture a second. Pictures and words pass. Sound judged by the thread's meters only, nobody has listened.",
+   "by": "coordinator",
+   "at": "2026-12-30T03:22:00Z"
+  },
   "aiLabel": false,
-  "caption": "How to use an electric toothbrush: hold it still on each tooth and let it do the scrubbing. 🪥\n\nTonight, try this:\n1. Rest the head on one tooth. Wait a few seconds, then move to the next one.\n2. Don't press. Brushing too hard can wear your teeth down. Some brushes light up when you push too much.\n3. Do the outside, the inside and the chewing side.\n4. Take two minutes in all, twice a day.\n\nGood to know:\nThis is for brushes with a small round head that turns. A sonic brush has a long head, and you guide it slowly along, still without scrubbing. Your brush's manual has the last word.\nSore or bleeding gums that don't get better? Ask your dentist.\n\nThe teeth in the video are a model, and the cleaning is speeded up. It is not a result you can expect in seconds.\n\nNot sponsored. Sources: Oral Health Victoria, Which?, Oral-B, Philips and the NHS.\n\nFollow to get more out of the gadgets you already own.\nTonight, notice your arm: does it still scrub? Tell us below. 👇",
+  "caption": "How to use an electric toothbrush: hold it still on each tooth and let it do the scrubbing. 🪥\n\nTonight, try this:\n1. Rest the head on one tooth. Wait a few seconds, then move to the next one.\n2. Don't press. Brushing too hard can wear away the enamel that protects your teeth (Which?). Some brushes light up when you push too much.\n3. Do the outside, the inside and the chewing side.\n4. Take two minutes in all, twice a day.\n\nGood to know:\nThis is for brushes with a small round head that turns. A sonic brush has a long head, and you guide it slowly along, still without scrubbing. Your brush's manual has the last word.\nSore or bleeding gums that don't get better? Ask your dentist.\n\nThe teeth in the video are a model, and the cleaning is speeded up. It is not a result you can expect in seconds.\n\nNot sponsored. Sources: Which?, Oral-B, Philips, Oral Health Victoria and the NHS.\n\nFollow to get more out of the gadgets you already own.\nTonight, notice your arm: does it still scrub? Tell us below. 👇",
   "about": "How to hold an electric toothbrush: still on each tooth, no pressing, two minutes in all.",
   "keywords": [
    "how to use an electric toothbrush",
@@ -16239,8 +16418,8 @@
     "url": "https://www.ohv.org.au/oral-health-advice/dental-health-advice/how-to-brush-with-an-electric-tooth-brush"
    },
    {
-    "title": "which.co.uk: How to brush with an electric toothbrush",
-    "url": "https://trustedtraders.which.co.uk/reviews/electric-toothbrushes/article/how-to-brush-with-an-electric-toothbrush-aErdG2X9AuRB"
+    "title": "which.co.uk: How to buy the best electric toothbrush",
+    "url": "https://www.which.co.uk/reviews/electric-toothbrushes/article/how-to-buy-the-best-electric-toothbrush-a1OgB5B4gCTy"
    },
    {
     "title": "oralb.com: How to brush your teeth properly",
@@ -16249,6 +16428,10 @@
    {
     "title": "usa.philips.com: How to brush your teeth",
     "url": "https://www.usa.philips.com/c-e/pe/oral-healthcare-articles/everyday-routines/how-to-brush-your-teeth.html"
+   },
+   {
+    "title": "nhs.uk: How to keep your teeth clean",
+    "url": "https://www.nhs.uk/live-well/healthy-teeth-and-gums/how-to-keep-your-teeth-clean/"
    }
   ],
   "cover": {
@@ -16319,8 +16502,13 @@
   "note": "29 Dec 2026, thread 'Run Tech': made in Blender. Uploads only on the client's approval in the app.",
   "postOn": "2027-01-11",
   "postAt": "14:00",
-  "hidden": true,
-  "status": "finishing",
+  "hidden": false,
+  "looked": {
+   "ok": true,
+   "line": "Coordinator, 30 Dec 2026, 8:52 AM IST: looked at the finished film, one picture a second. Pictures and words pass. Sound judged by the thread's meters only, nobody has listened.",
+   "by": "coordinator",
+   "at": "2026-12-30T03:22:00Z"
+  },
   "aiLabel": false,
   "caption": "Is your smartwatch heart rate wrong? It may just be too loose. ⌚\n\nA watch reads your pulse with light through the skin. When it bounces, light gets in and the number can jump.\n\nBefore a run:\n1. Slide it about two fingers above the wrist bone.\n2. Tighten the strap one notch. Snug, not painful.\n3. Shake your arm. If the watch moves, it is still too loose.\n4. After the run, loosen it again.\n\nIn Which? tests, smartwatches were wrong by 3% on average at rest and by 6% on a run, compared with a chest strap.\n\nGood to know:\nCold skin makes the pulse harder to read, so warm up for a few minutes first.\nA watch is not a medical device. Worried about your heart? Ask a doctor.\n\nThe watches and their numbers in the video are made up to show the idea.\n\nNot sponsored. Sources: Which?, Garmin and Apple.\n\nFollow to get more out of the gadgets you already own.\nShake your arm now: did your watch move? 👇",
   "about": "Why a loose smartwatch shows the wrong heart rate, and how to wear it for a run.",
@@ -16425,10 +16613,15 @@
   "note": "29 Dec 2026, thread 'Run Tech': made in Blender. Uploads only on the client's approval in the app.",
   "postOn": "2027-01-12",
   "postAt": "14:00",
-  "hidden": true,
-  "status": "finishing",
+  "hidden": false,
+  "looked": {
+   "ok": true,
+   "line": "Coordinator, 30 Dec 2026, 8:52 AM IST: looked at the finished film, one picture a second. Pictures and words pass. Sound judged by the thread's meters only, nobody has listened.",
+   "by": "coordinator",
+   "at": "2026-12-30T03:22:00Z"
+  },
   "aiLabel": false,
-  "caption": "Do blue light glasses work for tired eyes? They may not help. 👓\n\nA Cochrane review looked at 17 trials. Over a short time, blue light glasses may make no difference to tired eyes compared with plain lenses. The trials were small, so nobody can be sure yet.\n\nWhat eye doctors suggest instead:\n1. Every 20 minutes, look at something about 20 feet (6 m) away, for 20 seconds.\n2. Blink on purpose. We blink less when we stare at a screen, and eyes dry out.\n3. Sit about an arm's length from the screen, and look slightly down at it.\n\nGood to know:\nAlready own a pair? Wear them if you like them. Check what you own before you buy new.\nEyes still sore, red or blurry after a few days? See an eye doctor.\n\nThe eyes in the video are models.\n\nNot sponsored. Sources: Cochrane review 2023 and the American Academy of Ophthalmology.\n\nFollow to get more out of the gadgets you already own.\nLook up for 20 seconds now. What is the furthest thing you can see? 👇",
+  "caption": "Do blue light glasses work for tired eyes? They may not help. 👓\n\nA Cochrane review looked at 17 trials. Over a short time, blue light glasses may make no difference to tired eyes compared with plain lenses. The trials were small, so nobody can be sure yet.\n\nWhat eye doctors suggest instead:\n1. Every 20 minutes, look at something about 20 feet (6 m) away, for 20 seconds.\n2. Blink on purpose. We blink less when we stare at a screen, and eyes dry out (American Academy of Ophthalmology).\n3. Sit about an arm's length from the screen, and look slightly down at it.\n\nGood to know:\nAlready own a pair? Wear them if you like them. Check what you own before you buy new.\nEyes still sore, red or blurry after a few days? See an eye doctor.\n\nThe eyes in the video are models.\n\nNot sponsored. Sources: Cochrane review 2023 and the American Academy of Ophthalmology (aao.org).\n\nFollow to get more out of the gadgets you already own.\nLook up for 20 seconds now. What is the furthest thing you can see? 👇",
   "about": "Why blue light glasses may not help tired eyes, and the free 20-20-20 habit eye doctors suggest.",
   "keywords": [
    "do blue light glasses work",
@@ -16453,6 +16646,10 @@
    {
     "title": "aao.org: Are Blue Light-Blocking Glasses Worth It?",
     "url": "https://www.aao.org/eye-health/tips-prevention/are-computer-glasses-worth-it"
+   },
+   {
+    "title": "aao.org: Protect your eyes from too much screen time",
+    "url": "https://www.aao.org/newsroom/news-releases/detail/protect-your-eyes-from-too-much-screen-time"
    }
   ],
   "cover": {
@@ -16856,12 +17053,12 @@
  },
  "showreel-149-groundrun": {
   "channel": "web",
-  "postOn": "2027-01-22",
+  "postOn": "2027-01-08",
   "postAt": "14:00",
-  "hidden": true,
+  "hidden": false,
   "caption": "No internet? Then you know this game. But the dinosaur never gets anywhere. 🦕\n\nWe played it and measured: after its first step it stays in the same spot. The ground slides under it.\n\nAt 700 points it turns to night, and the colours are one line:\n\nfilter: invert(1);\n\nIt reverses every colour on the page. Chrome then adds a moon and stars.\n\nAnd the moving ground, for your own page:\n\n.ground {\n  background: url(ground.png) repeat-x;\n  animation: slide 2s linear infinite;\n}\n@keyframes slide {\n  to { background-position-x: -600px; }\n}\n\nUse the width of your picture instead of 600.\n\nFollow for small details that make apps feel good.\nWhat's your best score? 👇",
   "aiLabel": false,
-  "about": "In Chrome's offline game the dinosaur stays in one place and the ground slides under it. At 700 points night comes from one line of CSS that flips every colour. Main web reel for Fri 22 Jan (placeholder, no day set).",
+  "about": "In Chrome's offline game the dinosaur stays in one place and the ground slides under it. At 700 points night comes from one line of CSS that flips every colour. Main web reel for Fri 8 Jan.",
   "concept": "Main web reel. A little dinosaur runs through a desert in a window; the picture steps back and the desert is a belt on two wheels. The belt stops, the legs go on. Then night: one line flips every colour in the window.",
   "hashtags": [
    "#css",
@@ -16894,7 +17091,13 @@
   "cover": {
    "image": "scripts/cover/art/showreel-149-groundrun.jpg"
   },
-  "askNote": "The dinosaur film. It names Chrome in plain words, without a logo; tell us if you'd rather not. Please play it with sound: nobody has listened to it yet."
+  "askNote": "The dinosaur film. It names Chrome in plain words, without a logo; tell us if you'd rather not. Please play it with sound: nobody has listened to it yet.",
+  "looked": {
+   "ok": true,
+   "line": "Looked through every quarter second. The first picture is a game people know, the turning ground explains it without words, and the change to night is clear. Not heard, so please play it with sound. It names Chrome.",
+   "by": "coordinator 30 Dec 01:07 IST (frames)",
+   "at": "2026-12-29T19:37:00Z"
+  }
  },
  "showreel-toggle-40-toytown": {
   "channel": "toggle",
@@ -16948,7 +17151,7 @@
   "channel": "web",
   "postOn": "2027-01-01",
   "postAt": "14:00",
-  "hidden": true,
+  "hidden": false,
   "caption": "You want 21°, you get 24°, because your finger hid the number 🌡️ Three small motions fix that.\n\n1. The number rises above your finger\n.value { transition: translate .25s, scale .25s; }\n.slider:active .value { translate: 0 -76px; scale: 3.4; }\n\n2. The knob clicks into whole degrees\n<input type=\"range\" min=\"16\" max=\"26\" step=\"1\">\n\n3. Pull past the end: it gives a little, then springs back when you let go\n.knob { transition: translate .5s cubic-bezier(.3, 2, .6, 1); }\nThe pull itself needs a few lines of JavaScript: move the knob less and less, the further the finger goes.\n\nKeep the real input under your own design, so the arrow keys still work.\n\nSource: MDN, input type=\"range\".\n\nFollow for a one-line fix every day.\nWhich slider annoys you most? 👇",
   "aiLabel": false,
   "about": "You want 21 degrees and get 24, because your finger hid the number. Three small motions fix it: rise, click, spring back. At the end you get your 21. Main web reel for Fri 1 Jan.",
@@ -16984,6 +17187,534 @@
   "cover": {
    "image": "scripts/cover/art/showreel-150-hiddendegree.jpg"
   },
-  "askNote": "A quicker version of the heating film you approved for this day: the first motion comes at 4 seconds instead of 8. If you don't approve it, the approved one goes up. Please play it with sound: nobody has listened to it yet."
+  "askNote": "A quicker version of the heating film you approved for this day: the first motion comes at 4 seconds instead of 8. If you don't approve it, the approved one goes up. Please play it with sound: nobody has listened to it yet.",
+  "looked": {
+   "ok": true,
+   "line": "Coordinator, 30 Dec 2026, 8:36 AM IST: looked at the finished film, four pictures a second plus eight full-size frames. Pictures and words pass. Sound judged by the thread's meters only, nobody has listened.",
+   "by": "coordinator 30 Dec 8:36 IST (frames)",
+   "at": "2026-12-30T03:06:00Z"
+  }
+ },
+ "showreel-toggle-46-sparrows": {
+  "channel": "toggle",
+  "title": "Sparrows",
+  "note": "30 Dec 2026: made by thread 'Run re.toggle (ongoing)' after the re.toggle audit. Film made by toggle-film.yml.",
+  "postOn": "2027-01-03",
+  "postAt": "13:00",
+  "hidden": false,
+  "aiLabel": false,
+  "igAiLabel": true,
+  "caption": "There is always room for one more. Almost.\n\nLittle round birds squeeze onto a washing line and push each other off, in a satisfying 3D animation.\n\nWhich bird are you?\n\nSound on, every sound is a real recording. Follow for one ordinary thing a day, made beautiful.",
+  "concept": "re.toggle No 46: Four birds sit on a washing line. A fifth one lands, everybody shuffles along, and the last one falls off. That bird has opinions about it. Round after round the sock, the shirt and the patience run out, until the smallest bird of all settles who gets the line.",
+  "about": "Four birds sit on a washing line. A fifth one lands, everybody shuffles along, and the last one falls off. That bird has opinions about it. Round after round the sock, the shirt and the patience run out, until the smallest bird of all settles who gets the line.",
+  "hashtags": [
+   "#birds",
+   "#satisfying",
+   "#3danimation",
+   "#uidesign",
+   "#motiondesign"
+  ],
+  "keywords": [
+   "cute birds",
+   "bird animation",
+   "funny animation",
+   "washing line",
+   "satisfying 3d animation",
+   "cozy"
+  ],
+  "style": {
+   "lengthS": 14.6,
+   "hero": "round coloured birds on a washing line over the rooftops",
+   "look": "dusky pink sky, soft colours, one orange-red bird"
+  },
+  "sources": [],
+  "cover": {
+   "image": "scripts/cover/art/showreel-toggle-46-sparrows.jpg"
+  },
+  "looked": {
+   "ok": true,
+   "line": "Looked through four pictures a second. The cross yellow bird and the tiny blue one carry the joke, and it reads without words. Sound measured, not heard.",
+   "by": "coordinator",
+   "at": "2026-12-30T00:19:00Z"
+  },
+  "askNote": "Little birds push each other off a washing line, and the smallest one wins. Birds in a row may remind people of an old Pixar short; the story and the birds are ours. Play it with sound.",
+  "slotNote": "30 Dec 2026: re.toggle goes up at 7, 9 and 11 AM, 1 and 5 PM (queue_slots in design/auto-post.json). The studio uploads it, so no push reminder.",
+  "noReminder": true,
+  "queueNo": 7,
+  "queueFrom": "2027-01-03 13:00"
+ },
+ "showreel-toggle-41-goodevening": {
+  "channel": "toggle",
+  "title": "Good evening",
+  "note": "30 Dec 2026: made by thread 'Run re.toggle (ongoing)' after the re.toggle audit. Film made by toggle-film.yml.",
+  "postOn": "2026-12-30",
+  "postAt": "17:00",
+  "hidden": false,
+  "aiLabel": false,
+  "igAiLabel": true,
+  "caption": "The cat does the rounds. Everyone else can come home.\n\nAn orange cat climbs a block of flats and every window it passes lights up, in a satisfying 3D animation.\n\nWhich window is yours?\n\nSound on, every sound is a real recording. Follow for one ordinary thing a day, made beautiful.",
+  "concept": "re.toggle No 41: A cat steps on a switch in the street, leaps to the first ledge and walks up a block of flats, floor by floor. Every window it passes wakes with its own small life: soup, dancers, sheep watching TV, a fish too big for its tank, one sheep on a trampoline. Then the cat takes the lift down and the floors go dark again.",
+  "about": "A cat steps on a switch in the street, leaps to the first ledge and walks up a block of flats, floor by floor. Every window it passes wakes with its own small life: soup, dancers, sheep watching TV, a fish too big for its tank, one sheep on a trampoline. Then the cat takes the lift down and the floors go dark again.",
+  "hashtags": [
+   "#cat",
+   "#satisfying",
+   "#3danimation",
+   "#uidesign",
+   "#motiondesign"
+  ],
+  "keywords": [
+   "orange cat",
+   "cat animation",
+   "cozy evening",
+   "tiny rooms",
+   "satisfying 3d animation",
+   "dollhouse"
+  ],
+  "style": {
+   "lengthS": 16.0,
+   "hero": "an orange cat and fifteen small lit rooms",
+   "look": "dusk to deep blue night, warm windows, orange-red accents"
+  },
+  "sources": [],
+  "cover": {
+   "image": "scripts/cover/art/showreel-toggle-41-goodevening.jpg"
+  },
+  "looked": {
+   "ok": true,
+   "line": "Looked through the whole film. The cat hits the switch at once, each window wakes with its own small story, and the lift ride leads back to the start. Sound measured, not heard.",
+   "by": "coordinator",
+   "at": "2026-12-29T23:14:00Z"
+  },
+  "askNote": "A cat wakes up a whole house, window by window. Play it with sound. Made after the audit, so it may go up without your OK once that is switched on. Not fit stops it.",
+  "slotNote": "30 Dec 2026: re.toggle goes up at 7, 9 and 11 AM, 1 and 5 PM (queue_slots in design/auto-post.json). The studio uploads it, so no push reminder.",
+  "noReminder": true,
+  "queueNo": 5,
+  "queueFrom": "2026-12-30 17:00"
+ },
+ "showreel-toggle-45-sundial": {
+  "channel": "toggle",
+  "title": "Sundial",
+  "note": "30 Dec 2026: made by thread 'Run re.toggle (ongoing)' after the re.toggle audit. Film made by toggle-film.yml.",
+  "postOn": "2027-01-01",
+  "postAt": "07:00",
+  "hidden": false,
+  "aiLabel": false,
+  "igAiLabel": true,
+  "caption": "One button, five kinds of light.\n\nA metal button opens into a little sun, and every press turns the whole table to another time of day, in a satisfying 3D animation.\n\nWhich light would you keep?\n\nSound on, every sound is a real recording. Follow for one ordinary thing a day, made beautiful.",
+  "concept": "re.toggle No 45: One press and a steel disc unfolds into an orange sun. Each press after that sends a new light across the table: pale morning, bright noon, amber evening, pink dusk and a blue night with stars. A butterfly, a bird and a ladybird come and go with the hours. One last press and the sun folds away.",
+  "about": "One press and a steel disc unfolds into an orange sun. Each press after that sends a new light across the table: pale morning, bright noon, amber evening, pink dusk and a blue night with stars. A butterfly, a bird and a ladybird come and go with the hours. One last press and the sun folds away.",
+  "hashtags": [
+   "#sundial",
+   "#satisfying",
+   "#3danimation",
+   "#uidesign",
+   "#motiondesign"
+  ],
+  "keywords": [
+   "sundial",
+   "color grading",
+   "golden hour",
+   "product design",
+   "satisfying 3d animation",
+   "day to night"
+  ],
+  "style": {
+   "lengthS": 12.3,
+   "hero": "a steel disc that opens into an orange sun, beside a cup of coffee",
+   "look": "five colour worlds from pale morning to deep blue night, one orange-red accent"
+  },
+  "sources": [],
+  "cover": {
+   "image": "scripts/cover/art/showreel-toggle-45-sundial.jpg"
+  },
+  "looked": {
+   "ok": true,
+   "line": "Looked through four pictures a second. One press opens a metal button into a little sun, and each press changes the whole table to another time of day. The end runs into the beginning. Sound measured, not heard.",
+   "by": "coordinator",
+   "at": "2026-12-29T22:25:00Z"
+  },
+  "askNote": "One button and five kinds of light. Play it with sound. Made after the audit, so it may go up without your OK once that is switched on. Not fit stops it.",
+  "slotNote": "30 Dec 2026: re.toggle goes up at 7, 9 and 11 AM, 1 and 5 PM (queue_slots in design/auto-post.json). The studio uploads it, so no push reminder.",
+  "noReminder": true,
+  "queueNo": 6,
+  "queueFrom": "2027-01-01 07:00"
+ },
+ "showreel-toggle-47-hightide": {
+  "channel": "toggle",
+  "title": "High tide",
+  "note": "30 Dec 2026: made by thread 'Run re.toggle (ongoing)' after the re.toggle audit. Film made by toggle-film.yml.",
+  "postOn": "2027-01-02",
+  "postAt": "13:00",
+  "hidden": false,
+  "aiLabel": false,
+  "igAiLabel": true,
+  "caption": "The moon went one step too far.\n\nPull the moon up its arc and the sea comes in, boats float and a little crab climbs a ladder, in a satisfying 3D animation.\n\nWould you have climbed too?\n\nSound on, every sound is a real recording. Follow for one ordinary thing a day, made beautiful.",
+  "concept": "re.toggle No 47: The moon slides up its arc like a control, and the sea follows. Boats lift off the sand, the buoy stands up, lamps come on, and a small crab climbs a ladder, always one rung ahead of the water. Then the moon takes one more step, and the crab has wet feet. It shoos the moon away, and the tide goes out again.",
+  "about": "The moon slides up its arc like a control, and the sea follows. Boats lift off the sand, the buoy stands up, lamps come on, and a small crab climbs a ladder, always one rung ahead of the water. Then the moon takes one more step, and the crab has wet feet. It shoos the moon away, and the tide goes out again.",
+  "hashtags": [
+   "#crab",
+   "#satisfying",
+   "#3danimation",
+   "#uidesign",
+   "#motiondesign"
+  ],
+  "keywords": [
+   "crab animation",
+   "high tide",
+   "moon",
+   "harbour",
+   "satisfying 3d animation",
+   "funny animation"
+  ],
+  "style": {
+   "lengthS": 12.5,
+   "hero": "a small orange crab on a ladder under a big moon",
+   "look": "dusk blue and rose, dark water, warm lamps, orange-red accents"
+  },
+  "sources": [],
+  "cover": {
+   "image": "scripts/cover/art/showreel-toggle-47-hightide.jpg"
+  },
+  "looked": {
+   "ok": true,
+   "line": "Pictures pass. Sound measured at -19.3 LUFS, peak -1.8, nobody has listened.",
+   "by": "coordinator",
+   "at": "2026-12-30T03:46:00Z"
+  },
+  "askNote": "Pull the moon and the sea comes in; a little crab has to climb. Play it with sound. Made after the audit, so it may go up without your OK once that is switched on. Not fit stops it.",
+  "slotNote": "30 Dec 2026: re.toggle goes up at 7, 9 and 11 AM, 1 and 5 PM (queue_slots in design/auto-post.json). The studio uploads it, so no push reminder.",
+  "noReminder": true,
+  "queueNo": 8,
+  "queueFrom": "2027-01-02 13:00"
+ },
+ "showreel-toggle-44-gravity": {
+  "channel": "toggle",
+  "title": "Gravity",
+  "note": "30 Dec 2026: made by thread 'Run re.toggle (ongoing)' after the re.toggle audit. Film made by toggle-film.yml.",
+  "postOn": "2027-01-05",
+  "postAt": "13:00",
+  "hidden": false,
+  "aiLabel": false,
+  "igAiLabel": true,
+  "caption": "Somebody switched gravity off.\n\nA toy train, a street and a flock of sheep lift off the table while a whale swims by, in a satisfying 3D animation.\n\nWhat would you hold on to?\n\nSound on, every sound is a real recording. Follow for one ordinary thing a day, made beautiful.",
+  "concept": "re.toggle No 44: Night over a tiny table-top town. One orange switch, and nothing is held down any more: the train curls through the air, houses drift, people float past the lamps, and a whale full of small lights swims through with a sheep on its back. Then the switch goes back, and everything comes home.",
+  "about": "Night over a tiny table-top town. One orange switch, and nothing is held down any more: the train curls through the air, houses drift, people float past the lamps, and a whale full of small lights swims through with a sheep on its back. Then the switch goes back, and everything comes home.",
+  "hashtags": [
+   "#whale",
+   "#satisfying",
+   "#3danimation",
+   "#uidesign",
+   "#motiondesign"
+  ],
+  "keywords": [
+   "whale animation",
+   "toy train",
+   "miniature town",
+   "floating",
+   "satisfying 3d animation",
+   "dreamy"
+  ],
+  "style": {
+   "lengthS": 12.7,
+   "hero": "a glowing blue whale with a sheep on its back over a toy town",
+   "look": "deep blue night, warm windows, orange-red accents"
+  },
+  "sources": [],
+  "cover": {
+   "image": "scripts/cover/art/showreel-toggle-44-gravity.jpg"
+  },
+  "looked": {
+   "ok": true,
+   "line": "Pictures pass. Sound measured at -18.8 LUFS, peak -3.9, nobody has listened.",
+   "by": "coordinator",
+   "at": "2026-12-30T03:46:00Z"
+  },
+  "askNote": "Somebody switches gravity off, and a whale swims through the toy town. Play it with sound. Made after the audit, so it may go up without your OK once that is switched on. Not fit stops it.",
+  "slotNote": "30 Dec 2026: re.toggle goes up at 7, 9 and 11 AM, 1 and 5 PM (queue_slots in design/auto-post.json). The studio uploads it, so no push reminder.",
+  "noReminder": true,
+  "queueNo": 9,
+  "queueFrom": "2027-01-05 13:00"
+ },
+ "showreel-156-flapboard": {
+  "channel": "web",
+  "postOn": "2027-01-09",
+  "postAt": "14:00",
+  "hidden": false,
+  "caption": "A departures board turns row by row, so your eye catches what changed 🚉 Many apps swap the whole list at once. Your train moved from platform 4 to 7, and nothing on the screen told you.\n\nIf you built it, let each row start a little later than the one above:\n\n.row {\n  animation: arrive .3s both;\n  animation-delay: calc(var(--i) * 80ms);\n}\n@keyframes arrive {\n  from { opacity: 0; translate: 0 16px; }\n}\n\nGive each row its number in the HTML: style=\"--i: 0\", then 1, 2, 3. Keep the whole list under half a second, or people wait for it. And switch it off for visitors who asked for less motion.\n\nWorks in every major browser.\n\nSource: MDN, animation-delay.\n\nFollow for small details that make apps feel good.\nDoes your station still have a board like this? 👇",
+  "aiLabel": false,
+  "about": "A departures board turns row by row and shows what changed; an app that swaps every row at once hides that the platform changed. Fix: animation-delay per row. Main web reel for Sat 9 Jan.",
+  "concept": "Main web reel Sat 9 Jan, a real split-flap board in a dark station hall with a phone in front of it. The board turns row by row; the app swaps all rows at once and you wait at the wrong platform; one delay per row, and at the end both turn together.",
+  "hashtags": [
+   "#css",
+   "#webdev",
+   "#uianimation",
+   "#frontend",
+   "#uidesign"
+  ],
+  "keywords": [
+   "css stagger animation",
+   "animation-delay css",
+   "list animation css",
+   "split flap display",
+   "css custom properties",
+   "web design",
+   "css"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a split-flap departures board turning row by row above a phone with the same trains",
+   "hookType": "question",
+   "lengthS": 22,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.7
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-156-flapboard.jpg"
+  },
+  "askNote": "New film: a station board, and an app that hides a changed platform. Please play it with sound: nobody has listened to it yet.",
+  "looked": {
+   "ok": true,
+   "line": "Coordinator, 30 Dec 2026, 3:25 PM IST: looked at the finished film, one picture a second. Pictures and words pass. Sound judged by meters only, nobody has listened.",
+   "by": "coordinator 30 Dec 15:25 IST (frames)",
+   "at": "2026-12-30T09:55:00Z"
+  }
+ },
+ "showreel-157-taxiprice": {
+  "channel": "web",
+  "postOn": "2027-01-14",
+  "postAt": "14:00",
+  "hidden": true,
+  "caption": "An old taxi meter counts all night and its price never shakes 🚕 Every number has a slot of its own. In many apps a 1 is thin and an 8 is wide, so the whole price jumps sideways each time it changes.\n\nIf you built it, give every number the same width:\n\n.price {\n  font-variant-numeric: tabular-nums;\n}\n\nGood for prices, timers, scores and columns of numbers. Leave it off in normal sentences, there the usual widths look better.\n\nIt only works if the font has numbers of equal width; most system fonts do. In any other font nothing changes.\n\nWorks in every major browser.\n\nSource: MDN, font-variant-numeric.\n\nFollow for small details that make apps feel good.\nWhich app shows you a shaking number? 👇",
+  "aiLabel": false,
+  "about": "An old taxi meter and an app count the same fare; the meter's number wheels hold still, the app's price jumps sideways because a 1 is thin and an 8 is wide. Fix: font-variant-numeric: tabular-nums. Main web reel for Thu 14 Jan.",
+  "concept": "Main web reel Thu 14 Jan, an old taxi meter with number wheels on a dashboard at night and a phone below it. Both count from $11.11 to $29.00; two dashed lines show how far the app's price jumps; with equal widths both hold still.",
+  "hashtags": [
+   "#css",
+   "#webdev",
+   "#typography",
+   "#frontend",
+   "#uidesign"
+  ],
+  "keywords": [
+   "tabular-nums",
+   "font-variant-numeric",
+   "css numbers",
+   "price animation css",
+   "typography css",
+   "web design",
+   "css"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "an old taxi meter with rolling number wheels above a phone with the same fare",
+   "hookType": "question",
+   "lengthS": 24,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.5
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-157-taxiprice.jpg"
+  },
+  "askNote": "New film: a taxi meter that holds still and an app whose price keeps shaking. Please play it with sound: nobody has listened to it yet."
+ },
+ "showreel-158-popcornfall": {
+  "channel": "web",
+  "postOn": "2027-01-07",
+  "postAt": "14:00",
+  "hidden": false,
+  "caption": "You pick a popcorn size, and everything next to it moves 🍿 In many apps your pick gets a border. A border is part of the box, so the box grows and pushes the others along.\n\nIf you built it, draw an outline instead:\n\n.picked {\n  outline: 6px solid gold;\n}\n\nAn outline is painted around the box and never takes up space. It follows your rounded corners too.\n\nKeep a different outline for keyboard focus, so people can still tell the two apart.\n\nWorks in every major browser.\n\nSource: MDN, outline.\n\nFollow for small details that make apps feel good.\nSmall, medium or large? 👇",
+  "aiLabel": false,
+  "about": "Three tubs of popcorn on a counter: the frame of your pick needs room, pushes the others along and the large one falls. Fix: outline instead of border. Main web reel for Thu 7 Jan.",
+  "concept": "Main web reel Thu 7 Jan, a snack counter in a dark foyer. Every pick shoves the row of tubs, the growing frame pushes the large tub over the edge; with an outline nothing moves.",
+  "hashtags": [
+   "#css",
+   "#webdev",
+   "#uidesign",
+   "#frontend",
+   "#webdesign"
+  ],
+  "keywords": [
+   "css outline",
+   "border vs outline",
+   "layout shift css",
+   "selected card css",
+   "css tips",
+   "web design",
+   "css"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "three real tubs of popcorn, the last one falls off the counter",
+   "hookType": "question",
+   "lengthS": 21,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.6
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-158-popcornfall.jpg"
+  },
+  "askNote": "New version of Thursday's popcorn film, made after the 30 Dec audit: the frame now pushes the large tub off the counter. Please play it with sound: nobody has listened to it yet.",
+  "looked": {
+   "ok": true,
+   "line": "Coordinator, 30 Dec 2026, 3:25 PM IST: looked at the finished film, one picture a second. Pictures and words pass. Sound judged by meters only, nobody has listened.",
+   "by": "coordinator 30 Dec 15:25 IST (frames)",
+   "at": "2026-12-30T09:55:00Z"
+  }
+ },
+ "showreel-159-recipejump": {
+  "channel": "web",
+  "postOn": "2027-01-10",
+  "postAt": "14:00",
+  "hidden": false,
+  "caption": "You find the right line in a recipe, and the page jumps 🍲 A photo came in late. The page had kept no place for it, so every line below moved down.\n\nIf you built it, give every photo its shape before it loads:\n\n.recipe img {\n  width: 100%;\n  aspect-ratio: 4 / 3;\n}\n\nThe browser then keeps that place free, and the lines stay where they are. Use the real shape of your photos. If the shapes differ, write width and height on each <img> instead, that does the same.\n\nWorks in every major browser.\n\nSource: MDN, aspect-ratio.\n\nFollow for small details that make apps feel good.\nWhich site jumps the most while you read? 👇",
+  "aiLabel": false,
+  "about": "A tablet with a recipe behind a pot of soup: a late photo pushes the lines down and 200 g of salt go in. Fix: aspect-ratio keeps the photo's place. Main web reel for Sun 10 Jan.",
+  "concept": "Main web reel Sun 10 Jan, a dark kitchen. It opens on far too much salt in the soup, goes back to the line that said one pinch, and shows the late photo that moved it.",
+  "hashtags": [
+   "#css",
+   "#webdev",
+   "#webperf",
+   "#frontend",
+   "#webdesign"
+  ],
+  "keywords": [
+   "layout shift",
+   "aspect-ratio css",
+   "cumulative layout shift",
+   "css images",
+   "page jumps while loading",
+   "web design",
+   "css"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a pot of tomato soup with a heap of salt in it",
+   "hookType": "question",
+   "lengthS": 19,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.5
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-159-recipejump.jpg"
+  },
+  "askNote": "New film for Sunday 10 Jan: a recipe that jumps while you cook, and far too much salt. Please play it with sound: nobody has listened to it yet.",
+  "looked": {
+   "ok": true,
+   "line": "Coordinator, 30 Dec 2026, 3:25 PM IST: looked at the finished film, one picture a second. Pictures and words pass. Sound judged by meters only, nobody has listened.",
+   "by": "coordinator 30 Dec 15:25 IST (frames)",
+   "at": "2026-12-30T09:55:00Z"
+  }
+ },
+ "showreel-160-pizzapile": {
+  "channel": "web",
+  "postOn": "2027-01-12",
+  "postAt": "14:00",
+  "hidden": false,
+  "caption": "You press Pay, nothing changes, so you press again. And again 🍕 The first tap had already gone through, the button just didn't say so.\n\nIf you built it, switch the button off as soon as the form is sent:\n\nform.onsubmit = () => {\n  button.disabled = true;\n};\n\nAnd say it in words: Paying… If the payment fails, switch the button on again.\n\nYour server should also ignore a second copy of the same order, because a page can be sent twice in other ways.\n\nSource: MDN, disabled; Stripe, idempotent requests.\n\nFollow for small details that make apps feel good.\nHow often do you tap when nothing happens? 👇",
+  "aiLabel": false,
+  "about": "A Pay button that shows nothing: every extra tap orders another pizza, five boxes and $60. Fix: switch the button off after the first tap. Main web reel for Tue 12 Jan.",
+  "concept": "Main web reel Tue 12 Jan, a hall table at night. Every tap on Pay lands another pizza box; with the button switched off one box comes and opens.",
+  "hashtags": [
+   "#javascript",
+   "#webdev",
+   "#uxdesign",
+   "#frontend",
+   "#webdesign"
+  ],
+  "keywords": [
+   "double submit",
+   "disable button after click",
+   "loading state",
+   "checkout ux",
+   "form submit javascript",
+   "web design",
+   "javascript"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a pile of five pizza boxes next to a phone",
+   "hookType": "question",
+   "lengthS": 19,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.5
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-160-pizzapile.jpg"
+  },
+  "askNote": "New film for Tuesday 12 Jan: one pizza turns into five because the Pay button shows nothing. Please play it with sound: nobody has listened to it yet.",
+  "looked": {
+   "ok": true,
+   "line": "Coordinator, 30 Dec 2026, 3:25 PM IST: looked at the finished film, one picture a second. Pictures and words pass. Sound judged by meters only, nobody has listened.",
+   "by": "coordinator 30 Dec 15:25 IST (frames)",
+   "at": "2026-12-30T09:55:00Z"
+  }
+ },
+ "showreel-161-toastgone": {
+  "channel": "web",
+  "postOn": "2027-01-13",
+  "postAt": "14:00",
+  "hidden": false,
+  "caption": "Deleted by mistake. Undo is right there, you reach for it, and it's gone 🍞 Designers even call this little message a toast, and often it leaves after a few seconds. (Many photo apps do keep deleted pictures in a bin for a while. Look there first.)\n\nIf you built it: a message that somebody may need to act on shouldn't have a timer.\n\n// setTimeout(hide, 4000);\nclose.onclick = hide;\n\nGive it a close button and let it stay. A timer is fine for a message like Saved, where nobody has to do anything.\n\nSource: W3C, WCAG 2.2.1, Timing adjustable.\n\nFollow for small details that make apps feel good.\nWhat did you lose because Undo was too fast? 👇",
+  "aiLabel": false,
+  "about": "The message with Undo is a slice of toast that drops back before you can tap it and comes up burnt. Fix: no timer. Main web reel for Wed 13 Jan.",
+  "concept": "Main web reel Wed 13 Jan, a toaster in front of dark tiles. Undo drops away twice, comes up burnt, and stays once the timer is gone; the photos fly back.",
+  "hashtags": [
+   "#javascript",
+   "#webdev",
+   "#uxdesign",
+   "#accessibility",
+   "#webdesign"
+  ],
+  "keywords": [
+   "toast notification",
+   "undo button",
+   "snackbar ux",
+   "setTimeout",
+   "accessibility timing",
+   "web design",
+   "javascript"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a toaster with a message on the toast",
+   "hookType": "question",
+   "lengthS": 16,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.5
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-161-toastgone.jpg"
+  },
+  "askNote": "New film for Wednesday 13 Jan: the Undo message that vanishes too soon, as a slice of toast. Please play it with sound: nobody has listened to it yet.",
+  "looked": {
+   "ok": true,
+   "line": "Coordinator, 30 Dec 2026, 3:25 PM IST: looked at the finished film, one picture a second. Pictures and words pass. Sound judged by meters only, nobody has listened.",
+   "by": "coordinator 30 Dec 15:25 IST (frames)",
+   "at": "2026-12-30T09:55:00Z"
+  }
  }
 }
