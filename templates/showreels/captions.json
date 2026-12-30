@@ -14240,7 +14240,7 @@
   "note": "29 Dec 2026: made by thread 'Run Turns Out (ongoing)' in Blender (scripts/blender/ketchup.py, the sauce worked out by ketchup_flow.py, words in ketchup.captions.json, sound by snd_ketchup.py, real recordings only). AI label on. Uploads only on the client's approval in the app.",
   "postOn": "2027-01-09",
   "postAt": "13:00",
-  "hidden": true,
+  "hidden": false,
   "aiLabel": true,
   "caption": "Don't smack the ketchup bottle. Do this instead. 🍟\n\n1. Lid on.\n2. Shake it hard.\n3. Tilt, and pour.\n\nWhy it works: ketchup acts like a solid until something pushes it hard enough. Then it gets much thinner, and it runs. So a smack does nothing, nothing, nothing, and then the whole lot lands on your chips. A good shake gets it moving before you pour.\n\nThis film is computer-made. No chips were drowned.\n\nSources: Dr Anthony Stickland, University of Melbourne, and NPR.\n\nFollow for the real reason behind things you use every day, and how to use it.\nGlass bottle or squeezy, which one is in your kitchen? 👇",
   "keywords": [
@@ -14281,7 +14281,13 @@
   "cover": {
    "image": "scripts/cover/art/showreel-c3-why-ketchup-pours.jpg"
   },
-  "askNote": "Play this one with sound. The studio checked the picture and the cover, but nobody has listened to the sound."
+  "askNote": "Play this one with sound. The studio checked the picture and the cover, but nobody has listened to the sound.",
+  "looked": {
+   "ok": true,
+   "line": "Coordinator, 30 Dec 2026, 7:05 PM IST: looked at about 30 frames of the finished film and the new-shot sheet. Pictures and words pass. Nobody has listened to the sound.",
+   "by": "coordinator 30 Dec 19:05 IST (frames, not sound)",
+   "at": "2026-12-30T13:35:00Z"
+  }
  },
  "showreel-c3-why-foil-box": {
   "channel": "c3",
