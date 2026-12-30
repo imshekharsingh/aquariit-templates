@@ -275,6 +275,14 @@
    "house": "web-nov-classic"
   },
   {
+   "scene": "153-burgerstairs.html",
+   "set": "#121110 ground, three burgers on dark blue cards with amber buttons and a red cherry tomato; red tint only on the lists",
+   "hero": "#d98a34",
+   "ground": "#121110",
+   "date": "2027-01-06",
+   "house": "web-nov-classic"
+  },
+  {
    "scene": "136-badgespill.html",
    "set": "web-nov-classic (the November look: #121110 ground, amber #ffb547, fault red #ff5a4a)",
    "hero": "#ffb547",

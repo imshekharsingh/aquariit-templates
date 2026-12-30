@@ -8,6 +8,9 @@ Format (at most 6 lines):
 
 
 
+## 30 Dec 2026 ~08:50 IST · claude/trial-burgerstairs · 153-burgerstairs, rework of the button trial for Wed 6 Jan, into its render
+- The morning audit wants the fault in the first picture; 107-lineup opens with its buttons almost level. New version: three burgers whose Add buttons hang like stairs, a tomato hops down them, an onion pushes one lower, margin-top: auto puts all in one row. 107 keeps the day until this one is approved. scripts/blender/burgers.py makes the pictures.
+
 ## 30 Dec 2026 ~08:00 IST · claude/project-thread-szm8rl · Channel lookup stops before Instagram's hourly limit
 - scripts/channel-lookup.mjs prints how full the app's hourly allowance is (percent, from Instagram's own header) and stops by itself at 85; accounts left over say "not asked". Ask for 50 posts per account: about 60 to 80 accounts an hour. Test: scripts/qa/channel-lookup-test.mjs.
 - Lesson: only one lookup can wait in the queue, a third one cancels the second; when GitHub is slow, open a finished run later with `node scripts/private-view.mjs open <run id>`.

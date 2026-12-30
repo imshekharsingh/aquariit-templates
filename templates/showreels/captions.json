@@ -9657,6 +9657,47 @@
   },
   "askNote": "Play it with sound at least once. The studio checked the sound only on meters; nobody has heard it yet."
  },
+ "showreel-153-burgerstairs": {
+  "channel": "web",
+  "postOn": "2027-01-06",
+  "postAt": "12:00",
+  "hidden": true,
+  "askNote": "New trial. Please play it with sound. The studio checked the picture and the cover, but nobody has listened to the sound.",
+  "caption": "Why do these buttons look like stairs? 🍔 Even the tomato takes them one step at a time. 🍅\n\nEvery button sits right under its own list. A longer list pushes its button lower, so three burgers give you three heights.\n\nLet the card stack its parts, and give the button all the room that's left above it:\n\n.card {\n  display: flex;\n  flex-direction: column;\n}\n.button {\n  margin-top: auto;\n}\n\nNow every button stands at the bottom of its card, whatever is on the burger.\n\nThe cards need the same height for this. Side by side in one grid or flex row, they already have it.\n\nSource: MDN, auto margins in flexbox.\n\nFollow for a one-line fix every day.\nWhich one are you adding: one, two or three? 👇",
+  "aiLabel": false,
+  "about": "Rework of the button trial for Wed 6 Jan (audit 30 Dec: the fault in the first picture): three burgers in a food app whose Add buttons hang like stairs; margin-top: auto puts them in one row.",
+  "concept": "Three burgers with one, three and five things on them; a cherry tomato hops down their buttons like stairs, an onion ring pushes one lower, then all stand in one row.",
+  "hashtags": [
+   "#css",
+   "#webdev",
+   "#uidesign",
+   "#flexbox",
+   "#frontend"
+  ],
+  "keywords": [
+   "align buttons at bottom of cards css",
+   "margin-top auto flexbox",
+   "css card button bottom",
+   "flex column push to bottom",
+   "equal height cards buttons",
+   "buttons not aligned cards"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "three burgers whose Add buttons hang like stairs, with a tomato hopping down",
+   "hookType": "question",
+   "lengthS": 20,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.5
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-153-burgerstairs.jpg"
+  }
+ },
  "showreel-107-lineup": {
   "channel": "web",
   "engine": "blender",

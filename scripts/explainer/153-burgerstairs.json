@@ -1,0 +1,112 @@
+{
+ "name": "showreel-153-burgerstairs",
+ "seek": "scripts/explainer/153-burgerstairs.html",
+ "style": "Dark ink page, one real-looking object: three burgers in a food app whose Add buttons hang at three heights like stairs; a cherry tomato hops down them, an onion pushes one lower, one line puts all three in a row and the tomato rolls along it",
+ "dur": 19.5,
+ "fps": 60,
+ "grain": 4,
+ "vignette": true,
+ "cover": 0,
+ "voice": {
+  "text": "Why do these buttons look like stairs? Each one sits right under its own list. Add some onion, and that one drops even lower. Here's the fix: push every button to the bottom. Now they line up, and every burger can grow.",
+  "voice": "af_heart",
+  "speed": 0.85,
+  "gap": [
+   0.56,
+   0.66,
+   0.62,
+   0.66
+  ]
+ },
+ "sound": "real",
+ "caption": "Why do these buttons look like stairs? 🍔 Even the tomato takes them one step at a time. 🍅\n\nEvery button sits right under its own list. A longer list pushes its button lower, so three burgers give you three heights.\n\nLet the card stack its parts, and give the button all the room that's left above it:\n\n.card {\n  display: flex;\n  flex-direction: column;\n}\n.button {\n  margin-top: auto;\n}\n\nNow every button stands at the bottom of its card, whatever is on the burger.\n\nThe cards need the same height for this. Side by side in one grid or flex row, they already have it.\n\nSource: MDN, auto margins in flexbox.\n\nFollow for a one-line fix every day.\nWhich one are you adding: one, two or three? 👇",
+ "keywords": [
+  "align buttons at bottom of cards css",
+  "margin-top auto flexbox",
+  "css card button bottom",
+  "flex column push to bottom",
+  "equal height cards buttons",
+  "buttons not aligned cards"
+ ],
+ "hashtags": [
+  "#css",
+  "#webdev",
+  "#uidesign",
+  "#flexbox",
+  "#frontend"
+ ],
+ "sources": [
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_flexible_box_layout/Aligning_items_in_a_flex_container",
+   "note": "MDN: auto margins take up all the available space in their dimension. Measured in Chromium 30 Dec: three cards in one grid row, buttons at three heights; with a flex column and margin-top: auto all three at one height."
+  }
+ ],
+ "series": {
+  "label": "BURGER APP, VERY HUNGRY"
+ },
+ "qa": {
+  "subject": [
+   36,
+   138,
+   504,
+   618
+  ],
+  "palette": {
+   "look": "none",
+   "ground": [
+    "#121110"
+   ],
+   "lead": "#d98a34",
+   "support": [
+    "#263746",
+    "#18222b",
+    "#24222a",
+    "#4f8a2a"
+   ],
+   "text": "#f2efe8",
+   "hot": "#d8392c"
+  }
+ },
+ "max_len": 25.5,
+ "mix": {
+  "fx_db": -11
+ },
+ "calm": {
+  "dur": 17.3302,
+  "beats": [
+   [
+    0,
+    8.934800000000001,
+    "every button hangs under its own list"
+   ],
+   [
+    8.934800000000001,
+    11.3282,
+    "push the buttons down"
+   ],
+   [
+    11.3282,
+    17.3302,
+    "one straight row"
+   ]
+  ],
+  "steps": [
+   [
+    0,
+    8.8348
+   ],
+   [
+    8.8348,
+    17.3302,
+    "loop"
+   ]
+  ],
+  "moves": [
+   [
+    8.7848,
+    9.2848,
+    "the rule arrives"
+   ]
+  ]
+ }
+}
