@@ -14998,13 +14998,14 @@
    "by": "coordinator 28 Dec 19:20 IST (frames)",
    "at": "2026-12-28T13:50:29Z"
   },
-  "askNote": "New reel. It corrects our November tip, and the caption says so. The 40 px comes from the test on your iPhone. Please play it with sound: nobody has listened to it yet."
+  "askNote": "New reel. It corrects our November tip, and the caption says so. The 40 px comes from the test on your iPhone. Please play it with sound: nobody has listened to it yet.",
+  "standsInFor": "showreel-152-thumbmiss"
  },
  "showreel-152-thumbmiss": {
   "channel": "web",
   "postOn": "2027-01-03",
   "postAt": "14:00",
-  "hidden": true,
+  "hidden": false,
   "caption": "You tap Book, and you call the hotel instead 📱 It isn't your thumb. While you scroll, the browser's bar shrinks, and on many pages the photo at the top grows into the free space. Everything at its foot jumps down, just as you tap.\n\nOn the iPhone we tested, the button moved 40 px in one jump.\n\nIf you built it, one value fixes it. The usual height for a full-screen photo is 100dvh, and it follows the bar. This one ignores it:\n\n.photo {\n  height: 100svh;\n}\n\nIn the same test the button moved 0 px. The trade: once the bar is small, a strip of the next section shows below your photo.\n\nIn November we told you to use 100dvh. For a photo with buttons on it, we'd pick svh now.\n\nWorks in every major browser.\n\nSource: MDN, viewport units.\n\nFollow for a one-line fix every day.\nWhat did you last tap by accident? 👇",
   "aiLabel": false,
   "about": "On a hotel page the browser's bar shrinks while you scroll, the Book button jumps down 40 px and the thumb taps Call. Fix: height 100svh instead of 100dvh. Main web reel for Sun 3 Jan.",
@@ -15040,7 +15041,13 @@
   "cover": {
    "image": "scripts/cover/art/showreel-152-thumbmiss.jpg"
   },
-  "askNote": "New version of Sunday's film, made after the 30 Dec audit: the thumb misses Book and calls the hotel. It takes the slot only if you approve it; otherwise the earlier one can go up. Please play it with sound: nobody has listened to it yet."
+  "askNote": "This is the one to approve for Sunday: the thumb misses Book and calls the hotel. The older film for this day (100dvh) only goes up if you approve that one and not this. Please play it with sound: nobody has listened to it yet.",
+  "looked": {
+   "ok": true,
+   "line": "Coordinator, 30 Dec 2026, 9:11 AM IST: looked at the finished film, one picture a second plus the opening frames. Pictures and words pass. Sound judged by the thread's meters only, nobody has listened.",
+   "by": "coordinator 30 Dec 9:11 IST (frames)",
+   "at": "2026-12-30T03:41:00Z"
+  }
  },
  "showreel-126-glasswords": {
   "channel": "web",
@@ -17028,5 +17035,47 @@
    "by": "coordinator 30 Dec 8:36 IST (frames)",
    "at": "2026-12-30T03:06:00Z"
   }
+ },
+ "showreel-156-flapboard": {
+  "channel": "web",
+  "postOn": "2027-01-09",
+  "postAt": "14:00",
+  "hidden": true,
+  "caption": "A departures board turns row by row, so your eye catches what changed 🚉 Many apps swap the whole list at once. Your train moved from platform 4 to 7, and nothing on the screen told you.\n\nIf you built it, let each row start a little later than the one above:\n\n.row {\n  animation: arrive .3s both;\n  animation-delay: calc(var(--i) * 80ms);\n}\n@keyframes arrive {\n  from { opacity: 0; translate: 0 16px; }\n}\n\nGive each row its number in the HTML: style=\"--i: 0\", then 1, 2, 3. Keep the whole list under half a second, or people wait for it. And switch it off for visitors who asked for less motion.\n\nWorks in every major browser.\n\nSource: MDN, animation-delay.\n\nFollow for small details that make apps feel good.\nDoes your station still have a board like this? 👇",
+  "aiLabel": false,
+  "about": "A departures board turns row by row and shows what changed; an app that swaps every row at once hides that the platform changed. Fix: animation-delay per row. Main web reel for Sat 9 Jan.",
+  "concept": "Main web reel Sat 9 Jan, a real split-flap board in a dark station hall with a phone in front of it. The board turns row by row; the app swaps all rows at once and you wait at the wrong platform; one delay per row, and at the end both turn together.",
+  "hashtags": [
+   "#css",
+   "#webdev",
+   "#uianimation",
+   "#frontend",
+   "#uidesign"
+  ],
+  "keywords": [
+   "css stagger animation",
+   "animation-delay css",
+   "list animation css",
+   "split flap display",
+   "css custom properties",
+   "web design",
+   "css"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a split-flap departures board turning row by row above a phone with the same trains",
+   "hookType": "question",
+   "lengthS": 22,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.7
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-156-flapboard.jpg"
+  },
+  "askNote": "New film: a station board, and an app that hides a changed platform. Please play it with sound: nobody has listened to it yet."
  }
 }
