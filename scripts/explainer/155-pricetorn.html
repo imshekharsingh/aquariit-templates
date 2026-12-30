@@ -72,15 +72,17 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
       // it jumps up to the number again, does not hold, and falls back
       (i ? [] : A.hops).forEach(function(b){ var u = t - b; if (u > 0 && u < 1.15) { if (u < .42) e = fall(nx, 1 - u / .42); else if (u < .58) e = [nx + of + 3 + 1.5 * Math.sin(t * 70), L1, 2]; else e = fall(nx, (u - .58) / .57); } });
       // the fix: the number comes down, the sign makes room, one tag
-      var f = io(P(t, A.piece - .15 + i * .18, A.piece + .4 + i * .18)), wob = t > A.whole ? 0 : 0;
-      if (f > 0) { n = [mix(nx, X0, f), mix(L1, L2, f), 0]; e = [mix(e[0], X0 + of, f), mix(e[1], L2, f), e[2] * (1 - f)]; }
-      var pu = 0; [A.piece + .4 + i * .18, A.whole + i * .15].forEach(function(b){ var u = t - b; if (u > 0) pu += 6 * Math.exp(-u * 6) * Math.abs(Math.sin(u * 12)); });
+      // "one piece": the sign goes back up to its number and holds. "moves down": the whole tag drops, then slides under the name
+      var f = P(t, A.piece - .15 + i * .18, A.piece + .3 + i * .18), dn = P(t, A.mv + i * .14, A.mv + .6 + i * .14);
+      if (f > 0) { var up = fall(nx, 1 - f); e = [up[0] + (of - 56) * f, up[1], up[2] * .6 - 5 * (1 - f)]; }
+      if (dn > 0) { n = [mix(nx, X0, io(cl((dn - .3) / .7))), mix(L1, L2, out(cl(dn / .5))), 0]; e = [n[0] + of, n[1], 0]; }
+      var pu = 0; [A.piece + .3 + i * .18, A.mv + .55 + i * .14].forEach(function(b){ var u = t - b; if (u > 0) pu += 5 * Math.exp(-u * 6) * Math.abs(Math.sin(u * 12)); });
       $('n' + i).style.left = n[0].toFixed(2) + 'px'; $('n' + i).style.top = (n[1] - pu).toFixed(2) + 'px';
       $('e' + i).style.left = e[0].toFixed(2) + 'px'; $('e' + i).style.top = (e[1] - pu).toFixed(2) + 'px'; $('e' + i).style.transform = 'rotate(' + e[2].toFixed(2) + 'deg)';
-      var one = Math.abs(e[0] - n[0] - of) < .8 && Math.abs(e[1] - n[1]) < .6 && !(i === 0 && f === 0); $('m' + i).style.opacity = one ? 1 : 0; $('m' + i).style.left = (n[0] + of - 9).toFixed(2) + 'px'; $('m' + i).style.top = (n[1] - pu).toFixed(2) + 'px';
+      var one = Math.abs(e[0] - n[0] - of) < .8 && Math.abs(e[1] - n[1]) < .6 && !(i === 0 && f < 1); $('m' + i).style.opacity = one ? 1 : 0; $('m' + i).style.left = (n[0] + of - 9).toFixed(2) + 'px'; $('m' + i).style.top = (n[1] - pu).toFixed(2) + 'px';
       // paper bits, the full line, and the dashed box round the whole price
       for (var k = 0; k < 5; k++) { var u = t - tear - .02, q = $('q' + i + k).style; if (i === 0 && A.hops[0] && t > A.hops[0] + .6) u = t - A.hops[0] - .62; q.opacity = u > 0 && u < .7 ? (1 - u / .7).toFixed(2) : 0; q.left = (nx + 60 + (k - 2) * 34 * u).toFixed(1) + 'px'; q.top = (L1 + 10 + k * 8 - 60 * u + 260 * u * u).toFixed(1) + 'px'; q.transform = 'rotate(' + (k * 60 + u * 400).toFixed(0) + 'deg)'; }
-      $('g' + i).style.opacity = win(t, i ? A.big + .1 : A.full, i ? A.fix - .1 : A.big - .5, .2).toFixed(3);
+      $('g' + i).style.opacity = Math.max(win(t, i ? A.big + .1 : A.full, i ? A.fix - .1 : A.big - .5, .2), win(t, A.piece + .3, A.mv + .3, .15)).toFixed(3);
       $('h' + i).style.left = (X0 - 6) + 'px'; $('h' + i).style.top = (L2 - 6) + 'px'; $('h' + i).style.width = (of + 58) + 'px'; $('h' + i).style.opacity = 0;
     });
   }
@@ -102,7 +104,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     align();
     A = { fix: at('fix') };
     A.hookIn = WORDS[HOOK_N - 1].s - LEAD + .3; A.leave = Math.max(WORDS[HOOK_N].s - LEAD - .3, A.hookIn + .35);
-    A.full = at('full'); A.big = at('big') + .1; A.piece = at('piece') + .1; A.whole = at('whole'); A.s1 = A.piece; A.hops = [.95, at('drops') - .55];
+    A.full = at('full'); A.big = at('big') + .1; A.piece = at('piece') + .1; A.whole = at('whole'); A.mv = at('moves'); A.s1 = A.piece; A.hops = [.95, at('drops') - .55];
     var lastW = WORDS[WORDS.length - 1]; DUR = Math.max(17, lastW.e + 2.9); window.DURATION = DUR;
     window.COVER = .7;
     window.HOLDS = [[DUR - 1.2, DUR, 'keep frame: two whole prices and the line']];
@@ -138,7 +140,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     A.hops.forEach(function(h){ Q.push({ t: h, k: 'swish', d: .35, g: .2 }, { t: h + .6, k: 'swish', take: 'paper_snap', g: .26 }, { t: h + .9, k: 'tap', take: 'soft_thud', g: .24 }); });
     Q.push({ t: A.full, k: 'tick', g: .2 }, { t: A.big, k: 'swish', d: .3, g: .2 }, { t: A.big + .42, k: 'swish', take: 'paper_snap', g: .38 }, { t: A.big + .7, k: 'tap', take: 'soft_thud', g: .28 });
     for (var c = 0; c < 9; c++) Q.push({ t: A.piece - .93 + c * .085, k: 'tick', g: .1, p: c % 5 });
-    Q.push({ t: A.piece - .1, k: 'swish', d: .5, g: .22 }, { t: A.piece + .4, k: 'tap', take: 'glass_tap', g: .32 }, { t: A.piece + .58, k: 'tap', take: 'glass_tap', g: .32, p: .2 }, { t: A.whole, k: 'tap', take: 'soft_thud', g: .24 });
+    Q.push({ t: A.piece - .1, k: 'swish', d: .5, g: .22 }, { t: A.piece + .28, k: 'tap', take: 'glass_tap', g: .32 }, { t: A.piece + .46, k: 'tap', take: 'glass_tap', g: .32, p: .2 }, { t: A.mv, k: 'swish', d: .4, g: .2 }, { t: A.mv + .53, k: 'tap', take: 'soft_thud', g: .28 }, { t: A.mv + .67, k: 'tap', take: 'soft_thud', g: .24, p: .1 });
     Q.sort(function(a, b){ return a.t - b.t; });
     window.CUES = { dur: DUR, cues: Q, mix: { fx_db: -11 } };
   }
