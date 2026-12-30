@@ -1,0 +1,112 @@
+{
+ "name": "showreel-155-pricetorn",
+ "seek": "scripts/explainer/155-pricetorn.html",
+ "style": "Dark ink page, one real-looking object: a cherry cake and a lemon tart in a cake shop's app; the price is a paper tag that tears because the euro sign no longer fits on the line, a bigger tart tears the second one, one line keeps both whole",
+ "dur": 20,
+ "fps": 60,
+ "grain": 4,
+ "vignette": true,
+ "cover": 0,
+ "voice": {
+  "text": "Why does this price keep tearing in half? The line is full, so the euro drops to the next. Order the big tart, and that price tears. Here's the fix: keep the price in one piece. Now it moves down whole, and nothing breaks.",
+  "voice": "af_heart",
+  "speed": 0.85,
+  "gap": [
+   0.72,
+   0.8,
+   0.74,
+   0.74
+  ]
+ },
+ "sound": "real",
+ "caption": "Why does this price keep tearing in half? 🍰 24 is on one line, and the euro sign is on the next. 💶\n\nWhen a line is full, the browser breaks it at a space. There is one between 24 and €, so that's where the price breaks.\n\nOne line keeps it together:\n\n.price {\n  white-space: nowrap;\n}\n\nIf there's no room, the whole price now moves down to the next line.\n\nGood for phone numbers, dates and \"5 kg\" too. Only use it on short things: a long text that can't break pushes the page sideways.\n\nSource: MDN, white-space.\n\nFollow for a one-line fix every day.\nCherry cake or lemon tart? 👇",
+ "keywords": [
+  "white-space nowrap css",
+  "price breaks onto two lines",
+  "css prevent line break",
+  "euro sign wraps next line",
+  "keep words together css",
+  "css no wrap price"
+ ],
+ "hashtags": [
+  "#css",
+  "#webdev",
+  "#uidesign",
+  "#typography",
+  "#frontend"
+ ],
+ "sources": [
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/white-space",
+   "note": "MDN white-space: nowrap suppresses line breaks. Measured in Chromium 30 Dec, see the review file."
+  }
+ ],
+ "series": {
+  "label": "CAKE SHOP, PICKING ONE"
+ },
+ "qa": {
+  "subject": [
+   36,
+   138,
+   504,
+   618
+  ],
+  "palette": {
+   "look": "none",
+   "ground": [
+    "#121110"
+   ],
+   "lead": "#7a1f2a",
+   "support": [
+    "#243442",
+    "#1a2630",
+    "#24222a",
+    "#e0b06a"
+   ],
+   "text": "#f2efe8",
+   "hot": "#d8392c"
+  }
+ },
+ "max_len": 25.5,
+ "mix": {
+  "fx_db": -11
+ },
+ "calm": {
+  "dur": 17.6902,
+  "beats": [
+   [
+    0,
+    9.522200000000003,
+    "the price tears"
+   ],
+   [
+    9.522200000000003,
+    11.798200000000001,
+    "one piece"
+   ],
+   [
+    11.798200000000001,
+    17.6902,
+    "both prices whole"
+   ]
+  ],
+  "steps": [
+   [
+    0,
+    9.422200000000002
+   ],
+   [
+    9.422200000000002,
+    17.6902,
+    "loop"
+   ]
+  ],
+  "moves": [
+   [
+    9.372200000000003,
+    9.872200000000003,
+    "the rule arrives"
+   ]
+  ]
+ }
+}

@@ -11013,6 +11013,47 @@
   },
   "askNote": "Play it with sound at least once. The studio checked the sound only on meters; nobody has heard it yet."
  },
+ "showreel-155-pricetorn": {
+  "channel": "web",
+  "postOn": "2027-01-10",
+  "postAt": "12:00",
+  "hidden": true,
+  "askNote": "New trial. Please play it with sound. The studio checked the picture and the cover, but nobody has listened to the sound.",
+  "caption": "Why does this price keep tearing in half? 🍰 24 is on one line, and the euro sign is on the next. 💶\n\nWhen a line is full, the browser breaks it at a space. There is one between 24 and €, so that's where the price breaks.\n\nOne line keeps it together:\n\n.price {\n  white-space: nowrap;\n}\n\nIf there's no room, the whole price now moves down to the next line.\n\nGood for phone numbers, dates and \"5 kg\" too. Only use it on short things: a long text that can't break pushes the page sideways.\n\nSource: MDN, white-space.\n\nFollow for a one-line fix every day.\nCherry cake or lemon tart? 👇",
+  "aiLabel": false,
+  "about": "Rework of the torn price trial for Sun 10 Jan (audit 30 Dec: the fault in the first picture): a cake's paper price tag tears because the euro sign no longer fits on the line; white-space: nowrap keeps it whole.",
+  "concept": "A cherry cake and a lemon tart in a cake shop's app, prices on paper tags: the cake's tag is torn from the first frame, the tart grows to XL and its tag tears too, then both prices move down whole.",
+  "hashtags": [
+   "#css",
+   "#webdev",
+   "#uidesign",
+   "#typography",
+   "#frontend"
+  ],
+  "keywords": [
+   "white-space nowrap css",
+   "price breaks onto two lines",
+   "css prevent line break",
+   "euro sign wraps next line",
+   "keep words together css",
+   "css no wrap price"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a paper price tag torn between 24 and the euro sign, next to a cherry cake",
+   "hookType": "question",
+   "lengthS": 20,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.6
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-155-pricetorn.jpg"
+  }
+ },
  "showreel-118-pricetear": {
   "channel": "web",
   "engine": "blender",

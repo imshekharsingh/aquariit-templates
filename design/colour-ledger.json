@@ -275,6 +275,14 @@
    "house": "web-nov-classic"
   },
   {
+   "scene": "155-pricetorn.html",
+   "set": "#121110 ground, a dark blue shop card with a cherry cake and a lemon tart, kraft paper tags; red only on the full line",
+   "hero": "#7a1f2a",
+   "ground": "#121110",
+   "date": "2027-01-10",
+   "house": "web-nov-classic"
+  },
+  {
    "scene": "136-badgespill.html",
    "set": "web-nov-classic (the November look: #121110 ground, amber #ffb547, fault red #ff5a4a)",
    "hero": "#ffb547",

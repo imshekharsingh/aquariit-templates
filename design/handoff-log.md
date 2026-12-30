@@ -8,6 +8,10 @@ Format (at most 6 lines):
 
 
 
+## 30 Dec 2026 ~09:10 IST · claude/trial-pricetorn · 155-pricetorn, rework of the torn price trial for Sun 10 Jan, into its render
+- The morning audit wants the fault in the first picture; 118-pricetear opens before its price tears. New version: a cherry cake's paper price tag is already torn at 0 s, an XL lemon tart tears a second one, white-space: nowrap keeps both whole. 118 keeps the day until this one is approved. scripts/blender/caketart.py makes the pictures.
+- Lesson: a first question of seven short words is read too fast (over 4.5 words a second); one longer word in it fixes the pace.
+
 ## 30 Dec 2026 ~08:00 IST · claude/project-thread-szm8rl · Channel lookup stops before Instagram's hourly limit
 - scripts/channel-lookup.mjs prints how full the app's hourly allowance is (percent, from Instagram's own header) and stops by itself at 85; accounts left over say "not asked". Ask for 50 posts per account: about 60 to 80 accounts an hour. Test: scripts/qa/channel-lookup-test.mjs.
 - Lesson: only one lookup can wait in the queue, a third one cancels the second; when GitHub is slow, open a finished run later with `node scripts/private-view.mjs open <run id>`.
