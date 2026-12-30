@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28",
+ "updated": "2026-12-30",
  "states": [
   "running",
   "worked",
@@ -58,10 +58,10 @@
    "start": "2026-12-24",
    "answer": "2026-12-30",
    "measure": "Who leaves in the first 3 seconds, watch time, reach and shares, 2 days after each post",
-   "note": "Only a hint: few reels, and until Sunday the two styles post at different times.",
-   "state": "running",
-   "result": "",
-   "change": ""
+   "note": "Few reels, and topic and posting time differed too.",
+   "state": "didn't work",
+   "result": "Three of the five new-look trials stopped under 400 people; the other two passed 1,200. The three in the previous style reached 642, 1,202 and 1,343.",
+   "change": "3D is no longer its own daily trial. We use it only where it shows the problem in the first picture."
   },
   {
    "id": "story-opening-line",
