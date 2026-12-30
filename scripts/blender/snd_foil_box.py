@@ -14,6 +14,7 @@ GAIN, CEILING = 5.6, .70        # dB of lift into the limiter: about -14 LUFS, p
 VOICE = [(0, 17.9, 0)]
 CUES = [dict(kind='rec', **c) for c in (
     dict(clip='foil_fly', at=.0, g=.085), dict(clip='soft_thud', at=.95, g=.10, hit=True), dict(clip='foil_settle', at=1.5, g=.05),      # it jumps out, lands and unrolls
+    dict(clip='card_pop', at=4.74, g=.03, hit=True, rate=1.25),      # a small press, it springs back
     dict(clip='card_pop', at=5.9, g=.09, hit=True),      # the tab goes in
     dict(clip='wood_knock2', at=7.3, g=.035, hit=True), dict(clip='wood_knock2', at=8.0, g=.03, hit=True, rate=1.06),      # the roll jumps and is held
     dict(clip='card_pop', at=10.6, g=.065, hit=True, rate=1.05),      # the other tab

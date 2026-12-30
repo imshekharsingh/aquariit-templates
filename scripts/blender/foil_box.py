@@ -96,7 +96,7 @@ def state(t,skin=True):
     if n==0:
         y,z,_=hop(u); ROLL.location=(0,y,z); ROLL.rotation_euler=(13*(1-math.exp(-.95*u)),.13*math.sin(3+u*3)*math.exp(-1.6*u),.09*e(u,0,1.8)); LIDE.rotation_euler=(-math.radians(112+16*math.exp(-3*u)*math.sin(12*u)),0,0); b=math.exp(-4*u)*abs(math.cos(9*u)); BOX.matrix_basis=Matrix.Translation((0,W,0))@Matrix.Rotation(-.16*b,4,'X')@Matrix.Translation((0,-W,0))
         if skin: flying(i,u)
-    if n==1: TABS[0].rotation_euler=(0,math.radians(-88)*(e(u,2.9,3.55)),0)
+    if n==1: x=u-2.0; tap=27*(e(x,0,.2) if x<.3 else math.exp(-6*(x-.3))*math.cos(12.5*(x-.3)))*(1-e(x,.6,.85)); TABS[0].rotation_euler=(0,math.radians(-max(tap,-6)-88*e(u,2.9,3.55)),0)      # a small press that springs back, then the real push
     if n==2:
         TABS[0].rotation_euler=(0,math.radians(-88),0); TABS[1].rotation_euler=(0,math.radians(88)*e(u,3.6,4.3),0)
         lift=sum(.66*math.sin(min(1,max(0,(u-a)/.42))*math.pi) for a in(.55,1.25)); HALF.location=(0,AX[0],AX[1]+lift); 
