@@ -78,12 +78,12 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
       $('t' + i).children[0].style.opacity = on ? P(W, W0 + 14, W0 + 40).toFixed(3) : 1; // in Chrome the open tab of a very full bar shows only its X while the pointer is on it
       var X = $('x' + i).style; X.left = (mix((W0 - 43) / 2, w - 48, cl((W - W0) / 40))).toFixed(2) + 'px'; X.opacity = on && w > 46 ? 1 : 0; X.background = t > A.g1 && t < A.back ? 'rgba(255,90,74,.95)' : 'rgba(242,239,232,.2)';
       var ob = $('o' + i).style, up = back(P(t, since, since + .38)); ob.opacity = on ? 1 : 0; ob.top = (H - 88 - (i === 7 ? 181 : 190)) + 'px';
-      if (i === 7) { var bk = [A.c1[4] + .75, A.back + .35, A.lv + 1.25, A.lv + 2.3].some(function(b){ return t > b && t < b + .13; }); ob.backgroundImage = bk ? $('bk').style.backgroundImage : ''; ob.transformOrigin = '50% 100%'; }
-      if (on) { ob.transform = 'scale(' + (since > -9 || i === 7 ? mix(.82, 1, up) : 1).toFixed(4) + ') ' + (i === 7 ? 'scale(' + (1 - .012 * Math.sin(t * 3.4)).toFixed(4) + ',' + (1.012 + .024 * Math.sin(t * 3.4)).toFixed(4) + ')' : 'rotate(' + (3 * Math.sin(t * 3.4)).toFixed(2) + 'deg)'); $('ad').textContent = NM[i]; }
+      if (i === 7) { var bk = [A.c1[4] + .75, A.back + .35, A.lv + .75, A.lv + 1.85].some(function(b){ return t > b && t < b + .13; }); ob.backgroundImage = bk ? $('bk').style.backgroundImage : ''; ob.transformOrigin = '50% 100%'; }
+      if (on) { ob.transform = 'scale(' + (since > -9 || i === 7 ? mix(.82, 1, up) : 1).toFixed(4) + ') ' + (i === 7 ? 'scale(' + (1 - .012 * Math.sin(t * 3.4)).toFixed(4) + ',' + (1.012 + .024 * Math.sin(t * 3.4) + .13 * Math.sin(cl((t - A.lv - 1.05) / .7) * 3.1416)).toFixed(4) + ')' : 'rotate(' + (3 * Math.sin(t * 3.4)).toFixed(2) + 'deg)'); $('ad').textContent = NM[i]; }
       x += w;
     }
     $('pl').style.opacity = 1 - P(W, 142, 148); $('pl').style.left = (x + 6).toFixed(1) + 'px';
-    $('gap').style.left = (x + 34).toFixed(1) + 'px'; $('gap').style.width = Math.max(0, 456 - x - 34).toFixed(1) + 'px'; $('gap').style.opacity = win(t, A.grow, A.did - .1, .2).toFixed(3);
+    $('gap').style.left = (x + 34).toFixed(1) + 'px'; $('gap').style.width = Math.max(0, 456 - x - 34).toFixed(1) + 'px'; $('gap').style.opacity = win(t, A.grow, A.did - .1, .2).toFixed(3); var pu = Math.sin(cl((t - A.grow - .42) / .6) * 3.1416); $('gap').style.transform = 'scale(' + (1 + .07 * pu).toFixed(4) + ',' + (1 + .2 * pu).toFixed(4) + ')'; $('gap').style.background = 'rgba(255,181,71,' + (.34 * pu).toFixed(3) + ')';
     // the pointer: its tip rests on the X and stays there. Only the "what if" makes it chase, and the end lets it leave
     var hx = L + 2 * W0 + 29, hy = 12 + 17 + 34, px = hx, py = hy, c1 = P(t, A.ch, A.ch + .3), bk = io(P(t, A.back, A.back + .35)), lv = io(P(t, A.lv, A.lv + .55));
     px = mix(mix(hx, hx + 3 * A.w1 - 2 * W0 - 48 , io(c1)), hx, bk); px = mix(px, 396, lv); py = mix(hy, H - 96, lv);
@@ -109,7 +109,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     A.g1 = A.did + .25; A.ch = A.run + .02; A.back = A.fix - .3; A.w1 = 106;
     A.c2 = [A.slide, A.slide + .42, A.slide + .84, A.did, A.run + .4];
     A.ws = [[A.g1, 106, .32, 1], [A.run + .62, 140, .32, 1], [A.back, W0, .35, 0], [A.lv + .62, 152, .5, 1]];
-    var lastW = WORDS[WORDS.length - 1]; DUR = Math.max(15, lastW.e + 3.1); window.DURATION = DUR;
+    var lastW = WORDS[WORDS.length - 1]; DUR = Math.max(15, lastW.e + 2.25); window.DURATION = DUR;
     window.COVER = .7;
     window.HOLDS = [[DUR - 1.2, DUR, 'keep frame: three wide tabs']];
     PH = []; var cur = [];
