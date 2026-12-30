@@ -11,6 +11,12 @@ Format (at most 6 lines):
 ## 30 Dec 2026 ~08:00 IST · claude/tired-eyes-word · why three Tech films failed at captions and sound
 - With sound=private in a render-queue entry, run Blender sound (reel, name) BEFORE the render ends: the finish stops when no checked sound is stored. It was missed for tech-toothbrush, tech-two-watches and tech-tired-eyes; the pictures were fine.
 - voiced/ey.json: the reference had "like" where the voice says "light" (the listener misheard on the day it was written). voiced/sound.py: a hum counts as one word however it is spelled (hmm, hmmm changes from run to run); a reel can list a word its listener writes two ways under "same" (tired eyes: like = light, the t is swallowed before "glasses"). Voice and mix unchanged.
+## 30 Dec 2026 ~08:00 IST · claude/project-thread-szm8rl · Channel lookup stops before Instagram's hourly limit
+- scripts/channel-lookup.mjs prints how full the app's hourly allowance is (percent, from Instagram's own header) and stops by itself at 85; accounts left over say "not asked". Ask for 50 posts per account: about 60 to 80 accounts an hour. Test: scripts/qa/channel-lookup-test.mjs.
+- Lesson: only one lookup can wait in the queue, a third one cancels the second; when GitHub is slow, open a finished run later with `node scripts/private-view.mjs open <run id>`.
+## 30 Dec 2026 ~07:50 IST · claude/project-thread-hz8qq0 · 150-hiddendegree, a quicker rework of the heating film, queued for its full-size film
+- For Fri 1 Jan 2 PM; the approved 133-easyslide keeps the day until the client approves 150. Same object and same three motions; 19 s instead of 26, first motion at 4 s instead of 8, ends on the 21 degrees the title wanted. Hidden until its frames are passed.
+- Lessons: a knob that "gives" stays invisible under a finger, so the finger pulls further than the knob and the last mark stays behind; let a motion happen on its own word, not before it.
 
 ## 30 Dec 2026 ~06:20 IST · claude/project-thread-a4reip · Morning audit: seconds watched, and a check for subtitles that wrap
 - Numbers in design/archive/grade-ledger.md, lesson in design/experiments.md, review dates in open-items row 90. No new reference. No web build due today: main films are planned to Mon 11 Jan, trials to Sun 10 Jan.
@@ -6089,3 +6095,4 @@ showreel-c3-why-escalator-brushes (Blender finish run 51511564870, 26.0 s, 38,63
 - 29 Dec (app thread): re.toggle Mark all as read waits behind the new films, but goes on 31 Dec at the latest: its words say "before the year ends" (queueFrom).
 - 30 Dec (uploads thread): refs-test and review-test run on the clock of 29 Dec. The calmer messages began at midnight (CALM_FROM) and both tests still expected a message at once, which stopped every release, #5191 too.
 - 30 Dec (app thread): re.toggle No 40, Toy town, for approval: today 1 PM, else 5 PM (showreel-toggle-40-toytown).
+- 30 Dec (uploads thread): the render queue counts every machine a drawn re.toggle film holds (filmBusy). It counted 1 for 8, so two films and a render filled all 20 machines and other jobs waited 4.5 minutes; uploads start only 10 minutes early.
