@@ -5,7 +5,7 @@ FLOWS={'flood':dict(slow=3.,secs=3.3,skip=6),'neck':dict(slow=3.7,secs=3.85,skip
 MOUTH={'flood':((-4.0,-.6,10.4),(.66,.03,-.75)),'neck':((0,0,0),(.74,.0,-.673)),'shake':((0,0,19.5),(0,0,1))}      # where the bottle's opening is, and which way it points
 SHAKE0=2.2      # seconds into the shake shot: until then the bottle stands still
 GIVE=3.4      # seconds into the neck shot: it gives way
-KNOCK=[.45,1.4,2.35,3.3]      # four knocks, each a little harder: three hold, the last one does it
+KNOCK=[.62,1.72,3.3]      # three knocks, each harder: two only make it wobble, the last one does it
 def pour_at(t):
     "the neat pour: the mouth goes to and fro over the chips -> place, way it points, how open (0..1)"
     e=lambda a,b: (lambda x:x*x*(3-2*x))(min(1,max(0,(t-a)/(b-a)))); w=e(.2,3.05); x=-4.7+5.4*w; y=-1.5+1.35*np.sin(w*4.*np.pi)*(.4+.6*e(.2,.9)); up=e(2.85,3.6); out=e(2.9,3.75); return np.array([x-1.5*up-17.*out,y,8.7+1.6*up]),np.array([.80-.02*up,0,-.60+.65*up]),e(-.3,.35)*(1-e(2.6,2.9))
