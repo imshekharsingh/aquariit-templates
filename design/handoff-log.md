@@ -13,6 +13,8 @@ Format (at most 6 lines):
 
 ## 30 Dec 2026 ~15:50 IST · claude/release-trial-170 · 170-liststretch, web trial for Thu 7 Jan, for approval
 - Thu 7 Jan 12:00: why the iPhone's list stretches at the top, in its designer's own words (Bas Ording, oral history, Computer History Museum). Rendered, stored, passed by the coordinator on twelve frames; nobody has listened. 153-burgerstairs stands in until it is approved; 111-ringstart, never approved, moves to Wed 13 Jan.
+## 31 Dec 2026 ~03:45 IST · claude/project-thread-bauu45 · One Last Thing: no film without people on Mon 4 Jan
+- The half pencil is held (hidden, no date): it shows nobody. The red glove takes Mon 4 Jan; Look up stands in for Grandad on Tue 5 Jan and goes back to Sat 9 Jan once Grandad is approved.
 
 ## 31 Dec 2026 ~01:50 IST · app thread · re.toggle: the lamp with a new opening
 - showreel-toggle-37b-sketch-lamp, Sat 2 Jan 16:00, waits for the client's OK. The lamp he approved (37) stands in: it goes at 16:00 only if the new one has no OK. Dated pairs in this queue need `queueNo` (new 1, old 99), or the new one slips two hours; test in queue-test.mjs.

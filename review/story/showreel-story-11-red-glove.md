@@ -1,4 +1,4 @@
-# Review: showreel-story-11-red-glove (story, postOn 2027-01-05 postAt 13:00 IST)
+# Review: showreel-story-11-red-glove (story, postOn 2027-01-04 postAt 13:00 IST)
 
 IDEA: a lost red glove stands on a park post. A boy with bare hands looks after it for three mornings and leaves it, because it isn't his. The girl who lost it finds his handprints in the frost; the next morning there are two gloves.
 STEP: the coordinator passed the cut (24 Dec) with four fixes, all in: the two are clearly children beside the old man, the first print is seen alone, the sun is clear of the words, the "for you" card is gone.
