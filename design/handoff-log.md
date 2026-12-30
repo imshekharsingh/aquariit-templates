@@ -10,7 +10,7 @@ Format (at most 6 lines):
 
 ## 30 Dec 2026 ~08:00 IST · claude/tired-eyes-word · why three Tech films failed at captions and sound
 - With sound=private in a render-queue entry, run Blender sound (reel, name) BEFORE the render ends: the finish stops when no checked sound is stored. It was missed for tech-toothbrush, tech-two-watches and tech-tired-eyes; the pictures were fine.
-- voiced/ey.json: the reference had "like" where the voice says "light" (the listener misheard on the day it was written). Voice and mix unchanged.
+- voiced/ey.json: the reference had "like" where the voice says "light", and "hmmm" for "hmm" (the listener misheard on the day it was written). Voice and mix unchanged.
 
 ## 30 Dec 2026 ~06:20 IST · claude/project-thread-a4reip · Morning audit: seconds watched, and a check for subtitles that wrap
 - Numbers in design/archive/grade-ledger.md, lesson in design/experiments.md, review dates in open-items row 90. No new reference. No web build due today: main films are planned to Mon 11 Jan, trials to Sun 10 Jan.
