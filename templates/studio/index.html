@@ -2052,8 +2052,11 @@ var HID = 0; document.addEventListener('visibilitychange', function(){ if (docum
 function back(){ if (document.hidden) return; var off = Date.now() - HID; if (off < 6e4 && hands(3e5)) { quick(); return; } if (off > DONE_MS) DONE = {}; quick(); if (!typing()) { load(); if (!hands(18e4)) fresh(); } }   // coming back: the approvals and asks first, then everything
 var wide = innerWidth; window.addEventListener('resize', function(){ if (innerWidth !== wide && !typing() && !playing()) { wide = innerWidth; draw(); } });   // turned or resized: the row counts again what fits
 document.addEventListener('visibilitychange', back); window.addEventListener('pageshow', function(e){ if (e.persisted) back(); });
-setInterval(function(){ if (!document.hidden) quick(); }, 6e4);
-var QUIET = Date.now(); setInterval(function(){ if (document.hidden || Date.now() - QUIET < 175e3 || hands(6e4)) return; QUIET = Date.now(); (hands(18e4) ? Promise.resolve(false) : fresh()).then(function(going){ if (!going && !busy()) load(true); }); }, 15e3);   // every 3 minutes at most: new data once he has not touched the page for a minute, a new page after three
+// A window left open all day (30 Dec 2026): each look at the approvals makes the server check about a hundred stored files. Ten minutes without a touch: one look every ten minutes, not every
+// minute; the first touch brings the minute back, and a film he opens is checked by itself (look, sure)
+var IDLE = 6e5; function gap(ms){ return hands(IDLE) || Date.now() - OPENED < IDLE ? ms : IDLE - 5e3; } var OPENED = Date.now();
+setInterval(function(){ if (!document.hidden && Date.now() - Math.max(S.reviewAt || 0, OPENED) >= gap(0)) quick(); }, 6e4);
+var QUIET = Date.now(); setInterval(function(){ if (document.hidden || Date.now() - QUIET < gap(175e3) || hands(6e4)) return; QUIET = Date.now(); (hands(18e4) ? Promise.resolve(false) : fresh()).then(function(going){ if (!going && !busy()) load(true); }); }, 15e3);   // every 3 minutes at most: new data once he has not touched the page for a minute, a new page after three
 // the refresh button (client 24 Dec 2026): the newest page and the newest data on any tab, then a short "Updated 9:43 AM"
 function updated(){ toast('Updated ' + istTime(new Date().toISOString())); }
 var refreshBtn = document.getElementById('refresh');
