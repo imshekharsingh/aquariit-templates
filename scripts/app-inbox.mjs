@@ -14,7 +14,7 @@ export const REEL_RX = /^showreel-[a-z0-9-]{1,60}$/;
 // The standing inboxes, never swept. One session can listen to a pull request, so each has ONE owner (26 Dec 2026: a "Not fit" of Friday 16:47 was lost because the
 // references inbox had moved to another thread): references = the thread that studies them, comments = the comments thread, uploads = the thread that uploads approved reels (scripts/studio-alert.mjs), app = the Studio app thread, and one per
 // channel = the thread that makes that channel's reels. A reel sent back goes to its channel's inbox AND to app.
-export const STANDING = ['references', 'comments', 'uploads', 'app', 'web', 'tech', 'c3', 'story', 'toggle', 'aquarii'];
+export const STANDING = ['references', 'comments', 'messages', 'uploads', 'app', 'web', 'tech', 'c3', 'story', 'toggle', 'aquarii'];
 export const channelOf = (r) => (/^showreel-(tech|c3|story|toggle|aquarii)-/.exec(r) || [])[1] || 'web';
 export const gh = async (method, path, body) => {
   const r = await fetch(API + path, { method, headers: { Authorization: 'Bearer ' + TOKEN, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', 'User-Agent': 'studio-inbox', ...(body ? { 'Content-Type': 'application/json' } : {}) }, body: body ? JSON.stringify(body) : undefined });
@@ -109,6 +109,8 @@ async function ref(t) {
   const bt = /^BATCH ([a-z0-9]+)\n([\s\S]+)$/.exec(t || '');
   if (bt) { if (!STANDING.includes(bt[1])) throw new Error('no such inbox: ' + bt[1]); await say(bt[1], batchComment(bt[1], bt[2])); return; }
   if (/^STUDIO CARD: /.test(t || '')) { await say('app', `**${t}** (${istNow()})\n\nApp thread: look at the red card in the app and tell the coordinator. No details here: this is public.`); return; }
+  // a new message to Aquarii Technologies waits for a drafted answer (client 29 Dec 2026): inbox/messages. Never its words, its writer or how many
+  if (t === 'MESSAGES draft') { await say('messages', `**A drafted answer is needed** (${istNow()})\n\nMessages thread: run \`node scripts/messages-draft.mjs todo\`, draft, and send the drafts back with \`draft\` (rules at the top of that file). Never write a word of a message or a draft here: this is public.`); return; }
   // "Ask Claude to draft" in the Library's comments (client 25 Dec 2026): its own standing pull request, inbox/comments. Never a comment's words, id or writer.
   if (t === 'COMMENTS draft') { const p = await findPr('comments') || await open('comments'), k = await gh('POST', `/repos/${REPO}/issues/${p.number}/comments`, { body: `**The client asked for drafted replies** (in the app, ${istNow()})\n\nComments thread: run \`node scripts/comments.mjs todo\`, draft the ones marked "asked", and send them back with \`draft\` (scripts/comments.mjs). Never write a comment here: this is public.` });
     if (k.s !== 201) throw new Error('comment: HTTP ' + k.s); console.log(`COMMENTS -> inbox PR #${p.number}`); return; }

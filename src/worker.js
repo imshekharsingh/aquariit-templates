@@ -1616,8 +1616,13 @@ function commentsOf(env) {
 }
 // Direct messages, Instagram only (src/messages.js): read when the client opens them, nothing kept; the same keys as the comments
 const CH_WORD = { web: 'Web', tech: 'Tech', c3: 'Turns Out', story: 'One Last Thing', toggle: 're.toggle', aquarii: 'Aquarii Technologies' };
+// Claude reads new messages on Aquarii only, to draft an answer. On since the client turned off "help improve our AI models" (29 Dec 2026, 10:53 AM IST); false = no wake, no words handed out, writing by hand still works
+export const MESSAGE_DRAFTS = true;
 function messagesOf(env) {
-  return messages(env, { channels: YT_CHANNELS, often: ['aquarii'], ours: Object.values(AUTO_CONFIG.channels || {}).map((c) => c.account).filter(Boolean), key: (ch) => igKey(env, ch),
+  return messages(env, { channels: YT_CHANNELS, often: ['aquarii'], reply: ['aquarii'], box: { pub: () => commentsOf(env).pub(), unlock: (b) => commentsOf(env).unlock(b) },
+    ...(MESSAGE_DRAFTS ? { wake: () => refWake(env, 0, null, null, fetch, 8000, 'MESSAGES draft') } : {}),   // no word, no name: the repo is public
+    drafted: async (ch, key) => sendType(env, await notifyDb(env), 'message', key, { title: 'A reply waits for your OK', body: 'On ' + (CH_WORD[ch] || ch) + '. Open Messages in the Library to read it and send it.', url: '/studio/#library' }),
+    ours: Object.values(AUTO_CONFIG.channels || {}).map((c) => c.account).filter(Boolean), key: (ch) => igKey(env, ch),
     notify: async (chs, key) => { const db = await notifyDb(env), l = chs.map((c) => CH_WORD[c] || c), on = l.length > 1 ? l.slice(0, -1).join(', ') + ' and ' + l[l.length - 1] : l[0];
       return sendType(env, db, 'message', key, { title: 'New Instagram message', body: 'On ' + on + '. Open Messages in the Library to read it.', url: '/studio/#library' }); } });
 }

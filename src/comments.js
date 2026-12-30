@@ -334,5 +334,5 @@ export function comments(env, deps) {
       return p === '/api/comments/reply' ? await reply(b) : p === '/api/comments/delete' ? await remove(b) : p === '/api/comments/skip' ? await skip(b) : p === '/api/comments/ask' ? await askDraft(b) : p === '/api/comments/hide' ? await hide(b) : p === '/api/comments/edit' ? await edit(b) : fail('not-found', 'Not found.', 404);
     } catch { return fail('unavailable', 'The app could not reach its comments. Try again in a minute.', 503); }
   }
-  return { tick, list, api };
+  return { tick, list, api, pub, unlock };   // the last two: the same lock for the drafts of src/messages.js
 }

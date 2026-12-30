@@ -287,7 +287,7 @@ main { position: relative; }
 /* direct messages in the Library */
 .ms-top { display: flex; gap: 12px; align-items: center; margin-bottom: 12px; } .ms-top img, .ms-top i { width: 42px; height: 42px; border-radius: 50%; flex: none; } .ms-top > div { flex: 1; min-width: 0; } .ms-top b { display: block; font-size: 17px; font-weight: 650; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ms-top small { display: block; color: var(--tx2); font-size: 14px; }
 .ms-top .cm-new { display: inline-block; flex: none; margin: 0; font-size: 12px; } .ms-l { background: var(--s3); border-radius: 14px; padding: 10px 12px; margin-top: 8px; font-size: 16.5px; line-height: 1.4; overflow-wrap: anywhere; white-space: pre-line; } .ms-l small { display: block; font-size: 13.5px; color: var(--tx2); margin-bottom: 2px; } .ms-l.us { margin-left: 28px; background: none; border: 1px solid var(--line); } .ms-l.none { color: var(--tx2); }
-.ms-g { font-size: 15px; line-height: 1.4; margin: 12px 0 0; padding-left: 10px; border-left: 3px solid var(--line); color: var(--tx2); } .ms-g b { color: var(--tx); } .ms-g.scam { border-color: #ff8a73; } .ms-g.scam b { color: #ff8a73; } .ms a.btn { margin-top: 12px; width: 100%; }
+.ms-g { font-size: 15px; line-height: 1.4; margin: 12px 0 0; padding-left: 10px; border-left: 3px solid var(--line); color: var(--tx2); } .ms-g b { color: var(--tx); } .ms-g.scam { border-color: #ff8a73; } .ms-g.scam b { color: #ff8a73; } .ms a.btn { margin-top: 12px; width: 100%; } .ms-n { font-size: 14px; margin: 10px 0 0; }
 .lib-bar > * { flex: none; } .lib-bar > #lib-sort { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; display: block; line-height: 38px; } .lib-bar.three { gap: 6px; } .lib-bar.three .btn { padding: 0 11px; } .lib-bar > .lib-n { flex: 1 1 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 /* library */
 .chips { display: flex; gap: 8px; overflow-x: auto; margin: 12px -20px 16px; padding: 0 20px; scrollbar-width: none; }
@@ -1383,7 +1383,7 @@ function drawCalendar(box){
   if (desk() && innerWidth >= 1200) CALDAY = null;   // the whole week is in view, nothing to jump to
   if (CALDAY || WEEK === 0 && box.classList.contains('enter') && !(desk() && innerWidth >= 1200)) { var td = box.querySelector(CALDAY ? '.cal-day[data-day="' + CALDAY + '"]' : '.cal-day.today'); CALDAY = null; if (td) requestAnimationFrame(function(){ window.scrollTo(0, Math.max(0, td.getBoundingClientRect().top + window.scrollY - 70)); }); } }
 
-// MESSAGES: Instagram's direct messages, to read only (client 27 Dec 2026; server and rules: src/messages.js). They come straight from Instagram when he opens them and
+// MESSAGES: Instagram's direct messages, to read, and on Aquarii Technologies to answer (client 27 + 29 Dec 2026; server and rules: src/messages.js). They come straight from Instagram when he opens them and
 // live in this page's memory only: never in localStorage, gone when he leaves the Library. A text is only text: no link in it can be tapped. What is new is counted as seen once it is on screen.
 var MS = { on: false, mine: false, news: {}, v: {} };
 var MS_G = { scam: ['Looks like a scam', 'Our guess from the words. Instagram never asks for a password or a code in a message, so don\u2019t open links in it.'], pitch: ['Looks like a pitch', 'Our guess from the words: someone selling a service.'] };
@@ -1393,10 +1393,29 @@ function msSeen(ch){ msChs(ch).forEach(function(k){ var v = MS.v[k] || {}; if (!
 function msOpen(ch){ if (MS.on) { MS.on = false; ENTER = 'enter'; draw(); return; } MS.on = true; CM.on = false; MS.v = {}; ENTER = 'enter'; draw(); }
 function msChip(ch){ var w = msChs(ch).reduce(function(a, k){ return a + (MS.news[k] || 0); }, 0) * !MS.on, b = el('button', 'btn ms-chip'); b.appendChild(svg('<path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v11a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17.5z"/><path d="M5 7l7 6 7-6"/>')); b.appendChild(el('span', 'ico-t', 'Messages')); b.title = 'Messages'; b.type = 'button'; if (w) { b.appendChild(el('b', 'cm-new', String(w))); b.setAttribute('aria-label', 'Messages, ' + w + ' new'); } b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', function(){ msOpen(ch); }); return b; }
 function msCard(c){ var d = el('div', 'cm ms'), top = el('div', 'ms-top'), w = el('div'), im = new Image(), a = el('a', 'btn', 'Open in Instagram'); d.setAttribute('data-ch', c.ch); im.alt = ''; im.src = (prof(c.ch) || {}).logo || ''; top.appendChild(im);
-  w.appendChild(el('b', null, c.name ? '@' + c.name : 'Someone on Instagram')); w.appendChild(el('small', null, 'To ' + chName(c.ch) + ' \u00b7 ' + cmWhen(c.at))); top.appendChild(w); if (c.fresh) top.appendChild(el('span', 'cm-new', 'New')); d.appendChild(top);
+  w.appendChild(el('b', null, c.name ? '@' + c.name : 'Someone on Instagram')); w.appendChild(el('small', null, 'To ' + chName(c.ch).replace(' Technologies', '') + ' \u00b7 ' + cmWhen(c.at))); top.appendChild(w); if (c.fresh) top.appendChild(el('span', 'cm-new', 'New')); d.appendChild(top);
   c.lines.forEach(function(x){ var l = el('div', 'ms-l' + (x.us ? ' us' : '') + (x.text ? '' : ' none')); if (x.us) l.appendChild(el('small', null, 'You replied')); l.appendChild(document.createTextNode(x.text || 'A photo, reel or voice note. Open it in Instagram.')); d.appendChild(l); });
   var g = MS_G[c.guess]; if (g) { var p = el('p', 'ms-g ' + c.guess); p.appendChild(el('b', null, g[0] + '. ')); p.appendChild(document.createTextNode(g[1])); d.appendChild(p); }
-  a.href = c.name && /^[\w.]{1,40}$/.test(c.name) ? 'https://ig.me/m/' + c.name : 'https://www.instagram.com/direct/inbox/'; a.target = '_blank'; a.rel = 'noopener noreferrer'; d.appendChild(a); return d; }
+  a.href = c.name && /^[\w.]{1,40}$/.test(c.name) ? 'https://ig.me/m/' + c.name : 'https://www.instagram.com/direct/inbox/'; a.target = '_blank'; a.rel = 'noopener noreferrer'; msReply(c, d); d.appendChild(a); return d; }
+// A reply on Aquarii Technologies (client 29 Dec 2026: "you draft, I ack and you send"): Claude's draft or his own words; only his tap on Send sends, after 5 seconds with Undo.
+// Leaving the app in those seconds sends nothing. Within Instagram's 24 hours only, and never under a suspected scam (the server checks all of it again)
+function msRe(c){ var x = document.querySelector('.ms[data-m="' + c.key + '"]'); if (x) x.replaceWith(msCard(c)); }
+function msStop(c){ var u = c.u; clearInterval(u.t); u.left = 0; msRe(c); }
+function msSend(c, text){ var u = c.u; if (u.left || u.busy) return; u.text = text; u.edit = false; u.why = null; u.left = 5;
+  u.t = setInterval(function(){ u.left--; if (u.left > 0) { msRe(c); return; } clearInterval(u.t); u.left = 0; u.busy = true; msRe(c);
+    sendJson('/api/messages/reply', { ch: c.ch, chat: c.reply.chat, id: c.reply.id, text: text }).then(function(j){ u.busy = false; c.lines = c.lines.concat([{ at: j.at, us: true, text: text }]); c.reply = null; c.sent = 1; c.fresh = false; msRe(c); toast('Reply sent'); },
+      function(e){ u.busy = false; u.why = (e && e.message) || 'No answer. Look at the chat in Instagram before you try again.'; msRe(c); toast('Not confirmed', true); }); }, 1000); msRe(c); }
+document.addEventListener('visibilitychange', function(){ if (document.hidden) Object.keys(MS.v).forEach(function(k){ (MS.v[k].l || []).forEach(function(c){ if (c.u && c.u.left) msStop(c); }); }); });
+function msReply(c, d){ if (c.late) d.appendChild(el('p', 'sub ms-n', 'Instagram\u2019s 24 hours to answer from here are over. You can still answer in Instagram.')); var q = c.reply; if (!q) return;
+  var u = c.u || (c.u = {}), words = u.text != null ? u.text : q.draft || '', bs = el('div', 'cm-b'), box = function(label, body){ var r = el('div', 'cm-r'); r.appendChild(el('small', null, label)); r.appendChild(body); d.appendChild(r); };
+  c.key = c.key || 'm' + (MS.k = (MS.k || 0) + 1); d.setAttribute('data-m', c.key);
+  if (u.left || u.busy) { box(u.busy ? 'Sending\u2026' : 'Sending in ' + u.left + ' s', el('p', null, words)); if (u.left) { bs.appendChild(cmBtn('Undo', '', function(){ msStop(c); })); d.appendChild(bs); } return; }
+  if (u.edit) { var ta = document.createElement('textarea'); ta.rows = 4; ta.maxLength = 1000; ta.value = ta.defaultValue = words; ta.setAttribute('aria-label', 'Our reply'); ta.addEventListener('input', function(){ u.text = ta.value; }); box('Our reply', ta);
+    bs.appendChild(cmBtn('Send reply', 'go', function(){ var x = ta.value.trim(); if (x) msSend(c, x); else ta.focus(); })); bs.appendChild(cmBtn('Cancel', '', function(){ u.edit = false; delete u.text; msRe(c); })); }
+  else if (words) { box(words === q.draft ? 'Claude\u2019s draft' : 'Our reply', el('p', null, words)); bs.appendChild(cmBtn('Send reply', 'go', function(){ msSend(c, words); })); bs.appendChild(cmBtn('Edit', '', function(){ u.edit = true; msRe(c); })); }
+  else bs.appendChild(cmBtn('Write a reply', '', function(){ u.edit = true; msRe(c); }));
+  d.appendChild(bs); if (u.why || q.unclear) d.appendChild(el('p', 'cm-bad', u.why || 'It is not clear whether this went out. Look at the chat in Instagram first.'));
+  d.appendChild(el('p', 'sub ms-n', 'You can send until ' + cmWhen(q.until).replace(/^To/, 'to') + '.' + (c.known ? '' : ' Sending also accepts their request.'))); }
 function msList(box, ch){ var vs = msChs(ch).map(function(k){ return [k, MS.v[k] || {}]; });
   if (vs.some(function(x){ return !x[1].ok && !x[1].err; })) { var sk = el('div', 'skel'); sk.style.height = '300px'; box.appendChild(sk); if (!vs.some(function(x){ return x[1].busy; })) msLoad(ch).then(function(){ if (SCREEN === 'library' && MS.on) draw(); }); return; }
   var bad = vs.filter(function(x){ return x[1].err || x[1].part; }), l = [].concat.apply([], vs.map(function(x){ return x[1].l || []; })).sort(function(a, b){ return a.at < b.at ? 1 : -1; });
