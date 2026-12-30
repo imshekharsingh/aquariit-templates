@@ -69,7 +69,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     A.hookIn = (WORDS[HOOK_N - 1] ? WORDS[HOOK_N - 1].s - LEAD : 2) + .3; A.leave = Math.max(A.you - .2, A.hookIn + .1);
     A.codeEnd = A.tell + .85;
     // the fare: when it changes, and to what. Meter and app always show the same number
-    TK = [[-9, '11.11']]; [[.06, '20.08'], [.38, '21.11'], [.70, '28.80'], [.99, '31.11'], [A.fast, '40.08'], [A.fast + .32, '41.11'], [A.fast + .64, '48.80'], [A.fast + .96, '51.18'], [A.push - .2, '58.88'], [A.now + .1, '61.11'], [A.now + .42, '64.08'], [A.now + .74, '71.11'], [A.now + 1.06, '78.80'], [A.home, '80.00']].forEach(function(q){ TK.push(q); });
+    TK = [[-9, '11.11']]; [[.06, '12.08'], [.38, '13.11'], [.70, '14.80'], [.99, '17.11'], [A.fast, '18.08'], [A.fast + .32, '19.11'], [A.fast + .64, '20.80'], [A.fast + .96, '21.18'], [A.push - .2, '22.88'], [A.now + .1, '24.11'], [A.now + .42, '26.08'], [A.now + .74, '27.11'], [A.now + 1.06, '28.80'], [A.home, '29.00']].forEach(function(q){ TK.push(q); });
     var lastW = WORDS[WORDS.length - 1]; DUR = Math.min(25.9, Math.max(15, lastW.e + 1.9)); window.DURATION = DUR;
     window.COVER = +(A.hookIn + .1).toFixed(2);
     window.HOLDS = [[DUR - 1.7, DUR, 'keep frame: meter and app show the same fare']];

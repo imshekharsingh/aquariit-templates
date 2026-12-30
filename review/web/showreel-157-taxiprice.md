@@ -46,20 +46,20 @@ SCRIPT: Why does this price keep shaking? The taxi's meter counts just as fast, 
 STILLS CHECK: APPROVED (builder, 30 Dec): 18 stills across the reel opened
 
 ## LAB lines (2026-12-30, report only: never NOT READY by themselves)
-- LAB keyword jump: largest word 422 px at 1080 wide, 4.1x the median word (76 px) - inside the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
+- LAB keyword jump: largest word 296 px at 1080 wide, 3.8x the median word (76 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
 - LAB still gap: longest stretch with no new action in the picture 2.7 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.48
-- LAB ticks: 0.17 high-band ticks a second against 1.88 picture actions a second; 38 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
-- LAB sound timing: median hit offset +3 ms against its frame (on target; rule: on the frame or up to about 20 ms before; references median -41 ms)
+- LAB ticks: 0.17 high-band ticks a second against 1.83 picture actions a second; 40 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+- LAB sound timing: median hit offset +6 ms against its frame (sound LATE; rule: on the frame or up to about 20 ms before; references median -41 ms)
 - LAB hits over bed: median hit -16.2 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +12.5 dB, mostly the voice)
 - LAB effects against voice: +0.7 dB (estimate; the Output QA SOUND DETAIL line is the gate; rule: effects level with the voice or quieter)
 - LAB bed under voice: -36 dB (estimate) - more than 14 dB under the rule (8-14 dB under); references about -12 dB
 - LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 218 deg, saturation 48 %))
-- OWNERCHECK N7 WARN: median move 0.27 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
-- OWNERCHECK N14 PASS: median hit offset +3 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
-- OWNERCHECK N5 PASS: 38 % of actions have a hit, 0.17 high ticks a second (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
+- OWNERCHECK N7 PASS: median move 0.30 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
+- OWNERCHECK N14 PASS: median hit offset +6 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
+- OWNERCHECK N5 PASS: 40 % of actions have a hit, 0.17 high ticks a second (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
 
-LOCAL DRAFT: PASS 183076ed voice 0f62602e1407 (showreel-157-taxiprice; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-30T04:10Z, 93 s)
+LOCAL DRAFT: PASS 3480d77b voice 0f62602e1407 (showreel-157-taxiprice; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-30T04:14Z, 99 s)
 UI CLEAN: FAIL HEAVY 7 of 8 hero UI texts at 700+
-SCRIPT CLEAR: PASS (showreel-157-taxiprice; 2026-12-30T04:08Z)
+SCRIPT CLEAR: PASS (showreel-157-taxiprice; 2026-12-30T04:13Z)
 HERO IDLE: FAIL HERO STILL 4.6-9.4 s
-HERO ACTS: PASS (showreel-157-taxiprice; 2026-12-30T04:09Z)
+HERO ACTS: PASS (showreel-157-taxiprice; 2026-12-30T04:13Z)
