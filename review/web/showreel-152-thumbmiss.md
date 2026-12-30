@@ -36,7 +36,7 @@ SCRIPT: Why does your thumb keep missing the button? You scroll, the browser's b
 10. Facts: PASS: MDN viewport units; 40 px and 0 px measured on an iPhone, 26 Dec
 11. Post data: PASS: captions.json showreel-152-thumbmiss, channel web, postOn 2027-01-03 14:00, hidden true until the render; series label only, no number
 12. Review file: PASS: this file
-13. After the render: pending: not rendered yet
+13. After the render: PASS: run 52669820536: 53 of 53 words heard, -14.0 LUFS, true peak -2.8; pictures and words passed by the coordinator 30 Dec 09:11 IST, nobody has listened to it; stored under showreel-152-thumbmiss
 14. Cuts: PASS: AUTO FLOW: cuts 0
 15. Dead runs: PASS: AUTO FLOW: dead runs none
 16. Continuity: PASS: the same hotel page from 0 to the end

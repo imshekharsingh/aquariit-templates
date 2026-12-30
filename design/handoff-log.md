@@ -33,6 +33,15 @@ Format (at most 6 lines):
 - voiced/ey.json: the reference had "like" where the voice says "light" (the listener misheard on the day it was written). voiced/sound.py: a hum counts as one word however it is spelled (hmm, hmmm changes from run to run); a reel can list a word its listener writes two ways under "same" (tired eyes: like = light, the t is swallowed before "glasses"). Voice and mix unchanged.
 - The three films are finished and shown for approval (10, 11, 12 Jan). Claims read again at the sources; toothbrush: the dead Which? link replaced, NHS added; tired eyes: the Academy page on blinking and dry eyes added.
 
+## 30 Dec 2026 ~14:15 IST · claude/project-thread-oy02ej · Thu 31 Dec and Fri 1 Jan: quicker films after the audit
+- 151-nightglare (Thu 31) and 150-hiddendegree (Fri 1) are up for approval; the approved 136 and 133 stand in, so one of each pair goes up, never both.
+- 110, 124 are hidden spares (20 Jan is a placeholder): each needs a new day and a render without its number. 152-thumbmiss is up for Sun 3 Jan, 122 stands in (neither approved yet). 156-flapboard (Sat 9 Jan) is hidden, render queued. 157-taxiprice (Thu 14 Jan) is hidden, render queued.
+
+## 30 Dec 2026 ~01:20 IST · claude/project-thread-oy02ej · 149-groundrun in the app for Fri 8 Jan
+- 149 ("Chrome's dinosaur isn't running") is up for approval for Fri 8 Jan, 2 PM; 120-samewait stands in for it. It can't move before 6 Jan because of its follow line.
+
+## 30 Dec 2026 ~00:15 IST · claude/project-thread-oy02ej · Wed 6 Jan has one web film again
+- 97-listsort keeps Wed 6 Jan. 119-picknudge is the flat version of 135-popcornpick (Thu 7 Jan): hidden, day moved to 20 Jan as a spare. 97's note in the app now says what changed since the last OK.
 ## 30 Dec 2026 ~08:00 IST · claude/project-thread-szm8rl · Channel lookup stops before Instagram's hourly limit
 - scripts/channel-lookup.mjs prints how full the app's hourly allowance is (percent, from Instagram's own header) and stops by itself at 85; accounts left over say "not asked". Ask for 50 posts per account: about 60 to 80 accounts an hour. Test: scripts/qa/channel-lookup-test.mjs.
 - Lesson: only one lookup can wait in the queue, a third one cancels the second; when GitHub is slow, open a finished run later with `node scripts/private-view.mjs open <run id>`.

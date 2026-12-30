@@ -1,0 +1,167 @@
+{
+ "name": "showreel-161-toastgone",
+ "seek": "scripts/explainer/161-toastgone.html",
+ "style": "Main web reel Wed 13 Jan: a toaster whose bread is the message of an app (scripts/blender/toastnote.py). Undo drops away before you can tap it, and comes back burnt; without the timer it waits.",
+ "dur": 16.5,
+ "fps": 60,
+ "grain": 4,
+ "vignette": true,
+ "cover": 0.3,
+ "voice": {
+  "text": "Why does Undo vanish before you can tap it? The message pops up, it drops back down, and your photos are toast. Here's the fix: take the timer away. Now it waits for you, and every photo comes back.",
+  "voice": "af_heart",
+  "speed": 0.87,
+  "gap": [
+   0.7,
+   0.76,
+   0.95
+  ]
+ },
+ "caption": "Deleted by mistake. Undo is right there, you reach for it, and it's gone 🍞 Designers even call this little message a toast, and often it leaves after a few seconds. (Many photo apps do keep deleted pictures in a bin for a while. Look there first.)\n\nIf you built it: a message that somebody may need to act on shouldn't have a timer.\n\n// setTimeout(hide, 4000);\nclose.onclick = hide;\n\nGive it a close button and let it stay. A timer is fine for a message like Saved, where nobody has to do anything.\n\nSource: W3C, WCAG 2.2.1, Timing adjustable.\n\nFollow for small details that make apps feel good.\nWhat did you lose because Undo was too fast? 👇",
+ "keywords": [
+  "toast notification",
+  "undo button",
+  "snackbar ux",
+  "setTimeout",
+  "accessibility timing",
+  "web design",
+  "javascript"
+ ],
+ "hashtags": [
+  "#javascript",
+  "#webdev",
+  "#uxdesign",
+  "#accessibility",
+  "#webdesign"
+ ],
+ "sources": [
+  {
+   "url": "https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable.html",
+   "note": "people must be able to turn off, adjust or extend a time limit set by the content"
+  }
+ ],
+ "series": {
+  "label": "IN THE PHOTO APP",
+  "follow": "small details that make apps feel good"
+ },
+ "qa": {
+  "subject": [
+   40,
+   215,
+   500,
+   800
+  ],
+  "palette": {
+   "look": "none",
+   "ground": [
+    "#0a0d14",
+    "#161b26"
+   ],
+   "lead": "#ffb547",
+   "support": [
+    "#20242f",
+    "#161922",
+    "#222a38",
+    "#38425a"
+   ],
+   "text": "#f6f2ea",
+   "hot": "#ff6656"
+  },
+  "focus": {
+   "demo": [
+    40,
+    215,
+    500,
+    800
+   ],
+   "subject": [
+    40,
+    215,
+    500,
+    800
+   ],
+   "from": 4.2,
+   "to": 9.2
+  },
+  "edges_ok": [
+   {
+    "from": 0,
+    "to": 26,
+    "sides": [
+     "left",
+     "right",
+     "top",
+     "bottom"
+    ],
+    "why": "real objects: the table and the pile run off the picture, as in a photo; no words or numbers near the edge"
+   }
+  ]
+ },
+ "max_len": 26,
+ "sound": "real",
+ "capture": {
+  "noGpu": true
+ },
+ "calm": {
+  "dur": 16.475,
+  "beats": [
+   [
+    0,
+    2.9539999999999997,
+    "Undo drops away before the tap"
+   ],
+   [
+    2.9539999999999997,
+    8.274999999999999,
+    "up, down, and burnt"
+   ],
+   [
+    8.274999999999999,
+    16.475,
+    "the fix: no timer, the message waits"
+   ]
+  ],
+  "steps": [
+   [
+    0,
+    2.9539999999999997,
+    "loop"
+   ],
+   [
+    2.9539999999999997,
+    9.111999999999998
+   ],
+   [
+    9.111999999999998,
+    11.6
+   ],
+   [
+    11.6,
+    16.475,
+    "loop"
+   ]
+  ],
+  "moves": [
+   [
+    0,
+    2.7,
+    "the toast drops, pops up and drops again"
+   ],
+   [
+    3.254,
+    6.6419999999999995,
+    "up, down, and up again burnt"
+   ],
+   [
+    9.161999999999999,
+    10.036999999999999,
+    "the timer is struck out, a fresh toast comes up"
+   ],
+   [
+    12.512,
+    14.612,
+    "the tap reaches Undo, the photos fly out"
+   ]
+  ]
+ }
+}
