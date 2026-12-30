@@ -1,0 +1,112 @@
+{
+ "name": "showreel-148-noheads",
+ "seek": "scripts/explainer/148-noheads.html",
+ "style": "Dark ink page, one real-looking object: a family photo in a photo app; the app keeps only the middle, so three people lose their heads and the dog is perfectly in view; the whole photo appears behind the frame and one line moves the frame to the top",
+ "dur": 19.9,
+ "fps": 60,
+ "grain": 4,
+ "vignette": true,
+ "cover": 0.1,
+ "voice": {
+  "text": "Where did everyone's heads go? The app wants a wide photo, so it keeps the middle and cuts the rest. The heads are still there, just outside. Here's the fix: tell it to keep the top. Now everyone is back, even half the dog.",
+  "voice": "af_heart",
+  "speed": 0.85,
+  "gap": [
+   0.74,
+   0.74,
+   0.74,
+   0.74
+  ]
+ },
+ "sound": "real",
+ "caption": "Where did everyone's heads go? 📸 The dog looks great, though. 🐶\n\nThe photo is tall, the space in the app is wide. So the app keeps the middle and cuts the top and the bottom. In a photo of people, the faces are at the top.\n\nOne line tells it what to keep:\n\n.photo {\n  object-fit: cover;\n  object-position: top;\n}\n\nobject-fit: cover fills the space. object-position says which part stays. Leave it out and you get the middle.\n\nIs the face lower down? Use numbers: object-position: 50% 20%; keeps a spot a little under the top.\n\nSource: MDN, object-position.\n\nFollow for a one-line fix every day.\nWho always gets cut off in your family photos? 👇",
+ "keywords": [
+  "object-position css",
+  "object-fit cover cuts off head",
+  "image cropped wrong css",
+  "css crop image from top",
+  "profile photo cropped",
+  "object-fit cover position"
+ ],
+ "hashtags": [
+  "#css",
+  "#webdev",
+  "#uidesign",
+  "#photos",
+  "#frontend"
+ ],
+ "sources": [
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/object-position",
+   "note": "MDN object-position: which part of the image shows in its box; initial value 50% 50%. Measured in Chromium 30 Dec: a 468 x 624 photo in a 468 x 300 box with object-fit: cover shows rows 162 to 462; with object-position: top rows 0 to 300."
+  }
+ ],
+ "series": {
+  "label": "FAMILY PHOTOS, NEW YEAR"
+ },
+ "qa": {
+  "subject": [
+   36,
+   138,
+   504,
+   618
+  ],
+  "palette": {
+   "look": "none",
+   "ground": [
+    "#121110"
+   ],
+   "lead": "#3f8f84",
+   "support": [
+    "#1f2c38",
+    "#d98a34",
+    "#24222a",
+    "#a558b0"
+   ],
+   "text": "#f2efe8",
+   "hot": "#d8392c"
+  }
+ },
+ "max_len": 25.5,
+ "mix": {
+  "fx_db": -11
+ },
+ "calm": {
+  "dur": 17.6902,
+  "beats": [
+   [
+    0,
+    9.968600000000002,
+    "the app keeps the middle"
+   ],
+   [
+    9.968600000000002,
+    12.033000000000001,
+    "keep the top"
+   ],
+   [
+    12.033000000000001,
+    17.6902,
+    "everyone is back"
+   ]
+  ],
+  "steps": [
+   [
+    0,
+    9.8686
+   ],
+   [
+    9.8686,
+    17.6902,
+    "loop"
+   ]
+  ],
+  "moves": [
+   [
+    9.818600000000002,
+    10.318600000000002,
+    "the rule arrives"
+   ]
+  ]
+ }
+}

@@ -8,6 +8,9 @@ Format (at most 6 lines):
 
 
 
+## 30 Dec 2026 ~07:50 IST · claude/trial-noheads · 148-noheads, web trial for Mon 4 Jan, into its render
+- A photo app keeps only the middle of a tall family photo, so everyone loses their head; object-position: top brings them back, and half the dog. Our own idea, in place of the share menu, whose first picture showed no fault. 115-chatup stays that day's stand-in. scripts/blender/familyphoto.py makes the family, the dog and the arms.
+
 ## 30 Dec 2026 ~06:20 IST · claude/project-thread-a4reip · Morning audit: seconds watched, and a check for subtitles that wrap
 - Numbers in design/archive/grade-ledger.md, lesson in design/experiments.md, review dates in open-items row 90. No new reference. No web build due today: main films are planned to Mon 11 Jan, trials to Sun 10 Jan.
 - K21: scripts/qa/caption-room.mjs names subtitles that would need a third row with 5 % less width (draft-local prints it, never blocking). voice-pack.mjs finds the cloud voice of a config that says 1.0. post-state.mjs no longer calls a stand-in film a double booking.

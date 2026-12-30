@@ -10843,6 +10843,47 @@
   },
   "askNote": "Play it with sound at least once. The studio checked the sound only on meters; nobody has heard it yet."
  },
+ "showreel-148-noheads": {
+  "channel": "web",
+  "postOn": "2027-01-04",
+  "postAt": "12:00",
+  "hidden": true,
+  "askNote": "New trial. Please play it with sound. The studio checked the picture and the cover, but nobody has listened to the sound.",
+  "caption": "Where did everyone's heads go? 📸 The dog looks great, though. 🐶\n\nThe photo is tall, the space in the app is wide. So the app keeps the middle and cuts the top and the bottom. In a photo of people, the faces are at the top.\n\nOne line tells it what to keep:\n\n.photo {\n  object-fit: cover;\n  object-position: top;\n}\n\nobject-fit: cover fills the space. object-position says which part stays. Leave it out and you get the middle.\n\nIs the face lower down? Use numbers: object-position: 50% 20%; keeps a spot a little under the top.\n\nSource: MDN, object-position.\n\nFollow for a one-line fix every day.\nWho always gets cut off in your family photos? 👇",
+  "aiLabel": false,
+  "about": "Web trial for Mon 4 Jan, our own idea in place of the share menu: a photo app keeps only the middle of a tall family photo, so everyone loses their head; one line keeps the top.",
+  "concept": "A family photo at New Year in a photo app: three people cut off above the smile, the dog perfectly in view; the whole photo appears behind the frame, the frame moves to the top, and half the dog is left.",
+  "hashtags": [
+   "#css",
+   "#webdev",
+   "#uidesign",
+   "#photos",
+   "#frontend"
+  ],
+  "keywords": [
+   "object-position css",
+   "object-fit cover cuts off head",
+   "image cropped wrong css",
+   "css crop image from top",
+   "profile photo cropped",
+   "object-fit cover position"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "three people cut off above the smile and a dog perfectly in view",
+   "hookType": "question",
+   "lengthS": 20,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.5
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-148-noheads.jpg"
+  }
+ },
  "showreel-115-chatup": {
   "channel": "web",
   "engine": "blender",
