@@ -283,6 +283,14 @@
    "house": "web-nov-classic"
   },
   {
+   "scene": "162-tabstay.html",
+   "set": "#121110 ground, a dark blue browser window with eight picture tabs, honey yellow count, red X only in the what-if",
+   "hero": "#ffb547",
+   "ground": "#121110",
+   "date": "2027-01-03",
+   "house": "web-nov-classic"
+  },
+  {
    "scene": "136-badgespill.html",
    "set": "web-nov-classic (the November look: #121110 ground, amber #ffb547, fault red #ff5a4a)",
    "hero": "#ffb547",

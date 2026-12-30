@@ -8,6 +8,9 @@ Format (at most 6 lines):
 
 
 
+## 30 Dec 2026 ~14:10 IST · claude/trial-tabstay · 162-tabstay, web trial for Sun 3 Jan, into the render
+- Second of the three trials with the creator's research method: close five tabs in Chrome without moving the mouse, and why it works. Checked in Chrome 158 on Linux only. Hidden until rendered and passed; ends on "Follow for small motions that feel good.", outside the follow test.
+
 ## 30 Dec 2026 ~13:55 IST · claude/trial-tabbars · 163-tabbars, web trial for Fri 1 Jan, into the render
 - First of three trials with the research method of a creator the client shared (30 Dec 12:53 and 13:29): five tab bars, pleasant, no fault, "which one is yours?". Hidden until rendered and passed. Its follow line is "Follow for small motions that feel good.", so it stands outside the follow test (design/follow-fix.md).
 

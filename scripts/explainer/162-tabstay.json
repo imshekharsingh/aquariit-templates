@@ -1,0 +1,113 @@
+{
+ "name": "showreel-162-tabstay",
+ "seek": "scripts/explainer/162-tabstay.html",
+ "style": "Dark ink page, one browser window with eight open tabs, each a thing somebody was looking up; five close under a mouse that never moves, and the rest stretch only when it leaves",
+ "dur": 18.1,
+ "fps": 60,
+ "grain": 4,
+ "vignette": true,
+ "cover": 0.3,
+ "voice": {
+  "text": "Can you close five tabs without moving the mouse? In Google Chrome, you can. The others slide over, but they don't grow. If they did, the next X would run away. So they wait, until your mouse leaves.",
+  "voice": "af_heart",
+  "speed": 0.85,
+  "gap": [
+   0.6,
+   0.66,
+   0.66,
+   0.66
+  ]
+ },
+ "sound": "real",
+ "caption": "Can you close five tabs without moving the mouse? 🖱️ In Chrome, you can.\n\nClose one, and the others slide over but stay narrow. If they grew at once, the next X would run away from your pointer. So Chrome waits, and the tabs stretch only when your mouse leaves.\n\nTry it: open lots of tabs, put the mouse on the X of the open one and keep clicking. Checked on a computer with Chrome 158.\n\nBuilding a list people delete from? Do the same. Keep the next delete button right under the pointer, and tidy up when it leaves:\n\nlist.addEventListener(\"pointerleave\", tidyUp);\n\nSource: Chromium design docs, tab strip.\n\nFollow for small motions that feel good.\nHow many tabs do you have open right now? 👇",
+ "keywords": [
+  "chrome tabs",
+  "close many tabs",
+  "chrome tab design",
+  "ui details",
+  "too many tabs open",
+  "pointerleave javascript"
+ ],
+ "hashtags": [
+  "#uidesign",
+  "#chrome",
+  "#uxdesign",
+  "#webdev",
+  "#microinteractions"
+ ],
+ "sources": [
+  {
+   "url": "https://www.chromium.org/developers/design-documents/tab-strip-mac/",
+   "note": "Chromium design document on the tab strip: tabs keep their width after a close until the mouse leaves. Repeated in Chrome 158 on 30 Dec with 14 and 28 tabs."
+  }
+ ],
+ "series": {
+  "label": "CHROME, TOO MANY TABS",
+  "follow": "small motions that feel good"
+ },
+ "qa": {
+  "subject": [
+   36,
+   138,
+   504,
+   618
+  ],
+  "palette": {
+   "look": "none",
+   "ground": [
+    "#121110"
+   ],
+   "lead": "#ffb547",
+   "support": [
+    "#2c3f4f",
+    "#1a2630",
+    "#101a22",
+    "#ff5a4a"
+   ],
+   "text": "#f2efe8",
+   "hot": "#d8392c"
+  }
+ },
+ "max_len": 25.5,
+ "mix": {
+  "fx_db": -11
+ },
+ "calm": {
+  "dur": 16.821600000000004,
+  "beats": [
+   [
+    0,
+    11.552400000000002,
+    "five tabs, one spot"
+   ],
+   [
+    11.552400000000002,
+    13.736800000000002,
+    "they wait"
+   ],
+   [
+    13.736800000000002,
+    16.821600000000004,
+    "the tabs stretch"
+   ]
+  ],
+  "steps": [
+   [
+    0,
+    11.4524
+   ],
+   [
+    11.4524,
+    16.821600000000004,
+    "loop"
+   ]
+  ],
+  "moves": [
+   [
+    11.402400000000002,
+    11.902400000000002,
+    "the rule arrives"
+   ]
+  ]
+ }
+}
