@@ -275,6 +275,22 @@
    "house": "web-nov-classic"
   },
   {
+   "scene": "147-cookiebar.html",
+   "set": "#121110 ground, a hotel booking in dark blue with a turquoise pool and a pink flamingo, a brown cookie bar; red only on the last line",
+   "hero": "#e8748c",
+   "ground": "#121110",
+   "date": "2027-01-03",
+   "house": "web-nov-classic"
+  },
+  {
+   "scene": "148-noheads.html",
+   "set": "#121110 ground, a family photo with a teal wall, orange, green and purple jumpers and a golden dog; amber only on the frame that moves up",
+   "hero": "#d98a34",
+   "ground": "#121110",
+   "date": "2027-01-04",
+   "house": "web-nov-classic"
+  },
+  {
    "scene": "136-badgespill.html",
    "set": "web-nov-classic (the November look: #121110 ground, amber #ffb547, fault red #ff5a4a)",
    "hero": "#ffb547",

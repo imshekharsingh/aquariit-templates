@@ -8,6 +8,14 @@ Format (at most 6 lines):
 
 
 
+## 30 Dec 2026 ~08:30 IST · claude/release-trials-30dec · 148-noheads, web trial for Mon 4 Jan, for approval
+- Mon 4 Jan 12:00: a photo app keeps only the middle of a tall family photo, so everyone loses their head; object-position: top brings the faces back, and half the dog. Our own idea in place of the share menu. Rendered, stored, passed by the coordinator on twelve frames. 115-chatup stands in until it is approved.
+- Lesson: test the first picture with the title covered before building; a crop through the faces reads as a bad crop, a crop at the collars as bodies without heads.
+
+## 30 Dec 2026 ~08:20 IST · claude/release-trials-30dec · 147-cookiebar, the fifth of six web trials, for approval
+- Sun 3 Jan 12:00: a cookie bar hides the last line of a hotel booking even at the end of the page; padding-bottom on body, as high as the bar, brings it out: "Pool closed all week". Rendered, stored, passed by the coordinator on twelve frames. 129-clockhand stands in until it is approved.
+- Lesson: a teasing first picture shows that there are words, not what they say.
+
 ## 30 Dec 2026 ~08:00 IST · claude/project-thread-szm8rl · Channel lookup stops before Instagram's hourly limit
 - scripts/channel-lookup.mjs prints how full the app's hourly allowance is (percent, from Instagram's own header) and stops by itself at 85; accounts left over say "not asked". Ask for 50 posts per account: about 60 to 80 accounts an hour. Test: scripts/qa/channel-lookup-test.mjs.
 - Lesson: only one lookup can wait in the queue, a third one cancels the second; when GitHub is slow, open a finished run later with `node scripts/private-view.mjs open <run id>`.

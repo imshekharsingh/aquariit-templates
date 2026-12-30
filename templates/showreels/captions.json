@@ -10843,6 +10843,53 @@
   },
   "askNote": "Play it with sound at least once. The studio checked the sound only on meters; nobody has heard it yet."
  },
+ "showreel-148-noheads": {
+  "channel": "web",
+  "postOn": "2027-01-04",
+  "postAt": "12:00",
+  "hidden": false,
+  "looked": {
+   "ok": true,
+   "line": "Coordinator, 30 Dec 2026, 8:12 AM IST: looked at twelve frames of the finished film. Pictures and words pass. Sound judged by the thread's meters only, nobody has listened.",
+   "by": "coordinator 30 Dec 08:12 IST (frames)",
+   "at": "2026-12-30T02:42:00Z"
+  },
+  "askNote": "New trial. Please play it with sound. The studio checked the picture and the cover, but nobody has listened to the sound.",
+  "caption": "Where did everyone's heads go? 📸 The dog looks great, though. 🐶\n\nThe photo is tall, the space in the app is wide. So the app keeps the middle and cuts the top and the bottom. In a photo of people, the faces are at the top.\n\nOne line tells it what to keep:\n\n.photo {\n  object-fit: cover;\n  object-position: top;\n}\n\nobject-fit: cover fills the space. object-position says which part stays. Leave it out and you get the middle.\n\nIs the face lower down? Use numbers: object-position: 50% 20%; keeps a spot a little under the top.\n\nSource: MDN, object-position.\n\nFollow for a one-line fix every day.\nWho always gets cut off in your family photos? 👇",
+  "aiLabel": false,
+  "about": "Web trial for Mon 4 Jan, our own idea in place of the share menu: a photo app keeps only the middle of a tall family photo, so everyone loses their head; one line keeps the top.",
+  "concept": "A family photo at New Year in a photo app: three people cut off above the smile, the dog perfectly in view; the whole photo appears behind the frame, the frame moves to the top, and half the dog is left.",
+  "hashtags": [
+   "#css",
+   "#webdev",
+   "#uidesign",
+   "#photos",
+   "#frontend"
+  ],
+  "keywords": [
+   "object-position css",
+   "object-fit cover cuts off head",
+   "image cropped wrong css",
+   "css crop image from top",
+   "profile photo cropped",
+   "object-fit cover position"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "three people cut off above the smile and a dog perfectly in view",
+   "hookType": "question",
+   "lengthS": 20,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.5
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-148-noheads.jpg"
+  }
+ },
  "showreel-115-chatup": {
   "channel": "web",
   "engine": "blender",
@@ -13268,6 +13315,53 @@
    "line": "The cause reads clearly in the swing shot, the retie can be followed step by step, and the bow lying across the shoe is an obvious before and after.",
    "by": "coordinator 27 Dec 17:24 IST (picture, not sound)",
    "at": "2026-12-27T11:54:01Z"
+  }
+ },
+ "showreel-147-cookiebar": {
+  "channel": "web",
+  "postOn": "2027-01-03",
+  "postAt": "12:00",
+  "hidden": false,
+  "looked": {
+   "ok": true,
+   "line": "The cookie bar covers the last line of a hotel booking, however far you scroll. One line brings it out: the pool is closed. Please play it with sound.",
+   "by": "coordinator 29 Dec 22:33 IST (frames)",
+   "at": "2026-12-29T17:03:00Z"
+  },
+  "askNote": "New trial. Please play it with sound. The studio checked the picture and the cover, but nobody has listened to the sound.",
+  "caption": "What is this cookie bar hiding? 🍪 The one line that matters: the pool is closed all week. 🦩\n\nYou scroll to the very end of your booking, and the last line stops right under the bar. Pull a little further and it peeks out, then slides back.\n\nThe bar floats over the page, so the page doesn't know it's there. Leave room at the bottom, as high as the bar:\n\nbody {\n  padding-bottom: 80px;\n}\n\n80px is the height of our bar, use yours. If the text wraps to two lines on a small phone, take that height. And take the room away again once someone closes the bar.\n\nJust press OK? Sure, but a bar shouldn't hide anything before you've answered it.\n\nWorks for chat buttons and \"Buy now\" bars too.\n\nSource: MDN, padding-bottom.\n\nFollow for a one-line fix every day.\nA cookie bar. A, at the top, or B, at the bottom? 👇",
+  "aiLabel": false,
+  "about": "Web trial for Sun 3 Jan, fifth of six from an outside list of ideas: a cookie bar covers the last line of a hotel booking even at the end of the page; room under the page, as high as the bar, lets it scroll out.",
+  "concept": "A hotel booking on a phone with a pool and a flamingo swim ring; the cookie bar hides the last line, and it turns out to say the pool is closed all week.",
+  "hashtags": [
+   "#css",
+   "#webdev",
+   "#uidesign",
+   "#cookies",
+   "#frontend"
+  ],
+  "keywords": [
+   "cookie banner covers content css",
+   "padding bottom fixed footer",
+   "fixed bar hides last line",
+   "sticky footer overlaps content",
+   "cookie bar css",
+   "position fixed bottom bar content hidden"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a flamingo swim ring in a pool above a cookie bar with a line peeking out from under it",
+   "hookType": "question",
+   "lengthS": 20,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.5
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-147-cookiebar.jpg"
   }
  },
  "showreel-129-clockhand": {

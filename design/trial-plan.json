@@ -136,13 +136,22 @@
       "standsIn": true
     },
     {
+      "day": "2027-01-03",
+      "at": "12:00",
+      "reel": "showreel-147-cookiebar",
+      "kind": "experiment",
+      "first_line": "What is this cookie bar hiding? 🍪 The one line that matters: the pool is closed all week. 🦩",
+      "why": "Fifth of six web trials from an outside list of ideas (client 29 Dec): a cookie bar hides the last line of a hotel booking even at the end of the page. Has the A or B question at the end; the six are read at 48 h and judged together"
+    },
+    {
       "day": "2027-01-04",
       "reel": "showreel-115-chatup",
       "kind": "experiment",
       "first_line": "Chat opens on the oldest message? 🐟 You drag, and drag, and drag, just to read what came in a minute ago.",
       "why": "Experiment 20: the paper look (client 24 Dec: one new-look trial a day). A chat is one long paper strip wound on two rolls; it opens on last Monday and has to be dragged down to today; with column-reverse it opens on the newest message. Judge at 48 h against the previous-style trials of the days beside it (design/new-look-test.md)",
       "at": "12:00",
-      "since": "2026-12-29T06:40:00Z"
+      "since": "2026-12-29T06:40:00Z",
+      "standsIn": true
     },
     {
       "day": "2027-01-06",
@@ -361,7 +370,16 @@
       "kind": "experiment",
       "first_line": "Clock widget hand swings all the way back at 12? 🕛 For a moment the clock runs backwards, once a lap, every lap.",
       "why": "Experiment one-part (morning audit 28 Dec, kit K19): one big part repeats its fault until the fix; read Tue 5 Jan at 48 h: 55 %+ watched and 35 % or fewer leaving in 3 s = a normal shape (open-items 95)",
-      "since": "2026-12-29T06:40:00Z"
+      "since": "2026-12-29T06:40:00Z",
+      "standsIn": true
+    },
+    {
+      "day": "2027-01-04",
+      "at": "12:00",
+      "reel": "showreel-148-noheads",
+      "kind": "experiment",
+      "first_line": "Where did everyone's heads go? 📸 The dog looks great, though. 🐶",
+      "why": "Our own idea, in place of the share menu, whose first picture showed no fault: a photo app keeps only the middle of a tall family photo and cuts off everyone's heads. Judged apart from the five Muse films. No A or B question at the end; read at 48 h"
     },
     {
       "day": "2027-01-05",
