@@ -33,7 +33,7 @@ SCRIPT: Why do these buttons look like stairs? Each one sits right under its own
 8. Sound: PASS: real recorded sounds, no music
 9. Payoff: PASS: three buttons in one row, the line under them
 10. Facts: PASS: MDN auto margins; measured in Chromium 30 Dec
-11. Post data: PASS: captions.json showreel-153-burgerstairs, channel web, postOn 2027-01-06 12:00; trial, no series number
+11. Post data: PASS: captions.json showreel-153-burgerstairs, channel web, postOn 2027-01-07 12:00; trial, no series number
 12. Review file: PASS: this file
 13. After the render: PASS: builder opened twelve frames and the cover of the stored film, 30 Dec; 42 of 42 words heard, -14.0 LUFS, true peak -2.7 dBTP; coordinator passed the frames; sound not heard by anyone
 16. Continuity: PASS: the same three burgers from 0 to the end

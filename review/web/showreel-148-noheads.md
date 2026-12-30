@@ -33,7 +33,7 @@ SCRIPT: Where did everyone's heads go? The app wants a wide photo, so it keeps t
 8. Sound: PASS: real recorded sounds, no music
 9. Payoff: PASS: three faces and half a dog, the line beside them
 10. Facts: PASS: MDN object-position; measured in Chromium 30 Dec
-11. Post data: PASS: captions.json showreel-148-noheads, channel web, postOn 2027-01-04 12:00; trial, no series number
+11. Post data: PASS: captions.json showreel-148-noheads, channel web, postOn 2027-01-01 12:00; trial, no series number
 12. Review file: PASS: this file
 13. After the render: PASS: builder opened twelve frames and the cover of the stored film, 30 Dec; 44 of 44 words heard, -13.9 LUFS, true peak -2.6 dBTP; coordinator passed the frames; sound not heard by anyone
 16. Continuity: PASS: the same photo from 0 to the end

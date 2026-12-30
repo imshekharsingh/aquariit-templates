@@ -33,7 +33,7 @@ SCRIPT: What is this cookie bar hiding? You scroll to the end, but the last line
 8. Sound: PASS: real recorded sounds, no music
 9. Payoff: PASS: the last line above the bar, the code beside it
 10. Facts: PASS: MDN padding-bottom; measured in Chromium 29 Dec
-11. Post data: PASS: captions.json showreel-147-cookiebar, channel web, postOn 2027-01-03 12:00; trial, no series number
+11. Post data: PASS: captions.json showreel-147-cookiebar, channel web, postOn 2027-01-06 12:00; trial, no series number
 12. Review file: PASS: this file
 13. After the render: PASS: builder opened twelve frames and the cover of the stored film, 29 Dec; 44 of 44 words heard, -13.9 LUFS, true peak -2.6 dBTP; coordinator passed the frames 22:33 IST; sound not heard by anyone
 16. Continuity: PASS: the same booking, pool and cookie bar from 0 to the end

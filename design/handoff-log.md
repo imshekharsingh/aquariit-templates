@@ -8,6 +8,9 @@ Format (at most 6 lines):
 
 
 
+## 30 Dec 2026 ~13:35 IST · claude/release-trial-days · New order of web trials: one day the outside list, next day the creator's method
+- Client 30 Dec 13:29: one trial a day, alternating, as soon as possible. Days: 148-noheads Fri 1 Jan (holds it until 163, five tab bars, is finished), 145-cutdot Mon 4, 147-cookiebar Wed 6, 153-burgerstairs Thu 7 (111 stands in), 136-badgespill Tue 12. 144 (approved) and 146 keep their days; 129-clockhand holds Sun 3 for 162. Films, covers and captions unchanged; none of the moved ones had an approval.
+
 ## 30 Dec 2026 ~13:15 IST · claude/release-105-day · 105-menugap moves to Mon 11 Jan
 - The map pin (143) went up as today's web trial at 13:00, so its stand-in 105-menugap gets a new day, Mon 11 Jan 12:00. Film, cover and caption unchanged; the new day needs a new approval in the app.
 
