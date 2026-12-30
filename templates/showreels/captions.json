@@ -17203,5 +17203,89 @@
    "image": "scripts/cover/art/showreel-159-recipejump.jpg"
   },
   "askNote": "New film for Sunday 10 Jan: a recipe that jumps while you cook, and far too much salt. Please play it with sound: nobody has listened to it yet."
+ },
+ "showreel-160-pizzapile": {
+  "channel": "web",
+  "postOn": "2027-01-12",
+  "postAt": "14:00",
+  "hidden": true,
+  "caption": "You press Pay, nothing changes, so you press again. And again 🍕 The first tap had already gone through, the button just didn't say so.\n\nIf you built it, switch the button off as soon as the form is sent:\n\nform.onsubmit = () => {\n  button.disabled = true;\n};\n\nAnd say it in words: Paying… If the payment fails, switch the button on again.\n\nYour server should also ignore a second copy of the same order, because a page can be sent twice in other ways.\n\nSource: MDN, disabled; Stripe, idempotent requests.\n\nFollow for small details that make apps feel good.\nHow often do you tap when nothing happens? 👇",
+  "aiLabel": false,
+  "about": "A Pay button that shows nothing: every extra tap orders another pizza, five boxes and $60. Fix: switch the button off after the first tap. Main web reel for Tue 12 Jan.",
+  "concept": "Main web reel Tue 12 Jan, a hall table at night. Every tap on Pay lands another pizza box; with the button switched off one box comes and opens.",
+  "hashtags": [
+   "#javascript",
+   "#webdev",
+   "#uxdesign",
+   "#frontend",
+   "#webdesign"
+  ],
+  "keywords": [
+   "double submit",
+   "disable button after click",
+   "loading state",
+   "checkout ux",
+   "form submit javascript",
+   "web design",
+   "javascript"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a pile of five pizza boxes next to a phone",
+   "hookType": "question",
+   "lengthS": 19,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.5
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-160-pizzapile.jpg"
+  },
+  "askNote": "New film for Tuesday 12 Jan: one pizza turns into five because the Pay button shows nothing. Please play it with sound: nobody has listened to it yet."
+ },
+ "showreel-161-toastgone": {
+  "channel": "web",
+  "postOn": "2027-01-13",
+  "postAt": "14:00",
+  "hidden": true,
+  "caption": "Deleted by mistake. Undo is right there, you reach for it, and it's gone 🍞 Designers even call this little message a toast, and often it leaves after a few seconds. (Many photo apps do keep deleted pictures in a bin for a while. Look there first.)\n\nIf you built it: a message that somebody may need to act on shouldn't have a timer.\n\n// setTimeout(hide, 4000);\nclose.onclick = hide;\n\nGive it a close button and let it stay. A timer is fine for a message like Saved, where nobody has to do anything.\n\nSource: W3C, WCAG 2.2.1, Timing adjustable.\n\nFollow for small details that make apps feel good.\nWhat did you lose because Undo was too fast? 👇",
+  "aiLabel": false,
+  "about": "The message with Undo is a slice of toast that drops back before you can tap it and comes up burnt. Fix: no timer. Main web reel for Wed 13 Jan.",
+  "concept": "Main web reel Wed 13 Jan, a toaster in front of dark tiles. Undo drops away twice, comes up burnt, and stays once the timer is gone; the photos fly back.",
+  "hashtags": [
+   "#javascript",
+   "#webdev",
+   "#uxdesign",
+   "#accessibility",
+   "#webdesign"
+  ],
+  "keywords": [
+   "toast notification",
+   "undo button",
+   "snackbar ux",
+   "setTimeout",
+   "accessibility timing",
+   "web design",
+   "javascript"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a toaster with a message on the toast",
+   "hookType": "question",
+   "lengthS": 16,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.5
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-161-toastgone.jpg"
+  },
+  "askNote": "New film for Wednesday 13 Jan: the Undo message that vanishes too soon, as a slice of toast. Please play it with sound: nobody has listened to it yet."
  }
 }
