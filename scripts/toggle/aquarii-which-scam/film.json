@@ -1,0 +1,95 @@
+{
+ "pictures": "scenes10.py",
+ "lines": [
+  {
+   "scene": "spot",
+   "say": "Which one is the scam?",
+   "cap": [
+    [
+     "Which one is",
+     "the scam?"
+    ]
+   ],
+   "gap": 1.35
+  },
+  {
+   "scene": "nearer",
+   "say": "The second one. Its o is a zero.",
+   "cap": [
+    [
+     "{o:The second one.}"
+    ],
+    [
+     "Its o is {o:a zero.}"
+    ]
+   ]
+  },
+  {
+   "scene": "twins",
+   "say": "Scam websites have a padlock too.",
+   "cap": [
+    [
+     "{o:Scam websites}",
+     "have a padlock too."
+    ]
+   ]
+  },
+  {
+   "scene": "seal",
+   "say": "The padlock seals what you send, so nobody can read along on the way.",
+   "cap": [
+    [
+     "The padlock {b:seals}",
+     "what you send,"
+    ],
+    [
+     "so nobody can read along",
+     "on the way."
+    ]
+   ]
+  },
+  {
+   "scene": "far",
+   "say": "But it can't tell you who is at the other end.",
+   "cap": [
+    [
+     "But it can't tell you"
+    ],
+    [
+     "{o:who} is at the other end."
+    ]
+   ]
+  },
+  {
+   "scene": "spell",
+   "say": "So read the address, letter by letter, before you type.",
+   "cap": [
+    [
+     "So {b:read the address,}"
+    ],
+    [
+     "{b:letter by letter,}"
+    ],
+    [
+     "before you type."
+    ]
+   ],
+   "gap": 0.35
+  },
+  {
+   "scene": "endlock",
+   "say": "Want people to trust yours? Message us your website link.",
+   "cap": [
+    [
+     "Want people to",
+     "{b:trust yours?}"
+    ],
+    [
+     "{b:Message us}",
+     "your website link."
+    ]
+   ]
+  }
+ ],
+ "tail": 0.95
+}

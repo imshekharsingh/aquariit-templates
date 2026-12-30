@@ -1,0 +1,439 @@
+{
+ "scenes": [
+  {
+   "scene": "spot",
+   "line": 0,
+   "at": 0.12,
+   "d": 1.06,
+   "w": [
+    [
+     "which",
+     0.12
+    ],
+    [
+     "one",
+     0.3
+    ],
+    [
+     "is",
+     0.46
+    ],
+    [
+     "the",
+     0.58
+    ],
+    [
+     "scam",
+     0.7
+    ]
+   ],
+   "from": 0,
+   "to": 2.1667
+  },
+  {
+   "scene": "nearer",
+   "line": 1,
+   "at": 2.53,
+   "d": 2.3,
+   "w": [
+    [
+     "the",
+     2.53
+    ],
+    [
+     "second",
+     2.65
+    ],
+    [
+     "one",
+     2.83
+    ],
+    [
+     "its",
+     3.47
+    ],
+    [
+     "o",
+     3.59
+    ],
+    [
+     "is",
+     3.89
+    ],
+    [
+     "a",
+     4.25
+    ],
+    [
+     "zero",
+     4.35
+    ]
+   ],
+   "from": 2.1667,
+   "to": 5.0
+  },
+  {
+   "scene": "twins",
+   "line": 2,
+   "at": 5.38,
+   "d": 1.76,
+   "w": [
+    [
+     "scam",
+     5.38
+    ],
+    [
+     "websites",
+     5.72
+    ],
+    [
+     "have",
+     6.04
+    ],
+    [
+     "a",
+     6.28
+    ],
+    [
+     "padlock",
+     6.38
+    ],
+    [
+     "too",
+     6.72
+    ]
+   ],
+   "from": 5.0,
+   "to": 7.3333
+  },
+  {
+   "scene": "seal",
+   "line": 3,
+   "at": 7.69,
+   "d": 2.98,
+   "w": [
+    [
+     "the",
+     7.69
+    ],
+    [
+     "padlock",
+     7.83
+    ],
+    [
+     "seals",
+     8.15
+    ],
+    [
+     "what",
+     8.37
+    ],
+    [
+     "you",
+     8.59
+    ],
+    [
+     "send",
+     8.71
+    ],
+    [
+     "so",
+     9.17
+    ],
+    [
+     "nobody",
+     9.29
+    ],
+    [
+     "can",
+     9.49
+    ],
+    [
+     "read",
+     9.69
+    ],
+    [
+     "along",
+     9.85
+    ],
+    [
+     "on",
+     10.09
+    ],
+    [
+     "the",
+     10.23
+    ],
+    [
+     "way",
+     10.31
+    ]
+   ],
+   "from": 7.3333,
+   "to": 10.9167
+  },
+  {
+   "scene": "far",
+   "line": 4,
+   "at": 11.22,
+   "d": 1.73,
+   "w": [
+    [
+     "but",
+     11.22
+    ],
+    [
+     "it",
+     11.34
+    ],
+    [
+     "cant",
+     11.44
+    ],
+    [
+     "tell",
+     11.72
+    ],
+    [
+     "you",
+     11.8
+    ],
+    [
+     "who",
+     11.94
+    ],
+    [
+     "is",
+     12.06
+    ],
+    [
+     "at",
+     12.14
+    ],
+    [
+     "the",
+     12.28
+    ],
+    [
+     "other",
+     12.36
+    ],
+    [
+     "end",
+     12.5
+    ]
+   ],
+   "from": 10.9167,
+   "to": 13.1667
+  },
+  {
+   "scene": "spell",
+   "line": 5,
+   "at": 13.5,
+   "d": 2.7,
+   "w": [
+    [
+     "so",
+     13.5
+    ],
+    [
+     "read",
+     13.72
+    ],
+    [
+     "the",
+     13.98
+    ],
+    [
+     "address",
+     14.12
+    ],
+    [
+     "letter",
+     14.82
+    ],
+    [
+     "by",
+     14.96
+    ],
+    [
+     "letter",
+     15.12
+    ],
+    [
+     "before",
+     15.38
+    ],
+    [
+     "you",
+     15.68
+    ],
+    [
+     "type",
+     15.86
+    ]
+   ],
+   "from": 13.1667,
+   "to": 16.25
+  },
+  {
+   "scene": "endlock",
+   "line": 6,
+   "at": 16.55,
+   "d": 2.5,
+   "w": [
+    [
+     "want",
+     16.55
+    ],
+    [
+     "people",
+     16.73
+    ],
+    [
+     "to",
+     16.93
+    ],
+    [
+     "trust",
+     17.05
+    ],
+    [
+     "yours",
+     17.23
+    ],
+    [
+     "message",
+     17.95
+    ],
+    [
+     "us",
+     18.07
+    ],
+    [
+     "your",
+     18.25
+    ],
+    [
+     "website",
+     18.37
+    ],
+    [
+     "link",
+     18.55
+    ]
+   ],
+   "from": 16.25,
+   "to": 20.0
+  }
+ ],
+ "caps": [
+  {
+   "from": 0,
+   "to": 1.48,
+   "lines": [
+    "Which one is",
+    "the scam?"
+   ]
+  },
+  {
+   "from": 2.1667,
+   "to": 3.41,
+   "lines": [
+    "{o:The second one.}"
+   ]
+  },
+  {
+   "from": 3.41,
+   "to": 5.0,
+   "lines": [
+    "Its o is {o:a zero.}"
+   ]
+  },
+  {
+   "from": 5.0,
+   "to": 7.3333,
+   "lines": [
+    "{o:Scam websites}",
+    "have a padlock too."
+   ]
+  },
+  {
+   "from": 7.3333,
+   "to": 9.11,
+   "lines": [
+    "The padlock {b:seals}",
+    "what you send,"
+   ]
+  },
+  {
+   "from": 9.11,
+   "to": 10.9167,
+   "lines": [
+    "so nobody can read along",
+    "on the way."
+   ]
+  },
+  {
+   "from": 10.9167,
+   "to": 11.88,
+   "lines": [
+    "But it can't tell you"
+   ]
+  },
+  {
+   "from": 11.88,
+   "to": 13.1667,
+   "lines": [
+    "{o:who} is at the other end."
+   ]
+  },
+  {
+   "from": 13.1667,
+   "to": 14.76,
+   "lines": [
+    "So {b:read the address,}"
+   ]
+  },
+  {
+   "from": 14.76,
+   "to": 15.32,
+   "lines": [
+    "{b:letter by letter,}"
+   ]
+  },
+  {
+   "from": 15.32,
+   "to": 16.25,
+   "lines": [
+    "before you type."
+   ]
+  },
+  {
+   "from": 16.25,
+   "to": 17.89,
+   "lines": [
+    "Want people to",
+    "{b:trust yours?}"
+   ]
+  },
+  {
+   "from": 17.89,
+   "to": 19.2,
+   "lines": [
+    "{b:Message us}",
+    "your website link."
+   ]
+  },
+  {
+   "from": 19.2,
+   "to": 21.0,
+   "lines": [
+    "{b:Message us}",
+    "your website link."
+   ]
+  }
+ ],
+ "end": 20.0,
+ "frames": 241
+}
