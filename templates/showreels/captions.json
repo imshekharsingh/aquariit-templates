@@ -11661,7 +11661,7 @@
   "title": "Snooze",
   "note": "24 Dec 2026: made by thread 'Start a clean design channel'; film made by toggle-film.yml. Uploads only on the client's approval in the app.",
   "postOn": "2026-12-31",
-  "postAt": "13:00",
+  "postAt": "07:00",
   "hidden": false,
   "aiLabel": false,
   "igAiLabel": true,
@@ -11700,7 +11700,9 @@
   },
   "askNote": "Play it with sound at least once: it opens on a short, soft alarm beep. The studio checked the sound only on meters; nobody has heard it yet.",
   "onlyOn": "2026-12-31",
-  "queueFrom": "2026-12-31 13:00"
+  "queueFrom": "2026-12-31 07:00",
+  "slotNote": "31 Dec 2026: 7 AM, one of re.toggle's own times (client yes, 31 Dec 00:12 IST: an alarm and a sunrise suit the morning). The studio uploads it, so no push reminder.",
+  "noReminder": true
  },
  "showreel-toggle-9-lock": {
   "channel": "toggle",
@@ -11745,8 +11747,7 @@
   },
   "askNote": "Play it with sound at least once. The studio checked the sound only on meters; nobody has heard it yet.",
   "igAiLabel": true,
-  "onlyOn": "2027-01-01",
-  "queueFrom": "2027-01-01 13:00"
+  "queueFrom": "2027-01-31 00:00"
  },
  "showreel-toggle-10-undo": {
   "channel": "toggle",
@@ -14807,7 +14808,7 @@
   "slotNote": "27 Dec 2026: re.toggle runs at least five pieces a day from Tue 29 Dec, every two hours (client, 27 Dec 19:36 IST). The studio uploads it, so no push reminder.",
   "noReminder": true,
   "queueNo": 5,
-  "queueFrom": "2026-12-31 07:00"
+  "queueFrom": "2027-01-31 00:00"
  },
  "showreel-toggle-24-like": {
   "channel": "toggle",
