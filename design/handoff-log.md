@@ -8,6 +8,14 @@ Format (at most 6 lines):
 
 
 
+## 30 Dec 2026 ~21:10 IST · Library: a late draft says so
+- The client asked for two drafts at 16:36; the thread that writes them had been closed at 12:59, so nobody got the request and the app kept saying "5 to 15 minutes".
+- After 30 minutes the card says "This draft is late. You asked: <time>." with "Ask again", which wakes the studio once more (src/comments.js LATE_MS). Earlier taps still do nothing.
+- Never close the thread "Reply to comments from the Library" without giving inbox PR 5033 to another one: only a subscribed, open thread hears the request.
+
+## 30 Dec 2026 ~19:15 IST · claude/project-thread-rc961b · Turns Out: ketchup visible, foil box drawn again
+- Ketchup (9 Jan) visible for approval; foil box (10 Jan): the tab gives a small press that springs back at 4.7 s, frames 110-135 queued again.
+
 ## 30 Dec 2026 ~15:00 IST · claude/release-trials-31dec-c · Five web trials for approval: 163, 162, 164, 154, 155
 - Creator's research method, all 12:00: 163-tabbars Fri 1 Jan (148-noheads stands in), 162-tabstay Sun 3 (129), 164-waits Tue 5 (108). Pleasant, no fault, "Follow for small motions that feel good.", so outside the follow test (note in design/follow-fix.md).
 - Reworks after the audit of 30 Dec: 154-duckbus Fri 8 Jan (a popup hides its own X and the bus leaves; 116 stands in), 155-pricetorn Sun 10 (a torn price tag; 118 stands in). All five rendered, stored, passed by the coordinator on twelve frames; nobody has listened.

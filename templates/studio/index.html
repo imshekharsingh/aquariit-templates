@@ -1490,7 +1490,7 @@ function cmFix(o, text){ if (cmUi(o).tb) return; cmTool(o, 'edit', { site: o.sit
 // the post on its own platform, for what only that app can do (like, heart, pin); YouTube opens at this very comment
 function cmGo(c){ var a = el('a', 'cm-lk', 'Open on ' + CM_SITE[c.site]); a.href = c.site === 'yt' ? 'https://www.youtube.com/watch?v=' + encodeURIComponent(c.post) + '&lc=' + encodeURIComponent(c.id) : c.url; a.target = '_blank'; a.rel = 'noopener'; return a; }
 // Ask Claude to draft: the studio is told, the draft comes later and waits here like any other; nothing is posted
-function cmAsk(c, undo){ var was = c.state; cmUi(c).why = null; cmSet(c, { state: undo ? 'ready' : 'asked', draft: undo ? c.draft : '' }); sendJson('/api/comments/ask', { site: c.site, id: c.id, undo: !!undo }).then(function(){ if (!undo) toast('Claude will draft a reply'); }, function(e){ cmSet(c, { state: was }); toast((e && e.message) || 'Not sent. Try again.', true); }); }
+function cmAsk(c, undo){ var was = c.state, at = c.asked; cmUi(c).why = null; cmSet(c, { state: undo ? 'ready' : 'asked', draft: undo ? c.draft : '', asked: undo ? null : new Date().toISOString() }); sendJson('/api/comments/ask', { site: c.site, id: c.id, undo: !!undo }).then(function(){ if (!undo) toast('Claude will draft a reply'); }, function(e){ cmSet(c, { state: was, asked: at }); toast((e && e.message) || 'Not sent. Try again.', true); }); }
 function cmLink(t, fn){ var b = el('button', 'cm-lk', t); b.type = 'button'; b.addEventListener('click', fn); return b; }
 // The private message a film sends to people who comment its word (server and rules: src/gifts.js): the exact words and the page, his own yes, and one switch that stops all.
 // In a film's sheet: that film. In the Library's comments: every film that has one. Nothing shows while no film is ready.
@@ -1545,7 +1545,9 @@ function cmEntry(c, t){ var u = cmUi(c), d = el('div', 'cm-e' + (c.us ? ' us' : 
   else if (u.edit) { var r = el('div', 'cm-r'), ta = document.createElement('textarea'); ta.rows = 4; ta.maxLength = 1000; ta.value = ta.defaultValue = words; ta.setAttribute('aria-label', 'Our reply'); r.appendChild(el('small', null, 'Our reply')); r.appendChild(ta); d.appendChild(r); name(); ta.addEventListener('input', function(){ u.text = ta.value; });
     act(cmBtn('Post reply', 'go', function(){ var x = ta.value.trim(); if (x) cmPost(c, x); else ta.focus(); }), cmBtn('Cancel', '', function(){ u.edit = false; delete u.text; cmRe(c); })); }
   else if (c.state === 'skipped') { d.appendChild(el('div', 'cm-m', 'Skipped')); act(ask(), write()); }
-  else if (c.state === 'asked') { d.appendChild(el('div', 'cm-r cm-wait', 'Claude is drafting a reply. It usually takes 5 to 15 minutes, then it waits here for you.')); act(write('Write it myself'), cmBtn('Cancel', '', function(){ cmAsk(c, true); })); }
+  else if (c.state === 'asked') { var late = !!c.asked && Date.now() - Date.parse(c.asked) > 18e5; d.appendChild(el('div', 'cm-r cm-wait', late ? 'This draft is late. You asked: ' + cmWhen(c.asked) + '.' : 'Claude is drafting a reply. It usually takes 5 to 15 minutes, then it waits here for you.'));
+    if (late) act(cmBtn('Ask again', 'ask', function(){ cmAsk(c); }));
+    act(write('Write it myself'), cmBtn('Cancel', '', function(){ cmAsk(c, true); })); }
   else if (c.state !== 'emoji') { if (c.state === 'deleted') d.appendChild(el('div', 'cm-m', 'You deleted our reply.'));
     if (words && c.state !== 'deleted') { box('Our reply', words); name(); act(cmBtn(c.state === 'failed' || c.state === 'unclear' || u.why ? 'Try again' : 'Post reply', 'go', function(){ cmPost(c, words); }), cmBtn('Edit', '', function(){ u.edit = true; cmRe(c); }), cmBtn('Skip', '', function(){ cmSkip(c); })); }
     // viewers talking to each other: one quiet link, not two buttons under every line
