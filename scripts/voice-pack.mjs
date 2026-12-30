@@ -10,15 +10,24 @@
 // A pack = narration.wav (48 kHz stereo, bit-exact through FLAC), words.json (Kokoro's word times, what the scene is timed to), heard.json (the recogniser's
 // words: from the full draft's mix, or from the narration alone in a voice-only run; source.txt says which).
 import { spawnSync } from 'node:child_process';
-import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync } from 'node:fs';
-import { join } from 'node:path';
+import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, mkdtempSync, rmSync } from 'node:fs';
+import { join, isAbsolute } from 'node:path';
+import { tmpdir } from 'node:os';
 import { resolveReel, root } from './showreel/resolve.mjs';
 
 const REPO = process.env.GITHUB_REPOSITORY || 'imshekharsingh/aquariit-templates', FILES = ['narration.flac', 'words.json', 'heard.json', 'source.txt'];
 export const packDir = (name, hash) => join(root, 'out/voice', name, hash);
 export const hasPack = (d) => ['narration.wav', 'words.json', 'heard.json'].every((f) => existsSync(join(d, f)));
-export const voiceHash = (cfgPath) => { const r = spawnSync('python3', ['scripts/showreel/voice.py', '--hash', cfgPath], { cwd: root, encoding: 'utf8' });
+const hashOf = (cfgPath) => { const r = spawnSync('python3', ['scripts/showreel/voice.py', '--hash', cfgPath], { cwd: root, encoding: 'utf8' });
   if (r.status !== 0) throw new Error('voice.py --hash: ' + (r.stderr || r.stdout).trim().split('\n').pop()); return r.stdout.trim().split('\n').pop(); };
+// 30 Dec 2026: the hash covers the numbers as WRITTEN, and a config sent through a workflow input loses "1.0" (it arrives as 1), so the cloud's pack got
+// another name and was never found. A config with such a number is hashed the way it arrives; every other config keeps its hash.
+export const voiceHash = (cfgPath) => {
+  const file = isAbsolute(cfgPath) ? cfgPath : join(root, cfgPath), text = readFileSync(file, 'utf8');
+  if (!/[[:,\s]-?\d+\.0+\s*[,\]}]/.test(text)) return hashOf(cfgPath);
+  const d = mkdtempSync(join(tmpdir(), 'vhash-')), f = join(d, 'cfg.json');
+  try { writeFileSync(f, JSON.stringify(JSON.parse(text))); return hashOf(f); } finally { rmSync(d, { recursive: true, force: true }); }
+};
 
 /** Parse VPACK lines out of log text into out/voice/<reel>/<hash>/; returns the folders written. */
 export function unpack(logText) {

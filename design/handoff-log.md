@@ -8,6 +8,10 @@ Format (at most 6 lines):
 
 
 
+## 30 Dec 2026 ~06:20 IST · claude/project-thread-a4reip · Morning audit: seconds watched, and a check for subtitles that wrap
+- Numbers in design/archive/grade-ledger.md, lesson in design/experiments.md, review dates in open-items row 90. No new reference. No web build due today: main films are planned to Mon 11 Jan, trials to Sun 10 Jan.
+- K21: scripts/qa/caption-room.mjs names subtitles that would need a third row with 5 % less width (draft-local prints it, never blocking). voice-pack.mjs finds the cloud voice of a config that says 1.0. post-state.mjs no longer calls a stand-in film a double booking.
+
 ## 30 Dec 2026 ~00:30 IST · claude/project-thread-hz8qq0 · 149-groundrun "Chrome's dinosaur isn't running", queued for its full-size film
 - Main web film, hidden, no day yet (22 Jan is a placeholder). Tests "one measured fact about something everybody knows". The coordinator allowed the name Chrome in words for this film only; our own dinosaur (scripts/blender/dino.py), no Google artwork. It waits for the client's OK.
 - Lessons: a stopped picture looks like a hung video unless something clearly keeps moving; a colour flip that fades goes grey halfway, so it spreads as a circle; very short lines ("The ground is.") are measured too fast at any speed, so use longer words.
