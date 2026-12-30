@@ -11,6 +11,8 @@ Format (at most 6 lines):
 ## 30 Dec 2026 ~08:00 IST · claude/tired-eyes-word · why three Tech films failed at captions and sound
 - With sound=private in a render-queue entry, run Blender sound (reel, name) BEFORE the render ends: the finish stops when no checked sound is stored. It was missed for tech-toothbrush, tech-two-watches and tech-tired-eyes; the pictures were fine.
 - voiced/ey.json: the reference had "like" where the voice says "light" (the listener misheard on the day it was written). voiced/sound.py: a hum counts as one word however it is spelled (hmm, hmmm changes from run to run); a reel can list a word its listener writes two ways under "same" (tired eyes: like = light, the t is swallowed before "glasses"). Voice and mix unchanged.
+- The three films are finished and shown for approval (10, 11, 12 Jan). Claims read again at the sources; toothbrush: the dead Which? link replaced, NHS added; tired eyes: the Academy page on blinking and dry eyes added.
+
 ## 30 Dec 2026 ~08:00 IST · claude/project-thread-szm8rl · Channel lookup stops before Instagram's hourly limit
 - scripts/channel-lookup.mjs prints how full the app's hourly allowance is (percent, from Instagram's own header) and stops by itself at 85; accounts left over say "not asked". Ask for 50 posts per account: about 60 to 80 accounts an hour. Test: scripts/qa/channel-lookup-test.mjs.
 - Lesson: only one lookup can wait in the queue, a third one cancels the second; when GitHub is slow, open a finished run later with `node scripts/private-view.mjs open <run id>`.
