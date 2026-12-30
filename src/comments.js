@@ -294,14 +294,15 @@ export function comments(env, deps) {
     await db.prepare('INSERT INTO comment_key (id, jwk, pub) VALUES (1, ?1, ?2) ON CONFLICT(id) DO NOTHING').bind(JSON.stringify(jwk), jwk.x).run();
     return (await db.prepare('SELECT pub FROM comment_key WHERE id = 1').first()).pub;
   }
-  async function unlock(b64) {
-    const db = await commentsDb(env), k = await db.prepare('SELECT jwk FROM comment_key WHERE id = 1').first(), buf = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0)), me = buf.slice(0, 32);
+  async function open(buf) {   // bytes in, bytes out
+    const db = await commentsDb(env), k = await db.prepare('SELECT jwk FROM comment_key WHERE id = 1').first(), me = buf.slice(0, 32);
     const priv = await crypto.subtle.importKey('jwk', JSON.parse(k.jwk), { name: 'X25519' }, false, ['deriveBits']), eph = await crypto.subtle.importKey('raw', me, { name: 'X25519' }, false, []);
     const dh = await crypto.subtle.importKey('raw', await crypto.subtle.deriveBits({ name: 'X25519', public: eph }, priv, 256), 'HKDF', false, ['deriveKey']);
     const aes = await crypto.subtle.deriveKey({ name: 'HKDF', hash: 'SHA-256', salt: me, info: new TextEncoder().encode('studio-view') }, dh, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
-    const body = new Uint8Array([...buf.slice(60), ...buf.slice(44, 60)]);   // WebCrypto wants the tag at the end
-    return new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: buf.slice(32, 44) }, aes, body));
+    const body = new Uint8Array(buf.length - 44); body.set(buf.subarray(60)); body.set(buf.subarray(44, 60), buf.length - 60);   // WebCrypto wants the tag at the end
+    return new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: buf.slice(32, 44) }, aes, body));
   }
+  const unlock = async (b64) => new TextDecoder().decode(await open(Uint8Array.from(atob(b64), (c) => c.charCodeAt(0))));
   async function todo() {   // what still needs a draft, for a studio session
     const pages = [await list({ site: 'ig' }), await list({ site: 'yt' })], items = pages.flatMap((l) => l.items);
     return { key: await pub(), items: items.filter((c) => c.state === 'asked' || c.state === 'open' || (c.state === 'ready' && !c.draft)).sort((a, b) => (b.state === 'asked') - (a.state === 'asked')).map((c) => ({ asked: c.state === 'asked', back: c.back, site: c.site, ch: c.ch, id: c.id, at: c.at, likes: c.likes, text: c.text, reel: c.reel, title: c.title, inReplyTo: c.of,
@@ -334,5 +335,5 @@ export function comments(env, deps) {
       return p === '/api/comments/reply' ? await reply(b) : p === '/api/comments/delete' ? await remove(b) : p === '/api/comments/skip' ? await skip(b) : p === '/api/comments/ask' ? await askDraft(b) : p === '/api/comments/hide' ? await hide(b) : p === '/api/comments/edit' ? await edit(b) : fail('not-found', 'Not found.', 404);
     } catch { return fail('unavailable', 'The app could not reach its comments. Try again in a minute.', 503); }
   }
-  return { tick, list, api, pub, unlock };   // the last two: the same lock for the drafts of src/messages.js
+  return { tick, list, api, pub, unlock, open };   // the last three: the same lock for src/messages.js and src/linkedin.js
 }
