@@ -1,0 +1,177 @@
+{
+ "name": "showreel-159-recipejump",
+ "seek": "scripts/explainer/159-recipejump.html",
+ "style": "Main web reel Sun 10 Jan: a tablet with a recipe behind a pot of soup in a dark kitchen (scripts/blender/soupkitchen.py). Photos without a kept place push the lines down, the reader puts 200 g of salt into the soup; with aspect-ratio every photo has its place and nothing jumps.",
+ "dur": 19.4,
+ "fps": 60,
+ "grain": 4,
+ "vignette": true,
+ "cover": 3.4,
+ "voice": {
+  "text": "Why did this recipe say two hundred grams of salt? It said one pinch. Then a photo loaded, every line jumped down, and you read the rice. Here's the fix: keep a place free for every photo. Now nothing jumps, and dinner is saved.",
+  "voice": "af_heart",
+  "speed": 0.87,
+  "gap": [
+   0.8,
+   0.32,
+   0.8,
+   0.7
+  ]
+ },
+ "caption": "You find the right line in a recipe, and the page jumps 🍲 A photo came in late. The page had kept no place for it, so every line below moved down.\n\nIf you built it, give every photo its shape before it loads:\n\n.recipe img {\n  width: 100%;\n  aspect-ratio: 4 / 3;\n}\n\nThe browser then keeps that place free, and the lines stay where they are. Use the real shape of your photos. If the shapes differ, write width and height on each <img> instead, that does the same.\n\nWorks in every major browser.\n\nSource: MDN, aspect-ratio.\n\nFollow for small details that make apps feel good.\nWhich site jumps the most while you read? 👇",
+ "keywords": [
+  "layout shift",
+  "aspect-ratio css",
+  "cumulative layout shift",
+  "css images",
+  "page jumps while loading",
+  "web design",
+  "css"
+ ],
+ "hashtags": [
+  "#css",
+  "#webdev",
+  "#webperf",
+  "#frontend",
+  "#webdesign"
+ ],
+ "sources": [
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/aspect-ratio",
+   "note": "aspect-ratio: the preferred width-to-height ratio of a box, so its place is known before the image loads"
+  }
+ ],
+ "series": {
+  "label": "IN THE KITCHEN",
+  "follow": "small details that make apps feel good"
+ },
+ "qa": {
+  "subject": [
+   40,
+   215,
+   500,
+   800
+  ],
+  "palette": {
+   "look": "none",
+   "ground": [
+    "#0a0d14",
+    "#161b26"
+   ],
+   "lead": "#ffb547",
+   "support": [
+    "#20242f",
+    "#161922",
+    "#222a38",
+    "#38425a"
+   ],
+   "text": "#f6f2ea",
+   "hot": "#ff6656"
+  },
+  "focus": {
+   "demo": [
+    40,
+    215,
+    500,
+    800
+   ],
+   "subject": [
+    40,
+    215,
+    500,
+    800
+   ],
+   "from": 4.2,
+   "to": 9.2
+  },
+  "edges_ok": [
+   {
+    "from": 0,
+    "to": 26,
+    "sides": [
+     "left",
+     "right",
+     "top",
+     "bottom"
+    ],
+    "why": "one real object: the pot and the worktop run off the picture, as in a photo; no words or numbers near the edge"
+   }
+  ]
+ },
+ "max_len": 26,
+ "sound": "real",
+ "capture": {
+  "noGpu": true
+ },
+ "calm": {
+  "dur": 19.364,
+  "beats": [
+   [
+    0,
+    3.947,
+    "far too much salt goes into the soup"
+   ],
+   [
+    3.947,
+    11.213,
+    "how it came: a late photo pushes the lines"
+   ],
+   [
+    11.213,
+    19.364,
+    "the fix: photos with a kept place"
+   ]
+  ],
+  "steps": [
+   [
+    0,
+    3.947,
+    "loop"
+   ],
+   [
+    3.947,
+    6.533
+   ],
+   [
+    6.533,
+    12.174999999999999
+   ],
+   [
+    12.174999999999999,
+    15.19
+   ],
+   [
+    15.19,
+    19.364,
+    "loop"
+   ]
+  ],
+  "moves": [
+   [
+    0,
+    3.8970000000000002,
+    "200 g of salt go in"
+   ],
+   [
+    3.947,
+    4.647,
+    "back to the start: one pinch"
+   ],
+   [
+    6.633,
+    10.463,
+    "the photo pushes the lines, the salt goes in"
+   ],
+   [
+    12.225,
+    13.625,
+    "the rule types, the photo lands in its place"
+   ],
+   [
+    15.563999999999998,
+    17.439,
+    "the pinch goes in"
+   ]
+  ]
+ }
+}

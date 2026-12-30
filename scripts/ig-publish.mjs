@@ -118,7 +118,7 @@ if (AUTO && !CHECK) {
   const pr = approvalProblems(AUTO_CFG, CH, REEL, AUTO_CAP, review, { dry: DRY, trial: !!TRIAL });
   if (review && review.reel && review.reel !== REEL) pr.push(`his approval ${REVIEW_KEY} is for ${review.reel}, not ${REEL}`);
   if (pr.length) { console.error('✗ AUTO GATE: FAIL\n  ' + pr.join('\n  ')); await fail('Not posted by the studio: ' + pr.join('; ')); }   // reported to the app (and pushed): never silent
-  console.log(`AUTO GATE: PASS (${DRY ? 'dry run' : REVIEW_KEY + ' approved for ' + review.day + ' ' + review.time})${TRIAL ? ' as a TRIAL reel, graduation ' + TRIAL : ''}`);
+  console.log(`AUTO GATE: PASS (${DRY ? 'dry run' : REVIEW_KEY + (review.pass ? ' goes up without his OK (design/no-ok.json), planned for ' : ' approved for ') + review.day + ' ' + review.time})${TRIAL ? ' as a TRIAL reel, graduation ' + TRIAL : ''}`);
 }
 await report('uploading', { line: 'Uploading' });
 

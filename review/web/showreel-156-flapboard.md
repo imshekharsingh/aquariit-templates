@@ -46,20 +46,20 @@ SCRIPT: Why is a departures board so nice to watch? Row by row, it shows exactly
 STILLS CHECK: APPROVED (builder, 30 Dec): 18 stills across the reel opened
 
 ## LAB lines (2026-12-30, report only: never NOT READY by themselves)
-- LAB keyword jump: largest word 128 px at 1080 wide, 4.2x the median word (40 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
-- LAB still gap: longest stretch with no new action in the picture 2.7 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.44
-- LAB ticks: 0.48 high-band ticks a second against 1.94 picture actions a second; 59 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
-- LAB sound timing: median hit offset -7 ms against its frame (on target; rule: on the frame or up to about 20 ms before; references median -41 ms)
+- LAB keyword jump: largest word 138 px at 1080 wide, 5.8x the median word (24 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
+- LAB still gap: longest stretch with no new action in the picture 2.7 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.46
+- LAB ticks: 0.48 high-band ticks a second against 2.16 picture actions a second; 71 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+- LAB sound timing: median hit offset +0 ms against its frame (on target; rule: on the frame or up to about 20 ms before; references median -41 ms)
 - LAB hits over bed: median hit -17.5 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +9.6 dB, mostly the voice)
 - LAB effects against voice: -13.6 dB (estimate; the Output QA SOUND DETAIL line is the gate; rule: effects level with the voice or quieter)
 - LAB bed under voice: -36 dB (estimate) - more than 14 dB under the rule (8-14 dB under); references about -12 dB
-- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 218 deg, saturation 26 %))
-- OWNERCHECK N7 PASS: median move 0.47 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
-- OWNERCHECK N14 PASS: median hit offset -7 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
-- OWNERCHECK N5 PASS: 59 % of actions have a hit, 0.48 high ticks a second (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
+- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 218 deg, saturation 57 %))
+- OWNERCHECK N7 PASS: median move 0.53 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
+- OWNERCHECK N14 PASS: median hit offset +0 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
+- OWNERCHECK N5 PASS: 71 % of actions have a hit, 0.48 high ticks a second (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
 
-LOCAL DRAFT: PASS 68db80b1 voice 3dab2ba595bc (showreel-156-flapboard; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-30T03:49Z, 125 s)
-UI CLEAN: FAIL HEAVY 9 of 14 hero UI texts at 700+; EDGES #dev pieces start 93 / 132 / 578 px in
-SCRIPT CLEAR: PASS (showreel-156-flapboard; 2026-12-30T03:48Z)
-HERO IDLE: PASS (showreel-156-flapboard; 2026-12-30T03:48Z)
-HERO ACTS: PASS (showreel-156-flapboard; 2026-12-30T03:48Z)
+LOCAL DRAFT: PASS d68ace4c voice 3dab2ba595bc (showreel-156-flapboard; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-30T05:06Z, 147 s)
+UI CLEAN: FAIL HEAVY 9 of 14 hero UI texts at 700+; EDGES #dev pieces start 94 / 134 / 587 px in
+SCRIPT CLEAR: PASS (showreel-156-flapboard; 2026-12-30T05:05Z)
+HERO IDLE: PASS (showreel-156-flapboard; 2026-12-30T05:05Z)
+HERO ACTS: FAIL HERO ACTS 62 %; HERO STANDS 5.3-9.3 s

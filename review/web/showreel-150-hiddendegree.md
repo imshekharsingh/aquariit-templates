@@ -36,7 +36,7 @@ SCRIPT: You want twenty-one, you get twenty-four. Your finger hid the number. On
 10. Facts: PASS: MDN input type=range, step
 11. Post data: PASS: captions.json showreel-150-hiddendegree, channel web, postOn 2027-01-01 14:00, hidden true until the finish render; series no number
 12. Review file: PASS: this file
-13. After the render: pending: not rendered yet
+13. After the render: PASS: rendered (run 52663321692), sound gate ok; pictures and words passed by the coordinator 30 Dec 08:36 IST, nobody has listened to it; stored under showreel-150-hiddendegree
 14. Cuts: PASS: AUTO FLOW: cuts 0
 15. Dead runs: PASS: AUTO FLOW: dead runs none
 16. Continuity: PASS: the same object from 0 to the end

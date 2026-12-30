@@ -1,0 +1,14 @@
+{
+  "workflow": "showreel.yml",
+  "posts": "2027-01-10T14:00",
+  "since": "2026-12-30T14:30",
+  "order": 4,
+  "machines": 3,
+  "minutes": 20,
+  "inputs": {
+    "config": "scripts/explainer/159-recipejump.json",
+    "seconds": "19.4",
+    "parts": "3",
+    "finish": "no"
+  }
+}
