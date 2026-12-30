@@ -22,8 +22,16 @@ export function sorted(posts) {
   const mid = middle(posts.map((p) => p.view_count)), t = (p) => (Number.isFinite(p.view_count) && mid ? Math.round((p.view_count / mid) * 10) / 10 : null);
   return { middle_views: mid, posts: posts.map((p) => ({ ...p, times: t(p) })).sort((a, b) => (b.view_count ?? -1) - (a.view_count ?? -1)) };
 }
+// how full Instagram's own hourly allowance is, in percent (its header, numbers only); past 85 we stop by ourselves, because calls after the limit make the wait longer
+export const full = { now: 0, line: 'not given' };
+export function used(headers) {
+  const h = headers && headers.get && (headers.get('x-app-usage') || headers.get('x-business-use-case-usage')); if (!h) return;
+  const n = [...String(h).matchAll(/"(call_count|total_cputime|total_time|estimated_time_to_regain_access)":\s*(\d+)/g)].map((m) => [m[1], +m[2]]);
+  if (n.length) { full.now = Math.max(0, ...n.filter((x) => !x[0].startsWith('est')).map((x) => x[1])); full.line = n.map((x) => x.join(' ')).join(', '); }
+}
 async function get(path, fields, token) {
   const r = await fetch(`${API}/${path}?fields=${encodeURIComponent(fields)}`, { headers: { Authorization: 'Bearer ' + token }, signal: AbortSignal.timeout(30000) }), j = await r.json().catch(() => ({}));
+  used(r.headers);
   if (!r.ok || j.error) throw Object.assign(new Error((j.error && j.error.message) || 'HTTP ' + r.status), { code: (j.error && j.error.code) || r.status, sub: (j.error && j.error.error_subcode) || 0 }); return j;
 }
 // what a public log may say about a fault: Instagram's number for it and its meaning, never its words (they can hold a name)
@@ -44,9 +52,11 @@ async function run() {
   if (own.length !== 1) { console.log(`::error::LOOKUP: the key opens ${own.length} accounts, expected 1`); return 1; }
   const out = []; let stop = '';
   for (const n of list) {
+    if (!stop && full.now >= 85) stop = 'the allowance is nearly used up';
     if (stop) { out.push({ name: n, fault: 'not asked: ' + stop }); continue; }
     try { out.push(await read(own[0].id, n, want, token)); } catch (e) { const f = fault(e); out.push({ name: n, fault: f, words: String(e.message).replaceAll(token, '***') }); console.log('LOOKUP: one account not read, ' + f); if (/refused|permission|limit/.test(f)) stop = f; }
   }
+  console.log('LOOKUP: allowance used, in percent: ' + full.line);
   const good = out.filter((x) => !x.fault); console.log(`LOOKUP: ${good.length} of ${list.length} accounts read${good.length ? ', views ' + (good.some((x) => x.middle_views != null) ? 'given' : 'NOT given') : ''}`);
   if (process.env.BOX) console.log('LOOKUP lookup.json ' + Buffer.from(JSON.stringify({ at: new Date().toISOString(), accounts: out }, null, 1).padEnd(400)).toString('base64'));
   return good.length ? 0 : 1;

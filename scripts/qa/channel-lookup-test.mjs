@@ -10,7 +10,7 @@ ok(names('@Some.One, two_2\ntwo_2').join() === 'some.one,two_2', 'names are tidi
 ok(middle([3, 1, 2]) === 2 && middle([]) === null, 'the middle reel'); { const s = sorted([{ view_count: 100 }, { view_count: 900 }, { view_count: 300 }, { like_count: 5 }]); ok(s.posts[0].view_count === 900 && s.posts[0].times === 3 && s.posts[3].times === null, 'most viewed first, against the account\'s own middle; no views stays empty'); }
 const KEY = 'EAAfakeLookupKey123456789', STAGE = 'stand-in-stage-key-0123456789'; let mode = 'ok'; const seen = [];
 const srv = createServer((q, r) => { const u = new URL(q.url, 'http://x'), f = u.searchParams.get('fields') || ''; seen.push({ m: q.method, url: q.url, auth: q.headers.authorization });
-  const say = (c, j) => { r.writeHead(c, { 'Content-Type': 'application/json' }); r.end(JSON.stringify(j)); };
+  const say = (c, j) => { r.writeHead(c, { 'Content-Type': 'application/json', ...(mode === 'full' ? { 'x-app-usage': '{"call_count":91,"total_cputime":3,"total_time":7}' } : {}) }); r.end(JSON.stringify(j)); };
   if (mode === 'refused') return say(400, { error: { code: 190, message: 'token ' + KEY } });
   if (u.pathname.endsWith('/me/assigned_instagram_accounts')) return say(200, { data: [{ id: '178', username: 'ours.account' }] });
   const n = (/username\(([^)]+)\)/.exec(f) || [])[1]; if (mode === 'permission') return say(400, { error: { code: 10, message: 'no permission for ' + n } });
@@ -27,5 +27,6 @@ ok(seen.every((s) => s.m === 'GET' && !s.url.includes('EAAfake') && s.auth === '
 { const r = await go({}); ok(r.c === 0 && /1 of 1 accounts read/.test(r.o) && !/LOCK/.test(r.o), 'the check asks for one public account and prints a count'); }
 { mode = 'permission'; const at = seen.length, r = await go({ BOX: box('good.one\ntwo') }); ok(r.c === 1 && /permission is missing/.test(r.o) && !/good\.one/.test(r.o) && seen.length - at === 2, 'a missing permission stops the run at once'); }
 { mode = 'refused'; const r = await go({ BOX: box('good.one') }); ok(r.c === 1 && /the key is refused/.test(r.o) && !r.o.includes('EAAfake'), 'a refused key is said, not shown'); }
+{ mode = 'full'; const at = seen.length, r = await go({ BOX: box('good.one\ntwo') }), j = opened(r.o); mode = 'ok'; ok(/allowance used, in percent: call_count 91/.test(r.o) && !seen.slice(at).some((s) => /username\(two\)/.test(decodeURIComponent(s.url))) && /nearly used up/.test(j.accounts[1].fault), 'near the hourly limit it stops by itself and says how full it is'); }
 { const r = await go({ IG_LOOKUP_TOKEN: '' }); ok(r.c === 1 && /not there yet/.test(r.o), 'no key: nothing is asked'); }
 srv.close(); console.log('CHANNEL LOOKUP TEST: ' + (bad.length ? 'FAIL' : 'PASS')); process.exit(bad.length ? 1 : 0);

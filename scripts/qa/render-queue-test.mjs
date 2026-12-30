@@ -1,7 +1,7 @@
 // The render queue's rules: machine limits, upload times, order, which run belongs to which entry (scripts/render-queue.mjs).
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
-import { check, choose, fits, guards, isRunOf, machines, minutes, neverBegan, parseIst, sameFilm, timeLimitNote } from '../render-queue.mjs';
+import { check, choose, filmBusy, fits, guards, isRunOf, machines, minutes, neverBegan, parseIst, sameFilm, timeLimitNote } from '../render-queue.mjs';
 const dir = 'design/render-queue', cfg = { ...JSON.parse(readFileSync(`${dir}/settings.json`, 'utf8')), slots: ['21:30'] }, MIN = 6e4;
 const T = (s) => parseIst(`2026-12-24T${s}`), it = (id, need, mins, posts, order) => ({ id, need, mins, posts, order });
 let w = guards(cfg, [], T('17:45'));
@@ -33,4 +33,8 @@ const same = (files, inputs) => sameFilm('a', was, { files: { ...was.files, ...f
 assert.ok(same({}, {}) && same({ 'other.py': '9', 'a.captions.json': '9' }, {}), 'the same film is not rendered twice; another scene may change');
 assert.ok(!same({ 'a.py': '9' }, {}) && !same({ 'lib.py': '9' }, {}) && !same({ 'desk.py': '9' }, {}) && !same({ techlook: '9' }, {}) && !same({ 'new.png': '9' }, {}) && !same({}, { frames: '11' }), 'a changed scene, module, folder, picture or setting is rendered');
 assert.ok(!sameFilm('a', null, was, (f) => py[f]), 'unknown is rendered');
+{ const now = at('08:10'), run = { created_at: new Date(at('07:57')).toISOString() }, f = (n, status) => Array.from({ length: n }, (_, i) => ({ name: `frames (${i})`, status }));
+  const b = filmBusy(run, [{ name: 'plan', status: 'completed' }, ...f(6, 'in_progress'), ...f(2, 'completed')], now);
+  assert.ok(b.machines === 6 && b.until === at('08:57'), 'a drawn film counts with every machine it still holds, for its hour');
+  assert.ok(filmBusy(run, [{ name: 'film', status: 'in_progress' }], now).machines === 1 && filmBusy(run, [...f(8, 'completed'), { name: 'film', status: 'in_progress' }], now).machines === 1, 'one machine once only the film is being put together'); }
 console.log('render queue: rules hold');

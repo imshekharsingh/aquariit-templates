@@ -13,6 +13,17 @@ Format (at most 6 lines):
 
 ## 30 Dec 2026 ~00:15 IST · claude/project-thread-oy02ej · Wed 6 Jan has one web film again
 - 97-listsort keeps Wed 6 Jan. 119-picknudge is the flat version of 135-popcornpick (Thu 7 Jan): hidden, day moved to 20 Jan as a spare. 97's note in the app now says what changed since the last OK.
+## 30 Dec 2026 ~08:00 IST · claude/project-thread-szm8rl · Channel lookup stops before Instagram's hourly limit
+- scripts/channel-lookup.mjs prints how full the app's hourly allowance is (percent, from Instagram's own header) and stops by itself at 85; accounts left over say "not asked". Ask for 50 posts per account: about 60 to 80 accounts an hour. Test: scripts/qa/channel-lookup-test.mjs.
+- Lesson: only one lookup can wait in the queue, a third one cancels the second; when GitHub is slow, open a finished run later with `node scripts/private-view.mjs open <run id>`.
+## 30 Dec 2026 ~07:50 IST · claude/project-thread-hz8qq0 · 150-hiddendegree, a quicker rework of the heating film, queued for its full-size film
+- For Fri 1 Jan 2 PM; the approved 133-easyslide keeps the day until the client approves 150. Same object and same three motions; 19 s instead of 26, first motion at 4 s instead of 8, ends on the 21 degrees the title wanted. Hidden until its frames are passed.
+- Lessons: a knob that "gives" stays invisible under a finger, so the finger pulls further than the knob and the last mark stays behind; let a motion happen on its own word, not before it.
+
+## 30 Dec 2026 ~06:20 IST · claude/project-thread-a4reip · Morning audit: seconds watched, and a check for subtitles that wrap
+- Numbers in design/archive/grade-ledger.md, lesson in design/experiments.md, review dates in open-items row 90. No new reference. No web build due today: main films are planned to Mon 11 Jan, trials to Sun 10 Jan.
+- K21: scripts/qa/caption-room.mjs names subtitles that would need a third row with 5 % less width (draft-local prints it, never blocking). voice-pack.mjs finds the cloud voice of a config that says 1.0. post-state.mjs no longer calls a stand-in film a double booking.
+
 ## 30 Dec 2026 ~00:30 IST · claude/project-thread-hz8qq0 · 149-groundrun "Chrome's dinosaur isn't running", queued for its full-size film
 - Main web film, hidden, no day yet (22 Jan is a placeholder). Tests "one measured fact about something everybody knows". The coordinator allowed the name Chrome in words for this film only; our own dinosaur (scripts/blender/dino.py), no Google artwork. It waits for the client's OK.
 - Lessons: a stopped picture looks like a hung video unless something clearly keeps moving; a colour flip that fades goes grey halfway, so it spreads as a circle; very short lines ("The ground is.") are measured too fast at any speed, so use longer words.
@@ -6085,3 +6096,5 @@ showreel-c3-why-escalator-brushes (Blender finish run 51511564870, 26.0 s, 38,63
 - 29 Dec (app thread): re.toggle goes up to five times a day, 7, 9, 11 AM, 1 and 5 PM, approved films only (queue_slots in design/auto-post.json; sketch films 4 PM, New year 11 PM). After the audit cup goes before domino; typing and how many not before 10 Jan.
 - 29 Dec (app thread): re.toggle Mark all as read waits behind the new films, but goes on 31 Dec at the latest: its words say "before the year ends" (queueFrom).
 - 30 Dec (uploads thread): refs-test and review-test run on the clock of 29 Dec. The calmer messages began at midnight (CALM_FROM) and both tests still expected a message at once, which stopped every release, #5191 too.
+- 30 Dec (app thread): re.toggle No 40, Toy town, for approval: today 1 PM, else 5 PM (showreel-toggle-40-toytown).
+- 30 Dec (uploads thread): the render queue counts every machine a drawn re.toggle film holds (filmBusy). It counted 1 for 8, so two films and a render filled all 20 machines and other jobs waited 4.5 minutes; uploads start only 10 minutes early.
