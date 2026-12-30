@@ -8,6 +8,9 @@ Format (at most 6 lines):
 
 
 
+## 30 Dec 2026 ~22:55 IST · Rules file: the times that hold now
+- 31 Dec (audit thread, prepared 30 Dec): CLAUDE.md and design/slots.json carry the post times that hold now (web and Tech 14:00, web trial 12:00, Turns Out, One Last Thing and Aquarii 13:00, re.toggle five times a day); the old 20:00 / 19:00 lines and the hand-posting lines are out.
+
 ## 30 Dec 2026 ~21:10 IST · Library: a late draft says so
 - The client asked for two drafts at 16:36; the thread that writes them had been closed at 12:59, so nobody got the request and the app kept saying "5 to 15 minutes".
 - After 30 minutes the card says "This draft is late. You asked: <time>." with "Ask again", which wakes the studio once more (src/comments.js LATE_MS). Earlier taps still do nothing.
