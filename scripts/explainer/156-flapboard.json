@@ -1,0 +1,191 @@
+{
+ "name": "showreel-156-flapboard",
+ "seek": "scripts/explainer/156-flapboard.html",
+ "style": "Main web reel Sat 9 Jan: a real split-flap board in a dark station hall and a phone in front of it (scripts/blender/stationboard.py). The board turns row by row and shows what changed; the app swaps every row in one frame, and you wait at the wrong platform. With a delay per row the app arrives like the board; at the end both turn together.",
+ "dur": 22.7,
+ "fps": 60,
+ "grain": 4,
+ "vignette": true,
+ "cover": 2.4,
+ "voice": {
+  "text": "Why is a departures board so nice to watch? Row by row, it shows exactly what changed. The app swaps every row at once. So you wait at platform four, and your train leaves from seven. Here's the fix: each row waits its turn. Now you see the change, and you catch your train.",
+  "voice": "af_heart",
+  "speed": 0.87,
+  "gap": [
+   0.6,
+   0.68,
+   0.75,
+   0.68,
+   0.72
+  ]
+ },
+ "caption": "A departures board turns row by row, so your eye catches what changed 🚉 Many apps swap the whole list at once. Your train moved from platform 4 to 7, and nothing on the screen told you.\n\nIf you built it, let each row start a little later than the one above:\n\n.row {\n  animation: arrive .3s both;\n  animation-delay: calc(var(--i) * 80ms);\n}\n@keyframes arrive {\n  from { opacity: 0; translate: 0 16px; }\n}\n\nGive each row its number in the HTML: style=\"--i: 0\", then 1, 2, 3. Keep the whole list under half a second, or people wait for it. And switch it off for visitors who asked for less motion.\n\nWorks in every major browser.\n\nSource: MDN, animation-delay.\n\nFollow for small details that make apps feel good.\nDoes your station still have a board like this? 👇",
+ "keywords": [
+  "css stagger animation",
+  "animation-delay css",
+  "list animation css",
+  "split flap display",
+  "css custom properties",
+  "web design",
+  "css"
+ ],
+ "hashtags": [
+  "#css",
+  "#webdev",
+  "#uianimation",
+  "#frontend",
+  "#uidesign"
+ ],
+ "sources": [
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/animation-delay",
+   "note": "animation-delay: the time to wait before the animation starts; calc() with a custom property gives each row its own"
+  }
+ ],
+ "series": {
+  "label": "AT THE STATION, LATE",
+  "follow": "small details that make apps feel good"
+ },
+ "qa": {
+  "subject": [
+   40,
+   265,
+   500,
+   790
+  ],
+  "palette": {
+   "look": "none",
+   "ground": [
+    "#0a0d14",
+    "#161b26"
+   ],
+   "lead": "#ffb547",
+   "support": [
+    "#20242f",
+    "#161922",
+    "#222a38",
+    "#38425a"
+   ],
+   "text": "#f6f2ea",
+   "hot": "#ff6656"
+  },
+  "focus": {
+   "demo": [
+    40,
+    265,
+    500,
+    790
+   ],
+   "subject": [
+    40,
+    265,
+    500,
+    790
+   ],
+   "from": 3.6,
+   "to": 8.6
+  },
+  "edges_ok": [
+   {
+    "from": 0,
+    "to": 26,
+    "sides": [
+     "left",
+     "right",
+     "top",
+     "bottom"
+    ],
+    "why": "one real object: the board and the phone run off the picture, as in a photo; no words or numbers near the edge"
+   }
+  ]
+ },
+ "max_len": 26,
+ "sound": "real",
+ "capture": {
+  "noGpu": true
+ },
+ "calm": {
+  "dur": 22.743,
+  "beats": [
+   [
+    0,
+    7.184,
+    "the board turns row by row"
+   ],
+   [
+    7.184,
+    17.893,
+    "the app swaps all rows at once, the change is missed; the fix"
+   ],
+   [
+    17.893,
+    22.743,
+    "the app arrives row by row, the change is seen"
+   ]
+  ],
+  "steps": [
+   [
+    0,
+    2.7520000000000002
+   ],
+   [
+    2.7520000000000002,
+    7.184
+   ],
+   [
+    7.184,
+    10.722
+   ],
+   [
+    10.722,
+    14.405
+   ],
+   [
+    14.405,
+    17.893
+   ],
+   [
+    17.893,
+    22.743,
+    "loop"
+   ]
+  ],
+  "moves": [
+   [
+    0,
+    1.1800000000000002,
+    "the board turns, row by row"
+   ],
+   [
+    3.2520000000000002,
+    4.872,
+    "a train leaves: the board turns again, row by row"
+   ],
+   [
+    8.309,
+    8.359,
+    "the app swaps all rows in one frame"
+   ],
+   [
+    10.822000000000001,
+    11.022,
+    "the wrong platform: you are at 4"
+   ],
+   [
+    15.392999999999999,
+    16.243,
+    "the rule types"
+   ],
+   [
+    17.993000000000002,
+    19.393,
+    "the app changes row by row"
+   ],
+   [
+    19.568,
+    21.168000000000003,
+    "your train leaves: board and app turn together"
+   ]
+  ]
+ }
+}
