@@ -13458,6 +13458,47 @@
    "image": "scripts/cover/art/showreel-145-cutdot.jpg"
   }
  },
+ "showreel-163-tabbars": {
+  "channel": "web",
+  "postOn": "2027-01-01",
+  "postAt": "12:00",
+  "hidden": true,
+  "askNote": "New trial. Please play it with sound. The studio checked the picture and the cover, but nobody has listened to the sound.",
+  "caption": "Five tab bars, which one is yours? 🍅 Same four dishes, five ways to get to the next one.\n\nHow each one is made:\n1. Slide: one box behind the icons moves over in .4 s.\n2. Stretch: the front edge leaves first, the back edge follows .1 s later.\n3. Jump: the dish hops, and the box pops up when it lands.\n4. Tomato: one hop for every dish on the way, and each one ducks.\n5. Makes room: the bar is a drawn shape, and its hollow travels with the dish.\n\nThe stretch in CSS, going right:\n.box { transition: right .24s, left .4s .1s; }\nGoing left, swap the two.\n\nFollow for small motions that feel good.\nWhich one is yours, 1 to 5? 👇",
+  "aiLabel": false,
+  "about": "First of three web trials made with the research method of a creator the client shared (30 Dec): something pleasant instead of a fault. The bottom bar of a food app moves to the next dish in five ways, and people pick theirs.",
+  "concept": "The same four dishes in five tab bars: one slides, one stretches like gum, one lets the dish jump, one sends a tomato hopping along the top, and the last opens a hollow and lifts the chosen dish out of it.",
+  "hashtags": [
+   "#uidesign",
+   "#microinteractions",
+   "#appdesign",
+   "#cssanimation",
+   "#webdev"
+  ],
+  "keywords": [
+   "tab bar animation",
+   "bottom navigation design",
+   "app navigation animation",
+   "micro interactions",
+   "css transition",
+   "mobile ui animation"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "the bottom bar of a food app, five times, with burger, pizza, cake and a striped drink",
+   "hookType": "question",
+   "lengthS": 19,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.1
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-163-tabbars.jpg"
+  }
+ },
  "showreel-136-badgespill": {
   "channel": "web",
   "postOn": "2027-01-01",

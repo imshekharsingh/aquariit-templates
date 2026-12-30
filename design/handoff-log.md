@@ -8,6 +8,9 @@ Format (at most 6 lines):
 
 
 
+## 30 Dec 2026 ~13:55 IST · claude/trial-tabbars · 163-tabbars, web trial for Fri 1 Jan, into the render
+- First of three trials with the research method of a creator the client shared (30 Dec 12:53 and 13:29): five tab bars, pleasant, no fault, "which one is yours?". Hidden until rendered and passed. Its follow line is "Follow for small motions that feel good.", so it stands outside the follow test (design/follow-fix.md).
+
 ## 30 Dec 2026 ~08:00 IST · claude/project-thread-szm8rl · Channel lookup stops before Instagram's hourly limit
 - scripts/channel-lookup.mjs prints how full the app's hourly allowance is (percent, from Instagram's own header) and stops by itself at 85; accounts left over say "not asked". Ask for 50 posts per account: about 60 to 80 accounts an hour. Test: scripts/qa/channel-lookup-test.mjs.
 - Lesson: only one lookup can wait in the queue, a third one cancels the second; when GitHub is slow, open a finished run later with `node scripts/private-view.mjs open <run id>`.
