@@ -6,7 +6,7 @@ import { uploadTick } from '../../src/uploads.js';
 import { reviewSig, UPLOAD_DDL, mustStandIn, beat, STARTING } from '../../src/upload-core.js';
 import { cut } from '../upload-list.mjs';
 import CFG from '../../design/auto-post.json' with { type: 'json' };
-delete CFG.channels.toggle.queue_at;   // these cases are for a queue without a daily time; one a day has its own in queue-test.mjs (the timers read this same object)
+delete CFG.channels.toggle.queue_at; delete CFG.channels.toggle.queue_slots;   // these cases are for a queue without a daily time; one a day has its own in queue-test.mjs (the timers read this same object)
 const { autoPost } = await import('../../src/worker.js');
 const TP = JSON.parse(readFileSync(new URL('../../design/trial-plan.json', import.meta.url), 'utf8'));
 let bad = 0; const ok = (name, c) => { if (!c) bad++; console.log(`${c ? 'PASS' : 'FAIL'} ${name}`); };
@@ -125,7 +125,10 @@ w = await world(); w.env.MODE = 'dry'; await w.tickApp(-10); await w.tickSmall(-
   ok('dry: only the app starts it; the small one writes once that it would have', w.sent.length === 1 && l === 'app start, uploads would start'); }
 w = await world(); w.env.MODE = 'dry'; await w.tickSmall(-9); ok('dry on its own starts nothing and claims nothing', w.sent.length === 0 && !w.row() && w.tries() === 0 && w.beat().mode === 'dry');
 // ---------- it stays small ----------
-{ const src = ['uploads', 'upload-core', 'post-once'].map((f) => readFileSync(new URL(`../../src/${f}.js`, import.meta.url), 'utf8')).join('\n'), imports = [...src.matchAll(/^import .* from '([^']+)'/gm)].map((x) => x[1]);
-  ok('it loads only its own rules and two settings files, and makes no tables', imports.every((x) => ['./upload-core.js', './post-once.js', '../design/auto-post.json', '../design/trial-plan.json'].includes(x)) && !/CREATE TABLE|UPLOAD_DDL/.test(readFileSync(new URL('../../src/uploads.js', import.meta.url), 'utf8')));
+{ const src = ['uploads', 'upload-core', 'post-once', 'pics'].map((f) => readFileSync(new URL(`../../src/${f}.js`, import.meta.url), 'utf8')).join('\n'), imports = [...src.matchAll(/^import .* from '([^']+)'/gm)].map((x) => x[1]);
+  ok('it loads only its own rules and two settings files, and makes no tables', imports.every((x) => ['./upload-core.js', './post-once.js', './pics.js', '../design/auto-post.json', '../design/trial-plan.json'].includes(x)) && !/CREATE TABLE|UPLOAD_DDL/.test(readFileSync(new URL('../../src/uploads.js', import.meta.url), 'utf8')));
+  // the version number that ties the two timers together is made from every file the small one is built of (pipeline.yml)
+  const line = readFileSync(new URL('../../.github/workflows/pipeline.yml', import.meta.url), 'utf8').split('\n').find((x) => /echo "release=/.test(x)) || '', files = ['src/uploads.js', ...imports.map((x) => (x.startsWith('./') ? 'src/' + x.slice(2) : x.slice(3)))];
+  ok('the release number covers every file it loads', files.every((x) => line.includes(' ' + x)));
   const c = JSON.parse(readFileSync(new URL('../../wrangler.uploads.jsonc', import.meta.url), 'utf8').replace(/^\s*\/\/.*$/gm, '')); ok('it has no web address', c.workers_dev === false && c.preview_urls === false && !c.routes); }
 console.log(bad ? `UPLOADS TEST: ${bad} FAILED` : 'UPLOADS TEST: PASS'); process.exit(bad ? 1 : 0);

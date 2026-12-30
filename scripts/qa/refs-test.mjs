@@ -52,6 +52,8 @@ sql.prepare('UPDATE owner_refs SET closed_at = ? WHERE id = ?').run(old(31), id)
 ok('closed 31 days ago: the video is deleted, the row and report stay', !files.has(`refs/${id}.mp4`) && x.file && x.file.deleted && x.reply === 'Report 2' && x.checklist.length === 2);
 r = await call(`/api/refs/${id}/file`); ok('the file is 404 after the purge', r.s === 404);
 // Add reference wake (24 Dec 2026): a new reference starts app-verdict.yml cmd=ref with the number, channel and kind only (the repo is public)
+// (on the clock of 29 Dec 2026: from 30 Dec a reference waits for his quiet 10 minutes, src/calm.js, tested in scripts/qa/calm-test.mjs)
+Date.now = () => Date.parse('2026-12-29T12:00:00+05:30');
 { const real = globalThis.fetch, seen = []; let st = 204; globalThis.fetch = async (u, o) => { seen.push({ u: String(u), b: JSON.parse(o.body) }); return { status: st }; }; env.GH_WAKE_TOKEN = 'k';
   r = await call('/api/refs', { method: 'POST', body: { url: 'https://example.com/private-link', note: 'secret note', channel: 'story' } });
   ok('a link wakes the studio and says so', r.s === 200 && r.j.woke === true && seen.length === 1 && /app-verdict\.yml/.test(seen[0].u) && seen[0].b.inputs.cmd === 'ref' && new RegExp(`^REF ${r.j.id} story link$`).test(seen[0].b.inputs.text));

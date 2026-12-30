@@ -1,0 +1,85 @@
+{
+ "pictures": "scenes3.py",
+ "lines": [
+  {
+   "scene": "lockshop",
+   "say": "You see a padlock, or https, so you trust the website.",
+   "cap": [
+    [
+     "You see {b:a padlock,}",
+     "or {b:https,}"
+    ],
+    [
+     "so you {o:trust the website.}"
+    ]
+   ]
+  },
+  {
+   "scene": "seal",
+   "say": "It does one good thing. It seals what you send, so nobody can read along on the way.",
+   "cap": [
+    [
+     "It does {b:one good thing.}"
+    ],
+    [
+     "It {b:seals} what you send,"
+    ],
+    [
+     "so nobody can read along",
+     "on the way."
+    ]
+   ]
+  },
+  {
+   "scene": "far",
+   "say": "But it can't tell you who is at the other end.",
+   "cap": [
+    [
+     "But it can't tell you"
+    ],
+    [
+     "{o:who} is at the other end."
+    ]
+   ]
+  },
+  {
+   "scene": "twins",
+   "say": "Scam websites have a padlock too.",
+   "cap": [
+    [
+     "{o:Scam websites}",
+     "have a padlock too."
+    ]
+   ]
+  },
+  {
+   "scene": "addr",
+   "say": "So read the address, letter by letter, before you type.",
+   "cap": [
+    [
+     "So {b:read the address,}"
+    ],
+    [
+     "{b:letter by letter,}"
+    ],
+    [
+     "before you type."
+    ]
+   ]
+  },
+  {
+   "scene": "endlock",
+   "say": "Want people to trust yours? Message us your website link.",
+   "cap": [
+    [
+     "Want people to",
+     "{b:trust yours?}"
+    ],
+    [
+     "{b:Message us}",
+     "your website link."
+    ]
+   ]
+  }
+ ]
+}

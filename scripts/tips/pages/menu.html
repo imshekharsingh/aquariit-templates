@@ -1,0 +1,41 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>A menu that feels like cinema</title>
+<style>
+body{margin:0;min-height:100vh;background:#0b0f18;color:#fff;font:600 18px system-ui;overflow-x:hidden}
+/* 3: the screen takes the colours of the picked film: all pictures lie on each other, only one is .on */
+.back{position:fixed;inset:0;opacity:0;transition:opacity .8s}
+.back.on{opacity:1}
+.back::after{content:"";position:absolute;inset:0;background:linear-gradient(#0b0f1833,#0b0f18cc)}
+.row{position:relative;display:flex;justify-content:center;gap:clamp(12px,4vw,36px);padding:38vh 24px 0}
+/* 1: the film you pick grows */
+.film{width:min(26vw,200px);aspect-ratio:3/4;border-radius:12px;display:grid;place-items:end start;padding:14px;box-sizing:border-box;color:#fff;text-decoration:none;transition:scale .25s,opacity .4s}
+.film:focus{scale:1.25;outline:3px solid #fff;outline-offset:3px;z-index:1}
+/* 2: the others go dark */
+.row:focus-within .film:not(:focus){opacity:.3}
+@media (prefers-reduced-motion:reduce){.film,.back{transition:none}}
+/* your pictures go here, as background: url(photo.jpg) center/cover */
+.sea{background:linear-gradient(160deg,#2f8fa8,#123a5c)}
+.fire{background:linear-gradient(160deg,#e0803a,#5c1d1a)}
+.wood{background:linear-gradient(160deg,#6da05a,#1b3a2a)}
+</style>
+<div class="back sea"></div><div class="back fire"></div><div class="back wood"></div>
+<nav class="row" aria-label="Films">
+  <a class="film sea" href="#sea">Sea</a>
+  <a class="film fire" href="#fire">Fire</a>
+  <a class="film wood" href="#wood">Wood</a>
+</nav>
+<script>
+const films = [...document.querySelectorAll('.film')], backs = [...document.querySelectorAll('.back')];
+films.forEach((film, i) => {
+  // the colours follow the picked film
+  film.addEventListener('focus', () => backs.forEach((b, n) => b.classList.toggle('on', n === i)));
+  // left and right arrows, as on a remote; Tab works by itself
+  film.addEventListener('keydown', e => {
+    const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (step) { e.preventDefault(); films[i + step]?.focus(); }
+  });
+  // some phones don't focus a tapped link, so pick it here; put your own "open" here
+  film.addEventListener('click', e => { e.preventDefault(); film.focus(); });
+});
+films[1].focus();
+</script></html>

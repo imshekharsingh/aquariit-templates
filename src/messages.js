@@ -1,7 +1,8 @@
 // Instagram direct messages in the app's Library (client, 27 Dec 2026). Reading only: nothing here accepts, answers, marks as read or deletes anything on Instagram.
 // NOTHING OF A MESSAGE IS KEPT: when the client opens Messages the worker asks Instagram, passes the answer on and forgets it. The database holds one small row per
 // channel: when the newest message came, how many chats are new, when he last looked. No text, no name, no id. Never write any of them to a log.
-// Once a day the 6 PM number read (GitHub, ig-collect.yml) knocks on /api/messages/check; the worker does the asking, so no message passes through GitHub.
+// Once a day the 6 PM number read (GitHub, ig-collect.yml) knocks on /api/messages/check, and about once an hour in the daytime for the channels in deps.often
+// (Aquarii Technologies, client 29 Dec 2026: Instagram gives 24 hours to answer an owner who writes in); the worker does the asking, so no message passes through GitHub.
 // The client's own sign-in only (worker.js). Instagram's limits: a request older than 30 days is not returned; the last 20 messages of a chat. Test: scripts/qa/messages-test.mjs
 const IG = 'https://graph.instagram.com', DAY = 864e5, CHATS = 8, LINES = 5, BACK = 20;
 const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
@@ -21,7 +22,7 @@ export function guess(text) {
 }
 // Instagram returns requests and accepted chats in one list and does not say which is which (its folder question is ignored, 27 Dec 2026), so the app groups by `known`:
 // have we ever written back (looked for in the last 20 messages). A new request is always among the ones we have not.
-// deps = { channels: [ch], key(ch) -> { token, account } | null, ours: [our usernames], notify(chs, key), fetch, now }
+// deps = { channels: [ch], often: [ch], key(ch) -> { token, account } | null, ours: [our usernames], notify(chs, key), fetch, now }
 export function messages(env, deps) {
   const now = () => (deps.now ? deps.now() : Date.now()), iso = () => new Date(now()).toISOString(), net = deps.fetch || fetch, ours = new Set(deps.ours.map((x) => String(x).toLowerCase()));
   const own = (n) => ours.has(String(n || '').toLowerCase()), when = (x) => new Date(x).toISOString();   // Instagram writes +0000
@@ -55,10 +56,11 @@ export function messages(env, deps) {
     await db.prepare('INSERT INTO message_mark (ch, n, seen) VALUES (?1, 0, ?2) ON CONFLICT(ch) DO UPDATE SET n = 0, seen = MAX(seen, ?2)').bind(ch, when(t)).run(); return true;
   }
   // the daily look: counts only, and one notice for all channels that says where, never who or what
-  async function check() {
+  async function check(often) {   // often = the hourly knock: only the channels that are looked at often
     const db = await marksDb(env), had = Object.fromEntries(((await db.prepare('SELECT * FROM message_mark').all()).results || []).map((r) => [r.ch, r])), tell = []; let bad = 0;
     for (const ch of deps.channels) {
-      const h = had[ch]; if (h && h.checked && now() - Date.parse(h.checked) < 6 * 36e5) continue;   // a second knock on the same day asks nothing
+      const h = had[ch], quick = (deps.often || []).includes(ch); if (often && !quick) continue;
+      if (h && h.checked && now() - Date.parse(h.checked) < (quick ? 50 * 6e4 : 6 * 36e5)) continue;   // a second knock on the same day (in the same hour) asks nothing
       const from = (h && h.seen) || when(now() - 7 * DAY), r = await chats(ch, from), ok = !!r.chats && !r.part, l = (r.chats || []).filter((c) => isNew(c, from)), top = l.map((c) => c.last).sort().pop() || null;
       if (!ok) { bad++; await db.prepare('INSERT INTO message_mark (ch, n, seen, why) VALUES (?1, 0, ?2, ?3) ON CONFLICT(ch) DO UPDATE SET why = ?3').bind(ch, from, r.why || 'part').run(); continue; }   // not read: the old count stays, and the next knock tries again
       if (top && (!h || !h.newest || top > h.newest)) tell.push([ch, top]);
@@ -75,7 +77,7 @@ export function messages(env, deps) {
       if (!env.DB) return no('unavailable', 'Messages could not load right now.', 503);
       if (request.method === 'GET') { const ch = new URL(request.url).searchParams.get('ch'); return p === '/api/messages' && deps.channels.includes(ch) ? json(await list(ch)) : no('not-found', 'Not found.', 404); }
       if (request.method !== 'POST' || request.headers.get('X-Requested-With') !== 'reel') return no('forbidden', 'Not allowed.', 403);
-      if (p === '/api/messages/check') return json(await check());
+      if (p === '/api/messages/check') { const b = await request.json().catch(() => null); return json(await check(!!(b && b.often))); }
       if (p === '/api/messages/seen') { const b = await request.json().catch(() => null); return b && deps.channels.includes(b.ch) && await seen(b.ch, b.at) ? json({ ok: true }) : no('bad-request', 'Which channel?', 400); }
       return no('not-found', 'Not found.', 404);
     } catch { return no('unavailable', 'Messages could not load right now.', 503); }

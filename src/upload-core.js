@@ -3,6 +3,7 @@
 import AUTO_CONFIG from '../design/auto-post.json' with { type: 'json' };
 import TRIAL_PLAN from '../design/trial-plan.json' with { type: 'json' };
 import { plannedTrial, isRepost, againFor } from './post-once.js';
+import { isPics } from './pics.js';
 export const POST_REPO = 'imshekharsingh/aquariit-templates', POST_STALE_MS = 30 * 60e3, POST_REEL = /^showreel-[a-z0-9-]{1,60}$/;
 export const wakeToken = (env) => [env.GH_WAKE_TOKEN, env.GH_DISPATCH_TOKEN].map((t) => (typeof t === 'string' ? t.trim() : '')).find(Boolean) || '';
 // a claim says "Starting (studio)" until GitHub has taken the job, then "Started (studio)". One that still says Starting after 4 minutes belongs to a run
@@ -36,10 +37,17 @@ export function reviewTarget(key, caps, plan = TRIAL_PLAN) {
   const q = (((t[2] ? plan.reposts : plan.queue) || []).find((x) => x && x.day === t[1] && x.reel));
   return q && caps[q.reel] ? { key, reel: q.reel, m: caps[q.reel], first: q.first_line || '', postOn: t[1] } : null;
 }
+// PICTURE POSTS (client 29 Dec 2026, Aquarii Technologies): a row named showreel-<...>-post-<n>-<name> has 2 to 10 still pictures instead of a video. pics/<reel>.json is the
+// ordered list { pictures: [{ f, w, h, alt }] }, every f a name made from the picture's own bytes (pics/<20 hex>.jpg), so a changed, added or moved picture is another
+// list and needs his OK again. Written by scripts/pictures.mjs. captions.json carries "pictures": <how many>. No Short, no trial.
+export { isPics, PIC_FILE } from './pics.js';
+export const mediaKey = (reel) => (isPics(reel) ? 'pics/' + reel + '.json' : 'v/' + reel + '.mp4');
+export const picsSig = (etag) => 'p' + String(etag || '').replace(/[^\w]/g, '');
 export function capSig(m, first = '') { const t = String(first || '') + '\n' + String((m && m.caption) || '') + '\n' + ((m && m.hashtags) || []).join(' '); let h = 2166136261; for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return h.toString(36); }
 // what he approves: "v<video upload ms>.c<cover upload ms>.t<caption hash>"; null when there is no video yet
 export async function reviewSig(env, reel, m, first = '') {
   if (!env.REELS) return null;
+  if (isPics(reel)) { const l = await env.REELS.head(mediaKey(reel)); return l ? `${picsSig(l.etag)}.t${capSig(m, first)}` : null; }
   const [v, c] = await Promise.all([env.REELS.head('v/' + reel + '.mp4'), env.REELS.head('c/' + reel + '-cover.jpg')]);   // a store fault throws: it must never look like a changed file
   if (!v) return null;
   return `v${v.uploaded ? new Date(v.uploaded).getTime() : 0}.c${c && c.uploaded ? new Date(c.uploaded).getTime() : 0}.t${capSig(m, first)}`;
@@ -113,20 +121,47 @@ export function queueOrder(items, last, gap, now) {
 // before all others; the others go by captions.json `queueNo` (the studio's order), then by his approval. One with a queueFrom later than the time is that day's planned extra (New Year on 31 Dec), a gap or more after the piece before it.
 // The time was missed (a dead key, paused, GitHub down): up to 3 h later it still goes, after that it waits for the next day's time.
 export const queueAt = (ch, cfg = AUTO_CONFIG) => { const t = ((cfg.channels || {})[ch] || {}).queue_at; return /^([01]\d|2[0-3]):[0-5]\d$/.test(t || '') ? t : null; };
-const DAY_LATE_MS = 3 * 36e5, floorMin = (t) => Math.floor(t / 6e4) * 6e4;
-// like queueOrder, for a channel with one a day. free = the first open day's time
-export function dailyOrder(items, last, gap, now, at) {
+// `queueExtra: true` beside onlyOn (client 29 Dec 2026 12:03 IST: the sketch films come every second day on top of the daily piece): that piece goes at "queue_extra_at" on its own
+// day and never uses the day up. Not approved = that slot stays empty; approved later that day it still goes, a gap away from the daily piece, which keeps its time.
+export const queueExtraAt = (ch, cfg = AUTO_CONFIG) => { const t = ((cfg.channels || {})[ch] || {}).queue_extra_at; return queueAt(ch, cfg) && /^([01]\d|2[0-3]):[0-5]\d$/.test(t || '') ? t : null; };
+export const DAY_LATE_MS = 3 * 36e5;
+const floorMin = (t) => Math.floor(t / 6e4) * 6e4;
+// like queueOrder, for a channel with one a day. last = the last daily piece, any = the last upload of all (extras too). free = the first open day's time
+export function dailyOrder(items, last, gap, now, at, any = last) {
   const no = (x) => (x.no > 0 ? x.no : 1e9), left = items.slice().sort((a, b) => no(a) - no(b) || a.at - b.at || a.plan - b.plan || (a.key < b.key ? -1 : 1)), out = [];
-  const put = (x, due) => { out.push({ key: x.key, due }); left.splice(left.indexOf(x), 1); prev = due; };
+  const put = (x, due) => { out.push({ key: x.key, due, ...(x.extra ? { extra: true } : {}) }); left.splice(left.indexOf(x), 1); up.push(due); if (!x.extra) prev = due; }, up = any ? [any] : [];
+  const clear = (t) => { for (const p of up.slice().sort((a, b) => a - b)) if (Math.abs(t - p) < gap) t = Math.round(p / 3e5) * 3e5 + gap; return t; };   // a gap away from every other upload
   let prev = last || 0, free = 0;
   for (let i = 0, t = now; i < 400 && (left.length || !free); i++, t += 864e5) {
-    const day = istAt(t).day, slot = istMs(day, at), used = !!prev && istAt(prev).day >= day, mine = left.filter((x) => x.only === day), extra = (x) => (x.from || 0) > slot;
+    const day = istAt(t).day, slot = istMs(day, at), used = !!prev && istAt(prev).day >= day, mine = left.filter((x) => x.only === day), extra = (x) => !!x.extra || (x.from || 0) > slot;
     const x = (i === 0 && left.find((y) => y.running && !(y.only && extra(y)))) || (used ? null : mine.find((y) => !extra(y)) || (slot >= now - DAY_LATE_MS ? left.find((y) => !y.only && !(y.from > slot) && floorMin(y.at) <= slot) : null));
     if (x) put(x, x.only && !x.running ? Math.max(slot, floorMin(x.at)) : slot); else if (!used && !free && slot > now) free = slot;
-    for (const y of mine.filter((z) => z !== x && extra(z))) { const due = Math.max(y.from, floorMin(y.at), prev && !y.running ? Math.round(prev / 3e5) * 3e5 + gap : 0); if (istAt(Math.max(due, now)).day === day) put(y, due); }
+    for (const y of mine.filter((z) => z !== x && extra(z))) { const t0 = Math.max(y.from, floorMin(y.at)), due = clear(t0); if (istAt(Math.max(due, now)).day === day) put(y, due); }
     for (const y of mine) if (left.includes(y)) left.splice(left.indexOf(y), 1);   // its own day has no room left
   }
-  return { list: out, free };
+  return { list: out.sort((a, b) => a.due - b.due), free };
+}
+// UP TO FIVE A DAY AT SET TIMES (client 29 Dec 2026, 23:45 IST: "Upto 5 a day"): "queue_slots" = the day's times (IST), "queue_day_max" = the most uploads a day, dated pieces counted.
+// Each time takes the next approved piece (queueNo, then his approval); none approved by then = that time stays empty. A dated piece with its own clock time (onlyOn + queueFrom)
+// keeps it, and a time less than the gap away from it stays empty. A time missed by more than SLOT_LATE_MS is over: the piece takes the next one.
+export const queueSlots = (ch, cfg = AUTO_CONFIG) => { const l = ((cfg.channels || {})[ch] || {}).queue_slots; return Array.isArray(l) && l.length && l.every((t) => /^([01]\d|2[0-3]):[0-5]\d$/.test(t)) ? l.slice().sort() : null; };
+export const queueMax = (ch, cfg = AUTO_CONFIG) => { const n = Number(((cfg.channels || {})[ch] || {}).queue_day_max); return n > 0 ? n : 99; };
+export const SLOT_LATE_MS = 20 * 60e3;
+// ups = the times of the channel's uploads so far, one each (not the one running now)
+export function slotOrder(items, ups, slots, max, gap, now) {
+  const no = (x) => (x.no > 0 ? x.no : 1e9), left = items.slice().sort((a, b) => no(a) - no(b) || a.at - b.at || a.plan - b.plan || (a.key < b.key ? -1 : 1)), out = [], put = (x, due) => { out.push({ key: x.key, due }); left.splice(left.indexOf(x), 1); return due; };
+  for (let i = 0, t = now; i < 400 && left.length; i++, t += 864e5) {
+    const day = istAt(t).day, times = slots.map((s) => istMs(day, s)), done = ups.filter((p) => istAt(p).day === day), taken = [], full = () => done.length + taken.length >= max;
+    if (i === 0) for (const x of left.filter((y) => y.running)) taken.push(put(x, x.fix ? Math.min(x.from, now + AUTO_EARLY_MS) : times.filter((s) => s <= now + AUTO_EARLY_MS + 2 * 60e3).pop() || now));
+    for (const x of left.filter((y) => y.fix && y.only === day).sort((a, b) => a.from - b.from)) { let due = Math.max(x.from, floorMin(x.at));
+      for (const p of [...ups, ...taken].sort((a, b) => a - b)) if (Math.abs(due - p) < gap - SLOT_LATE_MS) due = Math.round(p / 3e5) * 3e5 + gap;
+      if (!full() && istAt(Math.max(due, now)).day === day) taken.push(put(x, due)); }
+    for (const s of times) { if (s < now - SLOT_LATE_MS || full()) continue;
+      if (taken.some((p) => Math.abs(s - p) < gap) || ups.some((p) => Math.abs(s - p) < gap - 30 * 60e3)) continue;
+      const fits = (y) => floorMin(y.at) <= s && !(y.from > s), x = left.find((y) => !y.fix && y.only === day && fits(y)) || left.find((y) => !y.only && fits(y)); if (x) taken.push(put(x, s)); }
+    for (const x of left.filter((y) => y.only && y.only <= day)) left.splice(left.indexOf(x), 1);   // its own day is over or full
+  }
+  return out.sort((a, b) => a.due - b.due);
 }
 // list: approvals that are valid now [{ key, day, time, at }]. -> { times: { key: { day, time } }, over: [keys whose own day is over], ch: { toggle: { gap, last, free, next } } }.
 // A read fault throws, like every read the uploader decides on.
@@ -136,6 +171,7 @@ export async function queueOf(dbOf, caps, list, now = Date.now(), always = false
   for (const ch of Object.keys(AUTO_CONFIG.channels || {})) {
     const gap = queueGap(ch); if (!gap) continue;
     const names = Object.keys(caps).filter((n) => caps[n] && caps[n].channel === ch && !caps[n].sample), mine = list.filter((v) => names.includes(v.key) && !caps[v.key].hidden && v.day && v.time); if (!mine.length && !always) continue;
+    const isExtra = (n) => !!(queueExtraAt(ch) && caps[n] && caps[n].queueExtra && caps[n].onlyOn);
     const db = await dbOf(); if (!db) throw new Error('no db');
     const all = async (q, l) => { const r = []; for (let i = 0; i < l.length; i += 90) { const c = l.slice(i, i + 90), a = await db.prepare(q + ` IN (${c.map((_, k) => '?' + (k + 1)).join(',')})`).bind(...c).all(); if (!a || !Array.isArray(a.results)) throw new Error('no queue read'); r.push(...a.results); } return r; };
     const { results: recent } = await db.prepare('SELECT reel, state, at FROM ig_publish WHERE ch = ?1 ORDER BY at DESC LIMIT 20').bind(ch).all(); if (!Array.isArray(recent)) throw new Error('no queue read');
@@ -146,15 +182,20 @@ export async function queueOf(dbOf, caps, list, now = Date.now(), always = false
     // the last upload: a real post, one he marked by hand, one running now, or a piece out of tries (its last try may still have reached Instagram)
     const max = AUTO_CONFIG.max_attempts || 2, live = (r) => r.state !== 'posted' && r.state !== 'failed' && now - Date.parse(r.at) < POST_STALE_MS;
     const spent = (k) => (tries[k] || 0) >= max && !(rows[k] && live(rows[k]));
-    const items = open.filter((v) => !held.has(v.key) && !spent(v.key) && rows[v.key]?.state !== 'posted').map((v) => { const m = caps[v.key]; return { key: v.key, no: m.queueNo, plan: istMs(v.day, v.time), at: Date.parse(v.at) || 0, only: m.onlyOn || null,
-      from: m.queueFrom ? istMs(...String(m.queueFrom).split(' ')) : m.onlyOn ? istMs(m.onlyOn, '00:00') : 0, running: !!(rows[v.key] && live(rows[v.key])) }; });
+    const items = open.filter((v) => !held.has(v.key) && !spent(v.key) && rows[v.key]?.state !== 'posted').map((v) => { const m = caps[v.key]; return { key: v.key, no: m.queueNo, plan: istMs(v.day, v.time), at: Date.parse(v.at) || 0, only: m.onlyOn || null, fix: !!(m.onlyOn && m.queueFrom), extra: isExtra(v.key),
+      from: isExtra(v.key) ? istMs(m.onlyOn, queueExtraAt(ch)) : m.queueFrom ? istMs(...String(m.queueFrom).split(' ')) : m.onlyOn ? istMs(m.onlyOn, '00:00') : 0, running: !!(rows[v.key] && live(rows[v.key])) }; });
+    const upAt = [...Object.entries(marks).map(([k, a]) => [k, Date.parse(a) || 0])];
     const run = new Set(items.filter((x) => x.running).map((x) => x.key));
-    const last = Math.max(0, ...Object.values(marks).map((a) => Date.parse(a) || 0), ...Object.values(rows).filter((r) => r.state === 'posted' || (live(r) && !run.has(r.reel)) || (r.state === 'failed' && (spent(r.reel) || (tries[r.reel] > 0 && !items.some((x) => x.key === r.reel))))).map((r) => Date.parse(r.at) || 0));
-    const at = queueAt(ch), good = items.filter((x) => Number.isFinite(x.from) && (!x.only || Number.isFinite(istMs(x.only, '00:00')))), d = at ? dailyOrder(good, last, gap, now, at) : null, l = d ? d.list : queueOrder(good, last, gap, now);   // a mistyped day never stops the others
+    upAt.push(...Object.values(rows).filter((r) => r.state === 'posted' || (live(r) && !run.has(r.reel)) || (r.state === 'failed' && (spent(r.reel) || (tries[r.reel] > 0 && !items.some((x) => x.key === r.reel))))).map((r) => [r.reel, Date.parse(r.at) || 0]));
+    const last = Math.max(0, ...upAt.map((x) => x[1])), lastDaily = Math.max(0, ...upAt.filter((x) => !isExtra(x[0])).map((x) => x[1]));
+    const at = queueAt(ch), slots = queueSlots(ch), good = items.filter((x) => Number.isFinite(x.from) && (!x.only || Number.isFinite(istMs(x.only, '00:00')))), d = at && !slots ? dailyOrder(good, lastDaily, gap, now, at, last) : null, upOne = {}; for (const [k, t] of upAt) upOne[k] = Math.max(upOne[k] || 0, t);
+    const five = (x) => slotOrder(x, Object.values(upOne).filter((t) => t > now - 3 * 864e5), slots, queueMax(ch), gap, now), l = slots ? five(good) : d ? d.list : queueOrder(good, last, gap, now);   // a mistyped day never stops the others
     for (const x of l) out.times[x.key] = istAt(x.due);
     out.over.push(...items.filter((x) => !l.some((y) => y.key === x.key)).map((x) => x.key));
+    if (slots) { const f = five([...good, { key: '~', plan: 0, at: now, from: 0, only: null }]).find((x) => x.key === '~');   // free: the next time nothing is on, for a piece without an OK
+      out.ch[ch] = { gap: gap / 60e3, slots, max: queueMax(ch), last: last ? new Date(last).toISOString() : null, next: l.length ? l[0].key : null, free: new Date(f ? Math.max(f.due, now) : now).toISOString(), order: l.map((x) => x.key) }; continue; }
     const end = l.length ? Math.max(l[l.length - 1].due, now) + gap : last ? Math.round(last / 3e5) * 3e5 + gap : 0;
-    if (d) { out.ch[ch] = { gap: 1440, at, last: last ? new Date(last).toISOString() : null, next: l.length ? l[0].key : null, free: new Date(d.free).toISOString(), order: l.map((x) => x.key), days: l.map((x) => istAt(x.due).day) }; continue; }
+    if (d) { out.ch[ch] = { gap: 1440, at, last: last ? new Date(last).toISOString() : null, next: l.length ? l[0].key : null, free: new Date(d.free).toISOString(), extraAt: queueExtraAt(ch), order: l.map((x) => x.key), days: l.filter((x) => !x.extra).map((x) => istAt(x.due).day) }; continue; }
     out.ch[ch] = { gap: gap / 60e3, last: last ? new Date(last).toISOString() : null, next: l.length ? l[0].key : null, free: new Date(Math.max(end, now)).toISOString(), order: l.map((x) => x.key) };
   }
   return out;
@@ -207,6 +248,25 @@ export async function marksOf(db, ids) { const all = [...new Set(ids)], out = []
 // gives way whenever the other is approved, on its way or up, also in the last question before publishing; the other never follows a stand-in that is up that day.
 // stoodInBy is the same tie seen from the other side (scripts/upload-list.mjs writes it for the small timer, which has one file per reel).
 export const pairOf = (caps, reel) => { const m = caps[reel] || {}; return m.standsInFor ? { other: m.standsInFor, second: true } : m.stoodInBy ? { other: m.stoodInBy } : ((k) => (k ? { other: k } : null))(Object.keys(caps).find((n) => caps[n] && caps[n].standsInFor === reel)); };
+// THE SAME FOR THE DAY'S TWO TRIALS (29 Dec 2026): design/trial-plan.json, "standsIn": true on the entry he already approved; the day's entry in the other list (queue = trial:<day>,
+// reposts = trial:<day>-r) is the new one. The approval belongs to the slot, the video and the first line, none of which change, so it stays valid.
+export function trialPair(key, plan = TRIAL_PLAN) {
+  const t = /^trial:(\d{4}-\d{2}-\d{2})(-r)?$/.exec(key || ''); if (!t) return null;
+  const on = (l) => (l || []).find((x) => x && x.day === t[1] && x.reel), me = on(t[2] ? plan.reposts : plan.queue), it = on(t[2] ? plan.queue : plan.reposts);
+  return me && it && !me.standsIn !== !it.standsIn ? { other: `trial:${t[1]}${t[2] ? '' : '-r'}`, second: !!me.standsIn } : null;
+}
+async function trialStandIns(env, l, caps, now, dbOf) {
+  const list = l.filter((x) => x.valid && /^trial:/.test(x.key)).map((x) => ({ x, p: trialPair(x.key) })).filter((q) => q.p); if (!list.length) return;
+  const db = await dbOf(); if (!db) throw new Error('no db');
+  const rows = await reviewRows(db, list.map((q) => q.p.other));
+  for (const { x, p } of list) {
+    const o = p.other, up = await db.prepare('SELECT state, at FROM ig_trial WHERE day = ?1').bind(o.slice(6)).first(), posted = !!up && up.state === 'posted', live = !!up && !posted && up.state !== 'failed' && now - Date.parse(up.at) < POST_STALE_MS;
+    if (!p.second) { x.stand = posted && istAt(Date.parse(up.at)).day === x.day ? { act: 'warn', why: 'the trial it was to replace already went up that day: give it a new day', up: true } : live ? { act: 'wait', why: 'the trial it replaces is just stepping back' } : null; continue; }
+    if (posted || live) { x.stand = { act: 'skip', why: STOOD }; continue; }
+    const r = rows[o], tg = r && r.day === x.day ? reviewTarget(o, caps) : null; if (!tg) continue;
+    if (reviewValid(r, await reviewSig(env, tg.reel, tg.m, tg.first)).ok && !(await db.prepare('SELECT reel FROM auto_hold WHERE reel = ?1').bind(o).first())) x.stand = { act: 'skip', why: STOOD };
+  }
+}
 async function standIns(env, l, caps, now, dbOf) {
   // one pass over the list, not one per approval: the app's timer has about 10 ms (28 Dec 2026: 1.5 ms a check got it cut off five times)
   const back = {}; let any = false; for (const n in caps) { const m = caps[n]; if (!m) continue; if (m.standsInFor) { back[m.standsInFor] = n; any = true; } else if (m.stoodInBy) any = true; } if (!any) return;
@@ -224,12 +284,13 @@ async function standIns(env, l, caps, now, dbOf) {
 }
 export const STOOD = 'the new reel has its slot';
 // the approvals (rows of reel_review) checked against the files now
-export async function approvalsOf(env, rows, caps, now, dbOf, known = null) {
-  const l = await Promise.all(rows.map(async (r) => { const tg = reviewTarget(r.reel, caps), sig = tg ? await reviewSig(env, tg.reel, tg.m, tg.first) : null, v = reviewValid(r, sig);
+// `done`: keys posted long ago (settledOf in src/worker.js): nothing can happen to them any more, so their files aren't looked at again
+export async function approvalsOf(env, rows, caps, now, dbOf, known = null, done = null) {
+  const l = await Promise.all(rows.map(async (r) => { const tg = reviewTarget(r.reel, caps), sig = !tg ? null : done && done.has(r.reel) ? r.sig : await reviewSig(env, tg.reel, tg.m, tg.first), v = reviewValid(r, sig);
     return { key: r.reel, reel: tg ? tg.reel : null, state: v.ok ? 'approved' : 'changed', day: r.day, time: r.time, at: r.at, valid: v.ok, why: v.ok ? '' : v.why }; }));
   const q = await queueOf(dbOf, caps, l.filter((x) => x.valid), now, false, known);
   for (const x of l) { if (q.times[x.key]) Object.assign(x, q.times[x.key], { queued: true }); else if (q.over.includes(x.key)) Object.assign(x, { valid: false, why: OVER }); }
-  await standIns(env, l, caps, now, dbOf); return l;
+  await standIns(env, l, caps, now, dbOf); await trialStandIns(env, l, caps, now, dbOf); return l;
 }
 // what autoPostPlan needs to know about these reels. Read fresh every time, and strict: a fault throws, so it never looks like "not posted" or "not held"
 export async function uploadState(env, db, names, approvals = []) {
@@ -238,7 +299,7 @@ export async function uploadState(env, db, names, approvals = []) {
   const rows = {}; for (const r of await all('SELECT * FROM ig_publish')) rows[r.reel] = r;
   const tries = {}; for (const r of await all('SELECT reel, n FROM auto_try')) tries[r.reel] = r.n;   // a trial's tries are kept under its key (trial:<day>)
   const trials = {}; for (const r of await all('SELECT * FROM ig_trial')) trials[r.day] = r;
-  const video = {}; for (const n of names) video[n] = !!(env.REELS && (await env.REELS.head('v/' + n + '.mp4')));
+  const video = {}; for (const n of names) video[n] = !!(env.REELS && (await env.REELS.head(mediaKey(n))));
   // only these reels' own marks (25 Dec 2026): the whole list was read three times every 2 minutes
   return { uploaded: new Set((await marksOf(db, names)).map((r) => r.id)), holds: new Set((await all('SELECT reel FROM auto_hold')).map((r) => r.reel)),
     off: new Map((await all('SELECT ch, at FROM auto_switch WHERE off = 1')).map((r) => [r.ch, r.at])), rows, tries, video, approvals, trials };

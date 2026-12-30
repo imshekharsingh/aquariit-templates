@@ -1,0 +1,488 @@
+{
+ "scenes": [
+  {
+   "scene": "signin",
+   "line": 0,
+   "at": 0.12,
+   "d": 1.33,
+   "w": [
+    [
+     "same",
+     0.12
+    ],
+    [
+     "password",
+     0.38
+    ],
+    [
+     "everywhere",
+     0.8
+    ]
+   ],
+   "from": 0,
+   "to": 1.6667
+  },
+  {
+   "scene": "twodoors",
+   "line": 1,
+   "at": 2.0,
+   "d": 2.49,
+   "w": [
+    [
+     "one",
+     2.0
+    ],
+    [
+     "password",
+     2.2
+    ],
+    [
+     "for",
+     2.54
+    ],
+    [
+     "the",
+     2.84
+    ],
+    [
+     "pizza",
+     2.94
+    ],
+    [
+     "place",
+     3.14
+    ],
+    [
+     "and",
+     3.38
+    ],
+    [
+     "for",
+     3.8
+    ],
+    [
+     "your",
+     3.98
+    ],
+    [
+     "bank",
+     4.1
+    ]
+   ],
+   "from": 1.6667,
+   "to": 4.6667
+  },
+  {
+   "scene": "leak",
+   "line": 2,
+   "at": 5.04,
+   "d": 2.88,
+   "w": [
+    [
+     "then",
+     5.04
+    ],
+    [
+     "the",
+     5.3
+    ],
+    [
+     "pizza",
+     5.48
+    ],
+    [
+     "place",
+     5.66
+    ],
+    [
+     "gets",
+     5.86
+    ],
+    [
+     "broken",
+     6.02
+    ],
+    [
+     "into",
+     6.22
+    ],
+    [
+     "and",
+     6.56
+    ],
+    [
+     "your",
+     6.92
+    ],
+    [
+     "password",
+     7.04
+    ],
+    [
+     "gets",
+     7.28
+    ],
+    [
+     "out",
+     7.48
+    ]
+   ],
+   "from": 4.6667,
+   "to": 8.1667
+  },
+  {
+   "scene": "tryall",
+   "line": 3,
+   "at": 8.47,
+   "d": 3.06,
+   "w": [
+    [
+     "thieves",
+     8.47
+    ],
+    [
+     "dont",
+     8.69
+    ],
+    [
+     "guess",
+     8.99
+    ],
+    [
+     "they",
+     9.57
+    ],
+    [
+     "try",
+     9.67
+    ],
+    [
+     "that",
+     9.81
+    ],
+    [
+     "same",
+     9.97
+    ],
+    [
+     "password",
+     10.17
+    ],
+    [
+     "on",
+     10.51
+    ],
+    [
+     "every",
+     10.65
+    ],
+    [
+     "other",
+     10.89
+    ],
+    [
+     "door",
+     11.07
+    ]
+   ],
+   "from": 8.1667,
+   "to": 11.75
+  },
+  {
+   "scene": "each",
+   "line": 4,
+   "at": 12.08,
+   "d": 1.99,
+   "w": [
+    [
+     "so",
+     12.08
+    ],
+    [
+     "give",
+     12.34
+    ],
+    [
+     "every",
+     12.64
+    ],
+    [
+     "door",
+     12.94
+    ],
+    [
+     "its",
+     13.16
+    ],
+    [
+     "own",
+     13.32
+    ],
+    [
+     "key",
+     13.48
+    ]
+   ],
+   "from": 11.75,
+   "to": 14.25
+  },
+  {
+   "scene": "ring",
+   "line": 5,
+   "at": 14.62,
+   "d": 3.48,
+   "w": [
+    [
+     "you",
+     14.62
+    ],
+    [
+     "dont",
+     14.76
+    ],
+    [
+     "have",
+     14.94
+    ],
+    [
+     "to",
+     15.08
+    ],
+    [
+     "remember",
+     15.18
+    ],
+    [
+     "them",
+     15.38
+    ],
+    [
+     "an",
+     15.88
+    ],
+    [
+     "app",
+     15.98
+    ],
+    [
+     "called",
+     16.18
+    ],
+    [
+     "a",
+     16.34
+    ],
+    [
+     "password",
+     16.48
+    ],
+    [
+     "manager",
+     16.74
+    ],
+    [
+     "carries",
+     17.12
+    ],
+    [
+     "them",
+     17.4
+    ],
+    [
+     "for",
+     17.62
+    ],
+    [
+     "you",
+     17.78
+    ]
+   ],
+   "from": 14.25,
+   "to": 18.3333
+  },
+  {
+   "scene": "enddoor",
+   "line": 6,
+   "at": 18.65,
+   "d": 2.49,
+   "w": [
+    [
+     "does",
+     18.65
+    ],
+    [
+     "your",
+     18.81
+    ],
+    [
+     "website",
+     18.93
+    ],
+    [
+     "let",
+     19.13
+    ],
+    [
+     "people",
+     19.33
+    ],
+    [
+     "sign",
+     19.51
+    ],
+    [
+     "in",
+     19.71
+    ],
+    [
+     "message",
+     20.27
+    ],
+    [
+     "us",
+     20.27
+    ],
+    [
+     "your",
+     20.43
+    ],
+    [
+     "website",
+     20.55
+    ],
+    [
+     "link",
+     20.73
+    ]
+   ],
+   "from": 18.3333,
+   "to": 22.84
+  }
+ ],
+ "caps": [
+  {
+   "from": 0,
+   "to": 1.6667,
+   "lines": [
+    "Same password",
+    "everywhere?"
+   ]
+  },
+  {
+   "from": 1.6667,
+   "to": 2.48,
+   "lines": [
+    "One password,"
+   ]
+  },
+  {
+   "from": 2.48,
+   "to": 3.32,
+   "lines": [
+    "for {o:the pizza place}"
+   ]
+  },
+  {
+   "from": 3.32,
+   "to": 4.6667,
+   "lines": [
+    "and for {b:your bank.}"
+   ]
+  },
+  {
+   "from": 4.6667,
+   "to": 6.5,
+   "lines": [
+    "Then the pizza place",
+    "{o:gets broken into,}"
+   ]
+  },
+  {
+   "from": 6.5,
+   "to": 8.1667,
+   "lines": [
+    "and your password",
+    "{o:gets out.}"
+   ]
+  },
+  {
+   "from": 8.1667,
+   "to": 9.51,
+   "lines": [
+    "Thieves {b:don't guess.}"
+   ]
+  },
+  {
+   "from": 9.51,
+   "to": 10.45,
+   "lines": [
+    "They try that same",
+    "password"
+   ]
+  },
+  {
+   "from": 10.45,
+   "to": 11.75,
+   "lines": [
+    "on {o:every other door.}"
+   ]
+  },
+  {
+   "from": 11.75,
+   "to": 14.25,
+   "lines": [
+    "So give every door",
+    "{b:its own key.}"
+   ]
+  },
+  {
+   "from": 14.25,
+   "to": 15.82,
+   "lines": [
+    "You don't have to",
+    "remember them."
+   ]
+  },
+  {
+   "from": 15.82,
+   "to": 17.06,
+   "lines": [
+    "An app called",
+    "a {b:password manager}"
+   ]
+  },
+  {
+   "from": 17.06,
+   "to": 18.3333,
+   "lines": [
+    "carries them for you."
+   ]
+  },
+  {
+   "from": 18.3333,
+   "to": 20.21,
+   "lines": [
+    "Does your website",
+    "let people {b:sign in?}"
+   ]
+  },
+  {
+   "from": 20.21,
+   "to": 21.29,
+   "lines": [
+    "{b:Message us}",
+    "your website link."
+   ]
+  },
+  {
+   "from": 21.29,
+   "to": 23.84,
+   "lines": [
+    "{b:Message us}",
+    "your website link."
+   ]
+  }
+ ],
+ "end": 22.84,
+ "frames": 275
+}

@@ -10,9 +10,10 @@ covered: web, Tech, Turns Out, the storytelling channel, re.toggle and Aquarii T
 - story (One Last Thing, @onelastthing.stories; slot 4, secret INSTAGRAM_TOKEN_4): account connected 24 Dec; ON from 24 Dec (token check and dry run OK).
 - toggle (re.toggle, @re.toggle; slot 5, secret INSTAGRAM_TOKEN_5; reels named showreel-toggle-<n>-<name>): account made 24 Dec; ON from 24 Dec evening
   (client: first piece today; key check OK), Instagram and Shorts.
-- re.toggle, ONE A DAY (client 29 Dec 2026 11:08 IST): "queue_at": "19:00" beside queue_gap_min in design/auto-post.json (dailyOrder in src/upload-core.js, test scripts/qa/queue-test.mjs).
-  One approved piece a day at 7 PM IST; a day with an upload is used, whatever else waits. captions.json: queueNo = the studio's order, onlyOn = its own day (goes before the
-  others), queueFrom = not before; an onlyOn piece with a queueFrom after 7 PM is that day's planned second one (New Year, 31 Dec 11 PM). 7 PM missed: it still goes until 10 PM.
+- re.toggle, ONE A DAY (client 29 Dec 2026 11:08 IST): "queue_at": "13:00" (1 PM since 29 Dec 12:31 IST, before that 7 PM) beside queue_gap_min in design/auto-post.json (dailyOrder in src/upload-core.js, test scripts/qa/queue-test.mjs).
+  One approved piece a day at 1 PM IST; a day with an upload is used, whatever else waits. captions.json: queueNo = the studio's order, onlyOn = its own day (goes before the
+  others), queueFrom = not before; an onlyOn piece with a queueFrom after queue_at is that day's planned second one (New Year, 31 Dec 11 PM). 1 PM missed: it still goes until 4 PM.
+  Extras (client 29 Dec 12:03 IST): "queueExtra": true + onlyOn = the sketch films, at "queue_extra_at" (4 PM) on their day, on top of the daily piece. Not approved = empty slot. Move them all: change queue_extra_at.
 - aquarii (Aquarii Technologies, @aquariitechnologies; slot 6, secret INSTAGRAM_TOKEN_6; reels named showreel-aquarii-<n>-<name>): account made 29 Dec;
   ON from 29 Dec for Instagram and Shorts (key check, YouTube check and dry run passed). Approved times, no queue.
 Web trials: `"trials"` in design/auto-post.json. When true, an approved trial key (trial:YYYY-MM-DD = the daily trial, trial:YYYY-MM-DD-r = a
@@ -35,6 +36,11 @@ then checks 6. `npm run check` checks only the config (scripts/auto-post-gate.mj
 ## Never twice (client, 24 Dec 2026)
 One reel goes up once on an account, ever, however it was approved. Code: src/post-once.js (table ig_once, POST /api/post/claim), scripts/ig-publish.mjs
 steps 4 and 7, autoTwice in src/worker.js. Test: scripts/qa/post-once-test.mjs (runs the real job against a mock Instagram).
+- Picture posts (client 29 Dec 2026, Aquarii Technologies; scripts/pictures.mjs, test scripts/qa/pictures-test.mjs): a row named showreel-<channel>-post-<n>-<name> with
+  "pictures": <2 to 10> in captions.json goes up as one Instagram carousel, no Short, never a trial. Store: pics/<reel>.json (the ordered list) and pics/<20 hex>.jpg (named by
+  their bytes; JPEG, 4:5, 1080 x 1350 or larger, up to 8 MB). His OK covers the list and the caption: a changed, added or moved picture needs a new one. The job checks every
+  picture against its name before it sends anything. Into the store: `node scripts/pictures.mjs lock <reel> <folder>`,
+  release the .bin, then `node scripts/pictures.mjs store <reel>` (.github/workflows/pictures.yml); a set already approved needs a new OK after that. YouTube picture posts: its API is a pilot for approved partners only (Google, 16 Nov 2026), so by hand.
 - Before the upload and again right before publishing: the account's latest 50 posts, then our record. Refused if the same reel is posted, or going up,
   under any other entry, date or trial slot, or if the same video file is under another reel name. The record is one row per account and reel, so of two
   jobs in the same second one gets it.
@@ -120,9 +126,11 @@ Channel key `story`, @onelastthing.stories, slot 4, secret `INSTAGRAM_TOKEN_4`. 
 reel's approval row in the app. Every token must open its own channel's account (ig-publish compares the username), or nothing is posted.
 
 ## The queue: re.toggle (client, 27 Dec 2026 20:44 IST)
+**Since 30 Dec 2026: up to five a day (client, 29 Dec 23:45 IST "Upto 5 a day", 23:48 at the times where posts on this channel have worked).** design/auto-post.json `queue_slots` (7, 9 and 11 AM, 1 and 5 PM IST) and `queue_day_max` (5). Each time takes the next approved piece, `queueNo` first, then the order of his approvals; nothing approved by then = that time stays empty and nothing is caught up later. A dated piece (`onlyOn` + `queueFrom`) keeps its day and clock time and counts towards the five: the sketch films at 4 PM leave 5 PM empty, New year goes at 11 PM. A failed upload is tried again within 20 minutes, after that the piece takes the next time. Code: slotOrder in src/upload-core.js. Take `queue_slots` out for the older rule below.
 A channel with `queue_gap_min` in design/auto-post.json has no clock times. The next approved piece goes up that many minutes (120) after the channel's last upload, day or night. Nothing approved = nothing goes up, and it carries on with his next yes.
 - src/worker.js `queueOf` works out each approved piece's time and gives it to `listApprovals`, `reviewOf` and GET /api/review, so the timer, the last question before publishing, the 24-hour window and the app agree. The stored approvals are never changed.
 - **A stand-in (28 Dec):** to offer a better reel for a slot whose reel he already approved, put `"standsInFor": "<the new reel>"` on the approved one and give the new one the same `postOn`. The new one goes once he approves it for that day; not approved, sent back, held or changed = the approved one goes as approved. Never both (standIns in src/upload-core.js, also asked right before publishing). Skipped = no alert. Afterwards take the field off and give the reel that stayed behind a new day.
+- **A stand-in for a web trial (29 Dec):** the same for the 1 PM trial. Put the approved trial in one list of design/trial-plan.json (`queue`) and the new one in the other (`reposts`, `"kind": "experiment"`), same `day`, and `"standsIn": true` on the approved one only. The approved one's key (`trial:<day>`) must stay as it was, or its approval is lost. The new one goes once he approves it; otherwise the approved one. Never both (trialStandIns in src/upload-core.js, asked by both timers and again right before publishing). Test: scripts/qa/trial-stand-in-test.mjs.
 - Order: first approved, first out. captions.json `onlyOn` = that day only, and first on it; `queueFrom` ("YYYY-MM-DD HH:MM") = not before.
 - The two hours count from the last real upload: a post, one he posted by hand, one running now, or the last try of a piece that failed twice (it may have reached Instagram).
 - Back to approved times: remove `queue_gap_min`. Test: scripts/qa/queue-test.mjs.

@@ -243,6 +243,38 @@
    "house": "web-nov-classic"
   },
   {
+   "scene": "143-pondpin.html",
+   "set": "#121110 ground, one town in daylight: grass, pond blue, pale roads; red only on the pin; amber for the fix",
+   "hero": "#ffb547",
+   "ground": "#121110",
+   "date": "2026-12-30",
+   "house": "web-nov-classic"
+  },
+  {
+   "scene": "144-splitstars.html",
+   "set": "#121110 ground, a hotel by the sea in daylight on a dark blue phone screen; gold only on the stars",
+   "hero": "#ffb547",
+   "ground": "#121110",
+   "date": "2026-12-31",
+   "house": "web-nov-classic"
+  },
+  {
+   "scene": "145-cutdot.html",
+   "set": "#121110 ground, a ginger cat on teal in a dark blue chat; red only on the dot and the hat ball",
+   "hero": "#d8392c",
+   "ground": "#121110",
+   "date": "2027-01-01",
+   "house": "web-nov-classic"
+  },
+  {
+   "scene": "146-cartbar.html",
+   "set": "#121110 ground, a food app cart in dark blue; a green bar, red only on the scooter and the part too long",
+   "hero": "#3f9d62",
+   "ground": "#121110",
+   "date": "2027-01-02",
+   "house": "web-nov-classic"
+  },
+  {
    "scene": "136-badgespill.html",
    "set": "web-nov-classic (the November look: #121110 ground, amber #ffb547, fault red #ff5a4a)",
    "hero": "#ffb547",

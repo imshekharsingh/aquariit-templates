@@ -12,7 +12,7 @@ const KEY = 'EAAfakeLookupKey123456789', STAGE = 'stand-in-stage-key-0123456789'
 const srv = createServer((q, r) => { const u = new URL(q.url, 'http://x'), f = u.searchParams.get('fields') || ''; seen.push({ m: q.method, url: q.url, auth: q.headers.authorization });
   const say = (c, j) => { r.writeHead(c, { 'Content-Type': 'application/json' }); r.end(JSON.stringify(j)); };
   if (mode === 'refused') return say(400, { error: { code: 190, message: 'token ' + KEY } });
-  if (u.pathname.endsWith('/me/assigned_instagram_accounts')) return say(200, { data: [{ id: '178', username: 'ours' }] });
+  if (u.pathname.endsWith('/me/assigned_instagram_accounts')) return say(200, { data: [{ id: '178', username: 'ours.account' }] });
   const n = (/username\(([^)]+)\)/.exec(f) || [])[1]; if (mode === 'permission') return say(400, { error: { code: 10, message: 'no permission for ' + n } });
   if (n === 'private.person') return say(400, { error: { code: 110, error_subcode: 2207013, message: 'Invalid user id private.person' } });
   const two = /after\(C1\)/.test(f), k = +(/limit\((\d+)\)/.exec(f) || [])[1];
@@ -21,7 +21,7 @@ const srv = createServer((q, r) => { const u = new URL(q.url, 'http://x'), f = u
 const me = newKey(), box = (t) => lock(t, studioKey(STAGE).pub).toString('base64');
 const go = (env) => new Promise((done) => { const p = spawn('bash', ['-c', 'set -o pipefail; node scripts/channel-lookup.mjs run | node scripts/private-view.mjs lock'], { env: { ...process.env, LOOKUP_API_BASE: `http://127.0.0.1:${srv.address().port}`, STAGE_KEY: STAGE, VIEW_KEY: me.pub, IG_LOOKUP_TOKEN: KEY, ...env } }); let o = ''; p.stdout.on('data', (d) => (o += d)); p.stderr.on('data', (d) => (o += d)); p.on('close', (c) => done({ c, o })); });
 const opened = (o) => JSON.parse(filesOf(openLog(o, (k) => (k === keyId(me.pub) ? me.pem : null)))['lookup.json.bin'].toString());
-{ const r = await go({ BOX: box('good.one\nprivate.person') }), j = opened(r.o); ok(r.c === 0 && /1 of 2 accounts read, views given/.test(r.o), 'counts are printed'); ok(!/good\.one|private\.person|secret words|EAAfake|ours/.test(r.o), 'no name, no caption and no key in the public log');
+{ const r = await go({ BOX: box('good.one\nprivate.person') }), j = opened(r.o); ok(r.c === 0 && /1 of 2 accounts read, views given/.test(r.o), 'counts are printed'); ok(!/good\.one|private\.person|secret words|EAAfakeLookupKey|ours\.account/.test(r.o), 'no name, no caption and no key in the public log');
   ok(j.accounts[0].read === 60 && j.accounts[0].posts[0].view_count === 1009, 'pages are followed, most viewed first'); ok(/not a professional account/.test(j.accounts[1].fault), 'a personal account is said to be one'); }
 ok(seen.every((s) => s.m === 'GET' && !s.url.includes('EAAfake') && s.auth === 'Bearer ' + KEY), 'reads only, and the key never stands in an address');
 { const r = await go({}); ok(r.c === 0 && /1 of 1 accounts read/.test(r.o) && !/LOCK/.test(r.o), 'the check asks for one public account and prints a count'); }

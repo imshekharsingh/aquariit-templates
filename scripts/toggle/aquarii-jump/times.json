@@ -1,0 +1,384 @@
+{
+ "scenes": [
+  {
+   "scene": "jumpq",
+   "line": 0,
+   "at": 0.12,
+   "d": 1.36,
+   "w": [
+    [
+     "ever",
+     0.12
+    ],
+    [
+     "tapped",
+     0.36
+    ],
+    [
+     "the",
+     0.64
+    ],
+    [
+     "wrong",
+     0.82
+    ],
+    [
+     "button",
+     0.98
+    ]
+   ],
+   "from": 0,
+   "to": 1.6667
+  },
+  {
+   "scene": "misstap",
+   "line": 1,
+   "at": 2.03,
+   "d": 3.12,
+   "w": [
+    [
+     "why",
+     2.03
+    ],
+    [
+     "do",
+     2.23
+    ],
+    [
+     "pages",
+     2.39
+    ],
+    [
+     "jump",
+     2.63
+    ],
+    [
+     "something",
+     3.25
+    ],
+    [
+     "arrives",
+     3.43
+    ],
+    [
+     "late",
+     3.73
+    ],
+    [
+     "like",
+     4.31
+    ],
+    [
+     "this",
+     4.33
+    ],
+    [
+     "advert",
+     4.53
+    ]
+   ],
+   "from": 1.6667,
+   "to": 5.3333
+  },
+  {
+   "scene": "shove",
+   "line": 2,
+   "at": 5.7,
+   "d": 2.46,
+   "w": [
+    [
+     "nobody",
+     5.7
+    ],
+    [
+     "kept",
+     6.06
+    ],
+    [
+     "a",
+     6.28
+    ],
+    [
+     "place",
+     6.4
+    ],
+    [
+     "for",
+     6.56
+    ],
+    [
+     "it",
+     6.76
+    ],
+    [
+     "so",
+     7.0
+    ],
+    [
+     "everyone",
+     7.08
+    ],
+    [
+     "else",
+     7.36
+    ],
+    [
+     "has",
+     7.52
+    ],
+    [
+     "to",
+     7.72
+    ],
+    [
+     "move",
+     7.86
+    ]
+   ],
+   "from": 5.3333,
+   "to": 8.3333
+  },
+  {
+   "scene": "kept",
+   "line": 3,
+   "at": 8.71,
+   "d": 3.54,
+   "w": [
+    [
+     "so",
+     8.71
+    ],
+    [
+     "keep",
+     8.99
+    ],
+    [
+     "its",
+     9.23
+    ],
+    [
+     "place",
+     9.37
+    ],
+    [
+     "free",
+     9.55
+    ],
+    [
+     "when",
+     10.27
+    ],
+    [
+     "it",
+     10.41
+    ],
+    [
+     "turns",
+     10.53
+    ],
+    [
+     "up",
+     10.73
+    ],
+    [
+     "nothing",
+     11.29
+    ],
+    [
+     "moves",
+     11.45
+    ]
+   ],
+   "from": 8.3333,
+   "to": 12.5
+  },
+  {
+   "scene": "landed",
+   "line": 4,
+   "at": 12.8,
+   "d": 1.84,
+   "w": [
+    [
+     "now",
+     12.8
+    ],
+    [
+     "your",
+     13.06
+    ],
+    [
+     "tap",
+     13.28
+    ],
+    [
+     "lands",
+     13.52
+    ],
+    [
+     "where",
+     13.76
+    ],
+    [
+     "you",
+     13.98
+    ],
+    [
+     "meant",
+     14.12
+    ],
+    [
+     "it",
+     14.3
+    ]
+   ],
+   "from": 12.5,
+   "to": 14.8333
+  },
+  {
+   "scene": "calm",
+   "line": 5,
+   "at": 15.19,
+   "d": 2.82,
+   "w": [
+    [
+     "does",
+     15.19
+    ],
+    [
+     "your",
+     15.33
+    ],
+    [
+     "website",
+     15.47
+    ],
+    [
+     "jump",
+     15.79
+    ],
+    [
+     "around",
+     16.01
+    ],
+    [
+     "message",
+     16.73
+    ],
+    [
+     "us",
+     16.97
+    ],
+    [
+     "your",
+     17.17
+    ],
+    [
+     "website",
+     17.33
+    ],
+    [
+     "link",
+     17.59
+    ]
+   ],
+   "from": 14.8333,
+   "to": 19.71
+  }
+ ],
+ "caps": [
+  {
+   "from": 0,
+   "to": 1.6667,
+   "lines": [
+    "Ever tapped the",
+    "wrong button?"
+   ]
+  },
+  {
+   "from": 1.6667,
+   "to": 3.19,
+   "lines": [
+    "Why do pages {o:jump?}"
+   ]
+  },
+  {
+   "from": 3.19,
+   "to": 4.25,
+   "lines": [
+    "Something arrives late,"
+   ]
+  },
+  {
+   "from": 4.25,
+   "to": 5.3333,
+   "lines": [
+    "like {o:this advert.}"
+   ]
+  },
+  {
+   "from": 5.3333,
+   "to": 6.94,
+   "lines": [
+    "Nobody kept",
+    "a place for it,"
+   ]
+  },
+  {
+   "from": 6.94,
+   "to": 8.3333,
+   "lines": [
+    "so everyone else",
+    "{o:has to move.}"
+   ]
+  },
+  {
+   "from": 8.3333,
+   "to": 10.21,
+   "lines": [
+    "So {b:keep its place free.}"
+   ]
+  },
+  {
+   "from": 10.21,
+   "to": 12.5,
+   "lines": [
+    "When it turns up,",
+    "{b:nothing moves.}"
+   ]
+  },
+  {
+   "from": 12.5,
+   "to": 14.8333,
+   "lines": [
+    "Now {b:your tap lands}",
+    "where you meant it."
+   ]
+  },
+  {
+   "from": 14.8333,
+   "to": 16.67,
+   "lines": [
+    "Does your website",
+    "{o:jump around?}"
+   ]
+  },
+  {
+   "from": 16.67,
+   "to": 18.16,
+   "lines": [
+    "{b:Message us}",
+    "your website link."
+   ]
+  },
+  {
+   "from": 18.16,
+   "to": 20.71,
+   "lines": [
+    "{b:Message us}",
+    "your website link."
+   ]
+  }
+ ],
+ "end": 19.71,
+ "frames": 237
+}

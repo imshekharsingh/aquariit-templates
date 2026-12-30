@@ -1,0 +1,85 @@
+{
+ "pictures": "scenes5.py",
+ "lines": [
+  {
+   "scene": "askb",
+   "say": "Should you tap Allow?",
+   "cap": [
+    [
+     "Should you",
+     "tap Allow?"
+    ]
+   ]
+  },
+  {
+   "scene": "rooms",
+   "say": "A torch app only needs your light. So why does it want your contacts?",
+   "cap": [
+    [
+     "A torch app",
+     "only {b:needs your light.}"
+    ],
+    [
+     "So why does it want",
+     "{o:your contacts?}"
+    ]
+   ]
+  },
+  {
+   "scene": "opened",
+   "say": "Every yes opens one more room in your phone.",
+   "cap": [
+    [
+     "{o:Every yes} opens",
+     "one more room"
+    ],
+    [
+     "in your phone."
+    ]
+   ]
+  },
+  {
+   "scene": "needs",
+   "say": "A map app needs your location to guide you. A torch doesn't.",
+   "cap": [
+    [
+     "A map app needs",
+     "{b:your location}"
+    ],
+    [
+     "to guide you."
+    ],
+    [
+     "A torch {o:doesn't.}"
+    ]
+   ]
+  },
+  {
+   "scene": "shut",
+   "say": "Changed your mind? You can take a yes back in your phone's settings.",
+   "cap": [
+    [
+     "Changed your mind?"
+    ],
+    [
+     "You can take a yes back",
+     "in your phone's {b:settings.}"
+    ]
+   ]
+  },
+  {
+   "scene": "endask",
+   "say": "Does your website ask visitors for too much? Message us your website link.",
+   "cap": [
+    [
+     "Does your website ask",
+     "visitors for {o:too much?}"
+    ],
+    [
+     "{b:Message us}",
+     "your website link."
+    ]
+   ]
+  }
+ ]
+}

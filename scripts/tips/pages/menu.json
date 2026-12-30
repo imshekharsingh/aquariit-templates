@@ -1,0 +1,15 @@
+{
+ "title": "Three small motions that make a menu feel like cinema",
+ "lead": "Try the menu, then copy the code. It works with a finger, a mouse, the arrow keys and Tab.",
+ "height": 380,
+ "tryIt": "Tap a film, then the one beside it.",
+ "parts": [
+  { "title": "The film you pick grows", "why": "It gets a quarter bigger. Scale takes no extra room, so its neighbours stay where they are.",
+    "code": ".film { transition: scale .25s, opacity .4s; }\n.film:focus { scale: 1.25; }" },
+  { "title": "The others go dark", "why": "Your eye goes to the one film that stays bright.",
+    "code": ".row:focus-within .film:not(:focus) { opacity: .3; }" },
+  { "title": "The screen takes its colours", "why": "All the pictures lie on top of each other, and only the picked one is visible. It fades in slowly, after the film has already grown.",
+    "code": ".back { opacity: 0; transition: opacity .8s; }\n.back.on { opacity: 1; }" }
+ ],
+ "note": "The films are real links, so the keyboard and screen readers work. Swap the colours for your own pictures. People who ask for less motion get none."
+}

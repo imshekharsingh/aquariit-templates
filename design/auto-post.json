@@ -41,8 +41,9 @@
       "account": "re.toggle",
       "secret": "INSTAGRAM_TOKEN_5",
       "queue_gap_min": 120,
-      "queue_at": "19:00",
-      "queue_why": "client 29 Dec 2026 11:08 IST (slow a channel down, at least one a day): one approved piece a day at queue_at (IST); a second one on a day only as a planned extra (queueFrom later than queue_at). Was: two hours after the last upload, day and night (client 27 Dec); remove queue_at to go back to that. Remove queue_gap_min too for approved times. Nothing approved = nothing goes up.",
+      "queue_slots": ["07:00", "09:00", "11:00", "13:00", "17:00"],
+      "queue_day_max": 5,
+      "queue_why": "client 29 Dec 2026 23:45 IST ('Upto 5 a day'; 23:48 IST: the times where this channel's posts have worked, so 7, 9, 11 AM, 1 and 5 PM): each time in queue_slots (IST) takes the next approved piece, in queueNo order; none approved = that time stays empty. queue_day_max counts every upload of the day, dated ones too. A dated piece (onlyOn + queueFrom) keeps its day and clock time (sketch films 4 PM, New year 11 PM); a time less than queue_gap_min away from it stays empty. Before (29 Dec, noon to midnight): one a day, queue_at 13:00. Remove queue_slots for two hours after the last upload, day and night; remove queue_gap_min too for approved times.",
       "why": "On from 24 Dec 2026 (client 18:49 IST: first piece today); key check run 51592954717 OK. His approval in the app is still the only release."
     },
     "aquarii": {

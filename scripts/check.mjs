@@ -121,6 +121,7 @@ if (caps) {
       if (!o || o === j || o.channel !== j.channel || o.standsInFor || twin || j.channel === 'toggle' || (!o.hidden && o.postOn !== j.postOn)) err(`captions.json ${name}: standsInFor names one other reel of the same channel and day (not re.toggle, which has a queue), and only one reel stands in for it`); }
     if (j.onlyOn != null && !/^\d{4}-\d{2}-\d{2}$/.test(j.onlyOn)) err(`captions.json ${name}: onlyOn is a day, YYYY-MM-DD`);
     if (j.queueNo != null && !(j.queueNo > 0)) err(`captions.json ${name}: queueNo is its place in the line, a number above 0`);
+    if (j.queueExtra != null && !(j.queueExtra === true && /^\d{4}-\d{2}-\d{2}$/.test(j.onlyOn || '') && j.queueFrom == null)) err(`captions.json ${name}: queueExtra is true, with its day in onlyOn and no queueFrom (its time is queue_extra_at in design/auto-post.json)`);
     if (j.queueFrom != null && !(/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/.test(j.queueFrom) && (!j.onlyOn || j.queueFrom.startsWith(j.onlyOn)))) err(`captions.json ${name}: queueFrom is "YYYY-MM-DD HH:MM", on its onlyOn day`);
     if (j.postOn >= '2026-11-08' && j.postAt !== '13:00' && !inWindow && !j.slotNote) err(`captions.json ${name}: postAt ${j.postAt}: every channel posts at 13:00 IST from 8 Nov 2026 (owner); a deliberate one-off slot needs "slotNote" with the reason`);
     const [h, m] = j.postAt.split(':').map(Number), utc = (((h * 60 + m - 10 - 330) % 1440) + 1440) % 1440;
@@ -147,6 +148,10 @@ if (caps) for (const [name, j] of Object.entries(caps)) {
 // 4d2b. Instagram's AI info label, per reel (27 Dec 2026; scripts/ai-label.mjs)
 if (caps) for (const p of labelProblems(JSON.parse(readFileSync(join(root, 'design/auto-post.json'), 'utf8')), caps, readFileSync(join(root, 'templates/index.html'), 'utf8'))) err(p);
 
+// a stand-in for a web trial (design/auto-post.md): one approved trial and one new one on the same day, in the two lists of design/trial-plan.json
+{ const tp = JSON.parse(readFileSync(new URL('../design/trial-plan.json', import.meta.url), 'utf8')), on = (l, d) => (tp[l] || []).filter((x) => x.day === d && x.reel);
+  for (const [l, o] of [['queue', 'reposts'], ['reposts', 'queue']]) for (const x of tp[l] || []) if (x.standsIn != null && (x.standsIn !== true || on(l, x.day).length !== 1 || on(o, x.day).length !== 1 || on(o, x.day)[0].standsIn || on(o, x.day)[0].reel === x.reel))
+    err(`design/trial-plan.json ${l} ${x.day}: "standsIn": true goes on the approved trial only, and the new one stands once in "${o}" for the same day (design/auto-post.md, a stand-in for a web trial)`); }
 // 4d3. follow fix (client yes, 23 Dec 2026; design/follow-fix.md): every visible web reel posting from 24 Dec carries the series tag + follow line
 // ("series" in its config: { "n": <next number> } for main reels, {} for trials; scripts/kit/series.js via seek.mjs) and a caption that says "one-line fix".
 if (caps) {
@@ -156,7 +161,9 @@ if (caps) {
     if (!j || j.hidden || j.sample || j.channel !== 'web' || !j.postOn || j.postOn < '2026-12-24') continue;
     const [f, c] = cfgs[name] || [];
     if (c && (!c.series || typeof c.series !== 'object')) err(`scripts/explainer/${f}: add "series": { "n": <next Nº> } (trials: "series": {}) — the follow fix, design/follow-fix.md`);
-    if (!/one-line fix|follow for small motions/i.test(j.caption || '')) err(`captions.json ${name}: the caption needs the follow line ("Follow for a one-line fix every day.", or "Follow for small motions that feel good." on a film with three motions), design/follow-fix.md`);
+    // third line: main films posting from Wed 6 Jan 2027, when the follow test is over (coordinator, 29 Dec 2026 18:53 IST)
+    const details = j.postOn >= '2027-01-06' && (j.caption || '').includes('Follow for small details that make apps feel good.');
+    if (!details && !/one-line fix|follow for small motions/i.test(j.caption || '')) err(`captions.json ${name}: the caption needs the follow line ("Follow for a one-line fix every day.", or "Follow for small motions that feel good." on a film with three motions, or "Follow for small details that make apps feel good." from 6 Jan 2027), design/follow-fix.md`);
   }
 }
 
@@ -272,6 +279,10 @@ for (const dir of ['scripts/explainer', 'scripts/explainer/styles', 'scripts/sho
 // The release itself is his approval, checked by the Worker and again by scripts/ig-publish.mjs at post time.
 { const { configProblems, loadCfg } = await import('./auto-post-gate.mjs');
   for (const x of configProblems(loadCfg())) err(`design/auto-post.json: ${x}`); }
+// 5g. picture posts (client 29 Dec 2026): the name and "pictures" always go together, or a set of stills would be looked for as a video
+if (caps) { const { isPics } = await import('../src/upload-core.js');
+  for (const [n, e] of Object.entries(caps)) { if (!e || isPics(n) === ('pictures' in e) && (!isPics(n) || (Number.isInteger(e.pictures) && e.pictures >= 2 && e.pictures <= 10))) continue;
+    err(`captions.json ${n}: a picture post is named showreel-<channel>-post-<n>-<name> and has "pictures": 2 to 10`); } }
 
 // 5e. BAR gate (client, 20 Dec 2026: 84-growbox was below the reels we post and every check passed it; design/archive/bar-gate.md): a reel posting from
 // design/bar-reels.json "from" is not unhidden until its review file has BAR: HOLDS from a reviewer who did not build it (scripts/qa/bar-gate.mjs)

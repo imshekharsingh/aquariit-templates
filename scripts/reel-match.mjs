@@ -15,6 +15,12 @@ const IST = 5.5 * 3600e3;
 export const istDay = (iso) => new Date(Date.parse(iso) + IST).toISOString().slice(0, 10);
 export const chOf = (name, m) => (m && ['web', 'tech', 'c3', 'story', 'toggle', 'aquarii'].includes(m.channel) ? m.channel : /^showreel-(tech-|t\d)/.test(name) ? 'tech' : /^showreel-c3-/.test(name) ? 'c3' : /^showreel-story-/.test(name) ? 'story' : /^showreel-toggle-/.test(name) ? 'toggle' : /^showreel-aquarii-/.test(name) ? 'aquarii' : /^showreel-fc/.test(name) ? 'fc' : 'web');
 // first line of a caption, normalised: letters and digits only, single spaces
+/** The names in one slot that count as a post: a film standing in for another of them (captions.json standsInFor, or "standsIn" in the trial plan) shares the slot on purpose. */
+export function slotNames(all, day, caps, plan) {
+  const spare = (n) => all.includes((caps[n] || {}).standsInFor) || ['queue', 'reposts'].some((l, i, k) => (plan[l] || []).some((x) => x.day === day && x.reel === n && x.standsIn === true)
+    && (plan[k[1 - i]] || []).some((x) => x.day === day && all.includes(x.reel)));
+  return all.filter((n) => !spare(n));
+}
 export const norm = (caption) => String(caption || '').split('\n')[0].normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 
 const readJson = (f) => { try { return JSON.parse(readFileSync(f, 'utf8')); } catch { return null; } };

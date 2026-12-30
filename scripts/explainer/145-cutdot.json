@@ -1,0 +1,112 @@
+{
+ "name": "showreel-145-cutdot",
+ "seek": "scripts/explainer/145-cutdot.html",
+ "style": "Dark ink page, one real-looking object: a chat with a friend's cat in a round photo; the red message dot is cut by the circle and its slice falls, a New Year hat loses its top, and one line keeps the photo round and the dot and hat whole",
+ "dur": 20.1,
+ "fps": 60,
+ "grain": 4,
+ "vignette": true,
+ "cover": 0.1,
+ "voice": {
+  "text": "Why is your new message dot cut in half? The photo is round, so everything on it gets cut. Even a party hat loses its top. Here's the fix: cut the photo, not the box. The dot is whole, and the hat fits.",
+  "voice": "af_heart",
+  "speed": 0.85,
+  "gap": [
+   0.78,
+   0.78,
+   0.78,
+   0.78
+  ]
+ },
+ "sound": "real",
+ "caption": "The red dot on your friend's photo is cut in half? ✂️ Even a New Year hat loses its top.\n\nSomeone made the photo round by cutting everything that sticks out of its box. The dot sits on the edge of that box, so it gets cut too.\n\nCut the photo, not the box:\n\n.pic {\n  position: relative;\n  overflow: visible;\n}\n\n.pic img {\n  border-radius: 50%;\n}\n\nThe photo stays round by itself, and whatever sits on top of it stays whole.\n\nIf the dot is still cut, look one box further out: a list that scrolls cuts whatever sticks out of it as well. Give that list a little padding.\n\nSource: MDN, overflow.\n\nFollow for a one-line fix every day.\nFive new messages. A, open them now, or B, leave the dot? 👇",
+ "keywords": [
+  "notification badge cut off css",
+  "overflow hidden cuts badge",
+  "avatar with notification dot css",
+  "round avatar border radius",
+  "css overflow visible",
+  "badge on profile picture css"
+ ],
+ "hashtags": [
+  "#css",
+  "#webdev",
+  "#uidesign",
+  "#avatar",
+  "#frontend"
+ ],
+ "sources": [
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/overflow",
+   "note": "MDN overflow: hidden clips content at the element's padding box, visible does not clip. Measured in Chromium 29 Dec: a badge on the edge of a round box with overflow: hidden is cut; with overflow: visible and border-radius: 50% on the img the badge is whole and the photo is still round."
+  }
+ ],
+ "series": {
+  "label": "CHAT APP, NEW YEAR'S DAY"
+ },
+ "qa": {
+  "subject": [
+   36,
+   138,
+   504,
+   618
+  ],
+  "palette": {
+   "look": "none",
+   "ground": [
+    "#121110"
+   ],
+   "lead": "#e8923a",
+   "support": [
+    "#223647",
+    "#4fa59f",
+    "#24222a",
+    "#3b5fd0"
+   ],
+   "text": "#f2efe8",
+   "hot": "#d8392c"
+  }
+ },
+ "max_len": 25.5,
+ "calm": {
+  "dur": 17,
+  "beats": [
+   [
+    0,
+    8.7758,
+    "the dot is cut, then the hat"
+   ],
+   [
+    8.7758,
+    11.391799999999996,
+    "the box stops cutting"
+   ],
+   [
+    11.391799999999996,
+    17,
+    "whole dot, whole hat"
+   ]
+  ],
+  "steps": [
+   [
+    0,
+    8.675799999999999
+   ],
+   [
+    8.675799999999999,
+    17,
+    "loop"
+   ]
+  ],
+  "moves": [
+   [
+    8.6258,
+    9.1258,
+    "the rule arrives"
+   ]
+  ]
+ },
+ "mix": {
+  "fx_db": -11
+ }
+}
