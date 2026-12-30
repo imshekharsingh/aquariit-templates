@@ -8,6 +8,9 @@ Format (at most 6 lines):
 
 
 
+## 30 Dec 2026 ~14:15 IST · claude/trial-waits · 164-waits, web trial for Tue 5 Jan, into the render
+- Third of the three trials with the creator's research method: five waits in a food app, all 2.0 s long (one clock in the scene), told only at the end. Hidden until rendered and passed; ends on "Follow for small motions that feel good.", outside the follow test. 120-samewait (main) makes a similar point and is kept away from this day.
+
 ## 30 Dec 2026 ~14:10 IST · claude/trial-tabstay · 162-tabstay, web trial for Sun 3 Jan, into the render
 - Second of the three trials with the creator's research method: close five tabs in Chrome without moving the mouse, and why it works. Checked in Chrome 158 on Linux only. Hidden until rendered and passed; ends on "Follow for small motions that feel good.", outside the follow test.
 

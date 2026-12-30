@@ -9806,6 +9806,47 @@
   },
   "standsInFor": "showreel-142-whichcancel"
  },
+ "showreel-164-waits": {
+  "channel": "web",
+  "postOn": "2027-01-05",
+  "postAt": "12:00",
+  "hidden": true,
+  "askNote": "New trial. Please play it with sound. The studio checked the picture and the cover, but nobody has listened to the sound.",
+  "caption": "Which of these waits feels the shortest? 🐱 A teapot, a cake, a moped, a burger and a cat, and all five last exactly two seconds.\n\nA plain spinner looks the same at the start and at the end, so you can't tell if it's getting anywhere. These five show you: the glass fills, the last cherry lands.\n\nTo build one:\n1. Pick a thing your app is about: a cup, a cake, a parcel.\n2. Cut it into 5 to 8 small steps.\n3. Tie the steps to the real progress, so the last one lands when the page is ready.\n\nconst step = Math.floor(loaded / total * 8);\ncake.dataset.cherries = step;\n\nAnd if it takes under a second, show nothing at all.\n\nFollow for small motions that feel good.\nWhich one felt shortest, 1 to 5? 👇",
+  "aiLabel": false,
+  "about": "Third of three web trials made with the research method of a creator the client shared (30 Dec): five waits in a food app, all exactly two seconds long, which is only told at the end. People say which one felt shortest.",
+  "concept": "An elephant teapot pours a tea, a cake gets its cherries, a moped drives to its pin, a burger stacks up, a cat comes up and looks at you. All five last two seconds.",
+  "hashtags": [
+   "#uidesign",
+   "#uxdesign",
+   "#loadinganimation",
+   "#microinteractions",
+   "#webdev"
+  ],
+  "keywords": [
+   "loading animation",
+   "loading screen design",
+   "waiting ux",
+   "perceived wait time",
+   "progress indicator",
+   "micro interactions"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "five small loading scenes: teapot, cherry cake, moped, burger, cat",
+   "hookType": "question",
+   "lengthS": 23,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.2
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-164-waits.jpg"
+  }
+ },
  "showreel-108-flipback": {
   "channel": "web",
   "postOn": "2027-01-05",

@@ -291,6 +291,14 @@
    "house": "web-nov-classic"
   },
   {
+   "scene": "164-waits.html",
+   "set": "#121110 ground, a dark blue card with five tiles: teapot and glass, cherry cake, moped, burger, cat; honey yellow 2.0 s tags at the end",
+   "hero": "#e3a24c",
+   "ground": "#121110",
+   "date": "2027-01-05",
+   "house": "web-nov-classic"
+  },
+  {
    "scene": "136-badgespill.html",
    "set": "web-nov-classic (the November look: #121110 ground, amber #ffb547, fault red #ff5a4a)",
    "hero": "#ffb547",
