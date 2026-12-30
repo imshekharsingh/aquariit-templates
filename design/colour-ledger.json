@@ -275,6 +275,14 @@
    "house": "web-nov-classic"
   },
   {
+   "scene": "154-duckbus.html",
+   "set": "#121110 ground, an evening street in dark blue and brick with a red bus, a purple popup with a yellow rubber duck; red only on the X and the bus",
+   "hero": "#6a3778",
+   "ground": "#121110",
+   "date": "2027-01-08",
+   "house": "web-nov-classic"
+  },
+  {
    "scene": "136-badgespill.html",
    "set": "web-nov-classic (the November look: #121110 ground, amber #ffb547, fault red #ff5a4a)",
    "hero": "#ffb547",

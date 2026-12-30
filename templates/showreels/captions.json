@@ -10897,6 +10897,47 @@
   },
   "askNote": "Play it with sound at least once. The studio checked the sound only on meters; nobody has heard it yet."
  },
+ "showreel-154-duckbus": {
+  "channel": "web",
+  "postOn": "2027-01-08",
+  "postAt": "12:00",
+  "hidden": true,
+  "askNote": "New trial. Please play it with sound. The studio checked the picture and the cover, but nobody has listened to the sound.",
+  "caption": "Why is this popup impossible to close? 🦆 All you wanted to know was when the bus leaves. It just did. 🚌\n\nThe popup is taller than the phone and sits in the middle, so a bit hangs out at the top and a bit at the bottom. The X is in the top bit.\n\nGive it a height it can't pass, and let the rest scroll inside:\n\n.popup {\n  max-height: 80dvh;\n  overflow: auto;\n}\n\ndvh is the height you can really see, with the browser's own bars taken off.\n\nTest it on the smallest phone you can find, with the text set to large.\n\nSource: MDN, max-height and viewport units.\n\nFollow for a one-line fix every day.\nWhat did a popup make you miss? 👇",
+  "aiLabel": false,
+  "about": "Rework of the popup trial for Fri 8 Jan (audit 30 Dec: the fault in the first picture): a popup taller than the phone hides its X above the edge, and the bus leaves; max-height: 80dvh and overflow: auto bring the X back.",
+  "concept": "A phone at a bus stop: a Win a duck popup covers the bus app, its X cut off by the top edge; the part outside appears, the bus drives off, then the popup gets a limit, closes, and the next bus comes.",
+  "hashtags": [
+   "#css",
+   "#webdev",
+   "#uidesign",
+   "#ux",
+   "#frontend"
+  ],
+  "keywords": [
+   "popup too tall for phone css",
+   "modal close button off screen",
+   "max-height dvh",
+   "modal overflow auto mobile",
+   "popup cut off on mobile",
+   "css modal scroll inside"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a popup with a rubber duck whose X is cut off by the phone's edge while the bus waits",
+   "hookType": "question",
+   "lengthS": 20,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.5
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-154-duckbus.jpg"
+  }
+ },
  "showreel-116-popupx": {
   "channel": "web",
   "engine": "blender",

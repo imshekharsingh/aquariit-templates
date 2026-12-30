@@ -8,6 +8,10 @@ Format (at most 6 lines):
 
 
 
+## 30 Dec 2026 ~09:15 IST · claude/trial-duckbus · 154-duckbus, rework of the popup trial for Fri 8 Jan, into its render
+- The morning audit wants the fault in the first picture; 116-popupx opens with its X in full view. New version: a "Win a duck" popup is taller than the phone, its X is cut off by the top edge, the bus leaves without you; max-height: 80dvh and overflow: auto bring the X back. 116 keeps the day until this one is approved. scripts/blender/duckbus.py makes the pictures.
+- Lesson: two rings round one finger read as a doubled edge (EDGE-STACK); draw the tap ripple as a soft glow instead of a border.
+
 ## 30 Dec 2026 ~08:00 IST · claude/project-thread-szm8rl · Channel lookup stops before Instagram's hourly limit
 - scripts/channel-lookup.mjs prints how full the app's hourly allowance is (percent, from Instagram's own header) and stops by itself at 85; accounts left over say "not asked". Ask for 50 posts per account: about 60 to 80 accounts an hour. Test: scripts/qa/channel-lookup-test.mjs.
 - Lesson: only one lookup can wait in the queue, a third one cancels the second; when GitHub is slow, open a finished run later with `node scripts/private-view.mjs open <run id>`.
