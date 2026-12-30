@@ -1858,7 +1858,7 @@ export async function lateTick(env, now = Date.now(), fetchFn = fetch) {
   const caps = await captionsOf(env), approvals = lateRows((await timerApprovals(env, caps, now)).map((a) => ({ ...a, state: 'approved' })), now); if (!approvals.length) return null;
   const names = [...new Set(approvals.map((a) => a.reel).filter(Boolean))];
   const st = await autoState(env, await autoDb(env), names, approvals), up = (k) => { const t = /^trial:(.+)$/.exec(k); return t ? (st.trials[t[1]] || {}).state === 'posted' : st.uploaded.has(k) || (st.rows[k] || {}).state === 'posted'; };
-  const notes = lateNotes(now, approvals, autoPostPlan(now, AUTO_CONFIG, caps, st), up); if (!notes.length) return null;
+  const notes = lateNotes(now, approvals, autoPostPlan(now, AUTO_CONFIG, caps, st), up, (a) => { const m = caps[a.key]; return !!m && !!m.hidden && m.postOn > a.day; }); if (!notes.length) return null;
   return { notes, sent: await sendNotes(wakeToken(env), POST_REPO, notes, fetchFn) };
 }
 // ---- Upload watch (24 Dec 2026): read-only key checks from an hour before each approved reel; the rules and words are in src/upload-watch.js
