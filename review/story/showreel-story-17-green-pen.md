@@ -1,4 +1,6 @@
-# Review: showreel-story-17-green-pen (story, postOn 2027-01-02 postAt 13:00 IST)
+# Review: showreel-story-17-green-pen (story, no date: being made again)
+
+SENT BACK by the client, 30 Dec 2026, 22:51 IST: no emotional anchor. Found: nobody is in the picture for 22 seconds and nobody needs anything. A new story is being made under this name; what follows describes the old film.
 
 IDEA: every morning he leaves half a crossword on his train seat; every next morning it is finished, in green. He draws a puzzle of his own, "Where do you sit?", eight squares. The answer is OPPOSITE, and the green pen crosses the aisle to the ear it lives behind. "Good morning."
 STEP: finished film stored and looked at second by second; the coordinator passed it (27 Dec, 21:36 IST). It waits for the client's approval for Sat 2 Jan 13:00; "Eaten?" moved to Tue 12 Jan. -15.1 LUFS, peak -2.2 dB.

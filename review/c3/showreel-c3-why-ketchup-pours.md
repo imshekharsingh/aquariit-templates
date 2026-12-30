@@ -1,4 +1,4 @@
-# Review: showreel-c3-why-ketchup-pours (c3, postOn 2027-01-09 postAt 13:00 IST)
+# Review: showreel-c3-why-ketchup-pours (c3, postOn 2027-01-05 postAt 13:00 IST)
 
 IDEA: "Don't smack the ketchup. Shake it first." It floods a plate of chips from the first frame. Then why: in the neck of the bottle the sauce wobbles but holds like a solid through two jolts, and at the third it gives way and runs. Then the trick: lid on, shake it hard, tilt, and it pours. Last picture: a neat helping, "Shake first. Then pour."
 STEP: Made in Blender (29 Dec). New in this film: the ketchup is a worked-out thick fluid (sauce.py, ketchup_flow.py), worked out once and shared by every render part (ketchup.prep.sh).
@@ -19,5 +19,5 @@ CLIENT NOTES: 0 of 0 hold
 4. Overlap: PASS: OVERLAP: none
 6. Subtitles: PASS: every spoken line is on screen, matched to the voice
 7. Voice: PASS: one voice, every line fits its scene, pauses as planned; measured, not listened to by a person yet
-11. Post data: PASS: title, caption, cover and time (9 Jan, 13:00 IST) are in captions.json; AI label on
+11. Post data: PASS: title, caption, cover and time (5 Jan, 13:00 IST) are in captions.json; AI label on
 17. Strobes: PASS: FLOW: strobes 0 by eye; three cuts, no flashes
