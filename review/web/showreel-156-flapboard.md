@@ -36,7 +36,7 @@ SCRIPT: Why is a departures board so nice to watch? Row by row, it shows exactly
 10. Facts: PASS: MDN animation-delay; support from MDN browser-compat-data
 11. Post data: PASS: captions.json showreel-156-flapboard, channel web, postOn 2027-01-09 14:00, hidden true until the render; series label only, no number
 12. Review file: PASS: this file
-13. After the render: pending: not rendered yet
+13. After the render: PASS: run 52717022555: 54 of 54 words heard, -13.9 LUFS, true peak -2.4; pictures and words looked through (every-second sheet, four full frames, every frame against a clean copy; coordinator 30 Dec 15:25 IST)
 14. Cuts: PASS: AUTO FLOW: cuts 0
 15. Dead runs: PASS: AUTO FLOW: dead runs none
 16. Continuity: PASS: the same station and the same trains from 0 to the end

@@ -35,7 +35,7 @@ SCRIPT: Why did one pizza turn into five? You tap Pay, nothing happens, so you t
 10. Facts: PASS: MDN disabled; Stripe idempotent requests
 11. Post data: PASS: captions.json showreel-160-pizzapile, channel web, postOn 2027-01-12 14:00, hidden true until the render; series label only, no number
 12. Review file: PASS: this file
-13. After the render: pending: not rendered yet
+13. After the render: PASS: run 52718592248: 44 of 44 words heard, -14.0 LUFS, true peak -2.9; pictures and words looked through (every-second sheet, four full frames, every frame against a clean copy; coordinator 30 Dec 15:25 IST)
 14. Cuts: PASS: AUTO FLOW: cuts 0
 15. Dead runs: PASS: AUTO FLOW: dead runs none
 16. Continuity: PASS: the same table from 0 to the end; the boxes slide away before the retelling and before the fix

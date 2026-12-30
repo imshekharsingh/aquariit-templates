@@ -12705,7 +12705,8 @@
    "line": "Looked at one frame per second on 29 Dec, 11:38 AM IST: words readable, the jump and the fix are clear, no visible faults. Sound not heard.",
    "by": "coordinator 29 Dec 11:38 IST (frames)",
    "at": "2026-12-29T06:08:05Z"
-  }
+  },
+  "standsInFor": "showreel-158-popcornfall"
  },
  "showreel-tech-air-purifier": {
   "channel": "tech",
@@ -17438,7 +17439,7 @@
   "channel": "web",
   "postOn": "2027-01-09",
   "postAt": "14:00",
-  "hidden": true,
+  "hidden": false,
   "caption": "A departures board turns row by row, so your eye catches what changed 🚉 Many apps swap the whole list at once. Your train moved from platform 4 to 7, and nothing on the screen told you.\n\nIf you built it, let each row start a little later than the one above:\n\n.row {\n  animation: arrive .3s both;\n  animation-delay: calc(var(--i) * 80ms);\n}\n@keyframes arrive {\n  from { opacity: 0; translate: 0 16px; }\n}\n\nGive each row its number in the HTML: style=\"--i: 0\", then 1, 2, 3. Keep the whole list under half a second, or people wait for it. And switch it off for visitors who asked for less motion.\n\nWorks in every major browser.\n\nSource: MDN, animation-delay.\n\nFollow for small details that make apps feel good.\nDoes your station still have a board like this? 👇",
   "aiLabel": false,
   "about": "A departures board turns row by row and shows what changed; an app that swaps every row at once hides that the platform changed. Fix: animation-delay per row. Main web reel for Sat 9 Jan.",
@@ -17474,7 +17475,13 @@
   "cover": {
    "image": "scripts/cover/art/showreel-156-flapboard.jpg"
   },
-  "askNote": "New film: a station board, and an app that hides a changed platform. Please play it with sound: nobody has listened to it yet."
+  "askNote": "New film: a station board, and an app that hides a changed platform. Please play it with sound: nobody has listened to it yet.",
+  "looked": {
+   "ok": true,
+   "line": "Coordinator, 30 Dec 2026, 3:25 PM IST: looked at the finished film, one picture a second. Pictures and words pass. Sound judged by meters only, nobody has listened.",
+   "by": "coordinator 30 Dec 15:25 IST (frames)",
+   "at": "2026-12-30T09:55:00Z"
+  }
  },
  "showreel-157-taxiprice": {
   "channel": "web",
@@ -17522,7 +17529,7 @@
   "channel": "web",
   "postOn": "2027-01-07",
   "postAt": "14:00",
-  "hidden": true,
+  "hidden": false,
   "caption": "You pick a popcorn size, and everything next to it moves 🍿 In many apps your pick gets a border. A border is part of the box, so the box grows and pushes the others along.\n\nIf you built it, draw an outline instead:\n\n.picked {\n  outline: 6px solid gold;\n}\n\nAn outline is painted around the box and never takes up space. It follows your rounded corners too.\n\nKeep a different outline for keyboard focus, so people can still tell the two apart.\n\nWorks in every major browser.\n\nSource: MDN, outline.\n\nFollow for small details that make apps feel good.\nSmall, medium or large? 👇",
   "aiLabel": false,
   "about": "Three tubs of popcorn on a counter: the frame of your pick needs room, pushes the others along and the large one falls. Fix: outline instead of border. Main web reel for Thu 7 Jan.",
@@ -17558,13 +17565,19 @@
   "cover": {
    "image": "scripts/cover/art/showreel-158-popcornfall.jpg"
   },
-  "askNote": "New version of Thursday's popcorn film, made after the 30 Dec audit: the frame now pushes the large tub off the counter. Please play it with sound: nobody has listened to it yet."
+  "askNote": "New version of Thursday's popcorn film, made after the 30 Dec audit: the frame now pushes the large tub off the counter. Please play it with sound: nobody has listened to it yet.",
+  "looked": {
+   "ok": true,
+   "line": "Coordinator, 30 Dec 2026, 3:25 PM IST: looked at the finished film, one picture a second. Pictures and words pass. Sound judged by meters only, nobody has listened.",
+   "by": "coordinator 30 Dec 15:25 IST (frames)",
+   "at": "2026-12-30T09:55:00Z"
+  }
  },
  "showreel-159-recipejump": {
   "channel": "web",
   "postOn": "2027-01-10",
   "postAt": "14:00",
-  "hidden": true,
+  "hidden": false,
   "caption": "You find the right line in a recipe, and the page jumps 🍲 A photo came in late. The page had kept no place for it, so every line below moved down.\n\nIf you built it, give every photo its shape before it loads:\n\n.recipe img {\n  width: 100%;\n  aspect-ratio: 4 / 3;\n}\n\nThe browser then keeps that place free, and the lines stay where they are. Use the real shape of your photos. If the shapes differ, write width and height on each <img> instead, that does the same.\n\nWorks in every major browser.\n\nSource: MDN, aspect-ratio.\n\nFollow for small details that make apps feel good.\nWhich site jumps the most while you read? 👇",
   "aiLabel": false,
   "about": "A tablet with a recipe behind a pot of soup: a late photo pushes the lines down and 200 g of salt go in. Fix: aspect-ratio keeps the photo's place. Main web reel for Sun 10 Jan.",
@@ -17600,13 +17613,19 @@
   "cover": {
    "image": "scripts/cover/art/showreel-159-recipejump.jpg"
   },
-  "askNote": "New film for Sunday 10 Jan: a recipe that jumps while you cook, and far too much salt. Please play it with sound: nobody has listened to it yet."
+  "askNote": "New film for Sunday 10 Jan: a recipe that jumps while you cook, and far too much salt. Please play it with sound: nobody has listened to it yet.",
+  "looked": {
+   "ok": true,
+   "line": "Coordinator, 30 Dec 2026, 3:25 PM IST: looked at the finished film, one picture a second. Pictures and words pass. Sound judged by meters only, nobody has listened.",
+   "by": "coordinator 30 Dec 15:25 IST (frames)",
+   "at": "2026-12-30T09:55:00Z"
+  }
  },
  "showreel-160-pizzapile": {
   "channel": "web",
   "postOn": "2027-01-12",
   "postAt": "14:00",
-  "hidden": true,
+  "hidden": false,
   "caption": "You press Pay, nothing changes, so you press again. And again 🍕 The first tap had already gone through, the button just didn't say so.\n\nIf you built it, switch the button off as soon as the form is sent:\n\nform.onsubmit = () => {\n  button.disabled = true;\n};\n\nAnd say it in words: Paying… If the payment fails, switch the button on again.\n\nYour server should also ignore a second copy of the same order, because a page can be sent twice in other ways.\n\nSource: MDN, disabled; Stripe, idempotent requests.\n\nFollow for small details that make apps feel good.\nHow often do you tap when nothing happens? 👇",
   "aiLabel": false,
   "about": "A Pay button that shows nothing: every extra tap orders another pizza, five boxes and $60. Fix: switch the button off after the first tap. Main web reel for Tue 12 Jan.",
@@ -17642,13 +17661,19 @@
   "cover": {
    "image": "scripts/cover/art/showreel-160-pizzapile.jpg"
   },
-  "askNote": "New film for Tuesday 12 Jan: one pizza turns into five because the Pay button shows nothing. Please play it with sound: nobody has listened to it yet."
+  "askNote": "New film for Tuesday 12 Jan: one pizza turns into five because the Pay button shows nothing. Please play it with sound: nobody has listened to it yet.",
+  "looked": {
+   "ok": true,
+   "line": "Coordinator, 30 Dec 2026, 3:25 PM IST: looked at the finished film, one picture a second. Pictures and words pass. Sound judged by meters only, nobody has listened.",
+   "by": "coordinator 30 Dec 15:25 IST (frames)",
+   "at": "2026-12-30T09:55:00Z"
+  }
  },
  "showreel-161-toastgone": {
   "channel": "web",
   "postOn": "2027-01-13",
   "postAt": "14:00",
-  "hidden": true,
+  "hidden": false,
   "caption": "Deleted by mistake. Undo is right there, you reach for it, and it's gone 🍞 Designers even call this little message a toast, and often it leaves after a few seconds. (Many photo apps do keep deleted pictures in a bin for a while. Look there first.)\n\nIf you built it: a message that somebody may need to act on shouldn't have a timer.\n\n// setTimeout(hide, 4000);\nclose.onclick = hide;\n\nGive it a close button and let it stay. A timer is fine for a message like Saved, where nobody has to do anything.\n\nSource: W3C, WCAG 2.2.1, Timing adjustable.\n\nFollow for small details that make apps feel good.\nWhat did you lose because Undo was too fast? 👇",
   "aiLabel": false,
   "about": "The message with Undo is a slice of toast that drops back before you can tap it and comes up burnt. Fix: no timer. Main web reel for Wed 13 Jan.",
@@ -17684,6 +17709,12 @@
   "cover": {
    "image": "scripts/cover/art/showreel-161-toastgone.jpg"
   },
-  "askNote": "New film for Wednesday 13 Jan: the Undo message that vanishes too soon, as a slice of toast. Please play it with sound: nobody has listened to it yet."
+  "askNote": "New film for Wednesday 13 Jan: the Undo message that vanishes too soon, as a slice of toast. Please play it with sound: nobody has listened to it yet.",
+  "looked": {
+   "ok": true,
+   "line": "Coordinator, 30 Dec 2026, 3:25 PM IST: looked at the finished film, one picture a second. Pictures and words pass. Sound judged by meters only, nobody has listened.",
+   "by": "coordinator 30 Dec 15:25 IST (frames)",
+   "at": "2026-12-30T09:55:00Z"
+  }
  }
 }
