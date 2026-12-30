@@ -22,6 +22,8 @@ Format (at most 6 lines):
 ## 30 Dec 2026 ~07:50 IST · claude/project-thread-hz8qq0 · 150-hiddendegree, a quicker rework of the heating film, queued for its full-size film
 - For Fri 1 Jan 2 PM; the approved 133-easyslide keeps the day until the client approves 150. Same object and same three motions; 19 s instead of 26, first motion at 4 s instead of 8, ends on the 21 degrees the title wanted. Hidden until its frames are passed.
 - Lessons: a knob that "gives" stays invisible under a finger, so the finger pulls further than the knob and the last mark stays behind; let a motion happen on its own word, not before it.
+## 30 Dec 2026 ~07:40 IST · claude/project-thread-bauu45 · One Last Thing: "The baker can't count" is in the app for approval
+- The full film is stored and passed; planned Fri 8 Jan, 1 PM. The fridge stands in until it is approved; then the fridge moves (11 Jan is kept for it).
 
 ## 30 Dec 2026 ~06:20 IST · claude/project-thread-a4reip · Morning audit: seconds watched, and a check for subtitles that wrap
 - Numbers in design/archive/grade-ledger.md, lesson in design/experiments.md, review dates in open-items row 90. No new reference. No web build due today: main films are planned to Mon 11 Jan, trials to Sun 10 Jan.

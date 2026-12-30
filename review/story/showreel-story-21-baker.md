@@ -1,7 +1,7 @@
 # Review: showreel-story-21-baker (story, postOn 2027-01-08 postAt 13:00 IST)
 
 IDEA: "The baker can't count." He gives a girl three coins back instead of two, every day, and she puts one back behind his back. She never buys the bun, she only looks. On Saturday he lays five coins in a row: "Five coins. That's one bun." He could count all along.
-STEP: the coordinator passed the rough moving cut on 29 Dec, on frames, with five changes, all in: a glazed cinnamon swirl, morning sun that is warmest on Saturday, the girl leaning over on her toes instead of a long arm, her look at the bun in the first three seconds, and the two of them looking at each other at the end. Waits for its full film; hidden until then.
+STEP: the coordinator passed the rough moving cut on 29 Dec, on frames, with five changes, all in: a glazed cinnamon swirl, morning sun that is warmest on Saturday, the girl leaning over on her toes instead of a long arm, her look at the bun in the first three seconds, and the two of them looking at each other at the end. Full film rendered and stored 29 Dec; looked at one frame a second and passed by the coordinator on 30 Dec. In the app for approval.
 BEFORE: second story in the direction of 29 Dec (two people, one misunderstanding, a kind turn). The office fridge keeps this day until this film is approved.
 Blender film (scripts/blender/story_baker.py, 744 frames); it is rendered by blender.yml and put together by blender-finish.yml.
 

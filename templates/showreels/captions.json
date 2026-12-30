@@ -12248,7 +12248,8 @@
    "line": "Frames of the stored final passed; judged on frames, not on sound",
    "by": "coordinator",
    "at": "2026-12-25T11:58:34Z"
-  }
+  },
+  "standsInFor": "showreel-story-21-baker"
  },
  "showreel-toggle-11-airplane-mode": {
   "channel": "toggle",
@@ -13724,7 +13725,7 @@
   "note": "29 Dec 2026: made by thread 'Run One Last Thing', which sends the video, cover and words. Uploads only on the client's approval in the app. The office fridge keeps this day until this film is approved.",
   "postOn": "2027-01-08",
   "postAt": "13:00",
-  "hidden": true,
+  "hidden": false,
   "aiLabel": false,
   "caption": "The baker can't count.\nOne coin too many, every single day.\n\nA short animated story about a girl, a baker and a sweet bun.\n\nFollow for another small story.\nWho was quietly kind to you when you were small?",
   "concept": "One Last Thing Nº 21: a baker gives a girl one coin too many every day, and she secretly puts it back. On Saturday he lays the five coins in a row: the price of the bun she only ever looked at. He could count all along.",
@@ -13745,6 +13746,12 @@
   ],
   "cover": {
    "image": "scripts/cover/art/showreel-story-21-baker.jpg"
+  },
+  "looked": {
+   "ok": true,
+   "line": "Looked at the finished film, one picture a second. Pictures pass. Sound judged by the thread's meters only, nobody has listened.",
+   "by": "coordinator",
+   "at": "2026-12-30T02:03:26Z"
   },
   "askNote": "Please play this one with sound. All its sounds are real recordings, and the studio could only check them on meters."
  },
