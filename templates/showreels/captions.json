@@ -8153,6 +8153,7 @@
   "postOn": "2027-01-06",
   "postAt": "14:00",
   "hidden": false,
+  "standsInFor": "showreel-165-firstkeys",
   "caption": "You sort a shop by price, and every item teleports 🔀 Each row jumps to its new place in one frame, so your eye loses the one you were watching.\n\nWrap the sort in a CSS view transition and give each row its own name. The browser snapshots the old list and the new one, and slides every row from its old place to its new place:\n\nli {\n  view-transition-name: match-element;\n}\n\nif (document.startViewTransition) {\n  document.startViewTransition(sortList);\n} else {\n  sortList();\n}\n\nmatch-element gives every row its own name, so you don't write item1, item2, item3. Older browsers simply skip the slide and sort as before.\n\nWorks on tables, leaderboards and to-do lists.\n\nSource: MDN, view-transition-name and Document.startViewTransition().\n\nSend this to whoever built your shop's sort button.\n\nFollow for a one-line fix every day.\nWhich should we fix first: the popup that loses your place, or the Send button you tap twice? 👇",
   "aiLabel": false,
   "about": "A shop list re-sorts and every row jumps to its new place in one frame, so the eye loses the row it was watching. Fix: wrap the sort in document.startViewTransition() and give each row view-transition-name: match-element (MDN). Main web reel for Wed 6 Jan.",
@@ -18257,5 +18258,47 @@
   "noReminder": true,
   "queueNo": 6,
   "queueFrom": "2027-01-03 09:00"
+ },
+ "showreel-165-firstkeys": {
+  "channel": "web",
+  "postOn": "2027-01-06",
+  "postAt": "14:00",
+  "hidden": true,
+  "caption": "You hit the G, and it could still write an H. That was on purpose 📱\n\nScott Forstall, who led the first iPhone's software, told it in 2017: after a T, an H was likely, so the area that counted as H grew. The key itself looked the same. (We've drawn the area larger to show it.)\n\nIf you built it, a small button can do the same:\n\n.close {\n  position: relative;\n  width: 20px;\n  height: 20px;\n}\n.close::before {\n  content: \"\";\n  position: absolute;\n  inset: -12px;\n}\n\nIt still looks 20 px wide, but 44 px react to a tap. Keep other buttons 12 px away, or their areas overlap.\n\nWorks in every major browser.\n\nSources: CNBC, 26 June 2017; WCAG 2.2, target size.\n\nFollow for small details that make apps feel good.\nWhich letter does your thumb always miss? 👇",
+  "aiLabel": false,
+  "about": "A thumb hits the G on a phone keyboard and an H is written: the first iPhone gave a likely letter a larger area while the key looked the same. The same for a small X. Main web reel for Wed 6 Jan.",
+  "concept": "Main web reel Wed 6 Jan, a phone close up in front of a train window at dusk. The h flies from the wrong key into the message, the hidden area of the H is shown, then a small X gets a big place to tap.",
+  "hashtags": [
+   "#css",
+   "#webdev",
+   "#uidesign",
+   "#iphone",
+   "#frontend"
+  ],
+  "keywords": [
+   "tap target size",
+   "touch target css",
+   "css pseudo element",
+   "first iphone keyboard",
+   "mobile web design",
+   "web design",
+   "css"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a thumb on a phone keyboard",
+   "hookType": "question",
+   "lengthS": 19,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.5
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-165-firstkeys.jpg"
+  },
+  "askNote": "New film for Wednesday 6 Jan: the secret of the first iPhone keyboard. Please play it with sound: nobody has listened to it yet."
  }
 }
