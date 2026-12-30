@@ -17722,9 +17722,9 @@
   },
   "looked": {
    "ok": true,
-   "line": "Pictures pass. Sound measured at -19.3 LUFS, peak -1.8, nobody has listened.",
+   "line": "New start: pictures pass. Sound measured at -19.3 LUFS, peak -1.9, nobody has listened.",
    "by": "coordinator",
-   "at": "2026-12-30T03:46:00Z"
+   "at": "2026-12-30T17:50:00Z"
   },
   "askNote": "Pull the moon and the sea comes in; a little crab has to climb. Play it with sound. Made after the audit, so it may go up without your OK once that is switched on. Not fit stops it.",
   "slotNote": "30 Dec 2026: re.toggle goes up at 7, 9 and 11 AM, 1 and 5 PM (queue_slots in design/auto-post.json). The studio uploads it, so no push reminder.",

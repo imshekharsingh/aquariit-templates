@@ -8,6 +8,9 @@ Format (at most 6 lines):
 
 
 
+## 30 Dec 2026 ~23:55 IST · app thread · re.toggle: High tide starts later in its loop
+- High tide (47, Sat 2 Jan 13:00): same pictures and sound, the loop now starts at 2.9 s, where the crab is already climbing. New film stored, passed by the coordinator, marked anew.
+
 ## 30 Dec 2026 ~23:10 IST · access thread · films leave the store 3 days after posting
 - (access thread, client yes on the card 30 Dec 11:02 PM): a finished film leaves the store 3 days after it posted when YouTube has it, no post is ahead, and it has under 1,000 views or its own kept copy; the rest as before at 15 days. Not known = not cleared. Test: scripts/qa/store-cleanup-test.mjs.
 
