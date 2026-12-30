@@ -1,0 +1,177 @@
+{
+ "name": "showreel-165-firstkeys",
+ "seek": "scripts/explainer/165-firstkeys.html",
+ "style": "Main web reel, no fixed day: a phone in front of a train window at night (scripts/blender/trainkeys.py). A thumb lands on the G and an H is written, because after a T the area of the H was larger than its key (first iPhone). Then the same for a small button. The keyboard is our own drawing.",
+ "dur": 19.8,
+ "fps": 60,
+ "grain": 4,
+ "vignette": true,
+ "cover": 0.62,
+ "voice": {
+  "text": "The first iPhone's keyboard had a secret. Hit G or J: it could still write H. After a T, it expected H; so H caught taps next door. Yet the key itself looked unchanged. Do that on your page: small button, big place to tap.",
+  "voice": "af_heart",
+  "speed": 0.87,
+  "gap": [
+   0.85,
+   0.65,
+   0.45,
+   0.5
+  ]
+ },
+ "caption": "You hit the G, and it could still write an H. That was on purpose 📱\n\nScott Forstall, who led the first iPhone's software, told it in 2017: after a T, an H was likely, so the area that counted as H grew. The key itself looked the same. (We've drawn the area larger to show it.)\n\nIf you built it, a small button can do the same:\n\n.close {\n  position: relative;\n  width: 20px;\n  height: 20px;\n}\n.close::before {\n  content: \"\";\n  position: absolute;\n  inset: -12px;\n}\n\nIt still looks 20 px wide, but 44 px react to a tap. Keep other buttons 12 px away, or their areas overlap.\n\nWorks in every major browser.\n\nSources: CNBC, 26 June 2017; WCAG 2.2, target size.\n\nFollow for small details that make apps feel good.\nWhich letter does your thumb always miss? 👇",
+ "keywords": [
+  "tap target size",
+  "touch target css",
+  "css pseudo element",
+  "first iphone keyboard",
+  "mobile web design",
+  "web design",
+  "css"
+ ],
+ "hashtags": [
+  "#css",
+  "#webdev",
+  "#uidesign",
+  "#iphone",
+  "#frontend"
+ ],
+ "sources": [
+  {
+   "url": "https://www.cnbc.com/2017/06/26/creation-of-the-first-iphone-touchscreen-interview-with-scott-forstall-tony-fadell-and-greg-christie.html",
+   "note": "Scott Forstall: the H button would stay the same physical size to your eye, but the hit region would grow"
+  },
+  {
+   "url": "https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html",
+   "note": "44 by 44 CSS pixels for a target (level AAA)"
+  }
+ ],
+ "series": {
+  "label": "ON A LATE TRAIN",
+  "follow": "small details that make apps feel good"
+ },
+ "qa": {
+  "subject": [
+   20,
+   245,
+   520,
+   800
+  ],
+  "palette": {
+   "look": "none",
+   "ground": [
+    "#0a0d14",
+    "#161b26"
+   ],
+   "lead": "#ffb547",
+   "support": [
+    "#20242f",
+    "#161922",
+    "#222a38",
+    "#38425a"
+   ],
+   "text": "#f6f2ea",
+   "hot": "#ff6656"
+  },
+  "focus": {
+   "demo": [
+    20,
+    245,
+    520,
+    800
+   ],
+   "subject": [
+    20,
+    245,
+    520,
+    800
+   ],
+   "from": 4,
+   "to": 12
+  },
+  "edges_ok": [
+   {
+    "from": 0,
+    "to": 26,
+    "sides": [
+     "left",
+     "right",
+     "top",
+     "bottom"
+    ],
+    "why": "one real place: the phone and the window run off the picture, as in a photo; no words near the edge"
+   }
+  ]
+ },
+ "max_len": 26,
+ "sound": "real",
+ "capture": {
+  "noGpu": true
+ },
+ "calm": {
+  "dur": 19.77,
+  "beats": [
+   [
+    0,
+    3.123,
+    "the thumb lands on the G, an H is written"
+   ],
+   [
+    3.123,
+    14.145,
+    "the J does it too, and why: after a T the H had a larger area"
+   ],
+   [
+    14.145,
+    19.77,
+    "the same for a small button"
+   ]
+  ],
+  "steps": [
+   [
+    0,
+    3.123,
+    "loop"
+   ],
+   [
+    3.123,
+    6.718
+   ],
+   [
+    6.718,
+    11.609
+   ],
+   [
+    11.609,
+    19.77,
+    "loop"
+   ]
+  ],
+  "moves": [
+   [
+    0,
+    2.5,
+    "the thumb is on the G, an H flies into the message"
+   ],
+   [
+    3.748,
+    5.198,
+    "the thumb lands on the J, an H is written"
+   ],
+   [
+    8.246,
+    10.745999999999999,
+    "the area of the H grows and catches two taps"
+   ],
+   [
+    11.609,
+    12.779,
+    "the area fades; the G is tapped once more and writes an H"
+   ],
+   [
+    14.145,
+    18.519999999999996,
+    "the notice comes, a tap misses the X, the ring grows and the same tap closes it"
+   ]
+  ]
+ }
+}
