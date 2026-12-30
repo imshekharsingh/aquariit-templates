@@ -110,7 +110,7 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     A = { fix: at('looks') };
     A.hookIn = WORDS[HOOK_N - 1].s - LEAD + .3; A.leave = Math.max(WORDS[HOOK_N].s - LEAD - .3, A.hookIn + .35);
     A.f = WORDS.filter(function(w){ return /^this$/i.test(w.w.replace(/[^a-z]/gi, '')); }).map(function(w){ return w.s - .15; }); A.end = at('they') - .1; A.s1 = A.end; A.ask = WORDS[WORDS.length - 1].e + .7;
-    A.go = []; for (var h = -.55; h < 0; h += 9) A.go.push(h); A.f.forEach(function(f){ A.go.push(f + .02); }); A.go.push(A.end + .5); A.go.push(A.end + .5 + D + 1.6);
+    A.go = []; for (var h = -.55; h < A.f[0] - .4; h += D + .06) A.go.push(h); A.f.forEach(function(f){ A.go.push(f + .02); }); A.go.push(A.end + .5); A.go.push(A.end + .5 + D + 1.6);
     var lastW = WORDS[WORDS.length - 1]; DUR = Math.max(15, A.end + 7.4);  window.DURATION = DUR;
     window.COVER = .7;
     window.HOLDS = [[DUR - 1.2, DUR, 'keep frame: all five']];

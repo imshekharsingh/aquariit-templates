@@ -19,7 +19,7 @@ DO NOT SAY: that one of them is really shorter.
 SCOUT: DONE 30 Dec
 
 ## SCRIPT
-SCRIPT: TIMED 30 Dec 39 words, 18.0 s, 2.17 w/s (voice pack 17215aeb3f41, af_heart .85)
+SCRIPT: TIMED 30 Dec 39 words, 17.1 s, 2.27 w/s (voice pack dcef488d7e6d, af_heart .85)
 SCRIPT: Which of these waits feels the shortest? This elephant pours your tea. This one gets its cherries. This one brings the pizza. This one stacks up. And this one just looks at you. They all took exactly two seconds.
 
 ## GATE (18 items)
@@ -41,23 +41,23 @@ SCRIPT: Which of these waits feels the shortest? This elephant pours your tea. T
 
 STILLS CHECK: APPROVED (builder, 30 Dec)
 WAIVED: TEXT-SIZE RENDER-SIZE-SPREAD SPREAD DEMO LOOK (owner chat 23 Dec, client 09:00 IST: November look, design/nov-look.md)
-PREFLIGHT-ALL: PASS 2f2cace6 (showreel-164-waits, 21 s)
+PREFLIGHT-ALL: PASS 6912798e (showreel-164-waits, 20 s)
 
 ## LAB lines (2026-12-30, report only: never NOT READY by themselves)
-- LAB keyword jump: largest word 134 px at 1080 wide, 2.2x the median word (62 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
-- LAB still gap: longest stretch with no new action in the picture 5.6 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.16
-- LAB ticks: 0.17 high-band ticks a second against 1.54 picture actions a second; 21 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
-- LAB sound timing: median hit offset -1 ms against its frame (on target; rule: on the frame or up to about 20 ms before; references median -41 ms)
-- LAB hits over bed: median hit -3.3 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +16.1 dB, mostly the voice)
-- LAB effects against voice: not measured (speech covers the track so the lab cannot separate effects; read SOUND DETAIL in the Output QA log)
-- LAB bed under voice: -36 dB (estimate) - more than 14 dB under the rule (8-14 dB under); references about -12 dB
-- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 206 deg, saturation 39 %))
+- LAB keyword jump: largest word 294 px at 1080 wide, 3.6x the median word (74 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
+- LAB still gap: longest stretch with no new action in the picture 2.7 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.12
+- LAB ticks: 0.23 high-band ticks a second against 1.64 picture actions a second; 56 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+- LAB sound timing: median hit offset +3 ms against its frame (on target; rule: on the frame or up to about 20 ms before; references median -41 ms)
+- LAB hits over bed: median hit -2.0 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +9.1 dB, mostly the voice)
+- LAB effects against voice: -14.8 dB (estimate; the Output QA SOUND DETAIL line is the gate; rule: effects level with the voice or quieter)
+- LAB bed under voice: -34 dB (estimate) - more than 14 dB under the rule (8-14 dB under); references about -12 dB
+- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 205 deg, saturation 35 %))
 - OWNERCHECK N7 PASS: median move 0.50 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
-- OWNERCHECK N14 PASS: median hit offset -1 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
-- OWNERCHECK N5 PASS: 21 % of actions have a hit, 0.17 high ticks a second (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
+- OWNERCHECK N14 PASS: median hit offset +3 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
+- OWNERCHECK N5 PASS: 56 % of actions have a hit, 0.23 high ticks a second (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
 
-LOCAL DRAFT: PASS 2f2cace6 voice 17215aeb3f41 (showreel-164-waits; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-30T08:43Z, 80 s)
+LOCAL DRAFT: PASS 6912798e voice dcef488d7e6d (showreel-164-waits; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-30T08:56Z, 78 s)
 UI CLEAN: FAIL HEAVY 5 of 5 hero UI texts at 700+; EDGES #scr pieces start 24 / 42 / 480 / 498 px in; EDGES #scr pieces start 24 / 42 / 314 / 480 / 498 / 770 px in
-SCRIPT CLEAR: PASS (showreel-164-waits; 2026-12-30T08:42Z)
-HERO IDLE: PASS (showreel-164-waits; 2026-12-30T08:42Z)
-HERO ACTS: PASS (showreel-164-waits; 2026-12-30T08:42Z)
+SCRIPT CLEAR: PASS (showreel-164-waits; 2026-12-30T08:55Z)
+HERO IDLE: PASS (showreel-164-waits; 2026-12-30T08:55Z)
+HERO ACTS: PASS (showreel-164-waits; 2026-12-30T08:55Z)

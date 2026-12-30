@@ -9836,12 +9836,12 @@
    "firstSecondTension": "yes",
    "hero": "five small loading scenes: teapot, cherry cake, moped, burger, cat",
    "hookType": "question",
-   "lengthS": 23,
+   "lengthS": 22,
    "look": "dark",
    "payoff": "tip",
    "shotChanges": 0,
    "source": "plan",
-   "wordsPerS": 2.2
+   "wordsPerS": 2.3
   },
   "cover": {
    "image": "scripts/cover/art/showreel-164-waits.jpg"
