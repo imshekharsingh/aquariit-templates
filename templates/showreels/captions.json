@@ -10589,10 +10589,10 @@
  "showreel-story-17-green-pen": {
   "channel": "story",
   "title": "The green pen",
-  "note": "27 Dec 2026: made by thread 'Run One Last Thing', which sends the video, cover and words. Uploads only on the client's approval in the app.",
-  "postOn": "2027-01-02",
-  "postAt": "13:00",
-  "hidden": false,
+  "note": "27 Dec 2026: made by thread 'Run One Last Thing', which sends the video, cover and words. Uploads only on the client's approval in the app. 30 Dec 2026: the client sent it back (no emotional anchor); a new story is being made under the same name and gets a new day when it is finished.",
+  "postOn": null,
+  "postAt": null,
+  "hidden": true,
   "aiLabel": false,
   "caption": "He never finished the crossword.\nEvery morning, somebody else had.\n\nA short animated story about two strangers on a train.\n\nFollow for another small story.\nHave you ever talked to a stranger on a train?",
   "concept": "One Last Thing Nº 17: every morning a man leaves half a crossword on his train seat, and every next morning it is finished in green. So he draws a puzzle of his own, eight squares and one question: \"Where do you sit?\" The answer sends the green pen, and us, across the aisle.",
@@ -12367,8 +12367,7 @@
    "line": "The two halves meeting on the ring tell the ending before the words do, and the story reads without sound.",
    "by": "the coordinator, on frames only"
   },
-  "askNote": "Please play this one with sound. All its sounds are real recordings, and the studio could only check them on meters.",
-  "standsInFor": "showreel-story-20-k"
+  "askNote": "Please play this one with sound. All its sounds are real recordings, and the studio could only check them on meters."
  },
  "showreel-story-14-cat": {
   "channel": "story",
@@ -13937,8 +13936,8 @@
  "showreel-story-20-k": {
   "channel": "story",
   "title": "k.",
-  "note": "29 Dec 2026: made by thread 'Run One Last Thing', which sends the video, cover and words. Uploads only on the client's approval in the app. The half pencil keeps this day until this film is approved.",
-  "postOn": "2027-01-04",
+  "note": "29 Dec 2026: made by thread 'Run One Last Thing', which sends the video, cover and words. Uploads only on the client's approval in the app. 30 Dec 2026: moved up from Mon 4 Jan, because The green pen is being made again.",
+  "postOn": "2027-01-02",
   "postAt": "13:00",
   "hidden": false,
   "aiLabel": false,

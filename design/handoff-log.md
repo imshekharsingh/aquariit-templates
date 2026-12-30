@@ -8,6 +8,9 @@ Format (at most 6 lines):
 
 
 
+## 30 Dec 2026 ~23:10 IST · claude/project-thread-bauu45 · One Last Thing: "k." moves up to Sat 2 Jan, "The green pen" is being made again
+- The client sent The green pen back (no emotional anchor). It is off the calendar until the new version is finished. "k." takes Sat 2 Jan and still needs approval; the half pencil is Mon 4 Jan's film.
+
 ## 30 Dec 2026 ~22:55 IST · Rules file: the times that hold now
 - 31 Dec (audit thread, prepared 30 Dec): CLAUDE.md and design/slots.json carry the post times that hold now (web and Tech 14:00, web trial 12:00, Turns Out, One Last Thing and Aquarii 13:00, re.toggle five times a day); the old 20:00 / 19:00 lines and the hand-posting lines are out.
 
