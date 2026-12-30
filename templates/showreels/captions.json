@@ -15580,6 +15580,48 @@
    "at": "2026-12-29T09:34:00Z"
   }
  },
+ "showreel-151-nightglare": {
+  "channel": "web",
+  "postOn": "2026-12-31",
+  "postAt": "14:00",
+  "hidden": true,
+  "caption": "Turn the brightness down, and you can't read the booking page. Turn it up, and four boxes glare at you again 🌙\n\nDark mode is on. The app painted its own page dark, but the date, the list, the tick box and the scroll bar are drawn by your browser, and nobody told it the page is dark.\n\nIf you built it, one line fixes all four:\n\n:root {\n  color-scheme: dark;\n}\n\nPage has a light and a dark version? Use color-scheme: light dark, and it follows the visitor's setting. Anything you gave your own colours stays as you made it.\n\nWorks in every major browser.\n\nSource: MDN, color-scheme.\n\nFollow for a one-line fix every day.\nWhat bugs you on your phone at night? 👇",
+  "aiLabel": false,
+  "about": "In bed with dark mode on, four boxes still glare. Turning the brightness down makes the page unreadable, turning it up brings the glare back. Fix: color-scheme: dark. Main web reel for Thu 31 Dec.",
+  "concept": "Main web reel Thu 31 Dec, one real 3D object: a phone on a bed at night. A finger pulls the brightness down and up again, one line makes the four bright boxes dark, the cabin is booked and the phone dims.",
+  "hashtags": [
+   "#css",
+   "#darkmode",
+   "#webdev",
+   "#uidesign",
+   "#csstips"
+  ],
+  "keywords": [
+   "css color-scheme",
+   "dark mode form fields",
+   "dark mode white input",
+   "date picker dark mode",
+   "dark scrollbar css",
+   "web design",
+   "css"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a phone in bed whose four bright boxes glare; brightness down hides the words, one line makes the boxes dark",
+   "hookType": "question",
+   "lengthS": 20,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.7
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-151-nightglare.jpg"
+  },
+  "askNote": "New version of Thursday's dark mode film, made after this morning's audit: something new happens every three seconds. It takes the slot only if you approve it; otherwise the one you approved goes up. Please play it with sound: nobody has listened to it yet."
+ },
  "showreel-aquarii-1-busiest-day": {
   "channel": "aquarii",
   "title": "Website down on sale day?",
