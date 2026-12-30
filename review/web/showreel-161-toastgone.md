@@ -35,7 +35,7 @@ SCRIPT: Why does Undo vanish before you can tap it? The message pops up, it drop
 10. Facts: PASS: WCAG 2.2.1
 11. Post data: PASS: captions.json showreel-161-toastgone, channel web, postOn 2027-01-13 14:00, hidden true until the render; series label only, no number
 12. Review file: PASS: this file
-13. After the render: pending: not rendered yet
+13. After the render: PASS: run 52719166564: 39 of 39 words heard, -14.0 LUFS, true peak -3.0; pictures and words looked through (every-second sheet, four full frames, every frame against a clean copy; coordinator 30 Dec 15:25 IST)
 14. Cuts: PASS: AUTO FLOW: cuts 0
 15. Dead runs: PASS: AUTO FLOW: dead runs none
 16. Continuity: PASS: the same toaster from 0 to the end; a fresh slice comes with the fix
