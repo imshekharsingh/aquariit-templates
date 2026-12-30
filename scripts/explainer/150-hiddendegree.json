@@ -1,0 +1,188 @@
+{
+ "name": "showreel-150-hiddendegree",
+ "seek": "scripts/explainer/150-hiddendegree.html",
+ "style": "Main web reel Fri 1 Jan, a rework of 133-easyslide. A round thermostat on a dark wall. A finger wants 21 degrees and gets 24, because it covers the number. By four seconds the number rises above the finger; then the knob clicks from degree to degree, gives at the end and springs back; the last drag lands on 21.",
+ "dur": 18.9,
+ "fps": 60,
+ "grain": 4,
+ "vignette": true,
+ "cover": 1.9,
+ "voice": {
+  "text": "You want twenty-one, you get twenty-four. Your finger hid the number. One: it rises above your finger. Two: it clicks into whole degrees. Three: at the end it gives a little, then springs back. And finally, you get twenty-one.",
+  "voice": "af_heart",
+  "speed": 0.92,
+  "gap": [
+   0.64,
+   0.3,
+   0.5,
+   0.6,
+   0.95
+  ],
+  "speeds": [
+   null,
+   0.85,
+   null,
+   null,
+   null,
+   0.85
+  ]
+ },
+ "caption": "You want 21°, you get 24°, because your finger hid the number 🌡️ Three small motions fix that.\n\n1. The number rises above your finger\n.value { transition: translate .25s, scale .25s; }\n.slider:active .value { translate: 0 -76px; scale: 3.4; }\n\n2. The knob clicks into whole degrees\n<input type=\"range\" min=\"16\" max=\"26\" step=\"1\">\n\n3. Pull past the end: it gives a little, then springs back when you let go\n.knob { transition: translate .4s cubic-bezier(.3, 1.6, .6, 1); }\nThe pull itself needs a few lines of JavaScript: move the knob less and less, the further the finger goes.\n\nKeep the real input under your own design, so the arrow keys still work.\n\nSource: MDN, input type=\"range\".\n\nFollow for a one-line fix every day.\nWhich slider annoys you most? 👇",
+ "keywords": [
+  "css range slider",
+  "slider ux",
+  "input type range step",
+  "css spring animation",
+  "ui micro interactions",
+  "web design",
+  "css"
+ ],
+ "hashtags": [
+  "#uidesign",
+  "#microinteractions",
+  "#webdev",
+  "#cssanimation",
+  "#frontend"
+ ],
+ "sources": [
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/range",
+   "note": "step: the value must match the step; default 1"
+  }
+ ],
+ "series": {
+  "label": "HEATING, ON A COLD EVENING",
+  "hot": "#ffb547",
+  "follow": "a one-line fix every day"
+ },
+ "qa": {
+  "subject": [
+   72,
+   244,
+   468,
+   645
+  ],
+  "palette": {
+   "look": "none",
+   "ground": [
+    "#1b2030",
+    "#0f131d"
+   ],
+   "lead": "#ffb547",
+   "support": [
+    "#202128",
+    "#80603a",
+    "#6ec8e2"
+   ],
+   "text": "#f6f2ea",
+   "hot": "#ff7030"
+  },
+  "focus": {
+   "demo": [
+    72,
+    244,
+    468,
+    645
+   ],
+   "subject": [
+    72,
+    244,
+    468,
+    645
+   ],
+   "from": 2.6,
+   "to": 8.6
+  },
+  "edges_ok": [
+   {
+    "from": 0,
+    "to": 19.9,
+    "sides": [
+     "left",
+     "right"
+    ],
+    "why": "the shadow of a branch on the wall runs off the picture; no words near the edge"
+   }
+  ]
+ },
+ "max_len": 25,
+ "sound": "real",
+ "capture": {
+  "noGpu": true
+ },
+ "calm": {
+  "dur": 18.852,
+  "beats": [
+   [
+    0,
+    2.965,
+    "you want 21, you get 24"
+   ],
+   [
+    2.965,
+    14.495,
+    "three small motions"
+   ],
+   [
+    14.495,
+    18.852,
+    "21 at last"
+   ]
+  ],
+  "steps": [
+   [
+    0,
+    2.965
+   ],
+   [
+    2.965,
+    7.522
+   ],
+   [
+    7.522,
+    10.354
+   ],
+   [
+    10.354,
+    14.495
+   ],
+   [
+    14.495,
+    18.852,
+    "loop"
+   ]
+  ],
+  "moves": [
+   [
+    2.865,
+    3.415,
+    "headline: the caption takes its place"
+   ],
+   [
+    0.12,
+    1.345,
+    "a drag, then the finger lifts"
+   ],
+   [
+    2.965,
+    5.972,
+    "the number rises out from under the finger"
+   ],
+   [
+    7.642,
+    8.692,
+    "step by step"
+   ],
+   [
+    10.604,
+    12.932,
+    "it gives, then springs back"
+   ],
+   [
+    14.495,
+    16.045,
+    "to 21"
+   ]
+  ]
+ }
+}
