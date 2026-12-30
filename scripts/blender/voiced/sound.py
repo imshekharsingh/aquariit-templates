@@ -61,9 +61,10 @@ def loudness(path):
                 each_second=[round(float(20 * np.log10(np.sqrt((y[i:i + sr] ** 2).mean()) + 1e-6)), 1) for i in range(0, len(y) - sr // 2, sr)])
 
 
-def faults(ref, words, loud):
+def faults(ref, words, loud, same={}):          # same: {heard: meant}, a word this reel's listener writes two ways for one and the same recording
     bad = []
     for n, (a, b) in enumerate(zip(ref['words'], words)):
+        b = [(same.get(w, w), t) for w, t in b]
         if [w for w, _ in a] != [w for w, _ in b]: bad.append(f'line {n}: heard "{" ".join(w for w, _ in b)}"'); continue
         far = [(w, round(t2 - t1, 2)) for (w, t1), (_, t2) in zip(a, b) if abs(t2 - t1) > WORD_S]
         # one small word heard late between two words that held their place is the listener's wobble (a pause beside it), not a moved word
@@ -91,7 +92,7 @@ def main():
     if a.learn:
         spec['checked'] = dict(words=words, loud=loud); path.write_text(json.dumps(spec, indent=1, ensure_ascii=False) + '\n'); print('reference written')
     print(json.dumps(loud))
-    bad = faults(spec['checked'], words, loud)
+    bad = faults(spec['checked'], words, loud, spec.get('same', {}))
     for b in bad: print(f'::error::the sound does not match the checked one: {b}')
     if bad: sys.exit(1)
     out.write_bytes(Path('mix.flac').read_bytes()); print('SOUND: matches the checked mix')
