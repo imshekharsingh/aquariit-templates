@@ -8,6 +8,9 @@ Format (at most 6 lines):
 
 
 
+## 30 Dec 2026 ~09:20 IST · claude/release-trials-30dec-b · 153-burgerstairs, web trial for Wed 6 Jan, for approval
+- Wed 6 Jan 12:00: the Add buttons under three burgers hang like stairs; margin-top: auto puts them in one row, and each burger can grow. Rework of 107-lineup after the morning audit, rendered, stored, passed by the coordinator on twelve frames. 107-lineup stands in until it is approved.
+
 ## 30 Dec 2026 ~08:30 IST · claude/release-trials-30dec · 148-noheads, web trial for Mon 4 Jan, for approval
 - Mon 4 Jan 12:00: a photo app keeps only the middle of a tall family photo, so everyone loses their head; object-position: top brings the faces back, and half the dog. Our own idea in place of the share menu. Rendered, stored, passed by the coordinator on twelve frames. 115-chatup stands in until it is approved.
 - Lesson: test the first picture with the title covered before building; a crop through the faces reads as a bad crop, a crop at the collars as bodies without heads.
@@ -6115,3 +6118,5 @@ showreel-c3-why-escalator-brushes (Blender finish run 51511564870, 26.0 s, 38,63
 - 30 Dec (app thread): re.toggle No 45, Sundial, for Fri 1 Jan 7 AM; the client chose to add it (card, 30 Dec 7:19 AM IST) (showreel-toggle-45-sundial).
 - 30 Dec (messages thread, client 29 Dec 10:21 AM IST "you draft, I ack and you send"): replies to people who write to Aquarii Technologies. A new message wakes the messages thread (inbox/messages, no words), the draft comes back locked (scripts/messages-draft.mjs, messages.yml) and waits under the message in the Library; only the client's tap on Send sends, within 24 hours, never under a suspected scam. MESSAGE_DRAFTS in src/worker.js switches the drafts off; writing a reply by hand works without them. The new privacy page goes live with it, never later.
 - 29 Dec (app thread): new re.toggle films can go up without his OK once the re.toggle audit is done: one line per exact film in design/no-ok.json, switched off for now (design/auto-post.md "Without an OK").
+- 30 Dec (app thread): re.toggle No 47, High tide, for Sat 2 Jan 1 PM; looked at by the coordinator (showreel-toggle-47-hightide).
+- 30 Dec (app thread): re.toggle No 44, Gravity, for Tue 5 Jan 1 PM; looked at by the coordinator (showreel-toggle-44-gravity).

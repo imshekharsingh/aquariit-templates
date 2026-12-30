@@ -160,7 +160,8 @@
       "first_line": "Why don't the buttons on your cards line up? 🪜 One card has more to say, and its button ends up lower than the rest.",
       "why": "Experiment 18: the paper look (client 24 Dec: one new-look trial a day). Lines of words drop onto three plan cards and knock their buttons to different heights; with margin-top: auto all three drop to the bottom and land in one line. Judge at 48 h against the previous-style trials of the days beside it (design/new-look-test.md)",
       "at": "12:00",
-      "since": "2026-12-29T06:40:00Z"
+      "since": "2026-12-29T06:40:00Z",
+      "standsIn": true
     },
     {
       "day": "2027-01-08",
@@ -389,6 +390,14 @@
       "first_line": "Coffee card shows its text backwards? ☕ The front should be on top, but you get the back, mirrored.",
       "why": "Finished former main web reel used as the previous-style trial of the day (one trial a day, client 29 Dec); opening words name an everyday thing, no series number. Judge at 48 h against the new-look trials of the days beside it",
       "since": "2026-12-29T09:15:00Z"
+    },
+    {
+      "day": "2027-01-06",
+      "at": "12:00",
+      "reel": "showreel-153-burgerstairs",
+      "kind": "experiment",
+      "first_line": "Why do these buttons look like stairs? 🍔 Even the tomato takes them one step at a time. 🍅",
+      "why": "Rework after the audit of 30 Dec: the Add buttons under three burgers hang like stairs from the first picture, where 107 opened almost level. No A or B question at the end; read at 48 h"
     },
     {
       "day": "2027-01-07",
