@@ -1898,8 +1898,7 @@ function untilTxt(d, at){ var ms = Date.parse(d + 'T' + (at || DEFAULT_AT) + ':0
 // where he is: "2 of 7 on Sat 26 Dec", or "2 of 5 in this row" while one row is picked; the count is of all its reels, so it holds still while he approves
 function rowOf(x){ var r = SCREEN === 'today' ? rowPick() : ''; return r && rowId(x) === r ? r : ''; }
 function mainAgain(x){ var w = spacedPlan()[x.name]; return w && dueMs(w.day, w.at) > Date.now() ? mainsOn(w.day).filter(function(y){ return y.name === x.name; })[0] || null : null; }   // the same reel, placed again as of now
-function placeOf(x){ var row = rowOf(x), l = []; for (var k = 0; k < (row ? AHEAD : 1); k++) l = l.concat(dayItems(row ? addDays(today(), k) : x.day).filter(function(y){ return y.name && /^(ready|posted|review|rework)$/.test(y.st) && (!away(y) || rkey(y) === rkey(x)) && (!row || rowId(y) === row); }));
-  var i = l.map(rkey).indexOf(rkey(x)), at = relDay(x.day) + (x.at ? ', ' + clock(x.at) : ''); return at + (i >= 0 && l.length > 1 ? ' \u00b7 ' + (i + 1) + ' of ' + l.length + (row ? ' ' + chLabel(x) : ' that day') : ''); }
+function placeOf(x){ return relDay(x.day) + (x.at ? ', ' + clock(x.at) : ''); }   // no "3 of 8 that day": it never matched the rows on Today (30 Dec 2026)
 // after his answer the sheet says what was decided and names the next reel on a button; nothing opens by itself (client 24 Dec 2026: "I click on the next one,
 // and then I realize that I just approved web trial, now I'm at turns out"). after(null) = saving, after(true) = saved, after(false) = not saved
 function afterSheet(x, words){ var row = rowOf(x), list = waiting(row), k = rkey(x), rest = list.filter(function(y){ return rkey(y) !== k; }), by = dueSplit().by, soon = rest.filter(function(y){ return y.day <= addDays(today(), 3); }), nx = rest.filter(function(y){ return byDue(y, x) > 0; })[0] || rest[0], mine = null;
