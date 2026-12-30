@@ -1,0 +1,478 @@
+{
+ "scenes": [
+  {
+   "scene": "sold",
+   "line": 0,
+   "at": 0.12,
+   "d": 1.28,
+   "w": [
+    [
+     "sold",
+     0.12
+    ],
+    [
+     "out",
+     0.38
+    ],
+    [
+     "in",
+     0.58
+    ],
+    [
+     "seconds",
+     0.74
+    ]
+   ],
+   "from": 0,
+   "to": 2.0833
+  },
+  {
+   "scene": "bots",
+   "line": 1,
+   "at": 2.4,
+   "d": 3.18,
+   "w": [
+    [
+     "some",
+     2.4
+    ],
+    [
+     "of",
+     2.62
+    ],
+    [
+     "those",
+     2.74
+    ],
+    [
+     "buyers",
+     2.9
+    ],
+    [
+     "may",
+     3.14
+    ],
+    [
+     "be",
+     3.36
+    ],
+    [
+     "robots",
+     3.48
+    ],
+    [
+     "they",
+     4.18
+    ],
+    [
+     "buy",
+     4.26
+    ],
+    [
+     "faster",
+     4.4
+    ],
+    [
+     "than",
+     4.72
+    ],
+    [
+     "you",
+     4.96
+    ],
+    [
+     "can",
+     5.08
+    ],
+    [
+     "tap",
+     5.2
+    ]
+   ],
+   "from": 2.0833,
+   "to": 5.75
+  },
+  {
+   "scene": "fakeline",
+   "line": 2,
+   "at": 6.13,
+   "d": 4.29,
+   "w": [
+    [
+     "on",
+     6.13
+    ],
+    [
+     "a",
+     6.25
+    ],
+    [
+     "website",
+     6.33
+    ],
+    [
+     "they",
+     7.03
+    ],
+    [
+     "can",
+     7.05
+    ],
+    [
+     "fill",
+     7.17
+    ],
+    [
+     "the",
+     7.35
+    ],
+    [
+     "checkout",
+     7.49
+    ],
+    [
+     "buy",
+     8.19
+    ],
+    [
+     "nothing",
+     8.43
+    ],
+    [
+     "and",
+     9.07
+    ],
+    [
+     "try",
+     9.11
+    ],
+    [
+     "stolen",
+     9.31
+    ],
+    [
+     "passwords",
+     9.63
+    ]
+   ],
+   "from": 5.75,
+   "to": 8.9167
+  },
+  {
+   "scene": "pwd",
+   "at": 9.07,
+   "d": 1.35,
+   "w": [
+    [
+     "and",
+     9.07
+    ],
+    [
+     "try",
+     9.11
+    ],
+    [
+     "stolen",
+     9.31
+    ],
+    [
+     "passwords",
+     9.63
+    ]
+   ],
+   "cut": 1,
+   "from": 8.9167,
+   "to": 10.6667
+  },
+  {
+   "scene": "gate",
+   "line": 3,
+   "at": 10.97,
+   "d": 4.68,
+   "w": [
+    [
+     "so",
+     10.97
+    ],
+    [
+     "check",
+     11.15
+    ],
+    [
+     "visitors",
+     11.37
+    ],
+    [
+     "at",
+     11.69
+    ],
+    [
+     "the",
+     11.87
+    ],
+    [
+     "gate",
+     11.97
+    ],
+    [
+     "people",
+     12.43
+    ],
+    [
+     "walk",
+     12.59
+    ],
+    [
+     "in",
+     12.81
+    ],
+    [
+     "most",
+     13.45
+    ],
+    [
+     "fakes",
+     13.47
+    ],
+    [
+     "dont",
+     13.71
+    ],
+    [
+     "the",
+     14.29
+    ],
+    [
+     "basic",
+     14.39
+    ],
+    [
+     "check",
+     14.61
+    ],
+    [
+     "is",
+     14.81
+    ],
+    [
+     "often",
+     14.97
+    ],
+    [
+     "free",
+     15.17
+    ]
+   ],
+   "from": 10.6667,
+   "to": 13.25
+  },
+  {
+   "scene": "bump",
+   "at": 13.45,
+   "d": 2.2,
+   "w": [
+    [
+     "most",
+     13.45
+    ],
+    [
+     "fakes",
+     13.47
+    ],
+    [
+     "dont",
+     13.71
+    ],
+    [
+     "the",
+     14.29
+    ],
+    [
+     "basic",
+     14.39
+    ],
+    [
+     "check",
+     14.61
+    ],
+    [
+     "is",
+     14.81
+    ],
+    [
+     "often",
+     14.97
+    ],
+    [
+     "free",
+     15.17
+    ]
+   ],
+   "cut": 1,
+   "from": 13.25,
+   "to": 15.75
+  },
+  {
+   "scene": "endfake",
+   "line": 4,
+   "at": 16.05,
+   "d": 2.66,
+   "w": [
+    [
+     "do",
+     16.05
+    ],
+    [
+     "robots",
+     16.17
+    ],
+    [
+     "visit",
+     16.45
+    ],
+    [
+     "your",
+     16.69
+    ],
+    [
+     "website",
+     16.85
+    ],
+    [
+     "message",
+     17.57
+    ],
+    [
+     "us",
+     17.71
+    ],
+    [
+     "your",
+     17.89
+    ],
+    [
+     "website",
+     18.01
+    ],
+    [
+     "link",
+     18.29
+    ]
+   ],
+   "from": 15.75,
+   "to": 19.71
+  }
+ ],
+ "caps": [
+  {
+   "from": 0,
+   "to": 1.7,
+   "lines": [
+    "Sold out",
+    "in seconds?"
+   ]
+  },
+  {
+   "from": 2.0833,
+   "to": 4.12,
+   "lines": [
+    "Some of those buyers",
+    "may be {o:robots.}"
+   ]
+  },
+  {
+   "from": 4.12,
+   "to": 5.75,
+   "lines": [
+    "They buy faster",
+    "than {o:you can tap.}"
+   ]
+  },
+  {
+   "from": 5.75,
+   "to": 6.97,
+   "lines": [
+    "On {b:a website,}"
+   ]
+  },
+  {
+   "from": 6.97,
+   "to": 8.13,
+   "lines": [
+    "they can fill",
+    "the checkout,"
+   ]
+  },
+  {
+   "from": 8.13,
+   "to": 9.01,
+   "lines": [
+    "{o:buy nothing,}"
+   ]
+  },
+  {
+   "from": 9.01,
+   "to": 10.6667,
+   "lines": [
+    "and try",
+    "{o:stolen passwords.}"
+   ]
+  },
+  {
+   "from": 10.6667,
+   "to": 12.37,
+   "lines": [
+    "So check visitors",
+    "{b:at the gate.}"
+   ]
+  },
+  {
+   "from": 12.37,
+   "to": 13.39,
+   "lines": [
+    "People walk in."
+   ]
+  },
+  {
+   "from": 13.39,
+   "to": 14.23,
+   "lines": [
+    "Most fakes don't."
+   ]
+  },
+  {
+   "from": 14.23,
+   "to": 15.75,
+   "lines": [
+    "The basic check",
+    "is {o:often free.}"
+   ]
+  },
+  {
+   "from": 15.75,
+   "to": 17.51,
+   "lines": [
+    "Do {o:robots} visit",
+    "your website?"
+   ]
+  },
+  {
+   "from": 17.51,
+   "to": 18.86,
+   "lines": [
+    "{b:Message us}",
+    "your website link."
+   ]
+  },
+  {
+   "from": 18.86,
+   "to": 20.71,
+   "lines": [
+    "{b:Message us}",
+    "your website link."
+   ]
+  }
+ ],
+ "end": 19.71,
+ "frames": 237
+}

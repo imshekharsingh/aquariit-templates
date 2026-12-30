@@ -1,0 +1,98 @@
+{
+ "pictures": "scenes11.py",
+ "tail": 1.0,
+ "lines": [
+  {
+   "scene": "sold",
+   "say": "Sold out in seconds?",
+   "cap": [
+    [
+     "Sold out",
+     "in seconds?"
+    ]
+   ],
+   "gap": 1.0
+  },
+  {
+   "scene": "bots",
+   "say": "Some of those buyers may be robots. They buy faster than you can tap.",
+   "cap": [
+    [
+     "Some of those buyers",
+     "may be {o:robots.}"
+    ],
+    [
+     "They buy faster",
+     "than {o:you can tap.}"
+    ]
+   ]
+  },
+  {
+   "scene": "fakeline",
+   "say": "On a website, they can fill the checkout, buy nothing, and try stolen passwords.",
+   "cap": [
+    [
+     "On {b:a website,}"
+    ],
+    [
+     "they can fill",
+     "the checkout,"
+    ],
+    [
+     "{o:buy nothing,}"
+    ],
+    [
+     "and try",
+     "{o:stolen passwords.}"
+    ]
+   ],
+   "cuts": [
+    {
+     "scene": "pwd",
+     "word": "and"
+    }
+   ]
+  },
+  {
+   "scene": "gate",
+   "cap": [
+    [
+     "So check visitors",
+     "{b:at the gate.}"
+    ],
+    [
+     "People walk in."
+    ],
+    [
+     "Most fakes don't."
+    ],
+    [
+     "The basic check",
+     "is {o:often free.}"
+    ]
+   ],
+   "say": "So check visitors at the gate. People walk in. Most fakes don't. The basic check is often free.",
+   "gap": 0.4,
+   "cuts": [
+    {
+     "scene": "bump",
+     "word": "most"
+    }
+   ]
+  },
+  {
+   "scene": "endfake",
+   "say": "Do robots visit your website? Message us your website link.",
+   "cap": [
+    [
+     "Do {o:robots} visit",
+     "your website?"
+    ],
+    [
+     "{b:Message us}",
+     "your website link."
+    ]
+   ]
+  }
+ ]
+}
