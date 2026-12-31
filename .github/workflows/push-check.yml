@@ -31,4 +31,5 @@ jobs:
         env:
           BASIC_AUTH_USER: ${{ secrets.BASIC_AUTH_USER }}
           BASIC_AUTH_PASS: ${{ secrets.BASIC_AUTH_PASS }}
+          FRESH: '1'   # look at every film and cover now, not a match remembered for up to 5 minutes
         run: node scripts/uploader-list.mjs | tee -a "$GITHUB_STEP_SUMMARY"
