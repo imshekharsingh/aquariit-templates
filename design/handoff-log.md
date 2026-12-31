@@ -8,6 +8,9 @@ Format (at most 6 lines):
 
 
 
+## 31 Dec 2026 ~11:40 IST · app thread · the evening reserve
+- A channel with nothing up by 9:30 PM uploads the first approved film of its reserve list (design/slot-times.json). Never without his OK, never twice, never both. design/auto-post.md "The evening reserve"; test scripts/qa/reserve-test.mjs.
+
 ## 31 Dec 2026 ~01:55 IST · app thread · re.toggle: sunflower (48), Sun 3 Jan 09:00
 - Marked to go up without the client's OK on the coordinator's pass of that exact film and cover. 09:00 because Sparrows has 13:00 that day.
 

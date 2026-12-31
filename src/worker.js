@@ -21,8 +21,10 @@ import AUTO_CONFIG from '../design/auto-post.json' with { type: 'json' };   // s
 import SHORTS_WORDS from '../templates/studio/shorts.json' with { type: 'json' };   // only its backlog: the older web reels, one a day
 import TRIAL_PLAN from '../design/trial-plan.json' with { type: 'json' };   // the daily trial reel (client 19 Dec 2026): Today > Trial reel, /api/trial   // "Tools we tried" (client 17 Dec 2026): one entry per outside tool or skill trial, kept by the kit thread   // the one notification plan (task 6)
 import { passRows } from './no-ok.js';
+import { reserveMs, RESERVE_MS } from './slot-times.js';
+import SLOT_TIMES from '../design/slot-times.json' with { type: 'json' };
 import { isPics, mediaKey, picsSig, PIC_FILE, CH_NAME, chOfReel, POST_REPO, POST_STALE_MS, POST_REEL, wakeToken, REVIEW_KEY, reviewStale, trialOnly, reviewTarget, capSig, reviewSig, reviewRows, reviewState, reviewValid, sigDiff, AUTO_PRE_MS, AUTO_EARLY_MS, AUTO_STOP, autoDue,
-  autoEntries, autoWindow, autoPostPlan, marksOf, approvalsOf, uploadState, SPACED, queueGap, queueOrder, queueOf, OVER, pairOf, trialPair, startUpload, dropLost, STARTED, UPLOAD_DDL, beatsOf, beat, mustStandIn, logStart } from './upload-core.js';   // shared with the small upload timer (src/uploads.js)
+  autoEntries, autoWindow, autoPostPlan, marksOf, approvalsOf, uploadState, SPACED, queueGap, queueOrder, queueOf, OVER, pairOf, trialPair, startUpload, dropLost, STARTED, UPLOAD_DDL, beatsOf, beat, mustStandIn, logStart, reservePlan } from './upload-core.js';   // shared with the small upload timer (src/uploads.js)
 export { wakeToken, REVIEW_KEY, reviewStale, trialOnly, reviewTarget, capSig, reviewSig, reviewState, reviewValid, autoEntries, autoWindow, autoPostPlan, queueGap, queueOrder };
 import { comments } from './comments.js';
 import { peopleGate } from './people.js';   // other people in the app (29 Dec 2026): off until PEOPLE in wrangler.jsonc is "on"; design/people.md
@@ -1835,10 +1837,12 @@ export async function autoPost(env, now = Date.now(), clock = () => now) {
   if (tdays.length) for (const r of ((await db.prepare("SELECT * FROM ig_trial WHERE state NOT IN ('posted', 'failed')").all().catch(() => ({}))).results || []))
     if (tdays.includes(r.day) && now - Date.parse(r.at) > POST_STALE_MS) { await db.prepare("UPDATE ig_trial SET state = 'failed', line = 'Failed', error = ?2, at = ?3 WHERE day = ?1").bind(r.day, 'The trial post job went silent for 30 minutes. The studio checks Instagram before any retry.', new Date(now).toISOString()).run();
       if (r.line === STARTED) await autoUncount(env, db, 'trial:' + r.day, 'Web \u00b7 Trial reel'); }
-  if (!es.some((e) => { const w = autoWindow(e, AUTO_CONFIG); return now >= w.from && now <= w.to; })) return null;
   // the small upload timer (src/uploads.js) starts uploads; this one does it only while that one is silent, and always warns
   const standIn = mustStandIn(beats.uploads, env.RELEASE, now);
-  const plan = autoPostPlan(now, AUTO_CONFIG, caps, await autoState(env, db, names, approvals)), done = [];
+  const near = es.some((e) => { const w = autoWindow(e, AUTO_CONFIG); return now >= w.from && now <= w.to; }), eve = standIn && now >= reserveMs(istParts(now).day) && now <= reserveMs(istParts(now).day) + RESERVE_MS;
+  if (!near && !eve) return null;
+  const plan = near ? autoPostPlan(now, AUTO_CONFIG, caps, await autoState(env, db, names, approvals)) : [], done = [];
+  if (eve) { const by = Object.fromEntries(Object.values(caps).filter((m) => m && m.standsInFor).map((m) => [m.standsInFor, true])); plan.push(...await reservePlan(env, db, await reviewRows(db, null), [...plan, ...es.filter((e) => autoWindow(e, AUTO_CONFIG).due > now).map((e) => ({ ch: e.ch, reel: e.reel, trial: e.trial, act: 'wait' }))], async (n) => (caps[n] ? { ...caps[n], ...(by[n] ? { stoodInBy: true } : {}) } : null), now)); }
   for (const x of plan) {
     if (x.act === 'warn') { await notifyDb(env); await sendType(env, db, 'failed', `auto-warn:${x.reel}:${x.why}`, { title: `${pushWho(x.reel, caps[x.reel])}: won't post by itself`, body: x.why[0].toUpperCase() + x.why.slice(1) + '. Post it by hand if it should go out.', url: '/#reel=' + x.reel, tag: 'auto-' + x.reel }).catch(() => {}); }
     if (x.act !== 'post') { done.push(`${x.key} ${x.act}: ${x.why}`); continue; }
@@ -1940,7 +1944,7 @@ async function autoApi(request, env) {
   });
   const channels = Object.fromEntries(Object.entries(AUTO_CONFIG.channels).map(([k, c]) => [k, { studio: !!c.on, soon: !c.on && !!c.soon, app: !st.off.has(k), account: c.account || null, since: st.off.get(k) || null }]));
   const beats = await beatsOf(db), log = ((await db.prepare('SELECT key, due, who, at, act FROM upload_log ORDER BY due DESC LIMIT 40').all()).results || []);   // which timer starts uploads, and the last starts of both
-  return jres({ release: 'approval', trials: !!AUTO_CONFIG.trials, channels, reels, held: [...st.holds], timer: { small: beats.uploads || null, app: beats.app || null, log } });
+  return jres({ release: 'approval', reserve: SLOT_TIMES.reserve || null, trials: !!AUTO_CONFIG.trials, channels, reels, held: [...st.holds], timer: { small: beats.uploads || null, app: beats.app || null, log } });
   } catch { return jres({ error: 'db-unavailable' }, 503); }
 }
 // ---- YouTube Shorts for every channel (client, 23 Dec 2026 20:36 IST: "each reel starting today uploads on their Instagram as well as Shorts channel";
