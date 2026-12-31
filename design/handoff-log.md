@@ -11,6 +11,7 @@ Format (at most 6 lines):
 ## 31 Dec 2026 ~15:00 IST · claude/charger-port · New Tech film "Charger won't click in? Stop pushing." goes into the render queue
 - Scene pf (scripts/blender/pf.py, uses the lamp and camera of ey.py), captions, voice lines and mix; queue entry tech-charger-stuck starts after 14:15 on 1 Jan (648 frames at 12 samples). Small version passed by the coordinator on 31 Dec. Planned for Thu 7 Jan in place of the 200 megapixels film, not in the calendar yet.
 - As soon as it is queued: run blender-sound.yml (reel pf, name tech-charger-stuck), or the finish stops.
+- Laptop film (voiced/mix_lb.py): the fan is about 4 dB quieter while the voice speaks; its sound was made from this branch on 31 Dec.
 
 ## 31 Dec 2026 ~12:50 IST · claude/project-thread-bauu45 · One Last Thing: clearer sounds, and a way to change only a film's sound
 - The listening check read the typing in "k." as horse hooves: the recording has a low thump under every touch. "k.", Four hundred days and One word was missing now use only the light touch, softer steps and a brighter train; no pictures changed.
