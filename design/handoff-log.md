@@ -8,6 +8,9 @@ Format (at most 6 lines):
 
 
 
+## 31 Dec 2026 ~10:10 IST · app thread · re.toggle: eight older films set aside
+- Lock, Typing, Mark all as read, How many, kettle, fan, headphones, bike are hidden without a day; films and approvals stay stored. Five of them were approved by the client, whose own message of 09:51 asks to replace what doesn't work.
+
 ## 31 Dec 2026 ~09:50 IST · app thread · re.toggle: last switch (51) today 17:00, night drive (50) Fri 1 Jan 13:00, egg (49) Fri 17:00
 - All three marked to go up without the client's OK on the coordinator's pass of those exact films and covers. If this isn't live by 15:30 on 31 Dec, 51 moves to Fri 11:00.
 
