@@ -15,6 +15,16 @@ Format (at most 6 lines):
 - Thu 7 Jan 12:00: why the iPhone's list stretches at the top, in its designer's own words (Bas Ording, oral history, Computer History Museum). Rendered, stored, passed by the coordinator on twelve frames; nobody has listened. 153-burgerstairs stands in until it is approved; 111-ringstart, never approved, moves to Wed 13 Jan.
 ## 31 Dec 2026 ~05:10 IST · app thread · re.toggle: last switch (51) today 17:00; egg (49) and night drive (50) hidden
 - 51 is marked to go up without the client's OK on the coordinator's pass of that exact film and cover. 49 and 50 are passed too, but stay hidden and unmarked until the coordinator gives a day after the numbers of Fri 1 Jan: set postOn, postAt, queueNo, queueFrom, hidden false, then scripts/no-ok.mjs mark.
+## 31 Dec 2026 ~11:15 IST · Run Turns Out (ongoing) · The truck film, a new end for the table film
+- New film No 21, why the truck driver can't see you (hidden, for Sun 3 Jan), first place seen from above; oil fire stands in for it. The table film's last seconds are drawn again; it is hidden until then and keeps Mon 4 Jan.
+
+## 31 Dec 2026 ~11:15 IST · claude/project-thread-bauu45 · One Last Thing: Sun 3 to Tue 5 Jan
+- The old First night alone is held: it is being told again, and only one of the two may post. The red glove takes Sun 3 Jan and stands in for the heating film. Grandad moves from Tue 5 to Mon 4 Jan. Look up keeps Tue 5 Jan and stands in for Four hundred days.
+
+## 31 Dec 2026 ~11:20 IST · claude/linkedin-posts · The studio sets the time, his OK stays
+- design/slot-times.json + src/slot-times.js + scripts/slot-times.mjs: a film's time or day can be moved and his OK stays; a channel can have its time by date (upload-time test, 2 to 16 January). It never releases a film. Notes: design/auto-post.md "The studio sets the time".
+- re.toggle: one film a day from Sat 2 Jan; the older lamp, Gravity and Sparrows wait without a date, lamp 37b asks for his OK for Sun 3 Jan 4 PM.
+
 ## 31 Dec 2026 ~10:30 IST · claude/project-thread-bauu45 · One Last Thing Nº 25, "Four hundred days"
 - New Blender film (scripts/blender/story_days, showreel-story-25-days): two friends who don't talk, but send one picture a night. Hidden and without a date; the full film comes from the render queue. Planned for Mon 4 Jan in place of the red glove once it is approved.
 
@@ -45,6 +55,11 @@ Format (at most 6 lines):
 
 ## 30 Dec 2026 ~23:10 IST · access thread · films leave the store 3 days after posting
 - (access thread, client yes on the card 30 Dec 11:02 PM): a finished film leaves the store 3 days after it posted when YouTube has it, no post is ahead, and it has under 1,000 views or its own kept copy; the rest as before at 15 days. Not known = not cleared. Test: scripts/qa/store-cleanup-test.mjs.
+## 31 Dec 2026 ~11:15 IST · claude/project-thread-oy02ej · Web 167 card buttons for Mon 4 Jan; 97 the list made new for Wed 6 Jan
+- 167-cardbuttons is new (hidden, queued): two product cards, buttons that go up and down with the text, margin-top: auto. 141 stands in; 134 becomes a spare. The tents come from scripts/blender/tents.py.
+- 97-listsort is made new (hidden, queued, needs the client's OK again): one large list of six rows. Found in Chromium: match-element slides nothing when the list is built again on each sort; a fixed name per row does.
+- 165-firstkeys moves to Fri 8 Jan, 149 stands in, 106 becomes a spare. Client, 31 Dec 10:48 IST: one change must not fill two weeks, so only the next 2 to 3 days are fixed; later days are stand-ins.
+
 ## 31 Dec 2026 ~10:20 IST · claude/project-thread-oy02ej · Web 166 "Why does the page move behind your popup?" for Sat 2 Jan
 - New main film (hidden, queued for its full-size film after 14:30); 131-noask keeps Sat 2 Jan until 166 is approved, 113-typecut becomes a hidden spare.
 - Why: films about a part builders make (list, popup, tabs, numbers) got about twice the saves in every period since October; 1 to 14 Dec had none.
@@ -83,6 +98,9 @@ Format (at most 6 lines):
 - How much the first picture moves doesn't explain who leaves (47 films measured): design/experiments.md 31 Dec. No film is reworked for it.
 - post-state.mjs called today's picture post "no video in R2": a picture post now counts as ready when all its pictures are stored (missingFile in scripts/reel-match.mjs, tested in caption-room-test).
 - No new reference. No web build due: main films are planned to 14 Jan, trials to 13 Jan.
+## 31 Dec 2026 ~11:20 IST · claude/laptop-bed-table · New Tech film "Why does your laptop get so loud?" goes into the render queue
+- Scene lb (scripts/blender/lb.py, reuses the laptop of lap.py), captions, voice lines and mix; queue entry tech-laptop-loud starts after 14:15 on 31 Dec (576 frames at 12 samples: looks the same as 26, half the time). Small version passed by the coordinator. Planned for Sun 3 Jan, not in the calendar yet; days change on Sat 2 Jan only if the finished film is passed.
+- As soon as it is queued: run blender-sound.yml (reel lb, name tech-laptop-loud), or the finish stops.
 
 ## 30 Dec 2026 ~23:35 IST · app thread · re.toggle: two films held, Snooze at 7 AM
 - "Snooze" goes up Thu 31 Dec 07:00 instead of 13:00 (client yes, 31 Dec 00:12 IST); only its time changed.

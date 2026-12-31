@@ -4,6 +4,7 @@ IDEA: Why does a table wobble? Often the floor is uneven, not the legs. Three le
 STEP: Full-size render done (588 frames, run 51863500031) and finished (run 51872368637). Checked on small frames (three a second, the fast moves closer) and four full-size frames.
 NEXT: released to the app on the coordinator's picture check; nobody has heard it, so the client plays it with sound and approves it in the app. To change words or sound: edit the captions or snd file, then Blender finish (name c3-why-table-wobbles, captions wobble_table.captions.json, sound snd_wobble_table.py, voice_run 51569917114); the picture is kept.
 FILES: scripts/blender/wobble_table.py, wobble_table.captions.json, snd_wobble_table.py, realsound.py (recordings only), c3_table.py.
+CHANGE 31 Dec: the last seconds were nearly still. From 19.8 s an orange now bounces in, rolls and stays put (only a level table lets it), the napkin lands, and the camera goes back out to the whole table, all four feet down. Only frames 474 to 588 are drawn again; voice and words are the same.
 ## CLIENT
 CURRENT DRAFT: #1
 - OWNER CHAT CALL 2026-12-24: studio decides (design/posting-plan.md; the coordinator passed the stills and words)
