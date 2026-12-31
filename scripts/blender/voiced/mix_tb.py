@@ -26,7 +26,7 @@ def knock(t0,g,p=0,pan=0.): put(t0-.004,g*rec('330523',.008,.24,p,.12,80,up=24),
 def thud(t0,g,p=0,pan=0.): put(t0-.01,g*rec('146977',0,.6,p,.2,45,up=24),pan)
 # the brush itself, a real one: it runs all through the film, close when we are close, and labours when it is pushed
 near=.45+.9*bell(S[1],S[2],.12)+.75*bell(S[2],S[3],.12)+.8*bell(S[3],S[4],.12)+.25*bell(S[4],S[5],.12)
-load=ev(PRESS-.1,PRESS+.3)*(1-ev(EASE,EASE+.3)); free,low=loop('235964',9.8,1.3,.25,70,0),loop('235964',9.8,1.3,.25,60,-5)
+load=ev(PRESS-.1,PRESS+.3)*(1-ev(EASE,EASE+.3)); free,low=loop('235964',13.,6.,.6,170,0),loop('235964',13.,6.,.6,170,-1.2)
 fx+=((free*(1-load)+low*1.35*load)*.0125*near*(1-.55*ev(S[5]+2.9,S[5]+4.2)))[:,None]
 # scrubbing: one bristle stroke each time the brush turns round (2.3 times a second, both ways)
 g_=np.random.default_rng(4); k=0
@@ -37,7 +37,7 @@ while True:
     k+=1
 put(S[1]+.02,.03*rec('389690',0,.5,-6,.2,200)); put(S[2]+.02,.04*rec('389690',0,.5,-5,.2,200),.3)
 put(S[2]+3.40,.10*rec('209657',2.4,.45,-3,.2,160,up=2000),.1)                               # it slides over to the next tooth
-for j in range(3): put(PRESS-.05+.13*j,(.13-.03*j)*rec('209657',1.2+.5*j,.35,-6,.2,120,up=600),.15)   # the bristles give way
+for j in range(3): put(PRESS-.05+.13*j,(.13-.03*j)*rec('209657',1.2+.5*j,.35,-1,.2,200,up=600),.15)   # the bristles give way
 for j in range(3): put(WARN+.5*j,.05*rec('235910',0,.25,4,.1,250,up=16),.35)                  # the warning light
 for a,p in((.97,-4),(1.87,-2)): put(S[4]+a,.045*rec('389690',0,.5,p,.2,200),.1)
 knock(S[4]+1.36,.05,3,.05); knock(S[4]+2.26,.06,5,.05); thud(S[4]+3.02,.10,4,-.3); knock(S[4]+3.02,.06,-2,-.3)      # the little clock lands
