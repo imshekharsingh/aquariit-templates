@@ -1,0 +1,176 @@
+{
+ "name": "showreel-166-gnomepopup",
+ "seek": "scripts/explainer/166-gnomepopup.html",
+ "style": "Main web reel for Sat 2 Jan: buying rain boots on a phone. The size list in the popup ends, the finger moves the page instead, and the boots are gone: a garden gnome is there. With one line the list stops and the boots stay. Last picture: the gnome wears the boots.",
+ "dur": 20.9,
+ "fps": 60,
+ "grain": 4,
+ "vignette": true,
+ "cover": 2.1,
+ "voice": {
+  "text": "Why does the page move behind your popup? Your list ends, so your finger grabs the page. Close it, and your customer gets a gnome. Here's the fix: overscroll behavior, contain. Now the list stops, and the page stays put. Works on menus, sheets and chats.",
+  "voice": "af_heart",
+  "speed": 0.9,
+  "gap": [
+   0.42,
+   0.6,
+   0.76,
+   0.5,
+   0.55
+  ]
+ },
+ "caption": "Your popup is open, your customer scrolls the list, and the page behind it moves. The rain boots are gone, a garden gnome is there 🥾\n\nWhy: when the list reaches its end, the browser hands the next swipe to the page.\n\nOne line on the popup stops that:\n\n.popup {\n  overflow-y: auto;\n  overscroll-behavior: contain;\n}\n\nTwo limits: put it on the part that scrolls, and it only helps when that part really has something to scroll. A swipe on the dark area next to the popup can still move the page.\n\nGood for menus, sheets, chats and filters. Works in every major browser.\n\nFollow for a one-line fix every day.\nDoes your popup do this? 👇",
+ "keywords": [
+  "css popup",
+  "overscroll behavior",
+  "page scrolls behind modal",
+  "css modal scroll",
+  "mobile web design",
+  "web design",
+  "css"
+ ],
+ "hashtags": [
+  "#css",
+  "#webdev",
+  "#uidesign",
+  "#frontend",
+  "#webdesign"
+ ],
+ "sources": [
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/overscroll-behavior",
+   "note": "contain: no scroll chaining to the page behind; scroll containers only"
+  }
+ ],
+ "series": {
+  "label": "A SIZE POPUP, IN A SHOP",
+  "hot": "#ffb547",
+  "follow": "a one-line fix every day"
+ },
+ "qa": {
+  "subject": [
+   24,
+   242,
+   516,
+   800
+  ],
+  "palette": {
+   "look": "none",
+   "ground": [
+    "#0a0d14",
+    "#1c2c38"
+   ],
+   "lead": "#ffb547",
+   "support": [
+    "#2b3850",
+    "#3b4a67",
+    "#17212a"
+   ],
+   "text": "#f6f2ea",
+   "hot": "#ff6656"
+  },
+  "focus": {
+   "demo": [
+    24,
+    242,
+    516,
+    800
+   ],
+   "subject": [
+    24,
+    242,
+    516,
+    800
+   ],
+   "from": 3,
+   "to": 11
+  },
+  "edges_ok": [
+   {
+    "from": 0,
+    "to": 25,
+    "sides": [
+     "bottom"
+    ],
+    "why": "the phone runs off the picture at the bottom, below the safe area; no words there"
+   }
+  ]
+ },
+ "max_len": 25,
+ "sound": "real",
+ "capture": {
+  "noGpu": true
+ },
+ "calm": {
+  "dur": 20.906000000000002,
+  "beats": [
+   [
+    0,
+    2.294,
+    "the page slides away behind the popup"
+   ],
+   [
+    2.294,
+    8.759,
+    "the list ends, the finger moves the page, a gnome is there"
+   ],
+   [
+    8.759,
+    20.906000000000002,
+    "one line: the list stops, the boots stay"
+   ]
+  ],
+  "steps": [
+   [
+    0,
+    6.076999999999999,
+    "loop"
+   ],
+   [
+    6.076999999999999,
+    8.759
+   ],
+   [
+    8.759,
+    13.389
+   ],
+   [
+    13.389,
+    20.906000000000002,
+    "loop"
+   ]
+  ],
+  "moves": [
+   [
+    0,
+    2.5,
+    "two drags: boots out, gnome in"
+   ],
+   [
+    2.6180000000000003,
+    5.356,
+    "the list runs to its end, then the page moves"
+   ],
+   [
+    6.276999999999999,
+    7.076999999999999,
+    "the popup closes on a gnome"
+   ],
+   [
+    8.759,
+    11.734,
+    "the popup again: the list stops, the page stays, the code lands under it"
+   ],
+   [
+    13.539,
+    14.839,
+    "once more: it stops"
+   ],
+   [
+    16.706000000000003,
+    17.706000000000003,
+    "on to the gnome in the boots"
+   ]
+  ]
+ }
+}

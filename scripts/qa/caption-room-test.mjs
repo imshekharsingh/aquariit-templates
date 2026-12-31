@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import { tightCaptions, roomLine } from './caption-room.mjs';
 import { voiceHash } from '../voice-pack.mjs';
-import { slotNames } from '../reel-match.mjs';
+import { missingFile, slotNames } from '../reel-match.mjs';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..'), fails = [], ok = (m, c, x = '') => { console.log((c ? 'PASS ' : 'FAIL ') + m + (c ? '' : '  -> ' + x)); if (!c) fails.push(m); };
 
 // 1.0 in a config: the same voice as 1, so the pack the cloud makes is found; every other config keeps its hash
@@ -20,6 +20,10 @@ if (spawnSync('python3', ['--version']).status === 0) {
 // a stand-in shares its slot on purpose; two real films in one slot are still a problem
 const caps = { a: { standsInFor: 'b' }, b: {}, c: {} }, plan = { queue: [{ day: 'D', reel: 't1', standsIn: true }], reposts: [{ day: 'D', reel: 't2' }] };
 ok('slots: a stand-in is no double booking', slotNames(['a', 'b'], 'D', caps, plan).length === 1 && slotNames(['t1', 't2'], 'D', caps, plan).join() === 't2');
+// a picture post has no video: it is ready when all its pictures are stored (31 Dec 2026: the first one was called "no video in R2")
+const PP = 'showreel-aquarii-post-1-demo';
+ok('files: a picture post needs its pictures, not a video', missingFile(PP, { video: null, pics: [1, 2, 3] }, { pictures: 3 }) === '' && /2 of 3/.test(missingFile(PP, { pics: [1, 2] }, { pictures: 3 })) && /0 of 3/.test(missingFile(PP, undefined, { pictures: 3 })));
+ok('files: a film still needs its video', missingFile('showreel-9-x', { video: null }, {}) === 'no video in R2' && missingFile('showreel-9-x', { video: '/r.mp4' }, {}) === '');
 ok('slots: two real films still are', slotNames(['b', 'c'], 'D', caps, plan).length === 2 && slotNames(['a', 'c'], 'D', caps, plan).length === 2 && slotNames(['t1', 't2'], 'E', caps, plan).length === 2);
 
 let chromium; try { ({ chromium } = createRequire(join(root, 'node_modules/'))('playwright')); } catch { /* the pipeline's check has no browser */ }

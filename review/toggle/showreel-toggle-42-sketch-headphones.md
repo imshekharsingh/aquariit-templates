@@ -1,4 +1,4 @@
-# Review: showreel-toggle-42-sketch-headphones (toggle, postOn 2027-01-08 postAt 16:00 IST)
+# Review: showreel-toggle-42-sketch-headphones (toggle, set aside on 31 Dec, no date)
 
 IDEA: A pencil draws a pair of headphones, the drawing lifts off the wall, and the parts rain in, line up and snap together. A touch on the dial sends soft waves through the room, which turns deep blue, and the name of an invented brand appears.
 

@@ -24,6 +24,9 @@ Next number = the highest `series.n` in scripts/explainer/*.json + 1 (`node scri
 A held reel keeps its number for when it posts. Trials carry `"series": {}` (no number). Winner reposts are old videos without the tag and keep their old
 captions.json postOn, so the check skips them.
 
+**Outside this test (30 Dec):** the web trials 163-tabbars (Fri 1 Jan), 162-tabstay (Sun 3) and 164-waits (Tue 5) end on "Follow for small motions that feel good."
+They show no fault and no fix, so the one-line-fix line would be untrue on them. Leave them out when the tag is judged on Tue 5 Jan.
+
 ## Profile (the client changes it himself)
 - Name field: `One-line web fixes` (searchable)
 - Bio: `Why does your phone do that? 📱 The everyday web bugs, and the one line of code that fixes each. New fix daily.`

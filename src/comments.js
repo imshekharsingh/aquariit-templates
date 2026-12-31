@@ -6,7 +6,7 @@
 // it is asked for at that moment, sent, and never stored or logged (the app keeps @viewer). Nothing here writes a comment to a log. Reading and masking names: src/comments-read.js. Test: scripts/qa/comments-test.mjs
 import { hideNames } from './comments-read.js';
 const IG = 'https://graph.instagram.com', YT = 'https://www.googleapis.com/youtube/v3';
-export const SITES = ['ig', 'yt'], ASK_WAIT_MS = 110e3, READ_GAP_MS = 30 * 60e3, STUCK_MS = 3 * 60e3, MAX_REPLY = 1000;
+export const SITES = ['ig', 'yt'], ASK_WAIT_MS = 110e3, READ_GAP_MS = 30 * 60e3, STUCK_MS = 3 * 60e3, LATE_MS = 30 * 60e3, MAX_REPLY = 1000;
 const NAME = { ig: 'Instagram', yt: 'YouTube' }, PLATFORM = { ig: 'instagram', yt: 'youtube' };
 const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
 const same = (s) => String(s || '').normalize('NFC').replace(/\s+/g, ' ').trim();
@@ -128,7 +128,7 @@ export function comments(env, deps) {
       return { site: c.site, ch: c.ch, id: c.id, post: c.post, parent: c.parent, root: root(c), who: c.who ?? null, of: c.of || null,
         back: !mine && !onlyEmoji(c.text) && state !== 'skipped' && by[c.site + ':' + c.post].some((x) => x.ours && root(x) === root(c) && x.at < c.at),   // someone answered us
         at: c.at, likes: c.likes, text: c.text, reel: p.reel || null, title: p.title || null, url: p.url || null, state,
-        draft: r && r.draft || '', note: r && r.note || null, why: r && ['failed', 'unclear'].includes(state) ? r.why : null, reply: mine ? { id: mine.id, text: mine.text, at: mine.at } : null };
+        draft: r && r.draft || '', note: r && r.note || null, why: r && ['failed', 'unclear'].includes(state) ? r.why : null, asked: state === 'asked' && r ? r.at : null, reply: mine ? { id: mine.id, text: mine.text, at: mine.at } : null };
     });
     const roots = new Set(items.map((c) => c.site + ':' + c.root)), ours = rows.filter((r) => r.ours && roots.has(r.site + ':' + root(r))).map((r) => ({ site: r.site, ch: r.ch, post: r.post, id: r.id, root: root(r), at: r.at, text: r.text }));
     const reads = (await all(db.prepare('SELECT * FROM comment_read'))).filter((r) => SITES.includes(r.site));
@@ -193,11 +193,11 @@ export function comments(env, deps) {
       const n = String((c.site === 'ig' ? j.username || (j.from && j.from.username) : (((j.items || [])[0] || {}).snippet || {}).authorDisplayName) || '').replace(/^@/, ''); return /^[\p{L}\p{N}\p{M}_.·-]{1,60}$/u.test(n) ? n : null; } catch { return null; }
   }
 
-  // "Ask Claude to draft" on one comment; a second tap changes nothing. b.undo takes it back
+  // "Ask Claude to draft" on one comment; a second tap changes nothing, until the draft is late (LATE_MS): then it tells the studio again. b.undo takes it back
   async function askDraft(b) {
     const db = await commentsDb(env), c = await get(db, b.site, b.id); if (!c || c.ours) return fail('gone', 'That comment is no longer there.', 404);
     if (b.undo) { await db.prepare("UPDATE comment_reply SET state = 'ready', at = ?3 WHERE site = ?1 AND id = ?2 AND state = 'asked'").bind(c.site, c.id, iso()).run(); return json({ ok: true }); }
-    const r = await db.prepare("INSERT INTO comment_reply (site, id, state, at) VALUES (?1, ?2, 'asked', ?3) ON CONFLICT(site, id) DO UPDATE SET state = 'asked', draft = NULL, note = NULL, why = NULL, at = ?3 WHERE state IN ('skipped', 'deleted', 'failed') OR (state = 'ready' AND draft IS NULL)").bind(c.site, c.id, iso()).run();
+    const r = await db.prepare("INSERT INTO comment_reply (site, id, state, at) VALUES (?1, ?2, 'asked', ?3) ON CONFLICT(site, id) DO UPDATE SET state = 'asked', draft = NULL, note = NULL, why = NULL, at = ?3 WHERE state IN ('skipped', 'deleted', 'failed') OR (state = 'ready' AND draft IS NULL) OR (state = 'asked' AND at < ?4)").bind(c.site, c.id, iso(), new Date(now() - LATE_MS).toISOString()).run();
     if (!(r.meta && r.meta.changes)) { const cur = await db.prepare('SELECT state FROM comment_reply WHERE site = ?1 AND id = ?2').bind(c.site, c.id).first(); return cur && cur.state === 'asked' ? json({ ok: true, already: true }) : fail('has-one', 'This comment already has a reply. Open Comments again to see it.'); }
     await db.prepare("INSERT INTO comment_read (site, ch, tried) VALUES ('ask', 'all', ?1) ON CONFLICT(site, ch) DO UPDATE SET tried = ?1").bind(iso()).run();
     return json({ ok: true });
@@ -294,14 +294,15 @@ export function comments(env, deps) {
     await db.prepare('INSERT INTO comment_key (id, jwk, pub) VALUES (1, ?1, ?2) ON CONFLICT(id) DO NOTHING').bind(JSON.stringify(jwk), jwk.x).run();
     return (await db.prepare('SELECT pub FROM comment_key WHERE id = 1').first()).pub;
   }
-  async function unlock(b64) {
-    const db = await commentsDb(env), k = await db.prepare('SELECT jwk FROM comment_key WHERE id = 1').first(), buf = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0)), me = buf.slice(0, 32);
+  async function open(buf) {   // bytes in, bytes out
+    const db = await commentsDb(env), k = await db.prepare('SELECT jwk FROM comment_key WHERE id = 1').first(), me = buf.slice(0, 32);
     const priv = await crypto.subtle.importKey('jwk', JSON.parse(k.jwk), { name: 'X25519' }, false, ['deriveBits']), eph = await crypto.subtle.importKey('raw', me, { name: 'X25519' }, false, []);
     const dh = await crypto.subtle.importKey('raw', await crypto.subtle.deriveBits({ name: 'X25519', public: eph }, priv, 256), 'HKDF', false, ['deriveKey']);
     const aes = await crypto.subtle.deriveKey({ name: 'HKDF', hash: 'SHA-256', salt: me, info: new TextEncoder().encode('studio-view') }, dh, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
-    const body = new Uint8Array([...buf.slice(60), ...buf.slice(44, 60)]);   // WebCrypto wants the tag at the end
-    return new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: buf.slice(32, 44) }, aes, body));
+    const body = new Uint8Array(buf.length - 44); body.set(buf.subarray(60)); body.set(buf.subarray(44, 60), buf.length - 60);   // WebCrypto wants the tag at the end
+    return new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: buf.slice(32, 44) }, aes, body));
   }
+  const unlock = async (b64) => new TextDecoder().decode(await open(Uint8Array.from(atob(b64), (c) => c.charCodeAt(0))));
   async function todo() {   // what still needs a draft, for a studio session
     const pages = [await list({ site: 'ig' }), await list({ site: 'yt' })], items = pages.flatMap((l) => l.items);
     return { key: await pub(), items: items.filter((c) => c.state === 'asked' || c.state === 'open' || (c.state === 'ready' && !c.draft)).sort((a, b) => (b.state === 'asked') - (a.state === 'asked')).map((c) => ({ asked: c.state === 'asked', back: c.back, site: c.site, ch: c.ch, id: c.id, at: c.at, likes: c.likes, text: c.text, reel: c.reel, title: c.title, inReplyTo: c.of,
@@ -334,5 +335,5 @@ export function comments(env, deps) {
       return p === '/api/comments/reply' ? await reply(b) : p === '/api/comments/delete' ? await remove(b) : p === '/api/comments/skip' ? await skip(b) : p === '/api/comments/ask' ? await askDraft(b) : p === '/api/comments/hide' ? await hide(b) : p === '/api/comments/edit' ? await edit(b) : fail('not-found', 'Not found.', 404);
     } catch { return fail('unavailable', 'The app could not reach its comments. Try again in a minute.', 503); }
   }
-  return { tick, list, api, pub, unlock };   // the last two: the same lock for the drafts of src/messages.js
+  return { tick, list, api, pub, unlock, open };   // the last three: the same lock for src/messages.js and src/linkedin.js
 }

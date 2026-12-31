@@ -8,9 +8,107 @@ Format (at most 6 lines):
 
 
 
+## 31 Dec 2026 ~12:50 IST · claude/project-thread-bauu45 · One Last Thing: clearer sounds, and a way to change only a film's sound
+- The listening check read the typing in "k." as horse hooves: the recording has a low thump under every touch. "k.", Four hundred days and One word was missing now use only the light touch, softer steps and a brighter train; no pictures changed.
+- New: Actions -> Scene sound (scripts/showreel/new-sound.sh) puts a new sound on a stored web-scene film without a voice, stops unless the pictures are byte for byte the same, and keeps the result as study/<reel>-newsound. r2.yml promote then puts it in place.
+
+## 31 Dec 2026 ~11:15 IST · Run Turns Out (ongoing) · The truck film, a new end for the table film
+- New film No 21, why the truck driver can't see you (hidden, for Sun 3 Jan), first place seen from above; oil fire stands in for it. The table film's last seconds are drawn again; it is hidden until then and keeps Mon 4 Jan.
+
+## 31 Dec 2026 ~11:15 IST · claude/project-thread-bauu45 · One Last Thing: Sun 3 to Tue 5 Jan
+- The old First night alone is held: it is being told again, and only one of the two may post. The red glove takes Sun 3 Jan and stands in for the heating film. Grandad moves from Tue 5 to Mon 4 Jan. Look up keeps Tue 5 Jan and stands in for Four hundred days.
+
+## 31 Dec 2026 ~11:20 IST · claude/linkedin-posts · The studio sets the time, his OK stays
+- design/slot-times.json + src/slot-times.js + scripts/slot-times.mjs: a film's time or day can be moved and his OK stays; a channel can have its time by date (upload-time test, 2 to 16 January). It never releases a film. Notes: design/auto-post.md "The studio sets the time".
+- re.toggle: one film a day from Sat 2 Jan; the older lamp, Gravity and Sparrows wait without a date, lamp 37b asks for his OK for Sun 3 Jan 4 PM.
+
+## 31 Dec 2026 ~10:30 IST · claude/project-thread-bauu45 · One Last Thing Nº 25, "Four hundred days"
+- New Blender film (scripts/blender/story_days, showreel-story-25-days): two friends who don't talk, but send one picture a night. Hidden and without a date; the full film comes from the render queue. Planned for Mon 4 Jan in place of the red glove once it is approved.
+
+## 31 Dec 2026 ~10:10 IST · app thread · re.toggle: eight older films set aside
+- Lock, Typing, Mark all as read, How many, kettle, fan, headphones, bike are hidden without a day; films and approvals stay stored. Five of them were approved by the client, whose own message of 09:51 asks to replace what doesn't work.
+
+## 31 Dec 2026 ~09:50 IST · app thread · re.toggle: last switch (51) today 17:00, night drive (50) Fri 1 Jan 13:00, egg (49) Fri 17:00
+- All three marked to go up without the client's OK on the coordinator's pass of those exact films and covers. If this isn't live by 15:30 on 31 Dec, 51 moves to Fri 11:00.
+
+## 31 Dec 2026 ~05:00 IST · claude/project-thread-bauu45 · One Last Thing Nº 24, "Who turned the heating down?"
+- New Blender film (scripts/blender/story_heat, showreel-story-24-heating), its sound, cover and post words. Hidden and without a date; the full film comes from the render queue. No further new films before the reading of Sun 3 Jan.
+
+## 31 Dec 2026 ~03:45 IST · claude/project-thread-bauu45 · One Last Thing: no film without people on Mon 4 Jan
+- The half pencil is held (hidden, no date): it shows nobody. The red glove takes Mon 4 Jan; Look up stands in for Grandad on Tue 5 Jan and goes back to Sat 9 Jan once Grandad is approved.
+
+## 31 Dec 2026 ~01:50 IST · app thread · re.toggle: the lamp with a new opening
+- showreel-toggle-37b-sketch-lamp, Sat 2 Jan 16:00, waits for the client's OK. The lamp he approved (37) stands in: it goes at 16:00 only if the new one has no OK. Dated pairs in this queue need `queueNo` (new 1, old 99), or the new one slips two hours; test in queue-test.mjs.
+
+## 31 Dec 2026 ~01:40 IST · app thread · LinkedIn posts in the Calendar
+- New: a finished LinkedIn post stands on its day in the Calendar with a filter of its own; the card saves the picture, copies text and first comment, opens LinkedIn, and "I posted it" takes it off (Undo). Nothing posts, signs in or connects to LinkedIn. Words and pictures are in the app's private storage, never in this repository.
+- To load or change one: `node scripts/linkedin-load.mjs load <folder>` (package.json + PNG), `remove <id>`; src/linkedin.js, .github/workflows/linkedin.yml, tests linkedin-test.mjs and `studio-app-test.mjs --linkedin`. Read once per visit to the Calendar, a handful of rows.
+
+## 31 Dec 2026 ~00:00 IST · claude/project-thread-bauu45 · One Last Thing Nº 17 is a new story: "One word was missing"
+- Same reel name (showreel-story-17-green-pen), new Blender scene scripts/blender/story_word, new sound, cover and post words. The first version (story_pen) was sent back by the client on 30 Dec. Planned Wed 6 Jan; hidden until the full film is stored and passed.
+
+## 30 Dec 2026 ~23:55 IST · app thread · re.toggle: High tide starts later in its loop
+- High tide (47, Sat 2 Jan 13:00): same pictures and sound, the loop now starts at 2.9 s, where the crab is already climbing. New film stored, passed by the coordinator, marked anew.
+
+## 30 Dec 2026 ~23:10 IST · access thread · films leave the store 3 days after posting
+- (access thread, client yes on the card 30 Dec 11:02 PM): a finished film leaves the store 3 days after it posted when YouTube has it, no post is ahead, and it has under 1,000 views or its own kept copy; the rest as before at 15 days. Not known = not cleared. Test: scripts/qa/store-cleanup-test.mjs.
+## 31 Dec 2026 ~11:15 IST · claude/project-thread-oy02ej · Web 167 card buttons for Mon 4 Jan; 97 the list made new for Wed 6 Jan
+- 167-cardbuttons is new (hidden, queued): two product cards, buttons that go up and down with the text, margin-top: auto. 141 stands in; 134 becomes a spare. The tents come from scripts/blender/tents.py.
+- 97-listsort is made new (hidden, queued, needs the client's OK again): one large list of six rows. Found in Chromium: match-element slides nothing when the list is built again on each sort; a fixed name per row does.
+- 165-firstkeys moves to Fri 8 Jan, 149 stands in, 106 becomes a spare. Client, 31 Dec 10:48 IST: one change must not fill two weeks, so only the next 2 to 3 days are fixed; later days are stand-ins.
+
+## 31 Dec 2026 ~10:20 IST · claude/project-thread-oy02ej · Web 166 "Why does the page move behind your popup?" for Sat 2 Jan
+- New main film (hidden, queued for its full-size film after 14:30); 131-noask keeps Sat 2 Jan until 166 is approved, 113-typecut becomes a hidden spare.
+- Why: films about a part builders make (list, popup, tabs, numbers) got about twice the saves in every period since October; 1 to 14 Dec had none.
+- The popup was run in Chromium (touch) and WebKitGTK (wheel): the page moves only once the list is at its end, and stays with overscroll-behavior: contain.
+
+## 30 Dec 2026 ~23:00 IST · claude/project-thread-rc961b · Turns Out: toast off, new days
+- Toast off (client: who'd care, how useful is it?); zip 2 Jan, ketchup 5 Jan, foil box 9 Jan, platform bumps 10 Jan.
+
+## 30 Dec 2026 ~23:10 IST · claude/project-thread-bauu45 · One Last Thing: "k." moves up to Sat 2 Jan, "The green pen" is being made again
+- The client sent The green pen back (no emotional anchor). It is off the calendar until the new version is finished. "k." takes Sat 2 Jan and still needs approval; the half pencil is Mon 4 Jan's film.
+
+## 30 Dec 2026 ~22:55 IST · Rules file: the times that hold now
+- 31 Dec (audit thread, prepared 30 Dec): CLAUDE.md and design/slots.json carry the post times that hold now (web and Tech 14:00, web trial 12:00, Turns Out, One Last Thing and Aquarii 13:00, re.toggle five times a day); the old 20:00 / 19:00 lines and the hand-posting lines are out.
+
+## 30 Dec 2026 ~21:10 IST · Library: a late draft says so
+- The client asked for two drafts at 16:36; the thread that writes them had been closed at 12:59, so nobody got the request and the app kept saying "5 to 15 minutes".
+- After 30 minutes the card says "This draft is late. You asked: <time>." with "Ask again", which wakes the studio once more (src/comments.js LATE_MS). Earlier taps still do nothing.
+- Never close the thread "Reply to comments from the Library" without giving inbox PR 5033 to another one: only a subscribed, open thread hears the request.
+
+## 30 Dec 2026 ~19:15 IST · claude/project-thread-rc961b · Turns Out: ketchup visible, foil box drawn again
+- Ketchup (9 Jan) visible for approval; foil box (10 Jan): the tab gives a small press that springs back at 4.7 s, frames 110-135 queued again.
+
+## 30 Dec 2026 ~15:00 IST · claude/release-trials-31dec-c · Five web trials for approval: 163, 162, 164, 154, 155
+- Creator's research method, all 12:00: 163-tabbars Fri 1 Jan (148-noheads stands in), 162-tabstay Sun 3 (129), 164-waits Tue 5 (108). Pleasant, no fault, "Follow for small motions that feel good.", so outside the follow test (note in design/follow-fix.md).
+- Reworks after the audit of 30 Dec: 154-duckbus Fri 8 Jan (a popup hides its own X and the bus leaves; 116 stands in), 155-pricetorn Sun 10 (a torn price tag; 118 stands in). All five rendered, stored, passed by the coordinator on twelve frames; nobody has listened.
+- Open item 93 (new look) closed: nothing is built for the 3D look alone any more.
+- Lessons: join two torn pieces first and then move them as one; the real voice can be made in the session (Kokoro) in half a minute, no cloud run needed for a rough film.
+
+## 30 Dec 2026 ~15:30 IST · claude/share-first · studio app: All channels in the Library, notifications in order of need
+- Library: "All" first in the channel row, every channel's Instagram followers and YouTube subscribers under its picture (never added up), the channel's name on each cover. No new database read: it sorts what the app already holds.
+- Notifications: one rule for every count, dueBy() = tomorrow. Something due: Needs your OK first, then Ready to share. Nothing due: the films for later days are one folded line under Later. The order is set once per visit.
+## 31 Dec 2026 ~05:00 IST · claude/project-thread-szm8rl · channel lookup also gives pictures
+- `node scripts/channel-lookup.mjs look <names.txt> [posts]` returns covers, and three stills where Instagram gives the film, next to the numbers `read` gives. Everything travels locked, nothing is stored; pictures are deleted after reading.
+- Weekly light watch of fixed channels: how and with which names is in the private project files (reference-lookup/watch), never here.
+## 31 Dec 2026 ~06:15 IST · claude/project-thread-0r1w9w · Morning audit: a false alarm gone, one idea about openings tested and dropped
+- How much the first picture moves doesn't explain who leaves (47 films measured): design/experiments.md 31 Dec. No film is reworked for it.
+- post-state.mjs called today's picture post "no video in R2": a picture post now counts as ready when all its pictures are stored (missingFile in scripts/reel-match.mjs, tested in caption-room-test).
+- No new reference. No web build due: main films are planned to 14 Jan, trials to 13 Jan.
+## 31 Dec 2026 ~12:55 IST · claude/tech-sound-fixes · Sound only: router spot and toothbrush
+- Found by the new listening check. Router spot: the sentence with an unclear "or" spoken again (voiced/wifispot.json). Toothbrush: the pushed brush read as a frog, now a longer, drier stretch of the same real recording (voiced/mix_tb.py, tb.json).
+- Pictures, captions, covers and post texts unchanged. Blender sound and Blender finish were run from this branch.
+
+## 31 Dec 2026 ~11:20 IST · claude/laptop-bed-table · New Tech film "Why does your laptop get so loud?" goes into the render queue
+- Scene lb (scripts/blender/lb.py, reuses the laptop of lap.py), captions, voice lines and mix; queue entry tech-laptop-loud starts after 14:15 on 31 Dec (576 frames at 12 samples: looks the same as 26, half the time). Small version passed by the coordinator. Planned for Sun 3 Jan, not in the calendar yet; days change on Sat 2 Jan only if the finished film is passed.
+- As soon as it is queued: run blender-sound.yml (reel lb, name tech-laptop-loud), or the finish stops.
+
 ## 30 Dec 2026 ~23:35 IST · app thread · re.toggle: two films held, Snooze at 7 AM
 - "Snooze" goes up Thu 31 Dec 07:00 instead of 13:00 (client yes, 31 Dec 00:12 IST); only its time changed.
 - "Mark all as read" (was Thu 31 Dec 07:00) and "Lock" (was Fri 1 Jan 13:00) held: `queueFrom` 31 Jan, the film, cover and words untouched, so the client's approvals stay valid. Why: both stand motionless for 2-3 s (audit of 30 Dec, coordinator's decision). Those two times stay empty. To put one back: queueFrom to its time.
+## 31 Dec 2026 ~03:05 IST · claude/project-thread-oy02ej · Web 165-firstkeys: the first iPhone's keyboard, for Wed 6 Jan
+- New main web reel, hidden and queued for its render on 31 Dec after 2:30 PM. 97-listsort stands in for it on Wed 6 Jan and keeps the day until the client approves 165; then 97 needs a new day. Its follow line may not run before 6 Jan.
+- Facts: CNBC 2017 (Scott Forstall). Only "the first iPhone", past tense, "could still write H". The picture comes from scripts/blender/trainkeys.py (trainphone.py belongs to 152).
 
 ## 30 Dec 2026 ~15:50 IST · claude/project-thread-oy02ej · Web 158, 156, 159, 160, 161 go into the app; 157 made again
 - Finished and stored: 158 popcorn (Thu 7 Jan, 135 stands in), 156 station board (Sat 9), 159 recipe (Sun 10), 160 pizza (Tue 12), 161 toaster (Wed 13), each with the coordinator's look line. They need the client's approval; Sat 9, Sun 10 and Tue 12 have no other film.

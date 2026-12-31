@@ -1,7 +1,7 @@
 {
   "workflow": "blender.yml",
-  "posts": "2027-01-03T13:00",
-  "since": "2026-12-24T17:45",
+  "posts": "2027-01-04T13:00",
+  "since": "2026-12-31T14:00",
   "inputs": {
     "scene": "wobble_table",
     "name": "c3-why-table-wobbles",
@@ -9,12 +9,14 @@
     "samples": "16",
     "parts": "16",
     "at_once": "8",
-    "preview": "false"
+    "preview": "false",
+    "first": "474"
   },
   "finish": {
     "name": "c3-why-table-wobbles",
     "captions": "wobble_table.captions.json",
     "sound": "snd_wobble_table.py",
     "voice_run": "51569917114"
-  }
+  },
+  "minutes": 60
 }

@@ -1,0 +1,19 @@
+{
+  "workflow": "blender.yml",
+  "posts": "2027-01-03T13:00",
+  "since": "2026-12-31T00:00",
+  "inputs": {
+    "scene": "story_heat",
+    "name": "story-24-heating",
+    "frames": "825",
+    "samples": "16",
+    "parts": "16",
+    "at_once": "8",
+    "preview": "false"
+  },
+  "finish": {
+    "name": "story-24-heating",
+    "captions": "story_heat.captions.json",
+    "sound": "snd_story_heat.py"
+  }
+}

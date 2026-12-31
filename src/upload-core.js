@@ -5,6 +5,7 @@ import TRIAL_PLAN from '../design/trial-plan.json' with { type: 'json' };
 import { plannedTrial, isRepost, againFor } from './post-once.js';
 import { isPics } from './pics.js';
 import { passRows, NO_OK_CHANNEL } from './no-ok.js';
+import { setTimes } from './slot-times.js';
 export const POST_REPO = 'imshekharsingh/aquariit-templates', POST_STALE_MS = 30 * 60e3, POST_REEL = /^showreel-[a-z0-9-]{1,60}$/;
 export const wakeToken = (env) => [env.GH_WAKE_TOKEN, env.GH_DISPATCH_TOKEN].map((t) => (typeof t === 'string' ? t.trim() : '')).find(Boolean) || '';
 // a claim says "Starting (studio)" until GitHub has taken the job, then "Started (studio)". One that still says Starting after 4 minutes belongs to a run
@@ -58,7 +59,7 @@ export async function reviewRows(db, names) {
   const results = await listOf(db.prepare('SELECT * FROM reel_review'), 'reel_review');   // a read fault throws (503 / next tick): it must never look like "not approved"
   const out = {}; for (const r of results) if ((!names || names.includes(r.reel)) && !reviewStale(r) && !trialOnly(r.reel)) out[r.reel] = r;
   // a re.toggle film the studio may put up without his OK (src/no-ok.js): only where he has not answered himself
-  const p = passRows(Object.fromEntries(results.map((r) => [r.reel, r]))); for (const k in p) if (!names || names.includes(k)) out[k] = p[k]; return out;
+  const p = passRows(Object.fromEntries(results.map((r) => [r.reel, r]))); for (const k in p) if (!names || names.includes(k)) out[k] = p[k]; return setTimes(out);   // the time the studio set (src/slot-times.js): moves his OK, never makes one
 }
 // the state he sees: an approval whose files changed is 'changed'; a reel sent back whose video, cover or caption has since been
 // replaced (a new upload) is 'back' = reworked, waiting for his OK again on its day
