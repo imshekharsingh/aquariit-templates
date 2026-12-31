@@ -13,7 +13,7 @@ import { uploadWatch, watchList, checkInstagram, checkYouTube } from './upload-w
 import { numbersTick, recentTick, backlogTick, READS_SQL } from './numbers.js';
 import { journeyApi, versionsOf, verLabel } from './journey.js';
 import { lateTurn, lateRows, lateNotes, sendNotes } from './upload-late.js';
-import { plan, NOTIFY_TYPES, istParts, fill, planToday } from './notify.js';
+import { plan, NOTIFY_TYPES, istParts, fill, planToday, checkWords } from './notify.js';
 import SLOT_CONFIG from '../design/slots.json' with { type: 'json' };
 import NOTIFY_POLICY from '../design/notify-policy.json' with { type: 'json' };
 import APP_STATUS from '../design/app-status.json' with { type: 'json' };   // the 'Studio app' card on Today (client 18 Dec 2026): bugs, limits, go-aheads, the 30-day plan
@@ -1478,9 +1478,9 @@ async function postDb(env) {
   return db;
 }
 // ---- Notifications (owner, 25 Nov 2026): at a reel's slot "<Channel> reel is ready to post"; 45 min later one gentle nudge; 20:30 IST one last call; "Posted ✓" with
-// the link and the plain reason on a failure (both sent when Post now reports them); 08:00 IST one morning summary. One switch per type (D1 push_prefs; all on
+// the link and the plain reason on a failure (both sent when Post now reports them); 09:00 IST one morning check (films waiting for his OK). One switch per type (D1 push_prefs; all on
 // until switched off). Every send has a key in D1 notif_log, written first, so a type is never sent twice for the same reel (1 nudge and 1 last call at most).
-// The cron "*/2 * * * *" runs the plan in src/notify.js (design/notify-policy.json); a reel the second look has not cleared gets no "ready" push (it shows in the morning summary instead).
+// The cron "*/2 * * * *" runs the plan in src/notify.js (design/notify-policy.json); a reel the second look has not cleared gets no "ready" push.
 async function notifyDb(env) {
   const db = await postDb(env);
   if (!db) return null;
@@ -1519,15 +1519,20 @@ async function readyMap(env) {   // reel name -> true when the second look clear
     for (const r of (j && j.reels) || []) { const st = r.stages || {}; out[r.name] = st.ready && st.ready.s === 'done' ? true : Object.values(st).some((x) => x && x.s === 'fail') ? 'blocked' : false; } } catch { /* fail open below */ }
   return out;
 }
-async function digestPayload(env, db, caps, day, ready) {
-  const rows = Object.entries(caps).filter(([, m]) => m && !m.hidden && !m.sample && m.postOn === day)
-    .map(([n, m]) => ({ n, m, ch: chOfReel(n, m), at: postSlot(n, m) })).sort((a, b) => a.at.localeCompare(b.at));
-  const lines = rows.map((r) => `${r.at} ${CH_SHORT[r.ch]}`);
-  const missing = ['tech', 'c3', 'web'].filter((k) => !rows.some((r) => r.ch === k)).map((k) => `${CH_SHORT[k]}: nothing planned yet`);
-  const blocked = rows.filter((r) => ready[r.n] === 'blocked').map((r) => `${CH_SHORT[r.ch]} needs a fix first`);
-  const fails = ((await db.prepare("SELECT ch FROM ig_publish WHERE state = 'failed' AND at > ?1").bind(new Date(Date.now() - 864e5).toISOString()).all().catch(() => ({}))).results || []).map((r) => `${CH_SHORT[r.ch] || r.ch}: the last post did not go through`);
-  const stuck = [...blocked, ...fails];
-  return { title: 'Today’s reels', body: (lines.length ? lines.join(' · ') : 'No reel is planned yet') + '. ' + (stuck.length ? 'Blocked: ' + stuck.join('; ') + '.' : 'Nothing is blocked.') + (missing.length && lines.length ? ' ' + missing.join('. ') + '.' : ''), url: '/', tag: 'digest-' + day };
+// the films of today and tomorrow that wait for his OK, by the app's own rules: one film per time (a stand-in counts only once the newer film is sent back), a re.toggle
+// film that needs no OK never counts, nor does one that is hidden, up, held or whose time has passed. Read once in the morning, never on every tick
+export async function filmsToCheck(env, db, caps, now, plan = TRIAL_PLAN) {
+  await reviewDb(env); await autoDb(env); const today = istParts(now).day, days = [today, istParts(now + DAY_MS).day], rows = await reviewRows(db, null), out = [];
+  const shown = (m) => !!m && !m.hidden && !m.sample, main = Object.keys(caps).filter((n) => shown(caps[n]) && days.includes(caps[n].postOn) && !trialOnly(n, plan, now)), up = new Set((await marksOf(db, main)).map((r) => r.id));
+  const held = new Set(((await db.prepare('SELECT reel FROM auto_hold').all()).results || []).map((r) => r.reel));
+  const stateOf = async (key) => { const tg = reviewTarget(key, caps, plan), row = rows[key] || null; return reviewState(row, row && tg ? await reviewSig(env, tg.reel, tg.m, tg.first) : null, tg && tg.m); };
+  const add = async (key, ch, day, time, pair) => { if (held.has(key) || Date.parse(`${day}T${time}:00+05:30`) <= now) return; const st = await stateOf(key); if (st === 'approved' || st === 'rework') return;
+    if (pair && pair.second) { const o = reviewTarget(pair.other, caps, plan); if (o && shown(o.m) && o.postOn === day && (await stateOf(pair.other)) !== 'rework') return; }
+    out.push({ key, ch, day, time }); };
+  for (const n of main) if (!up.has(n)) await add(n, CH_SHORT[chOfReel(n, caps[n])], caps[n].postOn, postSlot(n, caps[n]), pairOf(caps, n));
+  const done = new Set(((await trialDb(env), await db.prepare("SELECT day FROM ig_trial WHERE state = 'posted'").all()).results || []).map((r) => r.day));
+  for (const [l, x] of [[plan.queue, ''], [plan.reposts, '-r']]) for (const q of l || []) if (q && q.reel && days.includes(q.day) && shown(caps[q.reel]) && !done.has(q.day + x)) await add('trial:' + q.day + x, 'Web trial', q.day, '12:00', trialPair('trial:' + q.day + x, plan));
+  return out.sort((a, b) => (a.day + a.time).localeCompare(b.day + b.time));
 }
 async function notifyTick(env, now = Date.now()) {
   const db = await notifyDb(env);
@@ -1536,7 +1541,9 @@ async function notifyTick(env, now = Date.now()) {
   const day = istParts(now).day, tests = SLOT_CONFIG.tests || {}, upAt = {};
   for (const r of await upRows(db, caps, now)) upAt[r.id] = Date.parse(r.at);
   const owned = await autoOwned(env, db, caps, now);   // the studio posts these itself (design/auto-post.json): no "post now" reminders for them
-  const base = Object.entries(caps).filter(([n, m]) => m && !m.hidden && !m.sample && m.postOn === day && !owned.has(n))
+  // a film the studio uploads but he hasn't approved is not "ready to post": the morning check asks for it, so it gets no reminder of its own (31 Dec 2026)
+  const yes = new Set((await autoApprovals(env, caps, now)).map((a) => a.key)), asks = (n, m) => ((AUTO_CONFIG.channels || {})[chOfReel(n, m)] || {}).on && !yes.has(n);
+  const base = Object.entries(caps).filter(([n, m]) => m && !m.hidden && !m.sample && m.postOn === day && !owned.has(n) && !asks(n, m))
     .map(([n, m]) => ({ name: n, m, ch: chOfReel(n, m), day: m.postOn, due: Date.parse(`${m.postOn}T${postSlot(n, m)}:00+05:30`), posted: up.has(n), postedAt: upAt[n] || null }));
   // the timer runs every 2 minutes: the journey (who the second look cleared) is read only when a reel push is actually due
   const pre = plan(now, base.map((r) => ({ ...r, ready: true })), tests), ready = pre.some((x) => x.reel && x.type !== 'logged') ? await readyMap(env) : {};
@@ -1544,7 +1551,7 @@ async function notifyTick(env, now = Date.now()) {
   const out = [];
   for (const x of plan(now, reels, tests)) {
     let payload;
-    if (x.type === 'digest') payload = await digestPayload(env, db, caps, day, ready);
+    if (x.type === 'check') { const w = checkWords(await filmsToCheck(env, db, caps, now), day); if (!w) continue; payload = { ...w, url: '/studio/#inbox', tag: 'check-' + day }; }
     else { const r = reels.find((q) => q.name === x.reel), title = await reelTitle(env, r.name, r.m), ch = CH_SHORT[chOfReel(r.name, r.m)], url = '/#reel=' + r.name;
       // words from design/notify-policy.json (the regular plan, or the slot-test plan on a test day)
       const P = x.test ? NOTIFY_POLICY.test : NOTIFY_POLICY.regular, line = P[x.type] || NOTIFY_POLICY.regular[x.type] || {};
@@ -2103,6 +2110,7 @@ async function pushStatus(env, db) {
   return { now: new Date(now).toISOString(), vapid: !!(env.VAPID_PUBLIC_KEY && env.VAPID_PRIVATE_KEY), captions,
     devices: subs.length, subs: subs.map((r) => ({ host: r.endpoint ? new URL(r.endpoint).host : null, at: r.at })),
     slots, remindable: due,
+    typeLog: await q('SELECT key, at, sent, failed FROM notif_log ORDER BY at DESC LIMIT 15'),
     postLog: await q('SELECT reel, due, at, devices, sent, failed, note FROM post_push_log ORDER BY at DESC LIMIT 20'),
     spareLog: await q('SELECT at, devices, sent, failed, note FROM spare_push_log ORDER BY at DESC LIMIT 5'),
     acks: await q('SELECT at, tag, shown FROM push_ack ORDER BY at DESC LIMIT 20'),

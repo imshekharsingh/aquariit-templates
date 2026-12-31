@@ -6,6 +6,13 @@ Every session on either account that changes the repo adds ONE entry at the top,
 Format (at most 6 lines):
 ```
 
+## 31 Dec 2026 ~4:45 PM IST · thread "Get every film ready a day ahead" · three-day rhythm, one notification at 9 AM
+- Client's plan: day 1 audit, story and stills; drawn overnight; day 2 one notification and his check; day 3 it posts. CLAUDE.md "Daily rhythm". The 10:51 web build task is off, the 06:00 audit has new wording.
+- The 08:00 summary is replaced by one check at 09:00 (type "check", src/notify.js, filmsToCheck in src/worker.js): films of tomorrow and later today that wait for his OK, one per time. None waiting = nothing is sent. Opens the bell page.
+- A film without his OK no longer gets "ready to post", the nudge or the 20:30 last call: the studio uploads it, there is nothing to post by hand.
+- Render queue: guarded upload times brought up to date (07:00, 12:00, 13:00, 14:00, 20:30, 21:30). Push check prints the switches and the last notifications sent.
+- OPEN: no delivery receipt from his phone since 23 Dec although Apple took the pushes. Look at "typeLog" and "acks" in Push check on Sat 2 Jan after 09:00.
+
 ## 31 Dec 2026 ~3:45 PM IST · claude/project-thread-bauu45 · One Last Thing: last odd sounds out of three films
 - Four hundred days: a night outside instead of the room recording, no breath, no two lone steps (read as a horse and a snort). One word was missing and Mum said she was in bed: breaths out; the pipes in Mum said are real metal taps (the spoon read as a shot).
 - Only sound lists changed. If Four hundred days or One word was missing is finished before this is on main, run Blender finish again.
