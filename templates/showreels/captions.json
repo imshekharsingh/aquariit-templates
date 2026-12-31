@@ -18835,7 +18835,7 @@
   "channel": "web",
   "postOn": "2027-01-04",
   "postAt": "14:00",
-  "hidden": true,
+  "hidden": false,
   "caption": "Two product cards, two texts, and the Buy buttons stand at different heights 🏕️ Each button sits right under its own text, so every extra line pushes it down.\n\nGive the button margin-top: auto. In a flex column it takes all the free space above it, so the button goes to the bottom of the card, however long the text is:\n\n.card {\n  display: flex;\n  flex-direction: column;\n}\n.card button {\n  margin-top: auto;\n}\n\nWhat it needs: the card has to be a flex column, the button has to be directly inside it, and the cards have to be equally tall. In a grid or a flex row they already are, unless you changed align-items.\n\nWorks on prices, products and team cards, in every current browser.\n\nSource: MDN, margin-top and flexbox auto margins.\n\nFollow for a one-line fix every day.\nWhat in your cards never lines up? 👇",
   "aiLabel": false,
   "about": "Two product cards: the text gets longer and shorter and pushes each Buy button up and down. With margin-top: auto both buttons stand on one line. Main web reel for Mon 4 Jan.",
@@ -18871,7 +18871,13 @@
   "cover": {
    "image": "scripts/cover/art/showreel-167-cardbuttons.jpg"
   },
-  "askNote": "New film for Monday 4 Jan: two Buy buttons that never line up, and the line that fixes it. Please play it with sound: nobody has listened to it yet."
+  "askNote": "New film for Monday 4 Jan: two Buy buttons that never line up, and the line that fixes it. Please play it with sound: nobody has listened to it yet.",
+  "looked": {
+   "ok": true,
+   "line": "Coordinator, 31 Dec 2026, 3:01 PM IST: looked at one frame a second of the finished film. Pictures and words pass. Sound judged by meters only, nobody has listened.",
+   "by": "coordinator 31 Dec 15:01 IST (frames)",
+   "at": "2026-12-31T09:31:02Z"
+  }
  },
  "showreel-toggle-52-walkyear": {
   "channel": "toggle",
@@ -18956,6 +18962,48 @@
   "queueNo": 53,
   "queueFrom": "2027-01-05 07:00",
   "onlyOn": "2027-01-05"
+ },
+ "showreel-toggle-55-calm": {
+  "channel": "toggle",
+  "title": "Never mind",
+  "note": "31 Dec 2026: made by thread 'Run re.toggle (ongoing)'. Film made by toggle-film.yml.",
+  "postOn": "2027-01-06",
+  "postAt": "13:00",
+  "hidden": false,
+  "aiLabel": false,
+  "igAiLabel": true,
+  "caption": "Everybody needs these twelve seconds.\n\nHeadphones on, and all the noise in the room lies down, in a satisfying 3D animation.\n\nWho always talks to you when you have them on?\n\nSound on, every sound is a real recording. Follow for one ordinary thing a day, made beautiful.",
+  "concept": "re.toggle No 55: A head stands in a jumping field of orange, pink and yellow. The headphones land, and a blue calm runs outwards until everything breathes slowly. Then one ear cup is lifted, and the noise is back, but only on that side.",
+  "about": "A head stands in a jumping field of orange, pink and yellow. The headphones land, and a blue calm runs outwards until everything breathes slowly. Then one ear cup is lifted, and the noise is back, but only on that side.",
+  "hashtags": [
+   "#headphones",
+   "#satisfying",
+   "#3danimation",
+   "#uidesign",
+   "#motiondesign"
+  ],
+  "keywords": [
+   "headphones",
+   "noise cancelling",
+   "open office",
+   "focus",
+   "calm",
+   "satisfying 3d animation"
+  ],
+  "style": {
+   "lengthS": 12.0,
+   "hero": "a plain head with big headphones in a field of moving pillars",
+   "look": "loud orange and pink that turns to deep blue"
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-toggle-55-calm.jpg"
+  },
+  "askNote": "Play it with sound. The studio can only measure sound, not hear it.",
+  "slotNote": "From 2 Jan 2027: one film a day on re.toggle, 1 PM and 7 AM in turn (upload-time test). The studio uploads it, so no push reminder.",
+  "noReminder": true,
+  "queueNo": 55,
+  "queueFrom": "2027-01-06 13:00",
+  "onlyOn": "2027-01-06"
  },
  "showreel-c3-dont-rinse": {
   "channel": "c3",

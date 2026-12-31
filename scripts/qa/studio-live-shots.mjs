@@ -9,7 +9,6 @@ mkdirSync('probe-studio', { recursive: true });
 const TIMES = +process.env.TIMES || 0;   // set (3) = also time the opening, the home page switch, a notification link and the classic app: seven openings instead of two
 const b = await chromium.launch();
 if (process.env.OPEN_REEL === 'plan') { await (await import('./studio-plan-check.mjs')).planCheck(b, B, U, P, devices); await b.close(); process.exit(0); }   // a version that is not live yet, with the real plan
-if (process.env.OPEN_REEL === 'record') { await (await import('./open-record.mjs')).openRecord(b, B, U, P, devices); await b.close(); process.exit(0); }   // one opening, written down for scripts/qa/open-speed.mjs
 const ctx = await b.newContext({ ...devices['iPhone 13'], deviceScaleFactor: 2 }), page = await ctx.newPage(), errs = [];
 page.on('pageerror', (e) => errs.push(e.message));
 page.on('response', (r) => { if (r.status() >= 400 && new URL(r.url()).origin === B) errs.push(r.status() + ' ' + new URL(r.url()).pathname); });

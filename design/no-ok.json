@@ -72,6 +72,13 @@
       "at": "2026-12-31T11:12:13.541Z",
       "how": "pictures checked by the studio, sound not listened to",
       "passed": "RED WOOL (53): PASSED for posting, Tue 5 Jan, 7 AM IST. Film: yes, I passed exactly this one, folder copy e4350e30c6d0310a; your comparison covers the stored 323b65fa95dae5df. Cover: if the stored cover shows the same picture pixel for pixel as 9bfc5b9b30a0736d, my yes covers it (it does: stored df340ce96dec79b7, decoded pictures identical). I have not heard the sound."
+    },
+    {
+      "reel": "showreel-toggle-55-calm",
+      "sig": "v1798715394306.c1798717638083.t1f5qfsv",
+      "at": "2026-12-31T12:10:27.906Z",
+      "how": "pictures checked by the studio, sound not listened to",
+      "passed": "Headphones \"Never mind\" (55), re.toggle, Wed 6 Jan, 1 PM: PASSED for posting, straight from me. Film: folder copy 2e15b94f07f7, checked by me. Cover: calm-app/cover.jpg, 910d23fdafc5, checked by me. Your stored film 5f330f472864 is covered if its picture and sound streams are the same as the folder copy (they are)."
     }
   ]
 }
