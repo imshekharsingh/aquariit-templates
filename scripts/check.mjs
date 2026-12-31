@@ -118,7 +118,7 @@ if (caps) {
     // posting window (owner, 20 Nov 2026): any slot from 12:00 (client, 24 Dec 2026: 12 to 2 PM) to 21:00 IST is fine without a note; a reel that fails is fixed and posted inside it
     const inWindow = j.postAt >= '12:00' && j.postAt <= '21:00';
     if (j.standsInFor != null) { const o = caps[j.standsInFor], twin = Object.entries(caps).some(([n, k]) => n !== name && k && k.standsInFor === j.standsInFor);
-      if (!o || o === j || o.channel !== j.channel || o.standsInFor || twin || j.channel === 'toggle' || (!o.hidden && o.postOn !== j.postOn)) err(`captions.json ${name}: standsInFor names one other reel of the same channel and day (not re.toggle, which has a queue), and only one reel stands in for it`); }
+      if (!o || o === j || o.channel !== j.channel || o.standsInFor || twin || (j.channel === 'toggle' && !(j.onlyOn && j.onlyOn === o.onlyOn && j.queueFrom && j.queueFrom === o.queueFrom && o.queueNo > 0 && o.queueNo < j.queueNo)) || (!o.hidden && o.postOn !== j.postOn)) err(`captions.json ${name}: standsInFor names one other reel of the same channel and day (on re.toggle, which has a queue: the same onlyOn and queueFrom, the new one with the smaller queueNo), and only one reel stands in for it`); }
     if (j.onlyOn != null && !/^\d{4}-\d{2}-\d{2}$/.test(j.onlyOn)) err(`captions.json ${name}: onlyOn is a day, YYYY-MM-DD`);
     if (j.queueNo != null && !(j.queueNo > 0)) err(`captions.json ${name}: queueNo is its place in the line, a number above 0`);
     if (j.queueExtra != null && !(j.queueExtra === true && /^\d{4}-\d{2}-\d{2}$/.test(j.onlyOn || '') && j.queueFrom == null)) err(`captions.json ${name}: queueExtra is true, with its day in onlyOn and no queueFrom (its time is queue_extra_at in design/auto-post.json)`);

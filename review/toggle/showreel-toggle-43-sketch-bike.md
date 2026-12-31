@@ -1,4 +1,4 @@
-# Review: showreel-toggle-43-sketch-bike (toggle, postOn 2027-01-10 postAt 16:00 IST)
+# Review: showreel-toggle-43-sketch-bike (toggle, set aside on 31 Dec, no date)
 
 IDEA: A pencil draws two circles and a few lines, the lines grow into tyres, spokes and bare metal tubes, and the frame turns yellow. Dusk falls, the headlight comes on and writes the name of an invented brand on the wall as the bike rolls in.
 

@@ -7,6 +7,7 @@ import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { postSlot } from '../src/worker.js';
+import { isPics } from '../src/pics.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const SLOT_CHANNEL = { 1: 'web', 2: 'tech', 3: 'c3', 4: 'story', 5: 'toggle', 6: 'aquarii' };
@@ -20,6 +21,11 @@ export function slotNames(all, day, caps, plan) {
   const spare = (n) => all.includes((caps[n] || {}).standsInFor) || ['queue', 'reposts'].some((l, i, k) => (plan[l] || []).some((x) => x.day === day && x.reel === n && x.standsIn === true)
     && (plan[k[1 - i]] || []).some((x) => x.day === day && all.includes(x.reel)));
   return all.filter((n) => !spare(n));
+}
+/** What is missing in the private store for a post, or '' (row = its /api/showreels row, m = its captions.json entry): a film needs its video, a picture post all its pictures. */
+export function missingFile(name, row, m) {
+  if (!isPics(name)) return (row || {}).video ? '' : 'no video in R2';
+  const have = ((row || {}).pics || []).length, want = (m || {}).pictures || 2; return have >= want ? '' : `${have} of ${want} pictures in R2`;
 }
 export const norm = (caption) => String(caption || '').split('\n')[0].normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 

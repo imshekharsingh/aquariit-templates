@@ -1,7 +1,7 @@
 // Keeps the private video store small: one rule per kind (client, 26 Dec 2026: we run free, so it stays under 10 GB; before that yes of 25 Dec).
 //   an identical second copy of a finished film    after an hour        tests and older versions a newer film replaced    after 1 day
 //   tests, versions, 3D pieces, sound and drafts of a posted reel    1 day after it went out    drafts of any other reel    after 15 days
-//   finished films    15 days after upload, only once posted and with no post ahead; the store itself drops whatever is left at 30    working copies of references (c/refs)    after 7 days
+//   finished films    3 days after they posted, or 15 days after upload from 1,000 views on (a late winner can still be kept: of 208 posts, none under 1,200 on day 3 passed 1,500 later, scripts/keep-winners.sh); never with a post ahead or before YouTube has it; the store itself drops whatever is left at 30    working copies of references (c/refs)    after 7 days
 // Never touched here: covers, kept winners, look boards, his references (scripts/ref-copies.mjs), a version he approved whose reel is still to post, anything the app or a plan names.
 // Storing a film again would cancel his approval (it holds for that upload), so a film with a post ahead is never removed.
 //   node scripts/store-cleanup.mjs list             totals and the reason for each kept group; changes nothing
@@ -13,7 +13,7 @@
 import { readFileSync, readdirSync, appendFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
-export const TEST_DAYS = 1, KEEP_DAYS = 3, COPY_DAYS = 7, FILM_DAYS = 15, WARN_DAYS = 22, LAST_DAYS = 30, FULL_GB = 10, CALM_GB = 9.5;
+export const TEST_DAYS = 1, KEEP_DAYS = 3, COPY_DAYS = 7, FILM_DAYS = 15, WARN_DAYS = 22, LAST_DAYS = 30, LATE_VIEWS = 1000, FULL_GB = 10, CALM_GB = 9.5;
 export const DONE = 'critical/cleanup.json', STORE = 'critical/store.json', HOLD = 'critical/store-full.json';
 const DAY = 864e5, PICK = /^(v\/ver|v\/study|drafts)\/(showreel-[a-z0-9-]+)\.(mp4|png|flac)$/, PART = /-(blender|sound)$/;
 // the reel a file belongs to: the longest known reel name it starts with
@@ -41,13 +41,17 @@ export function choose(files, x, now) {
     return out(true, 'replaced by a newer finished film');
   });
 }
-// films and other loose files under v/ that are older than 15 days, the ones the store's own rule used to delete. x.ahead: Set of reels with a post still to come
+// films posted over 3 days ago, and other loose files under v/ over 15 days old. x.ahead: Set of reels with a post still to come; x.views { reel: most views }; x.onYt: Set of reels YouTube has
+// goes early only when its views were read and are under 1,000, or its own copy is in c/keep, and YouTube has it; everything else waits for 15 days
 const OLD = `film with a post ahead, over ${WARN_DAYS} days old: the store drops it at ${LAST_DAYS}`;
 export const oldFilms = (rows) => rows.filter((r) => r.why === OLD).map((r) => r.reel);
 export function chooseFilms(files, x, now) {
-  return files.filter((f) => f.key.startsWith('v/') && !PICK.test(f.key) && now - f.at > FILM_DAYS * DAY).map((f) => {
+  const kept = new Set(files.map((f) => (/^c\/keep\/(showreel-[a-z0-9-]+)\.mp4$/.exec(f.key) || [])[1]).filter(Boolean)), name = (k) => (/^v\/(showreel-[a-z0-9-]+)\.mp4$/.exec(k) || [])[1];
+  const early = (f) => { const n = name(f.key), v = (x.views || {})[n]; return !!n && !x.ahead.has(n) && x.posted[n] && now - x.posted[n] > KEEP_DAYS * DAY && now - f.at > KEEP_DAYS * DAY && !!(x.onYt && x.onYt.has(n)) && (kept.has(n) || typeof v === 'number' && v < LATE_VIEWS); };
+  return files.filter((f) => f.key.startsWith('v/') && !PICK.test(f.key) && (now - f.at > FILM_DAYS * DAY || early(f))).map((f) => {
     const film = /^v\/(showreel-[a-z0-9-]+)\.mp4$/.exec(f.key), reel = film ? film[1] : null, out = (go, why) => ({ key: f.key, size: f.size, reel, go, why });
     if (!film) return out(true, 'picture or test file over 15 days old');
+    if (now - f.at <= FILM_DAYS * DAY) return out(true, 'film posted over 3 days ago');
     if (x.ahead.has(reel)) return out(false, now - f.at > WARN_DAYS * DAY ? OLD : 'film with a post ahead');
     if (!x.posted[reel]) return out(false, 'film not posted, no post planned');
     return now - x.posted[reel] > KEEP_DAYS * DAY ? out(true, 'film over 15 days old, posted') : out(false, 'film posted in the last 3 days');
@@ -110,7 +114,9 @@ async function facts(c, files) {
   for (const r of await c.q("SELECT reel, at FROM ig_trial WHERE state = 'posted'")) mark(r.reel, r.at);
   const json = (f) => JSON.parse(readFileSync(f, 'utf8')), today = new Date(Date.now() + 5.5 * 36e5).toISOString().slice(0, 10);
   const ahead = aheadOf({ caps, plan: json('design/trial-plan.json'), backlog: (json('templates/studio/shorts.json').backlog || {}).reels || [], approvals: await c.q("SELECT reel, day FROM reel_review WHERE state = 'approved'") }, today);
-  return { reels, posted, approvals, good, text, ahead, states };
+  const views = Object.fromEntries((await c.q('SELECT m.template_id AS reel, MAX(r.views) AS v FROM ig_media m JOIN ig_media_runs r ON r.ig_id = m.ig_id WHERE m.template_id IS NOT NULL GROUP BY m.template_id')).filter((r) => typeof r.v === 'number').map((r) => [r.reel, r.v]));
+  const onYt = new Set((await c.q("SELECT reel FROM yt_once WHERE state = 'up' UNION SELECT reel FROM yt_video WHERE reel IS NOT NULL")).map((r) => r.reel));
+  return { reels, posted, approvals, good, text, ahead, states, views, onYt };
 }
 async function main(cmd, max) {
   if (!['list', 'clear', 'guard'].includes(cmd)) throw new Error('list, clear or guard');
