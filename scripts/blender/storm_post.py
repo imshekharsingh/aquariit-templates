@@ -19,7 +19,7 @@ def finish(im,t,words=None,wet=1.,gain=1.):
     a=np.asarray(im.convert('RGB'),np.float32)/255; H,W=a.shape[:2]; k=W/1080; lin=a**2.2*1.12*gain
     hot=np.clip((lin.min(-1,keepdims=True)-.80)/.25,0,1)*lin; g=blur(hot,3*k)*.55+blur(hot,14*k)*.75+blur(hot,60*k)*1.3+blur(hot,190*k)*2.2; lin=lin+g*np.array((.86,.93,1.12))
     # rain: brighter than the dark behind it only where there is light to catch
-    back=blur(lin,(38*k)); up=np.roll(blur(lin,90*k),int(-60*k),0); c=rain(W,H,t)[...,None]*wet; lin=lin*(1-.35*c)+c*(back*.75+up*.75+.010)
+    back=blur(lin,(38*k)); up=blur(lin,90*k); q_=int(60*k); up=np.concatenate([up[q_:],np.repeat(up[-1:],q_,0)],0); c=rain(W,H,t)[...,None]*wet; lin=lin*(1-.35*c)+c*(back*.75+up*.75+.010)
     # a veil of falling water between you and the far things
     yy=np.linspace(0,1,H)[:,None,None]; veil=np.exp(-((yy-.44)/.13)**2)*.10*wet; lin=lin*(1-veil)+blur(lin,120*k)*veil*1.05
     X,Y=np.meshgrid(np.linspace(-1,1,W),np.linspace(-1,1,H)); lin*=(1-.30*np.clip((X**2*.6+Y**2*.75)-.35,0,1))[...,None]

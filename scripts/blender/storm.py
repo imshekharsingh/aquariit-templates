@@ -204,7 +204,7 @@ def leap(t):
     show(car=0,bike=0)
     M=IN.matrix_world; a=78-78*smooth(t,3.62,3.85); DOOR.rotation_euler=(0,0,math.radians(-a)); LO.hide_render=False
     DOG.run(t,IN); press(t); water(t); k=smooth(t,3.35,3.8); w=smooth(t,2.1,3.65); c.lens=150-124*w+3*k; shake=.03*math.exp(-9*max(0,t-3.85))*math.sin((t-3.85)*50) if t>3.85 else 0
-    p=M@Vector((.0,-1.02-.12*k,1.00+.02*k+shake)); qy=4.2-2.6*w-2.0*k; w2=smooth(t,2.88,3.5); g_=smooth(t,1.15,1.6)*(1-w2); dy_=DOG.y+1.02; tz=(1.0+(qy+1.02)*(-.52/dy_+.13*18/c.lens)); q=M@Vector((.02*k+.88*DOG.x*(qy+1.02)/dy_*(1-w2),qy,(.42+.30*w+.03*k)*(1-g_)+tz*g_)); CAM.location=p; CAM.rotation_euler=(q-p).to_track_quat('-Z','Y').to_euler(); c.dof.focus_distance=max(.5,(M@Vector((0,DOG.y,.5))-p).length); c.dof.aperture_fstop=5-1.2*smooth(t,3.9,4.4)
+    p=M@Vector((.0,-1.02-.03*k,1.00+.02*k+shake)); qy=4.2-2.6*w-2.0*k; w2=smooth(t,2.88,3.5); g_=smooth(t,1.15,1.6)*(1-w2); dy_=DOG.y+1.02; tz=(1.0+(qy+1.02)*(-.52/dy_+.13*18/c.lens)); q=M@Vector((.02*k+.88*DOG.x*(qy+1.02)/dy_*(1-w2),qy,(.42+.30*w+.03*k)*(1-g_)+tz*g_)); CAM.location=p; CAM.rotation_euler=(q-p).to_track_quat('-Z','Y').to_euler(); c.dof.focus_distance=max(.5,(M@Vector((0,DOG.y,.5))-p).length); c.dof.aperture_fstop=5-1.2*smooth(t,3.9,4.4)
 smooth=lambda x,a,b: (lambda v:v*v*(3-2*v))(max(0,min(1,(x-a)/(b-a))))
 HOME=IN.matrix_world.copy() if 0 else None
 def show(car=1,bike=1,ins=1,shel=1):
@@ -228,7 +228,7 @@ def frac2(a,b,rough,n):
         for u,v_ in zip(ps,ps[1:]): L_=np.linalg.norm(v_-u); q+=[(u+v_)/2+RG2.normal(0,rough*L_,3)*np.array((1,1,.3)),v_]
         ps=q
     return ps
-_q=lambda z:(-4.3+.41*(np.interp(z,[0,1.2,2.4],[.44,.29,.25])+.05),14.2-.91*(np.interp(z,[0,1.2,2.4],[.44,.29,.25])+.05),z); HIT=nearbolt((-3.6,13.7,12),_q(2.7),.030)+nearbolt(_q(2.7),_q(.05),.018,.4); _P=(-1.50,12.60); SIDE=nearbolt((-2.2,12.9,13),(*_P,2.5),.028)+nearbolt((*_P,2.5),(*_P,.02),.017,.35)+nearbolt((-1.45,12.62,2.36),(-.30,13.28,2.30),.011,.18)+nearbolt((_P[0],_P[1],.55),(-1.0,13.62,.55),.011,.2)
+_q=lambda z:(-4.3+.41*(np.interp(z,[0,1.2,2.4],[.44,.29,.25])+.05),14.2-.91*(np.interp(z,[0,1.2,2.4],[.44,.29,.25])+.05),z); HIT=nearbolt((-3.6,13.7,12),_q(2.7),.030)+nearbolt(_q(2.7),_q(.05),.018,.4); _P=(-1.50,12.60); SIDE=nearbolt((-2.2,12.9,13),(*_P,2.5),.028)+nearbolt((*_P,2.5),(*_P,.02),.017,.35)+nearbolt((-1.45,12.62,2.36),(-.30,13.28,2.30),.011,.18)+nearbolt((_P[0],_P[1],.16),(-1.0,13.62,.50),.011,.07)
 ARC=[]
 def outside(p):
     'on the skin of the car, never inside'
@@ -255,7 +255,7 @@ def tree(t):
     pos=lerp(lerp((0,0,0),BE,a),(-.35,11.0,-2.),b); pos=(pos[0]-.25*smooth(t,T_,T_+.5)*(1-b)*0,pos[1]-.30*smooth(t,T_+.05,T_+.5)*(1-b),pos[2]+2.2*jolt)
     H_=home(); LP=1.30; w0=(lerp(lerp((0,0,0),BE,smooth(LP,-.7,1.15)),(-.35,11.0,-2.),0)); A=ride(w0[0],w0[1]-.25,w0[2])@Vector((0,.255,1.075-.265)); M=ride(*pos); dp=smooth(t,2.05,2.25)*(1-smooth(t,2.62,2.85)); eye(M,t,(0,3.2-2.2*dp,1.02+.06*jolt-.10*dp),23+5*a*(1-b)+5*dp)
     bg.inputs[1].default_value=.80+2.4*f; FL.data.energy=FL0*(1.8+4.*f); TLT.data.energy=900*f; ember(t-T_)
-    for o,(v,p0) in zip(SPK,SPV): u=t-T_; o.hide_render=not(0<u<.75); o.location=p0+v*max(0,u)+Vector((0,0,-4.9*max(0,u)**2)) ; o.scale=(max(.01,1-u/.75),)*3
+    for o,(v,p0) in zip(SPK,SPV): u=t-T_; o.hide_render=not(0<u<.75); o.location=p0+v*max(0,u)+Vector((0,0,-4.9*max(0,u)**2)) ; o.scale=(lambda k_:(k_,k_,k_*4.5))(max(.01,1-u/.75)*.7); o.rotation_euler=(v+Vector((0,0,-9.8*max(0,u)))).to_track_quat('Z','Y').to_euler()
     if t<LP: d=smooth(t,T_,T_+.07); DOG.sit(t,lambda x:(-14+4*math.sin(x*2),-5+15*smooth(x,T_,T_+.08),3,5*smooth(x,T_,T_+.08)*(1-smooth(x,LP-.12,LP)),smooth(x,T_,T_+.06)*(1-smooth(x,LP-.14,LP-.05)),0,.8)); c.dof.focus_distance=2.; c.dof.aperture_fstop=11; return
     G1=lerp(tuple(A),tuple(H_),.5); u=(t-LP)/.32; v=(t-LP-.34)/.24
     if u<1: k=u; p=lerp(tuple(A),(G1[0],G1[1],0),k); DOG.stand(t,(p[0],p[1],A[2]*(1-k)+.75*k*(1-k)),yaw=150,legs=42*math.cos(k*3.1),air=1-k*.6,pit=-18*(1-2*k))
@@ -279,10 +279,11 @@ def _crack():
         z,a=L[k]; sd=g.choice([-1,1]); B=[(z,a)]
         for q in range(g.integers(3,6)): z-=g.uniform(.02,.07); a+=sd*g.uniform(.03,.16); B.append((z,a))
         bw=np.linspace(.008,.0015,len(B)); strip(B,bw+.012,.010,CH); strip(B,bw,.014,SCAR)
-_crack(); T_n=SCAR.node_tree; _N,_K=T_n.nodes,T_n.links; EMB=_N.new('ShaderNodeMath'); EMB.operation='MULTIPLY'; _no=_N.new('ShaderNodeTexNoise'); _no.inputs['Scale'].default_value=9; _no.inputs['Detail'].default_value=6; _tc=_N.new('ShaderNodeTexCoord'); _mr=_N.new('ShaderNodeMapRange'); _mr.inputs[1].default_value=.40; _mr.inputs[2].default_value=.66; _mr.inputs[3].default_value=.04; _mr.inputs[4].default_value=1.6
+_n0=set(D.objects); _crack(); CRK=[o for o in D.objects if o not in _n0]; T_n=SCAR.node_tree; _N,_K=T_n.nodes,T_n.links; EMB=_N.new('ShaderNodeMath'); EMB.operation='MULTIPLY'; _no=_N.new('ShaderNodeTexNoise'); _no.inputs['Scale'].default_value=9; _no.inputs['Detail'].default_value=6; _tc=_N.new('ShaderNodeTexCoord'); _mr=_N.new('ShaderNodeMapRange'); _mr.inputs[1].default_value=.40; _mr.inputs[2].default_value=.66; _mr.inputs[3].default_value=.04; _mr.inputs[4].default_value=1.6
 _K.new(_tc.outputs['Object'],_no.inputs['Vector']); _K.new(_no.outputs[0],_mr.inputs[0]); _K.new(_mr.outputs[0],EMB.inputs[0]); _K.new(EMB.outputs[0],_N['Principled BSDF'].inputs['Emission Strength'])
 def ember(u):
     "u = seconds since the strike: white hot, then orange, then a dull ember that smokes"
+    for o in CRK: o.hide_render=u<0
     v=0 if u<0 else 30*math.exp(-u*3.2)+3.2*math.exp(-u*.75)+.22; EMB.inputs[1].default_value=v; k=math.exp(-max(0,u)*.9); _N['Principled BSDF'].inputs['Emission Color'].default_value=(1.,.10+.32*k,.015+.10*k**3,1); smoke(u)
 SMK=[]; _sm=mat('smk',(.0,.0,.0),1.); _sn,_sl=_sm.node_tree.nodes,_sm.node_tree.links; _sn.clear(); _o=_sn.new('ShaderNodeOutputMaterial'); _mx=_sn.new('ShaderNodeMixShader'); _em=_sn.new('ShaderNodeEmission'); _em.inputs[0].default_value=(.36,.35,.46,1); _em.inputs[1].default_value=.42; _tr2=_sn.new('ShaderNodeBsdfTransparent'); _c=_sn.new('ShaderNodeTexCoord'); _g=_sn.new('ShaderNodeTexGradient'); _g.gradient_type='SPHERICAL'; _n2=_sn.new('ShaderNodeTexNoise'); _n2.inputs['Scale'].default_value=2.4; _n2.inputs['Detail'].default_value=5; _oi=_sn.new('ShaderNodeObjectInfo'); _ad=_sn.new('ShaderNodeVectorMath'); _m1=_sn.new('ShaderNodeMath'); _m1.operation='MULTIPLY'; _m2=_sn.new('ShaderNodeMath'); _m2.operation='MULTIPLY'; _mp=_sn.new('ShaderNodeMapRange'); _mp.inputs[1].default_value=.38; _mp.inputs[2].default_value=.72
 _sl.new(_c.outputs['Object'],_g.inputs[0]); _sl.new(_c.outputs['Object'],_ad.inputs[0]); _sl.new(_oi.outputs['Location'],_ad.inputs[1]); _sl.new(_ad.outputs[0],_n2.inputs['Vector']); _sl.new(_n2.outputs[0],_mp.inputs[0]); _sl.new(_g.outputs['Fac'],_m1.inputs[0]); _sl.new(_mp.outputs[0],_m1.inputs[1]); _sl.new(_m1.outputs[0],_m2.inputs[0]); _sl.new(_oi.outputs['Alpha'],_m2.inputs[1]); _sl.new(_m2.outputs[0],_mx.inputs[0]); _sl.new(_tr2.outputs[0],_mx.inputs[1]); _sl.new(_em.outputs[0],_mx.inputs[2]); _sl.new(_mx.outputs[0],_o.inputs[0])
@@ -292,22 +293,30 @@ def smoke(u):
     for i,o in enumerate(SMK):
         t0=.15+i*.16; L_=2.2; k=((u-t0)%(16*.16))/L_ if u>t0 else 2; o.hide_render=not(0<k<1)
         if 0<k<1: z=.9+1.5*((i*.618)%1); o.location=(-4.12+.5*k*k+.10*math.sin(i*2.1+k*4),13.72-.05*k,z+1.25*k); r=.13+.42*k; o.scale=(r,r*1.5,r); o.color=(1,1,1,.85*min(1,k*6)*(1-k)**1.3*(1 if u<3 else .6)); o.rotation_euler=(CAM.location-o.location).to_track_quat('Z','Y').to_euler()
-SPM=mat('spk',(1,.5,.1),.5,em=9,ec=(1.,.30,.05)); SPK=[]; SPV=[]
+SPM=mat('spk',(1,.5,.1),.5,em=4.5,ec=(1.,.26,.04)); SPK=[]; SPV=[]
 for i_ in range(46):
     bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1,radius=.012); o=bpy.context.object; o.data.materials.append(SPM); o.hide_render=True; SPK.append(o); SPV.append((Vector((RG2.normal(.4,1.5),-abs(RG2.normal(.6,1.1)),RG2.normal(1.6,1.3))),Vector((-4.1,13.7,RG2.uniform(.8,2.6)))))
 def scared(t,look=0):
     "pressed low into the grass, shivering"
     H_=home(); DOG.stand(t,(H_[0]+.004*math.sin(t*70),H_[1],0),yaw=70-40*look,hy=6*math.sin(t*2.1),nod=5,crouch=1.3,lift=0,legs=8)
 def lamp(v): BULB.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value=11*v; SL.data.energy=60*v; SL.hide_render=v<.01
-def sparks(t,T_,at,spread=1.,size=.4):
-    for i,(o,(v,p0)) in enumerate(zip(SPK,SPV)): u=t-T_; o.hide_render=not(0<u<.75); o.location=Vector(at)+Vector((v.x*.6,v.y*.6,v.z*.35))*spread*max(0,u)+Vector((.5*((i%7)/7-.5),0,-4.9*max(0,u)**2)); o.scale=(max(.01,1-u/.75)*size,)*3
+def sparks(t,T_,at,spread=1.,size=.28):
+    for i,(o,(v,p0)) in enumerate(zip(SPK,SPV)): u=t-T_; o.hide_render=not(0<u<.75); o.location=Vector(at)+Vector((v.x*.6,v.y*.6,v.z*.35))*spread*max(0,u)+Vector((.5*((i%7)/7-.5),0,-4.9*max(0,u)**2)); o.scale=(lambda k_:(k_,k_,k_*4.5))(max(.01,1-u/.75)*size); o.rotation_euler=Vector((v.x*.6*spread,v.y*.6*spread,v.z*.35*spread-9.8*max(0,u))).to_track_quat('Z','Y').to_euler()
 def collar(v): b=DOG.RB.node_tree.nodes['Principled BSDF'].inputs; b['Emission Color'].default_value=(1.,.05,.03,1); b['Emission Strength'].default_value=2.2*v
 TLG=area(tuple(CR.matrix_world@Vector((0,2.3,.85))),tuple(CR.matrix_world@Vector((0,5.0,.0))),.7,0,(1.,.10,.05)); TLG.visible_glossy=False
+def clear_dog(t):
+    "no arm of the strike may touch the dog in the picture"
+    from bpy_extras.object_utils import world_to_camera_view as wv
+    bpy.context.view_layer.update(); d_=wv(S,CAM,home()+Vector((0,0,.15)))
+    for o in SIDE:
+        P_=[wv(S,CAM,Vector(p.co[:3])) for p in o.data.splines[0].points]
+        if min(math.hypot((q.x-d_.x)*.5625,q.y-d_.y) for q in P_ if q.z>0)<.055: o.hide_render=True; print('kept off the dog:',o.name,round(o.data.bevel_depth,4))
 def shel(t):
     "a roof, a lamp, a bench. It comes down the shelter's own post and the lamp dies"
     T_=.72; f=flash(t,[T_]); strike(0); near(SIDE,f if t<T_+.45 else 0); ember(1.85+t); show(ins=0,bike=0); scared(t+3,.5); sw=float(t>=1.40); TLG.data.energy=70; j_=math.exp(-max(0,t-T_)*7)*math.sin((t-T_)*44)*.06 if t>T_ else 0
     lamp((.86+.14*math.sin(t*37)*math.sin(t*23)) if t<T_ else max(0,.9*math.exp(-(t-T_)*9)*(math.sin((t-T_)*70)>-.2))); sparks(t,T_+.03,(-.55,13.25,2.3)); collar(math.exp(-((t-.36)/.13)**2)+math.exp(-((t-1.12)/.12)**2))
     e0=smooth(t,-.30,.30); go_=0 if t<1.40 else .62+.40*smooth(t,1.15,2.05); CAM.location=(.35+.45*e0+.10*go_,12.6+1.02*e0-.98*go_,1.50+j_); q=Vector((-2.5,12.72,1.10)).lerp(Vector((.0,14.,1.5)),1-e0).lerp(Vector((3.15,10.35,.95)),sw); CAM.rotation_euler=(q-CAM.location).to_track_quat('-Z','Y').to_euler(); c.lens=24; c.dof.focus_distance=3.; c.dof.aperture_fstop=9; bg.inputs[1].default_value=.80+2.4*f; FL.data.energy=FL0*(.9+4*f)
+    if t<T_+.45: clear_dog(t)
 def car(t):
     "the door shuts, it hits the roof, the light runs down the metal. You breathe out. Then the window: somebody is missing"
     f=flash(t,[.80]); LE.visible_glossy=False; show(car=0,bike=0); strike(0); near(ARC,flash(t,[.80,.97])); ember(3.8+t); lamp(0); collar(math.exp(-((t-2.0)/.18)**2)); M=IN.matrix_world; DOOR.rotation_euler=(0,0,math.radians(-78+78*smooth(t,.05,.42))); H_=home()
@@ -348,7 +357,16 @@ def CLOSE():
     'a look at the dog alone: CLOSE=1'
     if os.environ.get('CLOSE'): c.lens=62; CAM.rotation_euler=(Vector((0,.23,1.075))-CAM.location).to_track_quat('-Z','Y').to_euler()
 if __name__=='__main__':
-    a=sys.argv; S.render.resolution_percentage=int(a[1]); S.cycles.samples=int(a[2]); bpy.context.view_layer.update(); out=a[3]; os.makedirs(out,exist_ok=True); fn={'film':None,'look':look,'tree':tree,'shel':shel,'car':car,'leap':leap}[a[4]]
+    a=sys.argv; ember(-1)
+    if a[1]=='anim':        # GitHub: python storm.py anim <first> <frames> <samples> <part> <parts>; each picture gets its last step (words, rain, glow) here too
+        import storm_film; TL=timeline(24); base=os.environ.get('BL_OUT','/tmp/w')+'/fr_storm'; os.makedirs(base,exist_ok=True); S.render.resolution_percentage=int(os.environ.get('BL_PCT','100')); S.cycles.samples=int(a[4]); SC=dict(look=look,tree=tree,shel=shel,car=car,leap=leap); last=None; assert int(a[3])<=len(TL),len(TL)
+        for i in range(int(a[2])+int(a[5]),int(a[3]),int(a[6])):
+            m_,t=TL[i]; p=f'{base}/f{i:04d}.png'; raw=f'{base}/../raw{i:04d}.png'
+            if os.path.exists(p): continue
+            if m_!=last: TLG.data.energy=0; LE.visible_glossy=True; lamp(1.); collar(0); DOOR.rotation_euler=(0,0,0); [setattr(o,'hide_render',True) for o in SPK]; ember(-1); last=m_
+            t0=time.time(); SC[m_](t); S.render.filepath=raw; bpy.ops.render.render(write_still=True); storm_film.go((i,m_,t,raw,base,24)); os.replace(f'{base}/{i:04d}.png',p); os.remove(raw); print('FR',i,round(time.time()-t0,1),flush=True)
+        sys.exit()
+    S.render.resolution_percentage=int(a[1]); S.cycles.samples=int(a[2]); bpy.context.view_layer.update(); out=a[3]; os.makedirs(out,exist_ok=True); fn={'film':None,'look':look,'tree':tree,'shel':shel,'car':car,'leap':leap}[a[4]]
     if a[4]=='film':        # python storm.py pct spp out film <fps> <part> <parts>
         TL=timeline(int(a[5])); SC=dict(look=look,tree=tree,shel=shel,car=car,leap=leap); last=None
         for i in range(int(a[6]),len(TL),int(a[7])):

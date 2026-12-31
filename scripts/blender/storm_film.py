@@ -12,7 +12,7 @@ FIRST=[('Storm.',540,215,96),('Where do you go?',540,318,96),('1',165,655,84),('
 W1=[("Where's",540,300,104),("the dog?",540,408,104)]; W2=[("A roof isn't enough.",540,300,88),("Get inside.",540,404,104)]
 STRIKE=dict(tree=1.0,shel=.72,car=.80,leap=3.92)
 def words(m,t): return FIRST if m=='look' else W1 if m=='car' and t>1.62 else W2 if m=='leap' and t>3.70 else None
-def white(m,t): a=STRIKE.get(m,9); return (.75 if m=='leap' else .5)*max(0,1-(t-a)/.13) if t>=a else 0
+def white(m,t): a=STRIKE.get(m,9); return (.6 if m=='leap' else .28)*max(0,1-(t-a)/.13) if t>=a else 0
 def row(im,m,t):
     "the three choices stay on top; what failed is struck out"
     if not(m in('tree','shel') or(m=='car' and t<1.55)): return im

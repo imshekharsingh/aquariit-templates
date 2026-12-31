@@ -1,5 +1,5 @@
 """Sound for storm.py: no voice. Real CC0 recordings (freesound.org/s/<number>, via FSD50K), each on something you see.
-python3 snd_storm.py <ignored> <out.flac>     Times are film seconds: look 0, tree 2.17, shelter 5.02, car 6.98, leap 9.73, end 14.58"""
+python3 snd_story_storm.py <out.wav>     Times are film seconds: look 0, tree 2.17, shelter 5.02, car 6.98, leap 9.73, end 14.58"""
 import subprocess, sys
 import numpy as np
 from scipy.signal import butter, sosfilt
@@ -23,7 +23,7 @@ CUES = [strike(.50, 427417, 1.96, -8, 1.8), dict(at=1.02, clip=208031, t0=.62, d
         crack(13.21, 198335, 0, -18, .2), strike(13.21, 332543, 5.35, -6, 1.2, lp=800), dict(at=13.61, clip=415019, t0=1.75, dur=.95, db=-9, hp=250), dict(at=13.69, clip=434570, t0=1.0, dur=.85, db=-15, hp=500)]
 # the paws in the wet grass and on the road: one step per bound
 CUES += [dict(at=10.40 + .15 * i, clip=362249, t0=(1.28, 2.38, 3.13, 4.03, 2.08, 3.73)[i % 6], dur=.13, db=-19 + .5 * i, hp=250) for i in range(12)]
-def main(_, out):
+def main(out):
     n = int(SECONDS * SR); mix = np.zeros((2, n)); C = {c: load(c, p) for c, p in CLIPS.items()}
     for c, t0, a, b, db, lp in BEDS:
         i, m = int(a * SR), int((b - a) * SR); x = C[c][int(t0 * SR):int(t0 * SR) + m + 480]; s2 = C[c][int((t0 + 3.3) * SR):int((t0 + 3.3) * SR) + m + 480]
@@ -38,6 +38,6 @@ def main(_, out):
     mix *= np.clip((SECONDS - np.arange(n) / SR) / .25, 0, 1)
     raw = mix.T.astype(np.float32).tobytes(); pcm = ['-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-']
     log = subprocess.run(['ffmpeg', '-hide_banner', *pcm, '-af', 'ebur128', '-f', 'null', '-'], input=raw, stderr=subprocess.PIPE).stderr.decode(); lufs = float(log.rsplit('I:', 1)[1].split('LUFS')[0])
-    subprocess.run(['ffmpeg', '-y', '-v', 'error', *pcm, '-af', f'volume={min(9, -14 - lufs):.2f}dB,alimiter=limit=.80:attack=2:release=90:level=false', '-c:a', 'flac', '-sample_fmt', 's32', out], input=raw, check=True)
+    subprocess.run(['ffmpeg', '-y', '-v', 'error', *pcm, '-af', f'volume={min(9, -14 - lufs):.2f}dB,alimiter=limit=.80:attack=2:release=90:level=false', '-c:a', 'pcm_s24le', out], input=raw, check=True)
     print(f'loudness before {lufs}; SOUND SOURCE: {len(CLIPS)} real recordings, all CC0 (freesound.org/s/<number>): {", ".join(map(str, CLIPS))}')
-if __name__ == '__main__': main(*sys.argv[1:3])
+if __name__ == '__main__': main(sys.argv[1])
