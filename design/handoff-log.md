@@ -8,6 +8,9 @@ Format (at most 6 lines):
 
 
 
+## 31 Dec 2026 ~15:20 IST · app thread, for the access thread · fewer looks at the store
+- 30 Dec (access thread): the two pages that list the approvals share one look at the files per 5 minutes (a file that matched his approval; one that didn't, or a film without his OK, is asked again every time), and one run of the app's timer reads the approvals once instead of three times. The uploader's own checks still look every time, and so do both pages with ?now (push-check.yml). Test: scripts/qa/settled-test.mjs.
+
 ## 31 Dec 2026 ~12:50 IST · claude/project-thread-bauu45 · One Last Thing: clearer sounds, and a way to change only a film's sound
 - The listening check read the typing in "k." as horse hooves: the recording has a low thump under every touch. "k.", Four hundred days and One word was missing now use only the light touch, softer steps and a brighter train; no pictures changed.
 - New: Actions -> Scene sound (scripts/showreel/new-sound.sh) puts a new sound on a stored web-scene film without a voice, stops unless the pictures are byte for byte the same, and keeps the result as study/<reel>-newsound. r2.yml promote then puts it in place.
