@@ -62,6 +62,10 @@ Format (at most 6 lines):
 ## 31 Dec 2026 ~05:00 IST · claude/project-thread-szm8rl · channel lookup also gives pictures
 - `node scripts/channel-lookup.mjs look <names.txt> [posts]` returns covers, and three stills where Instagram gives the film, next to the numbers `read` gives. Everything travels locked, nothing is stored; pictures are deleted after reading.
 - Weekly light watch of fixed channels: how and with which names is in the private project files (reference-lookup/watch), never here.
+## 31 Dec 2026 ~06:15 IST · claude/project-thread-0r1w9w · Morning audit: a false alarm gone, one idea about openings tested and dropped
+- How much the first picture moves doesn't explain who leaves (47 films measured): design/experiments.md 31 Dec. No film is reworked for it.
+- post-state.mjs called today's picture post "no video in R2": a picture post now counts as ready when all its pictures are stored (missingFile in scripts/reel-match.mjs, tested in caption-room-test).
+- No new reference. No web build due: main films are planned to 14 Jan, trials to 13 Jan.
 
 ## 30 Dec 2026 ~23:35 IST · app thread · re.toggle: two films held, Snooze at 7 AM
 - "Snooze" goes up Thu 31 Dec 07:00 instead of 13:00 (client yes, 31 Dec 00:12 IST); only its time changed.
