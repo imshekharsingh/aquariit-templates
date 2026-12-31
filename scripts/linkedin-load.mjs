@@ -28,8 +28,11 @@ async function run(inputs) {   // starts the workflow and waits for it -> its lo
 }
 async function send(bytes) {
   const k = await run({ cmd: 'key' }), key = (/APPKEY ([\w-]{43})/.exec(k.log) || [])[1]; if (!key) throw new Error('the app gave no key, run ' + k.id);
-  const d = mkdtempSync(join(tmpdir(), 'li-')); try { writeFileSync(join(d, 'box'), lock(bytes, key).toString('base64'));
-    const sha = JSON.parse(gh('-X', 'POST', `repos/${REPO}/git/blobs`, '-f', 'encoding=base64', '-F', 'content=@' + join(d, 'box'))).sha, r = await run({ cmd: 'load', box: sha }); console.log((/LINKEDIN: .*/.exec(r.log) || ['no answer, run ' + r.id])[0]); if (!r.ok) process.exitCode = 1;
+  // the box travels as a git blob on the branch claude/linkedin-box: one locked file, a commit more for each load, nothing else (sessions can neither write blobs through the API nor delete branches)
+  const d = mkdtempSync(join(tmpdir(), 'li-')), B = 'refs/heads/claude/linkedin-box', git = (a, input) => execFileSync('git', a, { encoding: 'utf8', input, stdio: ['pipe', 'pipe', 'pipe'] }).trim();
+  try { writeFileSync(join(d, 'box'), lock(bytes, key)); const sha = git(['hash-object', '-w', join(d, 'box')]), tree = git(['mktree'], `100644 blob ${sha}\tbox\n`), last = git(['ls-remote', 'origin', B]).split(/\s/)[0]; if (last) git(['fetch', '-q', 'origin', B]);
+    git(['push', '-q', 'origin', `${git(['commit-tree', tree, ...(last ? ['-p', last] : []), '-m', 'locked box [skip ci]'])}:${B}`]);
+    const r = await run({ cmd: 'load', box: sha }); console.log((/LINKEDIN: .*/.exec(r.log) || ['no answer, run ' + r.id])[0]); if (!r.ok) process.exitCode = 1;
   } finally { rmSync(d, { recursive: true, force: true }); }
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
