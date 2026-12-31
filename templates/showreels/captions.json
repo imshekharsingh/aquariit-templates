@@ -16543,7 +16543,68 @@
    "at": "2026-12-29T06:35:00Z"
   },
   "askNote": "Play it with sound; the studio can only measure sound, not hear it.",
-  "hidden": false
+  "hidden": false,
+  "standsInFor": "showreel-aquarii-13-same-page"
+ },
+ "showreel-aquarii-13-same-page": {
+  "channel": "aquarii",
+  "title": "Same page, 20 years apart",
+  "postOn": "2027-01-06",
+  "postAt": "13:00",
+  "aiLabel": false,
+  "igAiLabel": true,
+  "caption": "Same page, 20 years apart. You only wanted the opening hours.\n\n2006 had pop-ups too. Then browsers learned to block the windows that opened by themselves, so today's boxes sit inside the page: cookies, our app, big sale.\n\nEach one can bring its own code, and that can make the page slower. And some people just leave.\n\nWhat helps: let people read first. If a box has to be there, keep it small and at the bottom.\n\nHow many boxes are on your website? Message us your link and we'll tell you what to fix first.\n\nFollow for what goes on behind the websites and apps you use, in plain words.",
+  "concept": "Aquarii Technologies: one bakery page in 2006 and today. A pen drawing shows a cookie box, an app box and a sale box landing on the opening hours, the page getting heavier with each one, and then the same page with one small box.",
+  "about": "One bakery page in 2006 and today. A pen drawing shows a cookie box, an app box and a sale box landing on the opening hours, the page getting heavier with each one, and then the same page with one small box.",
+  "hashtags": [
+   "#2006vsnow",
+   "#internetnostalgia",
+   "#cookiebanner",
+   "#webperformance",
+   "#webdesign"
+  ],
+  "keywords": [
+   "websites then and now",
+   "internet 2006",
+   "cookie pop-ups",
+   "annoying website pop-ups",
+   "why are websites so slow",
+   "website speed"
+  ],
+  "sources": [
+   {
+    "title": "Checked source",
+    "url": "https://web.dev/articles/cookie-notice-best-practices"
+   },
+   {
+    "title": "Checked source",
+    "url": "https://www.nngroup.com/articles/popups/"
+   },
+   {
+    "title": "Checked source",
+    "url": "https://developers.google.com/search/docs/appearance/avoid-intrusive-interstitials"
+   },
+   {
+    "title": "Checked source",
+    "url": "https://www.firefox.com/en-US/blog/firefox-milestones/"
+   }
+  ],
+  "noReminder": true,
+  "style": {
+   "lengthS": 19.9,
+   "hero": "One bakery page in 2006 and today",
+   "look": "pen drawing on cream paper, navy ink, orange for orders and problems, light blue for other visitors"
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-aquarii-13-same-page.jpg"
+  },
+  "looked": {
+   "ok": true,
+   "line": "passed by the coordinator, 31 Dec, 10:39 AM IST, film 9c4ff98e (19.9 s) with film-cover.jpg, on pictures, not heard",
+   "by": "the coordinator, 31 Dec (picture, not sound)",
+   "at": "2026-12-31T05:09:00Z"
+  },
+  "askNote": "Play it with sound; the studio can only measure sound, not hear it."
  },
  "showreel-aquarii-post-1-five-reasons": {
   "channel": "aquarii",
