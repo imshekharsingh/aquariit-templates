@@ -4,14 +4,16 @@
 // Run by .github/workflows/push-check.yml. env: BASIC_AUTH_USER, BASIC_AUTH_PASS, SITE_BASE (optional).
 import { readFileSync } from 'node:fs';
 const B = process.env.SITE_BASE || 'https://templates.aquariit.com', U = process.env.BASIC_AUTH_USER, P = process.env.BASIC_AUTH_PASS;
+// FRESH=1 (push-check.yml): the app looks at every film and cover again; without it (the render queue, every 10 min) a match may be up to 5 minutes old
+const NOW = process.env.FRESH === '1' ? '?now' : '';
 if (!U || !P) { console.log('UPLOADER LIST: no sign-in secrets'); process.exit(1); }
 const lg = await fetch(B + '/login', { method: 'POST', redirect: 'manual', body: new URLSearchParams({ username: U, password: P }) });
 const cookie = (lg.headers.getSetCookie() || []).map((c) => c.split(';')[0]).join('; ');
 const read = async (p) => { for (let i = 0; i < 4; i++) { const r = await fetch(B + p, { headers: { cookie }, redirect: 'manual' }).catch(() => null); if (r && r.ok) return r.json(); await new Promise((d) => setTimeout(d, 3000)); }
   console.log('UPLOADER LIST: could not read ' + p); process.exit(1); };
 // one answer for every reel (29 Dec 2026): asked one by one, every 10 min for the render queue, this was the largest part of the app's database reads
-const all = (await read('/api/review')).reviews || {}, approval = (k) => all[k] || { state: 'waiting', why: 'not reviewed in the app yet' };
-const auto = await read('/api/auto'), yt = await read('/api/yt'), shorts = (await read('/api/shorts')).posted || {}, ycfg = JSON.parse(readFileSync('design/auto-post.json', 'utf8')).youtube || {};
+const all = (await read('/api/review' + NOW)).reviews || {}, approval = (k) => all[k] || { state: 'waiting', why: 'not reviewed in the app yet' };
+const auto = await read('/api/auto' + NOW), yt = await read('/api/yt'), shorts = (await read('/api/shorts')).posted || {}, ycfg = JSON.parse(readFileSync('design/auto-post.json', 'utf8')).youtube || {};
 console.log(`UPLOADER LIST ${new Date().toISOString()}: ${auto.reels.length} approved; trials ${auto.trials ? 'on' : 'off'}; ` + Object.entries(auto.channels).map(([k, c]) => `${k} ${c.studio && c.app ? 'on' : 'off'}`).join(', '));
 for (const r of auto.reels) { const rv = approval(r.key);
   console.log(`UPLOAD ${r.postOn} ${r.postAt} IST ${r.trial ? 'TRIAL' : 'NORMAL'} ${r.ch} ${r.reel} key=${r.key} state=${r.state} why="${r.why}" approval=${rv.state}/${rv.valid === true ? 'valid' : 'NOT VALID'} tries=${r.tries}${r.permalink ? ' ' + r.permalink : ''}${r.error ? ' ERROR ' + r.error : ''}`);
