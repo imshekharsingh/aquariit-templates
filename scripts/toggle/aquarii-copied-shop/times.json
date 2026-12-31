@@ -1,0 +1,403 @@
+{
+ "scenes": [
+  {
+   "scene": "facade",
+   "line": 0,
+   "at": 0.12,
+   "d": 1.28,
+   "w": [
+    [
+     "you",
+     0.12
+    ],
+    [
+     "just",
+     0.32
+    ],
+    [
+     "paid",
+     0.5
+    ],
+    [
+     "the",
+     0.68
+    ],
+    [
+     "wrong",
+     0.8
+    ],
+    [
+     "shop",
+     0.98
+    ]
+   ],
+   "from": 0,
+   "to": 1.75
+  },
+  {
+   "scene": "pair",
+   "line": 1,
+   "at": 2.1,
+   "d": 2.74,
+   "w": [
+    [
+     "it",
+     2.1
+    ],
+    [
+     "was",
+     2.22
+    ],
+    [
+     "a",
+     2.3
+    ],
+    [
+     "copy",
+     2.4
+    ],
+    [
+     "same",
+     2.92
+    ],
+    [
+     "name",
+     3.0
+    ],
+    [
+     "same",
+     3.44
+    ],
+    [
+     "photos",
+     3.56
+    ],
+    [
+     "lower",
+     4.18
+    ],
+    [
+     "price",
+     4.24
+    ]
+   ],
+   "from": 1.75,
+   "to": 5.0833
+  },
+  {
+   "scene": "twoaddr",
+   "line": 2,
+   "at": 5.39,
+   "d": 3.0,
+   "w": [
+    [
+     "anyone",
+     5.39
+    ],
+    [
+     "can",
+     5.77
+    ],
+    [
+     "copy",
+     6.01
+    ],
+    [
+     "how",
+     6.29
+    ],
+    [
+     "a",
+     6.49
+    ],
+    [
+     "shop",
+     6.59
+    ],
+    [
+     "looks",
+     6.73
+    ],
+    [
+     "they",
+     7.27
+    ],
+    [
+     "cant",
+     7.35
+    ],
+    [
+     "have",
+     7.57
+    ],
+    [
+     "its",
+     7.67
+    ],
+    [
+     "address",
+     7.77
+    ]
+   ],
+   "from": 5.0833,
+   "to": 8.5833
+  },
+  {
+   "scene": "typed",
+   "line": 3,
+   "at": 8.94,
+   "d": 2.8,
+   "w": [
+    [
+     "so",
+     8.94
+    ],
+    [
+     "type",
+     9.4
+    ],
+    [
+     "the",
+     9.58
+    ],
+    [
+     "address",
+     9.72
+    ],
+    [
+     "yourself",
+     9.94
+    ],
+    [
+     "dont",
+     10.54
+    ],
+    [
+     "follow",
+     10.82
+    ],
+    [
+     "the",
+     11.0
+    ],
+    [
+     "advert",
+     11.18
+    ]
+   ],
+   "from": 8.5833,
+   "to": 11.9167
+  },
+  {
+   "scene": "card",
+   "line": 4,
+   "at": 12.29,
+   "d": 2.06,
+   "w": [
+    [
+     "pay",
+     12.29
+    ],
+    [
+     "by",
+     12.45
+    ],
+    [
+     "card",
+     12.63
+    ],
+    [
+     "and",
+     13.19
+    ],
+    [
+     "you",
+     13.31
+    ],
+    [
+     "may",
+     13.41
+    ],
+    [
+     "get",
+     13.55
+    ],
+    [
+     "your",
+     13.69
+    ],
+    [
+     "money",
+     13.81
+    ],
+    [
+     "back",
+     13.95
+    ]
+   ],
+   "from": 11.9167,
+   "to": 14.5833
+  },
+  {
+   "scene": "endcopy",
+   "line": 5,
+   "at": 14.9,
+   "d": 2.6,
+   "w": [
+    [
+     "has",
+     14.9
+    ],
+    [
+     "someone",
+     15.06
+    ],
+    [
+     "copied",
+     15.3
+    ],
+    [
+     "your",
+     15.58
+    ],
+    [
+     "shop",
+     15.74
+    ],
+    [
+     "message",
+     16.42
+    ],
+    [
+     "us",
+     16.52
+    ],
+    [
+     "your",
+     16.68
+    ],
+    [
+     "website",
+     16.8
+    ],
+    [
+     "link",
+     16.98
+    ]
+   ],
+   "from": 14.5833,
+   "to": 18.5
+  }
+ ],
+ "caps": [
+  {
+   "from": 0,
+   "to": 1.7,
+   "lines": [
+    "You just paid",
+    "the wrong shop."
+   ]
+  },
+  {
+   "from": 1.75,
+   "to": 2.86,
+   "lines": [
+    "It was {o:a copy.}"
+   ]
+  },
+  {
+   "from": 2.86,
+   "to": 3.38,
+   "lines": [
+    "Same name,"
+   ]
+  },
+  {
+   "from": 3.38,
+   "to": 4.12,
+   "lines": [
+    "same photos,"
+   ]
+  },
+  {
+   "from": 4.12,
+   "to": 5.0833,
+   "lines": [
+    "{o:lower price.}"
+   ]
+  },
+  {
+   "from": 5.0833,
+   "to": 7.21,
+   "lines": [
+    "Anyone can copy",
+    "how a shop looks."
+   ]
+  },
+  {
+   "from": 7.21,
+   "to": 8.5833,
+   "lines": [
+    "They can't have",
+    "{b:its address.}"
+   ]
+  },
+  {
+   "from": 8.5833,
+   "to": 10.48,
+   "lines": [
+    "So {b:type the address}",
+    "yourself."
+   ]
+  },
+  {
+   "from": 10.48,
+   "to": 11.9167,
+   "lines": [
+    "Don't follow",
+    "{o:the advert.}"
+   ]
+  },
+  {
+   "from": 11.9167,
+   "to": 13.13,
+   "lines": [
+    "{b:Pay by card,}"
+   ]
+  },
+  {
+   "from": 13.13,
+   "to": 14.5833,
+   "lines": [
+    "and you may get",
+    "{b:your money back.}"
+   ]
+  },
+  {
+   "from": 14.5833,
+   "to": 16.36,
+   "lines": [
+    "Has someone",
+    "{o:copied your shop?}"
+   ]
+  },
+  {
+   "from": 16.36,
+   "to": 17.65,
+   "lines": [
+    "{b:Message us}",
+    "your website link."
+   ]
+  },
+  {
+   "from": 17.65,
+   "to": 19.5,
+   "lines": [
+    "{b:Message us}",
+    "your website link."
+   ]
+  }
+ ],
+ "end": 18.5,
+ "frames": 223
+}

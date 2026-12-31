@@ -1,0 +1,90 @@
+{
+ "pictures": "scenes15.py",
+ "lines": [
+  {
+   "scene": "facade",
+   "say": "You just paid the wrong shop.",
+   "cap": [
+    [
+     "You just paid",
+     "the wrong shop."
+    ]
+   ],
+   "gap": 0.7
+  },
+  {
+   "scene": "pair",
+   "say": "It was a copy. Same name, same photos, lower price.",
+   "cap": [
+    [
+     "It was {o:a copy.}"
+    ],
+    [
+     "Same name,"
+    ],
+    [
+     "same photos,"
+    ],
+    [
+     "{o:lower price.}"
+    ]
+   ]
+  },
+  {
+   "scene": "twoaddr",
+   "say": "Anyone can copy how a shop looks. They can't have its address.",
+   "cap": [
+    [
+     "Anyone can copy",
+     "how a shop looks."
+    ],
+    [
+     "They can't have",
+     "{b:its address.}"
+    ]
+   ]
+  },
+  {
+   "scene": "typed",
+   "say": "So type the address yourself. Don't follow the advert.",
+   "cap": [
+    [
+     "So {b:type the address}",
+     "yourself."
+    ],
+    [
+     "Don't follow",
+     "{o:the advert.}"
+    ]
+   ]
+  },
+  {
+   "scene": "card",
+   "say": "Pay by card, and you may get your money back.",
+   "cap": [
+    [
+     "{b:Pay by card,}"
+    ],
+    [
+     "and you may get",
+     "{b:your money back.}"
+    ]
+   ]
+  },
+  {
+   "scene": "endcopy",
+   "say": "Has someone copied your shop? Message us your website link.",
+   "cap": [
+    [
+     "Has someone",
+     "{o:copied your shop?}"
+    ],
+    [
+     "{b:Message us}",
+     "your website link."
+    ]
+   ]
+  }
+ ],
+ "tail": 1.0
+}
