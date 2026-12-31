@@ -8,6 +8,10 @@ Format (at most 6 lines):
 
 
 
+## 31 Dec 2026 ~3:20 PM IST · claude/project-thread-bauu45 · "k.": the room recording under it, softer
+- The stored new sound still read as a horse in two places. Taking the sounds out one by one showed the quiet room recording is the cause, not the typing. It is softer and duller now; the reading is gone at four different starts of the check.
+- One reading of the listening check can be luck: move the start by a few hundredths of a second and read again before calling a sound clean.
+
 ## 31 Dec 2026 ~12:50 IST · claude/project-thread-bauu45 · One Last Thing: clearer sounds, and a way to change only a film's sound
 - The listening check read the typing in "k." as horse hooves: the recording has a low thump under every touch. "k.", Four hundred days and One word was missing now use only the light touch, softer steps and a brighter train; no pictures changed.
 - New: Actions -> Scene sound (scripts/showreel/new-sound.sh) puts a new sound on a stored web-scene film without a voice, stops unless the pictures are byte for byte the same, and keeps the result as study/<reel>-newsound. r2.yml promote then puts it in place.
