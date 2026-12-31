@@ -1,6 +1,6 @@
 """Real recordings for a snd_*.py: a cue of kind 'rec' plays recordings/<clip>.wav (sources in recordings/SOURCES.md; web reels use the same files, scripts/showreel/realsound.py).
     dict(kind='rec', clip='wood_knock', at=20.5, g=.3)      optional: rate (1.1 = higher and shorter), hit=True puts the loudest moment, not the start, at `at`
-mix() lays the recorded room 30 dB under the voice and lowers effects by 6 dB while words are spoken; there is no tone or chime anywhere."""
+mix() lays the recorded room 36 dB under the voice and lowers effects by 6 dB while words are spoken; there is no tone or chime anywhere."""
 import sys
 from functools import lru_cache
 from pathlib import Path
@@ -37,4 +37,4 @@ def mix(cues, voice, seconds, **more):
         c = dict(c)
         if c.pop('hit', False): c['at'] = max(0, c['at'] - int(np.abs(take(c['clip'], c.get('rate', 1.))).argmax()) / S.SR)
         out.append(c)
-    return S.mix({'cues': out, 'room': clip('quiet_room'), 'roomDb': 30, 'duck': .5, 'source': 'real CC0 recordings (scripts/blender/recordings)', **more}, voice, seconds)
+    return S.mix({'cues': out, 'room': clip('room_clean'), 'roomDb': 36, 'duck': .5, 'source': 'real CC0 recordings (scripts/blender/recordings)', **more}, voice, seconds)

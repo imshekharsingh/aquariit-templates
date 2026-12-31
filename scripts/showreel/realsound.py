@@ -7,7 +7,7 @@ import numpy as np
 
 SR = 48000
 DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'blender', 'recordings')
-ROOM_DB, FX_DUCK_DB = -30.0, 6.0
+ROOM_DB, FX_DUCK_DB = -36.0, 6.0
 FX_DB, LPF_HZ = -8.5, 9000.0   # effects peak 8.5 dB under the voice where nobody speaks and 14.5 dB under it on words (the gate in detail.py fails a median over -8); the grain above 4.5 kHz is what makes a recording sound real
 SLIDES = {'whoosh': -5, 'swish': -5, 'move': -5, 'rewind': -5}   # dB: a slide is long, so at a tap's peak it would sound much louder
 # cue kind -> takes, used in turn so the same sound never comes twice in a row
@@ -54,7 +54,7 @@ def read(name):
         return np.frombuffer(w.readframes(w.getnframes()), '<i2').astype(float) / 32767
 
 
-def room(n, name='quiet_room'):
+def room(n, name='room_clean'):
     """The recorded room looped with 0.5 s crossfades, RMS 1, the right side a different stretch so it has width."""
     x = read(name); f = SR // 2; step = len(x) - f; w = np.ones(len(x)); up = np.sin(np.linspace(0, np.pi / 2, f)); w[:f] = up; w[-f:] = up[::-1]
     def loop(off):
