@@ -1196,11 +1196,19 @@ export async function reviewOf(env, key, caps = null, now = Date.now()) {
   return { ...pass, key, reel: tg.reel, state: reviewState(row, sig, tg.m), day: row && row.day, time: row && row.time, at: row ? row.at : null, note: row && row.note, sig: row && row.sig, currentSig: sig, valid: v.ok, why: v.ok ? '' : v.why };
 }
 // every approval, checked against the files now: [{ key, reel, day, time, at, valid, why }] (the poster's scan)
-export async function listApprovals(env, caps = null, now = Date.now()) {
+// recent = for a page that only shows them: an approval whose files were looked at and matched less than 5 minutes ago is not looked at again
+export async function listApprovals(env, caps = null, now = Date.now(), recent = false) {
   const db = await reviewDb(env); if (!db) return [];
   const cp = caps || await captionsOf(env), rows = Object.values(await reviewRows(db, null)).filter((r) => r.state === 'approved');
-  return approvalsOf(env, rows, cp, now, queueDb(env), null, await settledOf(env, db, rows, now));
+  const done = await settledOf(env, db, rows, now); if (recent) for (const k of matchedOf(rows)) done.add(k);
+  const l = await approvalsOf(env, rows, cp, now, queueDb(env), null, done); if (recent) matchedNow(rows, l.filter((x) => x.valid).map((x) => x.key), done); return l;
 }
+// an open app asks for /api/review every minute and /api/auto every 3, and each asked the store about both files of every approval (30 Dec 2026: most of our store reads). Remembered for 5 minutes, in
+// this copy of the app only, and only that a file DID match his approval: one that doesn't is asked again every time, so a new yes shows at once; a film without his OK (pass) is looked at every time. Nothing that starts or stops an upload uses it
+const MATCH_MS = 5 * 60e3, matched = new Map(), matchKey = (r) => r.reel + ' ' + r.sig;
+const freshAsk = (request) => new URL(request.url).searchParams.has('now');   // a check by hand looks at the files: /api/review?now, /api/auto?now (push-check.yml)
+export function matchedOf(rows, t = Date.now()) { for (const [k, at] of matched) if (!(t - at < MATCH_MS)) matched.delete(k); return new Set(rows.filter((r) => r.state === 'approved' && !r.pass && matched.has(matchKey(r))).map((r) => r.reel)); }
+export function matchedNow(rows, ok, known, t = Date.now()) { const y = new Set(ok); for (const r of rows) if (y.has(r.reel) && !known.has(r.reel)) matched.set(matchKey(r), t); }
 // approvals that are posted and more than 2 days past their time. Every page that lists the approvals asked the store about their film and cover again, for ever: about 100 questions
 // a page and growing with every reel, most of our store reads (29 Dec 2026, free limit 10 million a month). They stay "approved" as he approved them
 export async function settledOf(env, db, rows, now = Date.now()) {
@@ -1213,6 +1221,7 @@ export async function settledOf(env, db, rows, now = Date.now()) {
 // run, was most of the timer's work and its store reads). That is: due within the next 70 minutes or still in its late day, a queue piece that isn't up yet, or a reel whose
 // calendar day is today (the "post now" reminders). Everything else autoPostPlan would leave out anyway. Test: scripts/qa/timer-light-test.mjs
 export async function timerApprovals(env, caps, now = Date.now()) {
+  if (env.once) return structuredClone(await (env.once.approvals ||= timerApprovals({ ...env, once: null }, caps, now).catch((e) => { env.once.approvals = null; throw e; })));   // one run of the timer reads them once; the uploads ask first
   const db = await reviewDb(env); if (!db) return []; await postDbOf(env); await trialDb(env);
   const day = istParts(now).day, trial = (r) => /^trial:/.test(r.reel), inQueue = (r) => !trial(r) && !!queueGap((caps[r.reel] || {}).channel), all = Object.values(await reviewRows(db, null)).filter((r) => r.state === 'approved');
   const q = all.some(inQueue) ? await marksOf(db, Object.keys(caps).filter((n) => caps[n] && queueGap(caps[n].channel))) : [], up = new Set(q.map((r) => r.id));
@@ -1264,9 +1273,10 @@ async function reviewApi(request, env, p, ctx) {
     try { return jres(await reviewOf(env, key, caps)); } catch (e) { return jres({ error: 'db-unavailable', why: String((e && e.message) || e).slice(0, 200) }, 503); } }
   if (request.method === 'GET') {
     let rows; try { rows = await reviewRows(db, null); } catch (e) { return jres({ error: 'db-unavailable', why: String((e && e.message) || e).slice(0, 200) }, 503); }
-    const reviews = {}, done = await settledOf(env, db, Object.values(rows)).catch(() => new Set());   // could not be read: every file is looked at, as before
+    const reviews = {}, done = await settledOf(env, db, Object.values(rows)).catch(() => new Set()); if (!freshAsk(request)) for (const k of matchedOf(Object.values(rows))) done.add(k);   // could not be read: every file is looked at, as before
     await Promise.all(Object.values(rows).map(async (r) => { const tg = reviewTarget(r.reel, caps), sig = done.has(r.reel) && tg ? r.sig : (r.state === 'approved' || r.state === 'rework') && tg ? await reviewSig(env, tg.reel, tg.m, tg.first) : null, v = reviewValid(r, sig, tg && tg.m);
       reviews[r.reel] = { ...(r.pass ? { pass: true } : {}), ...(r.was ? { was: r.was } : {}), state: reviewState(r, sig, tg && tg.m), day: r.day, time: r.time, note: r.note, at: r.at, valid: v.ok, why: v.ok ? '' : v.why, ...(r.state === 'approved' && !r.pass && !v.ok ? { what: sigDiff(r.sig, sig) } : {}) }; }));
+    matchedNow(Object.values(rows), Object.keys(reviews).filter((k) => reviews[k].valid), done);
     const { results } = await db.prepare('SELECT reel, ch, act, at FROM review_log WHERE act IN (\'approve\', \'rework\') ORDER BY id').all().catch(() => ({ results: [] }));
     let queue = {}; try { const q = await queueOf(queueDb(env), caps, Object.entries(reviews).filter(([, v]) => v.valid).map(([key, v]) => ({ key, ...v })), Date.now(), true); queue = q.ch;
       for (const [k, t] of Object.entries(q.times)) Object.assign(reviews[k], t, { queued: true }); for (const k of q.over) Object.assign(reviews[k], { valid: false, why: OVER }); } catch (e) { return jres({ error: 'db-unavailable', why: String((e && e.message) || e).slice(0, 200) }, 503); }
@@ -1934,8 +1944,8 @@ async function autoApi(request, env) {
     else return jres({ error: 'bad-request' }, 400);
   }
   try {
-  const caps = await captionsOf(env), approvals = await listApprovals(env, caps), now = Date.now(), es = autoEntries(approvals, caps).filter((e) => autoWindow(e, AUTO_CONFIG).to > now - DAY_MS);
-  const st = await autoState(env, db, es.map((e) => e.reel), approvals);
+  const caps = await captionsOf(env), now = Date.now(), approvals = await listApprovals(env, caps, now, !freshAsk(request)), es = autoEntries(approvals, caps).filter((e) => autoWindow(e, AUTO_CONFIG).to > now - DAY_MS);
+  const st = await autoState({ ...env, REELS: null }, db, es.map((e) => e.reel), approvals); for (const e of es) st.video[e.reel] = true;   // a valid approval means its film was found a moment ago: the store isn't asked again (the names are needed for the posted marks)
   const reels = es.map((e) => {
     const c = AUTO_CONFIG.channels[e.ch] || {}, m = caps[e.reel] || {}, row = e.trial ? st.trials[e.tday] : st.rows[e.reel], w = autoWindow(e, AUTO_CONFIG), id = e.trial ? e.key : e.reel;
     const p = autoPostPlan(Math.min(Math.max(now, w.due), w.to), AUTO_CONFIG, caps, st).find((x) => x.key === e.key);
