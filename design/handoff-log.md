@@ -6153,3 +6153,4 @@ showreel-c3-why-escalator-brushes (Blender finish run 51511564870, 26.0 s, 38,63
 - 29 Dec (app thread): new re.toggle films can go up without his OK once the re.toggle audit is done: one line per exact film in design/no-ok.json, switched off for now (design/auto-post.md "Without an OK").
 - 30 Dec (app thread): re.toggle No 47, High tide, for Sat 2 Jan 1 PM; looked at by the coordinator (showreel-toggle-47-hightide).
 - 30 Dec (app thread): re.toggle No 44, Gravity, for Tue 5 Jan 1 PM; looked at by the coordinator (showreel-toggle-44-gravity).
+- 31 Dec (thread "Run Turns Out (ongoing)"): new film No 21, why the truck driver can't see you (showreel-c3-why-truck-blind, hidden, for Sun 3 Jan; once approved, oil fire moves to Thu 7 Jan and popcorn drops out): a place from above with small people, first film of this kind on the channel.
