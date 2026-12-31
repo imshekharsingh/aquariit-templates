@@ -8,6 +8,11 @@ Format (at most 6 lines):
 
 
 
+## 31 Dec 2026 ~06:15 IST · claude/project-thread-0r1w9w · Morning audit: does the first picture move, and a false alarm gone
+- scripts/qa/opening-move.py: by hand on a film, says how much of the picture changes in each half second up to 3 s. It reports, it never blocks and isn't wired into any check. Why and numbers: design/experiments.md 31 Dec, design/archive/grade-ledger.md.
+- post-state.mjs called today's picture post "no video in R2": a picture post now counts as ready when all its pictures are stored (missingFile in scripts/reel-match.mjs, tested in caption-room-test).
+- No new reference. No web build due: main films are planned to 14 Jan, trials to 13 Jan.
+
 ## 30 Dec 2026 ~23:35 IST · app thread · re.toggle: two films held, Snooze at 7 AM
 - "Snooze" goes up Thu 31 Dec 07:00 instead of 13:00 (client yes, 31 Dec 00:12 IST); only its time changed.
 - "Mark all as read" (was Thu 31 Dec 07:00) and "Lock" (was Fri 1 Jan 13:00) held: `queueFrom` 31 Jan, the film, cover and words untouched, so the client's approvals stay valid. Why: both stand motionless for 2-3 s (audit of 30 Dec, coordinator's decision). Those two times stay empty. To put one back: queueFrom to its time.
