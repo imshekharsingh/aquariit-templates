@@ -6,6 +6,7 @@ name: Blender finish
 # only once the client has approved the reel, or (24 Dec 2026) a snd_*.py that makes the mix here from the voice take in run voice_run's log, so no
 # sound file is published and a change to an effect is an edit and a re-run,
 # or `private`: the sound that the "Blender sound" workflow checked and left in the bucket (v/ver/showreel-<name>-sound.flac). Run by hand: Actions -> Blender finish.
+# Since 31 Dec 2026 only the changed seconds are new in a film that was stored before: the log says CHANGED and which seconds.
 run-name: "Blender finish · ${{ inputs.name }}"
 on:
   workflow_dispatch:
@@ -48,7 +49,8 @@ jobs:
       - name: Tools
         run: |
           npm ci --no-audit --no-fund >/dev/null
-          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg fonts-inter python3-pil python3-numpy python3-scipy >/dev/null
+          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg fonts-inter python3-pil python3-numpy python3-scipy python3-pip >/dev/null
+          /usr/bin/python3 -m pip install -q --break-system-packages av==19.1.0
       - name: Captions and sound
         env:
           GH_TOKEN: ${{ github.token }}
@@ -75,6 +77,10 @@ jobs:
             bash scripts/r2.sh get "v/ver/showreel-$NAME-sound.flac" "$mix" && [ -s "$mix" ] || { echo "::error::no checked sound for $NAME in the bucket: run Blender sound first"; exit 1; }
           fi
           /usr/bin/python3 scripts/blender/finish.py silent.mp4 "scripts/blender/$CAPTIONS" "$mix" final.mp4
+          # a film that is already stored keeps every second that did not change, data for data (scripts/join-part.py, 31 Dec 2026); a film of another length stays as made here
+          if bash scripts/r2.sh get "v/showreel-$NAME.mp4" stored.mp4 >/dev/null 2>&1 && [ -s stored.mp4 ]; then
+            if /usr/bin/python3 scripts/join-part.py stored.mp4 final.mp4 joined.mp4 --sound new; then mv joined.mp4 final.mp4; else echo "::notice::not joined into the stored film: the whole film is new, look at all of it"; fi
+          fi
           ffmpeg -hide_banner -nostats -i final.mp4 -af ebur128=peak=true -f null - 2>&1 | grep -E '^ +(I|Peak):'
           # how much each frame differs from the one before (numbers only, no picture): a cut is one tall number; a bad join shows as a tall number where there is no cut
           ffmpeg -hide_banner -loglevel error -i final.mp4 -an -vf "scale=270:-2,signalstats,metadata=print:key=lavfi.signalstats.YDIF:file=-" -f null - | awk -F= '/YDIF/{v[n++]=$2} END{printf "STEP PER FRAME:"; for(i=0;i<n;i++) printf " %.1f",v[i]; print ""; printf "TALL STEPS:"; for(i=1;i<n-1;i++) if(v[i]>.5 && v[i]>2.5*v[i-1] && v[i]>2.5*v[i+1]) printf " %d=%.1f",i,v[i]; print ""}'
