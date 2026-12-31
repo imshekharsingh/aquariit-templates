@@ -65,6 +65,13 @@
       "at": "2026-12-31T07:07:22.451Z",
       "how": "pictures checked by the studio, sound not listened to",
       "passed": "I looked at both myself on 31 Dec and passed them for Mon 4 Jan, 1 PM IST: the sneakers film (52), stored copy sha256 9eaf0b06d7e2, and its cover (both sneakers stepping from the wooden floor into the snow, label January). On pictures, not heard."
+    },
+    {
+      "reel": "showreel-toggle-53-redwool",
+      "sig": "v1798713690282.c1798713680408.t18cikyx",
+      "at": "2026-12-31T11:12:13.541Z",
+      "how": "pictures checked by the studio, sound not listened to",
+      "passed": "RED WOOL (53): PASSED for posting, Tue 5 Jan, 7 AM IST. Film: yes, I passed exactly this one, folder copy e4350e30c6d0310a; your comparison covers the stored 323b65fa95dae5df. Cover: if the stored cover shows the same picture pixel for pixel as 9bfc5b9b30a0736d, my yes covers it (it does: stored df340ce96dec79b7, decoded pictures identical). I have not heard the sound."
     }
   ]
 }
