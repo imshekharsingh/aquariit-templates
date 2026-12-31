@@ -8,6 +8,10 @@ Format (at most 6 lines):
 
 
 
+## 31 Dec 2026 ~11:20 IST · claude/linkedin-posts · The studio sets the time, his OK stays
+- design/slot-times.json + src/slot-times.js + scripts/slot-times.mjs: a film's time or day can be moved and his OK stays; a channel can have its time by date (upload-time test, 2 to 16 January). It never releases a film. Notes: design/auto-post.md "The studio sets the time".
+- re.toggle: one film a day from Sat 2 Jan; the older lamp, Gravity and Sparrows wait without a date, lamp 37b asks for his OK for Sun 3 Jan 4 PM.
+
 ## 31 Dec 2026 ~10:30 IST · claude/project-thread-bauu45 · One Last Thing Nº 25, "Four hundred days"
 - New Blender film (scripts/blender/story_days, showreel-story-25-days): two friends who don't talk, but send one picture a night. Hidden and without a date; the full film comes from the render queue. Planned for Mon 4 Jan in place of the red glove once it is approved.
 

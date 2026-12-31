@@ -3479,7 +3479,7 @@
    "#gadgets"
   ],
   "style": {
-   "lengthS": 24.0,
+   "lengthS": 24,
    "wordsPerS": 2.4,
    "shotChanges": 0,
    "hookType": "question",
@@ -3526,7 +3526,7 @@
   "palette": "black",
   "style": {
    "lengthS": 12,
-   "wordsPerS": 3.0,
+   "wordsPerS": 3,
    "shotChanges": 0,
    "hookType": "question",
    "look": "dark",
@@ -3570,7 +3570,7 @@
   "palette": "black",
   "style": {
    "lengthS": 16.4,
-   "wordsPerS": 3.0,
+   "wordsPerS": 3,
    "shotChanges": 0,
    "hookType": "question",
    "look": "dark",
@@ -3617,7 +3617,7 @@
   "palette": "black",
   "style": {
    "lengthS": 20.8,
-   "wordsPerS": 3.0,
+   "wordsPerS": 3,
    "shotChanges": 0,
    "hookType": "question",
    "look": "dark",
@@ -3794,7 +3794,7 @@
    "#techexplained"
   ],
   "style": {
-   "lengthS": 16.0,
+   "lengthS": 16,
    "wordsPerS": 2.25,
    "shotChanges": 3,
    "hookType": "contrast",
@@ -3841,7 +3841,7 @@
    "#techexplained"
   ],
   "style": {
-   "lengthS": 16.0,
+   "lengthS": 16,
    "wordsPerS": 2.25,
    "shotChanges": 3,
    "hookType": "myth-broken",
@@ -4264,7 +4264,7 @@
    "#cybersecurity"
   ],
   "style": {
-   "lengthS": 18.0,
+   "lengthS": 18,
    "wordsPerS": 2.5,
    "shotChanges": 0,
    "hookType": "question",
@@ -4349,7 +4349,7 @@
    "R-ref 1 Dec: first-second checklist A7"
   ],
   "style": {
-   "lengthS": 19.0,
+   "lengthS": 19,
    "wordsPerS": 2.7,
    "shotChanges": 0,
    "hookType": "claim",
@@ -5450,7 +5450,7 @@
    "#cables"
   ],
   "style": {
-   "lengthS": 17.0,
+   "lengthS": 17,
    "wordsPerS": 2.1,
    "shotChanges": 0,
    "hookType": "claim",
@@ -5642,7 +5642,7 @@
    "source": "plan"
   },
   "cover": {
-   "t": 17.0,
+   "t": 17,
    "lines": [
     "No battery.",
     "One tap pays."
@@ -6184,7 +6184,7 @@
    "firstSecondTension": "yes",
    "hero": "a justified text column whose gaps are measured, then reflows with hyphens",
    "hookType": "question",
-   "lengthS": 22.0,
+   "lengthS": 22,
    "look": "dark",
    "payoff": "tip",
    "shotChanges": 0,
@@ -6202,7 +6202,7 @@
   "about": "iPhone copying videos slowly over USB-C? The cable in the box only does USB 2 (480 Mb/s); iPhone Pro ports do up to 10 Gb/s with a 10 Gb/s cable.",
   "concept": "an iPhone copying 214 videos crawls on the box cable; x-rays show one lane lit in the cable and five in the port; a look-alike 10 Gb/s cable goes in and the copy races to Done",
   "cover": {
-   "t": 1.0,
+   "t": 1,
    "lines": [
     "iPhone copying slow?",
     "Blame the cable."
@@ -6254,7 +6254,7 @@
   "about": "Instagram and IndiGo broke on Monday 14 Dec. IndiGo's side: an Azure storage program (the Host Agent) stopped, servers and databases froze, 287 of 2,253 flights were cancelled.",
   "concept": "a departures board flips to CANCELLED; a boarding pass rises, pops an Azure cloud that opens into a storage rack; a drive slides out, its host-agent gear stutters, cracks and won't restart; the world freezes; 287 counts in",
   "cover": {
-   "t": 1.0,
+   "t": 1,
    "lines": [
     "Monday broke",
     "Instagram and IndiGo."
@@ -6380,7 +6380,7 @@
    "firstSecondTension": "yes",
    "hero": "a glossy app window whose three-dots menu is sliced by the window edge, then flips to the side with room",
    "hookType": "claim",
-   "lengthS": 24.0,
+   "lengthS": 24,
    "look": "dark",
    "payoff": "tip",
    "shotChanges": 0,
@@ -6399,7 +6399,7 @@
   "about": "Lift door buttons: open and close are the same shapes turned around, so people press the wrong one; a word next to the symbol fixes it (NN/g Icon Usability).",
   "concept": "a dark bronze lift button plate on bright stone doors; the doors shut on the wrong press; the close symbol lifts and turns into open; OPEN is written beside the button and the doors bounce open",
   "cover": {
-   "t": 1.0,
+   "t": 1,
    "lines": [
     "Which one",
     "opens the door?"
@@ -6877,7 +6877,7 @@
   "style": {
    "hookType": "claim",
    "lengthS": 21.85,
-   "wordsPerS": 2.0,
+   "wordsPerS": 2,
    "shotChanges": 0,
    "look": "light",
    "hero": "a pole of four stacked parking signs, then one week-grid parking sign in the same spot",
@@ -7069,7 +7069,7 @@
   "style": {
    "hookType": "claim",
    "lengthS": 17.65,
-   "wordsPerS": 2.0,
+   "wordsPerS": 2,
    "shotChanges": 0,
    "look": "light",
    "hero": "a snack machine's B2 tag rail between a row of bags and a row of cans",
@@ -7216,7 +7216,7 @@
    "firstSecondTension": "yes",
    "hero": "a phone recipe page whose Show all 8 steps link throws the page back to the dish photo; it becomes a lit mint button and the steps slide out right where you are",
    "hookType": "contrast",
-   "lengthS": 22.0,
+   "lengthS": 22,
    "look": "dark",
    "payoff": "tip",
    "shotChanges": 0,
@@ -7358,7 +7358,7 @@
    "firstSecondTension": "yes",
    "hero": "a restaurant menu page that stretches and snaps back under a pinch, is clamped by its viewport tag, then zooms down to the prices once the two settings are deleted",
    "hookType": "question",
-   "lengthS": 22.0,
+   "lengthS": 22,
    "look": "dark",
    "payoff": "tip",
    "shotChanges": 0,
@@ -7619,7 +7619,7 @@
  "showreel-92-kbcover": {
   "channel": "web",
   "postOn": "2027-01-09",
-  "postAt": "14:00",
+  "postAt": "20:30",
   "caption": "Phone keyboard covers the button on your website? ⌨️ On Android, Chrome stopped shrinking the page when the keyboard opens, so a button fixed to the bottom of the screen ends up under it.\n\nAdd interactive-widget=resizes-content to your viewport tag. The page now ends at the top of the keyboard, and the button rides right above it.\n\n(Chrome on Android, since version 108. iPhone Safari doesn't read this setting.)\n\nLet the keyboard resize the page.\n\nSend this to whoever built your checkout.\nFollow for a one-line fix every day.\nWhat should we fix next? Tell us what bugs you on your phone 👇",
   "aiLabel": false,
   "about": "On a phone checkout, the on-screen keyboard covers the fixed Continue button because Chrome on Android (from version 108) resizes only the visual viewport for the keyboard, so position: fixed elements stay in place under it (developer.chrome.com/blog/viewport-resize-behavior). interactive-widget=resizes-content in the viewport tag resizes the page too, so the button sits right above the keyboard.",
@@ -7646,7 +7646,7 @@
    "firstSecondTension": "yes",
    "hero": "a phone checkout page whose Continue button hides under the keyboard until the page is told to shrink for it",
    "hookType": "question",
-   "lengthS": 20.0,
+   "lengthS": 20,
    "look": "dark",
    "payoff": "tip",
    "shotChanges": 0,
@@ -8836,7 +8836,7 @@
    "image": "scripts/cover/art/showreel-c3-why-escalator-brushes.jpg"
   },
   "style": {
-   "lengthS": 26.0,
+   "lengthS": 26,
    "wordsPerS": 2.6,
    "shotChanges": 4,
    "hookType": "claim",
@@ -9028,7 +9028,7 @@
    }
   ],
   "style": {
-   "lengthS": 25.0,
+   "lengthS": 25,
    "wordsPerS": 2.6,
    "shotChanges": 0,
    "hookType": "claim",
@@ -9247,7 +9247,7 @@
    }
   ],
   "style": {
-   "lengthS": 24.0,
+   "lengthS": 24,
    "wordsPerS": 2.8,
    "shotChanges": 0,
    "hookType": "claim",
@@ -9423,7 +9423,7 @@
    "firstSecondTension": "yes",
    "hero": "a cabin page that slides off the table under one swipe too many",
    "hookType": "question",
-   "lengthS": 17.0,
+   "lengthS": 17,
    "look": "dark",
    "payoff": "tip",
    "shotChanges": 0,
@@ -9810,7 +9810,7 @@
  "showreel-107-innerradius": {
   "channel": "web",
   "postOn": "2027-01-11",
-  "postAt": "14:00",
+  "postAt": "20:30",
   "hidden": true,
   "caption": "Rounded corners on a photo card look a bit off? 🔘 The card and the photo inside it have the same radius, so it should match. It doesn't.\n\nTwo equal curves, one inside the other, have different centres. With a 20 px gap, the corner opens up to 28 px.\n\nTake the gap off the inner radius:\n\n.photo {\n  border-radius: calc(60px - 20px);\n}\n\nOuter radius minus the gap. Both curves now share one centre, so the gap is 20 px all the way round. If the gap is bigger than the outer radius, use 0.\n\nWorks on cards, buttons and photos.\n\nSource: MDN, border-radius and calc().\n\nSend this to whoever draws your cards.\n\nFollow for a one-line fix every day.\nDid you spot the corner before the red showed up? yes or no 👇",
   "aiLabel": false,
@@ -10288,7 +10288,7 @@
    }
   ],
   "style": {
-   "lengthS": 24.0,
+   "lengthS": 24,
    "wordsPerS": 2.7,
    "shotChanges": 0,
    "hookType": "claim",
@@ -10693,7 +10693,7 @@
   "title": "New laptop, or just a new drive?",
   "note": "24 Dec 2026, thread 'Build the power bank Tech reel': made in Blender (scripts/blender/newdrive.py, artwork in gear/, words in newdrive.captions.json). Uploads only on the client's approval in the app.",
   "postOn": "2027-01-04",
-  "postAt": "14:00",
+  "postAt": "20:30",
   "hidden": false,
   "aiLabel": false,
   "caption": "Slow laptop? An SSD upgrade may be all it needs. Check before you buy a new one. 💻\n\nOlder laptops may still have a hard drive: a tiny arm reads a spinning disk, and everything waits for it. An SSD has no moving parts. In a 2019 test of 38 laptops, paid for by Microsoft, everyday models with an SSD started in 16 seconds on average, those with a hard drive in 47.\n\nCheck yours on Windows: Task Manager > Performance > Disk. It says HDD or SSD.\n\nHDD: back up first, then change the drive, if your laptop lets you. Look up your exact model: some thin laptops have no drive you can change. A repair shop can do it too. SSD prices went up in 2026, so compare before you buy.\nAlready an SSD: a new one won't help much.\nOn a Mac? Macs from the last several years already have an SSD.\nCan't run Windows 11? Then a new drive won't fix that. Microsoft's PC Health Check app tells you.\n\nSources: Principled Technologies, Which?, Dell. Not sponsored. The laptops in the video are our own models.\n\nFollow for the check to do before you pay.\nCheck yours now: Task Manager > Performance > Disk. HDD or SSD, what does yours say? 👇",
@@ -11062,7 +11062,7 @@
    "payoff": "tip",
    "shotChanges": 0,
    "source": "plan",
-   "wordsPerS": 3.0
+   "wordsPerS": 3
   },
   "looked": {
    "ok": true,
@@ -11181,7 +11181,7 @@
   "channel": "web",
   "engine": "blender",
   "postOn": "2027-01-05",
-  "postAt": "13:00",
+  "postAt": "20:30",
   "hidden": true,
   "caption": "Website text gets bigger when you turn your phone? 🍚 Upright the recipe fits. Sideways the words swell and the last step falls off the screen.\n\nSome phone browsers make text bigger in wide blocks, to help you read pages that were never made for a phone. Yours was, so tell it to leave the size alone.\n\nhtml { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }\n\nKeep the -webkit- line for the iPhone. And use 100%, not none: in some browsers none has stopped people from zooming the text.\n\nSend this to someone who cooks from their phone.\n\nFollow for a one-line fix every day.\nWhich bug should we fix next? Tell us in the comments 👇",
   "aiLabel": false,
@@ -11363,7 +11363,7 @@
    "water sounds"
   ],
   "style": {
-   "lengthS": 9.0,
+   "lengthS": 9,
    "hero": "glass switch with a moon-lit stone knob over dark water",
    "look": "dark teal water, one warm moon light"
   },
@@ -11407,7 +11407,7 @@
    "ice sounds"
   ],
   "style": {
-   "lengthS": 9.0,
+   "lengthS": 9,
    "hero": "knurled steel thermostat dial",
    "look": "dark blue glass, real window frost, warm room behind"
   },
@@ -11450,7 +11450,7 @@
    "relaxing video"
   ],
   "style": {
-   "lengthS": 8.0,
+   "lengthS": 8,
    "hero": "round glass play and pause button",
    "look": "dark rain, coral light in the glass"
   },
@@ -11585,7 +11585,7 @@
    "ui design"
   ],
   "style": {
-   "lengthS": 6.0,
+   "lengthS": 6,
    "hero": "thick glass brightness slider, filled with amber light",
    "look": "night blue to rose to lilac day; sun through a window with leaf shadows"
   },
@@ -11635,7 +11635,7 @@
    "ui design"
   ],
   "style": {
-   "lengthS": 7.0,
+   "lengthS": 7,
    "hero": "black metal camera lens with a ribbed focus ring",
    "look": "near black, blue and warm city light"
   },
@@ -11776,7 +11776,7 @@
    "ui design"
   ],
   "style": {
-   "lengthS": 7.0,
+   "lengthS": 7,
    "hero": "round glass undo button that fills with ink",
    "look": "slate grey water, crimson ink"
   },
@@ -12032,7 +12032,7 @@
   "title": "Is a 4K TV worth it?",
   "note": "24 Dec 2026, thread 'Rethink the Tech channel': made in Blender. Uploads only on the client's approval in the app.",
   "postOn": "2027-01-08",
-  "postAt": "14:00",
+  "postAt": "20:30",
   "hidden": false,
   "aiLabel": false,
   "caption": "Is a 4K TV worth it? It depends on how far away you sit.\n\nOn a 55 inch TV, the average eye stops seeing the difference between 4K and plain HD at about 11 feet (3.4 m).\n\nTry it before you buy:\n1. Measure from your eyes on the couch to the screen.\n2. Closer than about 11 feet on a 55 inch? You can see the extra detail.\n3. Further away? Put the money into a bigger screen or a better picture.\n\nMost TVs this size are 4K already, so this matters most when you're asked to pay extra, for 8K for example, or when you're picking a size. And detail isn't everything: contrast, brightness and colour count too.\n\nWhere the number comes from: a 2025 University of Cambridge and Meta study measured the average eye at 94 pixels per degree for black and white detail. We worked out 11 feet from that for a 55 inch HD screen. Sharp eyes can see a little further, and the study used very fine test patterns, not films.\n\nFollow for a gadget question before you buy it.\nMeasure yours now, from your eyes to the screen. How far away do you sit? 👇",
@@ -12138,7 +12138,7 @@
   "title": "Air fryer, or your own oven?",
   "note": "24 Dec 2026, thread 'Rethink the Tech channel': made in Blender. Uploads only on the client's approval in the app.",
   "postOn": "2027-01-06",
-  "postAt": "14:00",
+  "postAt": "20:30",
   "hidden": false,
   "aiLabel": false,
   "caption": "Air fryer vs oven: is an air fryer worth it? Check your oven first. 🍟\n\nAn air fryer is a small oven with a strong fan. If your oven has a fan setting, you can get close to the same crisp:\n1. Look for the fan symbol on the dial or in the menu.\n2. Put the food on a wire rack over a tray, so the air gets underneath.\n3. One layer only. A pile steams.\n\nCooking for one or two? The air fryer still wins on time and energy. In one Which? test, a portion of chips took 23 minutes and 0.29 kWh in an air fryer, against 33 minutes and 0.86 kWh in an oven.\n\nCooking for a family, or several dishes at once? The oven does it in one go.\n\nNot sponsored. The air fryer and the oven are our own models.\nSources: Which?, CHOICE and Breville, read 24 Dec 2026.\n\nFollow for more straight gadget answers.\nLook at your oven now: is there a small fan symbol on the dial or in the menu? 👇",
@@ -12843,7 +12843,7 @@
  "showreel-135-popcornpick": {
   "channel": "web",
   "postOn": "2027-01-07",
-  "postAt": "14:00",
+  "postAt": "20:30",
   "hidden": false,
   "caption": "You pick a popcorn size, and the whole menu shifts 🍿 The one you picked gets a border, and a border is part of the box. So the box grows, and everything below it moves.\n\nBorder vs outline: use an outline here.\n\n.card.picked {\n  outline: 3px solid gold;\n}\n\nAn outline never takes up space, so nothing has to move. It follows your rounded corners too.\n\nKeep a different outline for keyboard focus, so people can still tell the two apart.\n\nWorks on sizes, plans and photos.\n\nSource: MDN, outline.\n\nSend this to whoever built your shop.\n\nFollow for a one-line fix every day.\nWhich should we fix first: the Send button you tap twice, or FAQ answers that pile up? 👇",
   "aiLabel": false,
@@ -13163,7 +13163,7 @@
    "ui design"
   ],
   "style": {
-   "lengthS": 7.0,
+   "lengthS": 7,
    "hero": "white radio scale with an orange needle",
    "look": "periwinkle blue turning to warm orange, one satin surface"
   },
@@ -13210,7 +13210,7 @@
    "ui design"
   ],
   "style": {
-   "lengthS": 8.0,
+   "lengthS": 8,
    "hero": "round bass dial with a crown of black liquid inside",
    "look": "glossy black on orange, turning pink, lilac and pale blue"
   },
@@ -13280,7 +13280,7 @@
  "showreel-130-biketen": {
   "channel": "web",
   "postOn": "2027-01-05",
-  "postAt": "14:00",
+  "postAt": "20:30",
   "hidden": false,
   "caption": "Your number still jumps at 10? 🚲 tabular-nums isn't enough: it gives every digit the same width, but 10.1 has one digit more than 9.9. So whatever stands beside it moves.\n\nKeep room for the longest number, and line it up on the right:\n\n.speed {\n  display: inline-block;\n  font-variant-numeric: tabular-nums;\n  min-width: 4ch;\n  text-align: right;\n}\n\nKeep the inline-block: min-width does nothing on a plain span.\n\n1ch is as wide as a zero, so count the characters: 10.1 is four. Expecting 100.0? Use 5ch.\n\nWorks on speeds, prices and scores.\n\nSource: MDN, min-width and the ch unit.\n\nYou asked for this one under our number wiggle reel. Thank you!\n\nSend this to whoever built your app.\n\nFollow for a one-line fix every day.\nWhat should we fix next? Tell us what bugs you on your phone 👇",
   "aiLabel": false,
@@ -14173,7 +14173,7 @@
   "title": "Dark photos? You may not need a new phone",
   "note": "27 Dec 2026, thread 'Rethink the Tech channel': made in Blender. Uploads only on the client's approval in the app.",
   "postOn": "2027-01-02",
-  "postAt": "14:00",
+  "postAt": "20:30",
   "hidden": false,
   "aiLabel": false,
   "caption": "Dark, grainy night photos? Try night mode before you buy a new phone. 🌙\n\nHow to use it:\n1. It turns on by itself when the light is low. iPhone: 11 and most later models. Pixel: it is called Night Sight.\n2. Lean the phone on something steady, like a cup.\n3. Tap once and wait until it has finished.\n4. Still too dark on an iPhone? Open the night mode button and slide the timer to Max. It then collects light for longer.\n\nGood to know:\nPeople who move will still look blurry, so ask them to hold still too.\nCandle flames can turn out plain white.\nThe iPhone SE models have no night mode, and neither do many older phones.\n\nThe photos in the video are drawn to show the difference. Your results depend on your phone and the light.\n\nNot sponsored. Sources: Apple Support and Google Pixel Camera Help.\n\nFollow for more straight gadget answers.\nTry it tonight: turn the lights low and lean your phone on a cup. Does night mode come on by itself? 👇",
@@ -14432,7 +14432,7 @@
    }
   ],
   "style": {
-   "lengthS": 16.0,
+   "lengthS": 16,
    "wordsPerS": 2.4,
    "shotChanges": 4,
    "hookType": "question",
@@ -14474,7 +14474,7 @@
    "ui design"
   ],
   "style": {
-   "lengthS": 6.0,
+   "lengthS": 6,
    "hero": "large pill switch on a wall of turning tiles",
    "look": "ivory turning to midnight blue, coral edges while the tiles turn"
   },
@@ -14617,7 +14617,7 @@
    "satin cloth simulation"
   ],
   "style": {
-   "lengthS": 8.0,
+   "lengthS": 8,
    "hero": "large white switch in front of a yellow satin curtain",
    "look": "butter yellow satin on one plain blue wall"
   },
@@ -14663,7 +14663,7 @@
    "ui design"
   ],
   "style": {
-   "lengthS": 10.0,
+   "lengthS": 10,
    "hero": "a drop of soft jelly with a refresh arrow in it",
    "look": "glossy pink jelly that turns sky blue"
   },
@@ -14709,7 +14709,7 @@
    "ui design"
   ],
   "style": {
-   "lengthS": 10.0,
+   "lengthS": 10,
    "hero": "a glass battery filling with honey",
    "look": "night blue that turns to gold"
   },
@@ -14755,7 +14755,7 @@
    "satisfying 3d animation"
   ],
   "style": {
-   "lengthS": 8.0,
+   "lengthS": 8,
    "hero": "a graphite flip clock at 23:59",
    "look": "quiet graphite with one candle-gold light"
   },
@@ -14803,7 +14803,7 @@
    "ui design"
   ],
   "style": {
-   "lengthS": 10.0,
+   "lengthS": 10,
    "hero": "one large clear drop of water on a page",
    "look": "white paper, black letters, clear water"
   },
@@ -14849,7 +14849,7 @@
    "ui design"
   ],
   "style": {
-   "lengthS": 8.0,
+   "lengthS": 8,
    "hero": "nine glossy red blisters on a pale sheet",
    "look": "glossy red on warm white"
   },
@@ -14896,7 +14896,7 @@
    "ui design"
   ],
   "style": {
-   "lengthS": 8.0,
+   "lengthS": 8,
    "hero": "a flat heart that fills into a glossy red balloon",
    "look": "cream that warms to coral, glossy red"
   },
@@ -14989,7 +14989,7 @@
    "ui design"
   ],
   "style": {
-   "lengthS": 11.0,
+   "lengthS": 11,
    "hero": "a small soft cloud and the sun in a pane of glass",
    "look": "night blue wall that warms to apricot, clean blue sky"
   },
@@ -15081,7 +15081,7 @@
    "ui design"
   ],
   "style": {
-   "lengthS": 8.0,
+   "lengthS": 8,
    "hero": "two soft milky drops on a lilac surface",
    "look": "lilac that warms to coral, orange liquid"
   },
@@ -15127,7 +15127,7 @@
    "ui design"
   ],
   "style": {
-   "lengthS": 9.0,
+   "lengthS": 9,
    "hero": "a white china ball in a deep groove",
    "look": "sky blue wall, orange paint"
   },
@@ -15173,7 +15173,7 @@
    "ui design"
   ],
   "style": {
-   "lengthS": 9.0,
+   "lengthS": 9,
    "hero": "a ring of thick blue paint in a groove",
    "look": "cobalt blue on yellow"
   },
@@ -15383,7 +15383,7 @@
  "showreel-122-barhide": {
   "channel": "web",
   "postOn": "2027-01-03",
-  "postAt": "14:00",
+  "postAt": "20:30",
   "hidden": false,
   "caption": "You're about to tap \"Book a room\", and the button slips away from your thumb 📱 On a phone, the browser's bar shrinks as you scroll down. 100dvh follows it, so your photo grows at that moment and everything on it moves.\n\nOn the iPhone we tested, the button slipped 40 px in one jump.\n\nUse the height with the bar showing:\n\n.photo {\n  height: 100svh;\n}\n\nIt never changes, so nothing moves: 0 px in the same test. The trade: once the bar is small, a strip of the next section shows below your photo.\n\nIn November we told you to use 100dvh. It fits the screen, but it moves while people scroll, so for a photo with a button on it, we'd pick svh.\n\nWorks on heroes, popups and menus.\n\nSource: MDN, viewport units.\n\nSend this to whoever uses 100dvh.\n\nFollow for a one-line fix every day.\nWhich bug should we fix next? Tell us in the comments 👇",
   "aiLabel": false,
@@ -15432,7 +15432,7 @@
  "showreel-152-thumbmiss": {
   "channel": "web",
   "postOn": "2027-01-03",
-  "postAt": "14:00",
+  "postAt": "20:30",
   "hidden": false,
   "caption": "You tap Book, and you call the hotel instead 📱 It isn't your thumb. While you scroll, the browser's bar shrinks, and on many pages the photo at the top grows into the free space. Everything at its foot jumps down, just as you tap.\n\nOn the iPhone we tested, the button moved 40 px in one jump.\n\nIf you built it, one value fixes it. The usual height for a full-screen photo is 100dvh, and it follows the bar. This one ignores it:\n\n.photo {\n  height: 100svh;\n}\n\nIn the same test the button moved 0 px. The trade: once the bar is small, a strip of the next section shows below your photo.\n\nIn November we told you to use 100dvh. For a photo with buttons on it, we'd pick svh now.\n\nWorks in every major browser.\n\nSource: MDN, viewport units.\n\nFollow for a one-line fix every day.\nWhat did you last tap by accident? 👇",
   "aiLabel": false,
@@ -15644,7 +15644,7 @@
    "satisfying 3d animation"
   ],
   "style": {
-   "lengthS": 15.0,
+   "lengthS": 15,
    "hero": "a tall vase in a still life with a marble rolling round a white bowl",
    "look": "warm pearl ground, dusty blue and terracotta"
   },
@@ -15765,10 +15765,10 @@
  "showreel-toggle-37-sketch-lamp": {
   "channel": "toggle",
   "title": "From sketch to light",
-  "note": "27 Dec 2026: made by thread 'Run re.toggle (ongoing)'. Film made by toggle-film.yml. Uploads only on the client's approval in the app.",
-  "postOn": "2027-01-02",
-  "postAt": "16:00",
-  "hidden": false,
+  "note": "27 Dec 2026: made by thread 'Run re.toggle (ongoing)'. Film made by toggle-film.yml. Uploads only on the client's approval in the app. 31 Dec 2026: waits without a date, film and any approval kept (one film a day on re.toggle from Sat 2 Jan, client 31 Dec).",
+  "postOn": null,
+  "postAt": null,
+  "hidden": true,
   "aiLabel": false,
   "igAiLabel": true,
   "caption": "One pencil line, and it ends up lighting the room.\n\nA desk lamp goes from a sketch to an exploded view to its first evening, in a satisfying 3D animation. The lamp and its brand are made up.\n\nWhat should we draw next?\n\nSound on. Follow for more everyday moments, made beautiful.",
@@ -15807,16 +15807,13 @@
   "askNote": "Play it with sound; nobody has heard it. Since the version you liked, the brand name changed from nolm (a real shop) to hovlen, and three sounds were replaced.",
   "slotNote": "27 Dec 2026: re.toggle runs at least five pieces a day from Tue 29 Dec, every two hours (client, 27 Dec 19:36 IST). The studio uploads it, so no push reminder.",
   "noReminder": true,
-  "onlyOn": "2027-01-02",
-  "queueFrom": "2027-01-02 16:00",
-  "standsInFor": "showreel-toggle-37b-sketch-lamp",
   "queueNo": 99
  },
  "showreel-toggle-37b-sketch-lamp": {
   "channel": "toggle",
   "title": "From sketch to light",
   "note": "31 Dec 2026: the lamp film with a new opening, made by thread 'Run re.toggle (ongoing)' after the audit of 30 Dec. Film made by toggle-film.yml. Uploads only on the client's approval in the app.",
-  "postOn": "2027-01-02",
+  "postOn": "2027-01-03",
   "postAt": "16:00",
   "hidden": false,
   "aiLabel": false,
@@ -15857,8 +15854,8 @@
   "askNote": "You approved an earlier version. In this one the lamp clicks on right at the start, and it is shorter, 16.6 seconds instead of 20. Play it with sound; the studio can only measure sound, not hear it.",
   "slotNote": "27 Dec 2026: re.toggle runs at least five pieces a day from Tue 29 Dec, every two hours (client, 27 Dec 19:36 IST). The studio uploads it, so no push reminder.",
   "noReminder": true,
-  "onlyOn": "2027-01-02",
-  "queueFrom": "2027-01-02 16:00",
+  "onlyOn": "2027-01-03",
+  "queueFrom": "2027-01-03 16:00",
   "queueNo": 1
  },
  "showreel-toggle-38-sketch-kettle": {
@@ -16186,7 +16183,7 @@
  "showreel-132-mapglide": {
   "channel": "web",
   "postOn": "2027-01-07",
-  "postAt": "14:00",
+  "postAt": "20:30",
   "hidden": true,
   "caption": "Three small motions that make a map feel smooth 🚗\n\n1. The dot glides. The position arrives in steps, so let CSS fill the time between two of them. One new position a second? Then one second, and linear:\n.dot { transition: translate 1s linear; }\n\n2. The map moves closer before a turn\n.map { transition: scale 1s; }\n.map.turn { scale: 1.6; }\n\n3. In a tunnel the day map fades out over the night map. It never flashes\n.day { transition: opacity .6s; }\n.dark .day { opacity: 0; }\n\nThe dot is always one step behind the real car. For a delivery on its way that's fine; for driving, map kits guess ahead instead.\n\nWorks for deliveries, buses and scooters too.\n\nSource: Android Developers, Request location updates.\n\nSend these to whoever builds your app.\n\nFollow for a one-line fix every day.\nWhich app has the smoothest map? 👇",
   "aiLabel": false,
@@ -16270,7 +16267,7 @@
  "showreel-140-easylist": {
   "channel": "web",
   "postOn": "2027-01-05",
-  "postAt": "14:00",
+  "postAt": "20:30",
   "hidden": true,
   "caption": "Three small motions that make a shopping cart easy to follow 🧾\n\n1. A new row opens its own space\nli { height: 56px; overflow: hidden; transition: height .35s; }\n@starting-style { li { height: 0; } }\n\n2. A deleted row folds shut. Remove it when the fold is done\nli.gone { height: 0; }\n\n3. The total counts to its number\n@property --n { syntax: \"<integer>\"; inherits: false; initial-value: 0; }\n.total { --n: 1420; transition: --n .6s; counter-reset: n var(--n); }\n.total::after { content: counter(n); }\n\nKeep the final total as real text for screen readers, and skip the motion for people who ask for less.\n\nSources: MDN, @starting-style and @property.\n\nSend these to whoever built your shopping cart.\n\nFollow for small motions that feel good.\nWhich app has the best list? 👇",
   "aiLabel": false,
@@ -16906,7 +16903,7 @@
   ],
   "noReminder": true,
   "style": {
-   "lengthS": 20.0,
+   "lengthS": 20,
    "hero": "Two web addresses stand one above the other, both with a padlock, and one hides a zero in the word shop",
    "look": "pen drawing on cream paper, navy ink, orange for orders and problems, light blue for other visitors"
   },
@@ -16927,7 +16924,7 @@
   "title": "Electric toothbrush? You may be using it like a normal one",
   "note": "29 Dec 2026, thread 'Run Tech': made in Blender. Uploads only on the client's approval in the app.",
   "postOn": "2027-01-10",
-  "postAt": "14:00",
+  "postAt": "20:30",
   "hidden": false,
   "looked": {
    "ok": true,
@@ -17202,7 +17199,7 @@
   "title": "Tired eyes after a day on the laptop?",
   "note": "29 Dec 2026, thread 'Run Tech': made in Blender. Uploads only on the client's approval in the app.",
   "postOn": "2027-01-12",
-  "postAt": "14:00",
+  "postAt": "20:30",
   "hidden": false,
   "looked": {
    "ok": true,
@@ -17478,7 +17475,7 @@
    }
   ],
   "style": {
-   "lengthS": 22.0,
+   "lengthS": 22,
    "hero": "A person and a robot stand in front of the same page, and the robot ticks the box",
    "look": "pen drawing on cream paper, navy ink, orange for orders and problems, light blue for other visitors"
   },
@@ -17549,7 +17546,7 @@
  "showreel-142-whichcancel": {
   "channel": "web",
   "postOn": "2027-01-11",
-  "postAt": "14:00",
+  "postAt": "20:30",
   "hidden": false,
   "caption": "You want to cancel a hotel. The app asks \"Cancel this booking?\" and gives you two buttons: \"Cancel\" and \"OK\". Which one do you press? 🏨\n\n\"Cancel\" can mean two things here: cancel the booking, or close this question. So let each button say what it does.\n\nCopy these two:\n\nKeep booking\nCancel booking\n\nIt works for anything you can cancel:\n\nKeep plan / Cancel plan\nKeep order / Cancel order\n\nQuick test: cover the question and read only the buttons. If you still know what each one does, they are good.\n\nFollow for small details that make apps feel good.\nWhere did a button last confuse you? 👇",
   "aiLabel": false,
@@ -17581,7 +17578,7 @@
    "payoff": "tip",
    "shotChanges": 0,
    "source": "plan",
-   "wordsPerS": 2.0
+   "wordsPerS": 2
   },
   "cover": {
    "image": "scripts/cover/art/showreel-142-whichcancel.jpg"
@@ -17668,7 +17665,7 @@
    "satisfying 3d animation"
   ],
   "style": {
-   "lengthS": 17.0,
+   "lengthS": 17,
    "hero": "a yellow city bike with a round headlight",
    "look": "cool pale window light turning to a violet dusk, one yellow object"
   },
@@ -17833,10 +17830,10 @@
  "showreel-toggle-46-sparrows": {
   "channel": "toggle",
   "title": "Sparrows",
-  "note": "30 Dec 2026: made by thread 'Run re.toggle (ongoing)' after the re.toggle audit. Film made by toggle-film.yml.",
-  "postOn": "2027-01-03",
-  "postAt": "13:00",
-  "hidden": false,
+  "note": "30 Dec 2026: made by thread 'Run re.toggle (ongoing)' after the re.toggle audit. Film made by toggle-film.yml. 31 Dec 2026: waits without a date, film and any approval kept (one film a day on re.toggle from Sat 2 Jan, client 31 Dec).",
+  "postOn": null,
+  "postAt": null,
+  "hidden": true,
   "aiLabel": false,
   "igAiLabel": true,
   "caption": "There is always room for one more. Almost.\n\nLittle round birds squeeze onto a washing line and push each other off, in a satisfying 3D animation.\n\nWhich bird are you?\n\nSound on, every sound is a real recording. Follow for one ordinary thing a day, made beautiful.",
@@ -17875,8 +17872,7 @@
   "askNote": "Little birds push each other off a washing line, and the smallest one wins. Birds in a row may remind people of an old Pixar short; the story and the birds are ours. Play it with sound.",
   "slotNote": "30 Dec 2026: re.toggle goes up at 7, 9 and 11 AM, 1 and 5 PM (queue_slots in design/auto-post.json). The studio uploads it, so no push reminder.",
   "noReminder": true,
-  "queueNo": 7,
-  "queueFrom": "2027-01-03 13:00"
+  "queueNo": 7
  },
  "showreel-toggle-41-goodevening": {
   "channel": "toggle",
@@ -17906,7 +17902,7 @@
    "dollhouse"
   ],
   "style": {
-   "lengthS": 16.0,
+   "lengthS": 16,
    "hero": "an orange cat and fifteen small lit rooms",
    "look": "dusk to deep blue night, warm windows, orange-red accents"
   },
@@ -18020,15 +18016,16 @@
   "slotNote": "30 Dec 2026: re.toggle goes up at 7, 9 and 11 AM, 1 and 5 PM (queue_slots in design/auto-post.json). The studio uploads it, so no push reminder.",
   "noReminder": true,
   "queueNo": 8,
-  "queueFrom": "2027-01-02 13:00"
+  "queueFrom": "2027-01-02 13:00",
+  "onlyOn": "2027-01-02"
  },
  "showreel-toggle-44-gravity": {
   "channel": "toggle",
   "title": "Gravity",
-  "note": "30 Dec 2026: made by thread 'Run re.toggle (ongoing)' after the re.toggle audit. Film made by toggle-film.yml.",
-  "postOn": "2027-01-05",
-  "postAt": "13:00",
-  "hidden": false,
+  "note": "30 Dec 2026: made by thread 'Run re.toggle (ongoing)' after the re.toggle audit. Film made by toggle-film.yml. 31 Dec 2026: waits without a date, film and any approval kept (one film a day on re.toggle from Sat 2 Jan, client 31 Dec).",
+  "postOn": null,
+  "postAt": null,
+  "hidden": true,
   "aiLabel": false,
   "igAiLabel": true,
   "caption": "Somebody switched gravity off.\n\nA toy train, a street and a flock of sheep lift off the table while a whale swims by, in a satisfying 3D animation.\n\nWhat would you hold on to?\n\nSound on, every sound is a real recording. Follow for one ordinary thing a day, made beautiful.",
@@ -18067,13 +18064,12 @@
   "askNote": "Somebody switches gravity off, and a whale swims through the toy town. Play it with sound. Made after the audit, so it may go up without your OK once that is switched on. Not fit stops it.",
   "slotNote": "30 Dec 2026: re.toggle goes up at 7, 9 and 11 AM, 1 and 5 PM (queue_slots in design/auto-post.json). The studio uploads it, so no push reminder.",
   "noReminder": true,
-  "queueNo": 9,
-  "queueFrom": "2027-01-05 13:00"
+  "queueNo": 9
  },
  "showreel-156-flapboard": {
   "channel": "web",
   "postOn": "2027-01-09",
-  "postAt": "14:00",
+  "postAt": "20:30",
   "hidden": false,
   "caption": "A departures board turns row by row, so your eye catches what changed 🚉 Many apps swap the whole list at once. Your train moved from platform 4 to 7, and nothing on the screen told you.\n\nIf you built it, let each row start a little later than the one above:\n\n.row {\n  animation: arrive .3s both;\n  animation-delay: calc(var(--i) * 80ms);\n}\n@keyframes arrive {\n  from { opacity: 0; translate: 0 16px; }\n}\n\nGive each row its number in the HTML: style=\"--i: 0\", then 1, 2, 3. Keep the whole list under half a second, or people wait for it. And switch it off for visitors who asked for less motion.\n\nWorks in every major browser.\n\nSource: MDN, animation-delay.\n\nFollow for small details that make apps feel good.\nDoes your station still have a board like this? 👇",
   "aiLabel": false,
@@ -18163,7 +18159,7 @@
  "showreel-158-popcornfall": {
   "channel": "web",
   "postOn": "2027-01-07",
-  "postAt": "14:00",
+  "postAt": "20:30",
   "hidden": false,
   "caption": "You pick a popcorn size, and everything next to it moves 🍿 In many apps your pick gets a border. A border is part of the box, so the box grows and pushes the others along.\n\nIf you built it, draw an outline instead:\n\n.picked {\n  outline: 6px solid gold;\n}\n\nAn outline is painted around the box and never takes up space. It follows your rounded corners too.\n\nKeep a different outline for keyboard focus, so people can still tell the two apart.\n\nWorks in every major browser.\n\nSource: MDN, outline.\n\nFollow for small details that make apps feel good.\nSmall, medium or large? 👇",
   "aiLabel": false,
@@ -18307,7 +18303,7 @@
  "showreel-161-toastgone": {
   "channel": "web",
   "postOn": "2027-01-13",
-  "postAt": "14:00",
+  "postAt": "20:30",
   "hidden": false,
   "caption": "Deleted by mistake. Undo is right there, you reach for it, and it's gone 🍞 Designers even call this little message a toast, and often it leaves after a few seconds. (Many photo apps do keep deleted pictures in a bin for a while. Look there first.)\n\nIf you built it: a message that somebody may need to act on shouldn't have a timer.\n\n// setTimeout(hide, 4000);\nclose.onclick = hide;\n\nGive it a close button and let it stay. A timer is fine for a message like Saved, where nobody has to do anything.\n\nSource: W3C, WCAG 2.2.1, Timing adjustable.\n\nFollow for small details that make apps feel good.\nWhat did you lose because Undo was too fast? 👇",
   "aiLabel": false,
@@ -18469,7 +18465,7 @@
    "satisfying 3d animation"
   ],
   "style": {
-   "lengthS": 14.0,
+   "lengthS": 14,
    "hero": "a small red car on a glowing road",
    "look": "deep night blue, a glowing orange road, coloured light, a warm orange home"
   },
@@ -18516,7 +18512,7 @@
    "click sounds"
   ],
   "style": {
-   "lengthS": 11.0,
+   "lengthS": 11,
    "hero": "a floor of switches with one gap",
    "look": "warm cream, deep blue, orange-red accents"
   },
