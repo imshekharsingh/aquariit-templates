@@ -40,6 +40,8 @@ let cardReads = 0;
 // his LinkedIn posts (src/linkedin.js): made-up words here; LI_PKG=<folder> shows a real one in pictures that stay out of the repository
 // the day's comments for other channels (src/says.js): made-up names and words; empty except in its own test
 const SAYS = [];
+// the accounts to follow (src/follows.js): made-up names
+const FOLLOWS = []; let FO_DOWN = false;
 let LI_READS = 0, LI_DOWN = false; const LI_DONE = new Set(), LI_PKG = process.env.LI_PKG, liP = LI_PKG ? JSON.parse(readFileSync(join(LI_PKG, 'package.json'), 'utf8')) : null;
 const LI_PNG = LI_PKG ? readFileSync(join(LI_PKG, liP.image)) : Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==', 'base64');
 const LI_POSTS = [{ id: 'linkedin-post-t', version: 'v1aa', at: '2026-12-25T04:30:00.000Z', account: 'personal', text: liP ? liP.text : 'Is a slow page really the server?\n\nMostly it isn\u2019t. \u201cSlow\u201d has three places to hide.\n\nWhere do you look first?', comment: liP ? liP.firstComment : 'Sources:\nhttps://example.com/a?b=1&c=2\nhttps://example.com/d', alt: 'A chart', picture: '/api/linkedin/picture?id=linkedin-post-t&v=v1aa' }];
@@ -114,6 +116,8 @@ await page.route('**/*', async (route) => {
   if (p === '/api/suggest') { if (m === 'GET') return json({ state: sugState }); calls.push(m + ' ' + p + ' ' + route.request().postData()); if (FAIL_SUG) return json({ error: 'x', why: 'the store did not answer' }, 503); const q = JSON.parse(route.request().postData()); if (q.as) sugState[q.id] = q.as; else delete sugState[q.id]; return json({ ok: true }); }
   if (p === '/api/says') return json({ day: TODAY, items: SAYS });
   if (p === '/api/says/done') { const b = JSON.parse(route.request().postData()); SAYS.find((x) => x.id === b.id).done = !b.undo; return json({ ok: true }); }
+  if (p === '/api/follows') return FO_DOWN ? route.fulfill({ status: 503, body: '{}' }) : json({ items: FOLLOWS });
+  if (p === '/api/follows/done') { const b = JSON.parse(route.request().postData()); FOLLOWS.find((x) => x.ch === b.ch && x.name === b.name).done = !b.undo; return json({ ok: true }); }
   if (p === '/api/linkedin') { LI_READS++; return LI_DOWN ? route.fulfill({ status: 503, body: '{}' }) : json({ posts: LI_POSTS.filter((x) => !LI_DONE.has(x.id)) }); }
   if (p === '/api/linkedin/posted') { const b = JSON.parse(route.request().postData()); if (b.undo) LI_DONE.delete(b.id); else LI_DONE.add(b.id); return json({ ok: true }); }
   if (p === '/api/linkedin/picture') return route.fulfill({ contentType: 'image/png', body: LI_PNG });
@@ -154,6 +158,15 @@ async function sayTest() { const tap = async (q, ms = 400) => { await page[MAC ?
   ok(await page.getAttribute('[data-say=say-1] a', 'href') === SAYS[0].url, 'Comments: opens that reel'); await tap('[data-say=say-1] .say-b button', 200); ok(await page.evaluate(() => window.__copied) === SAYS[0].text, 'Comments: copies every letter');
   await tap('[data-say=say-1] .say-d'); ok(SAYS[0].done && await page.$('[data-say=say-1].did') && /^2 comments left/.test(await page.textContent('#say-row')), 'Comments: Done is kept and the line counts down'); await shot('say-3-one-done');
   await tap('[data-say=say-1] .say-d'); ok(!SAYS[0].done && !(await page.$('.say.did')), 'Comments: Undo brings it back'); for (const n of [1, 2, 3]) await tap('[data-say=say-' + n + '] .say-d'); ok(!(await page.$('#say-row')), 'Comments: all done, the line is gone'); await tap('#sh-x'); SAYS.length = 0; }
+async function followTest() { const tap = async (q, ms = 400) => { await page[MAC ? 'click' : 'tap'](q); await page.waitForTimeout(ms); };
+  FO_DOWN = true; await tap('.tab[data-s=growth]', 700); await tap('#fo-row', 1200); ok(/couldn/.test(await page.textContent('#main')), 'Follows: not readable = it says so'); FO_DOWN = false;
+  for (const [ch, l] of [['web', 9], ['tech', 2], ['c3', 1], ['story', 1], ['toggle', 1]]) for (let i = 1; i <= l; i++) FOLLOWS.push({ ch, name: i === 2 ? 'a_very.long_account.name_of_30ch' : ch + '.account' + i, why: 'Small web tips, answers most of its comments and posts every day', n: i * 1234, done: false });
+  await tap('#main .btn', 1200); ok((await page.$$('.fo')).length === 9 && await page.getAttribute('.tab[data-s=growth]', 'aria-selected') === 'true', 'Follows: one channel at a time, web first'); await shot('fo-1-web');
+  ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth && [...document.querySelectorAll('.fo .btn, .fo a')].every((b) => { const r = b.getBoundingClientRect(); return r.height >= 44 && r.left >= 0 && r.right <= innerWidth; })), 'Follows: every target 44 px and inside the screen');
+  ok(await page.getAttribute('.fo a', 'href') === 'https://www.instagram.com/web.account1/' && /webin20sec/.test(await page.textContent('.fo-n')), 'Follows: opens that profile and names the account to follow from');
+  await tap('.fo .btn'); ok(FOLLOWS[0].done && await page.$eval('.pf-list:last-of-type .fo', (e) => e.classList.contains('did')) && (await page.$$('.fo:not(.did)')).length === 8, 'Follows: Followed is kept and moves below'); await shot('fo-2-one-followed');
+  await tap('.fo.did .btn'); ok(!FOLLOWS[0].done && !(await page.$('.fo.did')), 'Follows: Undo brings it back'); await tap('[data-fc=c3]'); ok((await page.$$('.fo')).length === 1 && /itturns/.test(await page.textContent('.fo-n')), 'Follows: the other channels'); await tap('.fo .btn'); ok(/All followed/.test(await page.textContent('.fo-n')), 'Follows: all done says so'); FOLLOWS.length = 0; await tap('.tab[data-s=today]'); }
+if (process.argv.includes('--follows')) { await followTest(); if (errors.length) fails.push(...errors); await b.close(); console.log(fails.length ? 'FOLLOWS VIEW: ' + fails.join('\n- ') : 'FOLLOWS VIEW: PASS'); process.exit(fails.length ? 1 : 0); }
 if (process.argv.includes('--says')) { await sayTest(); if (errors.length) fails.push(...errors); await b.close(); console.log(fails.length ? 'COMMENTS VIEW: ' + fails.join('\n- ') : 'COMMENTS VIEW: PASS'); process.exit(fails.length ? 1 : 0); }
 if (process.argv.includes('--linkedin')) { await liTest(); if (errors.length) fails.push(...errors); await b.close(); console.log(fails.length ? 'LINKEDIN VIEW: ' + fails.join('\n- ') : 'LINKEDIN VIEW: PASS'); process.exit(fails.length ? 1 : 0); }
 // Today = the day view: what needs him, then each day with one row per lane, Instagram and Shorts side by side
