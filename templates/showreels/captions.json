@@ -16908,7 +16908,56 @@
    "at": "2026-12-29T08:21:26Z"
   },
   "askNote": "Play it with sound; the studio can only measure sound, not hear it.",
-  "hidden": false
+  "hidden": false,
+  "standsInFor": "showreel-aquarii-7b-pizza-bank"
+ },
+ "showreel-aquarii-7b-pizza-bank": {
+  "channel": "aquarii",
+  "title": "Can a pizza order empty your bank?",
+  "postOn": "2027-01-03",
+  "postAt": "13:00",
+  "aiLabel": false,
+  "igAiLabel": true,
+  "caption": "Can a pizza order empty your bank account? It can, if both have the same password.\n\nWhen the pizza place gets broken into, your password gets out, and thieves try it on every other door. They don't need to guess. Many banks ask for a second step, and that helps. Not every account does.\n\nSo give every account its own password. You don't have to remember them: an app called a password manager carries them for you. Your phone or browser may already have one built in.\n\nDoes your website let people sign in? Message us your link and we'll tell you what to fix first.\n\nFollow for what goes on behind the websites and apps you use, in plain words.",
+  "about": "A bank account on a phone runs down to zero next to a pizza. A pen drawing shows why: one key opens the pizza place and the bank, a thief takes it and tries every other door, then every door gets its own key, kept in an app.",
+  "concept": "Aquarii Technologies: a bank account on a phone runs down to zero next to a pizza. A pen drawing shows why: one key opens the pizza place and the bank, a thief takes it and tries every other door, then every door gets its own key, kept in an app.",
+  "hashtags": [
+   "#passwords",
+   "#onlinesafety",
+   "#passwordmanager",
+   "#websitesecurity",
+   "#cybersecurity"
+  ],
+  "keywords": [
+   "same password everywhere",
+   "reuse password",
+   "password manager",
+   "is it safe to use the same password",
+   "stolen password",
+   "website security"
+  ],
+  "sources": [
+   {
+    "title": "Checked source",
+    "url": "https://www.getcybersafe.gc.ca/en/blogs/why-you-should-never-use-same-password-more-one-account"
+   }
+  ],
+  "noReminder": true,
+  "style": {
+   "lengthS": 22.6,
+   "hero": "A bank account on a phone runs down to zero next to a pizza",
+   "look": "pen drawing on cream paper, navy ink, orange for orders and problems, light blue for other visitors"
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-aquarii-7b-pizza-bank.jpg"
+  },
+  "looked": {
+   "ok": true,
+   "line": "Coordinator, 31 Dec 2026, 10:21 AM IST: looked at the finished film, one picture a second, the first 3 seconds closely, and the cover. Pictures and words pass. Sound judged by meters only, nobody has listened. This look is not Prashant's OK.",
+   "by": "the coordinator, 31 Dec (picture, not sound)",
+   "at": "2026-12-31T04:51:00Z"
+  },
+  "askNote": "Play it with sound; the studio can only measure sound, not hear it."
  },
  "showreel-tech-two-watches": {
   "channel": "tech",
