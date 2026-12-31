@@ -50,7 +50,7 @@ Format (at most 6 lines):
 - 30 Dec (access thread): the two pages that list the approvals share one look at the files per 5 minutes (a file that matched his approval; one that didn't, or a film without his OK, is asked again every time), and one run of the app's timer reads the approvals once instead of three times. The uploader's own checks still look every time, and so do both pages with ?now (push-check.yml). Test: scripts/qa/settled-test.mjs.
 
 ## 31 Dec 2026 ~4:45 PM IST · claude/project-thread-oy02ej · A clean room under every new film, and a new sound for films with a voice
-- The quiet room recording (quiet_room, foley/room) has short clicks; the listening check read them as a heartbeat, a horse, chewing. room_clean is the same room without them, 250 to 3500 Hz, 36 dB under the voice instead of 30 (realsound.py, recorded.py). In stories: "clip": "room_clean".
+- The quiet room recording (quiet_room, foley/room) has short clicks; the listening check read them as a heartbeat, a horse, chewing. room_clean is the same room without them, 250 to 3500 Hz, 42 dB under the voice instead of 30: with its low rumble gone, that is as loud to the ear as before (realsound.py, recorded.py). In stories: "clip": "room_clean".
 - Nothing finished changes: the new room counts only when a film's sound is made again. The old recordings stay.
 - Scene sound also takes films with a voice: it makes the narration again and stops unless it fits the stored film (same-voice.py) and every picture stays byte for byte the same.
 
