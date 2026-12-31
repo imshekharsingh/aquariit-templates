@@ -8,8 +8,8 @@ Format (at most 6 lines):
 
 
 
-## 31 Dec 2026 ~06:15 IST · claude/project-thread-0r1w9w · Morning audit: does the first picture move, and a false alarm gone
-- scripts/qa/opening-move.py: by hand on a film, says how much of the picture changes in each half second up to 3 s. It reports, it never blocks and isn't wired into any check. Why and numbers: design/experiments.md 31 Dec, design/archive/grade-ledger.md.
+## 31 Dec 2026 ~06:15 IST · claude/project-thread-0r1w9w · Morning audit: a false alarm gone, one idea about openings tested and dropped
+- How much the first picture moves doesn't explain who leaves (47 films measured): design/experiments.md 31 Dec. No film is reworked for it.
 - post-state.mjs called today's picture post "no video in R2": a picture post now counts as ready when all its pictures are stored (missingFile in scripts/reel-match.mjs, tested in caption-room-test).
 - No new reference. No web build due: main films are planned to 14 Jan, trials to 13 Jan.
 
