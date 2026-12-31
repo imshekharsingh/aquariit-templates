@@ -14120,10 +14120,16 @@
  "showreel-story-24-heating": {
   "channel": "story",
   "title": "Who turned the heating down?",
-  "note": "31 Dec 2026: made by thread 'Run One Last Thing', which sends the video, cover and words. Uploads only on the client's approval in the app. No date yet; at least a week after One word was missing.",
-  "postOn": null,
-  "postAt": null,
-  "hidden": true,
+  "note": "31 Dec 2026: made by thread 'Run One Last Thing', which sends the video, cover and words. Uploads only on the client's approval in the app. The red glove keeps this day until it is approved.",
+  "postOn": "2027-01-03",
+  "postAt": "13:00",
+  "hidden": false,
+  "looked": {
+   "ok": true,
+   "line": "He always turns the heating down. Then he is away for one night, and she finds out who kept her side warm. Please play it with sound.",
+   "by": "coordinator",
+   "at": "2026-12-31T13:41:00Z"
+  },
   "aiLabel": false,
   "caption": "He always turns the heating down. I said he didn't care that I was cold.\n\nA short animated story about two people and one bed.\n\nFollow for short stories about people who care and don't know how to say it.\nWhat does somebody do for you that you only noticed when they were away?",
   "concept": "One Last Thing Nº 24: every night he turns the heating down, and she thinks he doesn't care that she is cold. Then he is away for one night: the heating is up, and she is still cold. He had been going to bed first, on her side, to warm it. The next night she does the same for him.",

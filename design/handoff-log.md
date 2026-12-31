@@ -6,6 +6,9 @@ Every session on either account that changes the repo adds ONE entry at the top,
 Format (at most 6 lines):
 ```
 
+## 31 Dec 2026 ~8 PM IST · claude/project-thread-bauu45 · One Last Thing: "Who turned the heating down?" is in the app for approval
+- Full film stored, looked at every second, sound read by the listening check only (nobody has listened by ear); planned Sun 3 Jan, 1 PM. The red glove stands in until it is approved. Its background is room_clean (the old room recording read as a horse in the quiet turn). It needs scripts/sound/foley/room_clean.flac from the same release.
+
 ## 31 Dec 2026 ~18:20 IST · claude/project-thread-dmicen · Notifications on the phone, back in the app
 - The new app of 23 Dec never renewed the phone's sign-up (the old one did at every opening) and had no switch or test; the server's copy and the last receipt are both from 23 Dec. Not proven that this is the whole cause.
 - An opening now renews it (at most twice a day) or makes a lost one again; "off" stands on top behind the bell with "Turn on", else a quiet line with "Send a test". Test: phone-notify-test.mjs. After the release: Push check must show a new "subs" time and a receipt in "acks".
