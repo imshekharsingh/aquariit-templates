@@ -36,7 +36,7 @@ while True:
     if tt>-.1: put(max(tt,0),(.17+.02*g_.random())*rec('209657',.55+.45*(k%5),.20,1+(k%2)*1.5+.5*g_.random(),.07,220,up=200),(-.35,.35)[k%2])
     k+=1
 put(S[1]+.02,.03*rec('389690',0,.5,-6,.2,200)); put(S[2]+.02,.04*rec('389690',0,.5,-5,.2,200),.3)
-put(S[2]+3.40,.10*rec('209657',2.4,.45,-3,.2,160,up=2000),.1)                               # it slides over to the next tooth
+put(S[2]+3.40,.08*rec('209657',2.4,.40,2,.2,320,up=2000),.1)                               # it slides over to the next tooth
 for j in range(3): put(PRESS-.05+.13*j,(.13-.03*j)*rec('209657',1.2+.5*j,.35,-1,.2,200,up=600),.15)   # the bristles give way
 for j in range(3): put(WARN+.5*j,.05*rec('235910',0,.25,4,.1,250,up=16),.35)                  # the warning light
 for a,p in((.97,-4),(1.87,-2)): put(S[4]+a,.045*rec('389690',0,.5,p,.2,200),.1)
