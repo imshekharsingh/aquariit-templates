@@ -23,7 +23,7 @@ def morning(t, k):                           # the paper goes over the table, an
 calm = [[0, 0], [7.0, 0], [7.5, -4], [11.4, -4], [11.8, 0], [14.3, 0], [14.7, -4], [16.8, -4], [17.2, 0], [20.1, 0], [20.6, -9], [24.0, -9], [24.6, -4], [31.0, 0], [31.5, -5], [35.2, -5], [36, -2], [DUR, -4]]
 CUES = [
     dict(clip='train_in', bed=True, at=0, len=DUR, db=-45, lp=1800, fin=.05, fout=1.2, env=calm),
-    dict(clip='train_clack', bed=True, at=0, len=DUR, db=-42, lp=3000, fin=.05, fout=1.2, env=calm, pan=-.1),
+    dict(clip='train_clack', bed=True, at=0, len=DUR, db=-44, lp=4500, hp=180, fin=.05, fout=1.2, env=calm, pan=-.1),
     # she breathes out; he writes, and stops; her sleeve; then the paper turns and goes over to her
     at(.35, 'breath_out', .9, -25, lp=5200, fin=.08, pan=.2), at(1.75, 'cloth1', .4, -28, .05, lp=3400, fin=.05, pan=.25), at(2.0, 'pencil_write', .5, -26, .2, lp=5500, pan=-.3), at(2.85, 'cloth2', .35, -30, .05, lp=3200, fin=.05, pan=.25),
     at(3.78, 'tap1', .2, -25, rate=.95, lp=5000, pan=-.25), at(4.15, 'paper_slide1', .75, -18, .0, rate=.82, lp=6800, fin=.04), at(4.95, 'paper_slide2', .5, -22, .02, rate=.9, lp=6000, fin=.04, pan=.15), at(5.75, 'cloth_push1', .5, -31, lp=3000, fin=.08, pan=-.3),
