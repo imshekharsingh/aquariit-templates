@@ -2,7 +2,7 @@
 // pictures and sound are printed LOCKED, and only the session that asked can open them. No shared secret: the session makes a one-time key pair,
 // sends the public half with the run, and keeps the private half in ~/.studio-view on its own machine.
 //   node scripts/private-view.mjs frames "v/showreel-x.mp4,v/showreel-x.mp4@3.5,c/showreel-x-cover.jpg"   asks, waits, writes the files to out/view/<id>/
-//        (<key>.mp4 = one picture a second, @1.5 = the full-size frame at 1.5 s, @video = every frame small, @audio = the sound small)
+//        (<key>.mp4 = one picture a second, @1.5 = the full-size frame at 1.5 s, @video = every frame small, @audio = the sound small, @sound = the film's own sound)
 //   node scripts/private-view.mjs shots [showreel-x]   the live app's screens (and that reel's review page)
 //   node scripts/private-view.mjs refs [52,53]          the client's new references (all lines; the listed clips whole, one frame a second)
 //   node scripts/private-view.mjs study '{"ids":[52],"sheets":true,"frames":[1.5]}'   asks.yml refs-study (scripts/asks.mjs lists the options)
