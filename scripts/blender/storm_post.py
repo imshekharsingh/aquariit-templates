@@ -25,12 +25,12 @@ def finish(im,t,words=None,wet=1.,gain=1.):
     X,Y=np.meshgrid(np.linspace(-1,1,W),np.linspace(-1,1,H)); lin*=(1-.30*np.clip((X**2*.6+Y**2*.75)-.35,0,1))[...,None]
     o=np.clip(lin,0,None); o=np.where(o>.8,.8+.2*np.tanh((o-.8)/.2),o)**(1/2.2); n=np.random.default_rng(int(t*1000)).normal(0,1,(H,W)); n=gf(n,.7*k+.2); n/=n.std(); o+=(n*.011*(1-.5*o.mean(-1)))[...,None]
     r=Image.fromarray((np.clip(o,0,1)*255+.5).astype(np.uint8)); return write(r,words,k) if words else r
-def write(im,words,k):
+def write(im,words,k,dark=.62):
     W,H=im.size; sh=Image.new('L',(W,H),0); m=Image.new('L',(W,H),0)
     for L in(sh,m):
         d=ImageDraw.Draw(L)
         for tx,x,y,s in words: d.text((x*k,y*k),tx,font=ImageFont.truetype(FONT,round(s*k)),fill=255,anchor='mm')
-    s=gf(np.asarray(sh,np.float32)/255,12*k)*.62; a=np.asarray(im,np.float32)*(1-s[...,None]); m=np.asarray(m,np.float32)[...,None]/255; return Image.fromarray((a*(1-m)+np.array((255,252,246))*m).astype(np.uint8))
+    s=gf(np.asarray(sh,np.float32)/255,12*k)*dark; a=np.asarray(im,np.float32)*(1-s[...,None]); m=np.asarray(m,np.float32)[...,None]/255; return Image.fromarray((a*(1-m)+np.array((255,252,246))*m).astype(np.uint8))
 FIRST=[('Storm.',540,215,96),('Where do you go?',540,318,96),('1',165,655,84),('2',527,655,84),('3',868,655,84)]
 if __name__=='__main__':
     a=sys.argv; finish(Image.open(a[1]),float(a[3]),FIRST if len(a)>4 else None).save(a[2])

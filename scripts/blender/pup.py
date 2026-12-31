@@ -24,7 +24,7 @@ def coat(G,o,mats,cnt,ln,seed=0,bare=(),wd=.07,flow=(0,.55,-1.),wet=.88,clump=24
     mi=np.repeat(near%len(mats),2); h.data.polygons.foreach_set('material_index',mi.astype(np.int32)); return h
 def build(G,par,loc):
     P=Pup(); mat,empty,tube,lnk=G.mat,G.empty,G.tube,G.lnk
-    FUR=mat('fur',(.62,.41,.21),.62); CRM=mat('crm',(.76,.69,.58),.62); BRN=mat('brn',(.12,.050,.021),.55); F2=mat('f2',(.47,.29,.135),.5); C2=mat('c2',(.62,.55,.44),.55); B2=mat('b2',(.070,.029,.013),.42); WH=mat('wh',(.40,.33,.27),.06,coat=1.); LID=mat('lid',(.075,.034,.016),.95); PUP=mat('pupil',(.003,.003,.003),.03,coat=1.); EF=[((-3.55,-6.0,1.35),1.78),((3.55,-6.0,1.35),1.78),((0,-10.7,-.9),1.45),((0,-10.9,-3.7),.35)]; hx=lambda b:[(tuple(np.array(c)),r) for c,r in b]; EYE=mat('eye',(.060,.022,.008),.05,coat=1.); NOS=G.noisebump(mat('nos',(.016,.012,.012),.42,coat=.25),5.5,.35,.035); GL=mat('gl',(1,1,1),.5,em=3.); RB=G.noisebump(mat('rb',(.33,.016,.014),.75),9,.6,.08)
+    FUR=mat('fur',(.62,.41,.21),.62); CRM=mat('crm',(.76,.69,.58),.62); BRN=mat('brn',(.12,.050,.021),.55); F2=mat('f2',(.40,.24,.11),.28,coat=.5); C2=mat('c2',(.55,.48,.38),.30,coat=.5); W_=None; B2=mat('b2',(.070,.029,.013),.42); WH=mat('wh',(.40,.33,.27),.06,coat=1.); LID=mat('lid',(.075,.034,.016),.95); PUP=mat('pupil',(.003,.003,.003),.03,coat=1.); EF=[((-3.55,-6.0,1.35),1.78),((3.55,-6.0,1.35),1.78),((0,-10.7,-.9),1.45),((0,-10.9,-3.7),.35)]; hx=lambda b:[(tuple(np.array(c)),r) for c,r in b]; EYE=mat('eye',(.060,.022,.008),.05,coat=1.); NOS=G.noisebump(mat('nos',(.016,.012,.012),.42,coat=.25),5.5,.35,.035); GL=mat('gl',(1,1,1),.5,em=3.); RB=G.noisebump(mat('rb',(.33,.016,.014),.75),9,.6,.08)
     R=P.root=empty(loc,par); R.scale=(.01,)*3; HP=np.array((0,3.,-6.)); H=P.head=empty(tuple(HP),R)
     def sk(f,lo,hi,m,res=.32,pr=H,off=HP): o=sdf.sculpt('d',f,lo,hi,res,m,pr); o.location=tuple(-np.array(off)); return o
     patch=E((-4.6,-4.6,2.6),(3.4,3.0,3.8)); hd=U(2.4,E((0,.8,6.2),(3.4,3.2,2.4)),E((0,1,1.2),(8.2,7.6,7.6)),E((-3.6,-3.2,-2.6),(3.6,3.8,3.2)),E((3.6,-3.2,-2.6),(3.6,3.8,3.2)),E((0,-6.4,-2.2),(3.3,3.6,2.7)),E((0,2,-7),(5.6,5.6,5)))
@@ -38,7 +38,7 @@ def build(G,par,loc):
         for r,dx,m in((1.75,(0,0,0),WH),):
             bpy.ops.mesh.primitive_uv_sphere_add(radius=r,segments=36,ring_count=18); o=bpy.context.object; o.parent=H; o.location=tuple(ey+np.array(dx)-HP); o.data.materials.append(m); [setattr(p,'use_smooth',True) for p in o.data.polygons]; P.gl+=[(o,.20 if r>.3 else .52)]*(r<1)
         g=empty(tuple(ey-HP),H); a_=np.linspace(0,math.radians(68),12); b_=np.linspace(0,2*math.pi,41)[:-1]; o=G.mesh([(1.80*math.sin(a)*math.cos(b),-1.80*math.cos(a),1.80*math.sin(a)*math.sin(b)) for a in a_ for b in b_],[(i*40+j,i*40+(j+1)%40,(i+1)*40+(j+1)%40,(i+1)*40+j) for i in range(11) for j in range(40)],EYE,g); [setattr(p,'use_smooth',True) for p in o.data.polygons]; P.eyes.append(g); a_=np.linspace(0,math.radians(31),8); o=G.mesh([(1.825*math.sin(a)*math.cos(b),-1.825*math.cos(a),1.825*math.sin(a)*math.sin(b)) for a in a_ for b in b_],[(i*40+j,i*40+(j+1)%40,(i+1)*40+(j+1)%40,(i+1)*40+j) for i in range(7) for j in range(40)],PUP,g); [setattr(p,'use_smooth',True) for p in o.data.polygons]
-        l=empty(tuple(ey-HP),H); th=np.linspace(0,math.pi*.5,12); ph=np.linspace(0,2*math.pi,33)[:-1]; v=[(1.93*math.sin(a)*math.cos(b),-1.93*math.cos(a),1.93*math.sin(a)*math.sin(b)) for a in th for b in ph]; n=len(ph); f=[(i*n+j,i*n+(j+1)%n,(i+1)*n+(j+1)%n,(i+1)*n+j) for i in range(11) for j in range(n)]; o=G.mesh(v,f,LID,l); [setattr(p,'use_smooth',True) for p in o.data.polygons]; P.lids.append(l); coat(G,o,[BRN,B2] if s<0 else [F2,F2],2600,.34,40+s,wd=.03,flow=(s*.2,-.4,.9))
+        l=empty(tuple(ey-HP),H); th=np.linspace(0,math.pi*.5,12); ph=np.linspace(0,2*math.pi,33)[:-1]; v=[(1.93*math.sin(a)*math.cos(b),-1.93*math.cos(a),1.93*math.sin(a)*math.sin(b)) for a in th for b in ph]; n=len(ph); f=[(i*n+j,(i+1)*n+j,(i+1)*n+(j+1)%n,i*n+(j+1)%n) for i in range(11) for j in range(n)]; o=G.mesh(v,f,BRN if s<0 else FUR,l); [setattr(p,'use_smooth',True) for p in o.data.polygons]; P.lids.append(l); coat(G,o,[BRN,B2] if s<0 else [FUR,F2],7000,.62,40+s,wd=.042,flow=(s*.25,-.3,-1.),clump=30); th=np.linspace(-1.15,1.15,17); tube([(1.99*math.sin(a),-1.99*math.cos(a)*.93,-.62-.30*math.cos(a*1.3)) for a in th],.13,PUP,l,[.4+.6*math.cos(a) for a in th])
         bc=np.array((s*3.4,-5.7,4.6)); b=empty(tuple(bc-HP),H); o=sk(U(.8,E((s*2.6,-5.85,4.9),(.75,.45,.34)),E((s*3.9,-5.25,4.7),(.95,.55,.34))),(min(s*1,s*6),-8,3.5),(max(s*1,s*6),-3.5,6.5),BRN,.2,pr=b,off=bc); coat(G,o,[BRN,BRN],1500,.55,20+s,wd=.04,flow=(s*.8,0,-.5)); P.brows.append((s,b))
     sk(U(.5,E((0,-10.6,-.9),(1.75,1.1,1.15)),E((0,-10.4,-1.8),(.7,.8,.7))),(-3,-13,-4),(3,-8,1),NOS,.16)
     tube([tuple(np.array(q)-HP) for q in((-1.7,-9.7,-4.3),(-.8,-10.4,-3.7),(0,-10.6,-3.2),(.8,-10.4,-3.7),(1.7,-9.7,-4.3))],.10,NOS,H)
@@ -49,11 +49,11 @@ def build(G,par,loc):
     P.paws=[]
     for s in(-1,1): pv=(s*5.6,1,-9.5); e=empty(pv,P.sitp); sk(U(1.2,C((s*5.8,1,-9.0),(s*5.9,-8.6,-3.1),2.1,1.75),E((s*5.9,-10.9,-2.9),(2.15,2.2,1.55)),E((s*5.9,-12.9,-4.3),(1.95,1.2,1.9))),(-9,-15.5,-13),(9,4,1),CRM,.28,pr=e,off=pv); coat(G,e.children[-1],[CRM,C2],11000,.75,9+s,wd=.036); P.paws.append((s,e))
     # running: a long body, four legs, a tail
-    P.runp=empty((0,0,0),R); sk(U(3.,E((0,5,-12),(6.4,6.4,6.4)),C((0,8,-12.5),(0,22,-12.),5.6,5.0)),(-9,-4,-21),(9,30,-3),FUR,pr=P.runp,off=Z); coat(G,P.runp.children[-1],[FUR,F2],24000,1.5,11,wd=.05); sk(E((0,2.4,-13.5),(4.4,4.6,5.2)),(-6,-4,-20),(6,8,-7),CRM,pr=P.runp,off=Z); coat(G,P.runp.children[-1],[CRM,C2],9000,1.4,12,wd=.05); P.legs=[]
+    P.runp=empty((0,0,0),R); sk(U(3.,E((0,5,-12),(6.4,6.4,6.4)),C((0,8,-12.5),(0,22,-12.),5.6,5.0)),(-9,-4,-21),(9,30,-3),FUR,pr=P.runp,off=Z); coat(G,P.runp.children[-1],[FUR,F2],34000,1.6,11,wd=.055,clump=44,wet=.95); sk(E((0,2.4,-13.5),(4.4,4.6,5.2)),(-6,-4,-20),(6,8,-7),CRM,pr=P.runp,off=Z); coat(G,P.runp.children[-1],[CRM,C2],14000,1.5,12,wd=.055,clump=44,wet=.95); P.legs=[]
     for s in(-1,1):
-        for y in(4,22): pv=(s*3.9,y,-14.); e=empty(pv,P.runp); sk(U(1.,C((s*3.9,y,-14),(s*3.9,y-.6,-23.5),2.3,1.6),E((s*3.9,y-1.6,-24.3),(2.1,2.6,1.5))),(s*3.9-4,y-6,-27),(s*3.9+4,y+4,-10),CRM if y==4 else FUR,.3,pr=e,off=pv); coat(G,e.children[-1],[CRM,C2] if y==4 else [FUR,F2],7000,.8,13+y+s,wd=.036); P.legs.append((s,y,e))
+        for y in(4,22): pv=(s*3.9,y,-14.); e=empty(pv,P.runp); sk(U(1.,C((s*3.9,y,-14),(s*3.9,y-.6,-23.5),2.3,1.6),E((s*3.9,y-1.6,-24.3),(2.1,2.6,1.5))),(s*3.9-4,y-6,-27),(s*3.9+4,y+4,-10),CRM if y==4 else FUR,.3,pr=e,off=pv); coat(G,e.children[-1],[CRM,C2] if y==4 else [FUR,F2],7000,.8,13+y+s,wd=.04,clump=40,wet=.95); P.legs.append((s,y,e))
     pv=(0,26,-10); P.tail=empty(pv,P.runp); sk(U(1.2,C((0,26,-10),(0,32,-5),1.5,1.2),C((0,32,-5),(0,34,2),1.2,.6)),(-3,23,-13),(3,37,5),BRN,.3,pr=P.tail,off=pv); coat(G,P.tail.children[-1],[BRN,B2],3000,1.5,17,flow=(0,.5,.6))
-    P.all=set(R.children_recursive); P.y=0
+    P.RB=RB; P.all=set(R.children_recursive); P.y=0
     def ears(fn,t,extra=(0,0)):
         "a spring that hangs from the head: yaw and nod throw it out, it falls back late"
         h=1/240; a=va=b=vb=0.; T=max(0,t-1.2); q=fn(T); q1=fn(T-h); out=[]
@@ -93,13 +93,13 @@ def build(G,par,loc):
     # out in the rain -> across the road -> through the door
     T0,T1,T2=1.12,2.92,3.54; SL=T0+1.02
     def path(t):
-        if t<T0: return 6.0-.42*(sm(t,.34,.52)-sm(t,.60,.84)),.03*math.sin(math.pi*max(0,min(1,(t-.34)/.2)))
-        if t<T1: u=(t-T0)/(T1-T0); g=math.exp(-((t-SL)/.12)**2); return 6.0-(u**1.12)*4.3,abs(math.sin((t-T0)/.30*math.pi))*(.075+.04*u)*(1-g)-.03-.035*g
+        if t<T0: return 5.3-.42*(sm(t,.34,.52)-sm(t,.60,.84)),.03*math.sin(math.pi*max(0,min(1,(t-.34)/.2)))
+        if t<T1: u=(t-T0)/(T1-T0); g=math.exp(-((t-SL)/.12)**2); return 5.3-(u**1.10)*3.6,abs(math.sin((t-T0)/.30*math.pi))*(.075+.04*u)*(1-g)-.03-.035*g
         u=(t-T1)/(T2-T1); return 1.7-2.10*min(1.,u),(4*.36*min(1,u)*(1-min(1,u)*.665))
     def side(t): u=max(0,min(1,(t-T0)/(T1-T0))); return -.62*math.sin(math.pi*u)*(1-.25*u)
     def run(t,inn):
         pose(False)
-        R.parent=inn; y,z=path(t); P.y=y; ph=(t-T0)/.30*math.pi; x_=side(t); dx,dy=side(t+.04)-side(t-.04),path(t+.04)[0]-path(t-.04)[0]; hd_=math.degrees(math.atan2(dx,max(.02,-dy)))*sm(t,T0,T0+.12)*(1-sm(t,T1-.1,T1+.15)); sg=math.exp(-((t-SL)/.13)**2)+.35*math.exp(-((t-SL-.24)/.10)**2); P.x=x_; air=sm(t,T1,T1+.18)*(1-sm(t,T2-.02,T2+.1)); go=sm(t,T0,T0+.15); land=t>T2; k=math.exp(-7*max(0,t-T2))*math.sin(max(0,t-T2)*16)
+        R.parent=inn; y,z=path(t); P.y=y; ph=(t-T0)/.30*math.pi; x_=side(t); dx,dy=side(t+.04)-side(t-.04),path(t+.04)[0]-path(t-.04)[0]; hd_=math.degrees(math.atan2(dx,max(.02,-dy)))*sm(t,T0,T0+.12)*(1-sm(t,T1-.1,T1+.15)); sg=math.exp(-((t-SL)/.13)**2)+.35*math.exp(-((t-SL-.24)/.10)**2); P.x=x_; z-=.035*(t<T1)*(1-sm(t,T1-.1,T1)); air=sm(t,T1,T1+.18)*(1-sm(t,T2-.02,T2+.1)); go=sm(t,T0,T0+.15); land=t>T2; k=math.exp(-7*max(0,t-T2))*math.sin(max(0,t-T2)*16)
         sl=sm(t,T2,T2+.22) if land else 0; R.location=(x_+.05*sg+.085*sl*(1-.5*sm(t,T2+.35,T2+.7)),y-.10*sl,.265+z+(-.075*sl*(1-sm(t,T2+.35,T2+.7))-.03*k if land else 0)); pit=(15*math.cos(ph*2)+4)*go*(1-air)-24*air*(1-sm(t,T1+.3,T2))+14*air*sm(t,T1+.3,T2); R.rotation_euler=(math.radians(pit+9*sg+13*sl*(1-sm(t,T2+.35,T2+.7))),math.radians(24*sg-19*sl*(1-sm(t,T2+.38,T2+.75))),math.radians(hd_+26*sg+4*math.sin(t*7)*go*(1-air)-16*sl*(1-sm(t,T2+.4,T2+.8))))
         up=1-sm(t,.10,.30)+.8*(sm(t,.62,.74)-sm(t,.92,1.08)); shake=sm(t,4.35,4.5)*(1-sm(t,5.05,5.3)); H.rotation_euler=(math.radians(-pit*.75+(14*up)-6),math.radians(3*math.sin(t*5)+34*shake*math.sin(t*46)),math.radians(26*up-hd_*.75-14*sg+24*shake*math.sin(t*46+.8)))
         face(max(up*.25,math.exp(-((t-3.94)/.09)**2),shake),1.4*air+.6*(1-up),.6-.5*air)
