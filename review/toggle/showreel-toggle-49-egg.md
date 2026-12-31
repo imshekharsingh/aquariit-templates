@@ -1,4 +1,4 @@
-# Review: showreel-toggle-49-egg (toggle, no date yet)
+# Review: showreel-toggle-49-egg (toggle, postOn 2027-01-01 postAt 17:00 IST)
 
 IDEA: An egg sets off from a stack of books, wobbles down the handle of a wooden spoon and comes to rest on a toaster. Then the toast pops. The egg flies, the room turns from blue to orange, and it lands in its cup without a crack. Almost.
 
