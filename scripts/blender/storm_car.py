@@ -28,6 +28,15 @@ def smooth_grid(d): return d
 def surf(G,name,d,mat,par,lo=(0,0,0)):
     v,f,_,_=measure.marching_cubes(d.astype(np.float32),0,spacing=(H,H,H)); v+=np.array([x[lo[0]],y[lo[1]],z[lo[2]]]); me=D.meshes.new(name); me.from_pydata(v.tolist(),[],f[:,::-1].tolist()); me.materials.append(mat); me.polygons.foreach_set('use_smooth',np.ones(len(f),bool)); o=G.lnk(D.objects.new(name,me),par)
     m=o.modifiers.new('s','SMOOTH'); m.factor=.5; m.iterations=6; return o
+def tail_lamp(G,body,TL,CR,n=4):
+    "drawn on a grid four times finer, so its edge is a clean line"
+    from scipy.ndimage import zoom,gaussian_filter
+    T=[(.60,.78),(.66,.955),(.715,.945),(.752,.86),(.738,.77)]
+    for sg in(-1,1):
+        X0,X1=sorted((sg*.54,sg*.84)); ix=np.where((x>=X0)&(x<=X1))[0]; iy=np.where(y>=1.5)[0]; iz=np.where((z>=.70)&(z<=1.02))[0]
+        B=gaussian_filter(body[ix[0]:ix[-1]+1,iy[0]:iy[-1]+1,iz[0]:iz[-1]+1],1.); fx,fy,fz=[np.linspace(a[q[0]],a[q[-1]],(len(q)-1)*n+1) for a,q in((x,ix),(y,iy),(z,iz))]; B=zoom(B,[len(fx)/B.shape[0],len(fy)/B.shape[1],len(fz)/B.shape[2]],order=1,grid_mode=False)
+        t=poly(spl(T,8),*np.meshgrid(np.abs(fx),fz,indexing='ij'))[:,None,:]; d=smax(np.maximum(B-.003,-(B+.03)),t+.002,.02).astype(np.float32); d=gaussian_filter(d,1.5)
+        v,f,_,_=measure.marching_cubes(d,0,spacing=[a[1]-a[0] for a in(fx,fy,fz)]); v+=np.array([fx[0],fy[0],fz[0]]); me=D.meshes.new('tail'); me.from_pydata(v.tolist(),[],f[:,::-1].tolist()); me.materials.append(TL); me.polygons.foreach_set('use_smooth',np.ones(len(f),bool)); G.lnk(D.objects.new('tail',me),CR)
 def build(G,CR,lights=True):
     mat,box,tube,area,E=G.mat,G.box,G.tube,G.area,G.empty; s,t,f=grids()
     PT=mat('paint',(.20,.022,.020),.32,coat=1.); PT.node_tree.nodes['Principled BSDF'].inputs['Coat Roughness'].default_value=.04; PT.node_tree.nodes['Principled BSDF'].inputs['Metallic'].default_value=.35
@@ -49,12 +58,12 @@ def build(G,CR,lights=True):
         for a,c in zip(P,P[1:]): a,c=np.array(a),np.array(c); e=c-a; u=np.clip(((YY-a[0])*e[0]+(ZZ-a[1])*e[1])/(e@e),0,1); g=np.minimum(g,np.sqrt((YY-a[0]-u*e[0])**2+(ZZ-a[1]-u*e[1])**2)[None])
     gap=np.where(np.abs(X)>.55,g,9.); body_g=body+.016*np.exp(-(gap/.0105)**2)
     # lamps, grille, plate recess
-    lamp=region([(.44,.735),(.62,.76),(.78,.80),(.80,.72),(.72,.64),(.52,.625),(.42,.66)],*np.meshgrid(np.abs(x),z,indexing='ij'))[:,None,:]; lampf=np.maximum(lamp,Y+1.55); grl=region([(-.40,.40),(-.46,.33),(-.30,.27),(.30,.27),(.46,.33),(.40,.40),(.30,.46),(-.30,.46)],*np.meshgrid(x,z,indexing='ij'))[:,None,:]; grl=np.maximum(grl,Y+1.7); tail=np.maximum(region([(.60,.78),(.66,.98),(.735,.965),(.79,.86),(.765,.77)],*np.meshgrid(np.abs(x),z,indexing='ij'))[:,None,:],1.55-Y)
+    lamp=region([(.44,.735),(.62,.76),(.78,.80),(.80,.72),(.72,.64),(.52,.625),(.42,.66)],*np.meshgrid(np.abs(x),z,indexing='ij'))[:,None,:]; lampf=np.maximum(lamp,Y+1.55); grl=region([(-.40,.40),(-.46,.33),(-.30,.27),(.30,.27),(.46,.33),(.40,.40),(.30,.46),(-.30,.46)],*np.meshgrid(x,z,indexing='ij'))[:,None,:]; grl=np.maximum(grl,Y+1.7); tail=np.maximum(region([(.60,.78),(.66,.98),(.722,.958),(.762,.86),(.748,.76)],*np.meshgrid(np.abs(x),z,indexing='ij'))[:,None,:],1.55-Y)
     shell=np.maximum(body_g,-(body+.028)); cut=np.minimum(np.minimum(hole,lampf),np.minimum(grl,tail)); surf(G,'body',np.maximum(shell,-cut),PT,CR)
     surf(G,'seal',np.maximum(np.maximum(body-.0015,-(body+.016)),np.maximum(band,-(hole+.018))),BLK,CR)
     surf(G,'glass',np.maximum(np.maximum(body+.006,-(body+.0185)),np.minimum(hole-.01,1e9)),GL,CR)
     lens=mat('lens',(.9,.93,1.),.02); lens.node_tree.nodes['Principled BSDF'].inputs['Alpha'].default_value=.22; surf(G,'lens',np.maximum(np.maximum(body+.004,-(body+.0165)),lampf-.006),lens,CR); surf(G,'lampbed',np.maximum(np.maximum(body+.07,-(body+.083)),lampf-.03),ALU,CR)
-    TL=mat('tail',(.5,.01,.01),.12,coat=1.,em=.55,ec=(1.,.03,.02)); surf(G,'tail',np.maximum(np.maximum(body+.004,-(body+.02)),tail-.006),TL,CR); surf(G,'grille',np.maximum(np.maximum(body+.03,-(body+.045)),grl-.02),BLK,CR)
+    TL=mat('tail',(.5,.01,.01),.12,coat=1.,em=.55,ec=(1.,.03,.02)); tail_lamp(G,body,TL,CR); surf(G,'grille',np.maximum(np.maximum(body+.03,-(body+.045)),grl-.02),BLK,CR)
     for k in range(6): box((0,-1.985,.285+.03*k),(.80,.012,.007),BLK,0,par=CR)
     # inside: floor, dashboard, seats, wheel: seen through the glass
     surf(G,'liner',np.maximum(np.maximum(body+.034,-(body+.047)),np.maximum(Z-1.0,-(np.sqrt((np.abs(Y)-1.24)**2+(Z-.31)**2)-.42))),INN,CR)
