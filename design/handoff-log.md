@@ -8,6 +8,10 @@ Format (at most 6 lines):
 
 
 
+## 31 Dec 2026 ~11:20 IST · claude/laptop-bed-table · New Tech film "Why does your laptop get so loud?" goes into the render queue
+- Scene lb (scripts/blender/lb.py, reuses the laptop of lap.py), captions, voice lines and mix; queue entry tech-laptop-loud starts after 14:15 on 31 Dec (576 frames at 12 samples: looks the same as 26, half the time). Small version passed by the coordinator. Planned for Sun 3 Jan, not in the calendar yet; days change on Sat 2 Jan only if the finished film is passed.
+- As soon as it is queued: run blender-sound.yml (reel lb, name tech-laptop-loud), or the finish stops.
+
 ## 30 Dec 2026 ~23:35 IST · app thread · re.toggle: two films held, Snooze at 7 AM
 - "Snooze" goes up Thu 31 Dec 07:00 instead of 13:00 (client yes, 31 Dec 00:12 IST); only its time changed.
 - "Mark all as read" (was Thu 31 Dec 07:00) and "Lock" (was Fri 1 Jan 13:00) held: `queueFrom` 31 Jan, the film, cover and words untouched, so the client's approvals stay valid. Why: both stand motionless for 2-3 s (audit of 30 Dec, coordinator's decision). Those two times stay empty. To put one back: queueFrom to its time.
