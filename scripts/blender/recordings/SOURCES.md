@@ -68,3 +68,8 @@ All CC0 1.0 (public domain), from Freesound through FSD50K; licence read from it
 - foil_snap: "tinfoil 02.wav" by Anthousai, https://freesound.org/s/337522/
 - truck_idle: "Dump Truck" by jberkuta14, https://freesound.org/s/134897/
 - moped_pass: "Moped driving by" by Bradovic, https://freesound.org/s/166717/
+- water_pour: "Pouring Water.m4a" by eeriedescence, https://freesound.org/s/419738/
+- foam_splat: "SpitintoSinkSplat.wav" by anvil278, https://freesound.org/s/411034/
+- glass_down: "Putting glasses separately 2" by 13GPanska_Kovanda_Milan, https://freesound.org/s/377046/
+- clock_tick: "Clock Tick-Tock.wav" by Lynx_5969, https://freesound.org/s/418896/
+- clock_tock: "Clock Tick-Tock.wav" by Lynx_5969, https://freesound.org/s/418896/
