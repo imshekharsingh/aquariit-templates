@@ -14,7 +14,7 @@ CLIENT NOTES: 0 of 0 hold
 - 3. "Drop back" ends to the side and clear of every dark area, never right behind the truck.
 - 4. No brand, no distances.
 
-8. Sound: PASS: a truck waiting at a red light, a moped, a bicycle; VOICE CLEAR PASS 13.2 dB; about -14 LUFS; measured, not listened to by a person yet
+8. Sound: PASS: a truck waiting at a red light, a moped (run through the listening check, no person yet); VOICE CLEAR PASS; about -14 LUFS; measured, not listened to by a person yet
 10. Facts: PASS: FMCSA: large trucks have blind spots "around the front, back and sides"; "If you can't see the driver in the truck's side mirror, assume that the driver can't see you." Loughborough University: the height of the cab is the key factor. The caption says the areas differ from truck to truck and the drawing isn't to scale
 3. Safe zone: PASS: SAFE ZONE: ok by eye; all words are clear of Instagram's buttons
 4. Overlap: PASS: OVERLAP: none
