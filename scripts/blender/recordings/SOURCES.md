@@ -74,3 +74,27 @@ All CC0 1.0 (public domain), from Freesound through FSD50K; licence read from it
 - glass_down: "Putting glasses separately 2" by 13GPanska_Kovanda_Milan, https://freesound.org/s/377046/
 - clock_tick: "Clock Tick-Tock.wav" by Lynx_5969, https://freesound.org/s/418896/
 - clock_tock: "Clock Tick-Tock.wav" by Lynx_5969, https://freesound.org/s/418896/
+
+## storm.py ("Storm. Where do you go?"), 31 Dec 2026
+All CC0 1.0, fetched by number from FSD50K when the sound is made (realsound.py); licence read from its metadata on 31 Dec 2026.
+- heavy rain: "Heavy rain.wav" by BonnyOrbit, https://freesound.org/s/380153/
+- rain on the shelter roof: "HeavyRainOnRoof.wav" by edsward, https://freesound.org/s/397409/
+- rain on the car roof: "Rain on car roof.wav" by jakobhandersen, https://freesound.org/s/73260/
+- thunder: "single_thunder_clap.wav" by SpeedY, https://freesound.org/s/17057/
+- thunder, the two close strikes: "Thunder" by blimp66, https://freesound.org/s/332543/
+- thunder, the first bolt: "Thunder big (wav)" by s-light, https://freesound.org/s/427417/
+- thunder heard from inside the car: "BIG THUNDER recorded in stereo with rain fall and lightning" by rcroller, https://freesound.org/s/424136/
+- the dog whines: "Dog Whine 2.wav" by esperri, https://freesound.org/s/118967/
+- the dog whimpers: "Chihuahua Whines" by Mewsel, https://freesound.org/s/208031/
+- the bicycle wheel: "wheel bicycle.wav" by mou_lou, https://freesound.org/s/403893/
+- the car door: "car door close.wav" by ninebilly, https://freesound.org/s/173009/
+- the car door, from inside: "Car Door Porter Closing Muffled.wav" by RutgerMuller, https://freesound.org/s/50698/
+- sparks at the shelter: "Welding_Electric Sparks.wav" by weaveofkev, https://freesound.org/s/396240/
+- the shelter lamp: "Buzzing old fridge" by draftcraft, https://freesound.org/s/434344/
+- ears and coat, the shake: "antwerpen duiven vleugels.wav" by NickPeeters, https://freesound.org/s/415019/
+- the dog runs in the grass: "grass footsteps fast.mp3" by DSOADigital, https://freesound.org/s/362249/
+- the dog sniffs: "sniffing_dog.wav" by ivolipa, https://freesound.org/s/260248/
+- the edge of a strike: "fireworks impact17.wav" by schafferdavid, https://freesound.org/s/198335/
+- the edge of a strike: "fireworks impact15.wav" by schafferdavid, https://freesound.org/s/198331/
+- the edge of a strike: "fireworks impact2.wav" by schafferdavid, https://freesound.org/s/198347/
+- drops from the shake: "Watery.mp3" by mouse85224, https://freesound.org/s/434570/

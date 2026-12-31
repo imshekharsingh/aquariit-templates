@@ -6,6 +6,9 @@ Every session on either account that changes the repo adds ONE entry at the top,
 Format (at most 6 lines):
 ```
 
+## 1 Jan 2027 ~3:50 AM IST · thread "Run Turns Out (ongoing)" · Storm. Where do you go?
+- New film No 23 (showreel-c3-storm, for Mon 4 Jan; the table stands in, and moves to Mon 11 Jan once the storm is approved): no voice, one long 3D story, 19.9 machine hours.
+
 ## 31 Dec 2026 ~8 PM IST · claude/project-thread-bauu45 · One Last Thing: "Who turned the heating down?" is in the app for approval
 - Full film stored, looked at every second, sound read by the listening check only (nobody has listened by ear); planned Sun 3 Jan, 1 PM. The red glove stands in until it is approved. Its background is room_clean (the old room recording read as a horse in the quiet turn). It needs scripts/sound/foley/room_clean.flac from the same release.
 
