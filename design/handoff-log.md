@@ -8,6 +8,10 @@ Format (at most 6 lines):
 
 
 
+## 30 Dec 2026 ~23:35 IST · app thread · re.toggle: two films held, Snooze at 7 AM
+- "Snooze" goes up Thu 31 Dec 07:00 instead of 13:00 (client yes, 31 Dec 00:12 IST); only its time changed.
+- "Mark all as read" (was Thu 31 Dec 07:00) and "Lock" (was Fri 1 Jan 13:00) held: `queueFrom` 31 Jan, the film, cover and words untouched, so the client's approvals stay valid. Why: both stand motionless for 2-3 s (audit of 30 Dec, coordinator's decision). Those two times stay empty. To put one back: queueFrom to its time.
+
 ## 30 Dec 2026 ~15:50 IST · claude/project-thread-oy02ej · Web 158, 156, 159, 160, 161 go into the app; 157 made again
 - Finished and stored: 158 popcorn (Thu 7 Jan, 135 stands in), 156 station board (Sat 9), 159 recipe (Sun 10), 160 pizza (Tue 12), 161 toaster (Wed 13), each with the coordinator's look line. They need the client's approval; Sat 9, Sun 10 and Tue 12 have no other film.
 - 157 taxi price (Thu 14) stays hidden: the coordinator saw that the price rested while people read "keep shaking". It now changes every half second until the voice says the meter holds still; it renders again after 2:30 PM on 31 Dec.
