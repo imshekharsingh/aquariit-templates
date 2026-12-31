@@ -6,6 +6,15 @@ Every session on either account that changes the repo adds ONE entry at the top,
 Format (at most 6 lines):
 ```
 
+## 31 Dec 2026 ~18:20 IST · claude/project-thread-dmicen · Notifications on the phone, back in the app
+- The new app of 23 Dec never renewed the phone's sign-up (the old one did at every opening) and had no switch or test; the server's copy and the last receipt are both from 23 Dec. Not proven that this is the whole cause.
+- An opening now renews it (at most twice a day) or makes a lost one again; "off" stands on top behind the bell with "Turn on", else a quiet line with "Send a test". Test: phone-notify-test.mjs. After the release: Push check must show a new "subs" time and a receipt in "acks".
+
+## 31 Dec 2026 ~18:00 IST · claude/project-thread-dmicen · The studio app opens at once
+- Cause, measured live: Today waited for /api/showreels (2.9 s) and /api/review (2.3 s), about one question to the store per file, and the page itself travelled whole at every opening.
+- Now the last screen shows from the phone's own store with every state greyed and nothing tappable until the films, plan and approvals are read again (S.stale, templates/studio/index.html); sw.js opens the saved page and fetches the newest behind it; /api/showreels?short and listedOf (src/worker.js) ask the store for its list. The uploader's own checks are unchanged.
+- Time it without the live app: `VIEW_REF=<branch> node scripts/private-view.mjs shots record` once, then scripts/qa/open-speed.mjs. Tests: open-fast-test.mjs, store-list-test.mjs. Never keep app data in the Cache API: a page closed while writing blocked the next opening.
+
 ## 31 Dec 2026 ~4:45 PM IST · thread "Get every film ready a day ahead" · three-day rhythm, one notification at 9 AM
 - Client's plan: day 1 audit, story and stills; drawn overnight; day 2 one notification and his check; day 3 it posts. CLAUDE.md "Daily rhythm". The 10:51 web build task is off, the 06:00 audit has new wording.
 - The 08:00 summary is replaced by one check at 09:00 (type "check", src/notify.js, filmsToCheck in src/worker.js): films of tomorrow and later today that wait for his OK, one per time. None waiting = nothing is sent. Opens the bell page.

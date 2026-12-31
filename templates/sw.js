@@ -1,7 +1,8 @@
 // studio app service worker (home = Showreels).
 // Network-first: HTML + the reel and channel lists (cache fallback => offline revisits work).
+// The app's own page: the saved copy at once, the newest fetched behind it (31 Dec 2026, client: "whenever I open it after a longer duration, it takes time to come up").
 // Cache-first: icons and Google Fonts. Bump VERSION to invalidate old caches.
-const VERSION = 'v78';
+const VERSION = 'v79';
 const CACHE = `aquarii-${VERSION}`;
 const SHELL = ['/', '/404.html', '/manifest.webmanifest', '/channels/channels.json', '/showreels/captions.json', '/icons/icon.svg'];
 
@@ -36,6 +37,32 @@ const cacheFirst = async (req) => {
   try { return put(req, await fetch(req)); } catch { return Response.error(); }
 };
 
+// THE APP'S PAGE. The saved copy opens it; the newest one is fetched behind it and, when it is different, kept and sent to the page, which reloads itself once ("page" in templates/studio/index.html).
+// So a bad copy never lasts longer than one opening. A reload asks the network first, with 2.5 s of patience. Signed out = the saved page and the last screen's data are gone.
+const APP = (url) => url.pathname === '/' || url.pathname === '/studio/', lastGone = () => new Promise((ok) => { const q = indexedDB.open('studio-last', 1); q.onupgradeneeded = () => q.result.createObjectStore('last'); q.onerror = q.onblocked = ok; q.onsuccess = () => { const d = q.result, t = d.transaction('last', 'readwrite'); t.objectStore('last').clear(); t.oncomplete = t.onerror = t.onabort = () => { d.close(); ok(); }; }; }); let kept = 0;   // kept: when a newest copy was last saved; the reload right after it opens that one, with nothing asked again
+const forget = () => Promise.all([lastGone(), caches.open(CACHE).then((c) => Promise.all(['/', '/studio/', '/showreels/captions.json'].map((u) => c.delete(u))))]).catch(() => {});
+// pages are read whole and answered from the text, never as two halves of one stream: a page closed in the middle left the other half, and the next opening, hanging
+const pageOf = (text, h) => new Response(text, { headers: { 'Content-Type': (h && h.get('Content-Type')) || 'text/html; charset=utf-8', 'Cache-Control': 'no-cache' } });
+// -> { res } for the browser, and { text } when it is the app's page and now kept
+const newestPage = async (path, req) => {
+  const res = await fetch(req);
+  if (res.type === 'opaqueredirect' || res.redirected || res.status === 401) { await forget(); return { res }; }
+  if (!res.ok) return { res };
+  const text = await res.text(); await (await caches.open(CACHE)).put(path, pageOf(text, res.headers)); kept = Date.now();
+  return { res: pageOf(text, res.headers), text };
+};
+const savedPage = async (path) => { try { const r = await (await caches.open(CACHE)).match(path); return r ? await r.text() : null; } catch { return null; } };
+const appPage = (e, path) => {
+  const saved = savedPage(path), just = Date.now() - kept < 15e3, again = /^(reload|no-cache|no-store)$/.test(e.request.cache);
+  const net = saved.then((old) => (just && old ? null : newestPage(path, e.request)));
+  e.waitUntil(Promise.all([saved, net]).then(async ([old, n]) => { if (old && n && n.text && old !== n.text) for (const c of await self.clients.matchAll({ type: 'window' })) if (APP(new URL(c.url))) c.postMessage({ page: n.text }); }).catch(() => {}));
+  return saved.then(async (old) => {
+    if (old && (just || !again)) return pageOf(old);
+    try { const n = await (old ? Promise.race([net, new Promise((ok) => setTimeout(ok, 2500))]) : net); return n ? n.res : pageOf(old); } catch { return old ? pageOf(old) : offline(); }
+  });
+};
+const offline = () => new Response('Offline', { status: 503, headers: { 'Content-Type': 'text/plain' } });
+
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET') return;
@@ -45,6 +72,9 @@ self.addEventListener('fetch', (e) => {
 
   if (url.pathname.startsWith('/reels/')) return; // large videos with Range requests: straight to the network, never cached
   if (url.pathname.startsWith('/api/')) return; // live data: straight to the network (owner, 27 Nov 2026: the home-screen app hung on Loading while Safari worked)
+  if (req.mode === 'navigate' && (url.pathname === '/login' || url.pathname === '/logout')) e.waitUntil(forget());
+  if (req.mode === 'navigate' && APP(url)) return e.respondWith(appPage(e, url.pathname));
+  if (APP(url)) return e.respondWith(newestPage(url.pathname, req).then((n) => n.res).catch(offline));   // the page asking for its own newest copy: kept before it answers, so the reload that follows gets it
   if (fontHost || url.pathname.startsWith('/icons/')) return e.respondWith(cacheFirst(req));
   if (req.mode === 'navigate' || url.pathname === '/channels/channels.json' || url.pathname === '/showreels/captions.json' || url.pathname.endsWith('.html')) {
     return e.respondWith(networkFirst(req, req.mode === 'navigate' ? '/' : null));

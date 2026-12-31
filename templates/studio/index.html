@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,650;12..96,750&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,650;12..96,750&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" crossorigin>
 <!--
   The studio app, new design (client 23 Dec 2026: "a full revamp so it looks like a studio, not some garbage dump").
   Four screens: Today (tonight's reels as covers, one Post button each), Calendar (the week by channel), Library (every post with its
@@ -147,6 +147,8 @@ main { position: relative; }
 .btn.go { background: var(--tx); color: var(--bg); width: 100%; }
 /* one line for a kind of thing that waits: the later reels, comments, messages (client 26 Dec 2026) */
 .need-red { display: grid; gap: 10px; } .need-red .nc { width: 100%; }
+.pn { display: flex; align-items: center; gap: 12px; margin: 18px 0 6px; padding: 12px 14px; border-radius: 16px; background: rgba(255,255,255,.05); }
+.pn span { flex: 1; min-width: 0; } .pn b, .pn small { display: block; } .pn small { margin-top: 2px; opacity: .72; line-height: 1.35; } .pn .btn { flex: none; width: auto; margin: 0; }
 /* the page behind the bell (client 28 Dec 2026): what needs him first, then the notices; each group is one quiet list, a done row stays where it was */
 .inb { padding: 0 0 24px; } .inb .need-red { margin: 0 0 18px; } .inb h2 { margin: 26px 0 10px; font: 650 19px/1.2 var(--disp); display: flex; align-items: center; } .inb h2:first-child { margin-top: 6px; } .inb h2 button { margin-left: auto; min-height: 44px; margin-block: -12px; padding: 0 4px; color: var(--tx2); font: 500 14px/1 var(--ui); }
 .inb-l { background: var(--s1); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; } .inb-l > * + * { border-top: 1px solid var(--line) !important; } .inb-l .nc { width: 100%; height: auto; min-height: 82px; border: 0; border-radius: 0; background: none; padding: 9px 14px 9px 12px; } .inb-l .fy-r { min-height: 64px; }
@@ -479,6 +481,12 @@ button.caption { text-align: left; width: 100%; font: inherit; font-size: 13.5px
 .rv-step { display: none; }
 .skel { background: linear-gradient(90deg, var(--s1), var(--s2), var(--s1)); background-size: 200% 100%; animation: sk 1.2s infinite; border-radius: var(--r); }
 @keyframes sk { to { background-position: -200% 0; } }
+/* THE LAST SCREEN WHILE THE NEWEST LOADS (31 Dec 2026): the same rows in the same places, but everything that tells a state is a moving grey bar and no button answers. No text of a state can be read here */
+.stale :is(.lane-l > *, .lane-go, .lane-two .btn, .far b, .far small, .far-l, .pack-n, .cu-s, .cal-st, .rv-ok, .rv-note, #sheet .sh-meta, #sh-foot .btn, .undo) { color: transparent !important; border-color: transparent !important; box-shadow: none; border-radius: 8px; background: linear-gradient(90deg, var(--s2), var(--s3), var(--s2)); background-size: 200% 100%; animation: sk 1.2s infinite; }
+.stale :is(.lane-l, .cu-s, .rv-ok, .rv-note) * { color: transparent !important; } .stale :is(.lane-go, .lane-two .btn, #sh-foot .btn) { border-radius: 999px; }
+.stale :is(.lane-top > svg, .lane-next, .far > svg, .cu-s svg, .rv-ok svg, #bell-dot, #lab-dot) { visibility: hidden; } .stale .cal-reel, .stale .lane { --c: var(--mut); }
+.stale.lost :is(.lane-l > *, .lane-go, .lane-two .btn, .far b, .far small, .far-l, .pack-n, .cu-s, .cal-st, .rv-ok, .rv-note, #sheet .sh-meta, #sh-foot .btn, .undo) { animation: none; }
+@media (prefers-reduced-motion: reduce) { .stale * { animation: none !important; } }
 .err { color: #ff8a73; font-size: 13px; margin: 10px 0; }
 .preview-note { margin: 22px 0 0; padding: 12px 14px; border-radius: 12px; background: var(--s1); color: var(--mut); font-size: 12.5px; }
 .preview-note a { color: var(--tx); text-decoration: underline; }
@@ -647,27 +655,45 @@ function firstLine(c){ var t = String(c || '').split('\n')[0].replace(/[\u{1F300
 
 // ---------- data ----------
 var S = { caps: null, reels: {}, ticks: {}, trial: null, prof: {}, perf: {}, cfg: {}, err: {}, review: {}, rstats: {} };
-function get(u){ return fetch(u, { credentials: 'same-origin', cache: /^\/(api|reels)\//.test(u) ? 'no-store' : 'no-cache' }).then(function(r){ if (r.status === 401 || r.redirected && /\/login/.test(r.url)) { location.href = '/login?next=' + encodeURIComponent('/studio/'); throw new Error('signin'); } if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }); }
+function get(u){ return fetch(u, { credentials: 'same-origin', cache: /^\/(api|reels)\//.test(u) ? 'no-store' : 'no-cache' }).then(function(r){ if (r.status === 401 || r.redirected && /\/login/.test(r.url)) { lastDrop(); location.href = '/login?next=' + encodeURIComponent('/studio/'); throw new Error('signin'); } if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }); }
 // Instagram numbers change four times a day: the quiet 3-minute reload asks for them at most every 15 minutes; opening, coming back and the refresh button always do
 var perfAt = 0, PERF_GAP = 15 * 6e4;
+// OPENS AT ONCE (client 31 Dec 2026: "whenever I open it after a longer duration, it takes time to come up"): what the last visit knew is kept on this device ("studio-last" in the browser's own database; gone at
+// sign-out) and drawn straight away, while everything is read anew behind it. Until the films, the plan and the approvals have answered, S.stale is on: every state is a grey bar, no button answers and
+// this page sends nothing (fetch below). So an old state can't be read as today's, and can't be approved. Comments, messages and LinkedIn are never kept
+var LAST_DAYS = 7, KEEP = ['caps', 'reels', 'ticks', 'trial', 'review', 'queue', 'rstats', 'asks', 'out', 'crit', 'shorts', 'ytv', 'auto', 'yt', 'ytWords', 'old', 'cfg', 'prof', 'pf', 'perf', 'reviewAt', 'asksAt', 'outAt', 'said'];
+// one row in the browser's own database: an app closed in the middle of writing leaves the row before it whole, and holds nothing up (sw.js empties the same one at sign-out)
+function lastDo(mode, f){ return new Promise(function(ok, no){ var q = indexedDB.open('studio-last', 1); q.onupgradeneeded = function(){ q.result.createObjectStore('last'); }; q.onerror = q.onblocked = no; q.onsuccess = function(){ var d = q.result, t, r; try { t = d.transaction('last', mode); r = f(t.objectStore('last')); } catch (e) { d.close(); return no(e); } t.oncomplete = function(){ d.close(); ok(r.result); }; t.onerror = t.onabort = function(){ d.close(); no(); }; }; }); }
+function lastDrop(){ try { ['review', 'auto', 'ytv'].forEach(function(k){ localStorage.removeItem('seen-' + k); }); lastDo('readwrite', function(s){ return s.clear(); }).catch(function(){}); } catch (e) {} }
+function lastSave(){ if (S.stale || !S.dataAt || needErr()) return; if (SAY.at) S.said = { day: SAY.day, n: SAY.l.length, left: sayLeft() }; var o = { t: Date.now() }; KEEP.forEach(function(k){ o[k] = S[k]; }); lastDo('readwrite', function(s){ return s.put(o, 'today'); }).catch(function(){}); }
+// -> true when the last visit's data is in S. Never waits longer than a moment; nothing kept, too old or not readable = the page loads as it always did
+function lastRead(){ return Promise.race([lastDo('readonly', function(s){ return s.get('today'); }).catch(function(){ return null; }), new Promise(function(ok){ setTimeout(ok, 400); })]).then(function(o){
+  if (!o || !(Date.now() - o.t < LAST_DAYS * DAY) || !o.caps || !o.trial || !o.review || !o.reviewAt) return false; KEEP.forEach(function(k){ if (o[k] !== undefined) S[k] = o[k]; }); setChannels(S.cfg && S.cfg.channels); if (S.cfg && S.cfg.defaultAt) DEFAULT_AT = S.cfg.defaultAt; S.reviewSeen = S.autoOld = true; S.dataAt = 0; stale(true); return true; }); }
+var STALE_T = 0, STALE_N = 0, STALE_L = null, STALE_AT = 0; function stale(on){ S.stale = on; if (on) { S.critNow = false; STALE_AT = performance.now(); LOADING = null; }   // a load asked before the lock can't open it: its answers may be from before the break
+  document.body.classList.toggle('stale', on); document.body.classList.remove('lost'); document.getElementById('main').setAttribute('aria-busy', String(on)); document.getElementById('refresh').classList.toggle('spin', on); clearTimeout(STALE_T); if (!on) STALE_N = 0; }
+// the films, the marks, the plan and the approvals are all new: the lock goes. One of them missing: it stays, says so, and tries again by itself
+function allNew(me){ if (!S.stale || !me || me.at < STALE_AT) return; if ([0, 1, 2, 3].some(function(i){ return S.err[i]; }) || S.reviewErr) { document.body.classList.add('lost'); document.getElementById('refresh').classList.remove('spin'); if (STALE_L !== me) { STALE_L = me; STALE_N++; } if (STALE_N === 1) toast('Couldn\u2019t get the latest. Trying again\u2026', true, 5000); clearTimeout(STALE_T); STALE_T = setTimeout(function(){ if (S.stale && !document.hidden) load(); }, [3e3, 1e4, 3e4][Math.min(STALE_N, 3) - 1]); return; }
+  S.dataAt = Date.now(); MATCH = null; stale(false); openWanted(); if (S.open && shown(S.open) && !unsent() && !playing()) same(S.open); }
+function fetch(u, o){ if (S.stale && o && o.method && o.method !== 'GET' && !/^\/api\/ref/.test(u)) { toast('Still getting the latest. Try again in a moment.', true); return Promise.reject({ message: 'still getting the latest', error: 'stale' }); } return window.fetch(u, o); }
+document.addEventListener('click', function(e){ if (!S.stale || !e.target.closest || !e.target.closest('.lane-go, .lane-two .btn, #sh-foot .btn, .undo, .up-sw')) return; e.preventDefault(); e.stopImmediatePropagation(); toast('Getting the latest. One moment.'); }, true);
 // One calm redraw, not one per answer (client 26 Dec 2026: "I see flickers in almost all of the views"): opening the app asked 17 things and wiped the
 // screen for each of them. Now: once when what Today needs is in, once when all is in; after 2.5 s, whatever is there. One load at a time.
 var LOADING = null, SHOWN = false;
 function load(quiet){ if (LOADING && (quiet || !LOADING.quiet) && performance.now() - LOADING.at < 8000) return LOADING.p;
   var me = LOADING = { quiet: !!quiet, at: performance.now(), p: null }, done = function(){ if (LOADING === me) LOADING = null; }; me.p = loadAll(quiet); me.p.then(done, done); return me.p; }
-function loadAll(quiet){ S.tried = false; var withPerf = !quiet || Date.now() - perfAt >= PERF_GAP; if (withPerf) perfAt = Date.now(); if (SCREEN === 'library' ? !quiet : SCREEN === 'today' || SCREEN === 'inbox') cmNews();
+function loadAll(quiet){ var me = LOADING; S.tried = false; var withPerf = !quiet || Date.now() - perfAt >= PERF_GAP; if (withPerf) perfAt = Date.now(); if (SCREEN === 'library' ? !quiet : SCREEN === 'today' || SCREEN === 'inbox') cmNews();
   var cfgP = get('/studio/studio.json').then(function(j){ S.cfg = j || {}; setChannels(S.cfg.channels); if (S.cfg.defaultAt) DEFAULT_AT = S.cfg.defaultAt; }).catch(function(){}),
     profP = get('/channels/channels.json').then(function(j){ S.prof = j || {}; });
-  [0, 1, 3].forEach(function(i){ delete S.err[i]; });
+  [0, 1, 2, 3].forEach(function(i){ delete S.err[i]; });
   var jobs = [
     get('/showreels/captions.json').then(function(j){ S.caps = j || {}; }),
-    get('/api/showreels').then(function(j){ S.reels = {}; ((j && j.showreels) || []).forEach(function(r){ S.reels[r.name] = r; }); }),
+    get('/api/showreels?short').then(function(j){ S.reels = {}; ((j && j.showreels) || []).forEach(function(r){ S.reels[r.name] = r; }); }),
     get('/api/uploaded').then(function(j){ S.ticks = (j && j.ids) || {}; }),
     get('/api/trial').then(function(j){ S.trial = j; }),
     reviewLoad(), asksLoad(), outLoad(), critLoad(),
     get('/api/shorts').then(function(j){ S.shorts = (j && j.posted) || {}; }, function(){ S.shorts = {}; }),
     get('/api/yt/videos').then(function(j){ S.ytv = j; keepSeen('ytv', j); }, function(){ S.ytv = S.ytv || lastSeen('ytv') || false; }),
-    get('/api/auto').then(function(j){ S.auto = j || null; keepSeen('auto', S.auto); }, function(){ S.auto = S.auto || lastSeen('auto'); }),
+    get('/api/auto').then(function(j){ S.auto = j || null; S.autoOld = false; keepSeen('auto', S.auto); }, function(){ S.auto = S.auto || lastSeen('auto'); }),
     get('/api/yt').then(function(j){ S.yt = j || {}; }, function(){ S.yt = {}; }),
     get('/studio/shorts.json').then(function(j){ S.ytWords = (j && j.reels) || {}; S.old = (j && j.backlog) || {}; }, function(){ S.ytWords = {}; }),
     get('/studio/lab.json').then(function(j){ S.labRows = (j && j.rows) || []; }, function(){ S.labRows = false; }), get('/studio/suggestions.json').then(function(j){ S.sug = (j && j.live) || []; }, function(){ S.sug = S.sug || []; }), get('/api/suggest').then(function(j){ S.sugSt = (j && j.state) || {}; }, function(){}), get('/studio/tests.json').then(function(j){ S.tests = (j && j.tests) || []; }, function(){ S.tests = false; }),
@@ -678,9 +704,9 @@ function loadAll(quiet){ S.tried = false; var withPerf = !quiet || Date.now() - 
       return get('/api/perf?days=90&account=' + encodeURIComponent(p.username.replace(/^@/, ''))).then(function(x){ S.perf[k] = x; }, function(e){ perfAt = 0; S.err.perf = String(e.message || e); }); })); })
   ];
   var all = jobs.map(function(p, i){ return p.then(function(){ openWanted(); }, function(e){ S.err[i] = String(e && e.message || e); }); }), main = [0, 1, 2, 3, 4, 5, 6, 7, jobs.indexOf(cfgP)], over = false;
-  var late = setTimeout(function(){ if (!over && S.caps) { SHOWN = true; calm(); } }, 2500);
-  if (!SHOWN) Promise.all(main.map(function(i){ return all[i]; })).then(function(){ if (!over) { SHOWN = true; calm(); } });
-  return Promise.all(all).then(function(){ if (![0, 1, 3].some(function(i){ return S.err[i]; })) S.dataAt = Date.now(); S.tried = over = true; SHOWN = true; clearTimeout(late); calm(); });
+  var late = setTimeout(function(){ if (!over && S.caps && !S.stale) { SHOWN = true; calm(); } }, 2500);
+  if (!SHOWN || S.stale) Promise.all(main.map(function(i){ return all[i]; })).then(function(){ if (over || LOADING !== me && LOADING) return; allNew(me); SHOWN = true; calm(); });
+  return Promise.all(all).then(function(){ allNew(me); if (![0, 1, 3].some(function(i){ return S.err[i]; })) S.dataAt = Date.now(); S.tried = over = true; SHOWN = true; clearTimeout(late); calm(); lastSave(); });
 }
 
 // ---------- the reel model ----------
@@ -722,7 +748,7 @@ function reviewLoad(){ return again('/api/review').then(function(j){ S.review = 
 function again(u){ return get(u).catch(function(e){ if (e && e.message === 'signin') throw e; return new Promise(function(ok){ setTimeout(ok, 600); }).then(function(){ return get(u); }); }); }
 // what went up today and yesterday, per platform, and what he ticked off (/api/out)
 // limits and security (client 25 Dec 2026): from the private store, so it also loads when the database does not answer; a failed read keeps the last card
-function critLoad(){ return get('/api/critical').then(function(j){ S.crit = (j && j.items) || []; }, function(){}); }
+function critLoad(){ return get('/api/critical').then(function(j){ S.crit = (j && j.items) || []; S.critNow = true; }, function(){}); }
 function outLoad(){ return again('/api/out').then(function(j){ S.out = (j && j.items) || []; S.outErr = null; S.outAt = Date.now(); }, function(e){ S.outErr = String((e && e.message) || e); }); }
 // asks that are not reels (pick a voice, a yes or no, a step to do): /api/asks, added and cleared with the "Owner answers" workflow, no deploy (scripts/asks.mjs)
 function asksLoad(){ return again('/api/asks').then(function(j){ S.asks = (j && j.asks) || []; S.asksErr = null; S.asksAt = Date.now(); }, function(e){ S.asksErr = String((e && e.message) || e); }); }
@@ -732,7 +758,7 @@ function rkey(x){ return x.kind === 'trial' ? 'trial:' + x.trialDay : x.name; }
 // a trial needs the trials switch too. While /api/auto can't be read, assume the studio uploads: a Post button then could put a reel up twice.
 // 'soon' = a new channel whose uploads aren't switched on yet: it waits too (design/auto-post.json "soon")
 // 'studio' | 'hand' (the channel isn't on, or he said "Post this one myself") | 'paused' (he stopped uploads: it waits, nothing asks him to post it)
-function uploader(x){ var A = S.auto, a = A && A.channels; if (!a) return 'studio'; var c = a[x.ch]; if (c && c.soon) return 'soon'; if (!(c && c.studio) || x.kind === 'trial' && A.trials !== true) return 'hand'; return x.name && (A.held || []).indexOf(rkey(x)) >= 0 ? 'hand' : c.app === false ? 'paused' : 'studio'; }
+function uploader(x){ var A = S.auto, a = A && A.channels; if (!a) return 'studio'; var c = a[x.ch]; if (c && c.soon) return 'soon'; if (!(c && c.studio) || x.kind === 'trial' && A.trials !== true) return S.autoOld ? 'studio' : 'hand'; return x.name && !S.autoOld && (A.held || []).indexOf(rkey(x)) >= 0 ? 'hand' : c.app === false ? 'paused' : 'studio'; }
 function studioUploads(x){ return uploader(x) === 'studio'; }
 // UPLOADS ON AND OFF (client 26 Dec 2026: "so that we have control in one place"): one tap in this sheet stops a channel, or all of them, on Instagram and Shorts.
 // Turning them on again first says which reels would go out at once. The Worker reads the switch before it starts an upload and again right before Instagram publishes.
@@ -911,13 +937,14 @@ document.getElementById('inb-back').addEventListener('click', inboxBack);
 var IN_TILL = 0, calmT = 0; function calm(){ var w = IN_TILL - performance.now(); if (w <= 0) return draw(); clearTimeout(calmT); calmT = setTimeout(draw, w); }
 // pictures already loaded are put back as they are: made again, a phone shows an empty box first and fades them in once more
 var PICS = {}, picN = 0;
-function picsOut(m){ Array.prototype.forEach.call(m.querySelectorAll('img'), function(im){ if (!im.complete || !im.naturalWidth) return; var k = im.getAttribute('src'); if (!PICS[k]) { PICS[k] = []; picN++; } if (PICS[k].length < 4) PICS[k].push(im); });
+function picsOut(m){ var now = {}; Array.prototype.forEach.call(m.querySelectorAll('img'), function(im){ if (!im.complete || !im.naturalWidth) return; var k = im.getAttribute('src'); (now[k] = now[k] || []).push(im); });
+  Object.keys(now).forEach(function(k){ if (!PICS[k]) picN++; PICS[k] = now[k].concat(PICS[k] || []).slice(0, 4); });   // what is on screen now comes back first, a leftover from an earlier screen last
   if (picN > 160) Object.keys(PICS).slice(0, picN - 160).forEach(function(k){ delete PICS[k]; picN--; }); }
 function picsIn(m){ Array.prototype.forEach.call(m.querySelectorAll('img'), function(im){ var l = PICS[im.getAttribute('src')], o = l && l.shift(); if (!o) return; if (!l.length) { delete PICS[im.getAttribute('src')]; picN--; }
   o.className = im.className; o.alt = im.alt; if (im.hasAttribute('style')) o.setAttribute('style', im.getAttribute('style')); else o.removeAttribute('style'); if (o.classList && im.closest('.cover')) o.classList.add('in'); im.replaceWith(o); }); }
 var drawQ = 0; function draw(){ if (drawQ) return; drawQ = requestAnimationFrame(function(){ drawQ = 0; paint(); }); }
 function paint(){ var ra = document.getElementById('ref-add'); if (ra) ra.hidden = SCREEN !== 'lab'; Array.prototype.forEach.call(document.querySelectorAll('body > .lab-dock'), function(d){ d.remove(); }); MATCH = null; var m = document.getElementById('main'), y = window.scrollY; picsOut(m); if (ENTER) IN_TILL = performance.now() + 900; m.textContent = ''; var box = el('div', 'screen' + (ENTER ? ' ' + ENTER : '')); ENTER = ''; m.appendChild(box);
-  LATER = false; if (S.caps && S.reviewAt) ALARM = urgent(); m.setAttribute('data-s', SCREEN); document.getElementById('title').textContent = NAMES[SCREEN]; bellDot();
+  LATER = false; if (S.caps && S.reviewAt && !S.stale) ALARM = urgent(); m.setAttribute('data-s', SCREEN); document.getElementById('title').textContent = NAMES[SCREEN]; bellDot();
   document.getElementById('inb-back').hidden = SCREEN !== 'inbox'; document.getElementById('mark').hidden = document.getElementById('bell').hidden = SCREEN === 'inbox';
   document.getElementById('date').textContent = /^(profiles|library|inbox|lab)$/.test(SCREEN) ? '' : niceDay(today());
   Array.prototype.forEach.call(document.querySelectorAll('.tab'), function(t){ t.setAttribute('aria-selected', String(t.getAttribute('data-s') === (SCREEN === 'profiles' || SCREEN === 'archive' ? 'growth' : SCREEN === 'inbox' ? (IN && IN.from) || 'today' : SCREEN))); });
@@ -1102,12 +1129,13 @@ function needErrs(box){ if (needErr()) { box.appendChild(el('p', 'need-err', 'Co
   if (S.outErr) box.appendChild(el('p', 'need-err', 'Couldn\u2019t check what went out.')); }
 // THE MAIN PAGE KEEPS ONE LINE (client 28 Dec 2026: "move for you section as well there on the top, not on the main page"), and only for what can't wait: a limit, a failed
 // upload, a reel whose time comes within 2 hours without his OK (29 Dec 2026, was 6: earlier it is on the calm line that counts what waits), a question due within 2 hours. The most urgent one is named; a tap opens the page behind the bell.
+// While the last visit's screen stands, only a limit or security warning read on this visit shows, also when the database gives no answer.
 // A channel on the queue is never late: its next approved piece simply goes next.
 function urgent(){ var l = critCard().map(function(c){ return c.title; }), now = Date.now(); outCards().forEach(function(c){ if (c.out.bad) l.push(outKind(c.out) + ': ' + outState(c.out).replace(/^On Instagram, not/, 'not').replace(/^Not/, 'not')); });
   if (!needErr()) needCards().forEach(function(c){ if (c.note) return; var ms = c.due - now, w = dueTxt(c); if (c.x ? inQueue(c.x) || c.x.backup && c.x.backup.ok || ms > 72e5 || ms < -864e5 : isRead(c) || w.cls !== 'now') return;
     l.push(S.failed[c.key] ? (c.x ? chLabel(c.x) : 'Your answer') + ': not saved, please try again' : c.x ? chLabel(c.x) + (ms <= 0 ? ' missed ' + w.big + ' without your OK' : ' needs your OK by ' + w.big) : ms <= 0 ? 'A question waited for you until ' + w.big : 'A question needs you by ' + w.big); });
   return l; }
-function slimLine(box){ needErrs(box); var l = urgent(); if (!l.length) return; var b = el('button', 'slim'); b.type = 'button'; b.appendChild(svg('<path d="M12 4.5v9.5"/><path d="M12 19.2v.1"/>', '2.8')); b.appendChild(el('span', null, l[0])); if (l.length > 1) b.appendChild(el('small', null, '+' + (l.length - 1) + ' more')); b.appendChild(svg(I.right)); b.addEventListener('click', function(){ go('inbox'); }); box.appendChild(b); }
+function slimLine(box){ needErrs(box); var l = !S.stale ? urgent() : S.critNow ? critCard().map(function(c){ return c.title; }) : []; if (!l.length) return; var b = el('button', 'slim'); b.type = 'button'; b.appendChild(svg('<path d="M12 4.5v9.5"/><path d="M12 19.2v.1"/>', '2.8')); b.appendChild(el('span', null, l[0])); if (l.length > 1) b.appendChild(el('small', null, '+' + (l.length - 1) + ' more')); b.appendChild(svg(I.right)); b.addEventListener('click', function(){ go('inbox'); }); box.appendChild(b); }
 // one question or thing to read, as a card in a list
 function askEl(c){ var b = el('button', 'nc'), w = dueTxt(c), t = el('span', 'nc-t'), mid = el('span', 'nc-x'), ic; b.type = 'button'; b.setAttribute('data-key', c.key);
   if (c.img) { ic = new Image(); ic.alt = ''; ic.src = c.img; ic.addEventListener('error', function(){ ic.style.visibility = 'hidden'; }); } else { ic = el('span', 'nc-ic'); if ((c.ask.options || []).some(function(o){ return o.audio; })) for (var k = 0; k < 5; k++) ic.appendChild(el('i')); else if (c.ask.kind === 'done') ic.appendChild(svg(I.check)); else ic.appendChild(el('b', null, c.ask.kind === 'read' ? 'i' : '?')); }
@@ -1163,9 +1191,28 @@ function didEl(c, f){ var off = /^(Skipped|Sent back)/.test(f[0]), w = el('div',
   if (c.pill) m.appendChild(c.pill); m.appendChild(el('b', null, c.title)); if (!off) s.insertBefore(svg(I.check, '2.6'), s.firstChild); m.appendChild(s); w.appendChild(m); if (f[1]) { var b = el('button', 'btn', f[1]); b.type = 'button'; b.addEventListener('click', f[2]); w.appendChild(b); } if (f[3]) { var g = el('button', 'btn go', 'Review the backup'); g.type = 'button'; g.setAttribute('data-act', 'behind'); g.addEventListener('click', function(){ openReview(f[3]); }); m.appendChild(g); } return w; }
 // the rows of one group in the order they had when he came in; a new one joins at the end, so nothing moves under his finger
 function stay(k, live, id){ var by = {}, was = IN.rows[k] || [], had = {}, out = []; live.forEach(function(c){ by[c[id]] = c; }); was.forEach(function(c){ var n = by[c[id]]; had[c[id]] = 1; if (n) return out.push([n]); var f = fate(c); if (f) out.push([c, f]); }); live.forEach(function(c){ if (!had[c[id]]) out.push([c]); }); IN.rows[k] = out.map(function(r){ return r[0]; }); return out; }
+// NOTIFICATIONS ON THIS PHONE (31 Dec 2026): the new app of 23 Dec registered the helper but never renewed the phone's sign-up nor said whether it stands, and no phone confirmed one since. Every opening looks:
+// allowed and signed up = the server's copy is renewed (at most twice a day); allowed but the sign-up is gone = it is made again; else one line behind the bell with a button. A test can be sent from there.
+var PN = { st: '' };
+function pnKey(k){ var t = atob(k.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((k.length + 3) % 4)), a = new Uint8Array(t.length); for (var i = 0; i < t.length; i++) a[i] = t.charCodeAt(i); return a; }
+function pnIn(p, ms, m){ return Promise.race([p, new Promise(function(_, no){ setTimeout(function(){ no(new Error(m)); }, ms); })]); }
+function pnSet(st, msg){ if (PN.st === st && PN.msg === msg) return; PN.st = st; PN.msg = msg || ''; var o = document.querySelector('.pn'); if (o) o.replaceWith(pnEl()); else if (SCREEN === 'inbox') draw(); }
+function pnReg(){ return pnIn(navigator.serviceWorker.ready, 10000, 'the app is still installing'); }
+function pnJoin(){ return Promise.all([pnReg(), get('/api/push/key')]).then(function(x){ if (!x[1] || !x[1].key) throw new Error('the server key is missing'); return pnIn(x[0].pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: pnKey(x[1].key) }), 15000, 'Apple did not answer'); }); }
+function pnLook(){ if (S.stale) return void setTimeout(pnLook, 3000); if (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) return pnSet('none'); var p = Notification.permission; if (p !== 'granted') return pnSet(p === 'denied' ? 'blocked' : 'off');
+  pnReg().then(function(g){ return g.pushManager.getSubscription(); }).then(function(b){ return b || pnJoin(); }).then(function(b){ var at = 0; try { var l = JSON.parse(localStorage.getItem('push-at') || '{}'); if (l.e === b.endpoint) at = l.t; } catch (e) {}
+    if (Date.now() - at < 432e5) return; return sendJson('/api/push/subscribe?quiet=1', b.toJSON()).then(function(){ try { localStorage.setItem('push-at', JSON.stringify({ e: b.endpoint, t: Date.now() })); } catch (e) {} }); }).then(function(){ pnSet('on'); }, function(){ pnSet('off'); }); }
+function pnSent(st){ return st >= 200 && st < 300 ? 'A test is on its way. It should show within a minute.' : 'The test could not be sent. The studio looks at it.'; }
+// the permission is asked straight from the tap: the iPhone shows its question only then
+function pnOn(){ Notification.requestPermission().then(function(p){ if (p !== 'granted') { pnSet(p === 'denied' ? 'blocked' : 'off'); return; } pnSet('busy', 'Turning on\u2026'); return pnJoin().then(function(b){ return sendJson('/api/push/subscribe', b.toJSON()); }).then(function(j){ pnSet('on', pnSent(j.sent)); }); }).catch(function(e){ pnSet('off', 'Could not turn on: ' + ((e && e.message) || 'no answer') + '. Try again.'); }); }
+function pnTest(){ pnSet('busy', 'Sending\u2026'); pnReg().then(function(g){ return g.pushManager.getSubscription(); }).then(function(b){ if (!b) throw 0; return sendJson('/api/push/test', { endpoint: b.endpoint }); }).then(function(j){ pnSet('on', pnSent(j.sent)); }, function(){ try { localStorage.removeItem('push-at'); } catch (e) {} pnSet('off', 'This phone was signed out of notifications.'); }); }
+function pnEl(){ var on = PN.st === 'on', busy = PN.st === 'busy', d = el('div', 'pn'), t = el('span'); d.setAttribute('data-st', PN.st); t.appendChild(el('b', null, busy ? 'Notifications' : on ? 'Notifications are on' : PN.st === 'blocked' ? 'Notifications are blocked' : 'Notifications are off'));
+  t.appendChild(el('small', null, PN.msg || (on ? 'On this device.' : PN.st === 'blocked' ? 'Turn them on in the settings of this device, under Notifications, Showreels.' : 'You would miss the one at 9 AM when films wait for your OK.'))); d.appendChild(t);
+  if (on || PN.st === 'off') { var b = el('button', on ? 'btn' : 'btn go', on ? 'Send a test' : 'Turn on'); b.type = 'button'; b.setAttribute('data-act', on ? 'pn-test' : 'pn-on'); b.addEventListener('click', on ? pnTest : pnOn); d.appendChild(b); } return d; }
 function drawInbox(box){ if (!dataIn(box)) return; if (!IN) IN = { rows: {} }; var w = el('div', 'inb'), c = bellCards(), up = function(x){ return !(x.out.seen || S.ticked[x.out.key]); }; box.appendChild(w); needErrs(w);
   var put = function(t, els, cls, btn){ if (!els.length) return; var h = el('h2', null, t), g = el('div', cls || 'inb-l'); if (btn) h.appendChild(btn); els.forEach(function(e){ g.appendChild(e); }); w.appendChild(h); w.appendChild(g); };
   var reds = critCard().concat(outCards().filter(function(x){ return x.out.bad; })); if (reds.length) { var rd = el('div', 'need-red'); reds.forEach(function(x){ rd.appendChild(x.crit ? critEl(x) : outEl(x)); }); w.appendChild(rd); }
+  if (IN.pn == null && PN.st) IN.pn = PN.st === 'off' && !desk(); if (IN.pn) w.appendChild(pnEl());   // off on the phone = on top; it keeps its place for the visit
   // reels due by tomorrow and every question stand first, if there are any when he comes in; then the trial to share. Nothing due = the films for later days are one folded line further down.
   // The order is set once per visit, so nothing jumps while he reads, not even at midnight.
   var wait = needErr() ? [] : needCards().filter(function(x){ return !x.note && !(x.x && under(x.x)); }), isL = function(x){ return isLater(x) || !!x.x && (IN.rows.lat || []).some(function(y){ return y.key === x.key; }); }, later = wait.filter(isL), you = stay('you', wait.filter(function(x){ return !isRead(x) && !isL(x); }), 'key'), els = you.map(function(r){ return r[1] ? didEl(r[0], r[1]) : r[0].x ? reelEl(r[0]) : askEl(r[0]); });
@@ -1189,6 +1236,7 @@ function drawInbox(box){ if (!dataIn(box)) return; if (!IN) IN = { rows: {} }; v
   put('Went out', stay('out', c.out, 'key').map(function(r){ return r[1] ? didEl(r[0], r[1]) : outEl(r[0]); }), null, cl);
   put('Sent back', c.sent.filter(function(x){ return !you.some(function(r){ return r[0].key === rkey(x); }); }).map(sentEl));
   if (!w.querySelector('.inb-l, .inb-s, .need-red')) w.appendChild(el('p', 'inb-0', S.outErr || needErr() || !S.sugSt ? 'Couldn\u2019t check everything right now.' : 'Nothing needs you. What goes out and what could help shows here.'));
+  if (IN.pn === false && PN.st !== 'none') w.appendChild(pnEl());
   try { localStorage.setItem('bell-seen', JSON.stringify(bellKeys())); } catch (e) {} }
 document.getElementById('bell').addEventListener('click', function(){ go('inbox'); });
 // his decision shows at once on the card, then the card leaves; a save that fails brings the card back and says so. body = the request, now = the state to show meanwhile
@@ -1228,7 +1276,7 @@ function hands(ms){ return Date.now() - TOUCH < (ms || 2e4); }
 function later(){ if (!LATER || typing() || playing() || hands()) return; LATER = false; draw(); }
 setInterval(later, 3000);
 function alarm(){ bellDot(); var l = urgent(), n = ALARM && l.filter(function(t){ return ALARM.indexOf(t) < 0; })[0]; ALARM = l; if (n && hands() && SCREEN !== 'inbox') toast(n, true, 8000, sheet.classList.contains('on') ? null : function(){ go('inbox'); }, 'Look'); }
-function quick(){ if (S.checking || Object.keys(S.pend).length || Object.keys(S.ticked).length) return Promise.resolve(); S.checking = true; stamp(); var was = S.caps ? needSig() : '', ups = JSON.stringify(S.out); return Promise.all([reviewLoad(), asksLoad(), outLoad(), critLoad()]).then(function(){ S.checking = false; if (ups !== JSON.stringify(S.out) && !busy() && !hands()) load(); if (S.caps && needSig() !== was) { alarm(); LATER = true; later(); } stamp(); }); }
+function quick(){ if (S.checking || Object.keys(S.pend).length || Object.keys(S.ticked).length) return Promise.resolve(); S.checking = true; stamp(); var was = S.caps ? needSig() : '', ups = JSON.stringify(S.out); return Promise.all([reviewLoad(), asksLoad(), outLoad(), critLoad()]).then(function(){ S.checking = false; if (ups !== JSON.stringify(S.out) && !busy() && !hands()) load(); if (S.caps && !S.stale && needSig() !== was) { alarm(); LATER = true; later(); } stamp(); }); }
 // ONE ROW AT A TIME (client 24 Dec 2026 22:20 IST: "select web main, web trial ... if I want to approve one particular segment"): the chips over the days, each
 // with how many wait. The pick is kept on this phone; while one is on, a line says so with the way back, and Next stays inside it.
 function rowPick(){ var v = null; try { v = localStorage.getItem('today-row'); } catch (e) {} return lanes().some(function(l){ return l.id === v && l.kind !== 'short'; }) ? v : ''; }
@@ -1257,9 +1305,9 @@ function dayHead(row, open){ var h = el('div', 'dayv-h first'), tabs = el('div',
   ['Today', 'Tomorrow'].forEach(function(n, k){ var b = el('button', null, n); b.type = 'button'; b.setAttribute('data-off', k); b.setAttribute('aria-pressed', String(k === k0)); b.addEventListener('click', function(){ if (k === dayStart()) return; S.dayPick = addDays(today(), k); var y = window.scrollY; paint(); window.scrollTo(0, y); }); tabs.appendChild(b); });
   if (!desk()) h.appendChild(tabs); var up = el('span', 'upd' + (open || needErr() ? '' : ' off'), stampTxt()), sub = el('span', 'day-sub'); up.id = 'upd'; if (k0) sub.appendChild(el('span', null, niceDay(addDays(today(), 1)))); sub.appendChild(up); h.appendChild(sub); h.appendChild(tuneBtn(open)); return h; }
 // what a screen shows until its data is in; once everything has answered and it still isn't there: one plain line and a button (not a grey block for ever)
-function waitFor(box, h){ if (!S.tried) { var sk = el('div', 'skel'); sk.style.height = h + 'px'; box.appendChild(sk); return; }
+function waitFor(box, h){ if (!S.tried || S.stale) { var sk = el('div', 'skel'); sk.style.height = h + 'px'; box.appendChild(sk); return; }
   var c = el('div', 'no-load'), b = el('button', 'btn', 'Try again'); c.setAttribute('role', 'status'); c.appendChild(el('b', null, 'This couldn\u2019t load')); c.appendChild(el('p', null, 'The app got no answer. Nothing you approved is lost.')); b.type = 'button'; b.addEventListener('click', function(){ S.tried = false; load(); draw(); }); c.appendChild(b); box.appendChild(c); }
-function dataIn(box){ if (S.caps && S.trial && (S.reviewAt || S.reviewErr) && (S.asksAt || S.asksErr) && (S.outAt || S.outErr) && sayIn()) return true; waitFor(box, 320); return false; }
+function dataIn(box){ if (S.stale && SCREEN === 'inbox') { waitFor(box, 320); return false; } if (S.stale) return true; if (S.caps && S.trial && (S.reviewAt || S.reviewErr) && (S.asksAt || S.asksErr) && (S.outAt || S.outErr) && sayIn()) return true; waitFor(box, 320); return false; }
 // what is up on both sides leaves the list for one thin row (client yes, 28 Dec 2026: a shorter Today); a tap opens it. Up on Instagram but not yet on Shorts = it keeps its own row
 function bothUp(L, x, d){ if (!x || x.st !== 'posted') return false; return L.kind === 'short' || /^(posted|setup)$/.test(shortsCell(L, x, igCell(L, x, d)).st); }
 function upRow(l){ var w = document.createElement('details'), h = document.createElement('summary'), pics = el('span', 'went-pics'); w.className = 'went'; w.open = !!S.upOpen; w.addEventListener('toggle', function(){ S.upOpen = w.open; });
@@ -1352,7 +1400,7 @@ function labSub(r){ if (r.sub) return r.sub; var s = labState(r), x = s.x, w = x
 function labNow(r){ var s = labState(r), x = s.x; return s.posted ? 'Posted' : x && x.st === 'ready' ? noOk(x) ? 'No OK needed' : 'Approved' : x && x.st === 'review' ? 'In the app now' : 'Being improved'; }
 function labPic(r, v){ return v.file ? '/reels/lab/' + v.file + '.jpg' : coverUrl(v.reel || r.reel); }
 function drawLab(box){
-  if (!S.caps || S.labRows === undefined || S.tests === undefined) { waitFor(box, 320); return; }
+  if (S.stale || !S.caps || S.labRows === undefined || S.tests === undefined) { waitFor(box, 320); return; }
   if (S.labRows === false) box.appendChild(el('p', 'err', 'The versions could not load right now.'));
   (S.labRows || []).filter(labShows).forEach(function(r){ var sec = el('section', 'lab-row'), h = el('h2'), row = el('div', 'lab-vs' + (r.versions.length > 2 ? ' four' : '')), nm = el('span', null, chName(r.ch)); sec.setAttribute('data-lab', r.id); nm.setAttribute('data-ch', r.ch); h.appendChild(nm); h.appendChild(document.createTextNode(': ' + r.title)); sec.appendChild(h); sec.appendChild(el('p', 'lab-d', labSub(r)));
     r.versions.forEach(function(v, i){ var last = i === r.versions.length - 1, b = el('button', 'lab-v' + (last ? ' now' : '')), im = new Image(), pic = el('span', 'lab-pic'); b.type = 'button'; b.setAttribute('data-ch', r.ch); im.alt = ''; im.loading = 'lazy'; im.src = labPic(r, v); im.addEventListener('error', function(){ im.remove(); pic.textContent = 'No picture kept'; }); pic.appendChild(im); b.appendChild(pic);
@@ -1411,7 +1459,7 @@ var SAY = { l: [], day: '', at: 0, busy: null };
 function sayIn(){ if (SCREEN !== 'today') return true; sayLoad(); if (SAY.at || SAY.late) return true; if (!SAY.t) SAY.t = setTimeout(function(){ if (SAY.at) return; SAY.late = true; if (SCREEN === 'today') calm(); }, 1500); return false; }
 function sayLoad(){ if (SAY.busy || Date.now() - SAY.at < 3e5) return; var was = SAY.at ? JSON.stringify(SAY.l) : ''; SAY.busy = get('/api/says').then(function(d){ d = d || {}; SAY.busy = null; SAY.at = Date.now(); SAY.l = d.items || []; SAY.day = d.day || ''; if (SCREEN === 'today' && JSON.stringify(SAY.l) !== was && !typing()) calm(); }, function(){ var first = !SAY.at; SAY.busy = null; SAY.at = Date.now() - 27e4; if (first && SCREEN === 'today') calm(); }); }
 function sayLeft(){ return SAY.day === today() ? SAY.l.filter(function(x){ return !x.done; }).length : 0; }
-function sayRow(box){ sayLoad(); var n = sayLeft(); if (!n) return; var b = el('button', 'cu-in'), x = el('span'); b.type = 'button'; b.id = 'say-row'; x.appendChild(el('b', null, n + (n === 1 ? ' comment' : ' comments') + (n < SAY.l.length ? ' left to post' : ' to post'))); x.appendChild(el('small', null, 'On other channels\u2019 reels, as @webin20sec')); b.appendChild(x); b.appendChild(svg(I.right)); b.addEventListener('click', openSay); box.appendChild(b); }
+function sayRow(box){ sayLoad(); var w = S.said; if (S.stale && !SAY.at && w && (w.day === today() ? w.left : w.n)) { var g = el('div', 'cu-in skel'), gx = el('span'); gx.appendChild(el('b', null, '\u00a0')); gx.appendChild(el('small', null, '\u00a0')); g.appendChild(gx); g.appendChild(svg(I.right)).style.visibility = 'hidden'; box.appendChild(g); return; } var n = sayLeft(); if (!n) return; var b = el('button', 'cu-in'), x = el('span'); b.type = 'button'; b.id = 'say-row'; x.appendChild(el('b', null, n + (n === 1 ? ' comment' : ' comments') + (n < SAY.l.length ? ' left to post' : ' to post'))); x.appendChild(el('small', null, 'On other channels\u2019 reels, as @webin20sec')); b.appendChild(x); b.appendChild(svg(I.right)); b.addEventListener('click', openSay); box.appendChild(b); }
 function openSay(){ var hd = el('div'), pl = el('span', 'pill huge', '@webin20sec'), body = el('div', 'rv say-c'); pl.setAttribute('data-ch', 'web'); hd.appendChild(pl); hd.appendChild(el('p', 'rv-place', 'Watch the reel first. Change any words you like.')); SAY.l.forEach(function(p){ body.appendChild(sayCard(p)); }); openSheet(hd, body); }
 function sayCard(p){ var c = el('div', 'say' + (p.done ? ' did' : '')), h = el('div', 'say-h'), a = el('div', 'say-b'), go = el('a', 'btn', 'Open reel'), d = el('button', 'btn say-d', p.done ? 'Undo' : 'Done'); c.setAttribute('data-say', p.id); if (p.done) h.appendChild(svg(I.check, '2.6')); h.appendChild(el('b', null, p.who)); if (p.title) h.appendChild(el('small', null, p.title)); c.appendChild(h);
   go.href = /^https:\/\/www\.instagram\.com\//.test(p.url) ? p.url : 'https://www.instagram.com/'; go.target = '_blank'; go.rel = 'noopener noreferrer'; if (!p.done) { c.appendChild(el('p', 'li-t', p.text)); a.appendChild(go); a.appendChild(mkBtn('Copy', 'copy', function(b){ copy(p.text, b); })); } a.appendChild(d); c.appendChild(a); d.type = 'button';
@@ -2019,7 +2067,7 @@ function afterSheet(x, words){ var row = rowOf(x), list = waiting(row), k = rkey
 // only when the minute's own look at them (quick) is older: about 700 database rows at most, for a film he opens after a minute's pause.
 var CHECK = 6e4; S.dataAt = 0;
 function stampOf(x){ var m = capOf(x.name); return JSON.stringify([rkey(x), x.day, x.st, inQueue(x) || x.was ? '' : x.at, coverUrl(x.name), isPics(x.name) ? picsOf(x.name).map(function(p){ return p.src; }) : videoUrl(x.name), m.caption, m.hashtags, x.first]); }
-function newest(){ var l = [get('/showreels/captions.json').then(function(j){ S.caps = j || {}; }), get('/api/showreels').then(function(j){ S.reels = {}; ((j && j.showreels) || []).forEach(function(r){ S.reels[r.name] = r; }); }), get('/api/trial').then(function(j){ S.trial = j; })]; if (Date.now() - S.reviewAt > CHECK) l.push(reviewLoad());
+function newest(){ var l = [get('/showreels/captions.json').then(function(j){ S.caps = j || {}; }), get('/api/showreels?short').then(function(j){ S.reels = {}; ((j && j.showreels) || []).forEach(function(r){ S.reels[r.name] = r; }); }), get('/api/trial').then(function(j){ S.trial = j; })]; if (Date.now() - S.reviewAt > CHECK) l.push(reviewLoad());
   return Promise.all(l).then(function(){ S.dataAt = Date.now(); MATCH = null; }); }
 function nowOf(x){ var y = itemOf(rkey(x)) || dayItems(x.day).filter(function(z){ return z.name && rkey(z) === rkey(x); })[0]; for (var k = 0; k < AHEAD && !y; k++) y = dayItems(addDays(today(), k)).filter(function(z){ return z.name === x.name; })[0]; return y || null; }
 function shown(x){ var t = document.getElementById('sh-body'); return sheet.classList.contains('on') && t.querySelector('.rv') && t.querySelector('.rv').getAttribute('data-key') === rkey(x); }
@@ -2027,7 +2075,7 @@ function shown(x){ var t = document.getElementById('sh-body'); return sheet.clas
 function same(x){ var y = nowOf(x); if (y && x.seen === stampOf(y)) return true; if (!y) { gone(x); return false; } openReview(y, y.st === 'review' ? 'This film changed a moment ago. This is the newest version.' : y.st === 'ready' ? noOk(y) ? 'This one posts by itself, no OK needed. Not fit stops it.' : 'You already approved this one.' : 'This changed a moment ago. This is how it stands now.'); return false; }
 function gone(x){ var hd = el('div'), p = pill(x), body = el('div', 'rv'), foot = el('div', 'sh-foot'), n = waiting()[0], b = el('button', 'btn full', 'Close'); p.classList.add('huge'); hd.appendChild(p); hd.appendChild(el('h2', 'rv-title', itemTitle(x))); body.appendChild(el('p', 'rv-fresh', 'This one no longer needs your OK. Another film has its time, or it was taken out.'));
   if (n) { var g = el('button', 'btn go full', 'Next: ' + chLabel(n)); g.type = 'button'; g.addEventListener('click', function(){ openReview(n); }); foot.appendChild(g); } b.type = 'button'; b.addEventListener('click', closeSheet); foot.appendChild(b); openSheet(hd, body, foot); draw(); }
-function look(x){ if (Date.now() - S.dataAt < CHECK) return; newest().then(function(){ if (shown(x) && !unsent() && !playing()) same(x); }, function(){}); }   // as the page opens
+function look(x){ S.open = x; if (S.stale) return; if (Date.now() - S.dataAt < CHECK) return; newest().then(function(){ if (shown(x) && !unsent() && !playing()) same(x); }, function(){}); }   // as the page opens
 function sure(x, bs, then){ if (Date.now() - S.dataAt < CHECK) return same(x) && then(); var t = bs[0].textContent, back = function(){ bs.forEach(function(b){ b.disabled = false; }); bs[0].textContent = t; }; bs.forEach(function(b){ b.disabled = true; }); bs[0].textContent = 'Checking\u2026';
   Promise.race([newest(), new Promise(function(ok, no){ setTimeout(no, 6000); })]).then(function(){ back(); if (shown(x) && same(x)) then(); }, function(){ back(); if (shown(x)) then(); }); }   // could not be read: the server has the last word, and a no from it lands in settle()
 function openReview(x, why){ x.seen = stampOf(x); var name = x.name, key = rkey(x), body = el('div', 'rv'), foot = el('div', 'sh-foot'), r = x.rv || S.review[key] || null, appr = x.st === 'ready' && r && r.state === 'approved';
@@ -2163,7 +2211,7 @@ function wantReel(){ var m = /(?:^|[#&?])reel=([\w-]+)/.exec(location.hash + '&'
 WANT = wantReel(); if (WANT) SCREEN = 'today';
 function openWanted(){ if (!WANT || !S.caps || !S.trial || !(S.reviewAt || S.reviewErr) || !Object.keys(S.reels).length) return; var n = WANT, x = null;
   for (var i = -2; i <= 7 && !x; i++) x = dayItems(addDays(today(), i)).filter(function(y){ return y.name === n && /^(ready|posted|review)$/.test(y.st); })[0] || null;
-  WANT = null; try { history.replaceState(null, '', '#' + SCREEN); } catch (e) {}
+  if (!x && S.stale) return; WANT = null; try { history.replaceState(null, '', '#' + SCREEN); } catch (e) {}
   if (x && x.st === 'review') openReview(x); else if (x && x.st === 'ready') openPost(x); else if (x) { var p = allPosts().filter(function(q){ return q.name === n; })[0]; if (p) openPostDetail(p); else openPost(x); } else toast('That reel isn\u2019t ready to post yet.'); }
 window.addEventListener('hashchange', function(){ WANT = wantReel(); if (WANT) { if (SCREEN !== 'today') go('today'); openWanted(); } });
 // an open app gets the notification's link as a message from the service worker (sw.js notificationclick); keep /sw.js installed and current
@@ -2171,7 +2219,9 @@ if ('serviceWorker' in navigator) { navigator.serviceWorker.addEventListener('me
   try { var h = new URL(u, location.href), m = /(?:^|[#&?])reel=([\w-]+)/.exec(h.hash + '&' + h.search); WANT = m ? m[1] : null; } catch (er) { WANT = null; }
   if (WANT) { if (SCREEN !== 'today') go('today'); openWanted(); } });
   try { navigator.serviceWorker.register('/sw.js').catch(function(){}); } catch (e) {} }
-ENTER = 'enter'; takePlace(); paint(); load();
+setTimeout(pnLook, 1500);
+ENTER = 'enter'; takePlace(); lastRead().then(function(had){ if (had) { ENTER = ''; try { paint(); openWanted(); } catch (e) { had = false; stale(false); lastDrop(); S.caps = S.trial = null; S.review = {}; S.reels = {}; S.ticks = {}; S.perf = {}; S.cfg = {}; S.reviewAt = S.asksAt = S.outAt = 0; S.reviewSeen = false; } } if (!had) { ENTER = 'enter'; paint(); } load(); });
+document.addEventListener('visibilitychange', function(){ if (document.hidden) lastSave(); });
 // an app left open keeps its old page while its data moves on (client 24 Dec 2026: every trial showed twice on a phone that still ran the page from before
 // the third web row). Coming back to it, and every 3 min while it is open, the page asks for itself and reloads when the server's copy is different;
 // never while a sheet is open or something is being typed.
@@ -2187,8 +2237,11 @@ function fresh(asked){ if (!OWN || document.hidden) return Promise.resolve(false
   .then(function(t){ if (t.indexOf('window.__studio') < 0 || t.indexOf(OWN) >= 0 || busy()) return false;
     var k = 'studio-reload', last = +(sessionStorage.getItem(k) || 0); if (!asked && Date.now() - last < 6e5) return false;
     sessionStorage.setItem(k, String(Date.now())); keepPlace(); if (asked) sessionStorage.setItem('studio-asked', '1'); location.reload(); return true; }).catch(function(){ return false; }); }
+// the service worker opened this page from its saved copy and found a newer one (sw.js appPage): it is kept already, so one reload shows it, with the last screen back at once
+function newer(t){ if (!OWN || document.hidden || t.indexOf('window.__studio') < 0 || t.indexOf(OWN) >= 0 || busy() || hands(4e3) || Date.now() - +(sessionStorage.getItem('studio-reload') || 0) < 6e5) return; sessionStorage.setItem('studio-reload', String(Date.now())); keepPlace(); location.reload(); }
+if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', function(e){ if (e.data && e.data.page) newer(e.data.page); });
 var HID = 0; document.addEventListener('visibilitychange', function(){ if (document.hidden) HID = Date.now(); });
-function back(){ if (document.hidden) return; var off = Date.now() - HID; if (off < 6e4 && hands(3e5)) { quick(); return; } if (off > DONE_MS) DONE = {}; quick(); if (!typing()) { load(); if (!hands(18e4)) fresh(); } }   // coming back: the approvals and asks first, then everything
+function back(){ if (document.hidden) return; var off = Date.now() - HID; if (off < 6e4 && hands(3e5)) { quick(); return; } if (off > DONE_MS) DONE = {}; if (off > 6e5 && S.caps && S.dataAt && !typing() && !playing()) stale(true); else quick(); if (!typing()) { load(); if (!hands(18e4)) fresh(); } }   // coming back: the approvals and asks first, then everything
 var wide = innerWidth; window.addEventListener('resize', function(){ if (innerWidth !== wide && !typing() && !playing()) { wide = innerWidth; draw(); } });   // turned or resized: the row counts again what fits
 document.addEventListener('visibilitychange', back); window.addEventListener('pageshow', function(e){ if (e.persisted) back(); });
 // A window left open all day (30 Dec 2026): each look at the approvals makes the server check about a hundred stored files. Ten minutes without a touch: one look every ten minutes, not every
