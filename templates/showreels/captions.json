@@ -8152,49 +8152,43 @@
   "channel": "web",
   "postOn": "2027-01-06",
   "postAt": "14:00",
-  "hidden": false,
-  "standsInFor": "showreel-165-firstkeys",
-  "caption": "You sort a shop by price, and every item teleports 🔀 Each row jumps to its new place in one frame, so your eye loses the one you were watching.\n\nWrap the sort in a CSS view transition and give each row its own name. The browser snapshots the old list and the new one, and slides every row from its old place to its new place:\n\nli {\n  view-transition-name: match-element;\n}\n\nif (document.startViewTransition) {\n  document.startViewTransition(sortList);\n} else {\n  sortList();\n}\n\nmatch-element gives every row its own name, so you don't write item1, item2, item3. Older browsers simply skip the slide and sort as before.\n\nWorks on tables, leaderboards and to-do lists.\n\nSource: MDN, view-transition-name and Document.startViewTransition().\n\nSend this to whoever built your shop's sort button.\n\nFollow for a one-line fix every day.\nWhich should we fix first: the popup that loses your place, or the Send button you tap twice? 👇",
+  "hidden": true,
+  "caption": "Your customer taps Price to sort the list, and every row jumps to a new place at once. The shoes they were looking at? Gone 👟\n\nStart a view transition and give each row its own name. The browser slides every row from its old place to its new one.\n\nJS:\ndocument.startViewTransition(sort)\n\nCSS:\nli { view-transition-name: match-element; }\n\nsort is your own function that reorders the rows. Two things to know:\n\n1. match-element only works if the rows stay the same elements. If you build the list again on every sort, nothing slides: give each row a fixed name instead, like view-transition-name: row-42.\n\n2. The browser's own slide takes a quarter of a second. Ours takes half, and the first one is slowed down so you can follow it:\n::view-transition-group(*) { animation-duration: .5s; }\n\nFor older browsers, check that document.startViewTransition exists, else just call sort(). Works in current Chrome, Safari and Firefox.\n\nSource: MDN, view-transition-name.\n\nFollow for small details that make apps feel good.\nWhich list of yours jumps? 👇",
   "aiLabel": false,
-  "about": "A shop list re-sorts and every row jumps to its new place in one frame, so the eye loses the row it was watching. Fix: wrap the sort in document.startViewTransition() and give each row view-transition-name: match-element (MDN). Main web reel for Wed 6 Jan.",
-  "concept": "The November look (design/nov-look.md, house web-nov-classic), ~23 s: a small shop list sits under the question at frame 0, its rows already jumping; the question leaves, the card rises; a ring (your eye) is left on an empty slot; the fix types in, each row gets its own name, then every row slides to its new place and the ring rides along.",
+  "about": "A shop list: each tap on the sort button puts every row somewhere else in one frame. With a view transition and a name per row, every row slides to its place. Main web reel for Wed 6 Jan.",
+  "concept": "Main web reel Wed 6 Jan, one large shop list on screen from the first frame to the last. The rows jump, then the same tap makes them slide; the code stands under the list.",
   "cover": {
    "image": "scripts/cover/art/showreel-97-listsort.jpg"
   },
   "hashtags": [
    "#css",
-   "#javascript",
+   "#webdev",
+   "#uidesign",
    "#cssanimation",
-   "#frontend",
-   "#webdev"
+   "#frontend"
   ],
   "keywords": [
-   "animate list reorder",
-   "css view transitions",
+   "css list animation",
+   "view transitions api",
    "sort list animation",
-   "startViewTransition",
-   "view-transition-name",
-   "web design"
+   "css animation",
+   "javascript sort",
+   "web design",
+   "css"
   ],
   "palette": "black",
   "style": {
    "firstSecondTension": "yes",
-   "hero": "a small shop list whose rows jump to their new places in one frame until a view transition makes each row slide",
+   "hero": "one large shop list",
    "hookType": "question",
-   "lengthS": 23,
+   "lengthS": 19,
    "look": "dark",
    "payoff": "tip",
    "shotChanges": 0,
    "source": "plan",
-   "wordsPerS": 2.4
+   "wordsPerS": 2.6
   },
-  "askNote": "You approved this one before; it asks again because the film changed. New: a brighter title, the place on top (a shop) and no number. The story and the voice are the same. Please play it with sound.",
-  "looked": {
-   "ok": true,
-   "line": "Sort a shop list and every row jumps, so you lose the one you were watching. Two lines make the rows slide instead. Please play it with sound.",
-   "by": "coordinator 29 Dec 16:02 IST (frames)",
-   "at": "2026-12-29T10:32:00Z"
-  }
+  "askNote": "You approved this one before; the film is made new. The list is large, the rows jump at once, and you can follow the shoes when they slide. Please play it with sound."
  },
  "showreel-96-popjump": {
   "channel": "web",
@@ -9761,9 +9755,9 @@
  },
  "showreel-106-headshake": {
   "channel": "web",
-  "postOn": "2027-01-08",
+  "postOn": "2027-01-20",
   "postAt": "14:00",
-  "hidden": false,
+  "hidden": true,
   "caption": "Sticky header flickers when you scroll? 📜 You stop at one spot and it flips between tall and short on its own.\n\nIt shrinks past a scroll line. A shorter header makes the page shorter, so the browser moves your scroll position back by the same amount, and now you're above the line again. The header grows, the position moves forward, and round it goes.\n\nGive the page back exactly what the header lost:\n\nheader.short {\n  height: 64px;\n  margin-bottom: 40px;\n}\n\nTall minus short is your margin: 104 - 64 = 40. The page keeps its length, so the header switches once. It really flips many times a second; we slowed it down so you can see it.\n\nWorks on toolbars, tabs and search bars too.\n\nSource: MDN, scroll anchoring. Tested in Chrome, 24 Dec.\n\nSend this to whoever built your header.\n\nFollow for a one-line fix every day.\nWhich bug should we fix next? Tell us in the comments 👇",
   "aiLabel": false,
   "about": "A sticky header that shrinks past a scroll line switches between tall and short by itself: the shorter header makes the page shorter, the browser moves the scroll position back, that is above the line again, so the header grows. Fix: margin-bottom on the short header, equal to the height it lost. Measured in Chromium 24 Dec 2026: 80 switches without it, 1 with it. Main web reel for Fri 8 Jan.",
@@ -9798,14 +9792,13 @@
   "cover": {
    "image": "scripts/cover/art/showreel-106-headshake.jpg"
   },
-  "askNote": "Same reel with a brighter title, the place on top and no number. Nobody has listened to it yet.",
+  "askNote": "Kept as a spare: it needs a new day.",
   "looked": {
    "ok": true,
    "line": "A café menu's top bar shrinks and grows again and again while you scroll. One line gives the space back and it stays still. Please play it with sound.",
    "by": "coordinator 29 Dec 16:02 IST (frames)",
    "at": "2026-12-29T10:32:00Z"
-  },
-  "standsInFor": "showreel-149-groundrun"
+  }
  },
  "showreel-107-innerradius": {
   "channel": "web",
@@ -15523,9 +15516,9 @@
  },
  "showreel-134-glasssheet": {
   "channel": "web",
-  "postOn": "2027-01-04",
+  "postOn": "2027-01-20",
   "postAt": "14:00",
-  "hidden": false,
+  "hidden": true,
   "caption": "Your concert ticket is open, a light moves behind it, and you can't read the time any more 🎈 White text on light glass looks fine on a dark photo. Then something bright passes behind it, and the words are gone.\n\nMore blur doesn't fix that: bright stays bright. A darker tint does.\n\n.card {\n  color: white;\n  background: rgb(10 12 24 / 62%);\n  backdrop-filter: blur(14px);\n}\n\nIn our test the words went from 1.1:1 to 5.4:1 contrast. 4.5:1 is the minimum for normal text. The trade: the glass looks darker and hides more of the photo.\n\nWorks on players, tickets and maps.\n\nSource: WCAG 2.2, contrast (minimum), and MDN, backdrop-filter.\n\nSend this to whoever loves glass.\n\nFollow for a one-line fix every day.\nWhich bug should we fix next? Tell us in the comments 👇",
   "aiLabel": false,
   "about": "White words on a light glass card vanish when something bright passes behind them. Fix: a darker tint, rgb(10 12 24 / 62%). Main web reel for Mon 4 Jan.",
@@ -15561,14 +15554,13 @@
   "cover": {
    "image": "scripts/cover/art/showreel-134-glasssheet.jpg"
   },
-  "askNote": "Richer look: a real sheet of glass in a brass stand instead of a flat card, same words and voice. It takes the place of the flat film for Mon 4 Jan once you approve it. Please play it with sound: nobody has listened to it yet.",
+  "askNote": "Kept as a spare: it needs a new day.",
   "looked": {
    "ok": true,
    "line": "Looked at in frames: the words disappear over the bright light, then stay readable once the glass is darker. Dark like the bike film. Nobody has listened to it yet, so please play it with sound.",
    "by": "coordinator 29 Dec 10:44 IST (frames)",
    "at": "2026-12-29T05:14:50Z"
-  },
-  "standsInFor": "showreel-141-glassticket"
+  }
  },
  "showreel-141-glassticket": {
   "channel": "web",
@@ -15616,7 +15608,8 @@
    "line": "A bright balloon hides your concert ticket. The new ending shows both glasses side by side, and only the dark one stays readable. Please play it with sound. Looked at 29 Dec, 6:16 PM IST.",
    "by": "coordinator 29 Dec 18:16 IST (frames)",
    "at": "2026-12-29T12:46:03Z"
-  }
+  },
+  "standsInFor": "showreel-167-cardbuttons"
  },
  "showreel-toggle-36-howmany": {
   "channel": "toggle",
@@ -17731,7 +17724,8 @@
    "line": "Looked through every quarter second. The first picture is a game people know, the turning ground explains it without words, and the change to night is clear. Not heard, so please play it with sound. It names Chrome.",
    "by": "coordinator 30 Dec 01:07 IST (frames)",
    "at": "2026-12-29T19:37:00Z"
-  }
+  },
+  "standsInFor": "showreel-165-firstkeys"
  },
  "showreel-toggle-40-toytown": {
   "channel": "toggle",
@@ -18352,13 +18346,13 @@
  },
  "showreel-165-firstkeys": {
   "channel": "web",
-  "postOn": "2027-01-06",
+  "postOn": "2027-01-08",
   "postAt": "14:00",
   "hidden": true,
   "caption": "You hit the G, and it could still write an H. That was on purpose 📱\n\nScott Forstall, who led the first iPhone's software, told it in 2017: after a T, an H was likely, so the area that counted as H grew. The key itself looked the same. (We've drawn the area larger to show it.)\n\nIf you built it, a small button can do the same:\n\n.close {\n  position: relative;\n  width: 20px;\n  height: 20px;\n}\n.close::before {\n  content: \"\";\n  position: absolute;\n  inset: -12px;\n}\n\nIt still looks 20 px wide, but 44 px react to a tap. Keep other buttons 12 px away, or their areas overlap.\n\nWorks in every major browser.\n\nSources: CNBC, 26 June 2017; WCAG 2.2, target size.\n\nFollow for small details that make apps feel good.\nWhich letter does your thumb always miss? 👇",
   "aiLabel": false,
-  "about": "A thumb hits the G on a phone keyboard and an H is written: the first iPhone gave a likely letter a larger area while the key looked the same. The same for a small X. Main web reel for Wed 6 Jan.",
-  "concept": "Main web reel Wed 6 Jan, a phone close up in front of a train window at dusk. The h flies from the wrong key into the message, the hidden area of the H is shown, then a small X gets a big place to tap.",
+  "about": "A thumb hits the G on a phone keyboard and an H is written: the first iPhone gave a likely letter a larger area while the key looked the same. The same for a small X. Main web reel for Fri 8 Jan.",
+  "concept": "Main web reel Fri 8 Jan, a phone close up in front of a train window at dusk. The h flies from the wrong key into the message, the hidden area of the H is shown, then a small X gets a big place to tap.",
   "hashtags": [
    "#css",
    "#webdev",
@@ -18390,7 +18384,7 @@
   "cover": {
    "image": "scripts/cover/art/showreel-165-firstkeys.jpg"
   },
-  "askNote": "New film for Wednesday 6 Jan: the secret of the first iPhone keyboard. Please play it with sound: nobody has listened to it yet."
+  "askNote": "New film for Friday 8 Jan: the secret of the first iPhone keyboard. Please play it with sound: nobody has listened to it yet."
  },
  "showreel-toggle-49-egg": {
   "channel": "toggle",
@@ -18620,5 +18614,47 @@
    "image": "scripts/cover/art/showreel-c3-why-truck-blind.jpg"
   },
   "askNote": "Please play this one with sound, its sounds are new."
+ },
+ "showreel-167-cardbuttons": {
+  "channel": "web",
+  "postOn": "2027-01-04",
+  "postAt": "14:00",
+  "hidden": true,
+  "caption": "Two product cards, two texts, and the Buy buttons stand at different heights 🏕️ Each button sits right under its own text, so every extra line pushes it down.\n\nGive the button margin-top: auto. In a flex column it takes all the free space above it, so the button goes to the bottom of the card, however long the text is:\n\n.card {\n  display: flex;\n  flex-direction: column;\n}\n.card button {\n  margin-top: auto;\n}\n\nWhat it needs: the card has to be a flex column, the button has to be directly inside it, and the cards have to be equally tall. In a grid or a flex row they already are, unless you changed align-items.\n\nWorks on prices, products and team cards, in every current browser.\n\nSource: MDN, margin-top and flexbox auto margins.\n\nFollow for a one-line fix every day.\nWhat in your cards never lines up? 👇",
+  "aiLabel": false,
+  "about": "Two product cards: the text gets longer and shorter and pushes each Buy button up and down. With margin-top: auto both buttons stand on one line. Main web reel for Mon 4 Jan.",
+  "concept": "Main web reel Mon 4 Jan, two product cards with tents. The buttons go up and down with the text, then one line of CSS keeps both on one line while the text goes on changing.",
+  "hashtags": [
+   "#css",
+   "#webdev",
+   "#uidesign",
+   "#flexbox",
+   "#frontend"
+  ],
+  "keywords": [
+   "css card layout",
+   "align buttons css",
+   "margin top auto",
+   "flexbox",
+   "product card design",
+   "web design",
+   "css"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "two product cards with tents",
+   "hookType": "question",
+   "lengthS": 18,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.6
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-167-cardbuttons.jpg"
+  },
+  "askNote": "New film for Monday 4 Jan: two Buy buttons that never line up, and the line that fixes it. Please play it with sound: nobody has listened to it yet."
  }
 }

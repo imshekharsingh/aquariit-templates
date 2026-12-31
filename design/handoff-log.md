@@ -48,6 +48,11 @@ Format (at most 6 lines):
 
 ## 30 Dec 2026 ~23:10 IST · access thread · films leave the store 3 days after posting
 - (access thread, client yes on the card 30 Dec 11:02 PM): a finished film leaves the store 3 days after it posted when YouTube has it, no post is ahead, and it has under 1,000 views or its own kept copy; the rest as before at 15 days. Not known = not cleared. Test: scripts/qa/store-cleanup-test.mjs.
+## 31 Dec 2026 ~11:15 IST · claude/project-thread-oy02ej · Web 167 card buttons for Mon 4 Jan; 97 the list made new for Wed 6 Jan
+- 167-cardbuttons is new (hidden, queued): two product cards, buttons that go up and down with the text, margin-top: auto. 141 stands in; 134 becomes a spare. The tents come from scripts/blender/tents.py.
+- 97-listsort is made new (hidden, queued, needs the client's OK again): one large list of six rows. Found in Chromium: match-element slides nothing when the list is built again on each sort; a fixed name per row does.
+- 165-firstkeys moves to Fri 8 Jan, 149 stands in, 106 becomes a spare. Client, 31 Dec 10:48 IST: one change must not fill two weeks, so only the next 2 to 3 days are fixed; later days are stand-ins.
+
 ## 31 Dec 2026 ~10:20 IST · claude/project-thread-oy02ej · Web 166 "Why does the page move behind your popup?" for Sat 2 Jan
 - New main film (hidden, queued for its full-size film after 14:30); 131-noask keeps Sat 2 Jan until 166 is approved, 113-typecut becomes a hidden spare.
 - Why: films about a part builders make (list, popup, tabs, numbers) got about twice the saves in every period since October; 1 to 14 Dec had none.

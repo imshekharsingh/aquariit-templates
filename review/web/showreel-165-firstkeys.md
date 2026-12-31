@@ -1,4 +1,4 @@
-# showreel-165-firstkeys (main web reel no number, post Wed 6 Jan 14:00 IST)
+# showreel-165-firstkeys (main web reel no number, post Fri 8 Jan 14:00 IST)
 
 ## REEL CARD (studio-handover)
 IDEA: on the first iPhone a thumb could hit the G and still write an H: after a T the software expected an H and gave it a larger area, while the key looked the same. The same idea makes a small X easy to close.
@@ -33,7 +33,7 @@ SCRIPT: The first iPhone's keyboard had a secret. Hit G or J: it could still wri
 8. Sound: PASS: real recorded sounds, no music
 9. Payoff: PASS: a small button with a big place to tap
 10. Facts: PASS: CNBC 2017 (Forstall), WCAG 2.2 target size, code run in Chromium
-11. Post data: PASS: captions.json showreel-165-firstkeys, channel web, postOn 2027-01-06 14:00, hidden true until the render; series label only, no number
+11. Post data: PASS: captions.json showreel-165-firstkeys, channel web, postOn 2027-01-08 14:00, hidden true until the render; series label only, no number
 12. Review file: PASS: this file
 13. After the render: pending
 14. Cuts: PASS: AUTO FLOW: cuts 0
