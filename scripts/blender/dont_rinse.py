@@ -15,7 +15,7 @@ def reveal(m):
     k.l(k.math('ADD',k.math('MULTIPLY',b,.66),.17),k.b.inputs['Roughness']); k.l(k.math('SUBTRACT',1.,b),k.b.inputs['Coat Weight']); return v
 def glaze(n,lo,hi):
     m=mat(n,(.16,.80,.64),.05,coat=1.,coat_r=.02); k=N(m); lw=k.n('ShaderNodeLayerWeight',{'Blend':.42}).outputs[1]; k.l(k.math('ADD',k.math('MULTIPLY',k.math('POWER',lw,1.6),hi-lo),lo),k.b.inputs['Alpha']); return m
-GLZ=glaze('glaze',.05,.95); GLR=glaze('glazer',.45,.95); GUM=mat('gum',(.80,.20,.20),.3,coat=.6,sss=.3); WAT=mat('water',(.72,.92,1.),.0,trans=1.,ior=1.33); clear(WAT)
+GLZ=glaze('glaze',.05,.95); GLR=glaze('glazer',.05,.97); GUM=mat('gum',(.80,.20,.20),.3,coat=.6,sss=.3); WAT=mat('water',(.72,.92,1.),.0,trans=1.,ior=1.33); clear(WAT)
 XS=(-18.6,-12.4,-6.2,0,6.2,12.4,18.6); YS=lambda x:.024*x*x
 def tooth(g=0):
     f=U(1.5,sdf.rbox((0,0,2.4),(2.4,2.4,3.0),1.5),*[E((sx*1.15,sy*1.05,5.0),(1.2,1.2,.95)) for sx in(-1,1) for sy in(-1,1)]); return sdf.off(sdf.sub(.5,f,E((0,0,6.5),(.8,.75,.8))),g)
@@ -35,8 +35,8 @@ def coat(x,p,t):
     if p<=0 or p>=1.22: return
     ed=7.6-9.*p; w=min(1.,p*4)
     rim=lambda q: q[:,2]-(ed+w*(.75*np.sin(q[:,0]*2.1+.6+x)+.45*np.sin(q[:,0]*4.3+q[:,1])+.25*q[:,0]))
-    d=max(0.,p-.25)*6.; runs=[C((a,-2.75,1.6-max(0,p-.9)*9),(a+.1,-3.05,1.4-d*b),.30,.42) for a,b in((-1.6,.75),(-.2,.5),(1.3,1.))] if p>.25 else []
-    live('coat',sdf.inter(.35,sdf.sub(.05,U(.5,tooth(.40),*runs),tooth(.03)),rim),(-3.8,-4.0,-8),(3.8,3.8,8.2),.10,GLR,(x,YS(x),0),math.radians(-x*1.2))
+    d=max(0.,p-.45)*7.; runs=[C((a,-2.75,1.6-max(0,p-.9)*9),(a+.1,-3.05,1.4-d*b),.30,.42) for a,b in((-1.6,.75),(-.2,.5),(1.3,1.))] if p>.45 else []
+    live('coat',sdf.inter(.35,sdf.sub(.05,U(.5,tooth(.34+.06*w),*runs),tooth(.03)),rim),(-3.8,-4.0,-8),(3.8,3.8,8.2),.10,GLR,(x,YS(x),0),math.radians(-x*1.2))
 rr=np.random.default_rng(3); ARM=[(rr.uniform(0,2*math.pi),rr.uniform(2.2,3.8),rr.uniform(0,1),rr.uniform(.0,.9)) for _ in range(18)]; DROP=[(rr.uniform(0,2*math.pi),rr.uniform(5,15),rr.uniform(6,17),rr.uniform(0,1),rr.uniform(.09,.30)) for _ in range(46)]
 DR=[lathe('dr',[(math.sin(u)*d[4],-math.cos(u)*d[4]) for u in np.linspace(0,math.pi,14)],m=WAT,seg=20,sharp=180) for d in DROP]
 def stream(x,t,on):
@@ -64,7 +64,7 @@ BS=empty('BS',B); h=tube('hd',[(-9,0,.55),(-2,0,.7),(4,0,.6),(9,0,.75)],.55,BR,2
 for i in range(9):
     for j in range(3): o=lathe('bt',[(0,0),(.2,0),(.2,1.25),(0,1.3)],m=BRI,seg=12); o.location=(6.9+.42*i,-.45+.45*j,1.1); o.parent=BS
 BS.location=(-13,15.5,0); BS.rotation_euler=(0,0,math.radians(8))
-MW=mat('mw',(.10,.62,.52),.05,trans=.75,ior=1.35,coat=1.); BO=empty('BO',B); b_=lathe('bottle',[(0,0),(3.6,0),(4.1,.5),(4.1,10.5),(3.6,12.4),(1.9,13.8),(1.8,15.2),(0,15.2)],m=MW,seg=96,sharp=50); b_.parent=BO; b_=lathe('cap',[(0,14.6),(2.2,14.6),(2.3,14.8),(2.3,17.6),(2.1,17.9),(0,17.9)],m=CER,seg=96,sharp=50); b_.parent=BO; b_=lathe('label',[(4.12,3.),(4.14,3.),(4.14,9.4),(4.12,9.4)],m=BRI,seg=96); b_.parent=BO
+MW=mat('mw',(.34,.12,.66),.05,trans=.75,ior=1.35,coat=1.); BO=empty('BO',B); b_=lathe('bottle',[(0,0),(3.6,0),(4.1,.5),(4.1,10.5),(3.6,12.4),(1.9,13.8),(1.8,15.2),(0,15.2)],m=MW,seg=96,sharp=50); b_.parent=BO; b_=lathe('cap',[(0,14.6),(2.2,14.6),(2.3,14.8),(2.3,17.6),(2.1,17.9),(0,17.9)],m=CER,seg=96,sharp=50); b_.parent=BO; b_=lathe('label',[(4.12,3.),(4.14,3.),(4.14,9.4),(4.12,9.4)],m=BRI,seg=96); b_.parent=BO
 def spit(t):
     "one dollop of foam falls in, flattens and slides to the drain"
     q=t-6.12
@@ -79,9 +79,21 @@ INK_=mat('inkc',(.03,.05,.07),.5)
 for i in range(12): o=rbox('tk',.34 if i%3 else .5,1.0 if i%3 else 1.4,.12,.1,INK_,.03,4); an=i*math.pi/6; o.rotation_euler=(math.radians(90),an,0); o.location=(4.9*math.sin(an),-.05,4.9*math.cos(an)); o.parent=CK_
 def hand(n,L,w,y): h_=empty(n,CK_); q_=rbox(n+'b',w,L,.2,w/2.1,INK_ if n=='HH' else BR,.05,6); q_.rotation_euler=(math.radians(90),0,0); q_.location=(0,y,L/2-.5); q_.parent=h_; return h_
 HH=hand('HH',3.3,.75,-.2); HM=hand('HM',4.9,.5,-.5)
-def sweep(): return mesh('sweep',[(x,y,z) for y,z in [(-90,-30),(40,-30)]+[(40+40*math.sin(a),10-40*math.cos(a)) for a in np.linspace(.05,math.pi/2,30)]+[(80,160)] for x in(-260,380)],[(2*i,2*i+1,2*i+3,2*i+2) for i in range(32)],[mat('bgm',(.10,.34,.50),.8)],sharp=60)
+WALL=mat('bgm',(.10,.34,.50),.8)
+def sweep(): return mesh('sweep',[(x,y,z) for y,z in [(-90,-30),(40,-30)]+[(40+40*math.sin(a),10-40*math.cos(a)) for a in np.linspace(.05,math.pi/2,30)]+[(80,160)] for x in(-260,380)],[(2*i,2*i+1,2*i+3,2*i+2) for i in range(32)],[WALL],sharp=60)
 sweep(); light(k=2.); area('front',(6,-40,26),(0,0,4),22,5200,(1,.98,.95)); area('back',(0,40,40),(0,60,10),40,9000,(1,.95,1)); bg.inputs[0].default_value=(.85,.93,1,1)
 SUN0=sun.energy; BK_=area('bkey',(BX-28,-20,46),(BX,0,0),22,12000,(1,.97,.92)); area('bback',(BX+10,30,50),(BX,60,5),50,12000,(.85,.95,1))
+MOON=lathe('moon',[(0,0),(2.3,0),(2.3,.2),(0,.2)],m=mat('moon',(1,1,1),.9,emit=2.6,ecol=(1.,.95,.78)),seg=96); MOON.rotation_euler=(math.radians(90),0,0)
+LT={o.name:(o,o.data.energy,tuple(o.data.color)) for o in S.objects if o.type=='LIGHT'}
+def dusk(u):
+    "evening, then night, while the coat stays on: u in seconds, or None for daylight"
+    ev=0. if u is None else e(u,-.3,.9); ni=0. if u is None else e(u,1.1,2.5); mix=lambda a,b,w: tuple(x+(y-x)*w for x,y in zip(a,b))
+    WALL.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value=(*mix(mix((.10,.34,.50),(.62,.26,.16),ev),(.018,.045,.13),ni),1)
+    for n in('key','kick','front','back','sun'):
+        o,en,c=LT[n]; o.data.energy=en*(1-.30*ev)*(1-.80*ni); o.data.color=mix(mix(c,(1.,.66,.40),ev),(.55,.72,1.),ni)
+    bg.inputs[1].default_value=.6*(1-.65*ni); MOON.hide_render=u is None; u=u or 0; b=MOON.active_material.node_tree.nodes['Principled BSDF']
+    if u<1.25: MOON.location=(-5.,39,10.5-15.5*(u/1.25)**1.3); b.inputs['Emission Color'].default_value=(1.,.42,.10,1)      # the sun goes down
+    else: q=(u-1.25)/2.2; MOON.location=(-9+16*q,39,-5+15*math.sin(min(1,q*1.15)*math.pi/2)); b.inputs['Emission Color'].default_value=(1.,.95,.78,1)      # the moon comes up
 GL_=area('glint',(0,-26,22),(0,0,4),5,0,(1,1,1),sy=26); GL_.rotation_mode='XYZ'
 K=lambda *a:a
 CK={0:[K(0,(3,-41,16),(.2,0,7.4),62),K(2.6,(3,-43,16.6),(.4,0,7.7),61),K(3.7,(5,-50,18),(2.4,0,8.0),58),K(5.75,(5.5,-52,18.5),(2.6,0,8.2),58)],
@@ -104,6 +116,10 @@ def state(t,live_=True):
     sw=e(t,13.45,15.0) if n==3 else 0; so.rotation_quaternion=Vector((.80-1.5*sw,.55 if n==3 else -.55,-.62)).to_track_quat('-Z','Y'); CK_.location.z=14.5 if n==3 else 300; sun.energy=3.9 if n==3 else SUN0; sun.color=(1,.96-.10*sw,.90-.30*sw); BK_.data.energy=4200-2000*sw if n==3 else 12000
     a=-sw*2*math.pi*4-t*.02; HM.rotation_euler=(0,-a+.9,0); HH.rotation_euler=(0,-a/12-1.1,0)
     GL_.data.energy=7000*math.sin(math.pi*max(0,min(1,u/3.4 if n==2 else min(.5,u/1.9)))) if n in(2,4) else 0; GL_.location.x=(-20+30*u/3.4) if n==2 else (-16+30*u/1.9)
+    dusk(u if n==2 else None)
+    if n==3: sun.energy=3.9; sun.color=(1,.96-.10*sw,.90-.30*sw)
+    if n==2: GL_.data.energy=9000*e(u,1.0,2.0); GL_.data.color=(.62,.78,1.); GL_.location.x=-16+34*e(u,.9,3.45)
+    else: GL_.data.color=(1,1,1)
     if live_:
         for o_ in LIVE: d=o_.data; bpy.data.objects.remove(o_); bpy.data.meshes.remove(d)
         LIVE.clear(); tx=6.2*e(t,2.85,3.45); w=n==0
@@ -114,7 +130,7 @@ def state(t,live_=True):
             for o_ in DR: o_.hide_render=True
         if n==1: spit(t)
     return n
-MOV=[CAM,GS,BO,wl,HH,HM]
+MOV=[CAM,GS,BO,wl,HH,HM,MOON]
 def frame(f,pct,spp,path_):
     for o in MOV+[cd]: o.animation_data_clear()
     T=f/FPS_; n=max(i for i in range(NS) if T>=CUTS[i]-1e-6)
