@@ -86,6 +86,9 @@ Format (at most 6 lines):
 - How much the first picture moves doesn't explain who leaves (47 films measured): design/experiments.md 31 Dec. No film is reworked for it.
 - post-state.mjs called today's picture post "no video in R2": a picture post now counts as ready when all its pictures are stored (missingFile in scripts/reel-match.mjs, tested in caption-room-test).
 - No new reference. No web build due: main films are planned to 14 Jan, trials to 13 Jan.
+## 31 Dec 2026 ~11:20 IST · claude/laptop-bed-table · New Tech film "Why does your laptop get so loud?" goes into the render queue
+- Scene lb (scripts/blender/lb.py, reuses the laptop of lap.py), captions, voice lines and mix; queue entry tech-laptop-loud starts after 14:15 on 31 Dec (576 frames at 12 samples: looks the same as 26, half the time). Small version passed by the coordinator. Planned for Sun 3 Jan, not in the calendar yet; days change on Sat 2 Jan only if the finished film is passed.
+- As soon as it is queued: run blender-sound.yml (reel lb, name tech-laptop-loud), or the finish stops.
 
 ## 30 Dec 2026 ~23:35 IST · app thread · re.toggle: two films held, Snooze at 7 AM
 - "Snooze" goes up Thu 31 Dec 07:00 instead of 13:00 (client yes, 31 Dec 00:12 IST); only its time changed.
