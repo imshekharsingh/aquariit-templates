@@ -216,7 +216,7 @@ def leap(t):
     show(car=0,bike=0)
     M=IN.matrix_world; a=78-78*smooth(t,3.62,3.85); DOOR.rotation_euler=(0,0,math.radians(-a)); LO.hide_render=False
     DOG.run(t,IN); press(t); water(t); k=smooth(t,3.35,3.8); w=smooth(t,2.1,3.65); c.lens=146-120*w+3*k; shake=.03*math.exp(-9*max(0,t-3.85))*math.sin((t-3.85)*50) if t>3.85 else 0
-    F_=1-smooth(t,1.55,3.30); p0=(-.42*F_,-1.02-.03*k+1.85*F_,1.0-.10*F_+.02*k+shake); p=M@Vector(p0); qy=4.2-2.6*w-2.0*k; w2=smooth(t,2.75,3.45); dy_=DOG.y-p0[1]; ax=((DOG.x-p0[0])/dy_+.026*(1-smooth(t,1.7,2.5)))*(1-w2); tz=p0[2]+(qy-p0[1])*(-(p0[2]-.46)/dy_+.05*18/c.lens); q=M@Vector((p0[0]*(1-w2)*1.+ax*(qy-p0[1])+.02*k,qy,(.42+.30*w+.03*k)*w2+tz*(1-w2))); CAM.location=p; CAM.rotation_euler=(q-p).to_track_quat('-Z','Y').to_euler(); c.dof.focus_distance=max(.5,(M@Vector((0,DOG.y,.5))-p).length); c.dof.aperture_fstop=5-1.2*smooth(t,3.9,4.4)
+    F_=1-smooth(t,1.55,3.30); p0=(-.42*F_,-1.02-.03*k+1.85*F_,1.0-.10*F_+.02*k+shake); p=M@Vector(p0); qy=4.2-2.6*w-2.0*k; w2=smooth(t,2.75,3.45); dy_=DOG.y-p0[1]; ax=((DOG.x-p0[0])/dy_+.026*(1-smooth(t,1.7,2.5)))*(1-w2); tz=p0[2]+(qy-p0[1])*(-(p0[2]-.46)/dy_+(.05-.17*math.exp(-((t-2.2)/.30)**2))*18/c.lens); q=M@Vector((p0[0]*(1-w2)*1.+ax*(qy-p0[1])+.02*k,qy,(.42+.30*w+.03*k)*w2+tz*(1-w2))); CAM.location=p; CAM.rotation_euler=(q-p).to_track_quat('-Z','Y').to_euler(); c.dof.focus_distance=max(.5,(M@Vector((0,DOG.y,.5))-p).length); c.dof.aperture_fstop=5-1.2*smooth(t,3.9,4.4)
 smooth=lambda x,a,b: (lambda v:v*v*(3-2*v))(max(0,min(1,(x-a)/(b-a))))
 HOME=IN.matrix_world.copy() if 0 else None
 def show(car=1,bike=1,ins=1,shel=1):
