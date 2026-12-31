@@ -6,7 +6,10 @@ Every session on either account that changes the repo adds ONE entry at the top,
 Format (at most 6 lines):
 ```
 
-
+## 31 Dec 2026 ~12:20 IST · sound thread · Listening check for finished films
+- `bash scripts/listen/listen.sh showreel-<film>` writes down what the voice says against the script, names the sounds it hears with their second, and finds clicks, holes, crackle, cut endings and long pauses. How to read it and what it can't do: scripts/listen/README.md.
+- scripts/private-view.mjs + r2.yml: `<key>.mp4@sound` brings back a film's own sound, locked. Reports hold film details: never commit them.
+- It blocks nothing and changes no film, app row or voice. The client is choosing between four voices; until then every channel keeps its own.
 
 ## 30 Dec 2026 ~23:35 IST · app thread · re.toggle: two films held, Snooze at 7 AM
 - "Snooze" goes up Thu 31 Dec 07:00 instead of 13:00 (client yes, 31 Dec 00:12 IST); only its time changed.
