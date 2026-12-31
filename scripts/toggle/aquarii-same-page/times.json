@@ -1,0 +1,398 @@
+{
+ "scenes": [
+  {
+   "scene": "twopages",
+   "line": 0,
+   "at": 0.12,
+   "d": 2.07,
+   "w": [
+    [
+     "same",
+     0.12
+    ],
+    [
+     "page",
+     0.4
+    ],
+    [
+     "20",
+     1.16
+    ],
+    [
+     "years",
+     1.38
+    ],
+    [
+     "apart",
+     1.56
+    ]
+   ],
+   "from": 0,
+   "to": 2.4167
+  },
+  {
+   "scene": "boxes",
+   "line": 1,
+   "at": 2.74,
+   "d": 1.85,
+   "w": [
+    [
+     "cookies",
+     2.74
+    ],
+    [
+     "our",
+     3.42
+    ],
+    [
+     "app",
+     3.54
+    ],
+    [
+     "big",
+     4.02
+    ],
+    [
+     "sale",
+     4.06
+    ]
+   ],
+   "from": 2.4167,
+   "to": 4.8333
+  },
+  {
+   "scene": "peek",
+   "line": 2,
+   "at": 5.14,
+   "d": 1.7,
+   "w": [
+    [
+     "you",
+     5.14
+    ],
+    [
+     "only",
+     5.3
+    ],
+    [
+     "wanted",
+     5.54
+    ],
+    [
+     "the",
+     5.8
+    ],
+    [
+     "opening",
+     5.94
+    ],
+    [
+     "hours",
+     6.22
+    ]
+   ],
+   "from": 4.8333,
+   "to": 7.0833
+  },
+  {
+   "scene": "carry",
+   "line": 3,
+   "at": 7.39,
+   "d": 2.75,
+   "w": [
+    [
+     "each",
+     7.39
+    ],
+    [
+     "box",
+     7.59
+    ],
+    [
+     "can",
+     7.87
+    ],
+    [
+     "bring",
+     8.07
+    ],
+    [
+     "its",
+     8.21
+    ],
+    [
+     "own",
+     8.35
+    ],
+    [
+     "code",
+     8.51
+    ],
+    [
+     "so",
+     8.83
+    ],
+    [
+     "the",
+     9.09
+    ],
+    [
+     "page",
+     9.21
+    ],
+    [
+     "gets",
+     9.39
+    ],
+    [
+     "slower",
+     9.59
+    ]
+   ],
+   "from": 7.0833,
+   "to": 10.3333
+  },
+  {
+   "scene": "leave",
+   "line": 4,
+   "at": 10.69,
+   "d": 1.54,
+   "w": [
+    [
+     "and",
+     10.69
+    ],
+    [
+     "some",
+     10.99
+    ],
+    [
+     "people",
+     11.21
+    ],
+    [
+     "just",
+     11.43
+    ],
+    [
+     "leave",
+     11.65
+    ]
+   ],
+   "from": 10.3333,
+   "to": 12.4167
+  },
+  {
+   "scene": "clean",
+   "line": 5,
+   "at": 12.78,
+   "d": 2.7,
+   "w": [
+    [
+     "so",
+     12.78
+    ],
+    [
+     "let",
+     13.32
+    ],
+    [
+     "people",
+     13.46
+    ],
+    [
+     "read",
+     13.64
+    ],
+    [
+     "first",
+     13.84
+    ],
+    [
+     "one",
+     14.44
+    ],
+    [
+     "small",
+     14.58
+    ],
+    [
+     "box",
+     14.78
+    ],
+    [
+     "is",
+     15.0
+    ],
+    [
+     "enough",
+     15.14
+    ]
+   ],
+   "from": 12.4167,
+   "to": 15.6667
+  },
+  {
+   "scene": "pagend",
+   "line": 6,
+   "at": 16.03,
+   "d": 2.9,
+   "w": [
+    [
+     "how",
+     16.03
+    ],
+    [
+     "many",
+     16.17
+    ],
+    [
+     "boxes",
+     16.35
+    ],
+    [
+     "are",
+     16.63
+    ],
+    [
+     "on",
+     16.79
+    ],
+    [
+     "your",
+     16.91
+    ],
+    [
+     "website",
+     17.01
+    ],
+    [
+     "message",
+     17.75
+    ],
+    [
+     "us",
+     17.93
+    ],
+    [
+     "your",
+     18.13
+    ],
+    [
+     "website",
+     18.27
+    ],
+    [
+     "link",
+     18.53
+    ]
+   ],
+   "from": 15.6667,
+   "to": 19.93
+  }
+ ],
+ "caps": [
+  {
+   "from": 0,
+   "to": 2.4167,
+   "lines": [
+    "Same page,",
+    "20 years apart."
+   ]
+  },
+  {
+   "from": 2.4167,
+   "to": 3.36,
+   "lines": [
+    "Cookies?"
+   ]
+  },
+  {
+   "from": 3.36,
+   "to": 3.96,
+   "lines": [
+    "Our app?"
+   ]
+  },
+  {
+   "from": 3.96,
+   "to": 4.8333,
+   "lines": [
+    "{o:Big sale?}"
+   ]
+  },
+  {
+   "from": 4.8333,
+   "to": 7.0833,
+   "lines": [
+    "You only wanted",
+    "{b:the opening hours.}"
+   ]
+  },
+  {
+   "from": 7.0833,
+   "to": 8.77,
+   "lines": [
+    "Each box can bring",
+    "{o:its own code,}"
+   ]
+  },
+  {
+   "from": 8.77,
+   "to": 10.3333,
+   "lines": [
+    "so the page",
+    "{o:gets slower.}"
+   ]
+  },
+  {
+   "from": 10.3333,
+   "to": 12.4167,
+   "lines": [
+    "And some people",
+    "{o:just leave.}"
+   ]
+  },
+  {
+   "from": 12.4167,
+   "to": 14.38,
+   "lines": [
+    "So {b:let people read first.}"
+   ]
+  },
+  {
+   "from": 14.38,
+   "to": 15.6667,
+   "lines": [
+    "One small box",
+    "{b:is enough.}"
+   ]
+  },
+  {
+   "from": 15.6667,
+   "to": 17.69,
+   "lines": [
+    "How many boxes",
+    "{o:are on your website?}"
+   ]
+  },
+  {
+   "from": 17.69,
+   "to": 19.08,
+   "lines": [
+    "{b:Message us}",
+    "your website link."
+   ]
+  },
+  {
+   "from": 19.08,
+   "to": 20.93,
+   "lines": [
+    "{b:Message us}",
+    "your website link."
+   ]
+  }
+ ],
+ "end": 19.93,
+ "frames": 240
+}

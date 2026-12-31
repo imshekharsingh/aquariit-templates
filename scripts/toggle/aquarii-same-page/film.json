@@ -1,0 +1,93 @@
+{
+ "pictures": "scenes13.py",
+ "lines": [
+  {
+   "scene": "twopages",
+   "say": "Same page. 20 years apart.",
+   "cap": [
+    [
+     "Same page,",
+     "20 years apart."
+    ]
+   ],
+   "gap": 0.55
+  },
+  {
+   "scene": "boxes",
+   "say": "Cookies? Our app? Big sale?",
+   "cap": [
+    [
+     "Cookies?"
+    ],
+    [
+     "Our app?"
+    ],
+    [
+     "{o:Big sale?}"
+    ]
+   ]
+  },
+  {
+   "scene": "peek",
+   "say": "You only wanted the opening hours.",
+   "cap": [
+    [
+     "You only wanted",
+     "{b:the opening hours.}"
+    ]
+   ]
+  },
+  {
+   "scene": "carry",
+   "say": "Each box can bring its own code, so the page gets slower.",
+   "cap": [
+    [
+     "Each box can bring",
+     "{o:its own code,}"
+    ],
+    [
+     "so the page",
+     "{o:gets slower.}"
+    ]
+   ]
+  },
+  {
+   "scene": "leave",
+   "say": "And some people just leave.",
+   "cap": [
+    [
+     "And some people",
+     "{o:just leave.}"
+    ]
+   ]
+  },
+  {
+   "scene": "clean",
+   "say": "So let people read first. One small box is enough.",
+   "cap": [
+    [
+     "So {b:let people read first.}"
+    ],
+    [
+     "One small box",
+     "{b:is enough.}"
+    ]
+   ]
+  },
+  {
+   "scene": "pagend",
+   "say": "How many boxes are on your website? Message us your website link.",
+   "cap": [
+    [
+     "How many boxes",
+     "{o:are on your website?}"
+    ],
+    [
+     "{b:Message us}",
+     "your website link."
+    ]
+   ]
+  }
+ ],
+ "tail": 1.0
+}
