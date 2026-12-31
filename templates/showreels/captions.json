@@ -17769,6 +17769,56 @@
   },
   "askNote": "Please play this one with sound, its sounds are new."
  },
+ "showreel-c3-storm": {
+  "channel": "c3",
+  "engine": "blender",
+  "concept": "Turns Out · Storm. Where do you go? Nº 23: a tree, a bus shelter or a car. The first two are hit, the car holds. Then the small dog from your bicycle basket is still outside.",
+  "note": "31 Dec 2026: made by thread 'Run Turns Out (ongoing)' in Blender (scripts/blender/storm.py with pup.py and storm_car.py; words, rain and finish are drawn into the pictures by storm_film.py; no voice, sound by snd_story_storm.py, real recordings only). AI label on. The day is a placeholder until the coordinator sets it. Uploads only on the client's approval in the app.",
+  "postOn": "2027-01-11",
+  "postAt": "13:00",
+  "hidden": true,
+  "aiLabel": true,
+  "caption": "Caught in a thunderstorm? Not under the tree, and not in the bus shelter. ⛈️\n\nA roof alone doesn't protect you. Get into a real building, or into a closed car with a hard metal roof and the windows shut. Lightning runs along the metal and not to you. It isn't the tyres that keep you safe.\n\nNot safe: a tree, a bus shelter, a small shed, a bicycle, a motorbike or an open car.\n\nIf you hear thunder, go in right away, and stay in for 30 minutes after the last one.\n\nThis film is computer-made. No dog was out in a storm.\n\nSources: US National Weather Service, and India Meteorological Department.\n\nFollow for the real reason behind things you use every day, and how to use it.\nTree, shelter or car: where would you have gone? 👇",
+  "keywords": [
+   "where to go in a thunderstorm",
+   "is a car safe in lightning",
+   "lightning safety",
+   "bus shelter lightning",
+   "never stand under a tree in a storm",
+   "what to do in a thunderstorm"
+  ],
+  "hashtags": [
+   "#thunderstorm",
+   "#lightningsafety",
+   "#lightning",
+   "#howthingswork",
+   "#didyouknow"
+  ],
+  "sources": [
+   {
+    "title": "US National Weather Service: lightning safety, and lightning and cars",
+    "url": "https://www.weather.gov/safety/lightning-cars"
+   },
+   {
+    "title": "India Meteorological Department: thunderstorm and lightning, dos and don'ts",
+    "url": "https://mausam.imd.gov.in/raipur/docs/thunderstorm.pdf"
+   }
+  ],
+  "style": {
+   "lengthS": 14.54,
+   "wordsPerS": 1.0,
+   "shotChanges": 4,
+   "hookType": "question",
+   "look": "dark",
+   "hero": "small dog in a bicycle basket in a storm",
+   "firstSecondTension": "yes",
+   "payoff": "reveal"
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-c3-storm.jpg"
+  },
+  "askNote": "Please play this one with sound. It has no voice, only the storm."
+ },
  "showreel-c3-dont-rinse": {
   "channel": "c3",
   "engine": "blender",
