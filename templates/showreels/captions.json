@@ -8152,7 +8152,7 @@
   "channel": "web",
   "postOn": "2027-01-06",
   "postAt": "14:00",
-  "hidden": true,
+  "hidden": false,
   "caption": "Your customer taps Price to sort the list, and every row jumps to a new place at once. The shoes they were looking at? Gone 👟\n\nStart a view transition and give each row its own name. The browser slides every row from its old place to its new one.\n\nJS:\ndocument.startViewTransition(sort)\n\nCSS:\nli { view-transition-name: match-element; }\n\nsort is your own function that reorders the rows. Two things to know:\n\n1. match-element only works if the rows stay the same elements. If you build the list again on every sort, nothing slides: give each row a fixed name instead, like view-transition-name: row-42.\n\n2. The browser's own slide takes a quarter of a second. Ours takes half, and the first one is slowed down so you can follow it:\n::view-transition-group(*) { animation-duration: .5s; }\n\nFor older browsers, check that document.startViewTransition exists, else just call sort(). Works in current Chrome, Safari and Firefox.\n\nSource: MDN, view-transition-name.\n\nFollow for small details that make apps feel good.\nWhich list of yours jumps? 👇",
   "aiLabel": false,
   "about": "A shop list: each tap on the sort button puts every row somewhere else in one frame. With a view transition and a name per row, every row slides to its place. Main web reel for Wed 6 Jan.",
@@ -8188,7 +8188,13 @@
    "source": "plan",
    "wordsPerS": 2.6
   },
-  "askNote": "You approved this one before; the film is made new. The list is large, the rows jump at once, and you can follow the shoes when they slide. Please play it with sound."
+  "askNote": "You approved this one before; the film is made new. The list is large, the rows jump at once, and you can follow the shoes when they slide. Please play it with sound.",
+  "looked": {
+   "ok": true,
+   "line": "Coordinator, 31 Dec 2026, 3:01 PM IST: looked at one frame a second of the finished film. Pictures and words pass. Sound judged by meters only, nobody has listened.",
+   "by": "coordinator 31 Dec 15:01 IST (frames)",
+   "at": "2026-12-31T09:31:02Z"
+  }
  },
  "showreel-96-popjump": {
   "channel": "web",
@@ -18530,7 +18536,7 @@
   "channel": "web",
   "postOn": "2027-01-02",
   "postAt": "14:00",
-  "hidden": true,
+  "hidden": false,
   "caption": "Your popup is open, your customer scrolls the list, and the page behind it moves. The rain boots are gone, a garden gnome is there 🥾\n\nWhy: when the list reaches its end, the browser hands the next swipe to the page.\n\nOne line on the popup stops that:\n\n.popup {\n  overflow-y: auto;\n  overscroll-behavior: contain;\n}\n\nTwo limits: put it on the part that scrolls, and it only helps when that part really has something to scroll. A swipe on the dark area next to the popup can still move the page.\n\nGood for menus, sheets, chats and filters. Works in every major browser.\n\nFollow for a one-line fix every day.\nDoes your popup do this? 👇",
   "aiLabel": false,
   "about": "A size popup in a shop: the list ends, the finger moves the page behind it, and a garden gnome stands where the boots were. One line of CSS keeps the page still. Main web reel for Sat 2 Jan.",
@@ -18566,7 +18572,13 @@
   "cover": {
    "image": "scripts/cover/art/showreel-166-gnomepopup.jpg"
   },
-  "askNote": "New film for Saturday 2 Jan: the page that moves behind a popup. Please play it with sound: nobody has listened to it yet."
+  "askNote": "New film for Saturday 2 Jan: the page that moves behind a popup. Please play it with sound: nobody has listened to it yet.",
+  "looked": {
+   "ok": true,
+   "line": "Coordinator, 31 Dec 2026, 3:01 PM IST: looked at one frame a second and four opening frames of the finished film. Pictures and words pass. Sound judged by meters only, nobody has listened.",
+   "by": "coordinator 31 Dec 15:01 IST (frames)",
+   "at": "2026-12-31T09:31:02Z"
+  }
  },
  "showreel-c3-why-truck-blind": {
   "channel": "c3",

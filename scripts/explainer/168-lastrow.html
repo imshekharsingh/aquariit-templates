@@ -28,6 +28,7 @@ body::before{content:"";position:absolute;inset:0;background:radial-gradient(110
 #bar{position:absolute;left:0;bottom:0;width:496px;height:104px;background:linear-gradient(180deg,rgba(24,34,46,.0),#18222e 9px) no-repeat}
 #btn{position:absolute;left:16px;top:14px;width:464px;height:76px;border-radius:24px;background:var(--acc);color:#1b1406;font:700 29px/76px var(--u);text-align:center;box-shadow:0 -10px 30px rgba(0,0,0,.4)}
 #slot{position:absolute;left:16px;width:464px;height:76px;border-radius:24px;border:4px dashed var(--acc);color:var(--acc);font:700 26px/68px var(--u);text-align:center}
+#hey{position:absolute;left:62px;top:362px;padding:0 26px;height:66px;border-radius:26px;background:#f2dfb6;color:#17130a;font:700 29px/64px var(--u);transform-origin:12px 74px;box-shadow:0 14px 30px rgba(0,0,0,.45)}#hey::after{content:"";position:absolute;left:14px;bottom:-14px;border:9px solid transparent;border-top:12px solid #f2dfb6;border-left:12px solid #f2dfb6}
 #zx{position:absolute;left:16px;width:464px;height:76px;border-radius:22px;border:4px dashed var(--red);font:700 28px/68px var(--u);color:#fff;padding-left:82px}
 #th{z-index:20;position:absolute;left:-46px;top:-56px;width:92px;height:112px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.34),rgba(255,255,255,.22) 80%,rgba(255,255,255,.08));border:2.5px solid rgba(255,255,255,.85)}
 #th::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(8,10,16,.4)}
@@ -37,7 +38,7 @@ body::before{content:"";position:absolute;inset:0;background:radial-gradient(110
 </style>
 </head>
 <body>
-<div id="world" class="a"><div id="dev" class="a" data-subject data-ui><div id="hd">Party list</div><div id="vp"><div id="rows"></div><div id="bar"><div id="btn">Save list</div></div><div id="slot">button goes here</div><div id="zx"><svg id="zg" viewBox="0 0 60 60" style="position:absolute;left:10px;top:7px;width:54px;height:54px"></svg>Walter</div></div></div>
+<div id="world" class="a"><div id="dev" class="a" data-subject data-ui><div id="hd">Party list</div><div id="vp"><div id="rows"></div><div id="bar"><div id="btn">Save list</div></div><div id="slot">button goes here</div><div id="zx"><svg id="zg" viewBox="0 0 60 60" style="position:absolute;left:10px;top:7px;width:54px;height:54px"></svg>Walter</div></div><div id="hey">Hello?</div></div>
 <div id="th"></div></div>
 <div id="hook" class="a" data-hook><span class="ln"><span>Your</span> <span>button</span></span><span class="ln"><span class="acc">sits</span> <span class="acc">on</span> <span class="acc">top</span> <span class="acc">of</span> <span class="acc">Walter.</span></span></div>
 <div id="deck" class="a"><i id="t1" style="width:58px;left:7px">HTML</i><i id="t2">CSS</i><div id="cd"></div></div>
@@ -47,7 +48,7 @@ body::before{content:"";position:absolute;inset:0;background:radial-gradient(110
   var $ = function(id){ return document.getElementById(id); };
   var cl = function(v){ return v < 0 ? 0 : v > 1 ? 1 : v; }, P = function(t, a, b){ return cl((t - a) / (b - a)); }, mix = function(a, b, k){ return a + (b - a) * k; };
   var win = function(t, a, b){ return Math.min(P(t, a - .15, a), 1 - P(t, b, b + .15)); }, out = function(k){ return 1 - Math.pow(1 - k, 3); }, io = function(k){ return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; };
-  var TEXT = "Your button sits on top of Walter. Pull him up, and he slips right back. Here's the fix: position sticky, last in the list. Now the list ends above it, and Walter is in. Works on carts, chats and settings.";
+  var TEXT = "Your button sits on top of Walter. Pull him up, and he slips right back. Here's the fix: position sticky, last in the list. The list ends above it, and Walter is in. Works on carts, chats and settings.";
   var WORDS = [], DUR = 20, LEAD = .15, HOOK_N = 7;
   (function(){ var t = .2; TEXT.split(/\s+/).forEach(function(w){ var d = .14 + w.length * .03; WORDS.push({ w: w, s: t, e: t + d }); t += d + (/[.?:,;]$/.test(w) ? .5 : .06); }); })();
   var norm = function(w){ return w.toLowerCase().replace(/[^a-z0-9]/g, ''); };
@@ -61,7 +62,7 @@ body::before{content:"";position:absolute;inset:0;background:radial-gradient(110
   var A = {}, PH = [], PL = [];
   function anchors(){
     align();
-    A = { leave: WORDS[HOOK_N].s - LEAD - .5, slips: at('slips'), fix: at('heres'), start: at('position') - .05, name: at('last') - .05, now: at('now') - .1, zoe: at('walter', 2) - .15, works: at('works'), end: WORDS[WORDS.length - 1].e };
+    A = { leave: WORDS[HOOK_N].s - LEAD - .5, slips: at('slips'), fix: at('heres'), start: at('position') - .05, name: at('last') - .05, now: at('ends') - .35, zoe: at('walter', 2) - .15, works: at('works'), end: WORDS[WORDS.length - 1].e };
     // the pulls: the finger drags the list past its end, lets go, and it slides back
     KS = [at('works') - .04, at('chats') - .04, at('settings') - .04];
     PL = [[1.75, A.slips - .1]];
@@ -79,10 +80,10 @@ body::before{content:"";position:absolute;inset:0;background:radial-gradient(110
     buildCues();
   }
   var MAX = 372, PULL = 104;
-  function over(t){ var v = 0; PL.forEach(function(q){ if (t >= q[0]) v = io(P(t, q[0], q[0] + .65)) * (1 - io(P(t, q[1], q[1] + .36))); }); return v; }
+  function over(t){ var v = 0; PL.forEach(function(q){ if (t >= q[0]) v = io(P(t, q[0], q[0] + .65)) * (1 - .5 * Math.pow(P(t, q[0] + .75, q[1]), 1.4)) * (1 - io(P(t, q[1], q[1] + .36))); }); return v; }
   function thumb(t){ var o = 0, y = 660, x = 400, z = .88, q = PL[0], g = A.slips + .5;
     // one finger: it holds the list up, lets go to reach Invite, and lands on Save
-    if (t > q[0] - .3 && t < g + .5) { var go = io(P(t, q[1], q[1] + .3)), dn = io(P(t, q[1] + .22, g - .04)); o = Math.min(P(t, q[0] - .3, q[0] - .05), 1 - P(t, g + .25, g + .5)); x = 400 + 52 * go; y = 590 - 128 * io(P(t, q[0], q[0] + .65)) + 178 * go + 96 * dn; z = .88 + .16 * Math.sin(Math.PI * P(t, q[1], g)) - .1 * Math.max(0, 1 - Math.abs(t - g) / .12); }
+    if (t > q[0] - .3 && t < g + .5) { var go = io(P(t, q[1], q[1] + .3)), dn = io(P(t, q[1] + .22, g - .04)); o = Math.min(P(t, q[0] - .3, q[0] - .05), 1 - P(t, g + .25, g + .5)); x = 400 + 52 * go; y = 590 - 128 * io(P(t, q[0], q[0] + .65)) * (1 - .5 * Math.pow(P(t, q[0] + .75, q[1]), 1.4)) + 114 * go + 96 * dn; z = .88 + .16 * Math.sin(Math.PI * P(t, q[1], g)) - .1 * Math.max(0, 1 - Math.abs(t - g) / .12); }
     if (t > A.now) { [].forEach(function(q){ var u = t - q; if (u > -.3 && u < 1.4) { o = Math.min(P(u, -.3, -.05), 1 - P(u, 1.15, 1.35)); y = 420 + 150 * io(P(u, 0, .55)) * (1 - io(P(u, .6, 1.15))); } }); var g = A.zoe + .1; if (t > g - .45 && t < g + .6) { o = Math.min(P(t, g - .45, g - .2), 1 - P(t, g + .3, g + .55)); x = 412; y = 640 + 40 * (1 - io(P(t, g - .45, g - .06))); z = .9 - .14 * (t < g ? P(t, g - .12, g) : 1 - P(t, g + .06, g + .25)); } }
     var e = $('th'); e.style.opacity = o.toFixed(3); e.style.transform = 'translate(' + x + 'px,' + y.toFixed(1) + 'px) scale(' + z.toFixed(3) + ')'; }
   function code(t){ var L = ['<li>Walter</li> ', '<li class="save">', '\n', '.save { ', 'position: sticky;\n        bottom: 0;', ' }'], n = 50 * P(t, A.start + .05, A.start + .9) + 60 * P(t, A.name + .05, A.name + .75), o = '', h = P(t, A.name, A.name + .2);
@@ -95,18 +96,18 @@ body::before{content:"";position:absolute;inset:0;background:radial-gradient(110
     [].forEach(function(q){ sc += io(P(t, q, q + .55)) * (1 - io(P(t, q + .6, q + 1.15))); });
     var off = MAX + PULL * ov + PULL * fk - 190 * sc, inv = t >= A.zoe + .1;
     N.forEach(function(n, i){ $('r' + i).style.top = (2 + ST * i - off).toFixed(2) + 'px'; });
-    $('zg').innerHTML = face(0); $('zf').innerHTML = face(ov > .9 || aw > .5 || fk > .5); $('r9').lastChild.firstChild.textContent = inv ? '✓' : 'Invite'; $('r9').lastChild.firstChild.style.background = inv ? '#1f7a52' : '#1b2636'; $('r9').style.transform = 'scale(' + (1 + .04 * (inv ? 1 - P(t, A.zoe + .1, A.zoe + .4) : 0)).toFixed(3) + ')';
+    $('zg').innerHTML = face(0); $('zf').innerHTML = face(ov > .9 || aw > .5 || fk > .5); $('r9').lastChild.firstChild.textContent = inv ? '✓' : 'Invite'; $('r9').lastChild.firstChild.style.background = inv ? '#1f7a52' : '#1b2636'; $('r9').style.transform = 'translateY(' + (-9 * Math.max(Math.sin(Math.PI * P(t, A.now + .1, A.now + .36)), Math.sin(Math.PI * P(t, A.now + .4, A.now + .66)))).toFixed(1) + 'px) scale(' + (1 + .04 * (inv ? 1 - P(t, A.zoe + .1, A.zoe + .4) : 0)).toFixed(3) + ')';
     // the same place in other screens: the last row is the one you need there too
     var kn = -1; KS.forEach(function(q, i){ if (t >= q) kn = i; });
     if (kn !== seek.kn) { seek.kn = kn; $('hd').textContent = kn < 0 ? 'Party list' : KIND[kn][0];
       N.forEach(function(n, i){ var e = $('r' + i), k = e.children; if (i < 9) { k[0].textContent = kn < 0 ? n[0] : ''; k[0].style.background = kn < 0 ? C[i] : '#4b5c75'; k[1].innerHTML = kn < 0 ? n : '<b style="display:inline-block;height:16px;border-radius:8px;background:#4b5c75;vertical-align:middle;width:' + (150 + (i * 47 + kn * 60) % 130) + 'px"></b>'; k[2].textContent = kn < 0 ? '✓' : ''; } else { k[1].textContent = kn < 0 ? n : KIND[kn][1]; k[2].style.display = kn < 0 ? '' : 'none'; } }); }
     if (kn >= 0) { $('zf').innerHTML = '<circle cx="30" cy="30" r="29" fill="#ff7d5e"/><text x="30" y="41" text-anchor="middle" font-size="32" font-weight="700" fill="#17130a" font-family="inherit">' + KIND[kn][3] + '</text>'; var kp = 1 - P(t, KS[kn], KS[kn] + .3); $('r9').style.transform = 'scale(' + (1 + .04 * kp).toFixed(3) + ')'; }
     // the name under the button, drawn through it
-    var xr = Math.max(Math.min(P(t, .5, .62), 1 - P(t, 1, 1.25)), Math.min(P(t, A.slips + 1.75, A.slips + 1.95), 1 - P(t, A.start - .1, A.start + .05))); $('zx').style.opacity = xr.toFixed(2); $('zx').style.top = (2 + ST * 9 - off).toFixed(2) + 'px'; var fall = P(t, .12, .46), hop = Math.max((1 - fall * fall), .16 * Math.sin(Math.PI * P(t, .52, .8))), sq = Math.max(1 - Math.abs(t - .5) / .09, 1 - Math.abs(t - .84) / .07, 0), up = t < .46, press = Math.max(1 - Math.abs(t - A.slips - .5) / .16, 0);
-    $('btn').style.transform = 'translateX(' + (520 * aw).toFixed(1) + 'px) translateY(' + (-98 * hop + 5 * sq).toFixed(1) + 'px) rotate(' + (5 * aw - 4 * (up ? hop : 0)).toFixed(2) + 'deg) scale(' + (1 + .02 * sq - .04 * press).toFixed(4) + ',' + (1 - .10 * sq - .04 * press).toFixed(4) + ')';
-    $('zx').style.transform = 'scaleY(' + (1 - .12 * sq).toFixed(3) + ')'; $('zx').style.transformOrigin = '50% 100%';
+    var xr = Math.max(Math.min(P(t, .5, .62), 1 - P(t, 1, 1.25)), Math.min(P(t, A.slips + 1.42, A.slips + 1.58), 1 - P(t, A.start - .1, A.start + .05))); $('zx').style.opacity = P(xr, .5, 1).toFixed(2); $('zx').style.top = (2 + ST * 9 - off).toFixed(2) + 'px'; var fall = P(t, .12, .46), hop = Math.max((1 - fall * fall), .16 * Math.sin(Math.PI * P(t, .52, .8))), sq = Math.max(1 - Math.abs(t - .5) / .09, 1 - Math.abs(t - .84) / .07, 0), up = t < .46, kn2 = [.98, 1.2, 1.95, 2.17].reduce(function(m, q){ return Math.max(m, Math.sin(Math.PI * P(t, A.slips + q - .04, A.slips + q + .16))); }, 0), press = Math.max(1 - Math.abs(t - A.slips - .5) / .16, 0);
+    $('btn').style.transform = 'translateX(' + (520 * aw).toFixed(1) + 'px) translateY(' + (-98 * hop + 5 * sq - 13 * kn2).toFixed(1) + 'px) rotate(' + (5 * aw - 4 * (up ? hop : 0)).toFixed(2) + 'deg) scale(' + (1 + .02 * sq - .04 * press).toFixed(4) + ',' + (1 - .10 * sq - .04 * press).toFixed(4) + ')';
+    $('zx').style.transform = 'translateY(' + (-7 * kn2).toFixed(1) + 'px) scaleY(' + (1 - .12 * sq).toFixed(3) + ')'; $('zx').style.transformOrigin = '50% 100%';
     $('btn').textContent = kn >= 0 ? KIND[kn][2] : t > A.slips + .5 && t < A.start + .4 ? 'Saved, without Walter' : 'Save list';
-    var sl = Math.min(P(t, A.name + .2, A.name + .4), 1 - P(t, A.name + .8, A.name + .95)); $('slot').style.opacity = sl.toFixed(2); $('slot').style.top = (2 + ST * 10 - off + 2).toFixed(1) + 'px'; $('bar').style.backgroundSize = '100% ' + (aw > .01 || t < .46 ? 0 : 100) + '%'; $('btn').style.color = 'rgba(27,20,6,' + (1 - xr).toFixed(2) + ')'; $('btn').style.background = 'rgb(' + [255, 181, 71].map(function(v, i){ return Math.round(mix(v, [168, 116, 44][i], xr)); }).join(',') + ')';
+    var hy = out(P(t, A.slips + 1.62, A.slips + 1.82)) * (1 - P(t, A.start - .25, A.start - .1)); $('hey').style.opacity = hy > 0 ? 1 : 0; $('hey').style.transform = 'translateY(' + (-6 * kn2).toFixed(1) + 'px) scale(' + hy.toFixed(3) + ')'; var sl = Math.min(P(t, A.name + .2, A.name + .4), 1 - P(t, A.name + .8, A.name + .95)); $('slot').style.opacity = sl.toFixed(2); $('slot').style.top = (2 + ST * 10 - off + 2).toFixed(1) + 'px'; $('bar').style.backgroundSize = '100% ' + (aw > .01 || t < .46 ? 0 : 100) + '%'; $('btn').style.color = 'rgba(27,20,6,' + (1 - P(xr, 0, .5)).toFixed(2) + ')'; $('btn').style.background = 'rgb(' + [255, 181, 71].map(function(v, i){ return Math.round(mix(v, [168, 116, 44][i], xr)); }).join(',') + ')';
     thumb(t);
     var z = 1 - .215 * io(P(t, A.start - .5, A.start + .1));
     $('world').style.transform = 'translate(' + (.9 * Math.sin(t * .9)).toFixed(3) + 'px,' + (1.1 * Math.sin(t * .7 + 1)).toFixed(3) + 'px) scale(' + z.toFixed(4) + ')';
@@ -124,7 +125,7 @@ body::before{content:"";position:absolute;inset:0;background:radial-gradient(110
   // sound: a paper swish when the page slides, soft ticks as sizes pass, a thud at the list's end, keys for the code
   function buildCues(){
     var Q = [], c;
-    Q.push({ t: .46, k: 'thud', g: .26 }); Q.push({ t: .8, k: 'thud', g: .14 }); Q.push({ t: A.slips + .5, k: 'tap', g: .3 }); Q.push({ t: A.slips + .62, k: 'pop', g: .2 }); Q.push({ t: A.slips + 1.75, k: 'swish', d: .3, g: .1 }); KS.forEach(function(q, i){ Q.push({ t: q, k: 'tap', g: .16, p: i * 2 }); }); PL.forEach(function(q){ Q.push({ t: Math.max(.05, q[0]), k: 'swish', d: .5, g: .14 }); Q.push({ t: q[1] + .36, k: 'thud', g: .2 }); });
+    Q.push({ t: .46, k: 'thud', g: .26 }); Q.push({ t: .8, k: 'thud', g: .14 }); Q.push({ t: A.slips + .5, k: 'tap', g: .3 }); Q.push({ t: A.slips + .62, k: 'pop', g: .2 }); Q.push({ t: A.slips + 1.62, k: 'pop', g: .18 }); [.98, 1.2, 1.95, 2.17].forEach(function(q){ Q.push({ t: A.slips + q, k: 'thud', g: .12 }); }); KS.forEach(function(q, i){ Q.push({ t: q, k: 'tap', g: .16, p: i * 2 }); }); PL.forEach(function(q){ Q.push({ t: Math.max(.05, q[0]), k: 'swish', d: .5, g: .14 }); Q.push({ t: q[1] + .36, k: 'thud', g: .2 }); });
     for (c = 0; c < 6; c++) Q.push({ t: A.start + .1 + c * .15, k: 'tick', take: c % 2 ? 'key2' : 'key1', g: .1, p: (c * 5) % 7 });
     for (c = 0; c < 4; c++) Q.push({ t: A.name + .1 + c * .15, k: 'tick', take: c % 2 ? 'key2' : 'key1', g: .1, p: c });
     Q.push({ t: A.start - .15, k: 'swish', d: .4, g: .16 }); Q.push({ t: A.name + .55, k: 'swish', d: .4, g: .14 }); Q.push({ t: A.name + 1.02, k: 'thud', g: .2 }); [].forEach(function(q){ Q.push({ t: q, k: 'swish', d: .5, g: .1 }); Q.push({ t: q + .6, k: 'swish', d: .5, g: .1, p: 2 }); }); Q.push({ t: A.zoe + .1, k: 'tap', g: .2 });

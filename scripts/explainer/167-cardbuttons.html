@@ -103,7 +103,7 @@ body::before{content:"";position:absolute;inset:0;background:radial-gradient(110
   // sound: a soft thud each time a button lands, keys for the code, one tap when both stand
   function buildCues(){
     var Q = [], c;
-    EV.forEach(function(q, i){ if (!i) return; if (q[0] < A.fix) { Q.push({ t: q[0], k: 'swish', d: .25, g: .12, p: q[1] > q[2] ? 2 : 0 }); Q.push({ t: q[0] + .2, k: 'thud', g: .17 }); } else Q.push({ t: q[0], k: 'tick', g: .09, p: i % 3 }); });
+    EV.forEach(function(q, i){ if (!i) return; if (q[0] < A.fix) { if (q[0] > A.fix - 3.2) Q.push({ t: q[0] + .16, k: 'tap', g: .16, p: i % 3 }); else { Q.push({ t: q[0], k: 'swish', d: .25, g: .12, p: q[1] > q[2] ? 2 : 0 }); Q.push({ t: q[0] + .2, k: 'thud', g: .17 }); } } else Q.push({ t: q[0], k: 'tick', g: .09, p: i % 3 }); });
     for (c = 0; c < 3; c++) Q.push({ t: A.margin - .5 + c * .16, k: 'tick', take: c % 2 ? 'key2' : 'key1', g: .08, p: c * 2 });
     for (c = 0; c < 6; c++) Q.push({ t: A.margin + .1 + c * .1, k: 'tick', take: c % 2 ? 'key2' : 'key1', g: .11, p: (c * 5) % 7 });
     Q.push({ t: A.takes, k: 'swish', d: .6, g: .2 }); Q.push({ t: A.takes + .62, k: 'thud', g: .22 });

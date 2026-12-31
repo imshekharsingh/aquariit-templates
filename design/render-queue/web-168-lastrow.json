@@ -2,12 +2,12 @@
   "workflow": "showreel.yml",
   "posts": "2027-01-07T20:30",
   "since": "2027-01-01T14:30",
-  "order": 1,
+  "order": 2,
   "machines": 3,
   "minutes": 20,
   "inputs": {
     "config": "scripts/explainer/168-lastrow.json",
-    "seconds": "17.2",
+    "seconds": "16.8",
     "parts": "3",
     "finish": "no"
   }

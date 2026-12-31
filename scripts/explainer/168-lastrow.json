@@ -2,19 +2,19 @@
  "name": "showreel-168-lastrow",
  "seek": "scripts/explainer/168-lastrow.html",
  "style": "Main web reel for Thu 7 Jan: one party list. The Save button drops onto the last guest; pull him up and he slips back, so the tap lands on Save. With the button as the last, sticky item of the list, the list ends above it.",
- "dur": 17.2,
+ "dur": 16.8,
  "fps": 60,
  "grain": 4,
  "vignette": true,
  "cover": 0.5,
  "voice": {
-  "text": "Your button sits on top of Walter. Pull him up, and he slips right back. Here's the fix: position sticky, last in the list. Now the list ends above it, and Walter is in. Works on carts, chats and settings.",
+  "text": "Your button sits on top of Walter. Pull him up, and he slips right back. Here's the fix: position sticky, last in the list. The list ends above it, and Walter is in. Works on carts, chats and settings.",
   "voice": "af_heart",
-  "speed": 0.87,
+  "speed": 0.86,
   "gap": [
-   0.42,
+   0.25,
    0.72,
-   0.66,
+   0.45,
    0.61
   ]
  },
@@ -92,54 +92,54 @@
   "noGpu": true
  },
  "calm": {
-  "dur": 17.242,
+  "dur": 16.797,
   "beats": [
    [
     0,
-    5.399,
+    5.322,
     "Walter comes up and slips back under the button"
    ],
    [
-    5.399,
-    9.447000000000001,
+    5.322,
+    9.316,
     "the fix: sticky, last in the list"
    ],
    [
-    9.447000000000001,
-    17.242,
+    9.316,
+    16.797,
     "the list ends above the button"
    ]
   ],
   "steps": [
    [
     0,
-    5.399,
+    5.322,
     "loop"
    ],
    [
-    5.399,
-    9.447000000000001
+    5.322,
+    9.316
    ],
    [
-    9.447000000000001,
-    17.242,
+    9.316,
+    16.797,
     "loop"
    ]
   ],
   "moves": [
    [
     0,
-    4.4719999999999995,
+    4.359999999999999,
     "the list is pulled up and slides back"
    ],
    [
-    6.5489999999999995,
-    7.5489999999999995,
+    6.522,
+    7.522,
     "the line is typed"
    ],
    [
-    9.547,
-    17.242,
+    9.416,
+    16.797,
     "Walter is invited, then the same place in a cart, a chat and settings"
    ]
   ]
