@@ -1,135 +1,150 @@
 {
- "capture": {
-  "noGpu": true
- },
  "name": "showreel-97-listsort",
  "seek": "scripts/explainer/97-listsort.html",
- "style": "Main web reel Wed 6 Jan, the November look (design/nov-look.md, house web-nov-classic): flat ink #121110, Bricolage Grotesque + JetBrains Mono, one amber accent, red only on the jump. A small shop list sits under the question \"Why does your list teleport when you sort?\" at frame 0, its rows already jumping slot to slot in one frame; the question leaves and the card rises; a ring (your eye) is left on an empty slot, red ghosts show where rows were; the fix types in a deck, each row gets an amber outline (its own name), then every row slides to its new place and the ring rides along.",
- "dur": 23.7,
+ "style": "Main web reel for Wed 6 Jan, remade 31 Dec: one large shop list. Each tap on Price turns it round in one frame and the shoes are gone. With a view transition and a name per row, every row slides.",
+ "dur": 18.9,
  "fps": 60,
  "grain": 4,
  "vignette": true,
- "cover": 2.3,
+ "cover": 1.5,
  "voice": {
-  "text": "Why does your list teleport when you sort? You tap Price, and every row just jumps. Your eye loses the one you were watching. Here's the fix: wrap the sort in a view transition, and give each row its own name. Now every row slides to its new place. Works on tables, leaderboards and to-do lists.",
+  "text": "Why does your list teleport when you sort? Every row jumps, and your customer loses the shoes. Here's the fix: start a view transition, and name each row. Now every row slides to its new place. Works on tables, rankings and to-do lists.",
   "voice": "af_heart",
-  "speed": 0.86,
-  "gap": 0.55
+  "speed": 0.9,
+  "gap": [
+   0.45,
+   0.6,
+   0.6,
+   0.55
+  ]
  },
- "caption": "You sort a shop by price, and every item teleports 🔀 Each row jumps to its new place in one frame, so your eye loses the one you were watching.\n\nWrap the sort in a CSS view transition and give each row its own name. The browser snapshots the old list and the new one, and slides every row from its old place to its new place:\n\nli {\n  view-transition-name: match-element;\n}\n\nif (document.startViewTransition) {\n  document.startViewTransition(sortList);\n} else {\n  sortList();\n}\n\nmatch-element gives every row its own name, so you don't write item1, item2, item3. Older browsers simply skip the slide and sort as before.\n\nWorks on tables, leaderboards and to-do lists.\n\nSource: MDN, view-transition-name and Document.startViewTransition().\n\nSend this to whoever built your shop's sort button.\n\nFollow for a one-line fix every day.\nWhich should we fix first: the popup that loses your place, or the Send button you tap twice? 👇",
+ "caption": "Your customer taps Price to sort the list, and every row jumps to a new place at once. The shoes they were looking at? Gone 👟\n\nStart a view transition and give each row its own name. The browser slides every row from its old place to its new one.\n\nJS:\ndocument.startViewTransition(sort)\n\nCSS:\nli { view-transition-name: match-element; }\n\nsort is your own function that reorders the rows. Two things to know:\n\n1. match-element only works if the rows stay the same elements. If you build the list again on every sort, nothing slides: give each row a fixed name instead, like view-transition-name: row-42.\n\n2. The browser's own slide takes a quarter of a second. Ours takes half, and the first one is slowed down so you can follow it:\n::view-transition-group(*) { animation-duration: .5s; }\n\nFor older browsers, check that document.startViewTransition exists, else just call sort(). Works in current Chrome, Safari and Firefox.\n\nSource: MDN, view-transition-name.\n\nFollow for small details that make apps feel good.\nWhich list of yours jumps? 👇",
  "keywords": [
-  "list jumps when sorting",
-  "animate list reorder css",
-  "view transition list sort",
-  "view-transition-name match-element",
-  "startViewTransition",
+  "css list animation",
+  "view transitions api",
+  "sort list animation",
+  "css animation",
+  "javascript sort",
   "web design",
   "css"
  ],
  "hashtags": [
   "#css",
   "#webdev",
-  "#frontend",
   "#uidesign",
-  "#javascript"
+  "#cssanimation",
+  "#frontend"
  ],
  "sources": [
   {
-   "url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/view-transition-name",
-   "note": "MDN view-transition-name (mdn/content source read 23 Dec 2026): a name makes an element its own snapshot in a view transition; match-element makes the browser give each selected element a unique name, shown on a list of li rows being rearranged; only for same-document transitions."
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/view-transition-name",
+   "note": "match-element: a unique name per element"
   },
   {
-   "url": "https://developer.mozilla.org/docs/Web/API/Document/startViewTransition",
-   "note": "MDN browser-compat-data (read 23 Dec 2026): Document.startViewTransition Chrome 111, Safari 18, Firefox 144; view-transition-name: match-element Chrome 137, Safari 18.4, Firefox 144."
+   "url": "https://developer.mozilla.org/en-US/docs/Web/API/Document/startViewTransition",
+   "note": "the callback changes the page, the browser animates old to new"
   }
  ],
  "series": {
-  "label": "SHOP LIST, SORTED BY PRICE"
+  "label": "A SHOP LIST",
+  "hot": "#ffb547",
+  "follow": "small details that make apps feel good"
  },
  "qa": {
   "subject": [
-   36,
-   206,
-   504,
-   492
+   22,
+   240,
+   518,
+   800
   ],
   "palette": {
-   "look": "web-nov-classic",
+   "look": "none",
    "ground": [
-    "#121110"
+    "#0a0d14",
+    "#1c2c38"
    ],
    "lead": "#ffb547",
    "support": [
-    "#1c1a1f",
-    "#24222a",
-    "#34303c"
+    "#18222e",
+    "#2b3a50",
+    "#f2dfb6"
    ],
-   "text": "#f2efe8",
-   "hot": "#ff5a4a"
+   "text": "#f6f2ea",
+   "hot": "#ff6656"
   },
   "focus": {
    "demo": [
-    56,
-    268,
-    484,
-    478
+    22,
+    240,
+    518,
+    800
    ],
    "subject": [
-    36,
-    206,
-    504,
-    492
+    22,
+    240,
+    518,
+    800
    ],
-   "from": 2.6,
-   "to": 8.6
-  }
+   "from": 3,
+   "to": 11
+  },
+  "edges_ok": []
  },
- "max_len": 24.5,
+ "max_len": 25,
+ "sound": "real",
+ "capture": {
+  "noGpu": true
+ },
  "calm": {
-  "dur": 21.04446511627906,
+  "dur": 18.855,
   "beats": [
    [
     0,
-    8.866023255813953,
-    "every row jumps to its new place in one frame"
+    6.443,
+    "every row jumps, the shoes are gone"
    ],
    [
-    8.866023255813953,
-    13.629337209302323,
-    "here's the fix: a view transition, a name per row"
+    6.443,
+    10.798,
+    "the fix: a view transition, a name per row"
    ],
    [
-    13.629337209302323,
-    21.04446511627906,
-    "every row slides to its new place"
+    10.798,
+    18.855,
+    "every row slides"
    ]
   ],
   "steps": [
    [
     0,
-    8.766023255813952
+    6.443,
+    "loop"
    ],
    [
-    8.766023255813952,
-    21.04446511627906,
+    6.443,
+    10.798
+   ],
+   [
+    10.798,
+    18.855,
     "loop"
    ]
   ],
   "moves": [
    [
-    4.689069767441859,
-    5.1390697674418595,
-    "lean in on the jumping rows"
+    0,
+    5.276,
+    "the list jumps at each tap"
    ],
    [
-    11.671162790697673,
-    12.721162790697674,
-    "each row gets its own name"
+    9.117999999999999,
+    10.217999999999998,
+    "each row gets its name"
    ],
    [
-    14.415999999999997,
-    14.865999999999996,
-    "lean in on the sliding rows"
+    10.898,
+    18.355,
+    "the rows slide at each tap"
    ]
   ]
  }

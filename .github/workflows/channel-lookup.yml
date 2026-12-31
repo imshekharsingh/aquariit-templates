@@ -10,6 +10,7 @@ on:
       key: { description: 'the one-time public key that locks the answer (scripts/channel-lookup.mjs makes it)', required: true, type: string }
       box: { description: 'the locked names; empty = only check that the lookup key works', required: false, default: '', type: string }
       posts: { description: 'newest posts to read per account', required: false, default: '100', type: string }
+      look: { description: 'also small picture sheets of the breakouts and two ordinary reels per account', required: false, default: 'false', type: string }
 
 permissions:
   contents: read
@@ -21,15 +22,19 @@ concurrency:
 jobs:
   lookup:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 30
     env:
       VIEW_KEY: ${{ inputs.key }}
       BOX: ${{ inputs.box }}
       POSTS: ${{ inputs.posts }}
+      LOOK: ${{ inputs.look }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
+      - name: ffmpeg for the picture sheets
+        if: inputs.look == 'true'
+        run: which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null)
       - name: Look up
         env:
           IG_LOOKUP_TOKEN: ${{ secrets.IG_LOOKUP_TOKEN }}

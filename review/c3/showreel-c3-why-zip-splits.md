@@ -1,4 +1,4 @@
-# Review: showreel-c3-why-zip-splits (c3, postOn 2027-01-05 postAt 13:00 IST)
+# Review: showreel-c3-why-zip-splits (c3, postOn 2027-01-02 postAt 13:00 IST)
 
 IDEA: Why does a zip split open again behind the slider? Often the slider has opened with wear, so its walls no longer press the teeth together. A gentle squeeze with pliers on each side brings it back.
 STEP: Full-size render done (588 frames, run 51925367451) and finished (run 52034865556). Checked on small frames (three a second, the fast moves closer) and four full-size frames.

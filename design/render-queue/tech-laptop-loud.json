@@ -1,0 +1,19 @@
+{
+  "workflow": "blender.yml",
+  "posts": "2027-01-03T14:00",
+  "since": "2026-12-31T14:15",
+  "inputs": {
+    "scene": "lb",
+    "name": "tech-laptop-loud",
+    "frames": "576",
+    "samples": "12",
+    "parts": "16",
+    "at_once": "8",
+    "preview": "false"
+  },
+  "finish": {
+    "name": "tech-laptop-loud",
+    "captions": "lb.captions.json",
+    "sound": "private"
+  }
+}

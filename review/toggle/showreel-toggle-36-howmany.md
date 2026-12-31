@@ -1,4 +1,4 @@
-# Review: showreel-toggle-36-howmany (toggle, postOn 2026-12-29 postAt 21:00 IST)
+# Review: showreel-toggle-36-howmany (toggle, set aside on 31 Dec, no date)
 
 IDEA: A still life of five objects and a marble rolling round a bowl. Over eight seconds several objects change slowly at the same time. Then the first and last pictures are shown one above the other and every change is numbered.
 

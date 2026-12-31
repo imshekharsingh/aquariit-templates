@@ -1,16 +1,17 @@
 {
   "workflow": "blender.yml",
   "posts": "2027-01-10T13:00",
-  "since": "2026-12-30T08:00",
-  "minutes": 160,
+  "since": "2026-12-30T19:30",
+  "minutes": 30,
   "inputs": {
     "scene": "foil_box",
     "name": "c3-why-foil-box",
-    "frames": "430",
+    "frames": "136",
     "samples": "16",
-    "parts": "16",
-    "at_once": "8",
-    "preview": "false"
+    "parts": "4",
+    "at_once": "4",
+    "preview": "false",
+    "first": "110"
   },
   "finish": {
     "name": "c3-why-foil-box",
