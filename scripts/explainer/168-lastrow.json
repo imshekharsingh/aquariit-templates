@@ -1,0 +1,147 @@
+{
+ "name": "showreel-168-lastrow",
+ "seek": "scripts/explainer/168-lastrow.html",
+ "style": "Main web reel for Thu 7 Jan: one party list. The Save button drops onto the last guest; pull him up and he slips back, so the tap lands on Save. With the button as the last, sticky item of the list, the list ends above it.",
+ "dur": 17.2,
+ "fps": 60,
+ "grain": 4,
+ "vignette": true,
+ "cover": 0.5,
+ "voice": {
+  "text": "Your button sits on top of Walter. Pull him up, and he slips right back. Here's the fix: position sticky, last in the list. Now the list ends above it, and Walter is in. Works on carts, chats and settings.",
+  "voice": "af_heart",
+  "speed": 0.87,
+  "gap": [
+   0.42,
+   0.72,
+   0.66,
+   0.61
+  ]
+ },
+ "caption": "Your Save button sits at the bottom of the screen, and the last name in the list ends up under it. Pull the list up and Walter is there. Let go and he slips back under the button 🙈\n\nDon't lay the button over the list. Make it the last item in the list and let it stick.\n\nHTML:\n<li>Walter</li>\n<li class=\"save\"><button>Save list</button></li>\n\nCSS:\n.save { position: sticky; bottom: 0; }\n\nThe button still stays at the bottom while you scroll, but now it takes up its own space, so the list ends above it.\n\nIf it doesn't stick: look for a parent with overflow: hidden between the button and the part that scrolls. And give .save a background, so names don't show through behind the button.\n\nMust the button stay fixed? Then give the list padding at the bottom, at least as tall as the button.\n\nSource: MDN, position.\n\nFollow for small details that make apps feel good.\nWhich list of yours hides its last row? 👇",
+ "keywords": [
+  "css position sticky",
+  "sticky button css",
+  "fixed button covers content",
+  "bottom button mobile",
+  "css list",
+  "web design",
+  "css"
+ ],
+ "hashtags": [
+  "#css",
+  "#webdev",
+  "#uidesign",
+  "#mobiledesign",
+  "#frontend"
+ ],
+ "sources": [
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/position",
+   "note": "sticky keeps its space in the flow; fixed is taken out of the flow and leaves no space; sticky sticks to the nearest ancestor that scrolls, overflow hidden included"
+  }
+ ],
+ "series": {
+  "label": "A LIST WITH A BUTTON",
+  "hot": "#ffb547",
+  "follow": "small details that make apps feel good"
+ },
+ "qa": {
+  "subject": [
+   22,
+   240,
+   518,
+   800
+  ],
+  "palette": {
+   "look": "none",
+   "ground": [
+    "#0a0d14",
+    "#1c2c38"
+   ],
+   "lead": "#ffb547",
+   "support": [
+    "#18222e",
+    "#2b3a50",
+    "#f2dfb6"
+   ],
+   "text": "#f6f2ea",
+   "hot": "#ff6656"
+  },
+  "focus": {
+   "demo": [
+    22,
+    240,
+    518,
+    800
+   ],
+   "subject": [
+    22,
+    240,
+    518,
+    800
+   ],
+   "from": 3,
+   "to": 11
+  },
+  "edges_ok": []
+ },
+ "max_len": 25,
+ "sound": "real",
+ "capture": {
+  "noGpu": true
+ },
+ "calm": {
+  "dur": 17.242,
+  "beats": [
+   [
+    0,
+    5.399,
+    "Walter comes up and slips back under the button"
+   ],
+   [
+    5.399,
+    9.447000000000001,
+    "the fix: sticky, last in the list"
+   ],
+   [
+    9.447000000000001,
+    17.242,
+    "the list ends above the button"
+   ]
+  ],
+  "steps": [
+   [
+    0,
+    5.399,
+    "loop"
+   ],
+   [
+    5.399,
+    9.447000000000001
+   ],
+   [
+    9.447000000000001,
+    17.242,
+    "loop"
+   ]
+  ],
+  "moves": [
+   [
+    0,
+    4.4719999999999995,
+    "the list is pulled up and slides back"
+   ],
+   [
+    6.5489999999999995,
+    7.5489999999999995,
+    "the line is typed"
+   ],
+   [
+    9.547,
+    17.242,
+    "Walter is invited, then the same place in a cart, a chat and settings"
+   ]
+  ]
+ }
+}

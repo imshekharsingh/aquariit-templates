@@ -12836,9 +12836,9 @@
  },
  "showreel-135-popcornpick": {
   "channel": "web",
-  "postOn": "2027-01-07",
+  "postOn": "2027-01-20",
   "postAt": "20:30",
-  "hidden": false,
+  "hidden": true,
   "caption": "You pick a popcorn size, and the whole menu shifts 🍿 The one you picked gets a border, and a border is part of the box. So the box grows, and everything below it moves.\n\nBorder vs outline: use an outline here.\n\n.card.picked {\n  outline: 3px solid gold;\n}\n\nAn outline never takes up space, so nothing has to move. It follows your rounded corners too.\n\nKeep a different outline for keyboard focus, so people can still tell the two apart.\n\nWorks on sizes, plans and photos.\n\nSource: MDN, outline.\n\nSend this to whoever built your shop.\n\nFollow for a one-line fix every day.\nWhich should we fix first: the Send button you tap twice, or FAQ answers that pile up? 👇",
   "aiLabel": false,
   "about": "The picked card gets a border, so it grows and pushes the cards below. Fix: an outline, which takes no space. Main web reel for Thu 7 Jan.",
@@ -12873,14 +12873,13 @@
   "cover": {
    "image": "scripts/cover/art/showreel-135-popcornpick.jpg"
   },
-  "askNote": "New film for Thu 7 Jan: a real cinema snack counter with popcorn tubs, dark like the bike film. Please play it with sound: nobody has listened to it yet.",
+  "askNote": "Kept as a spare: it needs a new day.",
   "looked": {
    "ok": true,
    "line": "Looked at one frame per second on 29 Dec, 11:38 AM IST: words readable, the jump and the fix are clear, no visible faults. Sound not heard.",
    "by": "coordinator 29 Dec 11:38 IST (frames)",
    "at": "2026-12-29T06:08:05Z"
-  },
-  "standsInFor": "showreel-158-popcornfall"
+  }
  },
  "showreel-tech-air-purifier": {
   "channel": "tech",
@@ -18197,7 +18196,8 @@
    "line": "Coordinator, 30 Dec 2026, 3:25 PM IST: looked at the finished film, one picture a second. Pictures and words pass. Sound judged by meters only, nobody has listened.",
    "by": "coordinator 30 Dec 15:25 IST (frames)",
    "at": "2026-12-30T09:55:00Z"
-  }
+  },
+  "standsInFor": "showreel-168-lastrow"
  },
  "showreel-159-recipejump": {
   "channel": "web",
@@ -18655,5 +18655,47 @@
    "image": "scripts/cover/art/showreel-167-cardbuttons.jpg"
   },
   "askNote": "New film for Monday 4 Jan: two Buy buttons that never line up, and the line that fixes it. Please play it with sound: nobody has listened to it yet."
+ },
+ "showreel-168-lastrow": {
+  "channel": "web",
+  "postOn": "2027-01-07",
+  "postAt": "20:30",
+  "hidden": true,
+  "caption": "Your Save button sits at the bottom of the screen, and the last name in the list ends up under it. Pull the list up and Walter is there. Let go and he slips back under the button 🙈\n\nDon't lay the button over the list. Make it the last item in the list and let it stick.\n\nHTML:\n<li>Walter</li>\n<li class=\"save\"><button>Save list</button></li>\n\nCSS:\n.save { position: sticky; bottom: 0; }\n\nThe button still stays at the bottom while you scroll, but now it takes up its own space, so the list ends above it.\n\nIf it doesn't stick: look for a parent with overflow: hidden between the button and the part that scrolls. And give .save a background, so names don't show through behind the button.\n\nMust the button stay fixed? Then give the list padding at the bottom, at least as tall as the button.\n\nSource: MDN, position.\n\nFollow for small details that make apps feel good.\nWhich list of yours hides its last row? 👇",
+  "aiLabel": false,
+  "about": "A party list whose Save button lies on the last guest, Walter. As the last, sticky item of the list the button gets its own space. Main web reel for Thu 7 Jan.",
+  "concept": "Main web reel Thu 7 Jan, one party list. The button drops onto the last name, he slips back when the list is let go, and the list is saved without him; then the button becomes the last item of the list.",
+  "hashtags": [
+   "#css",
+   "#webdev",
+   "#uidesign",
+   "#mobiledesign",
+   "#frontend"
+  ],
+  "keywords": [
+   "css position sticky",
+   "sticky button css",
+   "fixed button covers content",
+   "bottom button mobile",
+   "css list",
+   "web design",
+   "css"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a party list and its Save button",
+   "hookType": "question",
+   "lengthS": 17,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.6
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-168-lastrow.jpg"
+  },
+  "askNote": "New film for Thursday 7 Jan: a button that hides the last name on a list, and the line that fixes it. Please play it with sound: nobody has listened to it yet."
  }
 }

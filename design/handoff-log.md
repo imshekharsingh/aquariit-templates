@@ -8,6 +8,10 @@ Format (at most 6 lines):
 
 
 
+## 31 Dec 2026 ~14:50 IST · claude/project-thread-oy02ej · Web 168 the button on the last name, for Thu 7 Jan
+- 168-lastrow is new (hidden, queued): a party list whose Save button lies on the last guest; as the last, sticky item of the list it gets its own space. 158 stands in. A test of the process on one film: question first, facts, odd but true first line, watched without sound by five fresh viewers, remade after each.
+- The recogniser heard "button is" as "butt is": read heard.json of the voice pack before a film is passed. "Nobody can tap the last name" was dropped, a second finger can while the list is held up.
+
 ## 31 Dec 2026 ~12:50 IST · claude/project-thread-bauu45 · One Last Thing: clearer sounds, and a way to change only a film's sound
 - The listening check read the typing in "k." as horse hooves: the recording has a low thump under every touch. "k.", Four hundred days and One word was missing now use only the light touch, softer steps and a brighter train; no pictures changed.
 - New: Actions -> Scene sound (scripts/showreel/new-sound.sh) puts a new sound on a stored web-scene film without a voice, stops unless the pictures are byte for byte the same, and keeps the result as study/<reel>-newsound. r2.yml promote then puts it in place.
