@@ -26,7 +26,7 @@ async function run(inputs) {   // starts the workflow and waits for it -> its lo
     const job = JSON.parse(gh(`repos/${REPO}/actions/runs/${r.id}/jobs`)).jobs[0], log = gh(`repos/${REPO}/actions/jobs/${job.id}/logs`); return { ok: r.conclusion === 'success', id: r.id, log }; }
   throw new Error('the run is not finished yet: look at it on GitHub');
 }
-async function send(bytes) {
+export async function send(bytes) {
   const k = await run({ cmd: 'key' }), key = (/APPKEY ([\w-]{43})/.exec(k.log) || [])[1]; if (!key) throw new Error('the app gave no key, run ' + k.id);
   // the box travels as a git blob on the branch claude/linkedin-box: one locked file, a commit more for each load, nothing else (sessions can neither write blobs through the API nor delete branches)
   const d = mkdtempSync(join(tmpdir(), 'li-')), B = 'refs/heads/claude/linkedin-box', git = (a, input) => execFileSync('git', a, { encoding: 'utf8', input, stdio: ['pipe', 'pipe', 'pipe'] }).trim();
@@ -39,7 +39,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const [cmd, a] = process.argv.slice(2);
   if (cmd === 'run-key') { const r = await fetch(SITE + '/api/linkedin/key', { headers: H('application/json') }), j = await r.json().catch(() => ({})); console.log(r.ok ? 'APPKEY ' + j.key : 'LINKEDIN: the app answered ' + r.status); if (!r.ok) process.exit(1); }
   else if (cmd === 'run-load') { const r = await fetch(SITE + '/api/linkedin/load', { method: 'POST', headers: H('application/octet-stream'), body: readFileSync(a) }), j = await r.json().catch(() => ({}));
-    console.log('LINKEDIN: ' + (r.ok ? (j.version ? `loaded, version ${j.version}${j.picture ? ', with its picture' : ', without a picture'}` : j.removed ? 'taken out' : 'it was not there') : `not loaded: ${r.status} ${j.why || ''}`)); if (!r.ok) process.exit(1); }
+    console.log('LINKEDIN: ' + (r.ok ? (j.version ? `loaded, version ${j.version}${j.picture ? ', with its picture' : j.posted ? ', ' + j.posted : ', without a picture'}` : j.removed ? 'taken out' : 'it was not there') : `not loaded: ${r.status} ${j.why || ''}`)); if (!r.ok) process.exit(1); }
   else if (cmd === 'load' && a) await send(readFolder(a)); else if (cmd === 'remove' && a) await send(pack({ id: a, remove: true }));
   else { console.log('load <folder> | remove <id>'); process.exit(1); }
 }
