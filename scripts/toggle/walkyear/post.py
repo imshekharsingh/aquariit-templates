@@ -12,7 +12,7 @@ def label(t):
 def pill(s,w):
     k=w/1080; f=ImageFont.truetype(FT,int(92*k)); b=ImageDraw.Draw(Image.new('L',(8,8))).textlength(s,font=f); return b+int(120*k),f
 def text(t,w):
-    k=w/1080; s,_=label(t); ws=[pill(label(t+d)[0],w)[0] for d in np.linspace(0,.16,9)]; W_=max(float(np.mean(ws)),pill(s,w)[0]); h=int(168*k)
+    k=w/1080; s,_=label(t); ws=[pill(label(t+d)[0],w)[0] for d in np.linspace(-.16,0,9)]; W_=max(float(np.mean(ws)),pill(s,w)[0]); h=int(168*k)
     S4=3; L=Image.new('L',(w*S4,h*S4),0); ImageDraw.Draw(L).rounded_rectangle(((w-W_)/2*S4,0,(w+W_)/2*S4,h*S4-1),radius=h*S4/2,fill=255); L=L.resize((w,h),Image.LANCZOS)
     o=Image.new('RGBA',(w,h),(16,24,52,255)); d=ImageDraw.Draw(o); d.text((w/2,h/2-3*k),s,font=pill(s,w)[1],fill=(255,250,240,255),anchor='mm'); o.putalpha(L); return o
 def do(p):
