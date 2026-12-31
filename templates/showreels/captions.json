@@ -18780,9 +18780,9 @@
   "note": "31 Dec 2026: made by thread 'Run Turns Out (ongoing)' in Blender (scripts/blender/truck_blind.py, words in truck_blind.captions.json, sound by snd_truck_blind.py, real recordings only). AI label on. For Sun 3 Jan: once the client has approved it, the oil fire film moves from that day to Thu 7 Jan and popcorn drops out; until then oil fire stands in. Uploads only on the client's approval in the app.",
   "postOn": "2027-01-03",
   "postAt": "13:00",
-  "hidden": true,
+  "hidden": false,
   "aiLabel": true,
-  "caption": "At the red light, the truck driver may not see you at all. 🚛\n\nThe driver sits up high, so the door, the box and the front of the truck hide whoever is close.\n\nLook for the driver's face in the side mirror. No face? Take it that the driver can't see you, and drop back until you're out of the hidden area. Right behind the truck is hidden too.\n\nThe hidden areas differ from truck to truck, and this drawing isn't to scale.\n\nThis film is computer-made.\n\nSource: US Federal Motor Carrier Safety Administration (FMCSA).\n\nFollow for the real reason behind things you use every day, and how to use it.\nSend this to someone who rides to work. 👇",
+  "caption": "At the red light, the truck driver may not see you at all. 🚛\n\nThe driver sits up high, so the door, the box and the front of the truck hide whoever is close.\n\nLook for the driver's face in the side mirror. No face? Take it that the driver can't see you, and drop back until you're out of the hidden area. Right behind the truck is hidden too. And if you do see the face, that still doesn't prove the driver has seen you.\n\nThe hidden areas differ from truck to truck, and this drawing isn't to scale.\n\nThis film is computer-made.\n\nSource: US Federal Motor Carrier Safety Administration (FMCSA).\n\nFollow for the real reason behind things you use every day, and how to use it.\nSend this to someone who rides to work. 👇",
   "keywords": [
    "truck blind spots",
    "why can't truck drivers see you",
@@ -18817,7 +18817,13 @@
   "cover": {
    "image": "scripts/cover/art/showreel-c3-why-truck-blind.jpg"
   },
-  "askNote": "Please play this one with sound, its sounds are new."
+  "looked": {
+   "ok": true,
+   "line": "Looked at one frame a second of the finished film and the cover. Pictures and words pass. Sound judged by meters only, nobody has listened.",
+   "by": "coordinator 31 Dec 4:13 PM IST (frames, not sound)",
+   "at": "2026-12-31T10:43:00Z"
+  },
+  "askNote": "Please play this one with sound. The studio checked the pictures and the cover, but nobody has listened to the sound."
  },
  "showreel-167-cardbuttons": {
   "channel": "web",
