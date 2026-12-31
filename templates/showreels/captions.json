@@ -10738,8 +10738,8 @@
   "engine": "blender",
   "title": "New laptop, or just a new drive?",
   "note": "24 Dec 2026, thread 'Build the power bank Tech reel': made in Blender (scripts/blender/newdrive.py, artwork in gear/, words in newdrive.captions.json). Uploads only on the client's approval in the app.",
-  "postOn": "2027-01-04",
-  "postAt": "20:30",
+  "postOn": "2027-01-09",
+  "postAt": "14:00",
   "hidden": false,
   "aiLabel": false,
   "caption": "Slow laptop? An SSD upgrade may be all it needs. Check before you buy a new one. 💻\n\nOlder laptops may still have a hard drive: a tiny arm reads a spinning disk, and everything waits for it. An SSD has no moving parts. In a 2019 test of 38 laptops, paid for by Microsoft, everyday models with an SSD started in 16 seconds on average, those with a hard drive in 47.\n\nCheck yours on Windows: Task Manager > Performance > Disk. It says HDD or SSD.\n\nHDD: back up first, then change the drive, if your laptop lets you. Look up your exact model: some thin laptops have no drive you can change. A repair shop can do it too. SSD prices went up in 2026, so compare before you buy.\nAlready an SSD: a new one won't help much.\nOn a Mac? Macs from the last several years already have an SSD.\nCan't run Windows 11? Then a new drive won't fix that. Microsoft's PC Health Check app tells you.\n\nSources: Principled Technologies, Which?, Dell. Not sponsored. The laptops in the video are our own models.\n\nFollow for the check to do before you pay.\nCheck yours now: Task Manager > Performance > Disk. HDD or SSD, what does yours say? 👇",
@@ -10806,8 +10806,8 @@
   "engine": "blender",
   "title": "New router, or just a better spot?",
   "note": "24 Dec 2026, thread 'Build the power bank Tech reel': made in Blender (scripts/blender/wifispot.py, artwork in gear/, words in wifispot.captions.json). Uploads only on the client's approval in the app.",
-  "postOn": "2027-01-03",
-  "postAt": "14:00",
+  "postOn": "2027-01-04",
+  "postAt": "20:30",
   "hidden": false,
   "aiLabel": false,
   "caption": "Best place for your Wi-Fi router? Move it before you buy a new one. 📶\n\nWi-Fi spreads out like light, and every wall takes some away. So don't hide the router in a corner or behind the TV. Put it in the middle of your home, up high, out in the open.\n\nTest it: run a speed test next to the router, then one in the bad room.\nFast here, slow there: move it first.\nSlow right beside it: it's your plan, or an old router. Plug a laptop in by cable; if that is slow too, it's the plan. Routers from before 2019 can struggle with fast plans.\nCan't move it, or thick walls all round? A mesh system or an extra access point is the next step.\n\nThe speeds in the video are examples, not a measurement.\n\nSources: nbn, Sky, Netgear. Not sponsored. The router in the video is our own model.\n\nFollow for more straight gadget answers.\nTest yours now: one speed test next to the router, one in your worst room. What are your two numbers? 👇",
@@ -12131,10 +12131,8 @@
   "channel": "tech",
   "engine": "blender",
   "title": "Can a soundbar sound like it's behind you?",
-  "note": "24 Dec 2026, thread 'Rethink the Tech channel': made in Blender. Uploads only on the client's approval in the app.",
-  "postOn": "2027-01-09",
-  "postAt": "14:00",
-  "hidden": false,
+  "note": "24 Dec 2026, thread 'Rethink the Tech channel': made in Blender. Uploads only on the client's approval in the app. 31 Dec 2026: waits without a date, film and any approval kept; \"Why does your laptop get so loud?\" takes a day in its place.",
+  "hidden": true,
   "aiLabel": false,
   "caption": "Is a Dolby Atmos soundbar worth it? It can sound like speakers behind you, if your room helps.\n\nSome soundbars have speakers that point sideways and up. They bounce sound off your walls and ceiling, so it reaches you from the side and from above. No wall to bounce off, no trick.\n\nCheck your room before you buy:\n1. Look up. A flat, hard ceiling works best, about 2.3 to 3.7 m (7.5 to 12 ft) high. Steep ceilings and soft tiles don't.\n2. Look left and right. You want a bare wall on both sides, with nothing in the way.\n3. Read the box. Not every soundbar has side and upward speakers, even if it says Atmos.\n\nOpen room or sloped ceiling? A set with real speakers at the back is the safer buy.\n\nFollow for a gadget question before you buy it.\nCheck your room now: look up. Is the ceiling flat, sloped or soft tiles? 👇",
   "about": "How a soundbar bounces sound off walls and ceiling, and how to check your room before you buy one.",
@@ -19101,5 +19099,64 @@
    "image": "scripts/cover/art/showreel-168-lastrow.jpg"
   },
   "askNote": "New film for Thursday 7 Jan: a button that hides the last name on a list, and the line that fixes it. Please play it with sound: nobody has listened to it yet."
+ },
+ "showreel-tech-laptop-loud": {
+  "channel": "tech",
+  "engine": "blender",
+  "title": "Why does your laptop get so loud?",
+  "note": "31 Dec 2026, thread 'Run Tech': made in Blender. Uploads only on the client's approval in the app.",
+  "postOn": "2027-01-03",
+  "postAt": "14:00",
+  "hidden": false,
+  "aiLabel": false,
+  "caption": "Why does your laptop get so loud on the bed? The blanket may be covering its air slots. 💻\n\nMany laptops pull in cool air through slots underneath. Cover them and the inside gets warmer, so the fan spins faster to keep up.\n\nWhat to do:\n1. Turn it over and look for slots.\n2. Keep those slots off the bed. A table, a tray or a big hardback book works.\n3. Give it a few minutes. The fan needs time to calm down.\n\nGood to know:\nSome laptops have no fan, and some take in air near the keyboard or the sides.\nStill loud on a table with nothing open? Dust or a busy app could be the reason.\nNo need to buy a cooling stand first. Check what you own before you buy new.\n\nThe laptop in the video is a model.\n\nNot sponsored. Sources: support pages from Dell, Lenovo, Apple and HP.\n\nFollow to get more out of the gadgets you already own.\nTurn your laptop over now. Where are its slots? 👇",
+  "about": "Why a laptop gets loud on a bed: a blanket covers the slots underneath, so the fan races. Lift it up and it can breathe.",
+  "keywords": [
+   "why is my laptop so loud",
+   "laptop fan noise",
+   "laptop fan always running",
+   "laptop on bed overheating",
+   "laptop getting hot",
+   "how to stop laptop fan noise"
+  ],
+  "hashtags": [
+   "#laptoptips",
+   "#laptopfan",
+   "#laptop",
+   "#overheating",
+   "#techtips"
+  ],
+  "sources": [
+   {
+    "title": "Dell: How to Stop Computer and Laptop Overheating, Fan Noise, and Shut Down Issues",
+    "url": "https://www.dell.com/support/kbdoc/en-us/000130867"
+   },
+   {
+    "title": "Lenovo user guide: air vents (bottom view)",
+    "url": "https://download.lenovo.com/pccbbs/pubs/slim5_14q8x9/ug/html_en/en/brief_intro_vents_intake.html"
+   },
+   {
+    "title": "Apple: About fans and fan noise in your Apple product",
+    "url": "https://support.apple.com/en-us/101576"
+   }
+  ],
+  "cover": {
+   "image": "scripts/cover/art/showreel-tech-laptop-loud.jpg"
+  },
+  "style": {
+   "hookType": "question",
+   "look": "dark",
+   "hero": "the same laptop on a bed and on a table",
+   "payoff": "check"
+  },
+  "format": "quickmyth",
+  "device": "laptop",
+  "askNote": "Please play it with the sound on. The studio could only measure the sound, not hear it.",
+  "looked": {
+   "ok": true,
+   "line": "Coordinator, 31 Dec 2026, 9:51 PM IST: looked at one frame a second, six full-size pictures and the cover of the finished film (c474f07f5d720bcc). Pictures and words pass. Sound judged by meters only, nobody has listened.",
+   "by": "coordinator",
+   "at": "2026-12-31T16:19:39Z"
+  }
  }
 }

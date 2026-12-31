@@ -1,4 +1,4 @@
-# Review: showreel-tech-new-drive (tech, postOn 2027-01-04 postAt 14:00 IST)
+# Review: showreel-tech-new-drive (tech, postOn 2027-01-09 postAt 14:00 IST)
 
 IDEA: New laptop or new drive: an old laptop with a hard drive starts slowly because an arm has to wait for a spinning disk. Check Task Manager > Performance > Disk; if it says HDD, an SSD may be all it needs.
 STEP: Made in Blender by thread "Build the power bank Tech reel" (24 Dec); every shot checked in larger stills 25 Dec.
@@ -17,5 +17,5 @@ Lean checks (CLAUDE.md 23 Dec, design/BRIEF.md): what a viewer would call broken
 7. Voice: PASS: VOICE: every line fits its scene (voiced/newdrive.json starts against the stored frames); the client's pick (voice C, 24 Dec); every word checked by transcript against the script; no person has listened to the finished film yet
 8. Sound: PASS: real recordings, all CC0, no music; -14.1 LUFS, loudest point -2.3 dB (ebur128 peak); the sound runs the whole film
 10. Facts: PASS: Principled Technologies (38 laptops, 47 s against 16 s to start; paid for by Microsoft, said as "in one test"), Which?, Winaero on Task Manager, Dell; read 24 Dec by the maker
-11. Post data: PASS: captions.json entry (channel, postOn 2027-01-04, postAt 14:00, caption, keywords, sources, cover)
+11. Post data: PASS: captions.json entry (channel, postOn 2027-01-09, postAt 14:00, caption, keywords, sources, cover)
 17. Strobes: PASS: FLOW: strobes 0; brightness measured on every frame of a small copy; only plain cuts and screens lighting up over several frames, no flash
