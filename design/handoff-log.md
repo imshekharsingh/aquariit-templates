@@ -6,6 +6,9 @@ Every session on either account that changes the repo adds ONE entry at the top,
 Format (at most 6 lines):
 ```
 
+## 31 Dec 2026 · thread "Run Turns Out (ongoing)" · film No 22, zip sound
+- New film "Don't rinse after brushing" (showreel-c3-dont-rinse, hidden, for Wed 6 Jan; once approved it takes the clear tape film's place). Zip film (Sat 2 Jan): only its sound changed, clearer zip recordings.
+
 ## 31 Dec 2026 ~12:20 IST · sound thread · Listening check for finished films
 - `bash scripts/listen/listen.sh showreel-<film>` writes down what the voice says against the script, names the sounds it hears with their second, and finds clicks, holes, crackle, cut endings and long pauses. How to read it and what it can't do: scripts/listen/README.md.
 - scripts/private-view.mjs + r2.yml: `<key>.mp4@sound` brings back a film's own sound, locked. Reports hold film details: never commit them.
