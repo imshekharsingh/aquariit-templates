@@ -18618,10 +18618,10 @@
   "channel": "c3",
   "engine": "blender",
   "concept": "Turns Out · Storm. Where do you go? Nº 23: a tree, a bus shelter or a car. The first two are hit, the car holds. Then the small dog from your bicycle basket is still outside.",
-  "note": "31 Dec 2026: made by thread 'Run Turns Out (ongoing)' in Blender (scripts/blender/storm.py with pup.py and storm_car.py; words, rain and finish are drawn into the pictures by storm_film.py; no voice, sound by snd_story_storm.py, real recordings only). AI label on. The day is a placeholder until the coordinator sets it. Uploads only on the client's approval in the app.",
-  "postOn": "2027-01-11",
+  "note": "31 Dec 2026: made by thread 'Run Turns Out (ongoing)' in Blender (scripts/blender/storm.py with pup.py and storm_car.py; words, rain and finish are drawn into the pictures by storm_film.py; no voice, sound by snd_story_storm.py, real recordings only). AI label on. For Mon 4 Jan: once the client has approved it, the table film moves from that day to Mon 11 Jan; until then the table stands in. Uploads only on the client's approval in the app.",
+  "postOn": "2027-01-04",
   "postAt": "13:00",
-  "hidden": true,
+  "hidden": false,
   "aiLabel": true,
   "caption": "Caught in a thunderstorm? Not under the tree, and not in the bus shelter. ⛈️\n\nA roof alone doesn't protect you. Get into a real building, or into a closed car with a hard metal roof and the windows shut. Lightning runs along the metal and not to you. It isn't the tyres that keep you safe.\n\nNot safe: a tree, a bus shelter, a small shed, a bicycle, a motorbike or an open car.\n\nIf you hear thunder, go in right away, and stay in for 30 minutes after the last one.\n\nThis film is computer-made. No dog was out in a storm.\n\nSources: US National Weather Service, and India Meteorological Department.\n\nFollow for the real reason behind things you use every day, and how to use it.\nTree, shelter or car: where would you have gone? 👇",
   "keywords": [
@@ -18650,7 +18650,7 @@
    }
   ],
   "style": {
-   "lengthS": 14.54,
+   "lengthS": 14.58,
    "wordsPerS": 1.0,
    "shotChanges": 4,
    "hookType": "question",
@@ -18662,7 +18662,13 @@
   "cover": {
    "image": "scripts/cover/art/showreel-c3-storm.jpg"
   },
-  "askNote": "Please play this one with sound. It has no voice, only the storm."
+  "looked": {
+   "ok": true,
+   "line": "Looked at three pictures a second of the finished film, eight a second through the last part, and the cover. The story reads without sound. Sound judged by meters only, nobody has listened.",
+   "by": "coordinator 1 Jan 3:40 AM IST (frames, not sound)",
+   "at": "2026-12-31T22:10:00Z"
+  },
+  "askNote": "Please play this one with sound. It has no voice, only the storm, and nobody has listened to it yet."
  },
  "showreel-c3-dont-rinse": {
   "channel": "c3",
