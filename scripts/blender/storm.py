@@ -34,13 +34,13 @@ def text(t,loc,size,m,par=None):
 # ---------- sky: heavy cloud, lit from inside near the bolt
 w=D.worlds.new('w'); S.world=w; w.use_nodes=True; n,l=w.node_tree.nodes,w.node_tree.links; bg=n['Background']
 tc=n.new('ShaderNodeTexCoord'); mp=n.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value=(1.5,1.5,4.2); l.new(tc.outputs['Generated'],mp.inputs[0]); nz=n.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value=2.1; nz.inputs['Detail'].default_value=12; nz.inputs['Roughness'].default_value=.62; nz.inputs['Distortion'].default_value=.12; l.new(mp.outputs[0],nz.inputs['Vector'])
-rp=n.new('ShaderNodeValToRGB'); rp.color_ramp.elements[0].position=.36; rp.color_ramp.elements[0].color=(.009,.012,.022,1); rp.color_ramp.elements[1].position=.72; rp.color_ramp.elements[1].color=(.085,.095,.150,1); l.new(nz.outputs[0],rp.inputs[0])
+rp=n.new('ShaderNodeValToRGB'); rp.color_ramp.elements[0].position=.36; rp.color_ramp.elements[0].color=(.012,.013,.036,1); rp.color_ramp.elements[1].position=.72; rp.color_ramp.elements[1].color=(.125,.118,.275,1); l.new(nz.outputs[0],rp.inputs[0])
 dt=n.new('ShaderNodeVectorMath'); dt.operation='DISTANCE'; l.new(tc.outputs['Generated'],dt.inputs[0]); dt.inputs[1].default_value=Vector((.105,1,.325)).normalized(); gl=n.new('ShaderNodeMapRange'); gl.inputs[1].default_value=.62; gl.inputs[2].default_value=0; gl.inputs[3].default_value=.0; gl.inputs[4].default_value=1; l.new(dt.outputs['Value'],gl.inputs[0])
 pw=n.new('ShaderNodeMath'); pw.operation='POWER'; pw.inputs[1].default_value=2.6; l.new(gl.outputs[0],pw.inputs[0]); mu=n.new('ShaderNodeMath'); mu.operation='MULTIPLY'; l.new(pw.outputs[0],mu.inputs[0]); l.new(nz.outputs[0],mu.inputs[1])
 hz=n.new('ShaderNodeSeparateXYZ'); l.new(tc.outputs['Generated'],hz.inputs[0]); hr=n.new('ShaderNodeMapRange'); hr.inputs[1].default_value=.16; hr.inputs[2].default_value=-.02; hr.inputs[3].default_value=0; hr.inputs[4].default_value=1; l.new(hz.outputs[2],hr.inputs[0])
 def addc(a,fac,col):
     x=n.new('ShaderNodeMix'); x.data_type='RGBA'; x.blend_type='ADD'; x.clamp_factor=False; l.new(fac,x.inputs[0]); l.new(a,x.inputs[6]); x.inputs[7].default_value=(*col,1); return x.outputs[2]
-SK=n.new('ShaderNodeMix'); SK.data_type='FLOAT'; SK.inputs[0].default_value=.12; SK.inputs[2].default_value=0; l.new(mu.outputs[0],SK.inputs[3]); c_=addc(rp.outputs[0],SK.outputs[0],(3.1,3.2,4.9)); c_=addc(c_,hr.outputs[0],(.10,.095,.13)); l.new(c_,bg.inputs[0]); bg.inputs[1].default_value=.72
+SK=n.new('ShaderNodeMix'); SK.data_type='FLOAT'; SK.inputs[0].default_value=.12; SK.inputs[2].default_value=0; l.new(mu.outputs[0],SK.inputs[3]); c_=addc(rp.outputs[0],SK.outputs[0],(1.9,1.9,3.5)); c_=addc(c_,hr.outputs[0],(.27,.17,.27)); l.new(c_,bg.inputs[0]); bg.inputs[1].default_value=.72
 # ---------- ground: a wet road that splits the fields
 def noisebump(m,sc,st,dist=.02,rough=None):
     N,L,b=nt(m); t=N.new('ShaderNodeTexCoord'); z=N.new('ShaderNodeTexNoise'); z.inputs['Scale'].default_value=sc; z.inputs['Detail'].default_value=6; L.new(t.outputs['Object'],z.inputs['Vector']); q=N.new('ShaderNodeBump'); q.inputs['Strength'].default_value=st; q.inputs['Distance'].default_value=dist; L.new(z.outputs[0],q.inputs['Height']); L.new(q.outputs[0],b.inputs['Normal'])
@@ -68,8 +68,9 @@ for y in(.8,2.9,5.0): mesh([(-.05,y,.004),(.05,y,.004),(.05,y+1.1,.004),(-.05,y+
 def blades(cnt,area_,h,m):
     v=np.zeros((cnt,3,3)); x=rg.uniform(area_[0],area_[1],cnt); y=rg.uniform(area_[2],area_[3],cnt); a=rg.uniform(0,math.pi,cnt); hh=h*rg.uniform(.5,1.2,cnt); wd=.012
     v[:,0]=np.c_[x-wd*np.cos(a),y-wd*np.sin(a),0*x-.03]; v[:,1]=np.c_[x+wd*np.cos(a),y+wd*np.sin(a),0*x-.03]; v[:,2]=np.c_[x+rg.normal(.10,.06,cnt),y+rg.normal(0,.05,cnt),hh]; return mesh(v.reshape(-1,3).tolist(),[(3*i,3*i+1,3*i+2) for i in range(cnt)],m)
-GR=mat('gr',(.040,.068,.026),.42)
-for a in((-9,-2.1,1,7.8),(2.1,9,1,7.8),(-14,14,11.4,20)): blades(16000,a,.30,GR)
+GR=mat('gr',(.055,.095,.036),.42)
+for a in((-9,-2.1,1,7.8),(2.1,9,1,7.8)): blades(16000,a,.30,GR)
+blades(34000,(-14,14,11.4,20),.12,GR); blades(9000,(-14,14,16,21),.30,GR)
 # ---------- 1 the tree
 BARK=mat('bark',(.05,.04,.03),.6); photo(BARK,'bark_brown_02',(1/.9,1/.9,1/1.4),.42,(1,.95,.9),1.,.05,box_=.3); LEAF=mat('leaf',(.030,.062,.022),.38); T=empty((-4.3,14.2,0))
 tube([(0,0,-.1),(.05,0,1.2),(-.05,0,2.4),(.05,.0,3.7),(.0,.0,5.2)],.30,BARK,T,[1.5,1.,.85,.6,.25])
@@ -134,7 +135,7 @@ N_,L_,b_=nt(RAIN); b_.inputs['Alpha'].default_value=.34
 # ---------- numbers and light
 NUM=mat('num',(1.,.60,.06),.5,em=6.)
 for t,p in(('1',(-3.7,12.2,3.55)),('2',(-.15,12.2,3.55)),('3',(3.55,12.2,3.55))): text(t,p,1.15,NUM).hide_render=True      # drawn in storm_post.py
-FT2=area((3.5,16,7.5),(-4.3,14.2,4.5),3,700,(.80,.86,1.)); FT2.visible_glossy=False; FC=area((.4,7.2,2.6),(2.7,10.7,.6),1.2,46,(.82,.88,1.)); FC.visible_glossy=False; FL=area((-9,30,17),(-2,8,1),9,9000,(.80,.84,1.)); FL.visible_glossy=False; area((-1.4,-.9,2.3),(0,.2,1.05),.6,34,(1.,.88,.74)); area((-.42,-1.05,2.25),(0,.2,1.08),.30,5,(.92,.95,1.)); area((1.3,1.6,1.9),(0,.25,1.05),.5,42,(.70,.80,1.)); area((2.2,-1.2,3.),(0,3,0),2.,16,(.56,.66,.95))
+FT2=area((3.5,16,7.5),(-4.3,14.2,4.5),3,1100,(.80,.84,1.)); FT2.visible_glossy=False; FC=area((.4,7.2,2.6),(2.7,10.7,.6),1.2,95,(.84,.88,1.)); FC.visible_glossy=False; FL=area((-9,30,17),(-2,8,1),9,9000,(.80,.84,1.)); FL.visible_glossy=False; area((-1.4,-.9,2.3),(0,.2,1.05),.6,58,(1.,.87,.72)); area((-.42,-1.05,2.25),(0,.2,1.08),.30,5,(.92,.95,1.)); area((1.3,1.6,1.9),(0,.25,1.05),.5,56,(.74,.80,1.)); area((2.2,-1.2,3.),(0,3,0),2.,16,(.56,.66,.95))
 c=D.cameras.new('c'); CAM=lnk(D.objects.new('c',c)); S.camera=CAM; c.sensor_fit='VERTICAL'; c.sensor_height=36; c.lens=23; c.clip_start=.02; CAM.location=(0,-.47,1.50); CAM.rotation_euler=(Vector((0,3.2,1.02))-CAM.location).to_track_quat('-Z','Y').to_euler(); c.dof.use_dof=True; c.dof.focus_distance=.80; c.dof.aperture_fstop=9
 
 WAT=mat('wat',(1,1,1),.0); nt(WAT)[2].inputs['Transmission Weight'].default_value=1; nt(WAT)[2].inputs['IOR'].default_value=1.33
@@ -153,7 +154,7 @@ _h=[o for o in DOG.head.children if o.type=='MESH' and o.data.materials[0].name.
 for _s,_e in DOG.ears: drops_on(_e.children[0],60,.05,.15,.6,-.6)
 # ---------- moments
 IN=empty((2.45,10.85,0)); _d=Vector((-6.75,3.35,0)); IN.rotation_euler=(0,0,math.atan2(_d.y,_d.x)-math.pi/2)
-PNT=mat('pntin',(.34,.03,.022),.3,coat=1.); SEAT=noisebump(mat('seat',(.13,.075,.04),.5,coat=.15),90,.35,.003); LIN=mat('lin',(.03,.032,.04),.7)
+PNT=mat('pntin',(.22,.022,.020),.3,coat=1.); SEAT=noisebump(mat('seat',(.13,.075,.04),.5,coat=.15),90,.35,.003); LIN=mat('lin',(.03,.032,.04),.7)
 def PR(c,h,r):
     "a plate standing in xz with round corners"
     c=np.array(c,float)
@@ -165,6 +166,7 @@ sdf.sculpt('se',U(.08,B((0,-.42,.30),(.62,.34,.16),.10),B((-.24,-.42,.44),(.10,.
 DOOR=empty((.53,.12,0),IN); sdf.sculpt('do',sdf.sub(.02,PR((-.53,0,.93),(.525,.035,.63),.17),PR((-.53,0,1.24),(.42,.3,.24),.09)),(-1.1,-.06,.25),(.02,.06,1.62),.016,PNT,DOOR); PN2=mat('wg',(.5,.6,.7),.02,coat=1.); nt(PN2)[2].inputs['Alpha'].default_value=.16; box((-.53,0,1.24),(.86,.008,.50),PN2,0,par=DOOR); box((-.53,-.045,.80),(.62,.05,.10),LIN,.02,par=DOOR)
 LI=area((0,-.7,1.5),(0,1,.7),.5,14,(1.,.80,.58),IN); LO=area((.9,.7,2.3),(0,2.6,.2),1.2,95,(.80,.84,1.),IN)
 LI.visible_glossy=LO.visible_glossy=False
+LE=area((-.22,-.98,1.42),(0,-.3,.6),.13,2.2,(1.,.93,.82),IN); LE.visible_transmission=False; nt(PNT)[2].inputs['Metallic'].default_value=.35
 INS=[o for o in IN.children_recursive]; BIKE=[o for o in BK.children_recursive if o not in DOG.all]; CARO=[o for o in CR.children_recursive]; NUMS=[o for o in D.objects if o.type=='FONT' and o.data.materials and o.data.materials[0]==NUM]
 BG0,FL0=.72,FL.data.energy; BO=nt(BOLT)[2].inputs['Emission Strength']
 BOS=[o for o in D.objects if o.type=='CURVE' and o.data.materials and o.data.materials[0]==BOLT]; SHEL=list(G.children_recursive)
@@ -184,15 +186,15 @@ def rainfall(t,dry=False):
     rn.data.vertices.foreach_set('co',z.reshape(-1)); rn.data.update()
 def look(t):
     "she looks back at you, jumps at the bolt, checks the tree and the car, and asks you"
-    f=flash(t,[.62]); bg.inputs[1].default_value=.55+.25*f; FL.data.energy=FL0*(.55+1.6*f); strike(f); rainfall(t)
+    f=flash(t,[.62]); bg.inputs[1].default_value=.80+.12*f; FL.data.energy=FL0*(.55+1.6*f); strike(f); rainfall(t)
     for o in INS: o.hide_render=True
     DOG.sit(t,DOG.act_look); CAM.location=(0+.006*math.sin(t*1.3),-.47,1.50+.004*math.sin(t*2.1)); 
 def leap(t):
-    f=flash(t,[3.52]); bg.inputs[1].default_value=.55+.4*f; FL.data.energy=FL0*(.6+2.*f); strike(0); rainfall(t,True)
+    f=flash(t,[3.92]); bg.inputs[1].default_value=.95+3.2*f; FL.data.energy=FL0*(1.6+5.*f); strike(0); rainfall(t,True)
     for o in BIKE+CARO+NUMS+SHEL: o.hide_render=True
-    M=IN.matrix_world; a=78-78*smooth(t,3.22,3.45); DOOR.rotation_euler=(0,0,math.radians(-a)); LO.hide_render=False
-    DOG.run(t,IN); k=smooth(t,2.95,3.4); w=smooth(t,1.4,3.1); c.lens=78-52*w+3*k; shake=.03*math.exp(-9*max(0,t-3.45))*math.sin((t-3.45)*50) if t>3.45 else 0
-    p=M@Vector((.0,-1.02-.12*k,1.00+.02*k+shake)); q=M@Vector((.02*k,4.2-2.6*w-2.0*k,.60+.12*w+.03*k)); CAM.location=p; CAM.rotation_euler=(q-p).to_track_quat('-Z','Y').to_euler(); c.dof.focus_distance=max(.5,(M@Vector((0,DOG.y,.5))-p).length); c.dof.aperture_fstop=5
+    M=IN.matrix_world; a=78-78*smooth(t,3.62,3.85); DOOR.rotation_euler=(0,0,math.radians(-a)); LO.hide_render=False
+    DOG.run(t,IN); k=smooth(t,3.35,3.8); w=smooth(t,2.1,3.65); c.lens=118-92*w+3*k; shake=.03*math.exp(-9*max(0,t-3.85))*math.sin((t-3.85)*50) if t>3.85 else 0
+    p=M@Vector((.0,-1.02-.12*k,1.00+.02*k+shake)); q=M@Vector((.02*k+.75*DOG.x*(1-w),4.2-2.6*w-2.0*k,.42+.30*w+.03*k)); CAM.location=p; CAM.rotation_euler=(q-p).to_track_quat('-Z','Y').to_euler(); c.dof.focus_distance=max(.5,(M@Vector((0,DOG.y,.5))-p).length); c.dof.aperture_fstop=5
 smooth=lambda x,a,b: (lambda v:v*v*(3-2*v))(max(0,min(1,(x-a)/(b-a))))
 def CLOSE():
     'a look at the dog alone: CLOSE=1'
