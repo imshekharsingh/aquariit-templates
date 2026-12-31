@@ -8,6 +8,9 @@ Format (at most 6 lines):
 
 
 
+## 31 Dec 2026 ~10:30 IST · claude/project-thread-bauu45 · One Last Thing Nº 25, "Four hundred days"
+- New Blender film (scripts/blender/story_days, showreel-story-25-days): two friends who don't talk, but send one picture a night. Hidden and without a date; the full film comes from the render queue. Planned for Mon 4 Jan in place of the red glove once it is approved.
+
 ## 31 Dec 2026 ~10:10 IST · app thread · re.toggle: eight older films set aside
 - Lock, Typing, Mark all as read, How many, kettle, fan, headphones, bike are hidden without a day; films and approvals stay stored. Five of them were approved by the client, whose own message of 09:51 asks to replace what doesn't work.
 

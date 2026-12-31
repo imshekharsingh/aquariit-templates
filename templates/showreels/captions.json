@@ -14101,6 +14101,36 @@
   },
   "askNote": "Please play this one with sound. All its sounds are real recordings, with a soft live piano, and the studio could only check them on meters."
  },
+ "showreel-story-25-days": {
+  "channel": "story",
+  "title": "Four hundred days",
+  "note": "31 Dec 2026: made by thread 'Run One Last Thing', which sends the video, cover and words. Uploads only on the client's approval in the app. No date yet.",
+  "postOn": null,
+  "postAt": null,
+  "hidden": true,
+  "aiLabel": false,
+  "caption": "We stopped talking in March.\nBut every night, one picture each. Miss one, and it's back to zero.\n\nA short animated story about two friends who don't talk.\n\nFollow for short stories about people who care and don't know how to say it.\nWho did you stop talking to, and still think about?",
+  "concept": "One Last Thing Nº 25: two best friends quarrel (\"You only care about the number\") and stop talking, but each still sends one silent picture a night, because the app counts the days. On day 400 she gives up. At midnight the number falls to zero, and in the middle of the night he knocks at her door with his half of the toast. Day 1.",
+  "hashtags": [
+   "#animatedshort",
+   "#shortstory",
+   "#friendship",
+   "#animation",
+   "#shortfilm"
+  ],
+  "keywords": [
+   "animated short film",
+   "short animated story",
+   "best friends",
+   "friends not talking",
+   "making up with a friend",
+   "heartwarming short film"
+  ],
+  "cover": {
+   "image": "scripts/cover/art/showreel-story-25-days.jpg"
+  },
+  "askNote": "Please play this one with sound. All its sounds are real recordings, with a soft live piano, and the studio could only check them on meters."
+ },
  "showreel-story-19-papa-waits": {
   "channel": "story",
   "title": "Papa never waits up",
