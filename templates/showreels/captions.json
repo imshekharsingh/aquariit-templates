@@ -14172,6 +14172,36 @@
   },
   "askNote": "Please play this one with sound. All its sounds are real recordings, with a soft live piano, and the studio could only check them on meters."
  },
+ "showreel-story-26-first-night": {
+  "channel": "story",
+  "title": "Mum said she was in bed",
+  "note": "31 Dec 2026: made by thread 'Run One Last Thing', which sends the video, cover and words. Uploads only on the client's approval in the app. The story of First night alone (Nº 13), told again with both people in the picture. No date yet.",
+  "postOn": null,
+  "postAt": null,
+  "hidden": true,
+  "aiLabel": false,
+  "caption": "My first night living alone. Mum said she was in bed.\n\nA short animated story about moving out, and a mum in a parked car.\n\nFollow for short stories about people who care and don't know how to say it.\nWhat did your mum do on your first night away?",
+  "concept": "One Last Thing Nº 26: it is her first night living alone, and Mum writes that she is in bed already. She is in her car across the road, under a blanket. The daughter sees the car and doesn't say so; she comes down with two mugs of tea. It was Mum's first night alone, too.",
+  "hashtags": [
+   "#animatedshort",
+   "#shortstory",
+   "#mum",
+   "#movingout",
+   "#animation"
+  ],
+  "keywords": [
+   "animated short film",
+   "short animated story",
+   "moving out for the first time",
+   "first night alone",
+   "mother and daughter",
+   "heartwarming short film"
+  ],
+  "cover": {
+   "image": "scripts/cover/art/showreel-story-26-first-night.jpg"
+  },
+  "askNote": "Please play this one with sound. All its sounds are real recordings, with a soft live piano, and the studio could only check them on meters."
+ },
  "showreel-story-19-papa-waits": {
   "channel": "story",
   "title": "Papa never waits up",

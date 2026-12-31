@@ -6,6 +6,9 @@ Every session on either account that changes the repo adds ONE entry at the top,
 Format (at most 6 lines):
 ```
 
+## 31 Dec 2026 ~11:30 IST · claude/project-thread-bauu45 · One Last Thing Nº 26, "Mum said she was in bed"
+- First night alone (Nº 13) told again as a Blender film (scripts/blender/story_car, showreel-story-26-first-night), with both people in the picture. Hidden and without a date, planned for Tue 12 Jan; the full film comes from the render queue. Only one of the two may be posted.
+
 ## 31 Dec 2026 · thread "Run Turns Out (ongoing)" · film No 22, zip sound
 - New film "Don't rinse after brushing" (showreel-c3-dont-rinse, hidden, for Wed 6 Jan; once approved it takes the clear tape film's place). Zip film (Sat 2 Jan): only its sound changed, clearer zip recordings.
 
