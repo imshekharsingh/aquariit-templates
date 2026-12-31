@@ -1,0 +1,19 @@
+{
+  "workflow": "blender.yml",
+  "posts": "2027-01-07T14:00",
+  "since": "2027-01-01T14:15",
+  "inputs": {
+    "scene": "pf",
+    "name": "tech-charger-stuck",
+    "frames": "648",
+    "samples": "12",
+    "parts": "16",
+    "at_once": "8",
+    "preview": "false"
+  },
+  "finish": {
+    "name": "tech-charger-stuck",
+    "captions": "pf.captions.json",
+    "sound": "private"
+  }
+}
