@@ -6,7 +6,10 @@ Every session on either account that changes the repo adds ONE entry at the top,
 Format (at most 6 lines):
 ```
 
-
+## 31 Dec 2026 ~12:20 IST · sound thread · Listening check for finished films
+- `bash scripts/listen/listen.sh showreel-<film>` writes down what the voice says against the script, names the sounds it hears with their second, and finds clicks, holes, crackle, cut endings and long pauses. How to read it and what it can't do: scripts/listen/README.md.
+- scripts/private-view.mjs + r2.yml: `<key>.mp4@sound` brings back a film's own sound, locked. Reports hold film details: never commit them.
+- It blocks nothing and changes no film, app row or voice. The client is choosing between four voices; until then every channel keeps its own.
 
 ## 31 Dec 2026 ~11:40 IST · app thread · the evening reserve
 - A channel with nothing up by 9:30 PM uploads the first approved film of its reserve list (design/slot-times.json). Never without his OK, never twice, never both. design/auto-post.md "The evening reserve"; test scripts/qa/reserve-test.mjs.
