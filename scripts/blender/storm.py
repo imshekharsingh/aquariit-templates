@@ -260,7 +260,7 @@ def tree(t):
     else: scared(t)
     c.dof.focus_distance=max(.8,(H_-CAM.location).length); c.dof.aperture_fstop=11
 SCAR=mat('scar',(.05,.02,.01),.8,em=0,ec=(1.,.33,.05)); _tr=lambda z,o=0.,e=0.:(-4.3+(.41+o)*(e+np.interp(z,[-.1,1.2,2.4,3.7],[.44,.29,.245,.18])),14.2-.91*(e+np.interp(z,[-.1,1.2,2.4,3.7],[.44,.29,.245,.18])),z); tube([_tr(z,o) for z,o in((2.8,.1),(2.2,-.1),(1.6,.12),(1.0,-.08),(.45,.1),(.0,0.))],.022,SCAR,None,[.4,1.,.7,1.2,.8,.5]); TLT=area((-3.7,12.9,2.2),(-4.2,14,1.6),.5,0,(.9,.93,1.)); TLT.visible_glossy=False
-SPM=mat('spk',(1,.5,.1),.5,em=30,ec=(1.,.45,.12)); SPK=[]; SPV=[]
+SPM=mat('spk',(1,.5,.1),.5,em=9,ec=(1.,.30,.05)); SPK=[]; SPV=[]
 for i_ in range(46):
     bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1,radius=.012); o=bpy.context.object; o.data.materials.append(SPM); o.hide_render=True; SPK.append(o); SPV.append((Vector((RG2.normal(.4,1.5),-abs(RG2.normal(.6,1.1)),RG2.normal(1.6,1.3))),Vector((-4.1,13.7,RG2.uniform(.8,2.6)))))
 def glow(v): nt(SCAR)[2].inputs['Emission Strength'].default_value=v
@@ -273,12 +273,12 @@ def sparks(t,T_,at,spread=1.,size=.4):
 def collar(v): b=DOG.RB.node_tree.nodes['Principled BSDF'].inputs; b['Emission Color'].default_value=(1.,.05,.03,1); b['Emission Strength'].default_value=2.2*v
 def shel(t):
     "a roof, a lamp, a bench. It comes down the shelter's own post and the lamp dies"
-    T_=.72; f=flash(t,[T_]); strike(0); near(SIDE,f if t<T_+.45 else 0); glow(2.5*math.exp(-t*.5)); show(ins=0,bike=0); scared(t+3,.5); sw=smooth(t,1.42,1.62); j_=math.exp(-max(0,t-T_)*7)*math.sin((t-T_)*44)*.06 if t>T_ else 0
+    T_=.72; f=flash(t,[T_]); strike(0); near(SIDE,f if t<T_+.45 else 0); glow(2.5*math.exp(-t*.5)); show(ins=0,bike=0); scared(t+3,.5); sw=smooth(t,1.40,1.66); j_=math.exp(-max(0,t-T_)*7)*math.sin((t-T_)*44)*.06 if t>T_ else 0
     lamp((.86+.14*math.sin(t*37)*math.sin(t*23)) if t<T_ else max(0,.9*math.exp(-(t-T_)*9)*(math.sin((t-T_)*70)>-.2))); sparks(t,T_+.03,(-.55,13.25,2.3)); collar(math.exp(-((t-.36)/.13)**2)+math.exp(-((t-1.12)/.12)**2))
-    e0=smooth(t,-.30,.30); CAM.location=(.35+.45*e0,12.6+1.02*e0,1.50+j_); q=Vector((-2.5,12.72,1.10)).lerp(Vector((.0,14.,1.5)),1-e0).lerp(Vector((2.5,10.6,.95)),sw); CAM.rotation_euler=(q-CAM.location).to_track_quat('-Z','Y').to_euler(); c.lens=24; c.dof.focus_distance=3.; c.dof.aperture_fstop=9; bg.inputs[1].default_value=.80+2.4*f; FL.data.energy=FL0*(.9+4*f)
+    e0=smooth(t,-.30,.30); go_=smooth(t,1.42,1.80); CAM.location=(.35+.45*e0+.10*go_,12.6+1.02*e0-.98*go_,1.50+j_); q=Vector((-2.5,12.72,1.10)).lerp(Vector((.0,14.,1.5)),1-e0).lerp(Vector((3.15,10.35,.95)),sw); CAM.rotation_euler=(q-CAM.location).to_track_quat('-Z','Y').to_euler(); c.lens=24; c.dof.focus_distance=3.; c.dof.aperture_fstop=9; bg.inputs[1].default_value=.80+2.4*f; FL.data.energy=FL0*(.9+4*f)
 def car(t):
     "the door shuts, it hits the roof, the light runs down the metal. You breathe out. Then the window: somebody is missing"
-    f=flash(t,[.80]); show(car=0,bike=0); strike(0); near(ARC,flash(t,[.80,.97])); glow(.8); lamp(0); collar(math.exp(-((t-2.0)/.18)**2)); M=IN.matrix_world; DOOR.rotation_euler=(0,0,math.radians(-78+78*smooth(t,.05,.42))); H_=home()
+    f=flash(t,[.80]); LE.visible_glossy=False; show(car=0,bike=0); strike(0); near(ARC,flash(t,[.80,.97])); glow(.8); lamp(0); collar(math.exp(-((t-2.0)/.18)**2)); M=IN.matrix_world; DOOR.rotation_euler=(0,0,math.radians(-78+78*smooth(t,.05,.42))); H_=home()
     g_=smooth(t,2.1,2.45); DOG.stand(t+1.2,tuple(H_),yaw=math.degrees(math.atan2(2.45-H_[0],H_[1]-10.85))*(.4+.6*g_),hy=8*math.sin(t*1.7),crouch=1.2*(1-g_),nod=5-9*g_)
     bg.inputs[1].default_value=.95+3.*f; FL.data.energy=FL0*(1.6+4*f); w=smooth(t,1.42,2.35); sh=.03*math.exp(-9*max(0,t-.80))*math.sin((t-.80)*50) if t>.80 else .012*math.sin(t*40)*math.exp(-((t-.45)/.08)**2)
     p=M@Vector((0,-1.10+.42*w,1.10+.20*w+sh)); q=M@Vector((0,1.4+4.6*w,1.02-.72*w)); CAM.location=p; CAM.rotation_euler=(q-p).to_track_quat('-Z','Y').to_euler(); c.lens=24+44*w; c.dof.focus_distance=1.3+5.*w; c.dof.aperture_fstop=5
@@ -306,7 +306,7 @@ def water(t):
     if vs: DRO=mesh([tuple(x) for x in vs],fs,DRW,IN); [setattr(p,'use_smooth',True) for p in DRO.data.polygons]; DRO.visible_shadow=False
 DRW=mat('drw',(.85,.9,1.),.05,coat=1.,em=.10,ec=(.75,.82,1.)); nt(DRW)[2].inputs['Alpha'].default_value=.55
 # the film: scene, from, to, how fast (1 = as built)
-FILM=[('look',0,3.15,1.45),('tree',0,2.85,1.),('shel',0,1.62,1.),('car',0,2.75,1.),('leap',.45,5.30,1.)]
+FILM=[('look',0,3.15,1.45),('tree',0,2.85,1.),('shel',0,1.96,1.),('car',0,2.75,1.),('leap',.45,5.30,1.)]
 def timeline(fps):
     o=[]
     for m_,a_,b_,v_ in FILM: o+=[(m_,a_+i*v_/fps) for i in range(int(round((b_-a_)/v_*fps)))]
@@ -321,7 +321,7 @@ if __name__=='__main__':
         for i in range(int(a[6]),len(TL),int(a[7])):
             m_,t=TL[i]; p=f'{out}/{i:04d}.png'
             if os.path.exists(p): continue
-            if m_!=last: lamp(1.); collar(0); DOOR.rotation_euler=(0,0,0); [setattr(o,'hide_render',True) for o in SPK]; glow(0); last=m_
+            if m_!=last: LE.visible_glossy=True; lamp(1.); collar(0); DOOR.rotation_euler=(0,0,0); [setattr(o,'hide_render',True) for o in SPK]; glow(0); last=m_
             t0=time.time(); SC[m_](t); S.render.filepath=p; bpy.ops.render.render(write_still=True); print('FR',i,m_,round(t,2),round(time.time()-t0,1),flush=True)
         sys.exit()
     fr=[round(float(x)*24) for x in a[5].split(',')] if '-' not in a[5] else range(int(a[5].split('-')[0])+int(a[6]),int(a[5].split('-')[1]),int(a[7]))
