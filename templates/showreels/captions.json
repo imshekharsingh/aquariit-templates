@@ -10134,9 +10134,9 @@
  },
  "showreel-113-typecut": {
   "channel": "web",
-  "postOn": "2027-01-02",
+  "postOn": "2027-01-20",
   "postAt": "14:00",
-  "hidden": false,
+  "hidden": true,
   "caption": "A typewriter effect in a few lines of CSS ⌨️ And no letter gets sliced in half.\n\nMost versions widen the box at one smooth speed, so its edge cuts every letter on the way. A typewriter jumps, one letter at a time. So does this one:\n\n.type {\n  font-family: monospace;\n  width: 5ch;\n  overflow: hidden;\n  white-space: nowrap;\n  animation: type 2s steps(5);\n}\n@keyframes type { from { width: 0; } }\n\nsteps(5) is the one that matters: one step for each character of \"Howdy\", and spaces count too. Change the text and you change the number. It needs a monospaced font, where every letter is 1ch wide.\n\nWorks on typing, clocks and pixel art.\n\nSource: MDN, steps() and the ch unit.\n\nSend this to whoever built yours.\n\nFollow for a one-line fix every day.\nWhich bug should we fix next? Tell us in the comments 👇",
   "aiLabel": false,
   "about": "The CSS typing effect uncovers text at a smooth speed, so its edge slices every letter. Fix: steps(5), one step per character. Main web reel for Sat 2 Jan.",
@@ -10177,8 +10177,7 @@
    "by": "coordinator 28 Dec 19:57 IST (frames)",
    "at": "2026-12-28T14:27:02Z"
   },
-  "askNote": "New film for this day: the whole title is bright from the first frame. Please play it with sound: nobody has listened to it yet.",
-  "standsInFor": "showreel-131-noask",
+  "askNote": "Kept as a spare: it needs a new day.",
   "title": "A typewriter effect in a few lines of CSS"
  },
  "showreel-tech-refurbished": {
@@ -15681,7 +15680,8 @@
    "by": "coordinator 28 Dec 21:38 IST (frames)",
    "at": "2026-12-28T16:17:28Z"
   },
-  "title": "Skip the \"Are you sure?\" popup, offer undo instead"
+  "title": "Skip the \"Are you sure?\" popup, offer undo instead",
+  "standsInFor": "showreel-166-gnomepopup"
  },
  "showreel-133-easyslide": {
   "channel": "web",
@@ -18408,5 +18408,47 @@
   "noReminder": true,
   "queueNo": 5,
   "queueFrom": "2026-12-31 17:00"
+ },
+ "showreel-166-gnomepopup": {
+  "channel": "web",
+  "postOn": "2027-01-02",
+  "postAt": "14:00",
+  "hidden": true,
+  "caption": "Your popup is open, your customer scrolls the list, and the page behind it moves. The rain boots are gone, a garden gnome is there 🥾\n\nWhy: when the list reaches its end, the browser hands the next swipe to the page.\n\nOne line on the popup stops that:\n\n.popup {\n  overflow-y: auto;\n  overscroll-behavior: contain;\n}\n\nTwo limits: put it on the part that scrolls, and it only helps when that part really has something to scroll. A swipe on the dark area next to the popup can still move the page.\n\nGood for menus, sheets, chats and filters. Works in every major browser.\n\nFollow for a one-line fix every day.\nDoes your popup do this? 👇",
+  "aiLabel": false,
+  "about": "A size popup in a shop: the list ends, the finger moves the page behind it, and a garden gnome stands where the boots were. One line of CSS keeps the page still. Main web reel for Sat 2 Jan.",
+  "concept": "Main web reel Sat 2 Jan, a phone shop page with an open size popup. The page slides away behind it, then one line stops it; the gnome ends up in the boots.",
+  "hashtags": [
+   "#css",
+   "#webdev",
+   "#uidesign",
+   "#frontend",
+   "#webdesign"
+  ],
+  "keywords": [
+   "css popup",
+   "overscroll behavior",
+   "page scrolls behind modal",
+   "css modal scroll",
+   "mobile web design",
+   "web design",
+   "css"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "rain boots and a garden gnome",
+   "hookType": "question",
+   "lengthS": 21,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.3
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-166-gnomepopup.jpg"
+  },
+  "askNote": "New film for Saturday 2 Jan: the page that moves behind a popup. Please play it with sound: nobody has listened to it yet."
  }
 }

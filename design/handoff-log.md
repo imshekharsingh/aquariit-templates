@@ -35,6 +35,10 @@ Format (at most 6 lines):
 
 ## 30 Dec 2026 ~23:10 IST · access thread · films leave the store 3 days after posting
 - (access thread, client yes on the card 30 Dec 11:02 PM): a finished film leaves the store 3 days after it posted when YouTube has it, no post is ahead, and it has under 1,000 views or its own kept copy; the rest as before at 15 days. Not known = not cleared. Test: scripts/qa/store-cleanup-test.mjs.
+## 31 Dec 2026 ~10:20 IST · claude/project-thread-oy02ej · Web 166 "Why does the page move behind your popup?" for Sat 2 Jan
+- New main film (hidden, queued for its full-size film after 14:30); 131-noask keeps Sat 2 Jan until 166 is approved, 113-typecut becomes a hidden spare.
+- Why: films about a part builders make (list, popup, tabs, numbers) got about twice the saves in every period since October; 1 to 14 Dec had none.
+- The popup was run in Chromium (touch) and WebKitGTK (wheel): the page moves only once the list is at its end, and stays with overscroll-behavior: contain.
 
 ## 30 Dec 2026 ~23:00 IST · claude/project-thread-rc961b · Turns Out: toast off, new days
 - Toast off (client: who'd care, how useful is it?); zip 2 Jan, ketchup 5 Jan, foil box 9 Jan, platform bumps 10 Jan.
