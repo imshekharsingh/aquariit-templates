@@ -1,0 +1,112 @@
+{
+ "name": "showreel-154-duckbus",
+ "seek": "scripts/explainer/154-duckbus.html",
+ "style": "Dark ink page, one real-looking object: a phone at a bus stop in the evening; a popup with a rubber duck is taller than the phone, so its X is out of reach and the bus leaves; two lines give it a limit and the X comes back",
+ "dur": 19.5,
+ "fps": 60,
+ "grain": 4,
+ "vignette": true,
+ "cover": 0.05,
+ "voice": {
+  "text": "Why is this popup impossible to close? It's taller than your phone, so the X is outside. There goes your bus, without you. Here's the fix: limit the height, and it scrolls. Now you can close it, and catch the next bus.",
+  "voice": "af_heart",
+  "speed": 0.85,
+  "gap": [
+   0.7,
+   0.7,
+   0.74,
+   0.6
+  ]
+ },
+ "sound": "real",
+ "caption": "Why is this popup impossible to close? 🦆 All you wanted to know was when the bus leaves. It just did. 🚌\n\nThe popup is taller than the phone and sits in the middle, so a bit hangs out at the top and a bit at the bottom. The X is in the top bit.\n\nGive it a height it can't pass, and let the rest scroll inside:\n\n.popup {\n  max-height: 80dvh;\n  overflow: auto;\n}\n\ndvh is the height you can really see, with the browser's own bars taken off.\n\nTest it on the smallest phone you can find, with the text set to large.\n\nSource: MDN, max-height and viewport units.\n\nFollow for a one-line fix every day.\nWhat did a popup make you miss? 👇",
+ "keywords": [
+  "popup too tall for phone css",
+  "modal close button off screen",
+  "max-height dvh",
+  "modal overflow auto mobile",
+  "popup cut off on mobile",
+  "css modal scroll inside"
+ ],
+ "hashtags": [
+  "#css",
+  "#webdev",
+  "#uidesign",
+  "#ux",
+  "#frontend"
+ ],
+ "sources": [
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/max-height",
+   "note": "MDN max-height, overflow, dynamic viewport units (dvh)."
+  }
+ ],
+ "series": {
+  "label": "BUS APP, RUNNING LATE"
+ },
+ "qa": {
+  "subject": [
+   36,
+   138,
+   504,
+   618
+  ],
+  "palette": {
+   "look": "none",
+   "ground": [
+    "#121110"
+   ],
+   "lead": "#6a3778",
+   "support": [
+    "#b03a2a",
+    "#16202a",
+    "#24222a",
+    "#d9a02a"
+   ],
+   "text": "#f2efe8",
+   "hot": "#d8392c"
+  }
+ },
+ "max_len": 25.5,
+ "mix": {
+  "fx_db": -11
+ },
+ "calm": {
+  "dur": 17.586999999999996,
+  "beats": [
+   [
+    0,
+    8.891599999999999,
+    "no X, and the bus leaves"
+   ],
+   [
+    8.891599999999999,
+    9.918999999999997,
+    "the popup gets a limit"
+   ],
+   [
+    9.918999999999997,
+    17.586999999999996,
+    "closed, and the next bus"
+   ]
+  ],
+  "steps": [
+   [
+    0,
+    8.791599999999997
+   ],
+   [
+    8.791599999999997,
+    17.586999999999996,
+    "loop"
+   ]
+  ],
+  "moves": [
+   [
+    8.741599999999998,
+    9.241599999999998,
+    "the rule arrives"
+   ]
+  ]
+ }
+}

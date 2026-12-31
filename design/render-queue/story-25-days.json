@@ -1,0 +1,19 @@
+{
+  "workflow": "blender.yml",
+  "posts": "2027-01-04T13:00",
+  "since": "2026-12-31T00:00",
+  "inputs": {
+    "scene": "story_days",
+    "name": "story-25-days",
+    "frames": "888",
+    "samples": "16",
+    "parts": "16",
+    "at_once": "8",
+    "preview": "false"
+  },
+  "finish": {
+    "name": "story-25-days",
+    "captions": "story_days.captions.json",
+    "sound": "snd_story_days.py"
+  }
+}

@@ -108,6 +108,14 @@
       "standsIn": true
     },
     {
+      "day": "2027-01-01",
+      "at": "12:00",
+      "reel": "showreel-163-tabbars",
+      "kind": "experiment",
+      "first_line": "Five tab bars, which one is yours? 🍅 Same four dishes, five ways to get to the next one.",
+      "why": "Five tab bars, which one is yours? Research method of a creator the client shared (30 Dec 13:29: the outside list one day, this method the next): pleasant, no fault, made for one person to send to another. Read with 162, 163 and 164 at 48 h"
+    },
+    {
       "day": "2027-01-02",
       "reel": "showreel-114-nightlogo",
       "kind": "experiment",
@@ -118,6 +126,14 @@
       "standsIn": true
     },
     {
+      "day": "2027-01-03",
+      "at": "12:00",
+      "reel": "showreel-162-tabstay",
+      "kind": "experiment",
+      "first_line": "Can you close five tabs without moving the mouse? 🖱️ In Chrome, you can.",
+      "why": "Can you close five tabs without moving the mouse? Research method of a creator the client shared (30 Dec 13:29: the outside list one day, this method the next): pleasant, no fault, made for one person to send to another. Read with 162, 163 and 164 at 48 h"
+    },
+    {
       "day": "2027-01-04",
       "reel": "showreel-115-chatup",
       "kind": "experiment",
@@ -126,6 +142,14 @@
       "at": "12:00",
       "since": "2026-12-29T06:40:00Z",
       "standsIn": true
+    },
+    {
+      "day": "2027-01-05",
+      "at": "12:00",
+      "reel": "showreel-164-waits",
+      "kind": "experiment",
+      "first_line": "Which of these waits feels the shortest? 🐱 A teapot, a cake, a moped, a burger and a cat, and all five last exactly two seconds.",
+      "why": "Which of these five waits feels the shortest? Research method of a creator the client shared (30 Dec 13:29: the outside list one day, this method the next): pleasant, no fault, made for one person to send to another. Read with 162, 163 and 164 at 48 h"
     },
     {
       "day": "2027-01-06",
@@ -153,7 +177,8 @@
       "first_line": "Popup too tall for the phone screen? 🍞 You tap where the X should be, and there is nothing there.",
       "why": "Experiment 21: the paper look (client 24 Dec: one new-look trial a day). A popup is taller than the phone and its X is stuck under the top bar; with a max-height it rolls up at the bottom until the X is back. Judge at 48 h against the previous-style trials of the days beside it (design/new-look-test.md)",
       "at": "12:00",
-      "since": "2026-12-29T06:40:00Z"
+      "since": "2026-12-29T06:40:00Z",
+      "standsIn": true
     },
     {
       "day": "2027-01-10",
@@ -162,7 +187,8 @@
       "first_line": "Why does your price break onto two lines? 💶 The number stays on one line and the euro sign lands on the next.",
       "why": "Experiment 23: the paper look (client 24 Dec: one new-look trial a day). A neighbouring card squeezes the line and the price tears between the number and the euro; with white-space: nowrap it stays in one piece and moves to the next line. Judge at 48 h against the previous-style trials of the days beside it (design/new-look-test.md)",
       "at": "12:00",
-      "since": "2026-12-29T06:40:00Z"
+      "since": "2026-12-29T06:40:00Z",
+      "standsIn": true
     },
     {
       "day": "2027-01-11",
@@ -346,7 +372,8 @@
       "kind": "experiment",
       "first_line": "Where did everyone's heads go? 📸 The dog looks great, though. 🐶",
       "why": "Our own idea, in place of the share menu, whose first picture showed no fault: a photo app keeps only the middle of a tall family photo and cuts off everyone's heads. Judged apart from the five Muse films. No A or B question at the end; read at 48 h",
-      "since": "2026-12-30T08:03:00Z"
+      "since": "2026-12-30T08:03:00Z",
+      "standsIn": true
     },
     {
       "day": "2027-01-02",
@@ -363,7 +390,8 @@
       "kind": "experiment",
       "first_line": "Clock widget hand swings all the way back at 12? 🕛 For a moment the clock runs backwards, once a lap, every lap.",
       "why": "Experiment one-part (morning audit 28 Dec, kit K19): one big part repeats its fault until the fix; read Tue 5 Jan at 48 h: 55 %+ watched and 35 % or fewer leaving in 3 s = a normal shape (open-items 95)",
-      "since": "2026-12-29T06:40:00Z"
+      "since": "2026-12-29T06:40:00Z",
+      "standsIn": true
     },
     {
       "day": "2027-01-04",
@@ -381,7 +409,8 @@
       "kind": "experiment",
       "first_line": "Coffee card shows its text backwards? ☕ The front should be on top, but you get the back, mirrored.",
       "why": "Finished former main web reel used as the previous-style trial of the day (one trial a day, client 29 Dec); opening words name an everyday thing, no series number. Judge at 48 h against the new-look trials of the days beside it",
-      "since": "2026-12-29T09:15:00Z"
+      "since": "2026-12-29T09:15:00Z",
+      "standsIn": true
     },
     {
       "day": "2027-01-06",
@@ -403,6 +432,14 @@
       "standsIn": true
     },
     {
+      "day": "2027-01-08",
+      "at": "12:00",
+      "reel": "showreel-154-duckbus",
+      "kind": "experiment",
+      "first_line": "Why is this popup impossible to close? 🦆 All you wanted to know was when the bus leaves. It just did. 🚌",
+      "why": "Rework after the audit of 30 Dec: the popup's X is cut off by the phone from the first picture and the bus leaves, where 116 opened with the X in full view. No A or B question at the end; read at 48 h"
+    },
+    {
       "day": "2027-01-09",
       "at": "12:00",
       "reel": "showreel-112-photogap",
@@ -410,6 +447,14 @@
       "first_line": "Small gap under your image that no margin explains? 🖼️ You set everything to 0 and it's still there.",
       "why": "Finished former main web reel used as the previous-style trial of the day (one trial a day, client 29 Dec); opening words name an everyday thing, no series number. Judge at 48 h against the new-look trials of the days beside it",
       "since": "2026-12-29T09:15:00Z"
+    },
+    {
+      "day": "2027-01-10",
+      "at": "12:00",
+      "reel": "showreel-155-pricetorn",
+      "kind": "experiment",
+      "first_line": "Why does this price keep tearing in half? 🍰 24 is on one line, and the euro sign is on the next. 💶",
+      "why": "Rework after the audit of 30 Dec: the price tag is torn from the first picture and a second one tears in the middle, where 118 opened before the tear. No A or B question at the end; read at 48 h"
     },
     {
       "day": "2027-01-12",

@@ -3,6 +3,7 @@
 // BASIC_AUTH_USER_2 / BASIC_AUTH_PASS_2 (either account can sign in). Fails closed if no account is configured.
 // HTTP Basic headers are still accepted so scripts/CI can authenticate with curl --user.
 import { sendPush, PUSH_HOST } from './push.js';
+import { linkedin } from './linkedin.js';
 import { messages } from './messages.js';
 import { gifts } from './gifts.js';
 import GIFTS from '../design/comment-gifts.json' with { type: 'json' };
@@ -1193,11 +1194,19 @@ export async function reviewOf(env, key, caps = null, now = Date.now()) {
   return { ...pass, key, reel: tg.reel, state: reviewState(row, sig, tg.m), day: row && row.day, time: row && row.time, at: row ? row.at : null, note: row && row.note, sig: row && row.sig, currentSig: sig, valid: v.ok, why: v.ok ? '' : v.why };
 }
 // every approval, checked against the files now: [{ key, reel, day, time, at, valid, why }] (the poster's scan)
-export async function listApprovals(env, caps = null, now = Date.now()) {
+// recent = for a page that only shows them: an approval whose files were looked at and matched less than 5 minutes ago is not looked at again
+export async function listApprovals(env, caps = null, now = Date.now(), recent = false) {
   const db = await reviewDb(env); if (!db) return [];
   const cp = caps || await captionsOf(env), rows = Object.values(await reviewRows(db, null)).filter((r) => r.state === 'approved');
-  return approvalsOf(env, rows, cp, now, queueDb(env), null, await settledOf(env, db, rows, now));
+  const done = await settledOf(env, db, rows, now); if (recent) for (const k of matchedOf(rows)) done.add(k);
+  const l = await approvalsOf(env, rows, cp, now, queueDb(env), null, done); if (recent) matchedNow(rows, l.filter((x) => x.valid).map((x) => x.key), done); return l;
 }
+// an open app asks for /api/review every minute and /api/auto every 3, and each asked the store about both files of every approval (30 Dec 2026: most of our store reads). Remembered for 5 minutes, in
+// this copy of the app only, and only that a file DID match his approval: one that doesn't is asked again every time, so a new yes shows at once; a film without his OK (pass) is looked at every time. Nothing that starts or stops an upload uses it
+const MATCH_MS = 5 * 60e3, matched = new Map(), matchKey = (r) => r.reel + ' ' + r.sig;
+const freshAsk = (request) => new URL(request.url).searchParams.has('now');   // a check by hand looks at the files: /api/review?now, /api/auto?now (push-check.yml)
+export function matchedOf(rows, t = Date.now()) { for (const [k, at] of matched) if (!(t - at < MATCH_MS)) matched.delete(k); return new Set(rows.filter((r) => r.state === 'approved' && !r.pass && matched.has(matchKey(r))).map((r) => r.reel)); }
+export function matchedNow(rows, ok, known, t = Date.now()) { const y = new Set(ok); for (const r of rows) if (y.has(r.reel) && !known.has(r.reel)) matched.set(matchKey(r), t); }
 // approvals that are posted and more than 2 days past their time. Every page that lists the approvals asked the store about their film and cover again, for ever: about 100 questions
 // a page and growing with every reel, most of our store reads (29 Dec 2026, free limit 10 million a month). They stay "approved" as he approved them
 export async function settledOf(env, db, rows, now = Date.now()) {
@@ -1210,6 +1219,7 @@ export async function settledOf(env, db, rows, now = Date.now()) {
 // run, was most of the timer's work and its store reads). That is: due within the next 70 minutes or still in its late day, a queue piece that isn't up yet, or a reel whose
 // calendar day is today (the "post now" reminders). Everything else autoPostPlan would leave out anyway. Test: scripts/qa/timer-light-test.mjs
 export async function timerApprovals(env, caps, now = Date.now()) {
+  if (env.once) return structuredClone(await (env.once.approvals ||= timerApprovals({ ...env, once: null }, caps, now).catch((e) => { env.once.approvals = null; throw e; })));   // one run of the timer reads them once; the uploads ask first
   const db = await reviewDb(env); if (!db) return []; await postDbOf(env); await trialDb(env);
   const day = istParts(now).day, trial = (r) => /^trial:/.test(r.reel), inQueue = (r) => !trial(r) && !!queueGap((caps[r.reel] || {}).channel), all = Object.values(await reviewRows(db, null)).filter((r) => r.state === 'approved');
   const q = all.some(inQueue) ? await marksOf(db, Object.keys(caps).filter((n) => caps[n] && queueGap(caps[n].channel))) : [], up = new Set(q.map((r) => r.id));
@@ -1261,9 +1271,10 @@ async function reviewApi(request, env, p, ctx) {
     try { return jres(await reviewOf(env, key, caps)); } catch (e) { return jres({ error: 'db-unavailable', why: String((e && e.message) || e).slice(0, 200) }, 503); } }
   if (request.method === 'GET') {
     let rows; try { rows = await reviewRows(db, null); } catch (e) { return jres({ error: 'db-unavailable', why: String((e && e.message) || e).slice(0, 200) }, 503); }
-    const reviews = {}, done = await settledOf(env, db, Object.values(rows)).catch(() => new Set());   // could not be read: every file is looked at, as before
+    const reviews = {}, done = await settledOf(env, db, Object.values(rows)).catch(() => new Set()); if (!freshAsk(request)) for (const k of matchedOf(Object.values(rows))) done.add(k);   // could not be read: every file is looked at, as before
     await Promise.all(Object.values(rows).map(async (r) => { const tg = reviewTarget(r.reel, caps), sig = done.has(r.reel) && tg ? r.sig : (r.state === 'approved' || r.state === 'rework') && tg ? await reviewSig(env, tg.reel, tg.m, tg.first) : null, v = reviewValid(r, sig, tg && tg.m);
-      reviews[r.reel] = { ...(r.pass ? { pass: true } : {}), state: reviewState(r, sig, tg && tg.m), day: r.day, time: r.time, note: r.note, at: r.at, valid: v.ok, why: v.ok ? '' : v.why, ...(r.state === 'approved' && !r.pass && !v.ok ? { what: sigDiff(r.sig, sig) } : {}) }; }));
+      reviews[r.reel] = { ...(r.pass ? { pass: true } : {}), ...(r.was ? { was: r.was } : {}), state: reviewState(r, sig, tg && tg.m), day: r.day, time: r.time, note: r.note, at: r.at, valid: v.ok, why: v.ok ? '' : v.why, ...(r.state === 'approved' && !r.pass && !v.ok ? { what: sigDiff(r.sig, sig) } : {}) }; }));
+    matchedNow(Object.values(rows), Object.keys(reviews).filter((k) => reviews[k].valid), done);
     const { results } = await db.prepare('SELECT reel, ch, act, at FROM review_log WHERE act IN (\'approve\', \'rework\') ORDER BY id').all().catch(() => ({ results: [] }));
     let queue = {}; try { const q = await queueOf(queueDb(env), caps, Object.entries(reviews).filter(([, v]) => v.valid).map(([key, v]) => ({ key, ...v })), Date.now(), true); queue = q.ch;
       for (const [k, t] of Object.entries(q.times)) Object.assign(reviews[k], t, { queued: true }); for (const k of q.over) Object.assign(reviews[k], { valid: false, why: OVER }); } catch (e) { return jres({ error: 'db-unavailable', why: String((e && e.message) || e).slice(0, 200) }, 503); }
@@ -1631,6 +1642,8 @@ function messagesOf(env) {
 }
 // Comment a word, get the page (src/gifts.js); nothing is sent without his yes to the film's message
 function giftsOf(env) { return gifts(env, { list: GIFTS.gifts, key: (ch) => igKey(env, ch), mark: async (x) => b64u(await crypto.subtle.sign('HMAC', await signKey(env), enc.encode(x))), posts: async (reel) => ((await env.DB.prepare('SELECT ig_id FROM ig_media WHERE template_id = ?1').bind(reel).all()).results || []).map((r) => String(r.ig_id)) }); }
+// His LinkedIn posts, to publish by hand (src/linkedin.js); the app never talks to LinkedIn
+const linkedinOf = (env) => linkedin(env, { box: { pub: () => commentsOf(env).pub(), open: (b) => commentsOf(env).open(b) } });
 async function igKey(env, ch) { await perfDb(env); const slot = WATCH_SLOT[ch], t = slot === 1 ? await env.DB.prepare('SELECT token FROM ig_token WHERE id = 1').first() : await env.DB.prepare('SELECT token FROM ig_tokens WHERE slot = ?1').bind(slot).first();
   return t && t.token ? { token: t.token, account: ((AUTO_CONFIG.channels || {})[ch] || {}).account } : null; }
 async function runCron(env0, cron, scheduled) { tickNo++; const env = { ...env0, REELS: storeOnce(env0.REELS), once: {} };   // `once`: what this run has read already
@@ -1927,8 +1940,8 @@ async function autoApi(request, env) {
     else return jres({ error: 'bad-request' }, 400);
   }
   try {
-  const caps = await captionsOf(env), approvals = await listApprovals(env, caps), now = Date.now(), es = autoEntries(approvals, caps).filter((e) => autoWindow(e, AUTO_CONFIG).to > now - DAY_MS);
-  const st = await autoState(env, db, es.map((e) => e.reel), approvals);
+  const caps = await captionsOf(env), now = Date.now(), approvals = await listApprovals(env, caps, now, !freshAsk(request)), es = autoEntries(approvals, caps).filter((e) => autoWindow(e, AUTO_CONFIG).to > now - DAY_MS);
+  const st = await autoState({ ...env, REELS: null }, db, es.map((e) => e.reel), approvals); for (const e of es) st.video[e.reel] = true;   // a valid approval means its film was found a moment ago: the store isn't asked again (the names are needed for the posted marks)
   const reels = es.map((e) => {
     const c = AUTO_CONFIG.channels[e.ch] || {}, m = caps[e.reel] || {}, row = e.trial ? st.trials[e.tday] : st.rows[e.reel], w = autoWindow(e, AUTO_CONFIG), id = e.trial ? e.key : e.reel;
     const p = autoPostPlan(Math.min(Math.max(now, w.due), w.to), AUTO_CONFIG, caps, st).find((x) => x.key === e.key);
@@ -2844,7 +2857,7 @@ export default {
     if (p === '/api/slots' && request.method === 'GET') return signedIn ? jres({ slots: SLOT_CONFIG.slots, reviewOn: SLOT_CONFIG.reviewOn }) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });
     if (p === '/api/version' && request.method === 'GET') return signedIn ? appVersion(env).then((v) => new Response(JSON.stringify({ v }), { headers: { 'Content-Type': 'application/json', ...noStore } })) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });
     if (p === '/yt/connect' || p === '/yt/callback') return signedIn ? ytConnect(request, env, p, url) : go('/login?next=' + encodeURIComponent(p === '/yt/connect' ? p + url.search : '/yt/connect'));   // YouTube connect: the signed-in app only (23 Dec 2026)
-    if (p.startsWith('/api/')) return signedIn ? (p === '/api/gifts' || p.startsWith('/api/gifts/')) ? ((await isPrimary(request, env)) ? giftsOf(env).api(request, p) : jres({ error: 'forbidden' }, 403)) : (p === '/api/messages' || p.startsWith('/api/messages/')) ? ((await isPrimary(request, env)) ? messagesOf(env).api(request, p) : jres({ error: 'forbidden' }, 403)) : (p === '/api/comments' || p.startsWith('/api/comments/')) ? ((await isPrimary(request, env)) ? commentsOf(env).api(request, p) : jres({ error: 'forbidden' }, 403)) : p === '/api/suggest' ? suggestApi(request, env) : p === '/api/yt/videos' ? ytVideos(request, env) : (p === '/api/yt' || p === '/api/yt/access') ? ytApi(request, env, p, url) : (p === '/api/projects' ? projectsApi(request, env) : p.startsWith('/api/stage') ? stageApi(request, env, p, ctx) : (p === '/api/post' || p.startsWith('/api/post/')) ? postApi(request, env, p) : p === '/api/auto' ? autoApi(request, env) : p === '/api/upload-watch' ? accessApi(request, env) : (p === '/api/trial' || p.startsWith('/api/trial/')) ? trialApi(request, env, p) : p.startsWith('/api/uploaded') ? uploadedApi(request, env, p) : p.startsWith('/api/perf') ? perfApi(request, env, p, url) : p.startsWith('/api/cards') ? cardsApi(request, env, p) : p.startsWith('/api/asks') ? asksApi(request, env, p, url, ctx) : p.startsWith('/api/feedback') ? feedbackApi(request, env, p, url, ctx) : p === '/api/lab' ? labApi(request, env, p, ctx) : (p === '/api/review' || p.startsWith('/api/review/')) ? reviewApi(request, env, p, ctx) : p === '/api/shorts/claim' ? shortsClaim(request, env) : p === '/api/shorts' ? shortsApi(request, env) : p === '/api/out' ? outApi(request, env) : p.startsWith('/api/refs') ? refsApi(request, env, p, url) : (p === '/api/spare' || p.startsWith('/api/push/')) ? spareApi(request, env, p, url) : p.startsWith('/api/stills') ? stillsApi(request, env, p) : p === '/api/drafts' ? draftsApi(request, env, p, url) : p === '/api/showreels' ? showreelList(env) : p === '/api/tests' ? testsList(env) : p === '/api/journey' && request.method === 'GET' ? journeyFast(env, ctx) : jres({ error: 'not-found' }, 404)) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });
+    if (p.startsWith('/api/')) return signedIn ? (p === '/api/linkedin' || p.startsWith('/api/linkedin/')) ? ((await isPrimary(request, env)) ? linkedinOf(env).api(request, p) : jres({ error: 'forbidden' }, 403)) : (p === '/api/gifts' || p.startsWith('/api/gifts/')) ? ((await isPrimary(request, env)) ? giftsOf(env).api(request, p) : jres({ error: 'forbidden' }, 403)) : (p === '/api/messages' || p.startsWith('/api/messages/')) ? ((await isPrimary(request, env)) ? messagesOf(env).api(request, p) : jres({ error: 'forbidden' }, 403)) : (p === '/api/comments' || p.startsWith('/api/comments/')) ? ((await isPrimary(request, env)) ? commentsOf(env).api(request, p) : jres({ error: 'forbidden' }, 403)) : p === '/api/suggest' ? suggestApi(request, env) : p === '/api/yt/videos' ? ytVideos(request, env) : (p === '/api/yt' || p === '/api/yt/access') ? ytApi(request, env, p, url) : (p === '/api/projects' ? projectsApi(request, env) : p.startsWith('/api/stage') ? stageApi(request, env, p, ctx) : (p === '/api/post' || p.startsWith('/api/post/')) ? postApi(request, env, p) : p === '/api/auto' ? autoApi(request, env) : p === '/api/upload-watch' ? accessApi(request, env) : (p === '/api/trial' || p.startsWith('/api/trial/')) ? trialApi(request, env, p) : p.startsWith('/api/uploaded') ? uploadedApi(request, env, p) : p.startsWith('/api/perf') ? perfApi(request, env, p, url) : p.startsWith('/api/cards') ? cardsApi(request, env, p) : p.startsWith('/api/asks') ? asksApi(request, env, p, url, ctx) : p.startsWith('/api/feedback') ? feedbackApi(request, env, p, url, ctx) : p === '/api/lab' ? labApi(request, env, p, ctx) : (p === '/api/review' || p.startsWith('/api/review/')) ? reviewApi(request, env, p, ctx) : p === '/api/shorts/claim' ? shortsClaim(request, env) : p === '/api/shorts' ? shortsApi(request, env) : p === '/api/out' ? outApi(request, env) : p.startsWith('/api/refs') ? refsApi(request, env, p, url) : (p === '/api/spare' || p.startsWith('/api/push/')) ? spareApi(request, env, p, url) : p.startsWith('/api/stills') ? stillsApi(request, env, p) : p === '/api/drafts' ? draftsApi(request, env, p, url) : p === '/api/showreels' ? showreelList(env) : p === '/api/tests' ? testsList(env) : p === '/api/journey' && request.method === 'GET' ? journeyFast(env, ctx) : jres({ error: 'not-found' }, 404)) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });
     // Read-only reel key (owner, 23 Nov 2026): critic and review sessions fetch the final reel files with Authorization: Bearer <REELS_READ_KEY>.
     // It opens ONLY GET/HEAD of /reels/<file> from R2: no API, no app pages, no writes, no site-copy fallback. Unset or empty secret = off.
     if (!signedIn && (await readKeyOk(request, env))) {

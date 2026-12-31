@@ -1,4 +1,4 @@
-# Review: showreel-story-18-look-up (story, postOn 2027-01-09 postAt 13:00 IST)
+# Review: showreel-story-18-look-up (story, postOn 2027-01-05 postAt 13:00 IST)
 
 IDEA: every evening the lift stops at floor four and nobody gets in. A small boy presses 4 for his neighbour, who never looks up from his phone and misses the woman waving at the end of the corridor. The evening the boy isn't there, the lift goes past, the man looks up and presses 4 himself. She and the boy are there. He waves; "Good evening."
 STEP: finished film stored; one more line, "The boy wasn’t there to press four.", says why the lift didn’t stop (finishing step only, 28 Dec). -15.0 LUFS.

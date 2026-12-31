@@ -1,0 +1,182 @@
+[
+ {
+  "from": 0,
+  "to": 2.05,
+  "lines": [
+   "Why does your laptop"
+  ],
+  "y": 92,
+  "size": 90
+ },
+ {
+  "from": 0,
+  "to": 2.05,
+  "lines": [
+   "{o:get so loud?}"
+  ],
+  "y": 198,
+  "size": 90
+ },
+ {
+  "from": 2.05,
+  "to": 3.95,
+  "lines": [
+   "Same laptop."
+  ],
+  "y": 92,
+  "size": 90
+ },
+ {
+  "from": 2.05,
+  "to": 3.95,
+  "lines": [
+   "Just {o:not in bed.}"
+  ],
+  "y": 198,
+  "size": 90
+ },
+ {
+  "from": 3.95,
+  "to": 5.9,
+  "lines": [
+   "Inside, there's {o:a fan.}"
+  ],
+  "y": 130,
+  "size": 90
+ },
+ {
+  "from": 6.0,
+  "to": 7.95,
+  "lines": [
+   "Many laptops breathe"
+  ],
+  "y": 92,
+  "size": 90
+ },
+ {
+  "from": 6.0,
+  "to": 7.95,
+  "lines": [
+   "{o:in from underneath.}"
+  ],
+  "y": 198,
+  "size": 90
+ },
+ {
+  "from": 7.95,
+  "to": 9.2,
+  "lines": [
+   "A blanket"
+  ],
+  "y": 92,
+  "size": 90
+ },
+ {
+  "from": 7.95,
+  "to": 9.2,
+  "lines": [
+   "{o:closes that off,}"
+  ],
+  "y": 198,
+  "size": 90
+ },
+ {
+  "from": 9.2,
+  "to": 10.65,
+  "lines": [
+   "so the {o:fan races.}"
+  ],
+  "y": 130,
+  "size": 90
+ },
+ {
+  "from": 10.7,
+  "to": 13.15,
+  "lines": [
+   "On a table,"
+  ],
+  "y": 92,
+  "size": 90
+ },
+ {
+  "from": 10.7,
+  "to": 13.15,
+  "lines": [
+   "the {o:air gets through.}"
+  ],
+  "y": 198,
+  "size": 90
+ },
+ {
+  "from": 13.3,
+  "to": 15.6,
+  "lines": [
+   "So {o:lift it up.}"
+  ],
+  "y": 130,
+  "size": 90
+ },
+ {
+  "from": 16.95,
+  "to": 18.25,
+  "lines": [
+   "Now look"
+  ],
+  "y": 92,
+  "size": 90
+ },
+ {
+  "from": 16.95,
+  "to": 18.25,
+  "lines": [
+   "{o:underneath.}"
+  ],
+  "y": 198,
+  "size": 90
+ },
+ {
+  "from": 18.25,
+  "to": 19.05,
+  "lines": [
+   "See {o:slots?}"
+  ],
+  "y": 130,
+  "size": 90
+ },
+ {
+  "from": 19.05,
+  "to": 21.4,
+  "lines": [
+   "Keep them"
+  ],
+  "y": 92,
+  "size": 90
+ },
+ {
+  "from": 19.05,
+  "to": 21.4,
+  "lines": [
+   "{o:off the bed.}"
+  ],
+  "y": 198,
+  "size": 90
+ },
+ {
+  "from": 21.5,
+  "to": 24.0,
+  "lines": [
+   "The {o:blanket}"
+  ],
+  "y": 92,
+  "size": 90
+ },
+ {
+  "from": 21.5,
+  "to": 24.0,
+  "lines": [
+   "is for you."
+  ],
+  "y": 198,
+  "size": 90
+ }
+]

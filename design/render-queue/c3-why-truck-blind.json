@@ -1,0 +1,21 @@
+{
+  "workflow": "blender.yml",
+  "posts": "2027-01-03T13:00",
+  "since": "2026-12-31T14:00",
+  "minutes": 200,
+  "inputs": {
+    "scene": "truck_blind",
+    "name": "c3-why-truck-blind",
+    "frames": "438",
+    "samples": "16",
+    "parts": "16",
+    "at_once": "8",
+    "preview": "false"
+  },
+  "finish": {
+    "name": "c3-why-truck-blind",
+    "captions": "truck_blind.captions.json",
+    "sound": "snd_truck_blind.py",
+    "voice_run": "52900014376"
+  }
+}

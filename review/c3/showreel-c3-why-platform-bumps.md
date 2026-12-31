@@ -1,4 +1,4 @@
-# Review: showreel-c3-why-platform-bumps (c3, postOn 2027-01-11 postAt 13:00 IST)
+# Review: showreel-c3-why-platform-bumps (c3, postOn 2027-01-10 postAt 13:00 IST)
 
 IDEA: "Think the yellow bumps are for grip?" You look down at your own shoes stepping onto them. They're for people who can't see the edge: a white cane finds them, stops and stays; a shoe feels them through the sole. "It means stop. The edge is close." Then you step back, and a train passes. "So wait behind the yellow."
 STEP: Made in Blender (29 Dec). New in this film: seen through your own eyes, looking down.
@@ -19,5 +19,5 @@ CLIENT NOTES: 0 of 0 hold
 4. Overlap: PASS: OVERLAP: none
 6. Subtitles: PASS: every spoken line is on screen, matched to the voice
 7. Voice: PASS: one voice, every line fits its scene, pauses as planned; measured, not listened to by a person yet
-11. Post data: PASS: title, caption, cover and time (11 Jan, 13:00 IST) are in captions.json; AI label on
+11. Post data: PASS: title, caption, cover and time (10 Jan, 13:00 IST) are in captions.json; AI label on
 17. Strobes: PASS: FLOW: strobes 0 by eye; four cuts, no flashes

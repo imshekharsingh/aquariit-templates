@@ -1,4 +1,4 @@
-# Review: showreel-story-12-pencil (story, postOn 2027-01-04 postAt 13:00 IST)
+# Review: showreel-story-12-pencil (story, no date, held back on 31 Dec)
 
 IDEA: she forgot her pencil on the day of the spelling test. He breaks his and gives her the half with the point: 5/5 for her, 0/5 for him. She writes with it for years, until a box arrives with his half and a ring: "Can I have it back?" "Yes."
 STEP: the coordinator passed the cut (24 Dec) with two fixes, both in: the camera is close on the pencil as it breaks and rests there for half a second, and the two results are seen larger.

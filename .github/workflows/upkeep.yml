@@ -5,7 +5,7 @@ name: Upkeep
 #   copy    once a day: the app's data, locked, kept outside Cloudflare in the DRAFT release "app-data" (only people with write access see a draft):
 #           the last 30 days and the first of each month (scripts/app-copy.mjs; the key that opens it is in the project files, app-copy/)
 #   clear   once a day, only after that day's copy worked: what the rules at the top of scripts/store-cleanup.mjs pick
-#           (scripts/store-cleanup.mjs). Finished films go at 15 days, once posted (26 Dec 2026); covers, kept winners and look boards are never touched
+#           (scripts/store-cleanup.mjs). Finished films go 3 days after they posted, well-watched ones at 15 days (client yes, 30 Dec 2026); covers, kept winners and look boards are never touched
 #   refs    once a day, beside it: a studied reference recording becomes a small copy (scripts/ref-copies.mjs)
 # By hand: Actions -> Upkeep -> job (list = what would be cleared or made smaller, changes nothing; week = the lines for the Monday report)
 run-name: "Upkeep ${{ inputs.job || 'timer' }}"
