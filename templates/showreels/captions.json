@@ -8152,7 +8152,7 @@
   "channel": "web",
   "postOn": "2027-01-06",
   "postAt": "14:00",
-  "hidden": true,
+  "hidden": false,
   "caption": "Your customer taps Price to sort the list, and every row jumps to a new place at once. The shoes they were looking at? Gone 👟\n\nStart a view transition and give each row its own name. The browser slides every row from its old place to its new one.\n\nJS:\ndocument.startViewTransition(sort)\n\nCSS:\nli { view-transition-name: match-element; }\n\nsort is your own function that reorders the rows. Two things to know:\n\n1. match-element only works if the rows stay the same elements. If you build the list again on every sort, nothing slides: give each row a fixed name instead, like view-transition-name: row-42.\n\n2. The browser's own slide takes a quarter of a second. Ours takes half, and the first one is slowed down so you can follow it:\n::view-transition-group(*) { animation-duration: .5s; }\n\nFor older browsers, check that document.startViewTransition exists, else just call sort(). Works in current Chrome, Safari and Firefox.\n\nSource: MDN, view-transition-name.\n\nFollow for small details that make apps feel good.\nWhich list of yours jumps? 👇",
   "aiLabel": false,
   "about": "A shop list: each tap on the sort button puts every row somewhere else in one frame. With a view transition and a name per row, every row slides to its place. Main web reel for Wed 6 Jan.",
@@ -8188,7 +8188,13 @@
    "source": "plan",
    "wordsPerS": 2.6
   },
-  "askNote": "You approved this one before; the film is made new. The list is large, the rows jump at once, and you can follow the shoes when they slide. Please play it with sound."
+  "askNote": "You approved this one before; the film is made new. The list is large, the rows jump at once, and you can follow the shoes when they slide. Please play it with sound.",
+  "looked": {
+   "ok": true,
+   "line": "Coordinator, 31 Dec 2026, 3:01 PM IST: looked at one frame a second of the finished film. Pictures and words pass. Sound judged by meters only, nobody has listened.",
+   "by": "coordinator 31 Dec 15:01 IST (frames)",
+   "at": "2026-12-31T09:31:02Z"
+  }
  },
  "showreel-96-popjump": {
   "channel": "web",
@@ -12883,9 +12889,9 @@
  },
  "showreel-135-popcornpick": {
   "channel": "web",
-  "postOn": "2027-01-07",
+  "postOn": "2027-01-20",
   "postAt": "20:30",
-  "hidden": false,
+  "hidden": true,
   "caption": "You pick a popcorn size, and the whole menu shifts 🍿 The one you picked gets a border, and a border is part of the box. So the box grows, and everything below it moves.\n\nBorder vs outline: use an outline here.\n\n.card.picked {\n  outline: 3px solid gold;\n}\n\nAn outline never takes up space, so nothing has to move. It follows your rounded corners too.\n\nKeep a different outline for keyboard focus, so people can still tell the two apart.\n\nWorks on sizes, plans and photos.\n\nSource: MDN, outline.\n\nSend this to whoever built your shop.\n\nFollow for a one-line fix every day.\nWhich should we fix first: the Send button you tap twice, or FAQ answers that pile up? 👇",
   "aiLabel": false,
   "about": "The picked card gets a border, so it grows and pushes the cards below. Fix: an outline, which takes no space. Main web reel for Thu 7 Jan.",
@@ -12920,14 +12926,13 @@
   "cover": {
    "image": "scripts/cover/art/showreel-135-popcornpick.jpg"
   },
-  "askNote": "New film for Thu 7 Jan: a real cinema snack counter with popcorn tubs, dark like the bike film. Please play it with sound: nobody has listened to it yet.",
+  "askNote": "Kept as a spare: it needs a new day.",
   "looked": {
    "ok": true,
    "line": "Looked at one frame per second on 29 Dec, 11:38 AM IST: words readable, the jump and the fix are clear, no visible faults. Sound not heard.",
    "by": "coordinator 29 Dec 11:38 IST (frames)",
    "at": "2026-12-29T06:08:05Z"
-  },
-  "standsInFor": "showreel-158-popcornfall"
+  }
  },
  "showreel-tech-air-purifier": {
   "channel": "tech",
@@ -18335,7 +18340,8 @@
    "line": "Coordinator, 30 Dec 2026, 3:25 PM IST: looked at the finished film, one picture a second. Pictures and words pass. Sound judged by meters only, nobody has listened.",
    "by": "coordinator 30 Dec 15:25 IST (frames)",
    "at": "2026-12-30T09:55:00Z"
-  }
+  },
+  "standsInFor": "showreel-168-lastrow"
  },
  "showreel-159-recipejump": {
   "channel": "web",
@@ -18723,7 +18729,7 @@
   "channel": "web",
   "postOn": "2027-01-02",
   "postAt": "14:00",
-  "hidden": true,
+  "hidden": false,
   "caption": "Your popup is open, your customer scrolls the list, and the page behind it moves. The rain boots are gone, a garden gnome is there 🥾\n\nWhy: when the list reaches its end, the browser hands the next swipe to the page.\n\nOne line on the popup stops that:\n\n.popup {\n  overflow-y: auto;\n  overscroll-behavior: contain;\n}\n\nTwo limits: put it on the part that scrolls, and it only helps when that part really has something to scroll. A swipe on the dark area next to the popup can still move the page.\n\nGood for menus, sheets, chats and filters. Works in every major browser.\n\nFollow for a one-line fix every day.\nDoes your popup do this? 👇",
   "aiLabel": false,
   "about": "A size popup in a shop: the list ends, the finger moves the page behind it, and a garden gnome stands where the boots were. One line of CSS keeps the page still. Main web reel for Sat 2 Jan.",
@@ -18759,7 +18765,13 @@
   "cover": {
    "image": "scripts/cover/art/showreel-166-gnomepopup.jpg"
   },
-  "askNote": "New film for Saturday 2 Jan: the page that moves behind a popup. Please play it with sound: nobody has listened to it yet."
+  "askNote": "New film for Saturday 2 Jan: the page that moves behind a popup. Please play it with sound: nobody has listened to it yet.",
+  "looked": {
+   "ok": true,
+   "line": "Coordinator, 31 Dec 2026, 3:01 PM IST: looked at one frame a second and four opening frames of the finished film. Pictures and words pass. Sound judged by meters only, nobody has listened.",
+   "by": "coordinator 31 Dec 15:01 IST (frames)",
+   "at": "2026-12-31T09:31:02Z"
+  }
  },
  "showreel-c3-why-truck-blind": {
   "channel": "c3",
@@ -18939,5 +18951,47 @@
   "cover": {
    "image": "scripts/cover/art/showreel-c3-dont-rinse.jpg"
   }
+ },
+ "showreel-168-lastrow": {
+  "channel": "web",
+  "postOn": "2027-01-07",
+  "postAt": "20:30",
+  "hidden": true,
+  "caption": "Your Save button sits at the bottom of the screen, and the last name in the list ends up under it. Pull the list up and Walter is there. Let go and he slips back under the button 🙈\n\nDon't lay the button over the list. Make it the last item in the list and let it stick.\n\nHTML:\n<li>Walter</li>\n<li class=\"save\"><button>Save list</button></li>\n\nCSS:\n.save { position: sticky; bottom: 0; }\n\nThe button still stays at the bottom while you scroll, but now it takes up its own space, so the list ends above it.\n\nIf it doesn't stick: look for a parent with overflow: hidden between the button and the part that scrolls. And give .save a background, so names don't show through behind the button.\n\nMust the button stay fixed? Then give the list padding at the bottom, at least as tall as the button.\n\nSource: MDN, position.\n\nFollow for small details that make apps feel good.\nWhich list of yours hides its last row? 👇",
+  "aiLabel": false,
+  "about": "A party list whose Save button lies on the last guest, Walter. As the last, sticky item of the list the button gets its own space. Main web reel for Thu 7 Jan.",
+  "concept": "Main web reel Thu 7 Jan, one party list. The button drops onto the last name, he slips back when the list is let go, and the list is saved without him; then the button becomes the last item of the list.",
+  "hashtags": [
+   "#css",
+   "#webdev",
+   "#uidesign",
+   "#mobiledesign",
+   "#frontend"
+  ],
+  "keywords": [
+   "css position sticky",
+   "sticky button css",
+   "fixed button covers content",
+   "bottom button mobile",
+   "css list",
+   "web design",
+   "css"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a party list and its Save button",
+   "hookType": "question",
+   "lengthS": 17,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.6
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-168-lastrow.jpg"
+  },
+  "askNote": "New film for Thursday 7 Jan: a button that hides the last name on a list, and the line that fixes it. Please play it with sound: nobody has listened to it yet."
  }
 }
