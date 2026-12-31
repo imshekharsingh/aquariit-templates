@@ -68,4 +68,3 @@ All CC0 1.0 (public domain), from Freesound through FSD50K; licence read from it
 - foil_snap: "tinfoil 02.wav" by Anthousai, https://freesound.org/s/337522/
 - truck_idle: "Dump Truck" by jberkuta14, https://freesound.org/s/134897/
 - moped_pass: "Moped driving by" by Bradovic, https://freesound.org/s/166717/
-- freewheel: "bicycle-pedal.wav" by gerfaut83, https://freesound.org/s/185633/
