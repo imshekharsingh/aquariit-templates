@@ -8,6 +8,10 @@ Format (at most 6 lines):
 
 
 
+## 31 Dec 2026 ~12:55 IST · claude/tech-sound-fixes · Sound only: router spot and toothbrush
+- Found by the new listening check. Router spot: the sentence with an unclear "or" spoken again (voiced/wifispot.json). Toothbrush: the pushed brush read as a frog, now a longer, drier stretch of the same real recording (voiced/mix_tb.py, tb.json).
+- Pictures, captions, covers and post texts unchanged. Blender sound and Blender finish were run from this branch.
+
 ## 31 Dec 2026 ~11:20 IST · claude/laptop-bed-table · New Tech film "Why does your laptop get so loud?" goes into the render queue
 - Scene lb (scripts/blender/lb.py, reuses the laptop of lap.py), captions, voice lines and mix; queue entry tech-laptop-loud starts after 14:15 on 31 Dec (576 frames at 12 samples: looks the same as 26, half the time). Small version passed by the coordinator. Planned for Sun 3 Jan, not in the calendar yet; days change on Sat 2 Jan only if the finished film is passed.
 - As soon as it is queued: run blender-sound.yml (reel lb, name tech-laptop-loud), or the finish stops.
