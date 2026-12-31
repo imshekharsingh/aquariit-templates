@@ -6,6 +6,14 @@ Every session on either account that changes the repo adds ONE entry at the top,
 Format (at most 6 lines):
 ```
 
+## 31 Dec 2026 ~3:45 PM IST · claude/project-thread-bauu45 · One Last Thing: last odd sounds out of three films
+- Four hundred days: a night outside instead of the room recording, no breath, no two lone steps (read as a horse and a snort). One word was missing and Mum said she was in bed: breaths out; the pipes in Mum said are real metal taps (the spoon read as a shot).
+- Only sound lists changed. If Four hundred days or One word was missing is finished before this is on main, run Blender finish again.
+
+## 31 Dec 2026 ~3:20 PM IST · claude/project-thread-bauu45 · "k.": the room recording under it, softer
+- The stored new sound still read as a horse in two places. Taking the sounds out one by one showed the quiet room recording is the cause, not the typing. It is softer and duller now; the reading is gone at four different starts of the check.
+- One reading of the listening check can be luck: move the start by a few hundredths of a second and read again before calling a sound clean.
+
 ## 31 Dec 2026 ~11:30 IST · claude/project-thread-bauu45 · One Last Thing Nº 26, "Mum said she was in bed"
 - First night alone (Nº 13) told again as a Blender film (scripts/blender/story_car, showreel-story-26-first-night), with both people in the picture. Hidden and without a date, planned for Tue 12 Jan; the full film comes from the render queue. Only one of the two may be posted.
 

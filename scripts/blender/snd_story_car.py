@@ -17,13 +17,13 @@ def at(t, clip, length, db, start=0., **more): return dict(clip=clip, at=round(f
 def tap(t, k=0, pan=0.): return at(t, 'tap1' if k % 2 else 'tap2', .09, -25, rate=1.12 + .05 * k, lp=5200, fin=.002, fout=.04, pan=pan)
 
 
-def pipe(t, k): return at(t, 'spoon_mug', .4, -27 - 2 * k, rate=.55 + .04 * k, lp=3000, hp=200, fin=.01, fout=.25, pan=-.4)
+def pipe(t, k): return at(t, 'metal_tap', .5, -31 - 2 * k, rate=.62 + .03 * k, lp=2600, hp=200, fin=.02, fout=.25, pan=-.4)
 
 
 CUES = [
     dict(clip='night', bed=True, at=0, len=DUR, db=-45, lp=2600, fin=.05, fout=.8, env=[[0, 0], [3.9, 0], [4.1, -9], [9.5, -9], [9.7, 0], [17.7, 0], [17.9, -9], [20.8, -9], [21.0, 0], [37.1, -2]]),
     # "in bed"
-    at(.10, 'phone_type', .8, -28, 4.95, lp=9000, hp=900), tap(.95, 0), at(1.35, 'breath_out', .8, -27, lp=4600, fin=.08), at(2.5, 'cloth1', .4, -29, lp=3000),
+    at(.10, 'phone_type', .8, -28, 4.95, lp=9000, hp=900), tap(.95, 0), at(2.5, 'cloth1', .4, -29, lp=3000),
     # the new flat: a clock, and the pipes
     dict(clip='clock_tick', bed=True, at=4.0, len=5.6, db=-37, lp=4600, fin=.1, fout=.1), pipe(7.28, 0), pipe(7.52, 1), pipe(7.86, 2), at(7.42, 'cloth2', .35, -28, .05, lp=3000), at(7.95, 'phone_type', .4, -29, 1.49, rate=1.05, lp=9000, hp=900), tap(8.35, 1),
     # Mum nearly runs
