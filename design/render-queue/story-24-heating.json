@@ -1,6 +1,6 @@
 {
   "workflow": "blender.yml",
-  "posts": "2027-01-14T13:00",
+  "posts": "2027-01-03T13:00",
   "since": "2026-12-31T00:00",
   "inputs": {
     "scene": "story_heat",
