@@ -35,7 +35,7 @@ SCRIPT: Why does your list teleport when you sort? Every row jumps, and your cus
 10. Facts: PASS: MDN, and tried in Chromium (rows kept, rows built again)
 11. Post data: PASS: captions.json showreel-97-listsort, channel web, postOn 2027-01-06 14:00, hidden true until the render; series label only, no number
 12. Review file: PASS: this file
-13. After the render: PASS: rendered (run 52937527635), 18.9 s, sha256 49f39d9cfc79b085; every word heard by the listening check; the coordinator looked at one frame a second, nobody has listened to it; promoted to v/showreel-97-listsort.mp4 on 31 Dec
+13. After the render: PASS: rendered (run 52937527635), 18.9 s, sha256 53ac1b99de95fd4e (new sound only, pictures identical to 49f39d9cfc79b085); every word heard by the listening check; the coordinator looked at one frame a second, nobody has listened to it; promoted to v/showreel-97-listsort.mp4 on 31 Dec
 14. Cuts: PASS: AUTO FLOW: cuts 0
 15. Dead runs: PASS: AUTO FLOW: dead runs none
 16. Continuity: PASS: one list from 0 to the end

@@ -53,6 +53,7 @@ Format (at most 6 lines):
 - The quiet room recording (quiet_room, foley/room) has short clicks; the listening check read them as a heartbeat, a horse, chewing. room_clean is the same room without them, 250 to 3500 Hz, 42 dB under the voice instead of 30: with its low rumble gone, that is as loud to the ear as before (realsound.py, recorded.py). In stories: "clip": "room_clean".
 - Nothing finished changes: the new room counts only when a film's sound is made again. The old recordings stay.
 - Scene sound also takes films with a voice: it makes the narration again and stops unless it fits the stored film (same-voice.py) and every picture stays byte for byte the same.
+- 97, 165 and 167 have the new sound in the store. 167 is visible; it is not drawn again (its queue file is back to the day it was drawn). 168 is the only web film still to be drawn.
 
 ## 31 Dec 2026 ~14:50 IST · claude/project-thread-oy02ej · Web 168 the button on the last name, for Thu 7 Jan
 - 168-lastrow is new (hidden, queued): a party list whose Save button lies on the last guest; as the last, sticky item of the list it gets its own space. 158 stands in. A test of the process on one film: question first, facts, odd but true first line, watched without sound by nine fresh viewers, remade after each.

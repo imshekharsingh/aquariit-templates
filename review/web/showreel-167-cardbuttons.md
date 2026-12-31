@@ -35,7 +35,7 @@ SCRIPT: Why won't your card buttons line up? A button sits under its text, so lo
 10. Facts: PASS: MDN, and tried in Chromium
 11. Post data: PASS: captions.json showreel-167-cardbuttons, channel web, postOn 2027-01-04 14:00, hidden true until the render; series label only, no number
 12. Review file: PASS: this file
-13. After the render: pending
+13. After the render: PASS: rendered (run 52937514886), 18.5 s, then a new sound only (run 52958108918, pictures identical), sha256 aab71cd86deca86c; every word heard by the listening check; the coordinator looked at one frame a second, nobody has listened to it; promoted to v/showreel-167-cardbuttons.mp4 on 31 Dec
 14. Cuts: PASS: AUTO FLOW: cuts 0
 15. Dead runs: PASS: AUTO FLOW: dead runs none
 16. Continuity: PASS: the same two cards from 0 to the end
