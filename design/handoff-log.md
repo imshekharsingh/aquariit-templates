@@ -8,6 +8,9 @@ Format (at most 6 lines):
 
 
 
+## 31 Dec 2026 ~11:15 IST · Run Turns Out (ongoing) · The truck film, a new end for the table film
+- New film No 21, why the truck driver can't see you (hidden, for Sun 3 Jan), first place seen from above; oil fire stands in for it. The table film's last seconds are drawn again; it is hidden until then and keeps Mon 4 Jan.
+
 ## 31 Dec 2026 ~11:15 IST · claude/project-thread-bauu45 · One Last Thing: Sun 3 to Tue 5 Jan
 - The old First night alone is held: it is being told again, and only one of the two may post. The red glove takes Sun 3 Jan and stands in for the heating film. Grandad moves from Tue 5 to Mon 4 Jan. Look up keeps Tue 5 Jan and stands in for Four hundred days.
 

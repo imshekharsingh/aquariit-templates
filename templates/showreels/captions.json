@@ -11796,10 +11796,10 @@
   "channel": "c3",
   "engine": "blender",
   "concept": "Turns Out · Why is it like that? Nº 12: why does a table wobble? A small table rocks on a cut-out piece of uneven floor and its coffee spills; three legs always stand, the fourth hangs; turned less than a quarter it lands on all four, and a tower of sugar cubes stays up on it.",
-  "note": "24 Dec 2026: made by thread 'Build the jar pop Turns Out reel' in Blender (scripts/blender/wobble_table.py, words in wobble_table.captions.json, sound by snd_wobble_table.py, real recordings only). Uploads only on the client's approval in the app.",
+  "note": "24 Dec 2026: made by thread 'Build the jar pop Turns Out reel' in Blender (scripts/blender/wobble_table.py, words in wobble_table.captions.json, sound by snd_wobble_table.py, real recordings only). Uploads only on the client's approval in the app. 31 Dec 2026: hidden until its new last seconds are drawn, then shown again (Fri 1 Jan release).",
   "postOn": "2027-01-04",
   "postAt": "13:00",
-  "hidden": false,
+  "hidden": true,
   "aiLabel": false,
   "caption": "How to fix a wobbly table: no napkin, just turn the table. ☕\n\nOften the table is fine and the floor isn't flat. Three legs always find the ground, and the fourth one hangs. Turn the table slowly on the spot, and somewhere within a quarter turn all four legs touch.\n\nMathematicians have proved it: on uneven ground, a table with even legs always has a steady spot.\n\nIt won't work over a step or a loose tile, or if one leg is shorter than the rest.\n\nSources: Smithsonian Magazine, and Baritompa, Löwen, Polster and Ross, \"Mathematical Table Turning Revisited\".\n\nFollow for the next everyday why.\nWhat at home has always puzzled you? It could be our next reel 👇",
   "keywords": [
@@ -14285,7 +14285,8 @@
    "line": "Looked at in frames: the fire looks real, the reason water makes it worse is easy to follow, and the safe steps are clear. Nobody has listened to it yet, so please play it with sound.",
    "by": "coordinator 28 Dec 10:52 IST (frames, not sound)",
    "at": "2026-12-28T05:22:47Z"
-  }
+  },
+  "standsInFor": "showreel-c3-why-truck-blind"
  },
  "showreel-c3-why-ketchup-pours": {
   "channel": "c3",
@@ -18573,5 +18574,51 @@
    "image": "scripts/cover/art/showreel-166-gnomepopup.jpg"
   },
   "askNote": "New film for Saturday 2 Jan: the page that moves behind a popup. Please play it with sound: nobody has listened to it yet."
+ },
+ "showreel-c3-why-truck-blind": {
+  "channel": "c3",
+  "engine": "blender",
+  "concept": "Turns Out · Why is it like that? Nº 21: why can't the truck driver see you? The driver sits up high, so the door hides whoever is close.",
+  "note": "31 Dec 2026: made by thread 'Run Turns Out (ongoing)' in Blender (scripts/blender/truck_blind.py, words in truck_blind.captions.json, sound by snd_truck_blind.py, real recordings only). AI label on. For Sun 3 Jan: once the client has approved it, the oil fire film moves from that day to Thu 7 Jan and popcorn drops out; until then oil fire stands in. Uploads only on the client's approval in the app.",
+  "postOn": "2027-01-03",
+  "postAt": "13:00",
+  "hidden": true,
+  "aiLabel": true,
+  "caption": "At the red light, the truck driver may not see you at all. 🚛\n\nThe driver sits up high, so the door, the box and the front of the truck hide whoever is close.\n\nLook for the driver's face in the side mirror. No face? Take it that the driver can't see you, and drop back until you're out of the hidden area. Right behind the truck is hidden too.\n\nThe hidden areas differ from truck to truck, and this drawing isn't to scale.\n\nThis film is computer-made.\n\nSource: US Federal Motor Carrier Safety Administration (FMCSA).\n\nFollow for the real reason behind things you use every day, and how to use it.\nSend this to someone who rides to work. 👇",
+  "keywords": [
+   "truck blind spots",
+   "why can't truck drivers see you",
+   "truck no zone",
+   "motorcycle safety near trucks",
+   "cycling near trucks",
+   "road safety explained"
+  ],
+  "hashtags": [
+   "#roadsafety",
+   "#truckblindspot",
+   "#didyouknow",
+   "#motorcyclesafety",
+   "#cycling"
+  ],
+  "sources": [
+   {
+    "title": "FMCSA: tips for driving safely around large trucks and buses",
+    "url": "https://www.fmcsa.dot.gov/sites/fmcsa.dot.gov/files/docs/ourroads/80256/dottips-driving-safely-around-large-trucks-and-busesv1-7.pdf"
+   }
+  ],
+  "style": {
+   "lengthS": 18.25,
+   "wordsPerS": 2.2,
+   "shotChanges": 3,
+   "hookType": "question",
+   "look": "light",
+   "hero": "truck at a red light from above",
+   "firstSecondTension": "yes",
+   "payoff": "reveal"
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-c3-why-truck-blind.jpg"
+  },
+  "askNote": "Please play this one with sound, its sounds are new."
  }
 }
