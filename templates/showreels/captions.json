@@ -11845,7 +11845,7 @@
   "note": "24 Dec 2026: made by thread 'Build the jar pop Turns Out reel' in Blender (scripts/blender/wobble_table.py, words in wobble_table.captions.json, sound by snd_wobble_table.py, real recordings only). Uploads only on the client's approval in the app. 31 Dec 2026: hidden until its new last seconds are drawn, then shown again (Fri 1 Jan release).",
   "postOn": "2027-01-04",
   "postAt": "13:00",
-  "hidden": true,
+  "hidden": false,
   "aiLabel": false,
   "caption": "How to fix a wobbly table: no napkin, just turn the table. ☕\n\nOften the table is fine and the floor isn't flat. Three legs always find the ground, and the fourth one hangs. Turn the table slowly on the spot, and somewhere within a quarter turn all four legs touch.\n\nMathematicians have proved it: on uneven ground, a table with even legs always has a steady spot.\n\nIt won't work over a step or a loose tile, or if one leg is shorter than the rest.\n\nSources: Smithsonian Magazine, and Baritompa, Löwen, Polster and Ross, \"Mathematical Table Turning Revisited\".\n\nFollow for the next everyday why.\nWhat at home has always puzzled you? It could be our next reel 👇",
   "keywords": [
@@ -11888,11 +11888,11 @@
   },
   "looked": {
    "ok": true,
-   "line": "The orange foot turning cream when it touches the floor explains the wobble by itself, and the stack of sugar cubes is a good proof. The leg behind the small series line doesn't hurt the caption.",
-   "by": "coordinator 26 Dec 9:34 AM IST",
-   "at": "2026-12-26T04:04:00Z"
+   "line": "Looked at one frame a second of the finished film with its new ending, and the cover. Pictures and words pass. Sound judged by meters only, nobody has listened.",
+   "by": "coordinator 31 Dec 4:28 PM IST (frames, not sound)",
+   "at": "2026-12-31T10:58:00Z"
   },
-  "askNote": "Play this one with sound. The studio checked the picture and the cover, but nobody has listened to the sound."
+  "askNote": "Please play this one with sound. The studio checked the pictures and the cover, but nobody has listened to the sound."
  },
  "showreel-c3-why-zip-splits": {
   "channel": "c3",
