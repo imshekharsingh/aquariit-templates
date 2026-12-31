@@ -33,91 +33,124 @@ def text(t,loc,size,m,par=None):
     c=D.curves.new('x','FONT'); c.body=t; c.font=FT; c.size=size; c.extrude=.02; c.align_x='CENTER'; c.align_y='CENTER'; o=lnk(D.objects.new('x',c),par); o.location=loc; o.rotation_euler=(math.pi/2,0,0); c.materials.append(m); return o
 # ---------- sky: heavy cloud, lit from inside near the bolt
 w=D.worlds.new('w'); S.world=w; w.use_nodes=True; n,l=w.node_tree.nodes,w.node_tree.links; bg=n['Background']
-tc=n.new('ShaderNodeTexCoord'); mp=n.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value=(1.5,1.5,4.2); l.new(tc.outputs['Generated'],mp.inputs[0]); nz=n.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value=2.1; nz.inputs['Detail'].default_value=8; nz.inputs['Roughness'].default_value=.62; nz.inputs['Distortion'].default_value=.5; l.new(mp.outputs[0],nz.inputs['Vector'])
-rp=n.new('ShaderNodeValToRGB'); rp.color_ramp.elements[0].position=.36; rp.color_ramp.elements[0].color=(.010,.012,.035,1); rp.color_ramp.elements[1].position=.72; rp.color_ramp.elements[1].color=(.13,.11,.27,1); l.new(nz.outputs[0],rp.inputs[0])
-dt=n.new('ShaderNodeVectorMath'); dt.operation='DISTANCE'; l.new(tc.outputs['Generated'],dt.inputs[0]); dt.inputs[1].default_value=Vector((-.12,1,.34)).normalized(); gl=n.new('ShaderNodeMapRange'); gl.inputs[1].default_value=.75; gl.inputs[2].default_value=0; gl.inputs[3].default_value=.0; gl.inputs[4].default_value=1; l.new(dt.outputs['Value'],gl.inputs[0])
-pw=n.new('ShaderNodeMath'); pw.operation='POWER'; pw.inputs[1].default_value=2.; l.new(gl.outputs[0],pw.inputs[0]); mu=n.new('ShaderNodeMath'); mu.operation='MULTIPLY'; l.new(pw.outputs[0],mu.inputs[0]); l.new(nz.outputs[0],mu.inputs[1])
+tc=n.new('ShaderNodeTexCoord'); mp=n.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value=(1.5,1.5,4.2); l.new(tc.outputs['Generated'],mp.inputs[0]); nz=n.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value=2.1; nz.inputs['Detail'].default_value=12; nz.inputs['Roughness'].default_value=.62; nz.inputs['Distortion'].default_value=.12; l.new(mp.outputs[0],nz.inputs['Vector'])
+rp=n.new('ShaderNodeValToRGB'); rp.color_ramp.elements[0].position=.36; rp.color_ramp.elements[0].color=(.009,.012,.022,1); rp.color_ramp.elements[1].position=.72; rp.color_ramp.elements[1].color=(.085,.095,.150,1); l.new(nz.outputs[0],rp.inputs[0])
+dt=n.new('ShaderNodeVectorMath'); dt.operation='DISTANCE'; l.new(tc.outputs['Generated'],dt.inputs[0]); dt.inputs[1].default_value=Vector((.105,1,.325)).normalized(); gl=n.new('ShaderNodeMapRange'); gl.inputs[1].default_value=.62; gl.inputs[2].default_value=0; gl.inputs[3].default_value=.0; gl.inputs[4].default_value=1; l.new(dt.outputs['Value'],gl.inputs[0])
+pw=n.new('ShaderNodeMath'); pw.operation='POWER'; pw.inputs[1].default_value=2.6; l.new(gl.outputs[0],pw.inputs[0]); mu=n.new('ShaderNodeMath'); mu.operation='MULTIPLY'; l.new(pw.outputs[0],mu.inputs[0]); l.new(nz.outputs[0],mu.inputs[1])
 hz=n.new('ShaderNodeSeparateXYZ'); l.new(tc.outputs['Generated'],hz.inputs[0]); hr=n.new('ShaderNodeMapRange'); hr.inputs[1].default_value=.16; hr.inputs[2].default_value=-.02; hr.inputs[3].default_value=0; hr.inputs[4].default_value=1; l.new(hz.outputs[2],hr.inputs[0])
 def addc(a,fac,col):
     x=n.new('ShaderNodeMix'); x.data_type='RGBA'; x.blend_type='ADD'; x.clamp_factor=False; l.new(fac,x.inputs[0]); l.new(a,x.inputs[6]); x.inputs[7].default_value=(*col,1); return x.outputs[2]
-c_=addc(rp.outputs[0],mu.outputs[0],(1.1,.95,2.3)); c_=addc(c_,hr.outputs[0],(.30,.20,.30)); l.new(c_,bg.inputs[0]); bg.inputs[1].default_value=.72
+SK=n.new('ShaderNodeMix'); SK.data_type='FLOAT'; SK.inputs[0].default_value=.12; SK.inputs[2].default_value=0; l.new(mu.outputs[0],SK.inputs[3]); c_=addc(rp.outputs[0],SK.outputs[0],(3.1,3.2,4.9)); c_=addc(c_,hr.outputs[0],(.10,.095,.13)); l.new(c_,bg.inputs[0]); bg.inputs[1].default_value=.72
 # ---------- ground: a wet road that splits the fields
 def noisebump(m,sc,st,dist=.02,rough=None):
     N,L,b=nt(m); t=N.new('ShaderNodeTexCoord'); z=N.new('ShaderNodeTexNoise'); z.inputs['Scale'].default_value=sc; z.inputs['Detail'].default_value=6; L.new(t.outputs['Object'],z.inputs['Vector']); q=N.new('ShaderNodeBump'); q.inputs['Strength'].default_value=st; q.inputs['Distance'].default_value=dist; L.new(z.outputs[0],q.inputs['Height']); L.new(q.outputs[0],b.inputs['Normal'])
     if rough:
         z2=N.new('ShaderNodeTexNoise'); z2.inputs['Scale'].default_value=rough[2]; L.new(t.outputs['Object'],z2.inputs['Vector']); r=N.new('ShaderNodeValToRGB'); r.color_ramp.elements[0].position=.42; r.color_ramp.elements[0].color=(rough[0],)*3+(1,); r.color_ramp.elements[1].position=.60; r.color_ramp.elements[1].color=(rough[1],)*3+(1,); L.new(z2.outputs[0],r.inputs[0]); L.new(r.outputs[0],b.inputs['Roughness'])
     return m
-ROAD=noisebump(mat('road',(.030,.032,.042),.3,coat=.5),60,.25,.01,(.04,.42,.9)); FIELD=noisebump(mat('field',(.045,.075,.035),.8),9,.8,.15)
+def photo(m,name,size,dark=1.,tint=(1,1,1),bump=.4,dist=.01,rough=None,box_=0.,var=0):
+    "a real photographed surface (CC0), laid on by position; dark = how much the rain darkens it"
+    N,L,b=nt(m); t=N.new('ShaderNodeTexCoord'); mp=N.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value=(1/size,)*3 if not isinstance(size,tuple) else size; L.new(t.outputs['Object'],mp.inputs[0]); out=[]
+    for k in('col','h'):
+        i=N.new('ShaderNodeTexImage'); i.image=D.images.load(f'{HERE}/storm_tex/{name}_{k}.jpg'); i.image.colorspace_settings.name='sRGB' if k=='col' else 'Non-Color'; L.new(mp.outputs[0],i.inputs[0]); out.append(i)
+        if box_: i.projection='BOX'; i.projection_blend=box_
+    x=N.new('ShaderNodeMix'); x.data_type='RGBA'; x.blend_type='MULTIPLY'; x.inputs[0].default_value=1; L.new(out[0].outputs[0],x.inputs[6]); x.inputs[7].default_value=(*[dark*q for q in tint],1); L.new(x.outputs[2],b.inputs['Base Color'])
+    q=N.new('ShaderNodeBump'); q.inputs['Strength'].default_value=bump; q.inputs['Distance'].default_value=dist; L.new(out[1].outputs[0],q.inputs['Height']); L.new(q.outputs[0],b.inputs['Normal']); return N,L,b,t,out[1],q
+ROAD=mat('road',(.03,.03,.03),.3); N,L,b,t,hh,q=photo(ROAD,'asphalt_02',1.7,.30,(.92,.97,1.08),.75,.012)
+z2=N.new('ShaderNodeTexNoise'); z2.inputs['Scale'].default_value=.75; z2.inputs['Detail'].default_value=3; L.new(t.outputs['Object'],z2.inputs['Vector']); mm=N.new('ShaderNodeMath'); mm.operation='MULTIPLY_ADD'; L.new(hh.outputs[0],mm.inputs[0]); mm.inputs[1].default_value=-.22; L.new(z2.outputs[0],mm.inputs[2])       # water stands where the stones are low
+pu=N.new('ShaderNodeMapRange'); pu.interpolation_type='SMOOTHSTEP'; pu.inputs[1].default_value=.33; pu.inputs[2].default_value=.43; pu.inputs[3].default_value=0; pu.inputs[4].default_value=1; L.new(mm.outputs[0],pu.inputs[0])
+rr=N.new('ShaderNodeMapRange'); rr.inputs[3].default_value=.30; rr.inputs[4].default_value=.035; L.new(pu.outputs[0],rr.inputs[0]); L.new(rr.outputs[0],b.inputs['Roughness'])
+vo=N.new('ShaderNodeTexVoronoi'); vo.inputs['Scale'].default_value=5.5; L.new(t.outputs['Object'],vo.inputs['Vector']); RIP=N.new('ShaderNodeMath'); RIP.operation='MULTIPLY_ADD'; RIP.inputs[1].default_value=46; RIP.inputs[2].default_value=0; L.new(vo.outputs['Distance'],RIP.inputs[0]); si=N.new('ShaderNodeMath'); si.operation='SINE'; L.new(RIP.outputs[0],si.inputs[0]); fa=N.new('ShaderNodeMapRange'); fa.inputs[1].default_value=.08; fa.inputs[2].default_value=.42; fa.inputs[3].default_value=1; fa.inputs[4].default_value=0; L.new(vo.outputs['Distance'],fa.inputs[0]); ml=N.new('ShaderNodeMath'); ml.operation='MULTIPLY'; L.new(si.outputs[0],ml.inputs[0]); L.new(fa.outputs[0],ml.inputs[1])
+qb=N.new('ShaderNodeBump'); qb.inputs['Distance'].default_value=.0016; qb.inputs['Strength'].default_value=.5; L.new(ml.outputs[0],qb.inputs['Height']); mv=N.new('ShaderNodeMix'); mv.data_type='VECTOR'; L.new(pu.outputs[0],mv.inputs[0]); L.new(q.outputs[0],mv.inputs[4]); L.new(qb.outputs[0],mv.inputs[5]); L.new(mv.outputs[1],b.inputs['Normal'])
+FIELD=noisebump(mat('field',(.009,.013,.008),.8),2.2,1.,.3)
 mesh([(-90,-6,-.03),(90,-6,-.03),(90,120,-.03),(-90,120,-.03)],[(0,1,2,3)],FIELD); mesh([(-1.7,-4,0),(1.7,-4,0),(1.9,6,0),(9,8.0,0),(9,11.2,0),(-9,11.2,0),(-9,8.0,0),(-1.9,6,0)],[(0,1,2,3,4,5,6,7)],ROAD)
-LINE=mat('line',(.75,.75,.70),.5)
+LINE=noisebump(mat('line',(.34,.34,.31),.35),40,.3,.004)
 for y in(.8,2.9,5.0): mesh([(-.05,y,.004),(.05,y,.004),(.05,y+1.1,.004),(-.05,y+1.1,.004)],[(0,1,2,3)],LINE)
 def blades(cnt,area_,h,m):
     v=np.zeros((cnt,3,3)); x=rg.uniform(area_[0],area_[1],cnt); y=rg.uniform(area_[2],area_[3],cnt); a=rg.uniform(0,math.pi,cnt); hh=h*rg.uniform(.5,1.2,cnt); wd=.012
     v[:,0]=np.c_[x-wd*np.cos(a),y-wd*np.sin(a),0*x-.03]; v[:,1]=np.c_[x+wd*np.cos(a),y+wd*np.sin(a),0*x-.03]; v[:,2]=np.c_[x+rg.normal(.10,.06,cnt),y+rg.normal(0,.05,cnt),hh]; return mesh(v.reshape(-1,3).tolist(),[(3*i,3*i+1,3*i+2) for i in range(cnt)],m)
-GR=mat('gr',(.07,.13,.05),.6)
+GR=mat('gr',(.040,.068,.026),.42)
 for a in((-9,-2.1,1,7.8),(2.1,9,1,7.8),(-14,14,11.4,20)): blades(16000,a,.30,GR)
 # ---------- 1 the tree
-BARK=noisebump(mat('bark',(.055,.038,.028),.85),14,1.,.05); LEAF=mat('leaf',(.045,.10,.04),.5); T=empty((-4.3,14.2,0))
+BARK=mat('bark',(.05,.04,.03),.6); photo(BARK,'bark_brown_02',(1/.9,1/.9,1/1.4),.42,(1,.95,.9),1.,.05,box_=.3); LEAF=mat('leaf',(.030,.062,.022),.38); T=empty((-4.3,14.2,0))
 tube([(0,0,-.1),(.05,0,1.2),(-.05,0,2.4),(.05,.0,3.7),(.0,.0,5.2)],.30,BARK,T,[1.5,1.,.85,.6,.25])
 for a,h,L_ in((.3,2.2,1.9),(2.6,2.4,2.0),(3.6,2.9,1.6),(5.4,2.7,1.7),(1.4,3.3,1.5)): tube([(0,0,h),(math.cos(a)*L_*.5,math.sin(a)*L_*.5,h+.7),(math.cos(a)*L_,math.sin(a)*L_,h+1.5)],.13,BARK,T,[1,.7,.3])
-CL=[((0,0,5.3),1.5),((1.35,0,4.5),1.15),((-1.45,.1,4.6),1.2),((.7,.4,5.9),1.),((-.7,-.2,6.1),1.05),((1.9,-.2,3.8),.8),((-2.0,-.1,3.8),.85),((0,-.9,4.4),1.05)]
-cnt=44000; k=rg.integers(0,len(CL),cnt); d=rg.normal(size=(cnt,3)); d/=np.linalg.norm(d,axis=1)[:,None]; R_=np.array([c[1] for c in CL])[k]*rg.uniform(.55,1.08,cnt)**.6; ctr=np.array([c[0] for c in CL])[k]+d*R_[:,None]*np.array([1.05,1,.82]); a1=rg.normal(size=(cnt,3)); a1/=np.linalg.norm(a1,axis=1)[:,None]; a2=np.cross(a1,d); s_=rg.uniform(.05,.10,cnt)[:,None]
+CL=[]; _r=np.random.default_rng(8)
+for a_,h_,L_ in((.3,2.2,1.9),(2.6,2.4,2.0),(3.6,2.9,1.6),(5.4,2.7,1.7),(1.4,3.3,1.5),(0,3.8,.2)):
+    e_=np.array((math.cos(a_)*L_,math.sin(a_)*L_,h_+1.5))
+    for k_ in range(7): CL.append((tuple(e_*np.array((1.1,1.,1.))+_r.normal(0,1,3)*np.array((.62,.5,.62))+np.array((0,0,.35))),_r.uniform(.38,.85)))
+for k_ in range(14): q_=_r.uniform(-1,1,3); CL.append(((q_[0]*2.0,q_[1]*1.2,5.2+q_[2]*1.05),_r.uniform(.4,.8)))
+cnt=62000; k=rg.integers(0,len(CL),cnt); d=rg.normal(size=(cnt,3)); d/=np.linalg.norm(d,axis=1)[:,None]; R_=np.array([c[1] for c in CL])[k]*rg.uniform(.15,1.25,cnt)**.7; ctr=np.array([c[0] for c in CL])[k]+d*R_[:,None]*np.array([1.05,1,.82]); a1=rg.normal(size=(cnt,3)); a1/=np.linalg.norm(a1,axis=1)[:,None]; a2=np.cross(a1,d); s_=rg.uniform(.035,.075,cnt)[:,None]
 v=np.stack([ctr-a1*s_,ctr+a2*s_*.5,ctr+a1*s_,ctr-a2*s_*.5],1).reshape(-1,3); mesh(v.tolist(),[(4*i,4*i+1,4*i+2,4*i+3) for i in range(cnt)],LEAF,T)
 # ---------- 2 the bus shelter: a roof, a back wall, a bench, one warm lamp
-G=empty((-.15,13.4,0)); MET=mat('met',(.10,.16,.20),.35,.6); PANE=mat('pane',(.35,.45,.50),.08,coat=1.); WOOD=mat('wood',(.30,.15,.07),.5,coat=.3); BULB=mat('bulb',(1.,.66,.30),.5,em=14)
+G=empty((-.15,13.4,0)); MET=mat('met',(.10,.16,.20),.35,.6); PANE=mat('pane',(.30,.36,.38),.16,coat=.6); nt(PANE)[2].inputs['Alpha'].default_value=.55; WOOD=mat('wood',(.3,.15,.07),.4); photo(WOOD,'weathered_brown_planks',.8,.8,box_=.2); BULB=mat('bulb',(1.,.66,.30),.5,em=11)
+[box((x,.60,1.25),(.035,.06,1.9),MET,0,par=G) for x in(-.45,.45)]; box((-.88,.585,1.35),(.56,.01,.80),mat('poster',(.42,.40,.34),.5),0,par=G)
+for k_ in range(9): box((-.88,.578,1.66-.07*k_),(.42-.05*(k_%3),.004,.014),mat('ink',(.10,.11,.13),.6),0,par=G)
 box((0,-.1,2.42),(2.9,1.7,.10),MET,.03,(math.radians(4),0,0),G); box((0,.62,1.25),(2.6,.04,1.9),PANE,.01,par=G)
 for x in(-1.33,1.33):
     for y in(-.75,.62): box((x,y,1.2),(.08,.08,2.4),MET,.01,par=G)
-box((0,.30,.48),(2.0,.36,.07),WOOD,.02,par=G); [box((x,.30,.24),(.06,.30,.46),MET,.01,par=G) for x in(-.8,.8)]; box((0,-.1,2.33),(1.5,.09,.05),BULB,.01,par=G); area((0,-.1,2.28),(0,0,0),1.2,95,(1.,.66,.34),G)
+box((0,.30,.48),(2.0,.36,.07),WOOD,.02,par=G); [box((x,.30,.24),(.06,.30,.46),MET,.01,par=G) for x in(-.8,.8)]; box((0,-.1,2.33),(1.5,.09,.05),BULB,.01,par=G); area((0,-.1,2.28),(0,0,0),1.2,60,(1.,.70,.40),G)
 box((1.75,-.8,1.3),(.05,.05,2.6),MET,.005,par=G); box((1.75,-.83,2.45),(.42,.04,.42),mat('bus',(.05,.22,.60),.4,coat=.5),.03,par=G); text('BUS',(1.75,-.86,2.45),.16,mat('bw',(1,1,1),.5,em=1.2),G)
 # ---------- 3 the car
-CR=empty((3.0,10.7,0)); CR.rotation_euler=(0,0,math.radians(20)); PT=mat('paint',(.36,.045,.035),.25,coat=1.); GLS=mat('gls',(.02,.02,.025),.05,coat=1.,em=.0); DK=mat('dk',(.015,.015,.018),.6); CHR=mat('chr',(.7,.7,.72),.15,1)
-low=U(.20,B((0,0,.62),(.84,2.0,.27),.16),B((0,.15,.74),(.80,1.72,.20),.15)); wheel=lambda y:C((-1.2,y,.33),(1.2,y,.33),.385); low=sdf.sub(.03,low,wheel(-1.27),wheel(1.27))
-slope=lambda p: np.maximum((-(p[:,1]+.98)*.74+(p[:,2]-.95)*.67),((p[:,1]-1.62)*.88+(p[:,2]-.95)*.45)); cab=sdf.inter(.10,B((0,.32,1.14),(.70,1.45,.36),.17),slope)
-sdf.sculpt('car',U(.06,low,cab),(-1.1,-2.3,0),(1.1,2.3,1.8),.03,PT,CR)
-def win(p): x,y,z=np.abs(p[:,0]),p[:,1],p[:,2]; side=np.maximum.reduce([.955-z,z-1.375,np.abs(np.abs(y-.32)-.50)-.42,.40-x]); fr=np.maximum.reduce([.965-z,z-1.385,x-.56,y+.30]); return np.minimum(side,fr)
-sdf.sculpt('win',sdf.inter(.02,sdf.off(cab,.008),win),(-1.,-2.,.8),(1.,2.,1.6),.02,GLS,CR)
-for y in(-1.27,1.27):
-    for x in(-.72,.72): 
-        bpy.ops.mesh.primitive_torus_add(major_radius=.25,minor_radius=.085,major_segments=48); o=bpy.context.object; o.location=(x,y,.335); o.rotation_euler=(0,math.pi/2,0); o.parent=CR; o.data.materials.append(DK); bpy.ops.mesh.primitive_cylinder_add(radius=.20,depth=.12); o=bpy.context.object; o.location=(x,y,.335); o.rotation_euler=(0,math.pi/2,0); o.parent=CR; o.data.materials.append(CHR)
-HL=mat('hl',(1.,.90,.70),.5,em=26); BL=mat('bl',(1.,.42,.03),.5,em=16)
-for x in(-.58,.58): sdf.sculpt('h',E((x,-1.985,.70),(.15,.05,.085)),(x-.2,-2.1,.55),(x+.2,-1.85,.85),.012,HL,CR); box((x*1.30,-1.90,.69),(.07,.07,.06),BL,.02,par=CR); area((x,-2.12,.70),(x*1.4,-8,.0),.25,40,(1.,.88,.66),CR)
-box((0,-2.0,.52),(.95,.05,.13),DK,.03,par=CR); area((0,.2,1.36),(0,.2,.7),.5,9,(1.,.75,.45),CR)
+CR=empty((2.72,10.7,0)); CR.rotation_euler=(0,0,math.radians(24)); import storm_car; PT=storm_car.build(sys.modules[__name__],CR)
 # ---------- the bolt, far behind the tree
-BOLT=mat('bolt',(.88,.86,1.),.5,em=60)
+BOLT=mat('bolt',(.93,.95,1.),.5,em=60)
+def frac(a,b,rough,n):
+    ps=[np.array(a,float),np.array(b,float)]
+    for k in range(n):
+        q=[ps[0]]
+        for u,v_ in zip(ps,ps[1:]): L_=np.linalg.norm(v_-u); q+=[(u+v_)/2+np.r_[rg.normal(0,rough*L_),0,rg.normal(0,rough*.35*L_)],v_]
+        ps=q
+    return ps
 def bolt(a,b,r,dep=0):
-    a,b=np.array(a,float),np.array(b,float); ps=[a]; m=26 if dep==0 else 14
-    for i in range(1,m): ps.append(a+(b-a)*i/m+np.r_[rg.normal(0,.022*np.linalg.norm(b-a)),0,rg.normal(0,.008*np.linalg.norm(b-a))])
-    ps.append(b); c=D.curves.new('b','CURVE'); c.dimensions='3D'; c.bevel_depth=r; sp=c.splines.new('POLY'); sp.points.add(len(ps)-1)
-    for i,(p,q) in enumerate(zip(sp.points,ps)): p.co=(*q,1); p.radius=1-.6*i/len(ps)
+    ps=frac(a,b,.13,6 if dep==0 else 5-dep); c=D.curves.new('b','CURVE'); c.dimensions='3D'; c.bevel_depth=r; sp=c.splines.new('POLY'); sp.points.add(len(ps)-1)
+    for i,(p,q) in enumerate(zip(sp.points,ps)): p.co=(*q,1); p.radius=min(1,.15+i/9)*(1-.25*i/len(ps)) if dep==0 else 1-.85*i/len(ps)
     c.materials.append(BOLT); lnk(D.objects.new('b',c))
     if dep<2:
-        for i in rg.choice(range(2,m-1),3-dep,replace=False): bolt(ps[i],ps[i]+np.r_[rg.uniform(-1,1)*7,0,-rg.uniform(5,9)]*(1 if dep==0 else .5),r*.45,dep+1)
-bolt((-3.8,62,21),(-9.5,62,0),.14)
+        for i in rg.choice(range(len(ps)//6,int(len(ps)*.8)),(5,2)[dep],replace=False): bolt(ps[i],ps[i]+np.r_[rg.choice((-1,1))*rg.uniform(2,6),0,-rg.uniform(2.5,7)]*(1 if dep==0 else .4),r*.42,dep+1)
+rg=np.random.default_rng(21); bolt((6.2,62,21.2),(8.6,62,0),.030)
+# far fields: hedges and trees against the sky, paler with distance
+for yy,hh_,col in((95,3.2,(.030,.036,.052)),(55,2.0,(.015,.019,.026))):
+    xs=np.linspace(-90,90,900); zz=hh_*(.35+.5*np.abs(np.interp(xs,np.linspace(-90,90,80),rg.random(80)))+.25*np.interp(xs,np.linspace(-90,90,420),rg.random(420))); mesh([(a_,yy,-.1) for a_ in xs]+[(a_,yy,q) for a_,q in zip(xs,zz)],[(i,i+1,901+i,900+i) for i in range(899)],mat('far',(0,0,0),1.,em=1.,ec=col))
 # ---------- your bicycle
-BK=empty((0,0,0)); STL=mat('stl',(.72,.74,.78),.18,1); GRIP=mat('grip',(.32,.13,.055),.55,coat=.3); FR=mat('fr',(.02,.20,.22),.3,coat=.8)
+BK=empty((0,0,0)); STL=noisebump(mat('stl',(.62,.64,.67),.20,1),300,.05,.0006); GRIP=mat('grip',(.32,.13,.055),.55,coat=.3); FR=mat('fr',(.02,.20,.22),.3,coat=.8)
 tube([(-.33,-.24,1.00),(-.30,-.10,1.03),(-.20,.03,1.06),(0,.06,1.06),(.20,.03,1.06),(.30,-.10,1.03),(.33,-.24,1.00)],.0125,STL,BK)
 for s in(-1,1): tube([(s*.312,-.14,1.021),(s*.322,-.19,1.012),(s*.331,-.255,.998)],.020,GRIP,BK); tube([(s*.27,-.02,1.035),(s*.315,-.10,.985),(s*.335,-.22,.955)],.006,STL,BK)
 box((0,.05,1.03),(.05,.09,.05),STL,.015,par=BK); tube([(0,.05,1.02),(0,.10,.70),(0,.17,.3)],.022,FR,BK)
-bpy.ops.mesh.primitive_uv_sphere_add(radius=.032,segments=32,ring_count=16); o=bpy.context.object; o.location=(-.155,.02,1.085); o.scale=(1,1,.75); o.parent=BK; o.data.materials.append(mat('bell',(.85,.55,.15),.15,1)); [setattr(p,'use_smooth',True) for p in o.data.polygons]
-WK=noisebump(mat('wk',(.25,.125,.05),.6,coat=.25),40,.3,.004); BA=empty((0,.27,.80),BK)       # the basket, woven
-for j in range(15):
-    z=j*.015; g=1+.10*j/14; pts=[(.155*g*math.cos(a)*(abs(math.cos(a))**-.25 if abs(math.cos(a))>.01 else 1)+.0,(.115*g*math.sin(a)*(abs(math.sin(a))**-.25 if abs(math.sin(a))>.01 else 1)),z+.006*math.sin(a*22+j*math.pi)*.7) for a in np.linspace(0,2*math.pi,177)]; tube(pts,.0046 if j<14 else .0095,WK,BA)
-for a in np.linspace(0,2*math.pi,45)[:-1]:
-    q=lambda g,z:(.155*g*math.cos(a)*(abs(math.cos(a))**-.25 if abs(math.cos(a))>.01 else 1),.115*g*math.sin(a)*(abs(math.sin(a))**-.25 if abs(math.sin(a))>.01 else 1),z); tube([q(1.,0),q(1.10,.21)],.0042,WK,BA)
+bpy.ops.mesh.primitive_uv_sphere_add(radius=.032,segments=32,ring_count=16); o=bpy.context.object; o.location=(-.155,.02,1.085); o.scale=(1,1,.75); o.parent=BK; o.data.materials.append(mat('bell',(.62,.64,.66),.16,1)); [setattr(p,'use_smooth',True) for p in o.data.polygons]
+WK=[noisebump(mat('wk',c_w,.42,coat=.25),160,.35,.0012) for c_w in((.105,.058,.026),(.080,.043,.019),(.135,.078,.036))]; BA=empty((0,.27,.80),BK)       # the basket, woven
+sq=lambda a,g,o=0.:((.155*g+o)*math.copysign(abs(math.cos(a))**.75,math.cos(a)),(.115*g+o)*math.copysign(abs(math.sin(a))**.75,math.sin(a)))
+NS=44
+for j in range(37):
+    z=.004+j*.0056; g=1+.10*z/.21; tube([(*sq(a,g,.0034*math.cos(a*NS/2+j*math.pi)),z+rg.normal(0,.0006)) for a in np.linspace(0,2*math.pi,NS*4+1)],.0029*rg.uniform(.86,1.1),WK[rg.integers(3)],BA)
+for a in np.linspace(0,2*math.pi,NS+1)[:-1]: tube([(*sq(a+math.pi/NS*0,1.),0),(*sq(a,1.10),.214)],.0030,WK[rg.integers(3)],BA)
+for k in range(3): tube([(*sq(a,1.105,.0062*math.cos(a*17+k*2.094)),.216+.0062*math.sin(a*17+k*2.094)) for a in np.linspace(0,2*math.pi,321)],.0050,WK[k],BA)
 import pup; DOG=pup.build(sys.modules[__name__],BK,(0,.255,1.075))
 # ---------- rain
-RAIN=mat('rain',(.80,.85,1.),.2,em=.55); vs=[];fs=[]
+rg=np.random.default_rng(5); RAIN=mat('rain',(.80,.85,1.),.2,em=.55); vs=[];fs=[]
 for i in range(1500):
     y=rg.uniform(.5,11)**1.0; x=rg.uniform(-1,1)*(.6+y*.62); z=1.5+rg.uniform(-1,1)*(.7+y*.95); ln=rg.uniform(.12,.30)*(.5+y*.12); wd=.0007+.00055*y; q=len(vs); vs+=[(x-wd,y,z),(x+wd,y,z),(x+wd-ln*.13,y,z-ln),(x-wd-ln*.13,y,z-ln)]; fs.append((q,q+1,q+2,q+3))
-rn=mesh([v for v in vs],fs,RAIN); RV=np.array(vs).reshape(-1,4,3); rn.visible_shadow=False
+rn=mesh([v for v in vs],fs,RAIN); RV=np.array(vs).reshape(-1,4,3); rn.visible_shadow=False; rn.hide_render=True      # the rain is drawn in storm_post.py, lit by what is behind it
 N_,L_,b_=nt(RAIN); b_.inputs['Alpha'].default_value=.34
 # ---------- numbers and light
 NUM=mat('num',(1.,.60,.06),.5,em=6.)
-for t,p in(('1',(-3.7,12.2,3.55)),('2',(-.15,12.2,3.55)),('3',(3.55,12.2,3.55))): text(t,p,1.15,NUM)
-FL=area((-9,30,17),(-2,8,1),9,9000,(.72,.70,1.)); FL.visible_glossy=False; area((-1.4,-.9,2.3),(0,.2,1.05),.8,26,(1.,.80,.60)); area((1.3,1.6,1.9),(0,.25,1.05),.5,16,(.60,.68,1.)); area((2.2,-1.2,3.),(0,3,0),2.,30,(.5,.58,.95))
+for t,p in(('1',(-3.7,12.2,3.55)),('2',(-.15,12.2,3.55)),('3',(3.55,12.2,3.55))): text(t,p,1.15,NUM).hide_render=True      # drawn in storm_post.py
+FT2=area((3.5,16,7.5),(-4.3,14.2,4.5),3,700,(.80,.86,1.)); FT2.visible_glossy=False; FC=area((.4,7.2,2.6),(2.7,10.7,.6),1.2,46,(.82,.88,1.)); FC.visible_glossy=False; FL=area((-9,30,17),(-2,8,1),9,9000,(.80,.84,1.)); FL.visible_glossy=False; area((-1.4,-.9,2.3),(0,.2,1.05),.6,34,(1.,.88,.74)); area((-.42,-1.05,2.25),(0,.2,1.08),.30,5,(.92,.95,1.)); area((1.3,1.6,1.9),(0,.25,1.05),.5,42,(.70,.80,1.)); area((2.2,-1.2,3.),(0,3,0),2.,16,(.56,.66,.95))
 c=D.cameras.new('c'); CAM=lnk(D.objects.new('c',c)); S.camera=CAM; c.sensor_fit='VERTICAL'; c.sensor_height=36; c.lens=23; c.clip_start=.02; CAM.location=(0,-.47,1.50); CAM.rotation_euler=(Vector((0,3.2,1.02))-CAM.location).to_track_quat('-Z','Y').to_euler(); c.dof.use_dof=True; c.dof.focus_distance=.80; c.dof.aperture_fstop=9
 
+WAT=mat('wat',(1,1,1),.0); nt(WAT)[2].inputs['Transmission Weight'].default_value=1; nt(WAT)[2].inputs['IOR'].default_value=1.33
+def beads(P_,N_v,R_,par):
+    "standing drops: flattened balls on a surface"
+    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2,radius=1); o0=bpy.context.object; bv=np.array([v.co for v in o0.data.vertices]); bf=np.array([p.vertices[:] for p in o0.data.polygons]); D.objects.remove(o0); V=[];F=[]
+    for i,(p,nn,r) in enumerate(zip(P_,N_v,R_)): nn=nn/np.linalg.norm(nn); q=bv*r; q=q-np.outer(q@nn,nn)*.45; V.append(p+q); F.append(bf+i*len(bv))
+    o=mesh(np.concatenate(V).tolist(),np.concatenate(F).tolist(),WAT,par); [setattr(p,'use_smooth',True) for p in o.data.polygons]; o.visible_shadow=False; return o
+_t=rg.uniform(0,1,260); _w=np.array([(-.33,-.24,1.00),(-.30,-.10,1.03),(-.20,.03,1.06),(0,.06,1.06),(.20,.03,1.06),(.30,-.10,1.03),(.33,-.24,1.00)]); _i=np.clip((_t*6).astype(int),0,5); _f=(_t*6-_i)[:,None]
+_dg=bpy.context.evaluated_depsgraph_get(); _bar=[o for o in BK.children if o.type=='CURVE' and o.data.materials[0]==STL][0].evaluated_get(_dg).to_mesh(); _v=np.array([v.co for v in _bar.vertices]); _n=np.array([v.normal for v in _bar.vertices]); _k=np.where(_n[:,2]>.15)[0]; _k=_k[rg.integers(0,len(_k),230)]; beads(_v[_k],_n[_k],.0006+.0018*rg.random(230)**2.5,BK)
+_d=rg.normal(size=(70,3)); _d[:,2]=abs(_d[:,2]); _d/=np.linalg.norm(_d,axis=1)[:,None]; beads(np.array((-.155,.02,1.085))+_d*np.array((.032,.032,.024)),_d,.0006+.0014*rg.random(70)**2,BK)
+def drops_on(o,cnt,r0,r1,lift,up=-.2,eyes=()):
+    me=o.data; me.calc_loop_triangles(); V=np.array([v.co for v in me.vertices]); T_=np.array([t.vertices for t in me.loop_triangles]); A,B1,C1=V[T_[:,0]],V[T_[:,1]],V[T_[:,2]]; cr=np.cross(B1-A,C1-A); ar=np.linalg.norm(cr,axis=1); nn=cr/ar[:,None]; w=ar*(nn[:,2]>up); k=rg.choice(len(T_),cnt,p=w/w.sum()); P_=(A+B1+C1)[k]/3+nn[k]*lift
+    keep=np.all([np.linalg.norm(P_-np.array(e),axis=1)>2.6 for e in eyes],0) if eyes else np.ones(cnt,bool); return beads(P_[keep],nn[k][keep],(r0+(r1-r0)*rg.random(cnt)**3)[keep],o)
+_h=[o for o in DOG.head.children if o.type=='MESH' and o.data.materials[0].name.startswith('fur') and len(o.children)][0]
+for _s,_e in DOG.ears: drops_on(_e.children[0],60,.05,.15,.6,-.6)
 # ---------- moments
 IN=empty((2.45,10.85,0)); _d=Vector((-6.75,3.35,0)); IN.rotation_euler=(0,0,math.atan2(_d.y,_d.x)-math.pi/2)
 PNT=mat('pntin',(.34,.03,.022),.3,coat=1.); SEAT=noisebump(mat('seat',(.13,.075,.04),.5,coat=.15),90,.35,.003); LIN=mat('lin',(.03,.032,.04),.7)
@@ -136,7 +169,7 @@ INS=[o for o in IN.children_recursive]; BIKE=[o for o in BK.children_recursive i
 BG0,FL0=.72,FL.data.energy; BO=nt(BOLT)[2].inputs['Emission Strength']
 BOS=[o for o in D.objects if o.type=='CURVE' and o.data.materials and o.data.materials[0]==BOLT]; SHEL=list(G.children_recursive)
 def strike(v):
-    BO.default_value=70*v
+    BO.default_value=60*v; SK.inputs[0].default_value=.12+.55*v
     for o in BOS: o.hide_render=v<.12
 def flash(t,ts):
     "a strike flickers: up in one frame, two weaker ones after it"
@@ -151,20 +184,23 @@ def rainfall(t,dry=False):
     rn.data.vertices.foreach_set('co',z.reshape(-1)); rn.data.update()
 def look(t):
     "she looks back at you, jumps at the bolt, checks the tree and the car, and asks you"
-    f=flash(t,[.62]); bg.inputs[1].default_value=.50+.75*f; FL.data.energy=FL0*(.55+1.6*f); strike(f); rainfall(t)
+    f=flash(t,[.62]); bg.inputs[1].default_value=.55+.25*f; FL.data.energy=FL0*(.55+1.6*f); strike(f); rainfall(t)
     for o in INS: o.hide_render=True
     DOG.sit(t,DOG.act_look); CAM.location=(0+.006*math.sin(t*1.3),-.47,1.50+.004*math.sin(t*2.1)); 
 def leap(t):
-    f=flash(t,[3.52]); bg.inputs[1].default_value=.50+1.0*f; FL.data.energy=FL0*(.6+2.*f); strike(0); rainfall(t,True)
+    f=flash(t,[3.52]); bg.inputs[1].default_value=.55+.4*f; FL.data.energy=FL0*(.6+2.*f); strike(0); rainfall(t,True)
     for o in BIKE+CARO+NUMS+SHEL: o.hide_render=True
     M=IN.matrix_world; a=78-78*smooth(t,3.22,3.45); DOOR.rotation_euler=(0,0,math.radians(-a)); LO.hide_render=False
     DOG.run(t,IN); k=smooth(t,2.95,3.4); w=smooth(t,1.4,3.1); c.lens=78-52*w+3*k; shake=.03*math.exp(-9*max(0,t-3.45))*math.sin((t-3.45)*50) if t>3.45 else 0
     p=M@Vector((.0,-1.02-.12*k,1.00+.02*k+shake)); q=M@Vector((.02*k,4.2-2.6*w-2.0*k,.60+.12*w+.03*k)); CAM.location=p; CAM.rotation_euler=(q-p).to_track_quat('-Z','Y').to_euler(); c.dof.focus_distance=max(.5,(M@Vector((0,DOG.y,.5))-p).length); c.dof.aperture_fstop=5
 smooth=lambda x,a,b: (lambda v:v*v*(3-2*v))(max(0,min(1,(x-a)/(b-a))))
+def CLOSE():
+    'a look at the dog alone: CLOSE=1'
+    if os.environ.get('CLOSE'): c.lens=62; CAM.rotation_euler=(Vector((0,.23,1.075))-CAM.location).to_track_quat('-Z','Y').to_euler()
 if __name__=='__main__':
     a=sys.argv; S.render.resolution_percentage=int(a[1]); S.cycles.samples=int(a[2]); bpy.context.view_layer.update(); out=a[3]; os.makedirs(out,exist_ok=True); fn={'look':look,'leap':leap}[a[4]]
     fr=[round(float(x)*24) for x in a[5].split(',')] if '-' not in a[5] else range(int(a[5].split('-')[0])+int(a[6]),int(a[5].split('-')[1]),int(a[7]))
     for f in fr:
         p=f'{out}/{a[4]}{f:04d}.png'
         if os.path.exists(p): continue
-        t=time.time(); fn(f/24); S.render.filepath=p; bpy.ops.render.render(write_still=True); print('FR',f,round(time.time()-t,1),flush=True)
+        t=time.time(); fn(f/24); CLOSE(); S.render.filepath=p; bpy.ops.render.render(write_still=True); print('FR',f,round(time.time()-t,1),flush=True)
