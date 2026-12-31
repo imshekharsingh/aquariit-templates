@@ -8,6 +8,9 @@ Format (at most 6 lines):
 
 
 
+## 31 Dec 2026 ~11:15 IST · claude/project-thread-bauu45 · One Last Thing: Sun 3 to Tue 5 Jan
+- The old First night alone is held: it is being told again, and only one of the two may post. The red glove takes Sun 3 Jan and stands in for the heating film. Grandad moves from Tue 5 to Mon 4 Jan. Look up keeps Tue 5 Jan and stands in for Four hundred days.
+
 ## 31 Dec 2026 ~11:20 IST · claude/linkedin-posts · The studio sets the time, his OK stays
 - design/slot-times.json + src/slot-times.js + scripts/slot-times.mjs: a film's time or day can be moved and his OK stays; a channel can have its time by date (upload-time test, 2 to 16 January). It never releases a film. Notes: design/auto-post.md "The studio sets the time".
 - re.toggle: one film a day from Sat 2 Jan; the older lamp, Gravity and Sparrows wait without a date, lamp 37b asks for his OK for Sun 3 Jan 4 PM.

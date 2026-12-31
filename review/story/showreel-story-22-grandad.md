@@ -1,4 +1,4 @@
-# Review: showreel-story-22-grandad (story, postOn 2027-01-05 postAt 13:00 IST)
+# Review: showreel-story-22-grandad (story, postOn 2027-01-04 postAt 13:00 IST)
 
 IDEA: "Every Sunday, Grandad breaks his phone." Giant letters, a torch in his face, plane mode: she fixes it in ten seconds and stays three hours. She finds his list, How to break it, with next Sunday's trick on it. She doesn't say so: "I can't fix this one today, Grandad. I'll have to come on Wednesday too." He crosses the last trick off and writes "Wednesday: cake".
 STEP: the coordinator passed the rough moving draft on 29 Dec, on frames, with three changes, all in: the phone in Chinese is seen before her answer, her finger goes down the list, the torch lights his face. Full film rendered and stored 29 Dec; looked at one frame a second and passed by the coordinator the same day. In the app for approval.
@@ -13,5 +13,5 @@ NOBODY HAS LISTENED TO THIS REEL. Its sound was placed and checked on meters onl
 7. Voice: PASS: no narrator, so nothing to pace; every on-screen line fits its time (1.7 s or more; one-line "This Sunday:" 1.3 s; the list stays 3.7 s)
 8. Sound: PASS: placed recordings only: a kitchen clock, taps, paper, pencil, a cup, a small laugh, and a soft live piano at the three hours and from her answer on. Read on meters; nobody has listened yet
 10. Facts: PASS: original fiction; the people and the list are invented here. The Chinese settings words (Settings, airplane mode, Wi-Fi, Bluetooth, notifications, sounds, display and brightness, battery, language and region) were compared with Apple's Chinese support pages. Letters: Noto Sans SC (open licence), only the characters used
-11. Post data: PASS: captions.json has channel story, Tue 5 Jan 2027 13:00 IST, the concept, 6 keywords, 5 hashtags and the designed cover
+11. Post data: PASS: captions.json has channel story, Mon 4 Jan 2027 13:00 IST, the concept, 6 keywords, 5 hashtags and the designed cover
 17. Strobes: PASS: FLOW: strobes 0 (hard cuts are 1 s or more apart)
