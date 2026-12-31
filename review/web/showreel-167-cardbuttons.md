@@ -43,23 +43,23 @@ SCRIPT: Why won't your card buttons line up? A button sits under its text, so lo
 18. Element sound (web): PASS: every animated element has a cue (buildCues)
 
 STILLS CHECK: APPROVED (builder, 31 Dec): 18 stills across the reel opened
-PREFLIGHT-ALL: PASS 3f8bb931 (showreel-167-cardbuttons, 25 s)
+PREFLIGHT-ALL: PASS bd373430 (showreel-167-cardbuttons, 24 s)
 
 ## LAB lines (2026-12-31, report only: never NOT READY by themselves)
 - LAB keyword jump: largest word 212 px at 1080 wide, 5.4x the median word (38 px) - inside the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
 - LAB still gap: longest stretch with no new action in the picture 1.8 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.40
-- LAB ticks: 0.22 high-band ticks a second against 3.75 picture actions a second; 24 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+- LAB ticks: 0.27 high-band ticks a second against 3.75 picture actions a second; 24 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
 - LAB sound timing: median hit offset +35 ms against its frame (sound LATE; rule: on the frame or up to about 20 ms before; references median -41 ms)
-- LAB hits over bed: median hit -12.7 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +11.0 dB, mostly the voice)
+- LAB hits over bed: median hit -13.4 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +10.2 dB, mostly the voice)
 - LAB effects against voice: not measured (speech covers the track so the lab cannot separate effects; read SOUND DETAIL in the Output QA log)
 - LAB bed under voice: -35 dB (estimate) - more than 14 dB under the rule (8-14 dB under); references about -12 dB
 - LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 210 deg, saturation 50 %))
 - OWNERCHECK N7 PASS: median move 0.33 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
 - OWNERCHECK N14 PASS: median hit offset +35 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
-- OWNERCHECK N5 PASS: 24 % of actions have a hit, 0.22 high ticks a second (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
+- OWNERCHECK N5 PASS: 24 % of actions have a hit, 0.27 high ticks a second (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
 
-LOCAL DRAFT: PASS 3f8bb931 voice deac416ec0de (showreel-167-cardbuttons; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-31T05:34Z, 220 s)
+LOCAL DRAFT: PASS bd373430 voice deac416ec0de (showreel-167-cardbuttons; preflight-all + draft checks at 540x960 30 fps, real voice; 2026-12-31T09:45Z, 86 s)
 UI CLEAN: FAIL HEAVY 6 of 11 hero UI texts at 700+; GAPS div.cd gaps 270 / 20 px@1080; GAPS div.cd gaps 212 / 8 / 13 px@1080
-SCRIPT CLEAR: PASS (showreel-167-cardbuttons; 2026-12-31T05:33Z)
-HERO IDLE: PASS (showreel-167-cardbuttons; 2026-12-31T05:33Z)
+SCRIPT CLEAR: PASS (showreel-167-cardbuttons; 2026-12-31T09:44Z)
+HERO IDLE: PASS (showreel-167-cardbuttons; 2026-12-31T09:44Z)
 HERO ACTS: FAIL HERO STANDS 13.3-16.5 s
