@@ -74,20 +74,31 @@ def build(G,par,loc):
         "the eyes are there 0.18 s before the head"
         q=t+.20; want=-46*over(q,1.20,1.36)+92*over(q,2.0,2.16)-46*over(q,2.95,3.10); have=act_look(t)[0]; return max(-30,min(30,want-have)),-8*over(q,2.97,3.1)-9
     P.act_look=act_look
+    def pose(s):
+        for a,h in((P.sitp,not s),(P.runp,s)):
+            for o in a.children_recursive: o.hide_render=h
+    def stand(t,pos,yaw=0,hy=0,nod=0,tilt=0,lift=0,legs=0,blink=0,crouch=0,pit=0,roll=0,air=0):
+        "on its feet anywhere in the world. yaw 0 = facing you; lift = ears standing up by themselves"
+        pose(False); R.parent=None; R.location=(pos[0],pos[1],pos[2]+.265-.05*crouch+.002*math.sin(t*3.6)); R.rotation_euler=(math.radians(pit),math.radians(roll),math.radians(yaw)); H.rotation_euler=(math.radians(nod-6-pit*.7),math.radians(tilt),math.radians(hy))
+        face(max(blink,math.exp(-((t%2.6-1.7)/.05)**2)),.9*lift,.55); [setattr(e,'rotation_euler',(math.radians(-9),0,0)) for e in P.eyes]
+        for s,e in P.ears: e.rotation_euler=(math.radians(-22*air),math.radians(-s*(66*air+58*lift+3*lift*math.sin(t*61))),0)
+        for s,yy,e in P.legs: e.rotation_euler=(math.radians((-1 if yy<10 else 1)*legs),0,0)
+        P.tail.rotation_euler=(0,0,math.radians(22*math.sin(t*13)))
+    P.stand=stand
     def sit(t,act):
-        for o in P.runp.children_recursive: o.hide_render=True
+        pose(True); R.parent=par
         y,n,tl,sink,bl,br,wo=act(t); R.location=(loc[0],loc[1],loc[2]-.010*sink+.002*math.sin(t*3.6)); R.rotation_euler=(math.radians(-8),0,math.radians(y*.16)); H.rotation_euler=(math.radians(n-4),math.radians(tl),math.radians(y)); face(bl,br,wo); gy,gx=gaze(t); [setattr(e,'rotation_euler',(math.radians(gx),0,math.radians(gy))) for e in P.eyes]; ears(lambda q:act(q)[:2],t)
         for s,e in P.paws: e.location.z=-9.5+sink*.75; e.rotation_euler=(math.radians(-10*sink/4.5),0,math.radians(-y*.16))
     P.sit=sit
     # out in the rain -> across the road -> through the door
     T0,T1,T2=1.12,2.92,3.54; SL=T0+1.02
     def path(t):
-        if t<T0: return 4.7-.42*(sm(t,.34,.52)-sm(t,.60,.84)),.03*math.sin(math.pi*max(0,min(1,(t-.34)/.2)))
-        if t<T1: u=(t-T0)/(T1-T0); g=math.exp(-((t-SL)/.12)**2); return 4.7-(u**1.15)*3.0,abs(math.sin((t-T0)/.30*math.pi))*(.075+.04*u)*(1-g)-.03-.035*g
+        if t<T0: return 6.0-.42*(sm(t,.34,.52)-sm(t,.60,.84)),.03*math.sin(math.pi*max(0,min(1,(t-.34)/.2)))
+        if t<T1: u=(t-T0)/(T1-T0); g=math.exp(-((t-SL)/.12)**2); return 6.0-(u**1.12)*4.3,abs(math.sin((t-T0)/.30*math.pi))*(.075+.04*u)*(1-g)-.03-.035*g
         u=(t-T1)/(T2-T1); return 1.7-2.10*min(1.,u),(4*.36*min(1,u)*(1-min(1,u)*.665))
     def side(t): u=max(0,min(1,(t-T0)/(T1-T0))); return -.62*math.sin(math.pi*u)*(1-.25*u)
     def run(t,inn):
-        for o in P.sitp.children_recursive: o.hide_render=True
+        pose(False)
         R.parent=inn; y,z=path(t); P.y=y; ph=(t-T0)/.30*math.pi; x_=side(t); dx,dy=side(t+.04)-side(t-.04),path(t+.04)[0]-path(t-.04)[0]; hd_=math.degrees(math.atan2(dx,max(.02,-dy)))*sm(t,T0,T0+.12)*(1-sm(t,T1-.1,T1+.15)); sg=math.exp(-((t-SL)/.13)**2)+.35*math.exp(-((t-SL-.24)/.10)**2); P.x=x_; air=sm(t,T1,T1+.18)*(1-sm(t,T2-.02,T2+.1)); go=sm(t,T0,T0+.15); land=t>T2; k=math.exp(-7*max(0,t-T2))*math.sin(max(0,t-T2)*16)
         sl=sm(t,T2,T2+.22) if land else 0; R.location=(x_+.05*sg+.085*sl*(1-.5*sm(t,T2+.35,T2+.7)),y-.10*sl,.265+z+(-.075*sl*(1-sm(t,T2+.35,T2+.7))-.03*k if land else 0)); pit=(15*math.cos(ph*2)+4)*go*(1-air)-24*air*(1-sm(t,T1+.3,T2))+14*air*sm(t,T1+.3,T2); R.rotation_euler=(math.radians(pit+9*sg+13*sl*(1-sm(t,T2+.35,T2+.7))),math.radians(24*sg-19*sl*(1-sm(t,T2+.38,T2+.75))),math.radians(hd_+26*sg+4*math.sin(t*7)*go*(1-air)-16*sl*(1-sm(t,T2+.4,T2+.8))))
         up=1-sm(t,.10,.30)+.8*(sm(t,.62,.74)-sm(t,.92,1.08)); shake=sm(t,4.35,4.5)*(1-sm(t,5.05,5.3)); H.rotation_euler=(math.radians(-pit*.75+(14*up)-6),math.radians(3*math.sin(t*5)+34*shake*math.sin(t*46)),math.radians(26*up-hd_*.75-14*sg+24*shake*math.sin(t*46+.8)))
