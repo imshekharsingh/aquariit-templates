@@ -24,9 +24,10 @@ def rms(x, n):
 ONES = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split()
 TENS = 'zero ten twenty thirty forty fifty sixty seventy eighty ninety'.split()
 def say(n):
+    o = lambda k: SAME.get(ONES[k], ONES[k])                      # twenty-four and 24 must come out the same
     if n < 20: return ONES[n]
-    if n < 100: return TENS[n // 10] + (ONES[n % 10] if n % 10 else '')
-    if n < 1000: return ONES[n // 100] + 'hundred' + (say(n % 100) if n % 100 else '')
+    if n < 100: return TENS[n // 10] + (o(n % 10) if n % 10 else '')
+    if n < 1000: return o(n // 100) + 'hundred' + (say(n % 100) if n % 100 else '')
     return str(n)
 SAME = {'ok': 'okay', 'till': 'until', 'tv': 'tv', 'colour': 'color', 'colours': 'colors', 'grey': 'gray', 'whos': 'whose',
         'where': 'wear', 'their': 'there', 'theyre': 'there', 'youre': 'your', 'its': 'its', 'to': 'to', 'too': 'to', 'two': 'to', 'no': 'no', 'know': 'no', 'buy': 'by', 'write': 'right', 'here': 'hear', 'for': 'for', 'four': 'for', 'one': 'one', 'won': 'one', 'plane': 'plain', 'pane': 'pain'}   # words that sound the same
@@ -81,7 +82,7 @@ def hear(x16, name):
     seg, _ = model(name).transcribe(x16, language='en', word_timestamps=True, beam_size=5, condition_on_previous_text=False, vad_filter=False, temperature=0)
     out = []
     for s in seg:
-        if s.no_speech_prob > .8 and s.avg_logprob < -1 or re.search(r'thanks for watching|subscribe|see you next time', s.text, re.I): continue   # what this listener makes up over noise
+        if s.no_speech_prob > .8 and s.avg_logprob < -1 or re.search(r'thank(s| you)( so much)? for watching|subscribe|see you next time', s.text, re.I): continue   # what this listener makes up over noise
         for w in s.words:
             for n in words(w.word): out.append(dict(w=w.word.strip(), n=n, s=float(w.start), e=float(w.end), p=float(w.probability)))
     return out
@@ -164,7 +165,8 @@ def check(path, script=None):
     if not small and tp is not None and tp > -.5: say_(0, f'loudest point is {tp} dB: too close to the limit, it can crackle after upload')
     if lufs is not None and lufs < -24: say_(0, f'the whole film is quiet ({lufs} LUFS)')
     script = script or script_of(path)
-    h = hear(x, 'medium'); talk = len({w['n'] for w in h}) >= 5 and np.mean([w['p'] for w in h]) > .45
+    h = hear(x, 'medium'); made_up = lambda: np.mean([w['p'] < .3 or w['e'] - w['s'] < .02 for w in h]) > .35   # guesses squeezed into no time: there is no voice
+    talk = len({w['n'] for w in h}) >= 5 and np.mean([w['p'] for w in h]) > .45 and not made_up()
     if talk:
         h2 = hear(x, 'small'); R.append('HEARD: ' + ' '.join(w['w'] for w in h))
         if script:
