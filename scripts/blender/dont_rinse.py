@@ -90,7 +90,7 @@ def dusk(u):
     ev=0. if u is None else e(u,-.3,.9); ni=0. if u is None else e(u,1.1,2.5); mix=lambda a,b,w: tuple(x+(y-x)*w for x,y in zip(a,b))
     WALL.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value=(*mix(mix((.10,.34,.50),(.62,.26,.16),ev),(.018,.045,.13),ni),1)
     for n in('key','kick','front','back','sun'):
-        o,en,c=LT[n]; o.data.energy=en*(1-.30*ev)*(1-.80*ni); o.data.color=mix(mix(c,(1.,.66,.40),ev),(.55,.72,1.),ni)
+        o,en,c=LT[n]; o.data.energy=en*(1+(.5 if n=='back' else .38)*ev)*(1-.80*ni); o.data.color=mix(mix(c,(1.,.60,.32) if n=='back' else (1.,.93,.87),ev),(.55,.72,1.),ni)
     bg.inputs[1].default_value=.6*(1-.65*ni); MOON.hide_render=u is None; u=u or 0; b=MOON.active_material.node_tree.nodes['Principled BSDF']
     if u<1.25: MOON.location=(-5.,39,10.5-15.5*(u/1.25)**1.3); b.inputs['Emission Color'].default_value=(1.,.42,.10,1)      # the sun goes down
     else: q=(u-1.25)/2.2; MOON.location=(-9+16*q,39,-5+15*math.sin(min(1,q*1.15)*math.pi/2)); b.inputs['Emission Color'].default_value=(1.,.95,.78,1)      # the moon comes up
