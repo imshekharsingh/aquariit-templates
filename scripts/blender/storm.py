@@ -71,7 +71,7 @@ for x in(-1.33,1.33):
 box((0,.30,.48),(2.0,.36,.07),WOOD,.02,par=G); [box((x,.30,.24),(.06,.30,.46),MET,.01,par=G) for x in(-.8,.8)]; box((0,-.1,2.33),(1.5,.09,.05),BULB,.01,par=G); area((0,-.1,2.28),(0,0,0),1.2,95,(1.,.66,.34),G)
 box((1.75,-.8,1.3),(.05,.05,2.6),MET,.005,par=G); box((1.75,-.83,2.45),(.42,.04,.42),mat('bus',(.05,.22,.60),.4,coat=.5),.03,par=G); text('BUS',(1.75,-.86,2.45),.16,mat('bw',(1,1,1),.5,em=1.2),G)
 # ---------- 3 the car
-CR=empty((3.0,10.7,0)); CR.rotation_euler=(0,0,math.radians(20)); PT=mat('paint',(.70,.045,.03),.25,coat=1.); GLS=mat('gls',(.02,.02,.025),.05,coat=1.,em=.0); DK=mat('dk',(.015,.015,.018),.6); CHR=mat('chr',(.7,.7,.72),.15,1)
+CR=empty((3.0,10.7,0)); CR.rotation_euler=(0,0,math.radians(20)); PT=mat('paint',(.36,.045,.035),.25,coat=1.); GLS=mat('gls',(.02,.02,.025),.05,coat=1.,em=.0); DK=mat('dk',(.015,.015,.018),.6); CHR=mat('chr',(.7,.7,.72),.15,1)
 low=U(.20,B((0,0,.62),(.84,2.0,.27),.16),B((0,.15,.74),(.80,1.72,.20),.15)); wheel=lambda y:C((-1.2,y,.33),(1.2,y,.33),.385); low=sdf.sub(.03,low,wheel(-1.27),wheel(1.27))
 slope=lambda p: np.maximum((-(p[:,1]+.98)*.74+(p[:,2]-.95)*.67),((p[:,1]-1.62)*.88+(p[:,2]-.95)*.45)); cab=sdf.inter(.10,B((0,.32,1.14),(.70,1.45,.36),.17),slope)
 sdf.sculpt('car',U(.06,low,cab),(-1.1,-2.3,0),(1.1,2.3,1.8),.03,PT,CR)
@@ -93,46 +93,78 @@ def bolt(a,b,r,dep=0):
     c.materials.append(BOLT); lnk(D.objects.new('b',c))
     if dep<2:
         for i in rg.choice(range(2,m-1),3-dep,replace=False): bolt(ps[i],ps[i]+np.r_[rg.uniform(-1,1)*7,0,-rg.uniform(5,9)]*(1 if dep==0 else .5),r*.45,dep+1)
-bolt((-3.5,62,27),(-10.5,62,0),.15)
+bolt((-3.8,62,21),(-9.5,62,0),.14)
 # ---------- your bicycle
 BK=empty((0,0,0)); STL=mat('stl',(.72,.74,.78),.18,1); GRIP=mat('grip',(.32,.13,.055),.55,coat=.3); FR=mat('fr',(.02,.20,.22),.3,coat=.8)
 tube([(-.33,-.24,1.00),(-.30,-.10,1.03),(-.20,.03,1.06),(0,.06,1.06),(.20,.03,1.06),(.30,-.10,1.03),(.33,-.24,1.00)],.0125,STL,BK)
 for s in(-1,1): tube([(s*.312,-.14,1.021),(s*.322,-.19,1.012),(s*.331,-.255,.998)],.020,GRIP,BK); tube([(s*.27,-.02,1.035),(s*.315,-.10,.985),(s*.335,-.22,.955)],.006,STL,BK)
 box((0,.05,1.03),(.05,.09,.05),STL,.015,par=BK); tube([(0,.05,1.02),(0,.10,.70),(0,.17,.3)],.022,FR,BK)
 bpy.ops.mesh.primitive_uv_sphere_add(radius=.032,segments=32,ring_count=16); o=bpy.context.object; o.location=(-.155,.02,1.085); o.scale=(1,1,.75); o.parent=BK; o.data.materials.append(mat('bell',(.85,.55,.15),.15,1)); [setattr(p,'use_smooth',True) for p in o.data.polygons]
-WK=noisebump(mat('wk',(.42,.22,.09),.6,coat=.25),40,.3,.004); BA=empty((0,.27,.80),BK)       # the basket, woven
-for j in range(8):
-    z=j*.030; g=1+.10*j/7; pts=[(.155*g*math.cos(a)*(abs(math.cos(a))**-.25 if abs(math.cos(a))>.01 else 1)+.0,(.115*g*math.sin(a)*(abs(math.sin(a))**-.25 if abs(math.sin(a))>.01 else 1)),z+.006*math.sin(a*14+j*math.pi)) for a in np.linspace(0,2*math.pi,113)]; tube(pts,.0085 if j<7 else .014,WK,BA)
-for a in np.linspace(0,2*math.pi,29)[:-1]:
-    q=lambda g,z:(.155*g*math.cos(a)*(abs(math.cos(a))**-.25 if abs(math.cos(a))>.01 else 1),.115*g*math.sin(a)*(abs(math.sin(a))**-.25 if abs(math.sin(a))>.01 else 1),z); tube([q(1.,0),q(1.10,.21)],.007,WK,BA)
-# ---------- the dog: small, wet, worried; looks back at you
-DG=empty((0,.255,1.075),BK); DG.scale=(.0100,)*3; DG.rotation_euler=(math.radians(-14),math.radians(5),math.radians(-6))
-FUR=mat('fur',(.80,.58,.34),.6,sss=.1); CRM=mat('crm',(.92,.82,.66),.6,sss=.1); BRN=mat('brn',(.20,.085,.035),.6); EYE=mat('eye',(.012,.006,.004),.03,coat=1.); NOS=mat('nos',(.018,.012,.012),.22,coat=.8); PNK=mat('pnk',(.75,.25,.22),.4)
-SK_=lambda f,lo,hi,m,res=.32: sdf.sculpt('d',f,lo,hi,res,m,DG)
-PATCH=E((-4.6,-4.6,2.6),(3.4,3.0,3.8)); head=U(2.4,E((0,.5,7.6),(2.6,2.6,2.2)),E((0,1,1.2),(8.2,7.6,7.6)),E((-3.6,-3.2,-2.6),(3.6,3.8,3.2)),E((3.6,-3.2,-2.6),(3.6,3.8,3.2)),E((0,-6.4,-2.2),(3.3,3.6,2.7)),E((0,2,-7),(5.6,5.6,5)))
-h1=SK_(head,(-11,-13,-13),(11,12,12),FUR); SK_(sdf.inter(.3,sdf.off(head,.10),PATCH),(-11,-10,-5),(1,4,9),BRN); mz=SK_(U(1.2,E((0,-7.0,-2.4),(3.7,3.9,3.0)),E((0,-5.2,1.8),(1.3,2.6,5.0)),E((0,-3.8,-5.2),(3.6,3.6,3.))),(-7,-13,-10),(7,2,9),CRM)
-for s in(-1,1):
-    ear=U(1.8,E((s*7.2,1.0,5.6),(3.0,3.2,2.2),sdf.rot('y',s*34)),E((s*10.4,.2,1.6),(1.9,3.7,4.2),sdf.rot('y',-s*14)),E((s*11.4,-.4,-3.2),(1.6,3.9,4.4),sdf.rot('y',-s*6))); o=SK_(ear,(-17,-7,-12),(17,8,11),BRN)
-    bpy.ops.mesh.primitive_uv_sphere_add(radius=1.75,segments=40,ring_count=20); o=bpy.context.object; o.parent=DG; o.location=(s*3.55,-5.35,1.35); o.data.materials.append(EYE); [setattr(p,'use_smooth',True) for p in o.data.polygons]
-    bpy.ops.mesh.primitive_uv_sphere_add(radius=.42); o=bpy.context.object; o.parent=DG; o.location=(s*3.55-.55,-6.85,2.15); o.data.materials.append(mat('gl',(1,1,1),.5,em=3.))
-    tube([(s*1.9,-6.0,5.1),(s*3.4,-5.7,4.6),(s*5.0,-4.7,3.6)],.55,BRN,DG,[.9,1.1,.5])
-SK_(U(.5,E((0,-10.6,-.9),(1.75,1.1,1.15)),E((0,-10.4,-1.8),(.7,.8,.7))),(-3,-13,-4),(3,-8,1),NOS,.16)
-tube([(-1.7,-9.7,-4.3),(-.8,-10.4,-3.7),(0,-10.6,-3.2),(.8,-10.4,-3.7),(1.7,-9.7,-4.3)],.17,NOS,DG)
-body=SK_(U(2.,E((0,5,-13),(7.2,6.4,9.5)),E((-5.2,1.5,-10.5),(2.6,2.8,4.)),E((5.2,1.5,-10.5),(2.6,2.8,4.))),(-10,-3,-24),(10,13,-2),FUR)
-for s in(-1,1): o=SK_(U(1.,C((s*5.4,1,-9.5),(s*5.0,-8.2,-8.6),2.0,1.8),E((s*5.0,-9.2,-9.2),(2.2,1.9,1.7))),(-9,-12,-13),(9,4,-5),CRM,.28)
-RB=mat('rb',(.85,.05,.05),.4,coat=.4); tube([(6.2*math.cos(a),2+6.0*math.sin(a),-7.6+.5*math.sin(a)) for a in np.linspace(0,2*math.pi,33)],.75,RB,DG)
+WK=noisebump(mat('wk',(.25,.125,.05),.6,coat=.25),40,.3,.004); BA=empty((0,.27,.80),BK)       # the basket, woven
+for j in range(15):
+    z=j*.015; g=1+.10*j/14; pts=[(.155*g*math.cos(a)*(abs(math.cos(a))**-.25 if abs(math.cos(a))>.01 else 1)+.0,(.115*g*math.sin(a)*(abs(math.sin(a))**-.25 if abs(math.sin(a))>.01 else 1)),z+.006*math.sin(a*22+j*math.pi)*.7) for a in np.linspace(0,2*math.pi,177)]; tube(pts,.0046 if j<14 else .0095,WK,BA)
+for a in np.linspace(0,2*math.pi,45)[:-1]:
+    q=lambda g,z:(.155*g*math.cos(a)*(abs(math.cos(a))**-.25 if abs(math.cos(a))>.01 else 1),.115*g*math.sin(a)*(abs(math.sin(a))**-.25 if abs(math.sin(a))>.01 else 1),z); tube([q(1.,0),q(1.10,.21)],.0042,WK,BA)
+import pup; DOG=pup.build(sys.modules[__name__],BK,(0,.255,1.075))
 # ---------- rain
 RAIN=mat('rain',(.80,.85,1.),.2,em=.55); vs=[];fs=[]
 for i in range(1500):
     y=rg.uniform(.5,11)**1.0; x=rg.uniform(-1,1)*(.6+y*.62); z=1.5+rg.uniform(-1,1)*(.7+y*.95); ln=rg.uniform(.12,.30)*(.5+y*.12); wd=.0007+.00055*y; q=len(vs); vs+=[(x-wd,y,z),(x+wd,y,z),(x+wd-ln*.13,y,z-ln),(x-wd-ln*.13,y,z-ln)]; fs.append((q,q+1,q+2,q+3))
-rn=mesh([v for v in vs],fs,RAIN); rn.visible_shadow=False
+rn=mesh([v for v in vs],fs,RAIN); RV=np.array(vs).reshape(-1,4,3); rn.visible_shadow=False
 N_,L_,b_=nt(RAIN); b_.inputs['Alpha'].default_value=.34
 # ---------- numbers and light
 NUM=mat('num',(1.,.60,.06),.5,em=6.)
-for t,p in(('1',(-3.75,11.6,3.62)),('2',(-.15,12.2,3.55)),('3',(2.95,9.9,3.05))): text(t,p,1.15,NUM)
+for t,p in(('1',(-3.7,12.2,3.55)),('2',(-.15,12.2,3.55)),('3',(3.55,12.2,3.55))): text(t,p,1.15,NUM)
 FL=area((-9,30,17),(-2,8,1),9,9000,(.72,.70,1.)); FL.visible_glossy=False; area((-1.4,-.9,2.3),(0,.2,1.05),.8,26,(1.,.80,.60)); area((1.3,1.6,1.9),(0,.25,1.05),.5,16,(.60,.68,1.)); area((2.2,-1.2,3.),(0,3,0),2.,30,(.5,.58,.95))
 c=D.cameras.new('c'); CAM=lnk(D.objects.new('c',c)); S.camera=CAM; c.sensor_fit='VERTICAL'; c.sensor_height=36; c.lens=23; c.clip_start=.02; CAM.location=(0,-.47,1.50); CAM.rotation_euler=(Vector((0,3.2,1.02))-CAM.location).to_track_quat('-Z','Y').to_euler(); c.dof.use_dof=True; c.dof.focus_distance=.80; c.dof.aperture_fstop=9
+
+# ---------- moments
+IN=empty((2.45,10.85,0)); _d=Vector((-6.75,3.35,0)); IN.rotation_euler=(0,0,math.atan2(_d.y,_d.x)-math.pi/2)
+PNT=mat('pntin',(.34,.03,.022),.3,coat=1.); SEAT=noisebump(mat('seat',(.13,.075,.04),.5,coat=.15),90,.35,.003); LIN=mat('lin',(.03,.032,.04),.7)
+def PR(c,h,r):
+    "a plate standing in xz with round corners"
+    c=np.array(c,float)
+    def f(p): q=p-c; a=np.abs(q[:,[0,2]])-(np.array((h[0],h[2]))-r); d=np.linalg.norm(np.maximum(a,0),axis=1)+np.minimum(a.max(1),0)-r; return np.maximum(d,np.abs(q[:,1])-h[1])
+    return f
+sdf.sculpt('fr',sdf.sub(.02,PR((0,0,.95),(1.6,.09,1.3),.03),PR((0,0,.93),(.50,.4,.60),.16)),(-1.65,-.12,-.4),(1.65,.12,2.3),.022,LIN,IN)
+sdf.sculpt('fr2',sdf.sub(.01,PR((0,.10,.93),(.56,.03,.66),.18),PR((0,.1,.93),(.505,.4,.605),.16)),(-.6,.05,.2),(.6,.15,1.65),.014,PNT,IN)
+sdf.sculpt('se',U(.08,B((0,-.42,.30),(.62,.34,.16),.10),B((-.24,-.42,.44),(.10,.30,.05),.045),B((.24,-.42,.44),(.10,.30,.05),.045)),(-.7,-.85,.1),(.7,0,.6),.02,SEAT,IN)
+DOOR=empty((.53,.12,0),IN); sdf.sculpt('do',sdf.sub(.02,PR((-.53,0,.93),(.525,.035,.63),.17),PR((-.53,0,1.24),(.42,.3,.24),.09)),(-1.1,-.06,.25),(.02,.06,1.62),.016,PNT,DOOR); PN2=mat('wg',(.5,.6,.7),.02,coat=1.); nt(PN2)[2].inputs['Alpha'].default_value=.16; box((-.53,0,1.24),(.86,.008,.50),PN2,0,par=DOOR); box((-.53,-.045,.80),(.62,.05,.10),LIN,.02,par=DOOR)
+LI=area((0,-.7,1.5),(0,1,.7),.5,14,(1.,.80,.58),IN); LO=area((.9,.7,2.3),(0,2.6,.2),1.2,95,(.80,.84,1.),IN)
+LI.visible_glossy=LO.visible_glossy=False
+INS=[o for o in IN.children_recursive]; BIKE=[o for o in BK.children_recursive if o not in DOG.all]; CARO=[o for o in CR.children_recursive]; NUMS=[o for o in D.objects if o.type=='FONT' and o.data.materials and o.data.materials[0]==NUM]
+BG0,FL0=.72,FL.data.energy; BO=nt(BOLT)[2].inputs['Emission Strength']
+BOS=[o for o in D.objects if o.type=='CURVE' and o.data.materials and o.data.materials[0]==BOLT]; SHEL=list(G.children_recursive)
+def strike(v):
+    BO.default_value=70*v
+    for o in BOS: o.hide_render=v<.12
+def flash(t,ts):
+    "a strike flickers: up in one frame, two weaker ones after it"
+    v=0
+    for a in ts:
+        u=t-a
+        if u>=0: v+=math.exp(-u*9)+.7*math.exp(-abs(u-.13)*30)+.4*math.exp(-abs(u-.24)*30)
+    return min(1.6,v)
+def rainfall(t,dry=False):
+    z=RV.copy(); y=z[:,:1,1]; h=1.4+1.9*y; dz=(t*9.)%1e3; base=1.5-.7-y*.95; q=(z[:,:1,2]-base-dz)%h; z[:,:,2]+=q+base-z[:,:1,2]; 
+    if dry: Mi=np.array(IN.matrix_world.inverted()); l=z[:,0]@Mi[:3,:3].T+Mi[:3,3]; z[l[:,1]<.45]=(0,0,-50)
+    rn.data.vertices.foreach_set('co',z.reshape(-1)); rn.data.update()
+def look(t):
+    "she looks back at you, jumps at the bolt, checks the tree and the car, and asks you"
+    f=flash(t,[.62]); bg.inputs[1].default_value=.50+.75*f; FL.data.energy=FL0*(.55+1.6*f); strike(f); rainfall(t)
+    for o in INS: o.hide_render=True
+    DOG.sit(t,DOG.act_look); CAM.location=(0+.006*math.sin(t*1.3),-.47,1.50+.004*math.sin(t*2.1)); 
+def leap(t):
+    f=flash(t,[3.52]); bg.inputs[1].default_value=.50+1.0*f; FL.data.energy=FL0*(.6+2.*f); strike(0); rainfall(t,True)
+    for o in BIKE+CARO+NUMS+SHEL: o.hide_render=True
+    M=IN.matrix_world; a=78-78*smooth(t,3.22,3.45); DOOR.rotation_euler=(0,0,math.radians(-a)); LO.hide_render=False
+    DOG.run(t,IN); k=smooth(t,2.95,3.4); w=smooth(t,1.4,3.1); c.lens=78-52*w+3*k; shake=.03*math.exp(-9*max(0,t-3.45))*math.sin((t-3.45)*50) if t>3.45 else 0
+    p=M@Vector((.0,-1.02-.12*k,1.00+.02*k+shake)); q=M@Vector((.02*k,4.2-2.6*w-2.0*k,.60+.12*w+.03*k)); CAM.location=p; CAM.rotation_euler=(q-p).to_track_quat('-Z','Y').to_euler(); c.dof.focus_distance=max(.5,(M@Vector((0,DOG.y,.5))-p).length); c.dof.aperture_fstop=5
+smooth=lambda x,a,b: (lambda v:v*v*(3-2*v))(max(0,min(1,(x-a)/(b-a))))
 if __name__=='__main__':
-    S.render.resolution_percentage=int(sys.argv[1]); S.cycles.samples=int(sys.argv[2]); S.render.filepath=sys.argv[3]
-    if len(sys.argv)>4: S.render.use_border=S.render.use_crop_to_border=True; S.render.border_min_x,S.render.border_max_x,S.render.border_min_y,S.render.border_max_y=map(float,sys.argv[4].split(','))
-    t=time.time(); bpy.ops.render.render(write_still=True); print('FR',round(time.time()-t,1))
+    a=sys.argv; S.render.resolution_percentage=int(a[1]); S.cycles.samples=int(a[2]); bpy.context.view_layer.update(); out=a[3]; os.makedirs(out,exist_ok=True); fn={'look':look,'leap':leap}[a[4]]
+    fr=[round(float(x)*24) for x in a[5].split(',')] if '-' not in a[5] else range(int(a[5].split('-')[0])+int(a[6]),int(a[5].split('-')[1]),int(a[7]))
+    for f in fr:
+        p=f'{out}/{a[4]}{f:04d}.png'
+        if os.path.exists(p): continue
+        t=time.time(); fn(f/24); S.render.filepath=p; bpy.ops.render.render(write_still=True); print('FR',f,round(time.time()-t,1),flush=True)
