@@ -1201,7 +1201,7 @@ export async function reviewOf(env, key, caps = null, now = Date.now()) {
 export async function listApprovals(env, caps = null, now = Date.now(), recent = false) {
   const db = await reviewDb(env); if (!db) return [];
   const cp = caps || await captionsOf(env), rows = Object.values(await reviewRows(db, null)).filter((r) => r.state === 'approved');
-  const done = await settledOf(env, db, rows, now); if (recent) for (const k of matchedOf(rows)) done.add(k);
+  const done = await settledOf(env, db, rows, now); if (recent) { for (const k of matchedOf(rows)) done.add(k); for (const k of await listedOf(env, rows, cp, done)) done.add(k); }
   const l = await approvalsOf(env, rows, cp, now, queueDb(env), null, done); if (recent) matchedNow(rows, l.filter((x) => x.valid).map((x) => x.key), done); return l;
 }
 // an open app asks for /api/review every minute and /api/auto every 3, and each asked the store about both files of every approval (30 Dec 2026: most of our store reads). Remembered for 5 minutes, in
@@ -1210,6 +1210,19 @@ const MATCH_MS = 5 * 60e3, matched = new Map(), matchKey = (r) => r.reel + ' ' +
 const freshAsk = (request) => new URL(request.url).searchParams.has('now');   // a check by hand looks at the files: /api/review?now, /api/auto?now (push-check.yml)
 export function matchedOf(rows, t = Date.now()) { for (const [k, at] of matched) if (!(t - at < MATCH_MS)) matched.delete(k); return new Set(rows.filter((r) => r.state === 'approved' && !r.pass && matched.has(matchKey(r))).map((r) => r.reel)); }
 export function matchedNow(rows, ok, known, t = Date.now()) { const y = new Set(ok); for (const r of rows) if (y.has(r.reel) && !known.has(r.reel)) matched.set(matchKey(r), t); }
+// THE FIRST LOOK AFTER HOURS (31 Dec 2026: opening the app waited 2 to 7 s for about two hundred questions to the store, one per file): when more than a dozen films have to be looked at, the store's own list of
+// files (two or three questions, always current) says which ones still match his decision. Only a match counts; every other film is asked about by itself as before. Pages only, never an upload
+const LIST_FROM = 12;
+export async function listedOf(env, rows, caps, done) {
+  const open = rows.map((r) => ({ r, tg: !done.has(r.reel) && r.sig && (r.state === 'approved' || r.state === 'rework') ? reviewTarget(r.reel, caps) : null })).filter((x) => x.tg && !isPics(x.tg.reel)), hit = new Set();
+  if (!env.REELS || open.length <= LIST_FROM) return hit;
+  try {
+    const at = new Map((await Promise.all(['v/', 'c/'].map((p) => listAll(env.REELS, p)))).flat().map((o) => [o.key, o])), head = { REELS: { head: async (k) => at.get(k) || null } };
+    for (const { r, tg } of open) if (await reviewSig(head, tg.reel, tg.m, tg.first) === r.sig) hit.add(r.reel);
+    matchedNow(rows.filter((r) => r.state === 'approved'), hit, done);
+  } catch { return new Set(); }   // the list didn't answer: every film is asked about
+  return hit;
+}
 // approvals that are posted and more than 2 days past their time. Every page that lists the approvals asked the store about their film and cover again, for ever: about 100 questions
 // a page and growing with every reel, most of our store reads (29 Dec 2026, free limit 10 million a month). They stay "approved" as he approved them
 export async function settledOf(env, db, rows, now = Date.now()) {
@@ -1274,7 +1287,7 @@ async function reviewApi(request, env, p, ctx) {
     try { return jres(await reviewOf(env, key, caps)); } catch (e) { return jres({ error: 'db-unavailable', why: String((e && e.message) || e).slice(0, 200) }, 503); } }
   if (request.method === 'GET') {
     let rows; try { rows = await reviewRows(db, null); } catch (e) { return jres({ error: 'db-unavailable', why: String((e && e.message) || e).slice(0, 200) }, 503); }
-    const reviews = {}, done = await settledOf(env, db, Object.values(rows)).catch(() => new Set()); if (!freshAsk(request)) for (const k of matchedOf(Object.values(rows))) done.add(k);   // could not be read: every file is looked at, as before
+    const reviews = {}, done = await settledOf(env, db, Object.values(rows)).catch(() => new Set()); if (!freshAsk(request)) { for (const k of matchedOf(Object.values(rows))) done.add(k); for (const k of await listedOf(env, Object.values(rows), caps, done)) done.add(k); }   // could not be read: every file is looked at, as before
     await Promise.all(Object.values(rows).map(async (r) => { const tg = reviewTarget(r.reel, caps), sig = done.has(r.reel) && tg ? r.sig : (r.state === 'approved' || r.state === 'rework') && tg ? await reviewSig(env, tg.reel, tg.m, tg.first) : null, v = reviewValid(r, sig, tg && tg.m);
       reviews[r.reel] = { ...(r.pass ? { pass: true } : {}), ...(r.was ? { was: r.was } : {}), state: reviewState(r, sig, tg && tg.m), day: r.day, time: r.time, note: r.note, at: r.at, valid: v.ok, why: v.ok ? '' : v.why, ...(r.state === 'approved' && !r.pass && !v.ok ? { what: sigDiff(r.sig, sig) } : {}) }; }));
     matchedNow(Object.values(rows), Object.keys(reviews).filter((k) => reviews[k].valid), done);
@@ -2275,7 +2288,8 @@ async function appPage(request, env) {
   const h = new Headers(r.headers); h.set('Cache-Control', 'no-cache'); h.delete('Content-Length'); h.delete('ETag');
   return new Response(text.replace('__APP_BUILD__', v), { status: r.status, headers: h });
 }
-async function showreelList(env) {
+// ?short = without the render versions, which cost one question to the store per film (31 Dec 2026: 3 s of the studio app's opening, and it never shows them)
+async function showreelList(env, short = false) {
   if (!env.REELS) return jres({ error: 'no-store' }, 503);
   const [v, c] = await Promise.all([listAll(env.REELS, 'v/'), listAll(env.REELS, 'c/')]);
   const byName = new Map([...v, ...c].map((o) => [o.key.slice(2), o]));
@@ -2292,10 +2306,10 @@ async function showreelList(env) {
     .sort((x, y) => String(y.at).localeCompare(String(x.at)));
   // render versions (owner, 4 Dec 2026): every render's number and exact time; the newest plays, older ones are listed as replaced and play
   // from v/ver/<name>-v<N>.mp4 while R2 keeps them (15 days). Only reels whose video is still there are read (a few small files).
-  const ver = new Map((await listAll(env.REELS, 'v/ver/').catch(() => [])).map((o) => [o.key.slice(6), o]));
+  if (!short) { const ver = new Map((await listAll(env.REELS, 'v/ver/').catch(() => [])).map((o) => [o.key.slice(6), o]));
   await Promise.all(list.filter((x) => x.video).map(async (x) => { const vl = await versionsOf(env, x.name); if (!vl) return;
     x.ver = verLabel(vl[0].v, vl[0].at);
-    x.versions = vl.map((y, i) => ({ v: y.v, label: verLabel(y.v, y.at), checks: y.checks || 'pending', latest: i === 0, video: i === 0 ? x.video : url(ver.get(`${x.name}-v${y.v}.mp4`)) })); }));
+    x.versions = vl.map((y, i) => ({ v: y.v, label: verLabel(y.v, y.at), checks: y.checks || 'pending', latest: i === 0, video: i === 0 ? x.video : url(ver.get(`${x.name}-v${y.v}.mp4`)) })); })); }
   // picture posts (client 29 Dec 2026): pics/<post>.json names the pictures in order; the first one stands for the cover
   const sets = (await listAll(env.REELS, 'pics/').catch(() => [])).filter((o) => o.key.endsWith('.json') && isPics(o.key.slice(5, -5)));
   await Promise.all(sets.map(async (o) => { try { const l = await (await env.REELS.get(o.key)).json(), pics = l.pictures.filter((x) => PIC_FILE.test(x.f)).map((x) => ({ src: `/reels/pics/${x.f}`, alt: x.alt || '' })), at = o.uploaded.toISOString();
@@ -2555,7 +2569,7 @@ async function reelFile(request, env, name) {
   catch { return new Response('Range not satisfiable', { status: 416, headers: { 'Content-Range': 'bytes */*' } }); }
   if (!obj) return null;
   const h = new Headers({ 'Content-Type': TYPES[name.split('.').pop()] || 'application/octet-stream', 'Accept-Ranges': 'bytes', ETag: obj.httpEtag,
-    'Last-Modified': obj.uploaded.toUTCString(), 'Cache-Control': name.endsWith('.json') ? 'private, no-cache' : 'private, max-age=3600, immutable' });   // media names are versioned (?v=upload time)
+    'Last-Modified': obj.uploaded.toUTCString(), 'Cache-Control': name.endsWith('.json') ? 'private, no-cache' : /\.jpg$/.test(name) && /[?&]v=\d/.test(request.url) ? 'private, max-age=604800, immutable' : 'private, max-age=3600, immutable' });   // media names are versioned (?v=upload time); the covers stay on the phone for a week, so an opening after hours has them at once (31 Dec 2026)
   const r = obj.range, start = /^bytes=(\d+)-/.exec(range || '');
   if (!head && start && +start[1] >= obj.size) return new Response('Range not satisfiable', { status: 416, headers: { 'Content-Range': `bytes */${obj.size}` } });
   if (!head && range && r) {
@@ -2870,7 +2884,7 @@ export default {
     if (p === '/api/slots' && request.method === 'GET') return signedIn ? jres({ slots: SLOT_CONFIG.slots, reviewOn: SLOT_CONFIG.reviewOn }) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });
     if (p === '/api/version' && request.method === 'GET') return signedIn ? appVersion(env).then((v) => new Response(JSON.stringify({ v }), { headers: { 'Content-Type': 'application/json', ...noStore } })) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });
     if (p === '/yt/connect' || p === '/yt/callback') return signedIn ? ytConnect(request, env, p, url) : go('/login?next=' + encodeURIComponent(p === '/yt/connect' ? p + url.search : '/yt/connect'));   // YouTube connect: the signed-in app only (23 Dec 2026)
-    if (p.startsWith('/api/')) return signedIn ? (p === '/api/says' || p.startsWith('/api/says/')) ? ((await isPrimary(request, env)) ? says(env).api(request, p) : jres({ error: 'forbidden' }, 403)) : (p === '/api/linkedin' || p.startsWith('/api/linkedin/')) ? ((await isPrimary(request, env)) ? linkedinOf(env).api(request, p) : jres({ error: 'forbidden' }, 403)) : (p === '/api/gifts' || p.startsWith('/api/gifts/')) ? ((await isPrimary(request, env)) ? giftsOf(env).api(request, p) : jres({ error: 'forbidden' }, 403)) : (p === '/api/messages' || p.startsWith('/api/messages/')) ? ((await isPrimary(request, env)) ? messagesOf(env).api(request, p) : jres({ error: 'forbidden' }, 403)) : (p === '/api/comments' || p.startsWith('/api/comments/')) ? ((await isPrimary(request, env)) ? commentsOf(env).api(request, p) : jres({ error: 'forbidden' }, 403)) : p === '/api/suggest' ? suggestApi(request, env) : p === '/api/yt/videos' ? ytVideos(request, env) : (p === '/api/yt' || p === '/api/yt/access') ? ytApi(request, env, p, url) : (p === '/api/projects' ? projectsApi(request, env) : p.startsWith('/api/stage') ? stageApi(request, env, p, ctx) : (p === '/api/post' || p.startsWith('/api/post/')) ? postApi(request, env, p) : p === '/api/auto' ? autoApi(request, env) : p === '/api/upload-watch' ? accessApi(request, env) : (p === '/api/trial' || p.startsWith('/api/trial/')) ? trialApi(request, env, p) : p.startsWith('/api/uploaded') ? uploadedApi(request, env, p) : p.startsWith('/api/perf') ? perfApi(request, env, p, url) : p.startsWith('/api/cards') ? cardsApi(request, env, p) : p.startsWith('/api/asks') ? asksApi(request, env, p, url, ctx) : p.startsWith('/api/feedback') ? feedbackApi(request, env, p, url, ctx) : p === '/api/lab' ? labApi(request, env, p, ctx) : (p === '/api/review' || p.startsWith('/api/review/')) ? reviewApi(request, env, p, ctx) : p === '/api/shorts/claim' ? shortsClaim(request, env) : p === '/api/shorts' ? shortsApi(request, env) : p === '/api/out' ? outApi(request, env) : p.startsWith('/api/refs') ? refsApi(request, env, p, url) : (p === '/api/spare' || p.startsWith('/api/push/')) ? spareApi(request, env, p, url) : p.startsWith('/api/stills') ? stillsApi(request, env, p) : p === '/api/drafts' ? draftsApi(request, env, p, url) : p === '/api/showreels' ? showreelList(env) : p === '/api/tests' ? testsList(env) : p === '/api/journey' && request.method === 'GET' ? journeyFast(env, ctx) : jres({ error: 'not-found' }, 404)) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });
+    if (p.startsWith('/api/')) return signedIn ? (p === '/api/says' || p.startsWith('/api/says/')) ? ((await isPrimary(request, env)) ? says(env).api(request, p) : jres({ error: 'forbidden' }, 403)) : (p === '/api/linkedin' || p.startsWith('/api/linkedin/')) ? ((await isPrimary(request, env)) ? linkedinOf(env).api(request, p) : jres({ error: 'forbidden' }, 403)) : (p === '/api/gifts' || p.startsWith('/api/gifts/')) ? ((await isPrimary(request, env)) ? giftsOf(env).api(request, p) : jres({ error: 'forbidden' }, 403)) : (p === '/api/messages' || p.startsWith('/api/messages/')) ? ((await isPrimary(request, env)) ? messagesOf(env).api(request, p) : jres({ error: 'forbidden' }, 403)) : (p === '/api/comments' || p.startsWith('/api/comments/')) ? ((await isPrimary(request, env)) ? commentsOf(env).api(request, p) : jres({ error: 'forbidden' }, 403)) : p === '/api/suggest' ? suggestApi(request, env) : p === '/api/yt/videos' ? ytVideos(request, env) : (p === '/api/yt' || p === '/api/yt/access') ? ytApi(request, env, p, url) : (p === '/api/projects' ? projectsApi(request, env) : p.startsWith('/api/stage') ? stageApi(request, env, p, ctx) : (p === '/api/post' || p.startsWith('/api/post/')) ? postApi(request, env, p) : p === '/api/auto' ? autoApi(request, env) : p === '/api/upload-watch' ? accessApi(request, env) : (p === '/api/trial' || p.startsWith('/api/trial/')) ? trialApi(request, env, p) : p.startsWith('/api/uploaded') ? uploadedApi(request, env, p) : p.startsWith('/api/perf') ? perfApi(request, env, p, url) : p.startsWith('/api/cards') ? cardsApi(request, env, p) : p.startsWith('/api/asks') ? asksApi(request, env, p, url, ctx) : p.startsWith('/api/feedback') ? feedbackApi(request, env, p, url, ctx) : p === '/api/lab' ? labApi(request, env, p, ctx) : (p === '/api/review' || p.startsWith('/api/review/')) ? reviewApi(request, env, p, ctx) : p === '/api/shorts/claim' ? shortsClaim(request, env) : p === '/api/shorts' ? shortsApi(request, env) : p === '/api/out' ? outApi(request, env) : p.startsWith('/api/refs') ? refsApi(request, env, p, url) : (p === '/api/spare' || p.startsWith('/api/push/')) ? spareApi(request, env, p, url) : p.startsWith('/api/stills') ? stillsApi(request, env, p) : p === '/api/drafts' ? draftsApi(request, env, p, url) : p === '/api/showreels' ? showreelList(env, url.searchParams.has('short')) : p === '/api/tests' ? testsList(env) : p === '/api/journey' && request.method === 'GET' ? journeyFast(env, ctx) : jres({ error: 'not-found' }, 404)) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });
     // Read-only reel key (owner, 23 Nov 2026): critic and review sessions fetch the final reel files with Authorization: Bearer <REELS_READ_KEY>.
     // It opens ONLY GET/HEAD of /reels/<file> from R2: no API, no app pages, no writes, no site-copy fallback. Unset or empty secret = off.
     if (!signedIn && (await readKeyOk(request, env))) {
