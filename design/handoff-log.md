@@ -15,6 +15,9 @@ Format (at most 6 lines):
 - Thu 7 Jan 12:00: why the iPhone's list stretches at the top, in its designer's own words (Bas Ording, oral history, Computer History Museum). Rendered, stored, passed by the coordinator on twelve frames; nobody has listened. 153-burgerstairs stands in until it is approved; 111-ringstart, never approved, moves to Wed 13 Jan.
 ## 31 Dec 2026 ~05:10 IST · app thread · re.toggle: last switch (51) today 17:00; egg (49) and night drive (50) hidden
 - 51 is marked to go up without the client's OK on the coordinator's pass of that exact film and cover. 49 and 50 are passed too, but stay hidden and unmarked until the coordinator gives a day after the numbers of Fri 1 Jan: set postOn, postAt, queueNo, queueFrom, hidden false, then scripts/no-ok.mjs mark.
+## 31 Dec 2026 ~10:30 IST · claude/project-thread-bauu45 · One Last Thing Nº 25, "Four hundred days"
+- New Blender film (scripts/blender/story_days, showreel-story-25-days): two friends who don't talk, but send one picture a night. Hidden and without a date; the full film comes from the render queue. Planned for Mon 4 Jan in place of the red glove once it is approved.
+
 ## 31 Dec 2026 ~10:10 IST · app thread · re.toggle: eight older films set aside
 - Lock, Typing, Mark all as read, How many, kettle, fan, headphones, bike are hidden without a day; films and approvals stay stored. Five of them were approved by the client, whose own message of 09:51 asks to replace what doesn't work.
 
