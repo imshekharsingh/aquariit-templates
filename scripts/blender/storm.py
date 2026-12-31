@@ -61,7 +61,7 @@ pu=N.new('ShaderNodeMapRange'); pu.interpolation_type='SMOOTHSTEP'; pu.inputs[1]
 rr=N.new('ShaderNodeMapRange'); rr.inputs[3].default_value=.30; rr.inputs[4].default_value=.035; L.new(pu.outputs[0],rr.inputs[0]); L.new(rr.outputs[0],b.inputs['Roughness'])
 vo=N.new('ShaderNodeTexVoronoi'); vo.inputs['Scale'].default_value=5.5; L.new(t.outputs['Object'],vo.inputs['Vector']); RIP=N.new('ShaderNodeMath'); RIP.operation='MULTIPLY_ADD'; RIP.inputs[1].default_value=46; RIP.inputs[2].default_value=0; L.new(vo.outputs['Distance'],RIP.inputs[0]); si=N.new('ShaderNodeMath'); si.operation='SINE'; L.new(RIP.outputs[0],si.inputs[0]); fa=N.new('ShaderNodeMapRange'); fa.inputs[1].default_value=.08; fa.inputs[2].default_value=.42; fa.inputs[3].default_value=1; fa.inputs[4].default_value=0; L.new(vo.outputs['Distance'],fa.inputs[0]); ml=N.new('ShaderNodeMath'); ml.operation='MULTIPLY'; L.new(si.outputs[0],ml.inputs[0]); L.new(fa.outputs[0],ml.inputs[1])
 qb=N.new('ShaderNodeBump'); qb.inputs['Distance'].default_value=.0016; qb.inputs['Strength'].default_value=.5; L.new(ml.outputs[0],qb.inputs['Height']); mv=N.new('ShaderNodeMix'); mv.data_type='VECTOR'; L.new(pu.outputs[0],mv.inputs[0]); L.new(q.outputs[0],mv.inputs[4]); L.new(qb.outputs[0],mv.inputs[5]); L.new(mv.outputs[1],b.inputs['Normal'])
-FIELD=noisebump(mat('field',(.020,.034,.015),.8),2.2,1.,.3)
+FIELD=noisebump(mat('field',(.024,.041,.018),.8),2.2,1.,.3)
 mesh([(-90,-70,-.03),(90,-70,-.03),(90,120,-.03),(-90,120,-.03)],[(0,1,2,3)],FIELD); mesh([(-1.7,-4,0),(1.7,-4,0),(1.9,6,0),(9,8.0,0),(9,11.2,0),(-9,11.2,0),(-9,8.0,0),(-1.9,6,0)],[(0,1,2,3,4,5,6,7)],ROAD)
 LINE=noisebump(mat('line',(.34,.34,.31),.35),40,.3,.004)
 for y in(.8,2.9,5.0): mesh([(-.05,y,.004),(.05,y,.004),(.05,y+1.1,.004),(-.05,y+1.1,.004)],[(0,1,2,3)],LINE)
@@ -70,7 +70,7 @@ def blades(cnt,area_,h,m,wd=.012):
     v[:,0]=np.c_[x-wd*np.cos(a),y-wd*np.sin(a),0*x-.03]; v[:,1]=np.c_[x+wd*np.cos(a),y+wd*np.sin(a),0*x-.03]; v[:,2]=np.c_[x+h*rg.normal(.33,.35,cnt),y+h*rg.normal(0,.32,cnt),hh]; return mesh(v.reshape(-1,3).tolist(),[(3*i,3*i+1,3*i+2) for i in range(cnt)],m)
 GR=mat('gr',(.055,.095,.036),.42)
 for a in((-9,-2.1,1,7.8),(2.1,9,1,7.8)): blades(16000,a,.30,GR)
-GR2=mat('gr2',(.075,.115,.040),.36); GR3=mat('gr3',(.036,.070,.030),.45); [blades(75000,(-6.2,.2,11.25,15.6),h_,m_,.0055) for h_,m_ in((.085,GR),(.070,GR2),(.10,GR3))]; blades(5000,(-6.2,.2,11.25,15.6),.17,GR2,.005); blades(26000,(-14,14,11.4,20),.12,GR); blades(9000,(-14,14,16,21),.30,GR)
+GR2=mat('gr2',(.075,.115,.040),.36); GR3=mat('gr3',(.036,.070,.030),.45); [blades(75000,(-6.2,.2,11.25,15.6),h_,m_,.0055) for h_,m_ in((.085,GR),(.070,GR2),(.10,GR3))]; blades(5000,(-6.2,.2,11.25,15.6),.17,GR2,.005); blades(26000,(-14,14,11.4,20),.12,GR); GF=mat('grf',(.050,.088,.036),.5); blades(9000,(-14,14,16,21),.16,GR); blades(52000,(-40,-6.2,3.5,26),.15,GF,.018); blades(26000,(-46,-14,-8,40),.17,GF,.030)
 # ---------- 1 the tree
 BARK=mat('bark',(.05,.04,.03),.6); photo(BARK,'bark_brown_02',(1/.9,1/.9,1/1.4),.42,(1,.95,.9),1.,.05,box_=.3); LEAF=mat('leaf',(.030,.062,.022),.38); T=empty((-4.3,14.2,0))
 tube([(0,0,-.1),(.05,0,1.2),(-.05,0,2.4),(.05,.0,3.7),(.0,.0,5.2)],.30,BARK,T,[1.5,1.,.85,.6,.25])
@@ -113,8 +113,20 @@ rg=np.random.default_rng(21); bolt((6.2,62,21.2),(8.6,62,0),.030)
 for yy,hh_,col in((95,3.2,(.030,.036,.052)),(55,2.0,(.015,.019,.026))):
     xs=np.linspace(-90,90,900); zz=hh_*(.35+.5*np.abs(np.interp(xs,np.linspace(-90,90,80),rg.random(80)))+.25*np.interp(xs,np.linspace(-90,90,420),rg.random(420))); mesh([(a_,yy,-.1) for a_ in xs]+[(a_,yy,q) for a_,q in zip(xs,zz)],[(i,i+1,901+i,900+i) for i in range(899)],mat('far',(0,0,0),1.,em=1.,ec=col))
 # the same hedge all the way round, for every view that isn't the first one
-_a=np.linspace(math.radians(32),math.radians(-212),2600); _z=2.6*(.35+.5*np.abs(np.interp(_a,np.linspace(_a[-1],_a[0],150),rg.random(150)))+.25*np.interp(_a,np.linspace(_a[-1],_a[0],900),rg.random(900)))
-mesh([(48*math.cos(q),12+44*math.sin(q),-.1) for q in _a]+[(48*math.cos(q),12+44*math.sin(q),w_) for q,w_ in zip(_a,_z)],[(i,i+1,2601+i,2600+i) for i in range(2599)],mat('far2',(0,0,0),1.,em=1.,ec=(.018,.023,.030)))
+HZ=(.092,.088,.135)
+def hazed(m,d=70.):
+    "the rain between you and the far ground: the farther, the more it takes the colour of the air"
+    n=m.node_tree; N,L=n.nodes,n.links; o=next(q for q in N if q.type=='OUTPUT_MATERIAL'); old=o.inputs[0].links[0].from_socket; c=N.new('ShaderNodeCameraData'); a=N.new('ShaderNodeMath'); a.operation='DIVIDE'; a.inputs[1].default_value=-d; e=N.new('ShaderNodeMath'); e.operation='EXPONENT'; b=N.new('ShaderNodeMath'); b.operation='SUBTRACT'; b.inputs[0].default_value=1.
+    em=N.new('ShaderNodeEmission'); em.inputs[0].default_value=(*HZ,1); mx=N.new('ShaderNodeMixShader'); L.new(c.outputs['View Distance'],a.inputs[0]); L.new(a.outputs[0],e.inputs[0]); L.new(e.outputs[0],b.inputs[1]); L.new(b.outputs[0],mx.inputs[0]); L.new(old,mx.inputs[1]); L.new(em.outputs[0],mx.inputs[2]); L.new(mx.outputs[0],o.inputs[0])
+def woods(R_,hh,col,seed,n_):
+    "one soft layer of round tree crowns, standing in the mist"
+    g=np.random.default_rng(seed); A=np.linspace(math.radians(32),math.radians(-212),5200); z=np.full(len(A),.30*hh)
+    for a_ in np.linspace(A[-1],A[0],n_)+g.normal(0,.012,n_): h_=hh*g.uniform(.55,1.); w_=h_*g.uniform(.34,.60)/R_; u=(A-a_)/w_; z=np.maximum(z,h_*np.clip(1-np.abs(u)**2.3,0,1)**.5*(abs(u)<1))
+    z*=1+.05*np.interp(A,np.linspace(A[-1],A[0],2600),g.normal(0,1,2600))+.04*np.interp(A,np.linspace(A[-1],A[0],900),g.normal(0,1,900))
+    m=mat('wood',(0,0,0),1.,em=1.,ec=col); T=m.node_tree; N,L=T.nodes,T.links; ge=N.new('ShaderNodeNewGeometry'); sp=N.new('ShaderNodeSeparateXYZ'); mr=N.new('ShaderNodeMapRange'); mr.interpolation_type='SMOOTHSTEP'; mr.inputs[1].default_value=-.2; mr.inputs[2].default_value=hh*.8; mc=N.new('ShaderNodeMix'); mc.data_type='RGBA'; mc.inputs[6].default_value=(*(np.array(HZ)*.62+np.array(col)*.38),1); mc.inputs[7].default_value=(*col,1)
+    L.new(ge.outputs['Position'],sp.inputs[0]); L.new(sp.outputs[2],mr.inputs[0]); L.new(mr.outputs[0],mc.inputs[0]); L.new(mc.outputs[2],N['Principled BSDF'].inputs['Emission Color'])
+    mesh([(R_*math.cos(q),12+R_*math.sin(q),-.1) for q in A]+[(R_*math.cos(q),12+R_*math.sin(q),w_) for q,w_ in zip(A,z)],[(i,i+1,5201+i,5200+i) for i in range(5199)],m)
+blades(30000,(.2,1.75,11.25,15.6),.085,GR,.0055); blades(24000,(.2,1.75,11.25,15.6),.075,GR2,.0055); hazed(FIELD); hazed(GF); woods(82,8.5,(.105,.095,.150),5,210); woods(60,6.0,(.058,.060,.090),6,190); woods(42,3.6,(.026,.034,.042),7,170)
 # ---------- your bicycle
 BK=empty((0,0,0)); STL=noisebump(mat('stl',(.62,.64,.67),.20,1),300,.05,.0006); GRIP=mat('grip',(.32,.13,.055),.55,coat=.3); FR=mat('fr',(.02,.20,.22),.3,coat=.8)
 tube([(-.33,-.24,1.00),(-.30,-.10,1.03),(-.20,.03,1.06),(0,.06,1.06),(.20,.03,1.06),(.30,-.10,1.03),(.33,-.24,1.00)],.0125,STL,BK)
@@ -200,11 +212,11 @@ def look(t):
     f=flash(t,[.62]); bg.inputs[1].default_value=.80+.12*f; FL.data.energy=FL0*(.55+1.6*f); strike(f)
     show(ins=0); DOG.sit(t,DOG.act_look); CAM.location=(0+.006*math.sin(t*1.3),-.47,1.50+.004*math.sin(t*2.1)); 
 def leap(t):
-    f=flash(t,[3.92]); bg.inputs[1].default_value=1.05+3.2*f; FL.data.energy=FL0*(3.0+5.*f); strike(0); near(HIT,f); ember(6.1+t if t<3.92 else t-3.92); lamp(0)
+    f=flash(t,[3.92]); bg.inputs[1].default_value=1.05+3.2*f; FL.data.energy=FL0*(4.0+5.*f); strike(0); near(HIT,f); ember(6.1+t if t<3.92 else t-3.92); lamp(0)
     show(car=0,bike=0)
     M=IN.matrix_world; a=78-78*smooth(t,3.62,3.85); DOOR.rotation_euler=(0,0,math.radians(-a)); LO.hide_render=False
-    DOG.run(t,IN); press(t); water(t); k=smooth(t,3.35,3.8); w=smooth(t,2.1,3.65); c.lens=150-124*w+3*k; shake=.03*math.exp(-9*max(0,t-3.85))*math.sin((t-3.85)*50) if t>3.85 else 0
-    p=M@Vector((.0,-1.02-.03*k,1.00+.02*k+shake)); qy=4.2-2.6*w-2.0*k; w2=smooth(t,2.88,3.5); g_=smooth(t,1.15,1.6)*(1-w2); dy_=DOG.y+1.02; tz=(1.0+(qy+1.02)*(-.52/dy_+.13*18/c.lens)); q=M@Vector((.02*k+.88*DOG.x*(qy+1.02)/dy_*(1-w2),qy,(.42+.30*w+.03*k)*(1-g_)+tz*g_)); CAM.location=p; CAM.rotation_euler=(q-p).to_track_quat('-Z','Y').to_euler(); c.dof.focus_distance=max(.5,(M@Vector((0,DOG.y,.5))-p).length); c.dof.aperture_fstop=5-1.2*smooth(t,3.9,4.4)
+    DOG.run(t,IN); press(t); water(t); k=smooth(t,3.35,3.8); w=smooth(t,2.1,3.65); c.lens=146-120*w+3*k; shake=.03*math.exp(-9*max(0,t-3.85))*math.sin((t-3.85)*50) if t>3.85 else 0
+    F_=1-smooth(t,1.55,3.30); p0=(-.42*F_,-1.02-.03*k+1.85*F_,1.0-.10*F_+.02*k+shake); p=M@Vector(p0); qy=4.2-2.6*w-2.0*k; w2=smooth(t,2.75,3.45); dy_=DOG.y-p0[1]; ax=((DOG.x-p0[0])/dy_+.026*(1-smooth(t,1.7,2.5)))*(1-w2); tz=p0[2]+(qy-p0[1])*(-(p0[2]-.46)/dy_+.05*18/c.lens); q=M@Vector((p0[0]*(1-w2)*1.+ax*(qy-p0[1])+.02*k,qy,(.42+.30*w+.03*k)*w2+tz*(1-w2))); CAM.location=p; CAM.rotation_euler=(q-p).to_track_quat('-Z','Y').to_euler(); c.dof.focus_distance=max(.5,(M@Vector((0,DOG.y,.5))-p).length); c.dof.aperture_fstop=5-1.2*smooth(t,3.9,4.4)
 smooth=lambda x,a,b: (lambda v:v*v*(3-2*v))(max(0,min(1,(x-a)/(b-a))))
 HOME=IN.matrix_world.copy() if 0 else None
 def show(car=1,bike=1,ins=1,shel=1):

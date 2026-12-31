@@ -96,7 +96,7 @@ def build(G,par,loc):
         if t<T0: return 5.3-.42*(sm(t,.34,.52)-sm(t,.60,.84)),.03*math.sin(math.pi*max(0,min(1,(t-.34)/.2)))
         if t<T1: u=(t-T0)/(T1-T0); g=math.exp(-((t-SL)/.12)**2); return 5.3-(u**1.10)*3.6,abs(math.sin((t-T0)/.30*math.pi))*(.075+.04*u)*(1-g)-.03-.035*g
         u=(t-T1)/(T2-T1); return 1.7-2.10*min(1.,u),(4*.36*min(1,u)*(1-min(1,u)*.665))
-    def side(t): u=max(0,min(1,(t-T0)/(T1-T0))); return -.62*math.sin(math.pi*u)*(1-.25*u)
+    def side(t): u=max(0,min(1,(t-T0)/(T1-T0))); return -.24*math.sin(math.pi*u)*(1-.25*u)
     def run(t,inn):
         pose(False)
         R.parent=inn; y,z=path(t); P.y=y; ph=(t-T0)/.30*math.pi; x_=side(t); dx,dy=side(t+.04)-side(t-.04),path(t+.04)[0]-path(t-.04)[0]; hd_=math.degrees(math.atan2(dx,max(.02,-dy)))*sm(t,T0,T0+.12)*(1-sm(t,T1-.1,T1+.15)); sg=math.exp(-((t-SL)/.13)**2)+.35*math.exp(-((t-SL-.24)/.10)**2); P.x=x_; z-=.035*(t<T1)*(1-sm(t,T1-.1,T1)); air=sm(t,T1,T1+.18)*(1-sm(t,T2-.02,T2+.1)); go=sm(t,T0,T0+.15); land=t>T2; k=math.exp(-7*max(0,t-T2))*math.sin(max(0,t-T2)*16)
