@@ -1,4 +1,4 @@
-# Review: showreel-toggle-28-read (toggle, postOn 2026-12-29 postAt 22:00 IST)
+# Review: showreel-toggle-28-read (toggle, set aside on 31 Dec, no date)
 
 IDEA: Nine glossy red blisters are pressed flat one after another until nothing red is left. A quiet moment, then they fill up again.
 

@@ -7,7 +7,7 @@ Every owner chat reads this FIRST, before anything else, and keeps it true.
 - When an item closes, it moves to "Closed" with the date and the outcome.
 - Every client message ends with "Need from you" listing the open decisions here, oldest first.
 
-- **re.toggle, "Mark all as read" (28) and "Lock" (9): HELD since 30 Dec** (motionless for 2-3 s; approvals kept). REVIEW Fri 8 Jan: rework, put back or drop. They sit at `queueFrom` 31 Jan and would go up by themselves from then on, so decide before.
+- **re.toggle, eight films SET ASIDE since 31 Dec** (hidden, no day; films and approvals kept; the client: "replace anything that doesn't work"): Lock (9), Typing (23), Mark all as read (28), How many (36), kettle (38), fan (39), headphones (42), bike (43). Hidden films never go up. Fan and headphones come back as new films under new names. REVIEW Fri 8 Jan: rework or drop the rest.
 
 ## >>> TODAY Fri 11 Dec: READ FIRST (written by the baseline session, 11 Dec night; the owner chat keeps it true through the day)
 - **Web showreel-65-lazy-v3 (THE FLOOR):** render v1 (run 48634703728) has a faint CI-browser ghost (a dot-grid panel blinks behind the dial at

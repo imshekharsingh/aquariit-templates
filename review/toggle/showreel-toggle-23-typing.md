@@ -1,4 +1,4 @@
-# Review: showreel-toggle-23-typing (toggle, postOn 2026-12-29 postAt 21:00 IST)
+# Review: showreel-toggle-23-typing (toggle, set aside on 31 Dec, no date)
 
 IDEA: Three violet dots swell out of a soft white speech bubble one after another, and sink back in.
 

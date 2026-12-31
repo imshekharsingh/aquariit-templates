@@ -1,4 +1,4 @@
-# Review: showreel-toggle-39-sketch-fan (toggle, postOn 2027-01-06 postAt 19:00 IST)
+# Review: showreel-toggle-39-sketch-fan (toggle, set aside on 31 Dec, no date)
 
 IDEA: A pencil draws a desk fan on a sheet of paper, the drawing turns into metal and blades, and the body turns terracotta. Its first breeze peels the drawing off the wall and uncovers the name of an invented brand.
 

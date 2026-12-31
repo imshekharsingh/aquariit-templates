@@ -1,4 +1,4 @@
-# Review: showreel-toggle-38-sketch-kettle (toggle, postOn 2027-01-04 postAt 16:00 IST)
+# Review: showreel-toggle-38-sketch-kettle (toggle, set aside on 31 Dec, no date)
 
 IDEA: A pencil draws an electric kettle, the drawing turns into brushed steel, a thin handle and a lid go on, and the body turns graphite. One orange light comes on, it boils, and its steam brings up the name of an invented brand.
 
