@@ -7,6 +7,5 @@ import sys
 pick=list(range(174))+list(range(174,235,2))+list(range(235,360)); p,n=map(int,sys.argv[1:]); assert len(pick)==330
 print(*[f'{i}:{pick[i]/30:.6f}' for i in range(330) if i%n==p])
 P
-s=$((1080/${DIV:-1}))x$((1920/${DIV:-1}))
-for x in $(cat list); do f="$BL_OUT/frames/f$(printf %04d "${x%%:*}").png"; [ -e "$f" ] || ./film "${x##*:}" | ffmpeg -v error -f rawvideo -pix_fmt rgb24 -s "$s" -i - -frames:v 1 "$f"; done
+for x in $(cat list); do f="$BL_OUT/frames/f$(printf %04d "${x%%:*}").png"; [ -e "$f" ] || ./film "${x##*:}" | python3 -c "import sys;from PIL import Image;k=${DIV:-1};Image.frombytes('RGB',(1080//k,1920//k),sys.stdin.buffer.read()).save('$f')"; done
 echo "FR $(ls "$BL_OUT/frames" | wc -l) drawings"
