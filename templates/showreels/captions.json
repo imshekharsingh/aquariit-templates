@@ -19572,5 +19572,47 @@
    "wordsPerS": 2.6
   },
   "askNote": "New film for Wednesday 6 Jan: one page, tabs that jump away from your thumb, one line that keeps them there. Please play it with sound."
+ },
+ "showreel-176-columnjump": {
+  "channel": "web",
+  "postOn": "2027-01-07",
+  "postAt": "20:30",
+  "hidden": true,
+  "caption": "Why do your columns jump on every page? You tap Next, and Name, City and Total all stand somewhere else 👇\n\nA table makes each column as wide as the longest thing in it. New rows, new longest word, new widths.\n\nTell it to stop measuring the rows. CSS:\n\ntable {\n  width: 100%;\n  table-layout: fixed;\n}\n\ntd {\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\nThe first part keeps the columns in place. The second part is for the dots: without it a long name wraps onto a second line, and one very long word runs over the edge.\n\nAll columns are equally wide now. Want a wider one? Give its header a width: th:first-child { width: 45%; }\n\nTried in Chrome's and in Safari's engine at phone width. Keep the full name reachable, for example on the order's own page.\n\nSource: MDN, table-layout.\n\nFollow for small details that make apps feel good.\nWhich table of yours does this? 👇",
+  "aiLabel": false,
+  "about": "You tap Next under a table and every column edge moves, because each column fits the longest entry on that page. table-layout: fixed keeps the edges. Main web reel for Thu 7 Jan.",
+  "concept": "Main web reel Thu 7 Jan, one table of orders with Next under it. The City column jumps with every page; the longest entry is lit and its column fits it; with a fixed layout the rows change and the edges stay.",
+  "cover": {
+   "image": "scripts/cover/art/showreel-176-columnjump.jpg"
+  },
+  "hashtags": [
+   "#css",
+   "#webdev",
+   "#uidesign",
+   "#frontend",
+   "#webdesign"
+  ],
+  "keywords": [
+   "css table",
+   "table-layout fixed",
+   "column width jumps",
+   "pagination table",
+   "text-overflow ellipsis",
+   "web design",
+   "css"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a table with a Next button",
+   "hookType": "question",
+   "lengthS": 20,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.3
+  },
+  "askNote": "New film for Thursday 7 Jan: one table, columns that jump on every page, one fix that keeps them. Please play it with sound."
  }
 }

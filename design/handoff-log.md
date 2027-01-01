@@ -8,6 +8,10 @@ Format (at most 6 lines):
 
 - The client asked for quality over quantity. Days, 1 PM: Sun 3 Jan heating (the red glove stands in), Wed 6 Is this your cat?, Fri 8 Grandad, Sun 10 "k.". Every other finished film is hidden and has no day; this replaces the days in the entry below.
 
+## 1 Jan 2027 ~12:20 PM IST · claude/project-thread-oy02ej · Web: new film 176 (columns that jump) queued for Thu 7 Jan
+- showreel-176-columnjump, hidden: one table of orders with Next under it; every page moves the column edges, `table-layout: fixed` keeps them. Fault and fix tried in Chromium 159 and WebKitGTK 2.52 at 390 px. Rough passed; the last two changes are in (a note that the dots need three more lines, one page flip less at the end).
+- Queue file draws it after Saturday's early release. Until the finished film is passed, 158 keeps the slot.
+
 ## 1 Jan 2027 ~11:15 AM IST · claude/project-thread-oy02ej · Web: new film 175 (tabs that jump) queued for Wed 6 Jan
 - A short tab makes the page shorter and the tabs drop away; min-height: 100svh keeps them, tried in Chromium 159 and WebKitGTK 2.52. Rough passed by the coordinator and a second reader. Hidden until its finished film is passed; 110 stands in once its new sound is on. Titles name the part (tabs), not "the page".
 

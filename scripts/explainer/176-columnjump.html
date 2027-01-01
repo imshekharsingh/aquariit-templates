@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=540, initial-scale=1">
+<title>Why do your columns jump on every page?</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Inter:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* @webin20sec main web reel 176: "Why do your columns jump on every page?" One table of orders with Next under it. Left alone, a table makes each column
+   as wide as the longest thing on that page, so every edge moves when the rows change. table-layout: fixed keeps the edges. The edges here are measured
+   from real tables in this page, one per set of rows, never made up. Tried in Chromium 159 and in Safari's engine. Every frame a pure function of t. */
+:root{--ink:#0a0d14;--paper:#f6f2ea;--dim:#a7a9b4;--acc:#ffb547;--red:#ff6656;--f:'Bricolage Grotesque',system-ui,sans-serif;--m:'JetBrains Mono',ui-monospace,monospace;--u:'Inter',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:var(--paper);font-family:var(--f);-webkit-font-smoothing:antialiased}
+.a{position:absolute}
+#world{inset:0;transform-origin:270px 238px}
+body::before{content:"";position:absolute;inset:0;background:radial-gradient(110% 52% at 50% 46%,#1c2c38,#0a0d14)}
+#hook{left:28px;top:131px;font-weight:800;font-size:43px;line-height:1.04;letter-spacing:-.028em;font-variation-settings:'wdth' 95,'opsz' 96}
+#hook .ln{display:block;white-space:nowrap}#hook .ln > span{display:inline-block}#hook .acc{color:var(--acc)}
+#cap{left:28px;right:28px;top:131px;text-wrap:balance;font:700 41px/1.06 var(--f);font-variation-settings:'opsz' 48,'wdth' 95;letter-spacing:-.02em}
+#cap span{display:inline-block;margin-right:.24em}
+#dev{left:22px;top:240px;width:496px;height:546px;border-radius:38px;background:#18222e;box-shadow:0 0 0 2px #3b4a5e,0 30px 80px rgba(0,0,0,.7)}
+#dev{overflow:hidden}#real{position:absolute;left:0;top:2000px;width:484px;visibility:hidden}#real table{width:100%;border-collapse:collapse;font:700 30px/1.2 var(--u);letter-spacing:-.02em}#real td{padding:8px 12px;white-space:nowrap;text-align:left}#real .fx{table-layout:fixed}
+.c{position:absolute;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:700 30px/80px var(--u);height:80px;letter-spacing:-.02em;color:#f6f2ea;padding:0 12px}.h{color:#a9b8cc}.c.v{color:#ffcf8a}
+#hd{position:absolute;left:0;top:0;width:496px;height:80px;background:#0d141d}.row{position:absolute;left:0;width:496px;height:80px}.row.o{background:#223044}
+.ed{position:absolute;top:0;width:4px;height:400px;margin-left:-2px;background:#50627c}
+.was{position:absolute;top:0;width:0;height:400px;margin-left:-3px;border-left:6px dashed var(--red)}
+#big{position:absolute;height:66px;border:5px solid var(--acc);border-radius:16px}
+#ft{position:absolute;left:0;top:400px;width:496px;height:146px;background:#0d141d}#pn{position:absolute;left:28px;top:30px;font:700 32px/86px var(--u);color:#a9b8cc;letter-spacing:-.02em}
+#nx{position:absolute;right:16px;top:30px;width:196px;height:86px;border-radius:26px;background:#ffb547;color:#1b1406;font:700 36px/86px var(--u);text-align:center;letter-spacing:-.02em}
+#nt{left:30px;top:812px;font:600 27px/40px var(--u);color:#c3c9d6;letter-spacing:-.01em;transform-origin:0 0}
+#ring{position:absolute;left:345px;top:435px;width:76px;height:76px;border-radius:50%;background:rgba(13,20,29,.2);box-shadow:0 0 0 5px #f6f2ea}
+#sl{right:30px;top:800px;font:700 27px/46px var(--u);color:#f6f2ea}
+#deck i{position:absolute;left:14px;top:19px;width:52px;height:27px;border-radius:8px;background:#3a4560;font:700 18.5px/27px var(--u);font-style:normal;text-align:center;color:#f6f2ea}
+#deck{left:22px;top:672px;width:496px;height:128px;border-radius:22px;background:linear-gradient(180deg,#20242f,#161922);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 0 0 1px rgba(255,255,255,.05),0 22px 44px rgba(0,0,0,.6)}
+#cd{position:absolute;inset:0;padding:15px 0 0 76px;font:700 20px/33px var(--m);letter-spacing:-.02em;white-space:pre;color:var(--dim)}#cd b{font-weight:700;color:var(--acc)}
+</style>
+</head>
+<body>
+<div id="world" class="a"><div id="dev" class="a" data-subject data-ui><div id="rows"></div><div id="ft"><div id="pn"></div><div id="nx">Next</div></div><div id="ring"></div></div><div id="sl" class="a">slowed down</div><div id="real"></div></div>
+<div id="hook" class="a" data-hook><span class="ln2 ln" style="position:static"><span>Why</span> <span>do</span> <span>your</span> <span>columns</span></span><span class="ln" style="position:static"><span class="acc">jump</span> <span>on</span> <span>every</span> <span>page?</span></span></div>
+<div id="nt" class="a">Dots: 3 more lines, in the caption.</div>
+<div id="deck" class="a"><i id="t1">CSS</i><div id="cd"></div></div>
+<div id="cap" class="a" data-subs data-band></div>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var cl = function(v){ return v < 0 ? 0 : v > 1 ? 1 : v; }, P = function(t, a, b){ return cl((t - a) / (b - a)); }, mix = function(a, b, k){ return a + (b - a) * k; };
+  var win = function(t, a, b){ return Math.min(P(t, a - .15, a), 1 - P(t, b, b + .15)); }, out = function(k){ return 1 - Math.pow(1 - k, 3); }, io = function(k){ return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; };
+  var TEXT = "Why do your columns jump on every page? You tap Next, and every edge moves. Each column stretches to fit its longest entry. The fix: a fixed table layout. Now the columns stay, and long names end in dots. Works on orders and members.";
+  var WORDS = [], DUR = 20, LEAD = .15, HOOK_N = 8;
+  (function(){ var t = .2; TEXT.split(/\s+/).forEach(function(w){ var d = .14 + w.length * .03; WORDS.push({ w: w, s: t, e: t + d }); t += d + (/[.?:,;]$/.test(w) ? .5 : .06); }); })();
+  var norm = function(w){ return w.toLowerCase().replace(/[^a-z0-9]/g, ''); };
+  function at(word, nth){ var n = nth || 1; for (var i = 0; i < WORDS.length; i++) if (norm(WORDS[i].w) === word && --n === 0) return WORDS[i].s - LEAD; return 99; }
+  function align(){ var T = TEXT.split(/\s+/), j = 0;
+    WORDS.forEach(function(w){ w.d = w.w; for (var k = j; k < Math.min(T.length, j + 4); k++) if (norm(T[k]) === norm(w.w)) { w.d = T[k]; j = k + 1; break; } }); }
+  var HEAD = ['Name', 'City', 'Total'], D = [
+    [['Mia', 'Oslo', '$40'], ['Ben', 'Rome', '$18'], ['Eva', 'Lima', '$25'], ['Tom', 'Bern', '$62']],
+    [['Tim', 'Kyiv', '$22'], ['Clementine Hart', 'Oslo', '$31'], ['Ivy', 'Pune', '$54'], ['Max', 'Cork', '$19']],
+    [['Kim', 'Paris', '$12'], ['Leo', 'San Francisco', '$67'], ['Ada', 'Cork', '$35'], ['Jan', 'Bonn', '$48']],
+    [['Sam', 'Nice', '$27'], ['Amy', 'Graz', '$16'], ['Christopher Lane', 'Rome', '$71'], ['Ali', 'Oslo', '$38']],
+    [['Lou', 'Lima', '$44'], ['Pia', 'Buenos Aires', '$29'], ['Gus', 'Kyiv', '$53'], ['Noa', 'Pune', '$21']],
+    [['Genevieve Marlow', 'Bern', '$36'], ['Ted', 'Cork', '$58'], ['Ana', 'Oslo', '$14'], ['Jim', 'Nice', '$47']],
+    [['Una', 'Rome', '$33'], ['Rob', 'Graz', '$26'], ['Kai', 'Lima', '$51'], ['Meg', 'Bonn', '$17']],
+    [['Ian', 'Paris', '$23'], ['Joy', 'Cork', '$64'], ['Liv', 'Oslo', '$37'], ['Roy', 'Nice', '$15']],
+    [['Zac', 'Bern', '$42'], ['Eli', 'Rome', '$61'], ['May', 'Graz', '$18'], ['Dan', 'Pune', '$39']]], BIG = [0, [1, 0], [1, 1], [2, 0]];
+  var A = {}, PH = [], G = [], F = [0, 155, 310], TAP = [];
+  // the browser's own answer: where the columns start, for each set of rows, and with table-layout: fixed
+  function measure(){ $('real').innerHTML = D.concat([D[1]]).map(function(p, i){ return '<table class="' + (i === D.length ? 'fx' : '') + '">' + [HEAD].concat(p).map(function(q){ return '<tr><td>' + q.join('</td><td>') + '</td></tr>'; }).join('') + '</table>'; }).join('');
+    var T = [].map.call($('real').children, function(b){ return [].map.call(b.rows[0].cells, function(c){ return c.offsetLeft; }); }); F = T.pop(); G = T; window.EDGES = { auto: G, fixed: F }; }
+  measure();
+  $('rows').innerHTML = [0, 1, 2, 3, 4].map(function(r){ return '<div class="' + (r ? 'row' + (r % 2 ? '' : ' o') : '') + '" ' + (r ? '' : 'id="hd"') + ' style="top:' + r * 80 + 'px"></div>'; }).join('') + '<div class="was" id="w1"></div>' + [0, 1, 2, 3, 4].map(function(r){ return [0, 1, 2].map(function(c){ return '<div class="c' + (r ? '' : ' h') + '" id="c' + r + c + '" style="top:' + r * 80 + 'px"></div>'; }).join(''); }).join('') + '<div class="ed" id="e1"></div><div class="ed" id="e2"></div><div id="big"></div>';
+  function anchors(){
+    align();
+    A = { leave: WORDS[HOOK_N].s - LEAD - .45, next: at('next'), edge: at('edge'), each: at('each') - .1, longest: at('longest'), fix: at('fix') - .25, now: at('now') - .1, cols: at('columns', 2), works: at('works'), u1: at('orders') + .05, u3: at('members') + .05, end: WORDS[WORDS.length - 1].e };
+    A.code = A.fix + .3;
+    // the taps on Next: [when, seconds the edges take to move]; a real table moves them in one frame
+    TAP = [[1.3, .07], [A.edge, 1], [A.longest - .05, .07], [A.cols, 0], [at('long') + .05, 0], [A.u1, 0], [A.u3, 0]];
+    DUR = Math.min(25.9, Math.max(15, A.end + 1)); window.DURATION = DUR;
+    window.COVER = 1.8;
+    window.HOLDS = [[DUR - 1, DUR, 'keep frame: the last page stands, its edges where they were']];
+    PH = []; var cur = [];
+    WORDS.forEach(function(w, i){ cur.push(i); if (/[.?!]$/.test(w.d) || i === WORDS.length - 1) {
+      if (cur.length > 7) { var part = []; cur.forEach(function(j, kk){ part.push(j); if (/[,;:]$/.test(WORDS[j].d) && part.length > 3 && kk < cur.length - 2) { PH.push(part); part = []; } }); PH.push(part); }
+      else PH.push(cur);
+      cur = []; } });
+    window.CALM = { dur: DUR, beats: [[0, A.fix - .1, 'every tap on Next moves the column edges'], [A.fix - .1, A.now - .1, 'the fix: a fixed table layout'], [A.now - .1, DUR, 'the same taps, the edges stay']],
+      steps: [[0, A.fix - .1, 'loop'], [A.fix - .1, A.now - .1], [A.now - .1, DUR, 'loop']],
+      moves: [[1, 1.5, 'the edges jump'], [A.edge, A.longest + .3, 'slowed down, then once more: the edges move'], [A.code, A.code + .98, 'the code is typed'], [A.cols - .2, A.cols + .3, 'the rows change, the edges stay'], [A.u1, A.u3 + .3, 'two more taps, the edges stay']] };
+    buildCues();
+  }
+  function code(t){ var L = ['table {\n  width: 100%;\n  ', 'table-layout: fixed;', ' }'], n = 50 * P(t, A.code, A.code + 1), o = '';
+    L.forEach(function(p, i){ var c = p.slice(0, Math.max(0, Math.floor(n))); n -= p.length; o += i === 1 ? '<b>' + c + '</b>' : c; }); return o; }
+  var last = '';
+  function seek(t){
+    t = Math.max(0, t);
+    var gone = io(P(t, A.leave, A.leave + .3));
+    $('hook').style.opacity = 1 - gone; $('hook').style.transform = 'translateY(' + (-gone * 24) + 'px)';
+    var pg = 0, tt = -9, mv = 0; TAP.forEach(function(q){ if (t >= q[0]) { pg++; tt = q[0]; mv = q[1]; } });
+    var fixed = t >= A.fix, k = mv ? (mv > .5 ? io : out)(P(t, tt, tt + mv)) : 1, old = pg ? G[pg - 1] : G[0], E = G[pg].map(function(v, i){ return mix(old[i], v, k); });
+    if (fixed) { k = io(P(t, A.code + .75, A.code + 1.15)); var from = G[3]; E = F.map(function(v, i){ return mix(from[i], v, k); }); }
+    var R = [HEAD].concat(D[pg]), X = E.map(function(v){ return 6 + v; }).concat([490]);
+    for (var a = 0; a < 5; a++) for (var b = 0; b < 3; b++) { var c = $('c' + a + b); if (c.textContent !== R[a][b]) c.textContent = R[a][b]; c.style.left = X[b].toFixed(2) + 'px'; c.style.width = (X[b + 1] - X[b]).toFixed(2) + 'px'; c.style.textOverflow = fixed ? 'ellipsis' : 'clip'; }
+    var hold = fixed ? P(t, A.code + .9, A.code + 1.15) : 0;
+    [1, 2].forEach(function(b){ $('e' + b).style.left = X[b].toFixed(2) + 'px'; $('e' + b).style.background = hold > .5 ? '#ffb547' : '#50627c'; if (b === 1) $('w' + b).style.left = (6 + old[b]) + 'px';
+      if (b === 1) $('w' + b).style.opacity = (!fixed && pg ? Math.min(P(Math.abs(X[b] - 6 - old[b]), 6, 20), pg === 1 ? 1 - P(t, A.leave + .3, A.leave + .5) : pg === 2 ? 1 - P(t, A.each - .2, A.each) : 0) : 0).toFixed(2); });
+    // the reason: the longest thing in the column is what the column fits
+    var bg = !fixed && pg === 2 ? P(t, A.each, A.each + .2) : !fixed && pg === 3 ? P(t, tt + .05, tt + .2) : pg === 3 ? 1 - P(t, A.fix, A.fix + .2) : 0, cell = BIG[pg === 3 ? 3 : 2], b1 = cell[1];
+    $('big').style.opacity = bg.toFixed(2); $('big').style.left = (X[b1] + 5) + 'px'; $('big').style.width = (X[b1 + 1] - X[b1] - 10) + 'px'; $('big').style.top = (80 * (cell[0] + 1) + 7) + 'px';
+    $('c21').className = 'c' + (bg > .5 && pg === 2 ? ' v' : ''); $('c30').className = 'c' + (bg > .5 && pg === 3 ? ' v' : '');
+    $('pn').textContent = 'Page ' + (pg + 1) + ' of 12';
+    var ring = 0, rs = 1; TAP.forEach(function(q){ var lead = q[1] > .5 ? q[0] - A.next + .1 : .3, v = Math.min(P(t, q[0] - lead, q[0] - lead + .15), 1 - P(t, q[0] + .3, q[0] + .45)); if (v > ring) { ring = v; rs = 1 - .2 * Math.sin(Math.PI * P(t, q[0] - .1, q[0] + .14)); } });
+    $('ring').style.opacity = ring.toFixed(2); $('ring').style.transform = 'scale(' + rs.toFixed(3) + ')';
+    $('sl').style.opacity = win(t, A.edge, A.edge + 1.05).toFixed(2); $('nt').style.opacity = win(t, at('long') + .1, A.works - .1).toFixed(2);
+    var z = 1 - .215 * io(P(t, A.code - .4, A.code + .1));
+    $('world').style.transform = 'translate(' + (.9 * Math.sin(t * .9)).toFixed(3) + 'px,' + (1.1 * Math.sin(t * .7 + 1)).toFixed(3) + 'px) scale(' + z.toFixed(4) + ')';
+    var dIn = out(P(t, A.code - .1, A.code + .2)), dk = $('deck'); dk.style.opacity = dIn; dk.style.transform = 'translateY(' + ((1 - dIn) * 20).toFixed(1) + 'px)';
+    $('cd').innerHTML = code(t);
+    var ph0 = null;
+    for (var i = 0; i < PH.length; i++) { if (t >= WORDS[PH[i][0]].s - LEAD - .05 && (i === PH.length - 1 || t < WORDS[PH[i + 1][0]].s - LEAD - .05)) ph0 = PH[i]; }
+    var html = '';
+    if (ph0 && ph0[0] >= HOOK_N && t >= A.leave + .3)
+      ph0.forEach(function(j){ var w = WORDS[j], on = t >= w.s - LEAD, kk = out(P(t, w.s - LEAD, w.s - LEAD + .2));
+        html += '<span style="opacity:' + (on ? 1 : 0) + ';transform:translateY(' + (1 - kk) * 12 + 'px);color:' + (/^(edge|moves\.|longest|entry\.|fixed|stay,|dots\.)$/i.test(w.d) ? 'var(--acc)' : 'var(--paper)') + '">' + w.d.replace(/</g, '') + '</span>'; });
+    $('cap').innerHTML = html;
+  }
+  window.setVoice = function(v){ if (v && v.words && v.words.length) { WORDS = v.words; anchors(); } };
+  // sound: a paper swish when the page slides, soft ticks as sizes pass, a thud at the list's end, keys for the code
+  function buildCues(){
+    var Q = [], c;
+    TAP.forEach(function(q){ Q.push({ t: q[0], k: 'tap', g: .24 }); });
+    Q.push({ t: 1.36, k: 'thud', g: .28 }, { t: A.longest, k: 'thud', g: .28 }, { t: A.edge + .1, k: 'swish', take: 'paper_slide1', d: .9, g: .3 });
+    for (c = 0; c < 8; c++) Q.push({ t: A.code + .05 + c * .12, k: 'tick', take: c % 2 ? 'key2' : 'key1', g: .1, p: (c * 5) % 7 });
+    Q.forEach(function(q){ q.t = Math.max(0, q.t - .04); });
+    Q.sort(function(a, b){ return a.t - b.t; });
+    window.CUES = { dur: DUR, cues: Q, mix: { fx_db: -10 }, bed: { bpm: 240 / (DUR / 8), origin: 0, gain: .3, chords: [[45, 57, 64, 67, 71], [41, 57, 60, 64, 69], [43, 55, 62, 67, 71], [40, 55, 59, 64, 67]] } };
+  }
+  window.seek = seek; window.render = seek; window.DURATION = DUR;
+  document.fonts.load("800 72px 'Bricolage Grotesque'").then(function(){ return document.fonts.load("700 22px 'JetBrains Mono'"); }).then(function(){ return document.fonts.load("700 94px Inter"); }).then(function(){ return Promise.all([document.fonts.ready].concat([].map.call(document.images, function(m){ return m.decode(); }))); })
+    .then(function(){ window.ELEMENT_SOUND = true; [].forEach.call(document.body.children, function(c){ if (!/^(SCRIPT|STYLE)$/.test(c.tagName)) c.setAttribute('data-sfx', 'tree'); });
+      measure(); anchors(); seek(+(new URLSearchParams(location.search).get('t') || 0)); document.documentElement.dataset.ready = 1; });
+})();
+</script>
+</body>
+</html>
