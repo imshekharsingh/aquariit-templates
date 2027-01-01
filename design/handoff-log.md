@@ -163,7 +163,7 @@ Format (at most 6 lines):
 - The recogniser heard "button is" as "butt is": read heard.json of the voice pack before a film is passed. "Nobody can tap the last name" was dropped, a second finger can while the list is held up.
 
 ## 2 Jan 2027 ~00:50 IST · Run Turns Out (ongoing) · The tooth film's final drawing
-Scene scripts/blender/tooth.py (movements from tooth_moves.mjs, sound snd_story_tooth.py, words drawn into the pictures). Render: blender.yml, scene tooth, name c3-tooth, 322 frames, 10 samples, 16 parts, 8 at once. sdf.sculpt has a new optional `lim` (no stray spikes); other scenes are unchanged. Not in the app yet.
+Scene scripts/blender/tooth.py (movements from tooth_moves.mjs, sound snd_story_tooth.py, words drawn into the pictures). Render: blender.yml, scene tooth, name c3-tooth, 322 frames, 10 samples, 16 parts, 8 at once (6.1 machine hours with one stretch drawn again). showreel-c3-tooth is passed and visible for Tue 12 Jan; the unfinished showreel-c3-dont-rinse left the app, its sources stay. sdf.sculpt has a new optional `lim` (no stray spikes); other scenes are unchanged.
 
 ## 31 Dec 2026 ~12:50 IST · claude/project-thread-bauu45 · One Last Thing: clearer sounds, and a way to change only a film's sound
 - The listening check read the typing in "k." as horse hooves: the recording has a low thump under every touch. "k.", Four hundred days and One word was missing now use only the light touch, softer steps and a brighter train; no pictures changed.
