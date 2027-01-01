@@ -1,6 +1,7 @@
 // STORIES TO APPROVE before a film is made (client, 1 Jan 2027: "let's find a way to finalize the storyline first before we make the video out of it"). Tech, Turns Out, One Last Thing.
 // A story is a question of its own kind in the list "Needs you" (owner_asks, src/worker.js): first of all the draft film (a simple layout, a small MP4 with sound), then the day we
 // recommend and the day he answers by, what the viewer thinks afterwards, the scenes, the sources behind one line. The draft lives under c/li/ in the private store, never under v/: no film list, no uploader ever sees it.
+// TWO KINDS, one list: a story alone (text; yes = make a draft of it) and a story with its draft film (yes = make the final film). The same id goes from the first to the second with its new version.
 // Two answers: "yes" or "change: <his words>", always for the version he saw; a new version takes the old answer away and asks again. The repository is public, so a story never goes into it: it arrives
 // in the locked box of src/linkedin.js ({ story: true, ... } and the file), sent by scripts/stories.mjs; the studio hears only the id and "yes" or "change", the words are read back locked.
 // The look: templates/studio/index.html "STORIES". Test: scripts/qa/stories-test.mjs
@@ -31,20 +32,21 @@ export function stories(env, deps) {   // deps = { db() -> the table owner_asks,
     const db = await deps.db(), id = String(m.id || ''); if (!STORY_ID.test(id)) return no('id', 'The story has no usable id (story-...).');
     const had = await db.prepare('SELECT body FROM owner_asks WHERE id = ?1').bind(id).first(), old = had ? bodyOf(had) : {};
     if (m.remove === true) { if (had) { await db.prepare('DELETE FROM owner_asks WHERE id = ?1').bind(id).run(); await drop(old, id); } return json({ ok: true, removed: !!had }); }
-    const title = str(m.title, 90), why = str(m.takeaway, 240), sc = Array.isArray(m.scenes) ? m.scenes : [], scenes = sc.map((s) => s && ({ at: str(s.at, 30), name: str(s.name, 80), text: str(s.text, 900), say: str(s.say, 300) }));
+    const title = str(m.title, 90), why = m.takeaway ? str(m.takeaway, 240) : '', sc = Array.isArray(m.scenes) ? m.scenes : [], scenes = sc.map((s) => s && ({ at: str(s.at, 30), name: str(s.name, 80), text: str(s.text, 900), say: str(s.say, 300) }));
     if (!STORY_CH.includes(m.channel)) return no('channel', 'The story has no channel of ours.'); if (!VER.test(String(m.version || ''))) return no('version', 'The story has no version.');
-    if (!title || !why) return no('title', 'The title or the takeaway is missing or too long.'); if (!scenes.length || scenes.length > MAX_SCENES || scenes.some((s) => !s || !s.text)) return no('scenes', `One to ${MAX_SCENES} scenes, each with its text.`);
-    const posts = Date.parse(m.posts), days = Array.isArray(m.days) ? m.days.filter((d) => WD.includes(d)) : []; if (!ISO.test(m.posts || '') || !Number.isFinite(posts)) return no('posts', 'The recommended day and time is missing (2027-01-13T13:00:00+05:30).');
-    if (posts - LEAD <= Date.parse(iso())) return no('posts', 'The recommended day must leave two days for the answer.'); if (days.length && !days.includes(WD[new Date(posts + 198e5).getUTCDay()])) return no('posts', 'The channel does not post on that day of the week.');
-    const sources = m.sources == null || m.sources === '' ? null : str(m.sources, 4000); if (m.sources && !sources) return no('sources', 'The sources are too long.'); if (!isFilm(file)) return no('file', 'The draft film is missing or no MP4.');
-    await env.REELS.put(storyFile(id, m.version), file, { httpMetadata: { contentType: 'video/mp4' } });
-    const body = JSON.stringify({ question: title, why, kind: 'story', posts: m.posts, days, channel: m.channel, ver: m.version, scenes, sources });
+    if (!title || why === null) return no('title', 'The title is missing, or title or takeaway is too long.'); if (!scenes.length || scenes.length > MAX_SCENES || scenes.some((s) => !s || !s.text)) return no('scenes', `One to ${MAX_SCENES} scenes, each with its text.`);
+    const film = !!(file && file.length), days = Array.isArray(m.days) ? m.days.filter((d) => WD.includes(d)) : []; if (film && !isFilm(file)) return no('file', 'The draft film is no MP4.');
+    if (film || m.posts) { const posts = Date.parse(m.posts); if (!ISO.test(m.posts || '') || !Number.isFinite(posts)) return no('posts', 'The recommended day and time is missing (2027-01-13T13:00:00+05:30).');
+      if (posts - LEAD <= Date.parse(iso())) return no('posts', 'The recommended day must leave two days for the answer.'); if (days.length && !days.includes(WD[new Date(posts + 198e5).getUTCDay()])) return no('posts', 'The channel does not post on that day of the week.'); }
+    const sources = m.sources == null || m.sources === '' ? null : str(m.sources, 4000); if (m.sources && !sources) return no('sources', 'The sources are too long.');
+    if (film) await env.REELS.put(storyFile(id, m.version), file, { httpMetadata: { contentType: 'video/mp4' } });
+    const body = JSON.stringify({ question: title, why, kind: 'story', draft: film, making: !film && m.making === true, posts: m.posts || null, days, channel: m.channel, ver: m.version, scenes, sources });
     // the same version again keeps an answer; another version asks again
     await db.prepare('INSERT INTO owner_asks (id, body, created) VALUES (?1, ?2, ?3) ON CONFLICT(id) DO UPDATE SET body = excluded.body' + (old.ver === m.version ? '' : ', created = excluded.created, answer = NULL, answered_at = NULL')).bind(id, body, iso()).run();
     if (old.ver && old.ver !== m.version) await drop(old, id);
     const gone = (await db.prepare("SELECT id, body FROM owner_asks WHERE id LIKE 'story-%' AND answered_at < ?1").bind(new Date(Date.parse(iso()) - KEEP).toISOString()).all()).results || [];
     for (const g of gone) { await db.prepare('DELETE FROM owner_asks WHERE id = ?1').bind(g.id).run(); await drop(bodyOf(g), g.id); }
-    return json({ ok: true, version: m.version, picture: true });
+    return json({ ok: true, version: m.version, picture: film });
   }
   // the open questions with each story's days put in. Only when a story is late are the other stories read: a few rows
   async function dated(asks) {
@@ -60,7 +62,7 @@ export function stories(env, deps) {   // deps = { db() -> the table owner_asks,
     if (b.answer === 'change' && !note) return no('note', 'Say in a few words what to change.');
     const day = r.answer == null ? ((await dated([{ id, ...s }]))[0] || {}).posts || s.posts : s.posts;   // a yes that comes late is a yes for the day the card shows
     const w = await db.prepare('UPDATE owner_asks SET answer = ?2, answered_at = ?3, body = ?5 WHERE id = ?1 AND answer IS NULL AND body = ?4').bind(id, b.answer === 'yes' ? 'yes' : 'change: ' + note, iso(), r.body, JSON.stringify({ ...s, posts: day })).run();
-    return json({ ok: true, stored: !!(w.meta && w.meta.changes), channel: s.channel, posts: day });
+    return json({ ok: true, stored: !!(w.meta && w.meta.changes), channel: s.channel, draft: !!s.draft, posts: day });
   }
   // the draft film. An iPhone plays a film only when it can ask for a part of it
   async function file(request, u) {
@@ -73,7 +75,7 @@ export function stories(env, deps) {   // deps = { db() -> the table owner_asks,
   // for the studio: every story with its answer (the run that asks prints it locked)
   async function list() { const l = (await (await deps.db()).prepare("SELECT id, body, created, answer, answered_at FROM owner_asks WHERE id LIKE 'story-%' ORDER BY created DESC LIMIT 60").all()).results || [];
     const now = await dated(l.filter((r) => r.answer == null).map((r) => ({ id: r.id, ...bodyOf(r) }))), d = Object.fromEntries(now.map((a) => [a.id, a]));
-    return json({ stories: l.map((r) => { const b = { ...bodyOf(r), ...(d[r.id] || {}) }; return { id: r.id, channel: b.channel, title: b.question, version: b.ver, posts: b.posts, due: b.due || null, late: b.late || null, answer: r.answer, at: r.answered_at }; }) }); }
+    return json({ stories: l.map((r) => { const b = { ...bodyOf(r), ...(d[r.id] || {}) }; return { id: r.id, channel: b.channel, title: b.question, version: b.ver, draft: !!b.draft, posts: b.posts, due: b.due || null, late: b.late || null, answer: r.answer, at: r.answered_at }; }) }); }
   async function api(request, p) {
     try { const u = new URL(request.url); if (!env.DB) return no('unavailable', 'The stories could not load right now.', 503);
       if (request.method === 'GET') return p === '/api/stories' ? await list() : p === '/api/stories/file' ? await file(request, u) : no('not-found', 'Not found.', 404);

@@ -1,6 +1,7 @@
 // Stories he approves before a film is made (client, 1 Jan 2027). About 2 minutes a run. Keep the files outside the repository: it is public; they travel in a box only the app can open.
-//   node scripts/stories.mjs load <folder>    the folder holds story.json and the draft film it names in "file" (a simple layout: MP4 with sound, upright, up to 8 MB)
-//        story.json: { "id": "story-c3-mirror", "channel": "c3", "title": "Half a face", "takeaway": "one sentence: what stays with the viewer", "posts": "2027-01-12T13:00:00+05:30",
+//   node scripts/stories.mjs load <folder>    the folder holds story.json and, if it names one in "file", the draft film (a simple layout: MP4 with sound, upright, up to 8 MB).
+//        Without a film the card asks "Make a draft"; with it "Make it", and then "posts" is needed. "making": true without a film = "The draft is being made", he can only ask for a change
+//        story.json: { "id": "story-c3-mirror", "channel": "c3", "title": "Half a face", "takeaway": "one sentence: what stays with the viewer (may be left out)", "posts": "2027-01-12T13:00:00+05:30",
 //                      "scenes": [{ "at": "0 to 4 s", "name": "The window", "text": "what we see and hear", "say": "the spoken words, if any" }], "sources": "text behind the Sources line", "file": "draft.mp4" }
 //        posts = the day and time we recommend: a posting day of the channel, at least two days away. The card asks for the answer two days before. No answer by then = it shows the next free posting day by itself;
 //        nothing is ever made because of silence. Only after "yes" is the final film made, and that film needs its own OK. The draft line on the card ("Layout only") is the app's.
@@ -21,7 +22,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const [cmd, a] = process.argv.slice(2);
   if (cmd === 'load' && a) await send(readStory(a)); else if (cmd === 'remove' && a) await send(pack({ story: true, id: a, remove: true }));
   else if (cmd === 'list') { const k = newKey(), r = await run({ cmd: 'stories' }, k.pub), m = /STORIES ([A-Za-z0-9+/=]{80,})/.exec(r.log); if (!m) throw new Error('no answer, run ' + r.id);
-    for (const s of JSON.parse(unlock(Buffer.from(m[1], 'base64'), k.pem)).stories) console.log(`${s.id} | ${s.channel} | ${s.title} | version ${s.version} | posts ${s.posts}${s.late ? ' (moved from ' + s.late.slice(0, 10) + ', no answer in time)' : ''} | ${s.answer ? s.answer + ' | ' + s.at : 'no answer yet'}`); }
+    for (const s of JSON.parse(unlock(Buffer.from(m[1], 'base64'), k.pem)).stories) console.log(`${s.id} | ${s.channel} | ${s.title} | version ${s.version} | ${s.draft ? 'with draft' : 'story only'} | posts ${s.posts || 'no day yet'}${s.late ? ' (moved from ' + s.late.slice(0, 10) + ', no answer in time)' : ''} | ${s.answer ? s.answer + ' | ' + s.at : 'no answer yet'}`); }
   else if (cmd === 'run-list') { if (!goodKey(process.env.TAG)) { console.log('no key'); process.exit(1); } const r = await fetch(SITE + '/api/stories', { headers: H('application/json') }); if (!r.ok) { console.log('the app answered ' + r.status); process.exit(1); } console.log('STORIES ' + lock(await r.text(), process.env.TAG).toString('base64')); }
   else { console.log('load <folder> | remove <id> | list'); process.exit(1); }
 }
