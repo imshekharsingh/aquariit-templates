@@ -6,7 +6,7 @@
  "fps": 60,
  "grain": 4,
  "vignette": true,
- "cover": 1.2,
+ "cover": 1.75,
  "voice": {
   "text": "Why does your search flip to the wrong results? The right answer shows up, then it's gone. Your app asked twice, and the older answer came last. The fix: abort the old request. Now only the newest answer counts. Works on search, filters and maps.",
   "voice": "af_heart",
@@ -135,7 +135,7 @@
   "moves": [
    [
     0,
-    1,
+    1.6,
     "the rows flip"
    ],
    [
@@ -152,6 +152,11 @@
     12.954,
     14.341,
     "the old bar stops, the cat rows stay"
+   ],
+   [
+    16.237,
+    17.537,
+    "cat is typed once more, the cat rows hold"
    ]
   ]
  }

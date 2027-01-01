@@ -64,12 +64,12 @@ body::before{content:"";position:absolute;inset:0;background:radial-gradient(110
     A = { leave: WORDS[HOOK_N].s - LEAD - .5, shows: at('shows'), gone: at('gone'), app: at('app') - .3, twice: at('twice'), last: at('last'), fix: at('the', 4) - .05, now: at('now') - .1, newest: at('newest'), works: at('works'), end: WORDS[WORDS.length - 1].e };
     A.fix = at('fix') - .25; A.code = A.fix + .3;
     // typing runs: [clear, c, a, t] and what the list shows: [time, 0 none | 1 cats | 2 cars]
-    var r2 = A.leave - .3, r3 = A.app + .15, r4 = A.now - .35;
-    TY = [[r2, r2 + .16, r2 + .3, r2 + .46], [r3, r3 + .3, r3 + .5, r3 + .95], [r4, r4 + .16, r4 + .32, r4 + .66]];
-    EV = [[0, 1], [.7, 2], [r2, 0], [Math.min(r2 + .85, A.shows), 1], [A.gone + .12, 2], [r3, 0], [A.twice + .25, 1], [A.last + .1, 2], [r4, 0], [r4 + 1.18, 1]];
+    var r2 = A.leave - .3, r3 = A.app + .15, r4 = A.now - .35, r5 = A.works + .45;
+    TY = [[r2, r2 + .16, r2 + .3, r2 + .46], [r3, r3 + .3, r3 + .5, r3 + .95], [r4, r4 + .16, r4 + .32, r4 + .66], [r5, r5 + .2, r5 + .42, r5 + .7]];
+    EV = [[0, 1], [1.3, 2], [r2, 0], [Math.min(r2 + .85, A.shows), 1], [A.gone + .12, 2], [r3, 0], [A.twice + .25, 1], [A.last + .1, 2], [r4, 0], [r4 + 1.18, 1], [r5, 0], [r5 + 1.15, 1]];
     RUN = [[TY[1][2], A.last + .1, TY[1][3], A.twice + .25, 0], [TY[2][2], TY[2][2] + 1.9, TY[2][3], r4 + 1.18, 1]];
     DUR = Math.min(25.9, Math.max(15, A.end + 1)); window.DURATION = DUR;
-    window.COVER = 1.2;
+    window.COVER = 1.75;
     window.HOLDS = [[DUR - 1, DUR, 'keep frame: the cat rows stand, the code stays']];
     PH = []; var cur = [];
     WORDS.forEach(function(w, i){ cur.push(i); if (/[.?!]$/.test(w.d) || i === WORDS.length - 1) {
@@ -78,7 +78,7 @@ body::before{content:"";position:absolute;inset:0;background:radial-gradient(110
       cur = []; } });
     window.CALM = { dur: DUR, beats: [[0, A.fix - .1, 'the right rows stand, then flip to the wrong ones'], [A.fix - .1, A.now - .1, 'the fix: abort the old request'], [A.now - .1, DUR, 'the right rows stay']],
       steps: [[0, A.fix - .1, 'loop'], [A.fix - .1, A.now - .1], [A.now - .1, DUR, 'loop']],
-      moves: [[0, 1, 'the rows flip'], [A.app, A.last + .5, 'two bars: ca and cat'], [A.code, A.code + .98, 'the code is typed'], [A.now, A.newest + .6, 'the old bar stops, the cat rows stay']] };
+      moves: [[0, 1.6, 'the rows flip'], [A.app, A.last + .5, 'two bars: ca and cat'], [A.code, A.code + .98, 'the code is typed'], [A.now, A.newest + .6, 'the old bar stops, the cat rows stay'], [A.works + .4, A.works + 1.7, 'cat is typed once more, the cat rows hold']] };
     buildCues();
   }
   function typed(t){ var s = 'cat'; TY.forEach(function(q){ if (t >= q[0]) s = t >= q[3] ? 'cat' : t >= q[2] ? 'ca' : t >= q[1] ? 'c' : ''; }); return s; }
