@@ -19780,5 +19780,35 @@
    "image": "scripts/cover/art/showreel-story-27-rain.jpg"
   },
   "askNote": "Please play this one with sound: recorded rain and a soft live piano."
+ },
+ "showreel-story-28-bite": {
+  "channel": "story",
+  "title": "My sister steals my first bite",
+  "note": "1 Jan 2027: made by thread 'Run One Last Thing'. The client approved the story and its draft in the app; the finished film uploads only on a second approval. Hidden until it is rendered and looked at.",
+  "postOn": "2027-01-15",
+  "postAt": "13:00",
+  "hidden": true,
+  "aiLabel": false,
+  "caption": "My sister always steals my first bite.\n\nA short animated story about two children and one hot bowl of soup.\n\nFollow for short stories about people who care and don't know how to say it.\nWho did this for you without ever saying why?",
+  "concept": "One Last Thing Nº 28: a boy is about to eat his steaming soup, and his big sister takes the spoon and eats the first bite. He is furious, then he laughs when she burns herself. With watering eyes she blows on the soup, tastes it again and hands him the spoon: \"So I never get burnt.\"",
+  "hashtags": [
+   "#animatedshort",
+   "#shortstory",
+   "#siblings",
+   "#animation",
+   "#shortfilm"
+  ],
+  "keywords": [
+   "animated short film",
+   "short animated story",
+   "brother and sister",
+   "small acts of love",
+   "sibling story",
+   "heartwarming short film"
+  ],
+  "cover": {
+   "image": "scripts/cover/art/showreel-story-28-bite.jpg"
+  },
+  "askNote": "Please play this one with sound: spoon, steam and breath are recordings, with a soft live piano."
  }
 }
