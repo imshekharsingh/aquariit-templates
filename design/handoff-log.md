@@ -8,6 +8,14 @@ Format (at most 6 lines):
 
 - The client asked for quality over quantity. Days, 1 PM: Sun 3 Jan heating (the red glove stands in), Wed 6 Is this your cat?, Fri 8 Grandad, Sun 10 "k.". Every other finished film is hidden and has no day; this replaces the days in the entry below.
 
+## 1 Jan 2027 ~2:10 PM IST · claude/saturday-2jan · Small update: reserve films, story answers also reach the app's thread
+- Evening reserve: web 133, Aquarii 6 (both approved, their day's other film went up). Answers to story cards go to the channel's inbox and the app's.
+
+## 1 Jan 2027 ~1:20 PM IST · claude/saturday-2jan · No late alert for a film set aside without a day
+- From the uploads thread, after a false alert for re.toggle 9. A hidden film without a day stays quiet; a film hidden by mistake on its own day still alerts. Uploads unchanged.
+## 1 Jan 2027 ~1:55 PM IST · claude/project-thread-oy02ej · Web: 175, 176 and 177 wait for numbers
+- The client asked why web was planned to 8 Jan: films are improved as results come in. The three queue files carry `"ready": false`, so nothing draws on Saturday. 175 waits for 97 at 48 h (Mon 4 Jan, 2 PM), 176 and 177 for 174 at 48 h (Tue 5 Jan, 8:30 PM). Each then gets one improvement and `ready` is taken out. Stand-ins hold the days: 110, 158, 149.
+
 ## 1 Jan 2027 ~12:45 PM IST · claude/project-thread-oy02ej · Web: new film 177 (progress bar that runs backwards) queued for Fri 8 Jan
 - showreel-177-barback, hidden: at every new photo the number says 0 % while the bar runs back from full; `transition: none` on that step. CSS and the caption's JS tried in Chromium 159 and WebKitGTK 2.52. Rough passed; shortened to 20 s as asked.
 - Queue file draws it after Saturday's early release. Until the finished film is passed, 149 keeps the slot.

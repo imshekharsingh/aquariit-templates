@@ -15804,8 +15804,8 @@
  },
  "showreel-133-easyslide": {
   "channel": "web",
-  "postOn": "2027-01-01",
-  "postAt": "14:00",
+  "postOn": null,
+  "postAt": null,
   "hidden": false,
   "caption": "You want 21°, you get 24°, because your finger was hiding the number 🌡️ Three small motions fix that.\n\n1. The number rises above your finger, so your finger doesn't hide it\n.value { transition: translate .25s, scale .25s; }\n.slider:active .value { translate: 0 -76px; scale: 3.4; }\n\n2. The knob clicks into whole steps\n<input type=\"range\" min=\"16\" max=\"26\" step=\"1\">\n\n3. Pull past the end: it gives a little, then springs back when you let go\n.knob { transition: translate .4s cubic-bezier(.3, 1.6, .6, 1); }\nThe pull itself needs a few lines of JavaScript: move the knob less and less, the further the finger goes.\n\nKeep the real input under your own design, so the arrow keys still work.\n\nSource: MDN, input type=\"range\".\n\nSend these to whoever built your slider.\n\nFollow for a one-line fix every day.\nWhich slider annoys you most? 👇",
   "aiLabel": false,
@@ -15848,8 +15848,7 @@
    "line": "You want 21 degrees and get 24, because your finger hides the number. Three small motions fix it. Please play it with sound. Looked at 29 Dec, 3:02 PM IST.",
    "by": "coordinator 29 Dec 15:02 IST (frames)",
    "at": "2026-12-29T09:55:00Z"
-  },
-  "standsInFor": "showreel-150-hiddendegree"
+  }
  },
  "showreel-toggle-37-sketch-lamp": {
   "channel": "toggle",
@@ -16908,8 +16907,8 @@
  "showreel-aquarii-6-padlock": {
   "channel": "aquarii",
   "title": "Does the padlock mean it's safe?",
-  "postOn": "2027-01-01",
-  "postAt": "13:00",
+  "postOn": null,
+  "postAt": null,
   "aiLabel": false,
   "igAiLabel": true,
   "caption": "Does the padlock mean a website is safe?\n\nIt means one good thing: what you send is sealed, so nobody can read along on the way. It does not tell you who is at the other end. Scam websites have a padlock too.\n\nSo before you type a password or a card number, read the address letter by letter. A zero in place of an o is enough to land in the wrong shop.\n\nWant people to trust your own website? Message us your link and we'll tell you what to fix first.\n\nFollow for what goes on behind the websites and apps you use, in plain words.",
@@ -16955,8 +16954,7 @@
    "at": "2026-12-29T07:57:42Z"
   },
   "askNote": "Play it with sound; the studio can only measure sound, not hear it.",
-  "hidden": false,
-  "standsInFor": "showreel-aquarii-6b-which-scam"
+  "hidden": false
  },
  "showreel-aquarii-6b-which-scam": {
   "channel": "aquarii",
