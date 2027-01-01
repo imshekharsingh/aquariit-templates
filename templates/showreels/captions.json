@@ -17729,7 +17729,8 @@
    "at": "2026-12-29T09:57:00Z"
   },
   "askNote": "Play it with sound; the studio can only measure sound, not hear it.",
-  "hidden": false
+  "hidden": false,
+  "standsInFor": "showreel-aquarii-15-two-codes"
  },
  "showreel-142-whichcancel": {
   "channel": "web",
@@ -19337,5 +19338,97 @@
    "wordsPerS": 2.4
   },
   "askNote": "New film for Sunday 3 Jan: one search screen, one fault, one fix, like our best ones. The bike computer only goes up if you do not approve this one. Please play it with sound."
+ },
+ "showreel-aquarii-15-two-codes": {
+  "channel": "aquarii",
+  "title": "Which one pays the thief?",
+  "postOn": "2027-01-10",
+  "postAt": "13:00",
+  "aiLabel": false,
+  "igAiLabel": true,
+  "caption": "Which one pays the thief?\n\nThe one on the right. It's a sticker, stuck over the shop's own code. In January 2025 it happened to over a dozen shopkeepers in Khajuraho, Madhya Pradesh (Free Press Journal).\n\nBefore you pay with a code:\n1. Look for a sticker on top of another code.\n2. Read the name your phone shows.\n3. A different name? Ask first. Many honest shops are paid under the owner's own name.\n\nAlready paid the wrong person? In India, call 1930 or report it at cybercrime.gov.in as quickly as you can, and tell your bank.\n\nSend this to someone who pays by phone every day.\n\nHave a website and want to know if it's safe? Message us your link.\n\nFollow for what goes on behind the websites and apps you use, in plain words.",
+  "concept": "Aquarii Technologies: two payment codes stand on a tea stall's counter and one of them is a thief's sticker. A pen drawing peels it off and shows what gives it away: the name on the phone before you pay.",
+  "about": "Two payment codes stand on a tea stall's counter and one of them is a thief's sticker. A pen drawing peels it off and shows what gives it away: the name on the phone before you pay.",
+  "hashtags": [
+   "#qrcode",
+   "#upi",
+   "#scamawareness",
+   "#onlinesafety",
+   "#phonetips"
+  ],
+  "keywords": [
+   "fake QR code",
+   "QR code scam",
+   "UPI fraud",
+   "check the name before you pay",
+   "QR sticker scam",
+   "payment safety"
+  ],
+  "sources": [
+   "https://www.freepressjournal.in/amp/bhopal/fraudsters-replace-qr-codes-of-dozens-shopkeepers-to-redirect-payment-in-their-bank-accounts-in-mps-khajuraho",
+   "https://npci.org.in/what-we-do/upi/upi-safety-shield",
+   "https://financialservices.gov.in/beta/page/csft"
+  ],
+  "noReminder": true,
+  "style": {
+   "lengthS": 16.3,
+   "hero": "Two payment codes stand on a tea stall's counter and one of them is a thief's sticker",
+   "look": "pen drawing on cream paper, navy ink, orange for orders and problems, light blue for other visitors"
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-aquarii-15-two-codes.jpg"
+  },
+  "looked": {
+   "ok": true,
+   "line": "Passed 1 Jan 2027: the large phone with the wrong name is exactly right; looked at in stills, not heard.",
+   "by": "the coordinator, 1 Jan (picture, not sound)",
+   "at": "2027-01-01T05:58"
+  },
+  "askNote": "Play it with sound; the studio can only measure sound, not hear it."
+ },
+ "showreel-aquarii-16-strong-password": {
+  "channel": "aquarii",
+  "title": "Is this a strong password?",
+  "postOn": "2027-01-11",
+  "postAt": "13:00",
+  "aiLabel": false,
+  "igAiLabel": true,
+  "caption": "Pa55w0rd! Is this a strong password?\n\nIt looks clever. But a 5 for the s and a 0 for the o are swaps lots of people make, and thieves try them too. That's what Britain's National Cyber Security Centre says.\n\nBetter:\n1. Pick three random words. Not the ones in this film.\n2. Use each password for one website only.\n3. Too many to remember? An app called a password manager keeps them for you.\n4. For your email and your bank, turn on the second sign-in step as well.\n\nSend this to someone whose password ends in a !\n\nHave a website and want to know if it's safe? Message us your link.\n\nFollow for what goes on behind the websites and apps you use, in plain words.",
+  "concept": "Aquarii Technologies: a word lock reads Pa55w0rd! and looks strong, until its clever signs turn back into plain letters and it springs open. A pen drawing shows why three random words are the better choice.",
+  "about": "A word lock reads Pa55w0rd! and looks strong, until its clever signs turn back into plain letters and it springs open. A pen drawing shows why three random words are the better choice.",
+  "hashtags": [
+   "#passwords",
+   "#onlinesafety",
+   "#cybersecurity",
+   "#phonetips",
+   "#passwordmanager"
+  ],
+  "keywords": [
+   "strong password",
+   "three random words",
+   "password tips",
+   "weak passwords",
+   "password manager",
+   "online safety"
+  ],
+  "sources": [
+   "https://www.ncsc.gov.uk/blog-post/the-logic-behind-three-random-words"
+  ],
+  "noReminder": true,
+  "style": {
+   "lengthS": 16.4,
+   "hero": "A word lock reads Pa55w0rd! and looks strong, until its clever signs turn back into plain letters and it springs open",
+   "look": "pen drawing on cream paper, navy ink, orange for orders and problems, light blue for other visitors"
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-aquarii-16-strong-password.jpg"
+  },
+  "looked": {
+   "ok": true,
+   "line": "Passed 1 Jan 2027: the old letters tumbling out are a lovely moment; looked at in stills, not heard.",
+   "by": "the coordinator, 1 Jan (picture, not sound)",
+   "at": "2027-01-01T06:13"
+  },
+  "askNote": "Play it with sound; the studio can only measure sound, not hear it."
  }
 }

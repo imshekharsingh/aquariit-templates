@@ -8,6 +8,9 @@ Format (at most 6 lines):
 
 - The client asked for quality over quantity. Days, 1 PM: Sun 3 Jan heating (the red glove stands in), Wed 6 Is this your cat?, Fri 8 Grandad, Sun 10 "k.". Every other finished film is hidden and has no day; this replaces the days in the entry below.
 
+## 1 Jan 2027 ~12:25 PM IST · claude/story-ok · Aquarii 15 (two codes) Sun 10 Jan, 16 (strong password) Mon 11 Jan, 1 PM
+- Film 12 stands in for 15. Film 5 stays the stand-in for 13 on 6 Jan; once 13 has its OK, 5 moves to 11 Jan as the stand-in for 16.
+
 ## 1 Jan 2027 ~12:10 PM IST · claude/story-ok · App: story cards with the draft, the day and "approve by" (replaces the rough version of this morning)
 - For Tech, Turns Out and One Last Thing. Card: the draft film ("Layout only. The real look comes in the final film."), the day we recommend, the last day for the answer (two days before), the story, "Make it" / "Change this". No answer in time = it shows the channel's next free posting day; silence makes and posts nothing. The finished film keeps its own OK.
 - How to hand one in: scripts/stories.mjs (story.json with "posts" and the draft MP4, outside the repo). Days: storyDays in src/stories.js, no timer. Test: scripts/qa/stories-test.mjs.
