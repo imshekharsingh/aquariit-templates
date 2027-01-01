@@ -40,7 +40,7 @@ export function stories(env, deps) {   // deps = { db() -> the table owner_asks,
       if (posts - LEAD <= Date.parse(iso())) return no('posts', 'The recommended day must leave two days for the answer.'); if (days.length && !days.includes(WD[new Date(posts + 198e5).getUTCDay()])) return no('posts', 'The channel does not post on that day of the week.'); }
     const sources = m.sources == null || m.sources === '' ? null : str(m.sources, 4000); if (m.sources && !sources) return no('sources', 'The sources are too long.');
     if (film) await env.REELS.put(storyFile(id, m.version), file, { httpMetadata: { contentType: 'video/mp4' } });
-    const body = JSON.stringify({ question: title, why, kind: 'story', draft: film, making: !film && m.making === true, posts: m.posts || null, days, channel: m.channel, ver: m.version, scenes, sources });
+    const body = JSON.stringify({ question: title, why, kind: 'story', draft: film, making: !film && m.making === true, posts: m.posts || null, days, channel: m.channel, ver: m.version, scenes, note: str(m.note, 300), sources });
     // the same version again keeps an answer; another version asks again
     await db.prepare('INSERT INTO owner_asks (id, body, created) VALUES (?1, ?2, ?3) ON CONFLICT(id) DO UPDATE SET body = excluded.body' + (old.ver === m.version ? '' : ', created = excluded.created, answer = NULL, answered_at = NULL')).bind(id, body, iso()).run();
     if (old.ver && old.ver !== m.version) await drop(old, id);

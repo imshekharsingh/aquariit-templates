@@ -2,7 +2,7 @@
 //   node scripts/stories.mjs load <folder>    the folder holds story.json and, if it names one in "file", the draft film (a simple layout: MP4 with sound, upright, up to 8 MB).
 //        Without a film the card asks "Make a draft"; with it "Make it", and then "posts" is needed. "making": true without a film = "The draft is being made", he can only ask for a change
 //        story.json: { "id": "story-c3-mirror", "channel": "c3", "title": "Half a face", "takeaway": "one sentence: what stays with the viewer (may be left out)", "posts": "2027-01-12T13:00:00+05:30",
-//                      "scenes": [{ "at": "0 to 4 s", "name": "The window", "text": "what we see and hear", "say": "the spoken words, if any" }], "sources": "text behind the Sources line", "file": "draft.mp4" }
+//                      "scenes": [{ "at": "0 to 4 s", "name": "The window", "text": "what we see and hear", "say": "the spoken words, if any" }], "note": "one line shown as Good to know (may be left out)", "sources": "text behind the Sources line", "file": "draft.mp4" }
 //        posts = the day and time we recommend: a posting day of the channel, at least two days away. The card asks for the answer two days before. No answer by then = it shows the next free posting day by itself;
 //        nothing is ever made because of silence. Only after "yes" is the final film made, and that film needs its own OK. The draft line on the card ("Layout only") is the app's.
 //        Loading the same story again changes nothing; a changed story asks him again. The id shows in public: keep it short and neutral.
