@@ -1,7 +1,7 @@
 """Still scenes for the picture posts, in the film's own shop. python scenes.py lum|id [names]. Then slides.py inks them and sets the words."""
 import sys,os,json,math,random
 MODE=sys.argv[1]; WANT=sys.argv[2:]; PEN=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/'+'aquarii-busiest-day/'; sys.argv=['x',MODE,'0','1','1']
-__file__=PEN+'world.py'; exec(open(PEN+'world.py').read().split("s.cycles.use_animated_seed=False")[0])
+__file__=PEN+'world.py'; exec(open(PEN+'world.py').read().replace("word('yourwebsite.com',(0,-.075,2.24),.40","word('your website',(0,-.075,2.24),.46").split("s.cycles.use_animated_seed=False")[0])
 s.cycles.use_animated_seed=False; s.render.resolution_x,s.render.resolution_y=(540,675) if LUM else (1440,1800); s.render.resolution_percentage=100
 if LUM: s.cycles.samples=16
 ALL=lambda:list(OB.values()); BASE=[o for o in ALL()]; NB=lambda *n:[o for o in ALL() if NAME[o.pass_index] in n]
