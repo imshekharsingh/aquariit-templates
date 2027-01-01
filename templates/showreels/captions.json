@@ -19750,5 +19750,35 @@
    "wordsPerS": 2.3
   },
   "askNote": "New film for Friday 8 Jan: one upload, a bar that runs backwards at every new photo, one fix. Please play it with sound."
+ },
+ "showreel-story-27-rain": {
+  "channel": "story",
+  "title": "Grandpa likes the rain",
+  "note": "1 Jan 2027: made by thread 'Run One Last Thing'. The client approved the story and its draft in the app; the finished film uploads only on a second approval. Hidden until it is rendered and looked at.",
+  "postOn": "2027-01-13",
+  "postAt": "13:00",
+  "hidden": true,
+  "aiLabel": false,
+  "caption": "Grandpa always says he likes the rain.\n\nA short animated story about two people and one small umbrella.\n\nFollow for short stories about people who care and don't know how to say it.\nWho always gave you the dry side?",
+  "concept": "One Last Thing Nº 27: Grandpa holds the small umbrella over her, gets soaked and always says he likes the rain. She sees it, moves the umbrella over him and dances in the rain: \"So do I.\" He laughs, pulls her close, and they share it home.",
+  "hashtags": [
+   "#animatedshort",
+   "#shortstory",
+   "#grandpa",
+   "#animation",
+   "#shortfilm"
+  ],
+  "keywords": [
+   "animated short film",
+   "short animated story",
+   "grandpa and granddaughter",
+   "small acts of love",
+   "family story",
+   "heartwarming short film"
+  ],
+  "cover": {
+   "image": "scripts/cover/art/showreel-story-27-rain.jpg"
+  },
+  "askNote": "Please play this one with sound: recorded rain and a soft live piano."
  }
 }
