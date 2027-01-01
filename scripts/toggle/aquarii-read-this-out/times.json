@@ -1,0 +1,294 @@
+{
+ "scenes": [
+  {
+   "scene": "codekey",
+   "line": 0,
+   "at": 0.12,
+   "d": 0.93,
+   "w": [
+    [
+     "would",
+     0.12
+    ],
+    [
+     "you",
+     0.26
+    ],
+    [
+     "read",
+     0.36
+    ],
+    [
+     "this",
+     0.5
+    ],
+    [
+     "out",
+     0.64
+    ]
+   ],
+   "from": 0,
+   "to": 1.25
+  },
+  {
+   "scene": "cut",
+   "line": 1,
+   "at": 1.6,
+   "d": 2.54,
+   "w": [
+    [
+     "they",
+     1.6
+    ],
+    [
+     "say",
+     1.82
+    ],
+    [
+     "its",
+     1.98
+    ],
+    [
+     "your",
+     2.16
+    ],
+    [
+     "bank",
+     2.22
+    ],
+    [
+     "four",
+     2.94
+    ],
+    [
+     "eight",
+     3.34
+    ],
+    [
+     "two",
+     3.74
+    ]
+   ],
+   "from": 1.25,
+   "to": 4.3333
+  },
+  {
+   "scene": "rest",
+   "line": 2,
+   "at": 4.69,
+   "d": 2.33,
+   "w": [
+    [
+     "every",
+     4.69
+    ],
+    [
+     "digit",
+     4.99
+    ],
+    [
+     "you",
+     5.17
+    ],
+    [
+     "read",
+     5.39
+    ],
+    [
+     "out",
+     5.57
+    ],
+    [
+     "cuts",
+     5.85
+    ],
+    [
+     "their",
+     6.11
+    ],
+    [
+     "key",
+     6.41
+    ]
+   ],
+   "from": 4.3333,
+   "to": 7.6667
+  },
+  {
+   "scene": "door",
+   "line": 3,
+   "at": 7.97,
+   "d": 1.34,
+   "w": [
+    [
+     "and",
+     7.97
+    ],
+    [
+     "it",
+     8.27
+    ],
+    [
+     "opens",
+     8.43
+    ],
+    [
+     "your",
+     8.65
+    ],
+    [
+     "account",
+     8.83
+    ]
+   ],
+   "from": 7.6667,
+   "to": 9.5
+  },
+  {
+   "scene": "never",
+   "line": 4,
+   "at": 9.86,
+   "d": 3.09,
+   "w": [
+    [
+     "hang",
+     9.86
+    ],
+    [
+     "up",
+     10.04
+    ],
+    [
+     "call",
+     10.52
+    ],
+    [
+     "the",
+     10.74
+    ],
+    [
+     "number",
+     10.88
+    ],
+    [
+     "on",
+     11.0
+    ],
+    [
+     "your",
+     11.24
+    ],
+    [
+     "card",
+     11.38
+    ],
+    [
+     "and",
+     11.84
+    ],
+    [
+     "never",
+     11.94
+    ],
+    [
+     "read",
+     12.08
+    ],
+    [
+     "that",
+     12.26
+    ],
+    [
+     "code",
+     12.42
+    ],
+    [
+     "out",
+     12.58
+    ]
+   ],
+   "from": 9.5,
+   "to": 14.9
+  }
+ ],
+ "caps": [
+  {
+   "from": 0,
+   "to": 1.25,
+   "lines": [
+    "Would you",
+    "{o:read this out?}"
+   ]
+  },
+  {
+   "from": 1.25,
+   "to": 2.88,
+   "lines": [
+    "They say",
+    "it's your bank."
+   ]
+  },
+  {
+   "from": 2.88,
+   "to": 4.3333,
+   "lines": [
+    "{o:Four.} {o:Eight.} {o:Two.}"
+   ]
+  },
+  {
+   "from": 4.3333,
+   "to": 5.79,
+   "lines": [
+    "Every digit",
+    "you read out"
+   ]
+  },
+  {
+   "from": 5.79,
+   "to": 7.32,
+   "lines": [
+    "{o:cuts their key.}"
+   ]
+  },
+  {
+   "from": 7.6667,
+   "to": 9.5,
+   "lines": [
+    "And it {o:opens}",
+    "{o:your account.}"
+   ]
+  },
+  {
+   "from": 9.5,
+   "to": 10.46,
+   "lines": [
+    "{b:Hang up.}"
+   ]
+  },
+  {
+   "from": 10.46,
+   "to": 11.78,
+   "lines": [
+    "Call the number",
+    "{b:on your card.}"
+   ]
+  },
+  {
+   "from": 11.78,
+   "to": 13.8,
+   "lines": [
+    "And {o:never read}",
+    "{o:that code out.}"
+   ]
+  },
+  {
+   "from": 13.8,
+   "to": 15.9,
+   "lines": [
+    "{b:Aquarii Technologies}"
+   ]
+  }
+ ],
+ "end": 14.9,
+ "frames": 179
+}

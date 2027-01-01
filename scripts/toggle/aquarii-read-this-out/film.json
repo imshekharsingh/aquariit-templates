@@ -1,0 +1,74 @@
+{
+ "pictures": "scenes21.py",
+ "lines": [
+  {
+   "scene": "codekey",
+   "say": "Would you read this out?",
+   "cap": [
+    [
+     "Would you",
+     "{o:read this out?}"
+    ]
+   ]
+  },
+  {
+   "scene": "cut",
+   "say": "They say it's your bank. Four. Eight. Two.",
+   "cap": [
+    [
+     "They say",
+     "it's your bank."
+    ],
+    [
+     "{o:Four.} {o:Eight.} {o:Two.}"
+    ]
+   ]
+  },
+  {
+   "scene": "rest",
+   "say": "Every digit you read out cuts their key.",
+   "cap": [
+    [
+     "Every digit",
+     "you read out"
+    ],
+    [
+     "{o:cuts their key.}"
+    ]
+   ],
+   "gap": 0.95
+  },
+  {
+   "scene": "door",
+   "say": "And it opens your account.",
+   "cap": [
+    [
+     "And it {o:opens}",
+     "{o:your account.}"
+    ]
+   ]
+  },
+  {
+   "scene": "never",
+   "say": "Hang up. Call the number on your card. And never read that code out.",
+   "cap": [
+    [
+     "{b:Hang up.}"
+    ],
+    [
+     "Call the number",
+     "{b:on your card.}"
+    ],
+    [
+     "And {o:never read}",
+     "{o:that code out.}"
+    ]
+   ]
+  }
+ ],
+ "tail": 1.95,
+ "hold": 0.7,
+ "last": [
+  "{b:Aquarii Technologies}"
+ ]
+}
