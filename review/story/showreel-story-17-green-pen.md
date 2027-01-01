@@ -2,7 +2,7 @@
 
 IDEA: "I cried on the train once." The man opposite turns his crossword to her; one word is missing: "It gets ______." She writes BETTER, in green. After that it happens every morning ("You are ENOUGH"). She thinks he can't finish them, until she sees him rub out a word he had already written: "You are not ALONE". One day he sits there in tears with no crossword. She gives him hers: "It gets ______." He knew the word.
 STEP: a new story under the old name. The client sent the first version back on 30 Dec, 22:51 IST: "Didn't find any emotional anchor here." Found: nobody was in the picture for 22 seconds and nobody needed anything.
-BEFORE: a story in the direction of 29 Dec (two people, one misunderstanding, a kind turn). Is this your cat? keeps this day until this film is approved.
+BEFORE: a story in the direction of 29 Dec (two people, one misunderstanding, a kind turn). Look up keeps this day until this film is approved.
 Blender film (scripts/blender/story_word.py, 950 frames); it is rendered by blender.yml and put together by blender-finish.yml.
 COORDINATOR: 1 Jan 2027, 6:07 AM IST: the finished film (54cb3a1ce364424a) passed from the picture sheets at two a second, not heard. In the app for approval.
 

@@ -1,7 +1,7 @@
 # Review: showreel-story-26-first-night (story, no date yet)
 
 IDEA: her first night living alone. Mum writes "In bed already, love", and we see her in a parked car, in a bobble hat, under a tartan blanket. When the pipes knock, Mum nearly runs up, and then writes "Pipes do that. Sleep now". The daughter sees the car from her window and doesn't say so; she asks "Are you warm enough, Mum?" and comes down with two mugs. "The seat goes right back." It was Mum's first night alone, too.
-STEP: passed as a moving version on 31 Dec, on pictures. First night alone (Nº 13) told again: that one opened on a map with two tiny faces. Planned for Tue 12 Jan, some days after Wrong number, because both are messages at night.
+STEP: passed as a moving version on 31 Dec, on pictures. First night alone (Nº 13) told again: that one opened on a map with two tiny faces. No date; not drawn in full until the channel's direction is settled, and some days after Wrong number, because both are messages at night.
 Blender film (scripts/blender/story_car.py, 893 frames); it is rendered by blender.yml and put together by blender-finish.yml.
 
 NOBODY HAS LISTENED TO THIS REEL. Its sound was placed and checked on meters only: please play it with sound on before approving.

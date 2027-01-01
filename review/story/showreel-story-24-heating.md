@@ -4,7 +4,7 @@ IDEA: "He always turns the heating down." She thinks he doesn't care that she is
 STEP: passed as a moving version on 31 Dec, on stills. Full film rendered and stored 31 Dec; looked at one frame a second and passed by the coordinator the same day. In the app for approval.
 COORDINATOR: 31 Dec 2026, 7:12 PM IST: looked at one frame a second of the finished film (5ded315ecca784d0, hash as named by the thread) and the cover. Pictures and words pass. Sound judged by meters only, nobody has listened.
 Blue light is cold and lamp light is warm; the story can be followed with the words covered.
-STANDS IN: the red glove keeps Sun 3 Jan until this film is approved.
+STANDS IN: The gate for two keeps Sun 3 Jan until this film is approved.
 Blender film (scripts/blender/story_heat.py, 825 frames); it is rendered by blender.yml and put together by blender-finish.yml.
 
 NOBODY HAS LISTENED TO THIS REEL. Its sound was placed and checked on meters only: please play it with sound on before approving.

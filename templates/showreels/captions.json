@@ -10634,7 +10634,7 @@
  "showreel-story-17-green-pen": {
   "channel": "story",
   "title": "One word was missing",
-  "note": "30 Dec 2026: a new story under the old name; the client sent the first version (The green pen) back on 30 Dec: no emotional anchor. Made by thread 'Run One Last Thing', which sends the video, cover and words. Uploads only on the client's approval in the app. Is this your cat? keeps this day until this film is approved. Nobody has listened to it yet: play it with sound.",
+  "note": "30 Dec 2026: a new story under the old name; the client sent the first version (The green pen) back on 30 Dec: no emotional anchor. Made by thread 'Run One Last Thing', which sends the video, cover and words. Uploads only on the client's approval in the app. Look up keeps this day until this film is approved. Nobody has listened to it yet: play it with sound.",
   "postOn": "2027-01-06",
   "postAt": "13:00",
   "hidden": false,
@@ -12309,7 +12309,7 @@
   "channel": "story",
   "title": "The red glove",
   "note": "24 Dec 2026: made by thread 'Launch a storytelling channel', which sends the video, cover and words. Uploads only on the client's approval in the app.",
-  "postOn": "2027-01-03",
+  "postOn": "2027-01-07",
   "postAt": "13:00",
   "hidden": false,
   "aiLabel": false,
@@ -12339,8 +12339,7 @@
    "by": "coordinator",
    "at": "2026-12-25T01:12:00Z"
   },
-  "askNote": "Please play this one with sound. All its sounds are real recordings, and the studio could only check them on meters.",
-  "standsInFor": "showreel-story-24-heating"
+  "askNote": "Please play this one with sound. All its sounds are real recordings, and the studio could only check them on meters."
  },
  "showreel-story-13-first-night": {
   "channel": "story",
@@ -12417,7 +12416,7 @@
   "channel": "story",
   "title": "Is this your cat?",
   "note": "24 Dec 2026: made by thread 'Launch a storytelling channel', which sends the video, cover and words. Uploads only on the client's approval in the app.",
-  "postOn": "2027-01-06",
+  "postOn": "2027-01-05",
   "postAt": "13:00",
   "hidden": false,
   "aiLabel": false,
@@ -12447,14 +12446,13 @@
    "by": "coordinator 25 Dec 8:54 AM IST",
    "at": "2026-12-25T03:24:00Z"
   },
-  "askNote": "Please play this one with sound. All its sounds are real recordings, and the studio could only check them on meters.",
-  "standsInFor": "showreel-story-17-green-pen"
+  "askNote": "Please play this one with sound. All its sounds are real recordings, and the studio could only check them on meters."
  },
  "showreel-story-15-gate": {
   "channel": "story",
   "title": "The gate for two",
   "note": "25 Dec 2026: made by thread 'Run One Last Thing (ongoing)', which sends the video, cover and words. Uploads only on the client's approval in the app.",
-  "postOn": "2027-01-07",
+  "postOn": "2027-01-03",
   "postAt": "13:00",
   "hidden": false,
   "aiLabel": false,
@@ -12485,7 +12483,7 @@
    "by": "coordinator",
    "at": "2026-12-25T11:58:34Z"
   },
-  "standsInFor": "showreel-story-23-wrong-number"
+  "standsInFor": "showreel-story-24-heating"
  },
  "showreel-story-16-fridge": {
   "channel": "story",
@@ -13945,7 +13943,7 @@
   "channel": "story",
   "title": "Look up",
   "note": "27 Dec 2026: made by thread 'Run One Last Thing', which sends the video, cover and words. Uploads only on the client's approval in the app.",
-  "postOn": "2027-01-05",
+  "postOn": "2027-01-06",
   "postAt": "13:00",
   "hidden": false,
   "aiLabel": false,
@@ -13976,7 +13974,7 @@
    "at": "2026-12-28T01:30:00Z"
   },
   "askNote": "Please play this one with sound. It has a soft live piano at the end, and all its sounds are real recordings. The studio could only check them on meters.",
-  "standsInFor": "showreel-story-25-days"
+  "standsInFor": "showreel-story-17-green-pen"
  },
  "showreel-story-20-k": {
   "channel": "story",
@@ -14053,7 +14051,7 @@
  "showreel-story-22-grandad": {
   "channel": "story",
   "title": "Grandad breaks his phone every Sunday",
-  "note": "29 Dec 2026: made by thread 'Run One Last Thing', which sends the video, cover and words. Uploads only on the client's approval in the app. Look up keeps this day until this film is approved.",
+  "note": "29 Dec 2026: made by thread 'Run One Last Thing', which sends the video, cover and words. Uploads only on the client's approval in the app.",
   "postOn": "2027-01-04",
   "postAt": "13:00",
   "hidden": false,
@@ -14089,8 +14087,8 @@
  "showreel-story-23-wrong-number": {
   "channel": "story",
   "title": "Wrong number, every night",
-  "note": "29 Dec 2026: made by thread 'Run One Last Thing', which sends the video, cover and words. Uploads only on the client's approval in the app. The gate for two keeps this day until this film is approved.",
-  "postOn": "2027-01-07",
+  "note": "29 Dec 2026: made by thread 'Run One Last Thing', which sends the video, cover and words. Uploads only on the client's approval in the app.",
+  "postOn": "2027-01-12",
   "postAt": "13:00",
   "hidden": false,
   "aiLabel": false,
@@ -14125,7 +14123,7 @@
  "showreel-story-24-heating": {
   "channel": "story",
   "title": "Who turned the heating down?",
-  "note": "31 Dec 2026: made by thread 'Run One Last Thing', which sends the video, cover and words. Uploads only on the client's approval in the app. The red glove keeps this day until it is approved.",
+  "note": "31 Dec 2026: made by thread 'Run One Last Thing', which sends the video, cover and words. Uploads only on the client's approval in the app. The gate for two keeps this day until it is approved.",
   "postOn": "2027-01-03",
   "postAt": "13:00",
   "hidden": false,
@@ -14161,8 +14159,8 @@
  "showreel-story-25-days": {
   "channel": "story",
   "title": "Four hundred days",
-  "note": "31 Dec 2026: made by thread 'Run One Last Thing', which sends the video, cover and words. Uploads only on the client's approval in the app. Look up keeps this day until this film is approved. Nobody has listened to it yet: play it with sound.",
-  "postOn": "2027-01-05",
+  "note": "31 Dec 2026: made by thread 'Run One Last Thing', which sends the video, cover and words. Uploads only on the client's approval in the app. Nobody has listened to it yet: play it with sound.",
+  "postOn": "2027-01-09",
   "postAt": "13:00",
   "hidden": false,
   "looked": {
