@@ -65,7 +65,7 @@ const H = { 'Content-Type': 'application/json', 'X-Requested-With': 'reel', Cook
 if (ACTION === 'read') {
   const get = async (q) => { const r = await fetch(SITE + '/api/asks' + q, { headers: { Cookie: cookie } }); if (!r.ok) die(`could not read the list (HTTP ${r.status})`); return (await r.json()).asks || []; };
   const done = await get('?answered=1'), open = await get('');
-  for (const a of done) console.log(`ANSWER ${a.id} ${a.answered_at} ${JSON.stringify(a.answer)} | Q: ${a.question}${a.from ? ` | from: ${a.from}` : ''}`);
+  for (const a of done) console.log(/^story-/.test(a.id) ? `ANSWER ${a.id} ${a.answered_at} (a story: node scripts/stories.mjs list)` : `ANSWER ${a.id} ${a.answered_at} ${JSON.stringify(a.answer)} | Q: ${a.question}${a.from ? ` | from: ${a.from}` : ''}`);
   console.log(`${done.length} answered, waiting for Claude; ${open.length} still open in the app${open.length ? ': ' + open.map((a) => a.id).join(', ') : ''}`);
 }
 if (ACTION === 'read' || ACTION === 'feedback') {
@@ -266,7 +266,7 @@ if (ACTION === 'list' || ACTION === 'tidy' || ACTION === 'read') {
   const pvOld = pv.filter((p) => said.has(p.name) || !p.added || ageDays(p.added + 'T00:00:00+05:30') > 7);
   if (ACTION === 'list') {
     for (const a of open) console.log(`ASK ${a.id} ${a.created} ${a.channel || '-'} until ${a.until || '-'} ${JSON.stringify(a.question)}`);
-    for (const a of answered) console.log(`ANSWERED ${a.id} ${a.answered_at} ${JSON.stringify(a.answer)}`);
+    for (const a of answered) console.log(/^story-/.test(a.id) ? `ANSWERED ${a.id} ${a.answered_at}` : `ANSWERED ${a.id} ${a.answered_at} ${JSON.stringify(a.answer)}`);
     for (const f of fb.slice().sort((a, b) => (b.priority ? 1 : 0) - (a.priority ? 1 : 0))) if (f.state === 'done' && f.note) console.log(`REPLY ${f.id} done ${f.done_at} ${f.read_at ? 'read' : 'UNREAD'} ${JSON.stringify(f.text.slice(0, 80))}`); else console.log(`MESSAGE ${f.id} ${f.created} ${f.state} ${JSON.stringify(f.text.slice(0, 80))}`);
     for (const r of refs) console.log(`REF ${r.id} ${r.created} ${r.state} ${r.done_at || '-'} ${r.url || (r.file && r.file.name) || '-'}`);
     for (const c of cards) console.log(`CARD ${c.id} ${c.day} ${c.kind || 'audit'} ${JSON.stringify(c.title)}`);
@@ -275,7 +275,7 @@ if (ACTION === 'list' || ACTION === 'tidy' || ACTION === 'read') {
   if (ACTION === 'tidy' || ACTION === 'read') {
     let n = 0; const del = async (path, what) => { const r = await fetch(SITE + path, { method: 'DELETE', headers: H }); console.log(r.ok ? `✓ tidy: removed ${what}` : `✗ tidy: could not remove ${what} (HTTP ${r.status})`); n += r.ok ? 1 : 0; };
     for (const a of open) if (a.until && a.until < todayIST) await del('/api/asks/' + a.id, `ask ${a.id} (past ${a.until})`);
-    for (const a of answered) if (a.answered_at && ageDays(a.answered_at) > 3 ) await del('/api/asks/' + a.id, `answered ask ${a.id}`);
+    for (const a of answered) if (a.answered_at && ageDays(a.answered_at) > 3 && !/^story-/.test(a.id)) await del('/api/asks/' + a.id, `answered ask ${a.id}`);
     for (const f of fb) if (f.state === 'done' && f.note && !f.read_at && f.done_at && ageDays(f.done_at) > 2) {
       const r = await fetch(`${SITE}/api/feedback/${f.id}/read`, { method: 'POST', headers: H, body: '{}' }); console.log(r.ok ? `✓ tidy: reply ${f.id} marked read` : `✗ tidy: reply ${f.id} (HTTP ${r.status})`); n += r.ok ? 1 : 0; }
     for (const c of cards) if (c.day && ageDays(c.day + 'T00:00:00+05:30') > 2) await del('/api/cards/' + encodeURIComponent(c.id), `report ${c.id} (${c.day})`);

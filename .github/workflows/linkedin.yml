@@ -5,7 +5,7 @@ run-name: "LinkedIn posts ${{ inputs.cmd }} ${{ inputs.tag }}"
 on:
   workflow_dispatch:
     inputs:
-      cmd: { description: "key (the app's public key, to lock a box with) or load (hand a box to the app)", required: true, type: choice, options: [key, load] }
+      cmd: { description: "key (the app's public key, to lock a box with) or load (hand a box to the app)", required: true, type: choice, options: [key, load, stories] }
       tag: { description: "finds this run again", required: true, type: string }
       box: { description: "load only: the locked box, a git blob's id", required: false, type: string }
 permissions:
@@ -20,12 +20,15 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       BOX: ${{ inputs.box }}
       CMD: ${{ inputs.cmd }}
+      TAG: ${{ inputs.tag }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - if: inputs.cmd == 'key'
         run: node scripts/linkedin-load.mjs run-key
+      - if: inputs.cmd == 'stories'   # his answers to the stories (scripts/stories.mjs list), locked for the session that asked
+        run: node scripts/stories.mjs run-list
       - if: inputs.cmd == 'load'
         run: |
           [[ "$BOX" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::no box"; exit 1; }

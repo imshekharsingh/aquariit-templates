@@ -8,6 +8,9 @@ Format (at most 6 lines):
 
 - The client asked for quality over quantity. Days, 1 PM: Sun 3 Jan heating (the red glove stands in), Wed 6 Is this your cat?, Fri 8 Grandad, Sun 10 "k.". Every other finished film is hidden and has no day; this replaces the days in the entry below.
 
+## 1 Jan 2027 ~11 AM IST · thread "Studio app (ongoing)" · stories to approve before a film is made (for Sun 3 Jan)
+- Client: "let's find a way to finalize the storyline first before we make the video out of it". A story is a question of kind `story` in the one "Needs you" list: rough film first, takeaway, scenes, sources closed; "Yes, make it" / "Change this". src/stories.js, scripts/stories.mjs (load, remove, list), loaded locked through linkedin.yml. A changed story needs a new yes; the channel's inbox PR hears the id and yes/change only. Rough films live under c/li/, never v/.
+
 ## 1 Jan 2027 ~10:30 AM IST · thread "Studio app (ongoing)" · three films a week on three channels; Aquarii 9b
 - Client, 1 Jan: Tech Mon/Wed/Fri, Turns Out Tue/Thu/Sat, One Last Thing Wed/Fri/Sun (`cadence` in templates/studio/studio.json). A day off shows nothing on Today and no empty slot in the Calendar; the evening reserve holds no film of these channels. Web main + trial, re.toggle and Aquarii stay daily.
 - New: showreel-aquarii-9b-photo-stuck, Thu 7 Jan 1 PM, film 9 stands in. The film is drawn by Toggle film on claude/toytown-film.
