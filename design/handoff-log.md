@@ -8,6 +8,12 @@ Format (at most 6 lines):
 
 - The client asked for quality over quantity. Days, 1 PM: Sun 3 Jan heating (the red glove stands in), Wed 6 Is this your cat?, Fri 8 Grandad, Sun 10 "k.". Every other finished film is hidden and has no day; this replaces the days in the entry below.
 
+## 2 Jan 2027 ~00:50 IST · Run Turns Out (ongoing) · The tooth film's final drawing
+Scene scripts/blender/tooth.py (movements from tooth_moves.mjs, sound snd_story_tooth.py, words drawn into the pictures). Render: blender.yml, scene tooth, name c3-tooth, 322 frames, 10 samples, 16 parts, 8 at once (6.1 machine hours with one stretch drawn again). showreel-c3-tooth is passed and visible for Tue 12 Jan; the unfinished showreel-c3-dont-rinse left the app, its sources stay. sdf.sculpt has a new optional `lim` (no stray spikes); other scenes are unchanged.
+
+- 31 Dec (thread "Run Turns Out (ongoing)"): new film No 21, why the truck driver can't see you (showreel-c3-why-truck-blind, hidden, for Sun 3 Jan; once approved, oil fire moves to Thu 7 Jan and popcorn drops out): a place from above with small people, first film of this kind on the channel.
+- 31 Dec (thread "Run Turns Out (ongoing)"): new film No 22, don't rinse after brushing (showreel-c3-dont-rinse, hidden, for Wed 6 Jan; once approved it takes the clear tape film's place). Zip film (Sat 2 Jan): only its sound changed, clearer zip recordings.
+
 ## 2 Jan 2027 · claude/project-thread-bauu45 · One Last Thing Nº 28 "My sister steals my first bite" goes into the render queue
 - For Fri 15 Jan, 1 PM: 436 frames, 16 parts, 8 at once, from Sunday 3 Jan, 8 PM, after Nº 27. Hidden until it is rendered and looked at; then it needs the client's OK.
 - Blender lesson: use_persistent_data stays False in scenes that hide and show parts (hands came out with broken fingers).

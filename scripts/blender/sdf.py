@@ -50,7 +50,7 @@ def off(a,o): return lambda p:a(p)-o
 def mirror(f,ax=1):
     def g(p): q=p.copy(); q[:,ax]=np.abs(q[:,ax]); return f(q)
     return g
-def sculpt(name,f,lo,hi,res,m=None,parent=None):
+def sculpt(name,f,lo,hi,res,m=None,parent=None,lim=None):
     lo,hi=np.array(lo,float),np.array(hi,float); n=np.ceil((hi-lo)/res).astype(int)+1
     ax=[lo[i]+np.arange(n[i])*res for i in range(3)]
     # coarse pass first so only cells near the surface are evaluated finely
@@ -62,7 +62,7 @@ def sculpt(name,f,lo,hi,res,m=None,parent=None):
         J=I[s:s+400000]; G[J[:,0],J[:,1],J[:,2]]=f(lo+J*res)
     v,t,_,_=marching_cubes(G,0.); v=lo+v*res
     e=res*.4; g=np.stack([f(v+np.eye(3)[i]*e)-f(v-np.eye(3)[i]*e) for i in range(3)],1); L=np.linalg.norm(g,axis=1,keepdims=True)+1e-9; g/=L
-    for _ in range(2): v=v-(f(v)[:,None]/np.maximum(L/(2*e),.3))*g      # project onto the true surface
+    for _ in range(2): d_=f(v)[:,None]/np.maximum(L/(2*e),.3); v=v-(d_ if lim is None else np.clip(d_,-lim*res,lim*res))*g      # project onto the true surface
     me=bpy.data.meshes.new(name); me.vertices.add(len(v)); me.vertices.foreach_set('co',v.astype(np.float32).ravel())
     t=t[:,::-1] if np.einsum('ij,ij->',np.cross(v[t[:,1]]-v[t[:,0]],v[t[:,2]]-v[t[:,0]]),g[t[:,0]])<0 else t
     me.loops.add(t.size); me.loops.foreach_set('vertex_index',t.ravel().astype(np.int32)); me.polygons.add(len(t)); me.polygons.foreach_set('loop_start',np.arange(0,t.size,3,dtype=np.int32))
