@@ -33,7 +33,7 @@ SCRIPT: Why is this popup impossible to close? It's taller than your phone, so t
 8. Sound: PASS: real recorded sounds, no music
 9. Payoff: PASS: the bus app says now and the bus is there, the two lines under it
 10. Facts: PASS: MDN max-height; measured in Chromium 30 Dec
-11. Post data: PASS: captions.json showreel-154-duckbus, channel web, postOn 2027-01-08 12:00; trial, no series number
+11. Post data: PASS: captions.json showreel-154-duckbus, channel web, hidden since 1 Jan, no day (placeholder 2027-01-20); trial, no series number
 12. Review file: PASS: this file
 13. After the render: PASS: builder opened twelve frames and the cover of the stored film, 30 Dec; 42 of 42 words heard, -14.0 LUFS, true peak -2.9 dBTP; coordinator passed the frames; sound not heard by anyone
 16. Continuity: PASS: the same phone, popup and street from 0 to the end

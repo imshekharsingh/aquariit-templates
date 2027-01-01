@@ -8,6 +8,9 @@ Format (at most 6 lines):
 
 - The client asked for quality over quantity. Days, 1 PM: Sun 3 Jan heating (the red glove stands in), Wed 6 Is this your cat?, Fri 8 Grandad, Sun 10 "k.". Every other finished film is hidden and has no day; this replaces the days in the entry below.
 
+## 1 Jan 2027 ~09:45 IST · claude/release-trial-clean · web trials back to the clean shape
+- Client, 1 Jan: no experiments on web, cleaner and leaner. 155-pricetorn moves from Sun 10 to Tue 5 Jan (108-flipback stands in); 111-ringstart to Fri 8 Jan until a new clean trial is finished; 164-waits, 154-duckbus and 116-popupx have no day (hidden). 118-pricetear keeps Sun 10 only until a new one is there: it tells the same story as 155. Wed 13 is open.
+
 ## 1 Jan 2027 ~12:20 PM IST · claude/project-thread-oy02ej · Web: new film 176 (columns that jump) queued for Thu 7 Jan
 - showreel-176-columnjump, hidden: one table of orders with Next under it; every page moves the column edges, `table-layout: fixed` keeps them. Fault and fix tried in Chromium 159 and WebKitGTK 2.52 at 390 px. Rough passed; the last two changes are in (a note that the dots need three more lines, one page flip less at the end).
 - Queue file draws it after Saturday's early release. Until the finished film is passed, 158 keeps the slot.

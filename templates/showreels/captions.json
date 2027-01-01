@@ -9903,9 +9903,9 @@
  },
  "showreel-164-waits": {
   "channel": "web",
-  "postOn": "2027-01-05",
-  "postAt": "12:00",
-  "hidden": false,
+  "postOn": "2027-01-20",
+  "postAt": "14:00",
+  "hidden": true,
   "looked": {
    "ok": true,
    "line": "Coordinator, 30 Dec 2026, 2:53 PM IST: looked at the rough film two pictures a second, then twelve frames and the cover of the finished one. Pictures and words pass. Sound judged by meters only, nobody has listened.",
@@ -10085,7 +10085,7 @@
  },
  "showreel-111-ringstart": {
   "channel": "web",
-  "postOn": "2027-01-13",
+  "postOn": "2027-01-08",
   "postAt": "12:00",
   "hidden": false,
   "caption": "Timer ring filling from the side? ⏲️ You expect it to start at the top, like a clock.\n\nAn SVG circle is drawn from three o'clock, clockwise. So the bar you make with stroke-dasharray starts there too.\n\nTurn the ring a quarter back:\n\n.ring {\n  rotate: -90deg;\n}\n\nNow it starts at twelve. Put it on the ring only, not on the number in the middle, or the number turns as well. On a shape inside the SVG, add transform-box: fill-box and transform-origin: center.\n\nWorks on timers, scores and loaders.\n\nSource: SVG 2 (circle), MDN rotate.\n\nSend this to whoever drew your ring.\n\nFollow for a one-line fix every day.\n\nHave you ever shipped a sideways ring? yes or no 👇",
@@ -11120,9 +11120,9 @@
  },
  "showreel-154-duckbus": {
   "channel": "web",
-  "postOn": "2027-01-08",
-  "postAt": "12:00",
-  "hidden": false,
+  "postOn": "2027-01-20",
+  "postAt": "14:00",
+  "hidden": true,
   "looked": {
    "ok": true,
    "line": "Coordinator, 30 Dec 2026, 9:32 AM IST: looked at twelve frames of the finished film and the cover. Pictures and words pass. Sound judged by the thread's meters only, nobody has listened.",
@@ -11168,9 +11168,9 @@
  "showreel-116-popupx": {
   "channel": "web",
   "engine": "blender",
-  "postOn": "2027-01-08",
-  "postAt": "12:00",
-  "hidden": false,
+  "postOn": "2027-01-20",
+  "postAt": "14:00",
+  "hidden": true,
   "caption": "Popup too tall for the phone screen? 🍞 You tap where the X should be, and there is nothing there.\n\nThe popup is taller than the phone and sits in the middle, so its top, with the X on it, hangs off the screen. Give it a height it can't pass and let the rest scroll inside.\n\n.popup { max-height: 80dvh; overflow: auto; }\n\ndvh is the height you can really see, with the browser's own bars taken off.\n\nSend this to whoever built the popup you had to reload the page to escape.\n\nFollow for a one-line fix every day.\nWhich should we fix first: the popup that loses your place, or the Send button you tap twice? 👇",
   "aiLabel": false,
   "about": "New-look trial (bending paper, dark desk): a popup is taller than the phone and its X is stuck under the top bar; with a max-height it rolls up at the bottom until the X is back.",
@@ -11283,7 +11283,7 @@
  },
  "showreel-155-pricetorn": {
   "channel": "web",
-  "postOn": "2027-01-10",
+  "postOn": "2027-01-05",
   "postAt": "12:00",
   "hidden": false,
   "looked": {
@@ -11295,7 +11295,7 @@
   "askNote": "New trial. Please play it with sound. The studio checked the picture and the cover, but nobody has listened to the sound.",
   "caption": "Why does this price keep tearing in half? 🍰 24 is on one line, and the euro sign is on the next. 💶\n\nWhen a line is full, the browser breaks it at a space. There is one between 24 and €, so that's where the price breaks.\n\nOne line keeps it together:\n\n.price {\n  white-space: nowrap;\n}\n\nIf there's no room, the whole price now moves down to the next line.\n\nGood for phone numbers, dates and \"5 kg\" too. Only use it on short things: a long text that can't break pushes the page sideways.\n\nSource: MDN, white-space.\n\nFollow for a one-line fix every day.\nCherry cake or lemon tart? 👇",
   "aiLabel": false,
-  "about": "Rework of the torn price trial for Sun 10 Jan (audit 30 Dec: the fault in the first picture): a cake's paper price tag tears because the euro sign no longer fits on the line; white-space: nowrap keeps it whole.",
+  "about": "Rework of the torn price trial for Tue 5 Jan (audit 30 Dec: the fault in the first picture): a cake's paper price tag tears because the euro sign no longer fits on the line; white-space: nowrap keeps it whole.",
   "concept": "A cherry cake and a lemon tart in a cake shop's app, prices on paper tags: the cake's tag is torn from the first frame, the tart grows to XL and its tag tears too, then both prices move down whole.",
   "hashtags": [
    "#css",
