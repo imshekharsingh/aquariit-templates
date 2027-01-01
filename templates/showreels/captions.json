@@ -16954,7 +16954,7 @@
    "at": "2026-12-29T07:57:42Z"
   },
   "askNote": "Play it with sound; the studio can only measure sound, not hear it.",
-  "hidden": false
+  "hidden": true
  },
  "showreel-aquarii-6b-which-scam": {
   "channel": "aquarii",

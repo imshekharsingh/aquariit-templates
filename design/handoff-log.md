@@ -12,7 +12,7 @@ Format (at most 6 lines):
 - Rows, Shorts words, covers and review files. Both wait for the OK in the app like any film; no no-OK mark is set (coordinator, 1 Jan).
 
 ## 1 Jan 2027 ~2:10 PM IST · claude/saturday-2jan · Small update: reserve films, story answers also reach the app's thread
-- Evening reserve: web 133, Aquarii 6 (both approved, their day's other film went up). Answers to story cards go to the channel's inbox and the app's.
+- Evening reserve: web 133. Aquarii 6 was in it for an afternoon and is out again: 6b, its newer version, went up today, never both. Answers to story cards go to the channel's inbox and the app's.
 
 ## 1 Jan 2027 ~1:20 PM IST · claude/saturday-2jan · No late alert for a film set aside without a day
 - From the uploads thread, after a false alert for re.toggle 9. A hidden film without a day stays quiet; a film hidden by mistake on its own day still alerts. Uploads unchanged.
