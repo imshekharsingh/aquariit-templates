@@ -1,8 +1,8 @@
-# Review: showreel-c3-storm (c3, postOn 2027-01-04 postAt 13:00 IST)
+# Review: showreel-c3-storm (c3, postOn 2027-01-05 postAt 13:00 IST)
 
 IDEA: "Storm. Where do you go?" You stop your bicycle, a small wet dog in the basket. 1 tree, 2 bus shelter, 3 car. The tree is hit before you get there and the dog jumps out in fright; the shelter is hit too; the car holds. It seems over. "Where's the dog?" It's still outside, runs, slips and leaps in. "A roof isn't enough. Get inside." It ends on the dog's shake.
 STEP: Made in Blender (31 Dec), no voice. The channel's one big film: a choice, somebody left outside, and the answer used instead of told.
-NEXT: the client approves it in the app; then the table film moves to Mon 11 Jan.
+NEXT: the client approves it in the app.
 FILES: scripts/blender/storm.py (scenes, timeline FILM), pup.py (the dog), storm_car.py, storm_film.py and storm_post.py (words, rain, finish, drawn into the pictures), storm.captions.json (empty on purpose), snd_story_storm.py, storm_tex/ (CC0 photo textures).
 TRIED AND REJECTED: a rewind after each strike (not understood without sound); a glowing crack before the bolt; flat stripes behind the dog in the run; water drops on the lens.
 ## CLIENT
@@ -19,5 +19,5 @@ CLIENT NOTES: first picture, 31 Dec: "weird finish per the stills", reworked sin
 4. Overlap: PASS: OVERLAP: none
 6. Subtitles: PASS: nothing is spoken; every written line is large and stands at least 1.1 s
 7. Voice: PASS: no voice on purpose; every line fits its scene
-11. Post data: PASS: title, caption, cover and time (4 Jan, 13:00 IST) are in captions.json; AI label on
+11. Post data: PASS: title, caption, cover and time (5 Jan, 13:00 IST) are in captions.json; AI label on
 17. Strobes: PASS: FLOW: strobes 0 by eye; five strikes, at 0.5, 3.2, 5.8, 7.8 and 13.2 s, never two in one second
