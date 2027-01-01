@@ -19750,5 +19750,55 @@
    "wordsPerS": 2.3
   },
   "askNote": "New film for Friday 8 Jan: one upload, a bar that runs backwards at every new photo, one fix. Please play it with sound."
+ },
+ "showreel-c3-tooth": {
+  "channel": "c3",
+  "engine": "blender",
+  "concept": "Turns Out · Spit. Don't rinse. Nº 24: a glass of water washes the green coat (it stands for the fluoride) off a tooth. Brush again, spit, leave the water, and the coat stays.",
+  "note": "2 Jan 2027: made by thread 'Run Turns Out (ongoing)' in Blender (scripts/blender/tooth.py, movements from tooth_moves.mjs, words drawn into the pictures; no voice, sound by snd_story_tooth.py, real recordings only). The client said yes to its layout draft in the app on 1 Jan. Replaces the older, never finished showreel-c3-dont-rinse. AI label on. For Tue 12 Jan. Uploads only on the client's approval in the app.",
+  "postOn": "2027-01-12",
+  "postAt": "13:00",
+  "hidden": true,
+  "aiLabel": true,
+  "caption": "Do you rinse after brushing? 🪥\n\nToothpaste leaves fluoride on your teeth, and it keeps protecting them after you stop brushing. A mouthful of water washes it away.\n\nSo spit out the extra toothpaste and leave the water. Want mouthwash? Use it at another time, not right after brushing.\n\nThis is for adults and older children. Small children need a grown-up to help them spit.\n\nThe green coat stands for the fluoride. The real thing is invisible. This film is computer-made.\n\nSources: NHS, and FDI World Dental Federation.\n\nFollow for the real reason behind things you use every day, and how to use it.\nRinse or no rinse: what did you learn as a child? 👇",
+  "keywords": [
+   "don't rinse after brushing",
+   "spit don't rinse",
+   "should you rinse after brushing teeth",
+   "fluoride toothpaste",
+   "mouthwash after brushing",
+   "how to brush your teeth"
+  ],
+  "hashtags": [
+   "#brushyourteeth",
+   "#oralhealth",
+   "#didyouknow",
+   "#dentaltips",
+   "#fluoride"
+  ],
+  "sources": [
+   {
+    "title": "NHS: how to keep your teeth clean",
+    "url": "https://www.nhs.uk/live-well/healthy-teeth-and-gums/how-to-keep-your-teeth-clean/"
+   },
+   {
+    "title": "FDI World Dental Federation: Oral Hygiene Fact Sheet (2025)",
+    "url": "https://www.fdiworlddental.org/sites/default/files/2025-04/FDI%20Oral%20Hygiene%20Fact%20Sheet_Single%20Pages.pdf"
+   }
+  ],
+  "style": {
+   "lengthS": 13.42,
+   "wordsPerS": 1,
+   "shotChanges": 0,
+   "hookType": "question",
+   "look": "light",
+   "hero": "tooth in a see-through green coat",
+   "firstSecondTension": "yes",
+   "payoff": "reveal"
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-c3-tooth.jpg"
+  },
+  "askNote": "Please play this one with sound. It has no voice, only brushing and water, and nobody has listened to it yet."
  }
 }
