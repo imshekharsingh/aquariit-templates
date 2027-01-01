@@ -35,10 +35,10 @@ CUES = [
     at(18.85, 'pencil_write', 1.2, -25, .3, lp=5500, pan=-.3), *[at(21.2 + .275 * i, 'pencil_line', .25, -19 - (i % 2), .12 + .09 * (i % 3), rate=(.62, .70)[i % 2], lp=2600, fin=.03, fout=.06, pan=(.06, -.06)[i % 2]) for i in range(8)], at(23.55, 'cloth2', .35, -29, .05, rate=.93, lp=3200, fin=.05),
     at(24.9, 'breath_out', .9, -27, lp=5000, fin=.08, pan=.15),
     # he has nothing; she turns hers round and slides it over
-    at(26.6, 'breath_out', .9, -26, rate=.86, lp=4200, fin=.08, pan=-.25), at(29.3, 'cloth1', .35, -28, .05, rate=.95, lp=3300, fin=.05, pan=.25), at(29.55, 'paper_slide1', .75, -17, .0, rate=.85, lp=6800, fin=.04, pan=.1), at(30.3, 'paper_slide2', .45, -21, .02, rate=.88, lp=6000, fin=.04, pan=-.1),
+    at(29.3, 'cloth1', .35, -28, .05, rate=.95, lp=3300, fin=.05, pan=.25), at(29.55, 'paper_slide1', .75, -17, .0, rate=.85, lp=6800, fin=.04, pan=.1), at(30.3, 'paper_slide2', .45, -21, .02, rate=.88, lp=6000, fin=.04, pan=-.1),
     # the same word, in pencil
     at(32.0, 'cloth2', .35, -30, .05, rate=1.06, lp=3200, fin=.05), *letters(32.5, 34.8, 6, 'pencil_write', -17), at(34.9, 'tap1', .16, -24, rate=1.05, lp=5000),
-    dict(clip='piano_soup1', bed=True, at=29.6, len=10.0, db=-36, lp=5000, hp=70, fin=.4, fout=1.2, **{'from': 0.}), at(36.3, 'breath_out', .7, -31, .05, rate=.95, lp=4500, fin=.08, pan=-.2),
+    dict(clip='piano_soup1', bed=True, at=29.6, len=10.0, db=-36, lp=5000, hp=140, fin=.4, fout=1.2, **{'from': 0.}),
 ]
 if __name__ == '__main__':
     foley.main({'dur': DUR, 'foley': CUES}, sys.argv[1]); foley.master(sys.argv[1], sys.argv[1], -15., lift=3.)
