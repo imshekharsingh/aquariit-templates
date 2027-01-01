@@ -1,7 +1,9 @@
 // Viewers' comments for a studio session, without anyone else seeing them: the repository is public, so its run logs are too (client, 25 Dec 2026).
 //   node scripts/comments.mjs todo                 the comments that still need a drafted reply, opened into out/view/<id>/todo.json.bin; "sent" = our replies that went out
-//   node scripts/comments.mjs draft drafts.json    [{ "site": "ig|yt", "id": "<comment id>", "text": "<our reply>", "note": "<what the viewer means, in plain words>" }] -> locked, sent, shown to the client in the Library
+//   node scripts/comments.mjs draft drafts.json    [{ "site": "ig|yt", "id": "<comment id>", "text": "<our reply>", "note": "<what the viewer means, in plain words>", "quick": true }] -> locked, sent, shown to the client in the Library
 // A draft never goes out by itself: only the client's tap in the app posts it. Drafts: short, plain, in the channel's voice, facts checked, no links.
+// "quick" = a plain thank-you: the app puts these together, he reads them in one list and posts them with one tap. A question, a joke, criticism or a customer is never quick.
+// "waits" in the todo list = it stands in his inbox; the studio is told about new ones twice a day (src/comments.js draftWake).
 // In .github/workflows/comments.yml: "run-todo" prints the list for private-view.mjs to lock, "run-draft" passes the locked box on; both print counts only.
 import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
