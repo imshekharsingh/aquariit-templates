@@ -8,8 +8,8 @@ Format (at most 6 lines):
 
 - The client asked for quality over quantity. Days, 1 PM: Sun 3 Jan heating (the red glove stands in), Wed 6 Is this your cat?, Fri 8 Grandad, Sun 10 "k.". Every other finished film is hidden and has no day; this replaces the days in the entry below.
 
-## 1 Jan 2027 ~2:25 PM IST · claude/saturday-2jan · re.toggle 58 Reconnecting, Thu 7 Jan 7 AM
-- Row, Shorts words, cover and review file. Goes out without an OK only once the coordinator has passed the stored film.
+## 1 Jan 2027 ~2:25 PM IST · claude/saturday-2jan · re.toggle 58 Reconnecting, Thu 7 Jan 7 AM; 59 Screenshot, Fri 8 Jan 1 PM
+- Rows, Shorts words, covers and review files. Both wait for the OK in the app like any film; no no-OK mark is set (coordinator, 1 Jan).
 
 ## 1 Jan 2027 ~2:10 PM IST · claude/saturday-2jan · Small update: reserve films, story answers also reach the app's thread
 - Evening reserve: web 133, Aquarii 6 (both approved, their day's other film went up). Answers to story cards go to the channel's inbox and the app's.

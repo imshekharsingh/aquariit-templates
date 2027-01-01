@@ -19150,6 +19150,47 @@
   "queueFrom": "2027-01-07 07:00",
   "onlyOn": "2027-01-07"
  },
+ "showreel-toggle-59-screenshot": {
+  "channel": "toggle",
+  "title": "Screenshot",
+  "note": "1 Jan 2027: made by thread 'Run re.toggle (ongoing)'. Film made by toggle-film.yml.",
+  "postOn": "2027-01-08",
+  "postAt": "13:00",
+  "aiLabel": false,
+  "igAiLabel": true,
+  "caption": "Screenshot. Saved.\n\nA small camera takes a picture of itself, in a satisfying 3D animation. Look closely at the photo. Then at the photo in the photo.\n\nHow far down can you see?\n\nSound on, every sound is a real recording. Follow for one ordinary thing a day, made beautiful.",
+  "concept": "re.toggle No 59: A small white camera stands behind a photo of itself, and in that photo there is a photo of itself. We move into it until it is the whole screen. Then the camera looks around, blinks and takes a picture. The photo slides out empty, first an orange ring appears, then the whole camera with its own photo, and everything begins again.",
+  "about": "A small white camera stands behind a photo of itself, and in that photo there is a photo of itself. We move into it until it is the whole screen. Then the camera looks around, blinks and takes a picture. The photo slides out empty, first an orange ring appears, then the whole camera with its own photo, and everything begins again.",
+  "hashtags": [
+   "#perfectloop",
+   "#satisfying",
+   "#3danimation",
+   "#uidesign",
+   "#motiondesign"
+  ],
+  "keywords": [
+   "instant camera",
+   "picture in picture",
+   "infinite loop",
+   "screenshot",
+   "perfect loop",
+   "satisfying 3d animation"
+  ],
+  "style": {
+   "lengthS": 9.8,
+   "hero": "a small white instant camera of our own design with an orange lens ring",
+   "look": "one plain butter yellow, white and one orange"
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-toggle-59-screenshot.jpg"
+  },
+  "askNote": "Play it with sound. The studio can only measure sound, not hear it.",
+  "slotNote": "From 2 Jan 2027: one film a day on re.toggle, 1 PM and 7 AM in turn (upload-time test). The studio uploads it, so no push reminder.",
+  "noReminder": true,
+  "queueNo": 59,
+  "queueFrom": "2027-01-08 13:00",
+  "onlyOn": "2027-01-08"
+ },
  "showreel-toggle-57-in-a-minute": {
   "channel": "toggle",
   "title": "In a minute",
