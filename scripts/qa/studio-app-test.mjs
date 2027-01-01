@@ -41,7 +41,7 @@ let cardReads = 0;
 // the day's comments for other channels (src/says.js): made-up names and words; empty except in its own test
 const SAYS = [];
 // the accounts to follow (src/follows.js): made-up names
-const FOLLOWS = []; let FO_DOWN = false;
+const FOLLOWS = []; let FO_DOWN = false, FOL_DAY = false;
 let LI_READS = 0, LI_DOWN = false; const LI_DONE = new Set(), LI_PKG = process.env.LI_PKG, liP = LI_PKG ? JSON.parse(readFileSync(join(LI_PKG, 'package.json'), 'utf8')) : null;
 const LI_PNG = LI_PKG ? readFileSync(join(LI_PKG, liP.image)) : Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==', 'base64');
 const LI_POSTS = [{ id: 'linkedin-post-t', version: 'v1aa', at: '2026-12-25T04:30:00.000Z', account: 'personal', text: liP ? liP.text : 'Is a slow page really the server?\n\nMostly it isn\u2019t. \u201cSlow\u201d has three places to hide.\n\nWhere do you look first?', comment: liP ? liP.firstComment : 'Sources:\nhttps://example.com/a?b=1&c=2\nhttps://example.com/d', alt: 'A chart', picture: '/api/linkedin/picture?id=linkedin-post-t&v=v1aa' }];
@@ -114,7 +114,7 @@ await page.route('**/*', async (route) => {
   if (p === '/api/lab') { const bd = JSON.parse(route.request().postData()); calls.push(m + ' ' + p + ' ' + route.request().postData()); if (bd.undo) delete labState[bd.id]; else labState[bd.id] = { done_at: '2027-01-01T00:00:00.000Z', answer: bd.answer || null }; return json({ ok: true }); }
   if (p === '/studio/suggestions.json') return json({ live: suggestions });
   if (p === '/api/suggest') { if (m === 'GET') return json({ state: sugState }); calls.push(m + ' ' + p + ' ' + route.request().postData()); if (FAIL_SUG) return json({ error: 'x', why: 'the store did not answer' }, 503); const q = JSON.parse(route.request().postData()); if (q.as) sugState[q.id] = q.as; else delete sugState[q.id]; return json({ ok: true }); }
-  if (p === '/api/says') return json({ day: TODAY, items: SAYS });
+  if (p === '/api/says') return json({ day: TODAY, items: SAYS, follows: FOL_DAY ? FOLLOWS.slice(0, 5) : [] });
   if (p === '/api/says/done') { const b = JSON.parse(route.request().postData()); SAYS.find((x) => x.id === b.id).done = !b.undo; return json({ ok: true }); }
   if (p === '/api/follows') return FO_DOWN ? route.fulfill({ status: 503, body: '{}' }) : json({ items: FOLLOWS });
   if (p === '/api/follows/done') { const b = JSON.parse(route.request().postData()); FOLLOWS.find((x) => x.ch === b.ch && x.name === b.name).done = !b.undo; return json({ ok: true }); }
@@ -157,7 +157,14 @@ async function sayTest() { const tap = async (q, ms = 400) => { await page[MAC ?
   ok((await page.$$('.say')).length === 3 && await page.evaluate(() => [...document.querySelectorAll('.say .btn')].every((b) => { const r = b.getBoundingClientRect(); return r.height >= 44 && r.left >= 0 && r.right <= innerWidth && b.scrollWidth <= b.clientWidth + 1; })), 'Comments: three cards, every button 44 px and inside the screen');
   ok(await page.getAttribute('[data-say=say-1] a', 'href') === SAYS[0].url, 'Comments: opens that reel'); await tap('[data-say=say-1] .say-b button', 200); ok(await page.evaluate(() => window.__copied) === SAYS[0].text, 'Comments: copies every letter');
   await tap('[data-say=say-1] .say-d'); ok(SAYS[0].done && await page.$('[data-say=say-1].did') && /^2 comments left/.test(await page.textContent('#say-row')), 'Comments: Done is kept and the line counts down'); await shot('say-3-one-done');
-  await tap('[data-say=say-1] .say-d'); ok(!SAYS[0].done && !(await page.$('.say.did')), 'Comments: Undo brings it back'); for (const n of [1, 2, 3]) await tap('[data-say=say-' + n + '] .say-d'); ok(!(await page.$('#say-row')), 'Comments: all done, the line is gone'); await tap('#sh-x'); SAYS.length = 0; }
+  await tap('[data-say=say-1] .say-d'); ok(!SAYS[0].done && !(await page.$('.say.did')), 'Comments: Undo brings it back'); for (const n of [1, 2, 3]) await tap('[data-say=say-' + n + '] .say-d'); ok(!(await page.$('#say-row')), 'Comments: all done, the line is gone'); await tap('#sh-x');
+  // both things he does by hand, one card (1 Jan 2027)
+  SAYS.forEach((x) => { x.done = false; }); FOL_DAY = true; for (let i = 1; i <= 5; i++) FOLLOWS.push({ ch: 'tech', name: i === 2 ? 'a_very.long_account.name_of_30ch' : 'tech.account' + i, why: 'Small gadget tests, answers most of its comments', n: i * 1234, done: false }); await again();
+  ok((await page.$$('.hand .cu-in')).length === 2 && /^5 accounts to followFrom @/.test(await page.textContent('#fol-row')), 'By hand: comments and accounts in one card'); await shot('hand-1-today'); await tap('#fol-row', 700); await shot('hand-2-accounts');
+  ok((await page.$$('#sheet .fo')).length === 5 && await page.evaluate(() => [...document.querySelectorAll('#sheet .btn, #sheet .fo a')].every((b) => { const q = b.getBoundingClientRect(); return q.height >= 44 && q.left >= 0 && q.right <= innerWidth; })), 'By hand: five accounts, every target 44 px and inside the screen');
+  await tap('#sheet .fo .btn'); ok(FOLLOWS[0].done && await page.$('#sheet .fo.did') && /^4 accounts left/.test(await page.textContent('#fol-row')), 'By hand: Done is kept and the line counts down'); await tap('#sheet .fo.did .btn'); ok(!FOLLOWS[0].done && !(await page.$('#sheet .fo.did')), 'By hand: Undo brings it back');
+  for (let i = 0; i < 5; i++) await tap('#sheet .fo:not(.did) .btn'); ok(await page.$('#fol-row.did') && /^Accounts followed/.test(await page.textContent('#fol-row')), 'By hand: a finished line keeps its tick while the other is open'); await tap('#sh-x'); await shot('hand-3-one-finished');
+  await tap('#say-row', 700); for (const n of [1, 2, 3]) await tap('[data-say=say-' + n + '] .say-d'); ok(!(await page.$('.hand')), 'By hand: both done, the card is gone'); await tap('#sh-x'); SAYS.length = 0; FOLLOWS.length = 0; FOL_DAY = false; }
 async function followTest() { const tap = async (q, ms = 400) => { await page[MAC ? 'click' : 'tap'](q); await page.waitForTimeout(ms); };
   FO_DOWN = true; await tap('.tab[data-s=growth]', 700); await tap('#fo-row', 1200); ok(/couldn/.test(await page.textContent('#main')), 'Follows: not readable = it says so'); FO_DOWN = false;
   for (const [ch, l] of [['web', 9], ['tech', 2], ['c3', 1], ['story', 1], ['toggle', 1]]) for (let i = 1; i <= l; i++) FOLLOWS.push({ ch, name: i === 2 ? 'a_very.long_account.name_of_30ch' : ch + '.account' + i, why: 'Small web tips, answers most of its comments and posts every day', n: i * 1234, done: false });
