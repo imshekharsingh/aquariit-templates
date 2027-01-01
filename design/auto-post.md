@@ -126,6 +126,7 @@ Channel key `story`, @onelastthing.stories, slot 4, secret `INSTAGRAM_TOKEN_4`. 
 reel's approval row in the app. Every token must open its own channel's account (ig-publish compares the username), or nothing is posted.
 
 ## Without an OK: new re.toggle films (client, 29 Dec 2026 23:31 IST)
+**OFF since 1 Jan 2027, 18:20 IST (client: "Yes, it needs to get my approval."). re.toggle films wait for his approval like every other channel. Mark nothing; the rest of this section is history.**
 After the re.toggle audit, new films there may go up without his approval ("skip approval and post it but make sure you have put right efforts in it"). re.toggle only; every other channel, and every film already made, still needs his OK.
 - design/no-ok.json: `on` (false until the audit is done), `films_from` (when the audit was done, ISO time) and one line per film. A line is written only after the coordinator has passed that exact film: `node scripts/no-ok.mjs mark <reel> <film time> <cover time> "<words>"` (the two times are the "STORED:" lines of the run that showed the film: `private-view.mjs frames`).
 - The line counts only for a new re.toggle film (not numbers 1 to 39, 42 or 43, which were in the app before, and not 46 Sparrows, which always waits for his OK), stored after `films_from`, whose film, cover, caption and hashtags are still the ones in its signature. Change one = it waits for his OK, or a new look and a new line.

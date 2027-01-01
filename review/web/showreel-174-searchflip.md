@@ -35,7 +35,7 @@ SCRIPT: Why does your search flip to the wrong results? The right answer shows u
 10. Facts: PASS: MDN, and tried in Chromium and Safari's engine
 11. Post data: PASS: captions.json showreel-174-searchflip, channel web, postOn 2027-01-03 14:00, hidden true until the render; series label only, no number
 12. Review file: PASS: this file
-13. After the render: pending
+13. After the render: PASS: rendered (run 53116530436), -13.9 LUFS, every word heard; frames compared with a clean capture; promoted to v/showreel-174-searchflip.mp4 (run 53124737345)
 14. Cuts: PASS: AUTO FLOW: cuts 0
 15. Dead runs: PASS: AUTO FLOW: dead runs none
 16. Continuity: PASS: one screen from the first frame to the last

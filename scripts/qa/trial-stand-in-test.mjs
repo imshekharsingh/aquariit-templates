@@ -10,7 +10,7 @@ const old = { day: D, reel: OLD, kind: 'experiment', first_line: 'old first line
 PLAN.queue.push(old); PLAN.reposts.push(fresh);
 ok('pair: the spare and the new one know each other', JSON.stringify([trialPair(KO), trialPair(KN)]) === JSON.stringify([{ other: KN, second: true }, { other: KO, second: false }]));
 { const p = (a, b) => trialPair(KO, { queue: [{ day: D, reel: OLD, standsIn: a }], reposts: b === null ? [] : [{ day: D, reel: NEW, standsIn: b }] }); ok('pair: two plain trials, two spares or one alone are no pair', !p(false, false) && !p(true, true) && !p(true, null) && !trialPair(OLD) && !trialPair('trial:2027-02-11')); }
-const sql = new DatabaseSync(':memory:');
+const sql = new DatabaseSync(':memory:'); sql.exec('CREATE TABLE reel_uploaded (id TEXT PRIMARY KEY, at TEXT NOT NULL)');   // always there live; listApprovals asks for it before autoPost makes it, depending on the time of day
 const make = async () => { for (const r of sql.prepare("SELECT name FROM sqlite_master WHERE type = 'table'").all()) sql.exec('DELETE FROM ' + r.name);
   const stmt = (q) => { const st = { a: [], bind(...a) { st.a = a; return st; }, async run() { const r = sql.prepare(q).run(...st.a); return { meta: { changes: Number(r.changes) } }; }, async first() { return sql.prepare(q).get(...st.a) || null; }, async all() { return { results: sql.prepare(q).all(...st.a) }; } }; return st; };
   const caps = { [OLD]: { channel: 'web', postOn: D, postAt: '13:00', caption: 'o' }, [NEW]: { channel: 'web', postOn: D, postAt: '13:00', caption: 'n' } }, up = { ['v/' + OLD + '.mp4']: 1, ['v/' + NEW + '.mp4']: 1 }, dir = mkdtempSync('/tmp/trialpair-'); writeList(caps, dir);

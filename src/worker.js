@@ -2297,10 +2297,12 @@ async function appPage(request, env) {
 // ?short = without the render versions, which cost one question to the store per film (31 Dec 2026: 3 s of the studio app's opening, and it never shows them)
 async function showreelList(env, short = false) {
   if (!env.REELS) return jres({ error: 'no-store' }, 503);
+  // everything is asked at once, not one after the other (1 Jan 2027: 3 s on the live app, and the buttons wait for it)
+  const firstP = env.REELS.get('c/rendered-at.json').then((o) => (o ? o.json() : {})).catch(() => ({})), setsP = listAll(env.REELS, 'pics/').catch(() => [])
+    .then((l) => Promise.all(l.filter((o) => o.key.endsWith('.json') && isPics(o.key.slice(5, -5))).map(async (o) => { try { return { o, l: await (await env.REELS.get(o.key)).json() }; } catch { return null; } })));
   const [v, c] = await Promise.all([listAll(env.REELS, 'v/'), listAll(env.REELS, 'c/')]);
   const byName = new Map([...v, ...c].map((o) => [o.key.slice(2), o]));
-  let first = {};   // original render times of reels copied from the old releases (R2 dates a copy with the day it was copied)
-  try { const o = await env.REELS.get('c/rendered-at.json'); if (o) first = await o.json(); } catch { /* use the R2 dates */ }
+  const first = await firstP;   // original render times of reels copied from the old releases (R2 dates a copy with the day it was copied)
   // <name>.mp4 is the full-quality file the app plays and "Save video" downloads (owner, 11 Nov 2026); <name>-play.mp4 (a 720p copy made
   // 6-11 Nov 2026) is only a fallback for a reel without its full file
   const reels = new Set([...byName.keys()].filter((k) => !k.endsWith('-play.mp4')).map((k) => (/^(showreel-[a-z0-9-]{1,60}?)(?:\.mp4|-cover\.jpg)$/.exec(k) || [])[1]).filter(Boolean));
@@ -2317,9 +2319,8 @@ async function showreelList(env, short = false) {
     x.ver = verLabel(vl[0].v, vl[0].at);
     x.versions = vl.map((y, i) => ({ v: y.v, label: verLabel(y.v, y.at), checks: y.checks || 'pending', latest: i === 0, video: i === 0 ? x.video : url(ver.get(`${x.name}-v${y.v}.mp4`)) })); })); }
   // picture posts (client 29 Dec 2026): pics/<post>.json names the pictures in order; the first one stands for the cover
-  const sets = (await listAll(env.REELS, 'pics/').catch(() => [])).filter((o) => o.key.endsWith('.json') && isPics(o.key.slice(5, -5)));
-  await Promise.all(sets.map(async (o) => { try { const l = await (await env.REELS.get(o.key)).json(), pics = l.pictures.filter((x) => PIC_FILE.test(x.f)).map((x) => ({ src: `/reels/pics/${x.f}`, alt: x.alt || '' })), at = o.uploaded.toISOString();
-    if (pics.length) list.push({ name: o.key.slice(5, -5), video: null, play: null, cover: pics[0].src, pics, info: null, size: 0, playSize: 0, uploaded: at, at }); } catch { /* a set that can't be read isn't ready */ } }));
+  (await setsP).filter(Boolean).forEach(({ o, l }) => { try { const pics = l.pictures.filter((x) => PIC_FILE.test(x.f)).map((x) => ({ src: `/reels/pics/${x.f}`, alt: x.alt || '' })), at = o.uploaded.toISOString();
+    if (pics.length) list.push({ name: o.key.slice(5, -5), video: null, play: null, cover: pics[0].src, pics, info: null, size: 0, playSize: 0, uploaded: at, at }); } catch { /* a set that can't be read isn't ready */ } });
   return jres({ showreels: list });
 }
 // ---- Stills to check (owner, 6 Dec 2026): stills sheets the builders commit at review/<channel>/<name>.stills.jpg whose reel has no MP4 yet and no CRITIC: READY.

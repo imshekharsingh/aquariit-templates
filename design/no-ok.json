@@ -1,6 +1,6 @@
 {
-  "about": "Client 29 Dec 2026 23:31 IST: after a thorough audit of re.toggle, new reels there may go up without his approval, made with study and not rushed. re.toggle only. One line per finished film, written by scripts/no-ok.mjs only after the coordinator has passed that exact film. The line holds the signature of the film, its cover and its post text: change one of them and the line counts for nothing. His own answer in the app always wins (Not fit, hold, channel pause). Rules and code: src/no-ok.js; notes: design/auto-post.md \"Without an OK\".",
-  "on": true,
+  "about": "OFF since 1 Jan 2027 18:20 IST, client: \"Yes, it needs to get my approval.\" Every re.toggle film waits for his approval like every other channel; mark nothing. History: Client 29 Dec 2026 23:31 IST: after a thorough audit of re.toggle, new reels there may go up without his approval, made with study and not rushed. re.toggle only. One line per finished film, written by scripts/no-ok.mjs only after the coordinator has passed that exact film. The line holds the signature of the film, its cover and its post text: change one of them and the line counts for nothing. His own answer in the app always wins (Not fit, hold, channel pause). Rules and code: src/no-ok.js; notes: design/auto-post.md \"Without an OK\".",
+  "on": false,
   "films_from": "2026-12-29T18:15:00Z",
   "films": [
     {
@@ -25,20 +25,6 @@
       "passed": "Coordinator 30 Dec: film and cover pass as stored, judged by pictures only; nobody has listened to the sound."
     },
     {
-      "reel": "showreel-toggle-47-hightide",
-      "sig": "v1798653401517.c1798602795737.tbjf726",
-      "at": "2026-12-30T18:29:02.177Z",
-      "how": "pictures checked by the studio, sound not listened to",
-      "passed": "Coordinator, 30 Dec 2026, 11:20 PM IST: pictures pass. Sound measured at -19.3 LUFS, peak -1.9, nobody has listened."
-    },
-    {
-      "reel": "showreel-toggle-48-sunflower",
-      "sig": "v1798659175212.c1798660133432.tlztwwr",
-      "at": "2026-12-30T20:11:11.192Z",
-      "how": "pictures checked by the studio, sound not listened to",
-      "passed": "Coordinator, 31 Dec 2026, 1:15 AM IST: pictures, cover and words pass, on stills. Sound measured at -17.4 LUFS, peak -2.8, nobody has listened."
-    },
-    {
       "reel": "showreel-toggle-51-lastswitch",
       "sig": "v1798672040513.c1798672574648.tx5scye",
       "at": "2026-12-30T23:41:13.022Z",
@@ -58,41 +44,6 @@
       "at": "2026-12-31T04:37:42.941Z",
       "how": "pictures checked by the studio, sound not listened to",
       "passed": "Coordinator, 31 Dec 2026, 3:00 AM IST: pictures, cover and words pass, on stills. Sound measured at -20.0 LUFS, peak -3.0, nobody has listened."
-    },
-    {
-      "reel": "showreel-toggle-52-walkyear",
-      "sig": "v1798698474858.c1798699491162.tzfyc4f",
-      "at": "2026-12-31T07:07:22.451Z",
-      "how": "pictures checked by the studio, sound not listened to",
-      "passed": "I looked at both myself on 31 Dec and passed them for Mon 4 Jan, 1 PM IST: the sneakers film (52), stored copy sha256 9eaf0b06d7e2, and its cover (both sneakers stepping from the wooden floor into the snow, label January). On pictures, not heard."
-    },
-    {
-      "reel": "showreel-toggle-53-redwool",
-      "sig": "v1798713690282.c1798713680408.t18cikyx",
-      "at": "2026-12-31T11:12:13.541Z",
-      "how": "pictures checked by the studio, sound not listened to",
-      "passed": "RED WOOL (53): PASSED for posting, Tue 5 Jan, 7 AM IST. Film: yes, I passed exactly this one, folder copy e4350e30c6d0310a; your comparison covers the stored 323b65fa95dae5df. Cover: if the stored cover shows the same picture pixel for pixel as 9bfc5b9b30a0736d, my yes covers it (it does: stored df340ce96dec79b7, decoded pictures identical). I have not heard the sound."
-    },
-    {
-      "reel": "showreel-toggle-55-calm",
-      "sig": "v1798715394306.c1798717638083.t1f5qfsv",
-      "at": "2026-12-31T12:10:27.906Z",
-      "how": "pictures checked by the studio, sound not listened to",
-      "passed": "Headphones \"Never mind\" (55), re.toggle, Wed 6 Jan, 1 PM: PASSED for posting, straight from me. Film: folder copy 2e15b94f07f7, checked by me. Cover: calm-app/cover.jpg, 910d23fdafc5, checked by me. Your stored film 5f330f472864 is covered if its picture and sound streams are the same as the folder copy (they are)."
-    },
-    {
-      "reel": "showreel-toggle-54-fanwall",
-      "sig": "v1798772888157.c1798773715320.tsbho92",
-      "at": "2027-01-01T03:44:16.993Z",
-      "how": "pictures checked by the studio, sound not listened to",
-      "passed": "I passed the re.toggle fan film (54) for Thu 7 Jan, 7 AM, film a3101af39b17 and cover 7c73597ed44a, both checksums read by me from the folder. My pass covers the stored copy 9aa6656ecbd5 on your check that its picture and sound are identical (they are). This is my pass under re.toggle's own route of 29 Dec, not an OK from the client."
-    },
-    {
-      "reel": "showreel-toggle-57-in-a-minute",
-      "sig": "v1798787599840.c1798787880954.the8kgs",
-      "at": "2027-01-01T07:50:59.130Z",
-      "how": "pictures checked by the studio, sound not listened to",
-      "passed": "the coordinator, 1 Jan 2027, 1:00 PM IST: passed, film e9ef5a37250a6ba9, cover 7f8e34849e94, only on Wed 6 Jan, 1 PM IST, in stills, not heard"
     }
   ]
 }
