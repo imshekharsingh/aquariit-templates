@@ -13366,13 +13366,13 @@
  },
  "showreel-124-popvanish": {
   "channel": "web",
-  "postOn": "2027-01-20",
-  "postAt": "14:00",
-  "hidden": true,
+  "postOn": "2027-01-05",
+  "postAt": "20:30",
+  "hidden": false,
   "caption": "Popup fades in but vanishes when you close it? 🍜 Your fade is there, it just never gets seen.\n\nThe moment a popup closes, the browser sets it to display: none. It's gone in the first frame, so there is nothing left to fade.\n\nLet display wait for the fade:\n\n.popup {\n  opacity: 0;\n  transition: .4s allow-discrete;\n}\n.popup[open] {\n  opacity: 1;\n}\n\nNow it stays on the page until the fade is done. Works on dialogs, menus and messages that open and close with display.\n\nWant it to fade in too? Add @starting-style with opacity: 0, as in our earlier popup reel.\n\nWorks in Chrome, Edge and Safari 18. In Firefox it still closes at once, nothing breaks.\n\nSource: MDN, transition-behavior.\n\nFollow for a one-line fix every day.\nWhat should we fix next? Tell us what bugs you on your phone 👇",
   "aiLabel": false,
-  "about": "Popup that fades in but vanishes on close: display none hides the fade; transition allow-discrete keeps it until the fade is over. Main web reel for Fri 1 Jan.",
-  "concept": "Main web reel Fri 1 Jan, the November look (design/nov-look.md, house web-nov-classic). A table booking popup opens softly and is gone in one frame on Close; with allow-discrete it stays until its fade is done.",
+  "about": "Popup that fades in but vanishes on close: display none hides the fade; transition allow-discrete keeps it until the fade is over. Main web reel for Tue 5 Jan.",
+  "concept": "Main web reel Tue 5 Jan, the November look (design/nov-look.md, house web-nov-classic). A table booking popup opens softly and is gone in one frame on Close; with allow-discrete it stays until its fade is done.",
   "hashtags": [
    "#css",
    "#webdev",
@@ -13404,7 +13404,13 @@
   "cover": {
    "image": "scripts/cover/art/showreel-124-popvanish.jpg"
   },
-  "askNote": "Kept as a spare: it needs a new day and a render without its number."
+  "looked": {
+   "ok": true,
+   "line": "PASSED, coordinator, 1 Jan 10:01 AM IST, one picture a second, not heard.",
+   "by": "coordinator 1 Jan 10:01 IST (frames)",
+   "at": "2027-01-01T04:31:00Z"
+  },
+  "askNote": "For Tuesday 5 Jan, 8:30 PM: one popup, one fault, one fix, in the plain shape of our best ones. Please play it with sound."
  },
  "showreel-125-darkhalf": {
   "channel": "web",
@@ -15466,13 +15472,13 @@
  },
  "showreel-122-barhide": {
   "channel": "web",
-  "postOn": "2027-01-05",
-  "postAt": "20:30",
-  "hidden": false,
+  "postOn": "2027-01-20",
+  "postAt": "14:00",
+  "hidden": true,
   "caption": "You're about to tap \"Book a room\", and the button slips away from your thumb 📱 On a phone, the browser's bar shrinks as you scroll down. 100dvh follows it, so your photo grows at that moment and everything on it moves.\n\nOn the iPhone we tested, the button slipped 40 px in one jump.\n\nUse the height with the bar showing:\n\n.photo {\n  height: 100svh;\n}\n\nIt never changes, so nothing moves: 0 px in the same test. The trade: once the bar is small, a strip of the next section shows below your photo.\n\nIn November we told you to use 100dvh. It fits the screen, but it moves while people scroll, so for a photo with a button on it, we'd pick svh.\n\nWorks on heroes, popups and menus.\n\nSource: MDN, viewport units.\n\nSend this to whoever uses 100dvh.\n\nFollow for a one-line fix every day.\nWhich bug should we fix next? Tell us in the comments 👇",
   "aiLabel": false,
-  "about": "A photo of 100dvh grows when the phone browser's bar shrinks, so the button on it jumps while you scroll (40 px on our iPhone). Fix: 100svh. Main web reel for Tue 5 Jan.",
-  "concept": "Main web reel Tue 5 Jan, the November look (design/nov-look.md, house web-nov-classic). A hotel page on a phone: every scroll shrinks the browser's bar, the 100dvh photo grows and the button slips from under the thumb; 100svh, and it stays.",
+  "about": "A photo of 100dvh grows when the phone browser's bar shrinks, so the button on it jumps while you scroll (40 px on our iPhone). Fix: 100svh. A spare main web reel, no day for now.",
+  "concept": "Spare main web reel, the November look (design/nov-look.md, house web-nov-classic). A hotel page on a phone: every scroll shrinks the browser's bar, the 100dvh photo grows and the button slips from under the thumb; 100svh, and it stays.",
   "hashtags": [
    "#css",
    "#webdev",
@@ -15510,7 +15516,7 @@
    "by": "coordinator 28 Dec 19:20 IST (frames)",
    "at": "2026-12-28T13:50:29Z"
   },
-  "askNote": "New reel. It corrects our November tip, and the caption says so. The 40 px comes from the test on your iPhone. Please play it with sound: nobody has listened to it yet."
+  "askNote": "A spare, no day for now."
  },
  "showreel-152-thumbmiss": {
   "channel": "web",

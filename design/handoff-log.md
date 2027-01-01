@@ -25,6 +25,8 @@ Format (at most 6 lines):
 
 ## 1 Jan 2027 ~11:00 AM IST · claude/project-thread-oy02ej · Web 174: first flip later, the closing line shows the fix once more
 - Coordinator's two points before the drawing: the first flip comes at 1.3 s instead of 0.7 s; during "Works on ..." cat is typed again and the cat rows hold. Same words, same length. From now on every web film's closing line shows the fix working once more.
+## 1 Jan 2027 ~11:30 AM IST · claude/project-thread-oy02ej · Web: 124 (popup that vanishes) is Tuesday's film
+- 124 passed by the coordinator (41a4e823f7d9ac98), visible for Tue 5 Jan 20:30; 122 steps back as a spare. One film per day can go up.
 
 ## 1 Jan 2027 ~10:30 AM IST · thread "Studio app (ongoing)" · three films a week on three channels; Aquarii 9b
 - Client, 1 Jan: Tech Mon/Wed/Fri, Turns Out Tue/Thu/Sat, One Last Thing Wed/Fri/Sun (`cadence` in templates/studio/studio.json). A day off shows nothing on Today and no empty slot in the Calendar; the evening reserve holds no film of these channels. Web main + trial, re.toggle and Aquarii stay daily.
