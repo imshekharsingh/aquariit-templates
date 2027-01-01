@@ -443,7 +443,7 @@ async function asksApi(request, env, p, url, ctx) {
   if (request.method === 'DELETE' && !m[2]) { await db.prepare('DELETE FROM owner_asks WHERE id = ?1').bind(m[1]).run(); return jres({ ok: true }); }
   let b = null; try { b = await request.json(); } catch { /* handled below */ }
   if (request.method === 'POST' && m[2] && STORY_ID.test(m[1])) {   // a story: yes or change, for the version he saw. The studio hears the id and which of the two; his words stay in the app (src/stories.js)
-    const r = await storiesOf(env).answer(m[1], b), j = await r.clone().json(); if (j.stored && ctx) ctx.waitUntil(tellLater(env, 'ask:' + m[1], j.channel, `STORY ${m[1]} ${b.answer === 'yes' ? (j.draft ? 'yes' : 'draft') : 'change'}`, null)); return r;
+    const r = await storiesOf(env).answer(m[1], b), j = await r.clone().json(); if (j.stored && ctx) { const line = `STORY ${m[1]} ${b.answer === 'yes' ? (j.draft ? 'yes' : 'draft') : 'change'}`; for (const box of new Set([j.channel, 'app'])) ctx.waitUntil(tellLater(env, (box === 'app' ? 'ask-app:' : 'ask:') + m[1], box, line, null)); } return r;   // the channel's thread and the app's, which tells the coordinator
   }
   if (request.method === 'POST' && m[2]) {   // the owner's reply
     const answer = b && nStr(b.answer, 1000);
