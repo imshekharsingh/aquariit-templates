@@ -1,0 +1,306 @@
+{
+ "scenes": [
+  {
+   "scene": "dial",
+   "line": 0,
+   "at": 0.12,
+   "d": 1.23,
+   "w": [
+    [
+     "is",
+     0.12
+    ],
+    [
+     "this",
+     0.26
+    ],
+    [
+     "a",
+     0.4
+    ],
+    [
+     "strong",
+     0.52
+    ],
+    [
+     "password",
+     0.7
+    ]
+   ],
+   "from": 0,
+   "to": 1.5833
+  },
+  {
+   "scene": "swaps",
+   "line": 1,
+   "at": 1.9,
+   "d": 3.04,
+   "w": [
+    [
+     "a",
+     1.9
+    ],
+    [
+     "five",
+     2.02
+    ],
+    [
+     "for",
+     2.18
+    ],
+    [
+     "the",
+     2.36
+    ],
+    [
+     "s",
+     2.46
+    ],
+    [
+     "a",
+     2.92
+    ],
+    [
+     "zero",
+     3.04
+    ],
+    [
+     "for",
+     3.26
+    ],
+    [
+     "the",
+     3.4
+    ],
+    [
+     "o",
+     3.5
+    ],
+    [
+     "lots",
+     4.1
+    ],
+    [
+     "of",
+     4.18
+    ],
+    [
+     "people",
+     4.32
+    ],
+    [
+     "do",
+     4.46
+    ],
+    [
+     "that",
+     4.66
+    ]
+   ],
+   "from": 1.5833,
+   "to": 5.1667
+  },
+  {
+   "scene": "spring",
+   "line": 2,
+   "at": 5.49,
+   "d": 1.91,
+   "w": [
+    [
+     "and",
+     5.49
+    ],
+    [
+     "thieves",
+     5.71
+    ],
+    [
+     "know",
+     5.97
+    ],
+    [
+     "those",
+     6.23
+    ],
+    [
+     "swaps",
+     6.45
+    ],
+    [
+     "too",
+     6.97
+    ]
+   ],
+   "from": 5.1667,
+   "to": 8.5
+  },
+  {
+   "scene": "three",
+   "line": 3,
+   "at": 8.8,
+   "d": 2.97,
+   "w": [
+    [
+     "better",
+     8.8
+    ],
+    [
+     "three",
+     9.12
+    ],
+    [
+     "random",
+     9.52
+    ],
+    [
+     "words",
+     9.78
+    ],
+    [
+     "long",
+     10.12
+    ],
+    [
+     "for",
+     10.58
+    ],
+    [
+     "them",
+     10.76
+    ],
+    [
+     "easy",
+     10.98
+    ],
+    [
+     "for",
+     11.26
+    ],
+    [
+     "you",
+     11.46
+    ]
+   ],
+   "from": 8.5,
+   "to": 12.0
+  },
+  {
+   "scene": "blank",
+   "line": 4,
+   "at": 12.32,
+   "d": 2.56,
+   "w": [
+    [
+     "pick",
+     12.32
+    ],
+    [
+     "your",
+     12.5
+    ],
+    [
+     "own",
+     12.7
+    ],
+    [
+     "one",
+     13.14
+    ],
+    [
+     "password",
+     13.38
+    ],
+    [
+     "one",
+     14.12
+    ],
+    [
+     "website",
+     14.22
+    ]
+   ],
+   "from": 12.0,
+   "to": 16.43
+  }
+ ],
+ "caps": [
+  {
+   "from": 0,
+   "to": 1.5833,
+   "lines": [
+    "Is this a",
+    "{o:strong password?}"
+   ]
+  },
+  {
+   "from": 1.5833,
+   "to": 2.86,
+   "lines": [
+    "{o:A 5} for the s."
+   ]
+  },
+  {
+   "from": 2.86,
+   "to": 4.04,
+   "lines": [
+    "{o:A 0} for the o."
+   ]
+  },
+  {
+   "from": 4.04,
+   "to": 5.1667,
+   "lines": [
+    "Lots of people",
+    "do that."
+   ]
+  },
+  {
+   "from": 5.1667,
+   "to": 7.7,
+   "lines": [
+    "And {o:thieves know}",
+    "those swaps too."
+   ]
+  },
+  {
+   "from": 8.5,
+   "to": 10.06,
+   "lines": [
+    "Better,",
+    "{b:three random words.}"
+   ]
+  },
+  {
+   "from": 10.06,
+   "to": 12.0,
+   "lines": [
+    "Long for them,",
+    "{b:easy for you.}"
+   ]
+  },
+  {
+   "from": 12.0,
+   "to": 13.08,
+   "lines": [
+    "{b:Pick your own.}"
+   ]
+  },
+  {
+   "from": 13.08,
+   "to": 15.33,
+   "lines": [
+    "One password,",
+    "{b:one website.}"
+   ]
+  },
+  {
+   "from": 15.33,
+   "to": 17.43,
+   "lines": [
+    "{b:Aquarii Technologies}"
+   ]
+  }
+ ],
+ "end": 16.43,
+ "frames": 198
+}

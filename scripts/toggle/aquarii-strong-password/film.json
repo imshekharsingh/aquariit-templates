@@ -1,0 +1,74 @@
+{
+ "pictures": "scenes20.py",
+ "lines": [
+  {
+   "scene": "dial",
+   "say": "Is this a strong password?",
+   "cap": [
+    [
+     "Is this a",
+     "{o:strong password?}"
+    ]
+   ]
+  },
+  {
+   "scene": "swaps",
+   "say": "A five for the s. A zero for the o. Lots of people do that.",
+   "cap": [
+    [
+     "{o:A 5} for the s."
+    ],
+    [
+     "{o:A 0} for the o."
+    ],
+    [
+     "Lots of people",
+     "do that."
+    ]
+   ]
+  },
+  {
+   "scene": "spring",
+   "say": "And thieves know those swaps too.",
+   "cap": [
+    [
+     "And {o:thieves know}",
+     "those swaps too."
+    ]
+   ],
+   "gap": 1.4
+  },
+  {
+   "scene": "three",
+   "say": "Better, three random words. Long for them, easy for you.",
+   "cap": [
+    [
+     "Better,",
+     "{b:three random words.}"
+    ],
+    [
+     "Long for them,",
+     "{b:easy for you.}"
+    ]
+   ]
+  },
+  {
+   "scene": "blank",
+   "say": "Pick your own. One password, one website.",
+   "cap": [
+    [
+     "{b:Pick your own.}"
+    ],
+    [
+     "One password,",
+     "{b:one website.}"
+    ]
+   ]
+  }
+ ],
+ "last": [
+  "{b:Aquarii Technologies}"
+ ],
+ "tail": 1.55,
+ "hold": 0.3
+}
