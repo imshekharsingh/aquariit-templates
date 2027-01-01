@@ -1,0 +1,102 @@
+[
+ {
+  "from": 0.0,
+  "to": 3.15,
+  "lines": [
+   "Can't hit"
+  ],
+  "y": 122,
+  "size": 90,
+  "ink": "violet"
+ },
+ {
+  "from": 0.0,
+  "to": 3.15,
+  "lines": [
+   "{v:the typo?}"
+  ],
+  "y": 222,
+  "size": 90,
+  "ink": "violet"
+ },
+ {
+  "from": 3.15,
+  "to": 5.05,
+  "lines": [
+   "Hold the"
+  ],
+  "y": 122,
+  "size": 90,
+  "ink": "violet"
+ },
+ {
+  "from": 3.15,
+  "to": 5.05,
+  "lines": [
+   "{v:space bar.}"
+  ],
+  "y": 222,
+  "size": 90,
+  "ink": "violet"
+ },
+ {
+  "from": 5.05,
+  "to": 7.64,
+  "lines": [
+   "Then {v:slide.}"
+  ],
+  "y": 172,
+  "size": 90,
+  "ink": "violet"
+ },
+ {
+  "from": 7.64,
+  "to": 8.89,
+  "lines": [
+   "Not soap."
+  ],
+  "y": 122,
+  "size": 90,
+  "ink": "violet"
+ },
+ {
+  "from": 7.64,
+  "to": 8.89,
+  "lines": [
+   "{v:Soup.}"
+  ],
+  "y": 222,
+  "size": 90,
+  "ink": "violet"
+ },
+ {
+  "from": 8.89,
+  "to": 11.0,
+  "lines": [
+   "{v:Fixed!}"
+  ],
+  "y": 172,
+  "size": 90,
+  "ink": "violet"
+ },
+ {
+  "from": 11.0,
+  "to": 12.95,
+  "lines": [
+   "Hold the space bar."
+  ],
+  "y": 122,
+  "size": 90,
+  "ink": "violet"
+ },
+ {
+  "from": 11.0,
+  "to": 12.95,
+  "lines": [
+   "{v:Then slide.}"
+  ],
+  "y": 222,
+  "size": 90,
+  "ink": "violet"
+ }
+]

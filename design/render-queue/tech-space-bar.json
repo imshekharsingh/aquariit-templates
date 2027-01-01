@@ -1,0 +1,19 @@
+{
+  "workflow": "blender.yml",
+  "posts": "2027-01-11T20:30",
+  "since": "2027-01-01T23:55",
+  "inputs": {
+    "scene": "sb",
+    "name": "tech-space-bar",
+    "frames": "311",
+    "samples": "24",
+    "parts": "16",
+    "at_once": "8",
+    "preview": "false"
+  },
+  "finish": {
+    "name": "tech-space-bar",
+    "captions": "sb.captions.json",
+    "sound": "private"
+  }
+}

@@ -8,6 +8,11 @@ Format (at most 6 lines):
 
 - The client asked for quality over quantity. Days, 1 PM: Sun 3 Jan heating (the red glove stands in), Wed 6 Is this your cat?, Fri 8 Grandad, Sun 10 "k.". Every other finished film is hidden and has no day; this replaces the days in the entry below.
 
+## 2 Jan 2027 ~0:00 AM IST · claude/space-bar-film · Tech's first film in the clean lavender look
+- The client said yes to the story in the app. Scene scripts/blender/sb.py (every letter and key its own piece, no textures), words sb.captions.json, sound voiced/sb.json + mix_sb.py, queue design/render-queue/tech-space-bar.json for Mon 11 Jan, 8:30 PM.
+- finish.py: "ink": "violet" writes dark and violet words for light lavender pictures.
+- Next: Blender sound (reel sb, name tech-space-bar), then the finish; film to the coordinator, app entry with caption after that.
+
 ## 1 Jan 2027 ~6:25 PM IST · claude/saturday-2jan · re.toggle waits for the client's OK again
 - design/no-ok.json is off and the marks of films still to come are gone (48, 53, 54, 57 and the undated 47, 52, 55). His own approvals stay.
 

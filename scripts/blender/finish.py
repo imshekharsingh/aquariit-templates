@@ -12,6 +12,7 @@ FONT = '/usr/share/fonts/opentype/inter/InterDisplay-ExtraBold.otf'
 SERIF = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'story_button', 'CormorantGaramond_wght.ttf')
 COLOURS = {'b': '#8fb4ff', 'o': '#ffa06a'}
 INK = {'': '#10262b', 'b': '#0b6b5c', 'o': '#c8330a', 'u': '#0a49c2'}      # for bright scenes: "ink": true on a cue
+VIOLET = {'': '#2a2438', 'v': '#6a4fd0'}      # Tech's lavender films (1 Jan 2027): "ink": "violet"
 SIZE, TOP, LEADING = 80, 1385, 94      # px at 1080 x 1920: inside Instagram's safe area, above its buttons and caption
 
 
@@ -28,7 +29,7 @@ def caption(lines, w, h, ink=False, top=TOP, shade=False, size=SIZE, serif=False
     d = ImageDraw.Draw(text)
     y = top * k + (0 if len(lines) > 1 else LEADING / 2 * k)
     for line in lines:
-        runs = [(m[2] or m[3], (INK if ink else COLOURS).get(m[1] or '', '#f7f0e4' if serif else '#ffffff')) for m in re.finditer(r'\{(\w):([^}]*)\}|([^{}]+)', line)]
+        runs = [(m[2] or m[3], (VIOLET if ink == 'violet' else INK if ink else COLOURS).get(m[1] or '', '#f7f0e4' if serif else '#ffffff')) for m in re.finditer(r'\{(\w):([^}]*)\}|([^{}]+)', line)]
         x = (w - sum(d.textlength(t, font=font) for t, _ in runs)) / 2
         for t, colour in runs:
             d.text((x, y), t, font=font, fill=colour)
@@ -39,7 +40,7 @@ def caption(lines, w, h, ink=False, top=TOP, shade=False, size=SIZE, serif=False
     tight = alpha.filter(ImageFilter.GaussianBlur(4 * k)).point(lambda v: int(v * .75))
     if shade:                            # over bright metal: a wide, quiet dark fade behind the words
         halo = ImageChops.lighter(halo, alpha.filter(ImageFilter.GaussianBlur(38 * k)).point(lambda v: int(min(255, v * 3.2) * .66)))
-    shadow = Image.new('RGBA', (w, h), (250, 228, 204, 0) if ink else (6, 12, 28, 0))
+    shadow = Image.new('RGBA', (w, h), (240, 236, 248, 0) if ink == 'violet' else (250, 228, 204, 0) if ink else (6, 12, 28, 0))
     shadow.putalpha(halo.point(lambda v: int(v * .8)) if ink else ImageChops.lighter(halo, tight))
     return Image.alpha_composite(shadow, text)
 
