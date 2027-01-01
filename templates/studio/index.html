@@ -342,7 +342,7 @@ main[data-s=library] .fol.ib-f { margin-bottom: 4px; } .ib-f button { position: 
 .pf-hd { display: flex; align-items: center; gap: 16px; margin: 4px 0 8px; } .pf-hd img { width: 68px; height: 68px; border-radius: 50%; } .pf-hd h2 { margin: 0; font: 650 23px/1.15 var(--disp); letter-spacing: -.01em; } .pf-hd p { margin: 4px 0 0; color: var(--tx2); overflow-wrap: anywhere; }
 .pf-h { margin: 26px 0 10px; font: 650 18px/1.2 var(--disp); } .pf-ok { color: var(--good); margin: 16px 0 0; } .pf-chk { margin-top: 22px; }
 .pf-it { background: var(--s1); border-radius: 20px; padding: 18px; margin: 0 0 12px; } .pf-it h3 { margin: 0; font-size: 16px; font-weight: 600; } .pf-why { margin: 4px 0 0; color: var(--warn); font-size: 14px; }
-.pf-val { margin: 14px 0; padding: 13px 14px; border-radius: 12px; background: var(--s2); font-size: 15.5px; line-height: 1.5; overflow-wrap: anywhere; user-select: text; -webkit-user-select: text; } .pf-img { display: block; width: 112px; height: 112px; border-radius: 50%; margin: 14px 0; } .pf-img.sq { border-radius: 24px; }
+.pf-val { margin: 14px 0; padding: 13px 14px; border-radius: 12px; background: var(--s2); font-size: 15.5px; line-height: 1.5; overflow-wrap: anywhere; white-space: pre-line; user-select: text; -webkit-user-select: text; } .pf-img { display: block; width: 112px; height: 112px; border-radius: 50%; margin: 14px 0; } .pf-img.sq { border-radius: 24px; } .pf-img.wd { width: 100%; height: auto; border-radius: 12px; }
 .pf-it h3 + .pf-facts, .pf-why + .pf-facts { margin-top: 14px; } .pf-facts { margin: 0; display: grid; gap: 2px; font-size: 14px; } .pf-facts dt { color: var(--mut); font-size: 13px; } .pf-facts dd { margin: 0 0 9px; color: var(--tx2); }
 .pf-act { display: flex; gap: 8px; margin-top: 8px; } .pf-act .btn { flex: 1; padding: 0 12px; } .pf-it .pf-act .btn:first-child { background: var(--tx); color: var(--bg); }
 .pf-list { background: var(--s1); border-radius: 18px; overflow: hidden; } .pf-ln + .pf-ln { border-top: 1px solid var(--line); } .pf-ln summary { list-style: none; display: flex; align-items: center; gap: 12px; padding: 13px 16px; cursor: pointer; } .pf-ln summary::-webkit-details-marker { display: none; }
@@ -1983,7 +1983,11 @@ function drawFollows(box){ foLoad();
 // first what still has to be changed (text, where it goes, what it is for, Copy, Done), then what is already in place. Done is kept through /api/lab under
 // a key made from the item and its exact text, so a new text asks again.
 var PF = null;
-function pfCh(){ var j = S.pf || {}, a = (j.channels || []).slice(); if ((j.other || []).length) a.push({ key: 'other', name: 'Studio and Meta', short: 'Studio, Meta', platforms: j.other }); return a; }
+// PAGES (client 1 Jan 2027: "keep taking note of what ... we are adding to pages so that we revisit in future ... similar to IG and YT pages in app"): Facebook and LinkedIn under the other two, in the same
+// form. Their texts live in the app's own database, never in profiles.json, which is public (src/pages.js). Read when he opens this page, kept in its memory only.
+var PG = { ch: null, at: 0, busy: null, bad: false };
+function pgLoad(){ if (PG.busy || PG.at && Date.now() - PG.at < 3e5) return; PG.busy = get('/api/pages').then(function(d){ PG.ch = (d && d.channels) || {}; PG.bad = false; }, function(){ PG.bad = !PG.ch; }).then(function(){ PG.busy = null; PG.at = Date.now(); if (SCREEN === 'profiles') calm(); }); }
+function pfCh(){ var j = S.pf || {}, a = (j.channels || []).map(function(c){ var g = PG.ch && PG.ch[c.key]; return g ? Object.assign({}, c, { platforms: (c.platforms || []).concat(g) }) : c; }); if ((j.other || []).length) a.push({ key: 'other', name: 'Studio and Meta', short: 'Studio, Meta', platforms: j.other }); return a; }
 function pfOf(c, id){ var p = (c.platforms || [])[0] || {}, m = (p.items || []).filter(function(i){ return i.id === id; })[0] || {}; return m.text || m.file || ''; }
 function pfLogo(c){ var p = prof(c.key); return (p && p.logo) || pfOf(c, 'logo'); }   // the light copy; the full-size file loads only where it is saved from
 function pfKey(x){ var it = x.it, t = String(it.text || it.file || ''), h = 7; for (var i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) >>> 0; return 'profile-' + x.id + '-' + h.toString(36); }
@@ -1997,14 +2001,14 @@ function profRow(box){ if (!S.pf || !(S.pf.channels || []).length) return; var n
 function pfBtn(text, icon, fn){ var b = el('button', 'btn'); b.type = 'button'; if (icon) b.appendChild(svg(icon)); b.appendChild(el('span', null, text)); b.addEventListener('click', function(){ fn(b); }); return b; }
 function pfCopy(it){ return it.file ? pfBtn('Save', I.down, function(b){ saveFile(it.file, it.file.split('/').pop(), 'image/png', b); }) : pfBtn('Copy', I.copy, function(b){ copy(it.text, b); }); }
 function pfFacts(x){ var d = el('dl', 'pf-facts'); [['Goes in', x.it.where], ['What it\u2019s for', x.it.use], ['Note', x.it.state === 'ok' ? x.it.note : '']].forEach(function(r){ if (!r[1]) return; d.appendChild(el('dt', null, r[0])); d.appendChild(el('dd', null, r[1])); }); return d; }
-function pfValue(it){ if (it.file) { var im = new Image(); im.src = it.file; im.loading = 'lazy'; im.alt = ''; im.className = 'pf-img' + (/icon/.test(it.file) ? ' sq' : ''); return im; } return it.text ? el('p', 'pf-val', it.text) : document.createDocumentFragment(); }
+function pfValue(it){ if (it.file) { var im = new Image(); im.src = it.file; im.loading = 'lazy'; im.alt = ''; im.className = 'pf-img' + (it.wide ? ' wd' : /icon/.test(it.file) ? ' sq' : ''); return im; } return it.text ? el('p', 'pf-val', it.text) : document.createDocumentFragment(); }
 function pfOpenBtn(x){ var a = el('a', 'btn'); a.href = x.p.open; a.target = '_blank'; a.rel = 'noopener'; a.appendChild(svg(I.ext)); a.appendChild(el('span', null, 'Open')); return a; }
 function pfCard(x){ var it = x.it, w = el('article', 'pf-it'); w.setAttribute('data-id', x.id); w.appendChild(el('h3', null, x.p.name.replace(/ \(.*/, '') + ': ' + it.label.charAt(0).toLowerCase() + it.label.slice(1))); if (it.note) w.appendChild(el('p', 'pf-why', it.note));
   w.appendChild(pfValue(it)); w.appendChild(pfFacts(x)); var f = el('div', 'pf-act'); if (it.text || it.file) f.appendChild(pfCopy(it)); if (x.p.open) f.appendChild(pfOpenBtn(x));
   f.appendChild(pfBtn('Done', I.check, function(b){ labPost({ id: pfKey(x), answer: it.label + ': done' }, b, 'Marked as done'); })); w.appendChild(f); return w; }
 function pfLine(x){ var it = x.it, w = el('details', 'pf-ln'), sm = el('summary'), t = el('span'); w.setAttribute('data-id', x.id); t.appendChild(el('b', null, it.label)); t.appendChild(el('small', null, it.file ? 'Picture' : it.text || '')); sm.appendChild(t); sm.appendChild(svg(I.chev)); w.appendChild(sm);
   var d = el('div', 'pf-in'); d.appendChild(pfValue(it)); d.appendChild(pfFacts(x)); var f = el('div', 'pf-act'); if (it.text || it.file) f.appendChild(pfCopy(it)); if (x.p.open) f.appendChild(pfOpenBtn(x)); if (it.state !== 'ok') f.appendChild(pfBtn('Not done yet', null, function(b){ labPost({ id: pfKey(x), undo: true }, b, 'Back on the list'); })); d.appendChild(f); w.appendChild(d); return w; }
-function drawProfiles(box){ var cs = pfCh();
+function drawProfiles(box){ pgLoad(); var cs = pfCh();
   if (!cs.length) { box.appendChild(el('p', 'sub', S.pf ? 'The channel details can\u2019t be read right now. Close the app and open it again.' : 'Loading\u2026')); return; }
   if (!PF || !cs.some(function(c){ return c.key === PF; })) PF = (cs.filter(function(c){ return pfOpen(c).length; })[0] || cs[0]).key;
   var chips = el('div', 'chips pf-chips'); cs.forEach(function(c){ var n = S.lab && !S.lab.error ? pfOpen(c).length : 0, b = el('button', 'chip', c.short || chName(c.key)); b.type = 'button'; b.setAttribute('aria-pressed', String(c.key === PF)); if (n) b.appendChild(el('i', 'pf-n', String(n))); b.addEventListener('click', function(){ PF = c.key; window.scrollTo(0, 0); draw(); }); chips.appendChild(b); }); box.appendChild(chips); var on = chips.querySelector('[aria-pressed=true]'); if (on) chips.scrollLeft = on.offsetLeft - chips.offsetLeft - 16;
@@ -2015,7 +2019,8 @@ function drawProfiles(box){ var cs = pfCh();
   (c.platforms || []).forEach(function(p){ var l = pfItems(c).filter(function(x){ return x.p === p && !open.some(function(o){ return o.it === x.it; }); }); if (!l.length) return;
     // his Done is his word, not our check (we can't read Meta or Instagram's settings): shown apart from what we saw in place
     [['In place: ', true], ['Marked done by you: ', false]].forEach(function(h){ var part = l.filter(function(x){ return (x.it.state === 'ok') === h[1]; }); if (!part.length) return;
-      box.appendChild(el('h2', 'pf-h', h[0] + p.name)); var g = el('div', 'pf-list'); part.forEach(function(x){ g.appendChild(pfLine(x)); }); box.appendChild(g); }); });
+      box.appendChild(el('h2', 'pf-h', h[0] + p.name)); if (p.changed) box.appendChild(el('p', 'setup-sub', 'Last changed ' + niceDay(p.changed))); var g = el('div', 'pf-list'); part.forEach(function(x){ g.appendChild(pfLine(x)); }); box.appendChild(g); }); });
+  if (PG.bad) box.appendChild(el('p', 'sub', 'The Facebook and LinkedIn pages couldn\u2019t be read right now.'));
   if (S.pf.asOf) box.appendChild(el('p', 'sub pf-chk', 'Last updated ' + S.pf.asOf + '. Tap a line for where it goes and what it\u2019s for.')); }
 
 // ARCHIVE: everything that left the main screens, kept in the old app
