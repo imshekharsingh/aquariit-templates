@@ -10,6 +10,7 @@ Format (at most 6 lines):
 
 ## 2 Jan 2027 ~0:00 AM IST · claude/space-bar-film · Tech's first film in the clean lavender look
 - The client said yes to the story in the app. Scene scripts/blender/sb.py (every letter and key its own piece, no textures), words sb.captions.json, sound voiced/sb.json + mix_sb.py, queue design/render-queue/tech-space-bar.json for Mon 11 Jan, 8:30 PM.
+- 1 Jan 11:50 PM IST: new opening (closer, "I made you soap" first, three misses by 1.9 s, then back to the whole phone), 12.75 s, 306 frames. A reader told nothing picked it over the old one, narrowly; two readers said the pale look resembles an app ad: read at 48 h how many leave in the first 3 s, against Tech's last films.
 - finish.py: "ink": "violet" writes dark and violet words for light lavender pictures.
 - Next: Blender sound (reel sb, name tech-space-bar), then the finish; film to the coordinator, app entry with caption after that.
 

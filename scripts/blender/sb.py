@@ -3,7 +3,7 @@ python3 sb.py still <t,..> <pct> [spp] | anim <a> <b> <spp> <part> <parts>"""
 import sys,os,time,shutil; ARGV=sys.argv; sys.argv=[ARGV[0]]; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import lib; from lib import *
 from PIL import ImageFont
-FPS=24; DUR=12.95; N_=round(DUR*FPS); HERE=os.path.dirname(os.path.abspath(__file__))
+FPS=24; DUR=12.75; N_=round(DUR*FPS); HERE=os.path.dirname(os.path.abspath(__file__))
 s=reset(spp=12); s.view_settings.view_transform='Khronos PBR Neutral'; s.view_settings.look='None'
 FF=f'{HERE}/../../assets/none'; FF=f'{HERE}/../cover/InterDisplay-Bold.otf'; FT=bpy.data.fonts.load(FF); PF=ImageFont.truetype(FF,1000)
 hx=lambda h:tuple((lambda c:c/12.92 if c<=.04045 else ((c+.055)/1.055)**2.4)(int(h[i:i+2],16)/255) for i in(1,3,5)); lerp=lambda a,b,k:tuple(x*(1-k)+y*k for x,y in zip(a,b))
@@ -89,7 +89,7 @@ BM=mat('ball',VIO,.16,coat=1.,coat_r=.04,sss=.15); BALL=lathe('ball',[(.47*math.
 RM=mat('ring',(1,1,1),.4,emit=.25,ecol=(1,1,1)); RP=mat('rip',VIO,.4); th=np.linspace(0,2*math.pi,97); circ=lambda m,r:tube('rg',[(math.sin(q),math.cos(q),0) for q in th],r,m,seg=12)
 HR=circ(RM,.075); HR.parent=P; RIP=circ(RP,.05); RIP.parent=P
 # ---- time: the same clock as the approved draft
-MT=[0,.6,3.1,7.2,9.7,12.55]; Mt=[0,.35,3.5,7.6,9.6,12.45]; warp=lambda T:float(np.interp(T,MT,Mt)) if T<=12.55 else T-.1
+MT=[0,.55,1.85,2.9,7.0,9.5,12.35]; Mt=[0,.85,2.55,3.5,7.6,9.6,12.45]; warp=lambda T:float(np.interp(T,MT,Mt)) if T<=12.35 else T+.1
 TAP=[.85,1.75,2.55]; HOLD,REL=4.15,7.65
 def ct(t):
     if t<TAP[0]+.04: return P0[15]+4
@@ -102,11 +102,11 @@ CS=[]; x,v=ct(0),0.
 for i in range(int(14*60)):
     t=i/60; k=70 if 5.4<t<7.7 else 420; f=k*(ct(t)-x)-2*math.sqrt(k)*.72*v; v+=f/60; x+=v/60; CS.append((x,v))
 sp,dl,ku,sn=map(kc,('sp','del','u','send'))
-F=[(0,760,960,1),(.72,aX+6,Y0-20,.5),(.85,aX+6,Y0-20,0),(.98,aX+6,Y0-20,0),(1.3,aX+70,Y0+120,1),(1.63,aX-8,Y0-24,.5),(1.75,aX-8,Y0-24,0),(1.86,aX-8,Y0-24,0),(2.15,aX+50,Y0+90,.9),(2.45,aX,Y0-20,.5),(2.55,aX,Y0-20,0),(2.72,aX,Y0-20,0),(3.1,aX-40,Y0+110,1),(3.9,sp[0]-130,sp[1],.8),(HOLD,sp[0]-130,sp[1],0),(5.5,sp[0]-130,sp[1],0),(6.6,sp[0]+190,sp[1],0),(6.75,sp[0]+192,sp[1],0),(7.3,sp[0]+130,sp[1],0),(REL,sp[0]+130,sp[1],0),(7.9,dl[0]-60,dl[1]+60,.8),(TD-.03,*dl,0),(TD+.1,*dl,0),(8.45,ku[0]+60,ku[1]+110,.9),(TU-.03,*ku,0),(TU+.12,*ku,0),(9.3,sn[0]-60,sn[1]-90,1),(TS-.03,*sn,0),(TS+.12,*sn,0),(10.5,1130,1500,1.6),(20,1130,1500,1.6)]
+F=[(0,760,960,1),(.72,aX+6,Y0+50,.5),(.85,aX+6,Y0+50,0),(.98,aX+6,Y0+50,0),(1.3,aX+70,Y0+120,1),(1.63,aX-8,Y0+50,.5),(1.75,aX-8,Y0+50,0),(1.86,aX-8,Y0+50,0),(2.15,aX+50,Y0+90,.9),(2.45,aX,Y0+50,.5),(2.55,aX,Y0+50,0),(2.72,aX,Y0+50,0),(3.1,aX-40,Y0+110,1),(3.9,sp[0]-130,sp[1],.8),(HOLD,sp[0]-130,sp[1],0),(5.5,sp[0]-130,sp[1],0),(6.6,sp[0]+190,sp[1],0),(6.75,sp[0]+192,sp[1],0),(7.3,sp[0]+130,sp[1],0),(REL,sp[0]+130,sp[1],0),(7.9,dl[0]-60,dl[1]+60,.8),(TD-.03,*dl,0),(TD+.1,*dl,0),(8.45,ku[0]+60,ku[1]+110,.9),(TU-.03,*ku,0),(TU+.12,*ku,0),(9.3,sn[0]-60,sn[1]-90,1),(TS-.03,*sn,0),(TS+.12,*sn,0),(10.5,1130,1500,1.6),(20,1130,1500,1.6)]
 def fin(t):
     for a,b in zip(F,F[1:]):
         if t<=b[0]: u=S(t,a[0],b[0]); return [L(a[j],b[j],u) for j in(1,2,3)]
-HITS=[(TAP[0],aX,Y0-20,1),(TAP[1],aX,Y0-20,1.2),(TAP[2],aX,Y0-20,1.5),(HOLD,sp[0]-130,sp[1],1.3),(TD,*dl,.9),(TU,*ku,.9),(TS,*sn,1.2)]
+HITS=[(TAP[0],aX,Y0+42,1),(TAP[1],aX,Y0+42,1.2),(TAP[2],aX,Y0+42,1.5),(HOLD,sp[0]-130,sp[1],1.3),(TD,*dl,.9),(TU,*ku,.9),(TS,*sn,1.2)]
 osc=lambda t,h,f=17.,z=6.:0. if t<h else math.exp(-(t-h)*z)*math.sin((t-h)*f)
 def press(k,t):
     q={'sp':(HOLD,REL),'del':(TD,TD+.12),'u':(TU,TU+.14),'send':(TS,TS+.14)}.get(k); return S(t,q[0]-.03,q[0]+.05)*(1-B(t,q[1],.3)) if q else 0.
@@ -116,7 +116,7 @@ def frame(T):
     t=warp(T); fx,fy,fz=fin(t); cx,cv=CS[min(len(CS)-1,round(t*60))]; rx=ry=dz=0.
     for a,x,y,g in HITS: o=osc(t,a)*g; ry+=o*(x-440)/440*2.2; rx+=o*(y-900)/700*1.2; dz-=o*.05
     ry+=math.sin(t*.9)*.9+(S(t,5.5,6.6)-S(t,6.75,7.9))*1.6; P.rotation_euler=(math.radians(-rx),math.radians(ry),0); P.location=(0,.04*math.sin(t*1.3),.10+dz)
-    push=S(t,4.6,6)-S(t,7.7,9); W_=10.8-.30*push; D=40.; tx,ty=(0,1.42+.1*push); c=(tx+.25*math.sin(t*.35),ty-D*math.sin(TILT),D*math.cos(TILT)); cam.location=c; cam.rotation_quaternion=aimq(c,(tx,ty,0)); cam.data.lens=36*D/(W_*16/9)
+    push=S(t,4.6,6)-S(t,7.7,9); c0=1-S(T,2.45,3.25); W_=(10.8-.30*push)*(1-c0)+(7.7-.12*T)*c0; D=40.; tx,ty=(-.15*c0,(1.62+.1*push)*(1-c0)+2.95*c0); c=(tx+.25*math.sin(t*.35),ty-D*math.sin(TILT),D*math.cos(TILT)); cam.location=c; cam.rotation_quaternion=aimq(c,(tx,ty,0)); cam.data.lens=36*D/(W_*16/9)
     pad=S(t,4.55,5.1)*(1-S(t,REL,REL+.5))
     for k,(E,lab,cb,cl,c0) in KO.items():
         x,y=kc(k); pr=press(k,t); d=math.hypot(x-sp[0]+130,y-sp[1]); fd=S(t,4.5+d/1900,4.72+d/1900)*(1-S(t,REL+d/2200,REL+.25+d/2200)); wv=math.sin(math.pi*C((t-4.45-d/1900)/.35))*.11+math.sin(math.pi*C((t-REL-d/2200)/.3))*.07
@@ -131,7 +131,7 @@ def frame(T):
         if 0<u<1: RIP.hide_render=False; RIP.location=((x-440)/100,(780-y)/100,.18 if y<740 else KZ+.06); RIP.scale=(.5+.55*u,)*2+(1,); RIP.data.bevel_depth=.055*(1-u)+.001
     # the letters
     sent=t>TS+.05; show(B2,sent); up=S(t,TS+.05,TS+.55); bu=B(t,TS+.05,.55); scr=1.26*S(t,10.0,10.5); CH.location=(0,scr,0)
-    at(B1,40,252); B1.scale=(1,1,1); show(B1,scr<.35); at(B2,52+10*up,L(Y0-30,378,bu),.25*math.sin(math.pi*up)+.02)
+    at(B1,40,L(404,252,S(t,TS-.05,TS+.22))); B1.scale=(1,1,1); show(B1,scr<.35); at(B2,52+10*up,L(Y0-30,378,bu),.25*math.sin(math.pi*up)+.02)
     for key,o in LT.items():
         o.hide_render=sent
         if key=='a':
@@ -151,7 +151,7 @@ def frame(T):
         o.location=((xx-440)/100,(780-Y0)/100+y,z); o.rotation_euler=(0,0,rot); o.scale=(scl,)*3
     SQ.hide_render=t>TU; SQ.data.bevel_factor_mapping_end='SPLINE'; SQ.data.bevel_factor_end=max(.01,1-S(t,TU-.15,TU))
     hop=sum(math.sin(math.pi*C((t-a-.04)/.3)) for a in TAP); bl=1. if 5<t<TS or abs(cv)>20 or math.sin(t*6.5)>-.5 else .0
-    CUR.hide_render=sent or bl==0; CUR.location=((cx-440)/100,(780-Y0+29)/100+.35*hop,.13+.9*hop+.25*pad); CUR.rotation_euler=(0,0,C(cv/90,-16,16)*math.pi/180); CUR.scale=(1+min(.5,abs(cv)/2600),1+.16*pad,1)
+    CUR.hide_render=sent or bl==0; CUR.location=((cx-440)/100,(780-Y0+29)/100+.08*hop,.13+.45*hop+.25*pad); CUR.rotation_euler=(0,0,C(cv/90,-6,6)*math.pi/180); CUR.scale=(1+min(.5,abs(cv)/2600),1+.16*pad,1)
     pu=S(t,TU-.14,TU-.03)*(1-S(t,TU+.02,TU+.12)); show(POP,pu>.35); POP.location=((ku[0]-440)/100,(780-K['u'][1]+14)/100,.5); POP.scale=(max(.01,pu),)*3
     ty_=10.35<t<11.0; show(B4,ty_); at(B4,40,395+scr*100); B4.scale=(max(.01,B(t,10.35,.35)),)*3
     for i,o in enumerate(DOTS): o.location=(.5+i*.45,.10*max(0,math.sin(t*9-i*.8)),.26+.16*max(0,math.sin(t*9-i*.8)))
