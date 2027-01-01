@@ -19530,5 +19530,47 @@
    "at": "2027-01-01T06:31"
   },
   "askNote": "Play it with sound; the studio can only measure sound, not hear it."
+ },
+ "showreel-175-tabjump": {
+  "channel": "web",
+  "postOn": "2027-01-06",
+  "postAt": "14:00",
+  "hidden": true,
+  "caption": "Why do your tabs jump when you tap one? You tap, and they drop down the screen, away from your thumb 👇\n\nThe tab you opened is shorter than the last one. So the page gets shorter too, and there isn't enough of it left to stay scrolled where you were. The browser slides it down, and going back to the first tab doesn't bring you back.\n\nKeep room for one screen under your tabs. CSS:\n\n.panel {\n  min-height: 100svh;\n}\n\n.panel is the box under the tabs, whatever you call it. svh is the height of the screen with the phone's browser bar showing.\n\nTried in Chrome's and in Safari's engine: without the line the tabs landed 400 px lower, with it they didn't move.\n\nGood for profiles, shop pages and settings, wherever tabs sit under a photo or a title.\n\nSource: MDN, min-height and viewport units.\n\nFollow for small details that make apps feel good.\nWhich app does this to you? 👇",
+  "aiLabel": false,
+  "about": "You tap a short tab, the page gets shorter, and the tabs drop away from your thumb. min-height: 100svh on the panels keeps them there. Main web reel for Wed 6 Jan.",
+  "concept": "Main web reel Wed 6 Jan, one product page with three tabs. A tap on Reviews and the tabs drop down the screen; a red frame marks where they were; slowed down once; with one screen of height the same taps leave them in place.",
+  "cover": {
+   "image": "scripts/cover/art/showreel-175-tabjump.jpg"
+  },
+  "hashtags": [
+   "#css",
+   "#webdev",
+   "#uidesign",
+   "#frontend",
+   "#webdesign"
+  ],
+  "keywords": [
+   "css tabs",
+   "tabs jump when switching",
+   "min-height",
+   "svh css",
+   "scroll position",
+   "web design",
+   "css"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "three tabs on a product page",
+   "hookType": "question",
+   "lengthS": 20,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.6
+  },
+  "askNote": "New film for Wednesday 6 Jan: one page, tabs that jump away from your thumb, one line that keeps them there. Please play it with sound."
  }
 }
