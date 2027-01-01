@@ -6,6 +6,9 @@ Every session on either account that changes the repo adds ONE entry at the top,
 Format (at most 6 lines):
 ```
 
+## 1 Jan 2027 ~6:10 AM IST · claude/project-thread-oy02ej · Web: 130 bike computer on Sun 3 Jan, 152 (122 stands in) on Tue 5 Jan
+- Morning audit: films about a named part are saved 10 to 19 times per 1,000, place films 0 to 2. Only the days changed (slot-times.mjs move), so 130 keeps its OK. `at` is 3:30 PM today, after the release: an OK given to 152 or 122 before that moves to Tuesday too.
+
 ## 1 Jan 2027 ~3:50 AM IST · thread "Run Turns Out (ongoing)" · Storm. Where do you go?
 - New film No 23 (showreel-c3-storm, for Mon 4 Jan; the table stands in, and moves to Mon 11 Jan once the storm is approved): no voice, one long 3D story, 19.9 machine hours.
 

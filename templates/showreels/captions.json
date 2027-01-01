@@ -13324,13 +13324,13 @@
  },
  "showreel-130-biketen": {
   "channel": "web",
-  "postOn": "2027-01-05",
+  "postOn": "2027-01-03",
   "postAt": "20:30",
   "hidden": false,
   "caption": "Your number still jumps at 10? 🚲 tabular-nums isn't enough: it gives every digit the same width, but 10.1 has one digit more than 9.9. So whatever stands beside it moves.\n\nKeep room for the longest number, and line it up on the right:\n\n.speed {\n  display: inline-block;\n  font-variant-numeric: tabular-nums;\n  min-width: 4ch;\n  text-align: right;\n}\n\nKeep the inline-block: min-width does nothing on a plain span.\n\n1ch is as wide as a zero, so count the characters: 10.1 is four. Expecting 100.0? Use 5ch.\n\nWorks on speeds, prices and scores.\n\nSource: MDN, min-width and the ch unit.\n\nYou asked for this one under our number wiggle reel. Thank you!\n\nSend this to whoever built your app.\n\nFollow for a one-line fix every day.\nWhat should we fix next? Tell us what bugs you on your phone 👇",
   "aiLabel": false,
-  "about": "Sequel to the number wiggle: tabular-nums gives digits one width, but 9.9 to 10.1 adds a digit and pushes the unit; min-width in ch plus text-align right keeps it still. Main web reel for Tue 5 Jan.",
-  "concept": "Main web reel Tue 5 Jan, the first with one real 3D object (scripts/blender/bikecomputer.py): a bike computer reads speeds around 10. Each time the number gains a digit, the unit beside it jumps and the light on the case turns red; with room kept for the longest number it stays.",
+  "about": "Sequel to the number wiggle: tabular-nums gives digits one width, but 9.9 to 10.1 adds a digit and pushes the unit; min-width in ch plus text-align right keeps it still. Main web reel for Sun 3 Jan.",
+  "concept": "Main web reel Sun 3 Jan, the first with one real 3D object (scripts/blender/bikecomputer.py): a bike computer reads speeds around 10. Each time the number gains a digit, the unit beside it jumps and the light on the case turns red; with room kept for the longest number it stays.",
   "hashtags": [
    "#css",
    "#webdev",
@@ -13362,7 +13362,7 @@
   "cover": {
    "image": "scripts/cover/art/showreel-130-biketen.jpg"
   },
-  "askNote": "New look: a real bike computer instead of a flat card. For Tue 5 Jan it replaces the loading bars reel, which steps back once you approve this one. Please play it with sound: nobody has listened to it yet.",
+  "askNote": "New look: a real bike computer instead of a flat card. For Sun 3 Jan it replaces the loading bars reel, which steps back once you approve this one. Please play it with sound: nobody has listened to it yet.",
   "looked": {
    "ok": true,
    "line": "Looked at in frames: this is web's first film in the richer look. The bike computer turns red when the number jumps and stays calm once it's fixed. Nobody has listened to it yet, so please play it with sound.",
@@ -15470,13 +15470,13 @@
  },
  "showreel-122-barhide": {
   "channel": "web",
-  "postOn": "2027-01-03",
+  "postOn": "2027-01-05",
   "postAt": "20:30",
   "hidden": false,
   "caption": "You're about to tap \"Book a room\", and the button slips away from your thumb 📱 On a phone, the browser's bar shrinks as you scroll down. 100dvh follows it, so your photo grows at that moment and everything on it moves.\n\nOn the iPhone we tested, the button slipped 40 px in one jump.\n\nUse the height with the bar showing:\n\n.photo {\n  height: 100svh;\n}\n\nIt never changes, so nothing moves: 0 px in the same test. The trade: once the bar is small, a strip of the next section shows below your photo.\n\nIn November we told you to use 100dvh. It fits the screen, but it moves while people scroll, so for a photo with a button on it, we'd pick svh.\n\nWorks on heroes, popups and menus.\n\nSource: MDN, viewport units.\n\nSend this to whoever uses 100dvh.\n\nFollow for a one-line fix every day.\nWhich bug should we fix next? Tell us in the comments 👇",
   "aiLabel": false,
-  "about": "A photo of 100dvh grows when the phone browser's bar shrinks, so the button on it jumps while you scroll (40 px on our iPhone). Fix: 100svh. Main web reel for Sun 3 Jan.",
-  "concept": "Main web reel Sun 3 Jan, the November look (design/nov-look.md, house web-nov-classic). A hotel page on a phone: every scroll shrinks the browser's bar, the 100dvh photo grows and the button slips from under the thumb; 100svh, and it stays.",
+  "about": "A photo of 100dvh grows when the phone browser's bar shrinks, so the button on it jumps while you scroll (40 px on our iPhone). Fix: 100svh. Main web reel for Tue 5 Jan.",
+  "concept": "Main web reel Tue 5 Jan, the November look (design/nov-look.md, house web-nov-classic). A hotel page on a phone: every scroll shrinks the browser's bar, the 100dvh photo grows and the button slips from under the thumb; 100svh, and it stays.",
   "hashtags": [
    "#css",
    "#webdev",
@@ -15519,13 +15519,13 @@
  },
  "showreel-152-thumbmiss": {
   "channel": "web",
-  "postOn": "2027-01-03",
+  "postOn": "2027-01-05",
   "postAt": "20:30",
   "hidden": false,
   "caption": "You tap Book, and you call the hotel instead 📱 It isn't your thumb. While you scroll, the browser's bar shrinks, and on many pages the photo at the top grows into the free space. Everything at its foot jumps down, just as you tap.\n\nOn the iPhone we tested, the button moved 40 px in one jump.\n\nIf you built it, one value fixes it. The usual height for a full-screen photo is 100dvh, and it follows the bar. This one ignores it:\n\n.photo {\n  height: 100svh;\n}\n\nIn the same test the button moved 0 px. The trade: once the bar is small, a strip of the next section shows below your photo.\n\nIn November we told you to use 100dvh. For a photo with buttons on it, we'd pick svh now.\n\nWorks in every major browser.\n\nSource: MDN, viewport units.\n\nFollow for a one-line fix every day.\nWhat did you last tap by accident? 👇",
   "aiLabel": false,
-  "about": "On a hotel page the browser's bar shrinks while you scroll, the Book button jumps down 40 px and the thumb taps Call. Fix: height 100svh instead of 100dvh. Main web reel for Sun 3 Jan.",
-  "concept": "Main web reel Sun 3 Jan, one real 3D object: a phone on a train table at night, lamps passing outside. The Book button jumps from under the thumb, the thumb hits Call and the hotel rings; one value later the button stays and the room is booked.",
+  "about": "On a hotel page the browser's bar shrinks while you scroll, the Book button jumps down 40 px and the thumb taps Call. Fix: height 100svh instead of 100dvh. Main web reel for Tue 5 Jan.",
+  "concept": "Main web reel Tue 5 Jan, one real 3D object: a phone on a train table at night, lamps passing outside. The Book button jumps from under the thumb, the thumb hits Call and the hotel rings; one value later the button stays and the room is booked.",
   "hashtags": [
    "#css",
    "#webdev",
@@ -15557,7 +15557,7 @@
   "cover": {
    "image": "scripts/cover/art/showreel-152-thumbmiss.jpg"
   },
-  "askNote": "This is the one to approve for Sunday: the thumb misses Book and calls the hotel. The older film for this day (100dvh) only goes up if you approve that one and not this. Please play it with sound: nobody has listened to it yet.",
+  "askNote": "This is the one to approve for Tuesday 5 Jan: the thumb misses Book and calls the hotel. The older film for this day (100dvh) only goes up if you approve that one and not this. Please play it with sound: nobody has listened to it yet.",
   "looked": {
    "ok": true,
    "line": "Coordinator, 30 Dec 2026, 9:11 AM IST: looked at the finished film, one picture a second plus the opening frames. Pictures and words pass. Sound judged by the thread's meters only, nobody has listened.",
@@ -18526,7 +18526,7 @@
    "time lapse"
   ],
   "style": {
-   "lengthS": 13.0,
+   "lengthS": 13,
    "hero": "one large sunflower in a white pot",
    "look": "each hour its own colour: night blue, coral, mint, sky, rain blue, orange, plum"
   },
@@ -18873,7 +18873,7 @@
   ],
   "style": {
    "lengthS": 14.58,
-   "wordsPerS": 1.0,
+   "wordsPerS": 1,
    "shotChanges": 4,
    "hookType": "question",
    "look": "dark",
@@ -18968,7 +18968,7 @@
    "satisfying 3d animation"
   ],
   "style": {
-   "lengthS": 14.0,
+   "lengthS": 14,
    "hero": "a pair of white and orange sneakers walking on their own",
    "look": "one pair of shoes, seven kinds of ground from snow to doormat"
   },
@@ -19010,7 +19010,7 @@
    "satisfying 3d animation"
   ],
   "style": {
-   "lengthS": 14.0,
+   "lengthS": 14,
    "hero": "a big ball of red wool with a few white threads",
    "look": "red wool on calm light blue"
   },
@@ -19052,7 +19052,7 @@
    "satisfying 3d animation"
   ],
   "style": {
-   "lengthS": 12.0,
+   "lengthS": 12,
    "hero": "a plain head with big headphones in a field of moving pillars",
    "look": "loud orange and pink that turns to deep blue"
   },

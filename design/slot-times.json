@@ -54,7 +54,29 @@
       }
     }
   },
-  "films": [],
+  "films": [
+    {
+      "reel": "showreel-130-biketen",
+      "day": "2027-01-03",
+      "time": "20:30",
+      "at": "2027-01-01T10:00:00.000Z",
+      "by": "coordinator's morning audit 1 Jan: films about a named part are saved more than place films; 130 and 152 swap days"
+    },
+    {
+      "reel": "showreel-152-thumbmiss",
+      "day": "2027-01-05",
+      "time": "20:30",
+      "at": "2027-01-01T10:00:00.000Z",
+      "by": "coordinator's morning audit 1 Jan: films about a named part are saved more than place films; 130 and 152 swap days"
+    },
+    {
+      "reel": "showreel-122-barhide",
+      "day": "2027-01-05",
+      "time": "20:30",
+      "at": "2027-01-01T10:00:00.000Z",
+      "by": "coordinator's morning audit 1 Jan: films about a named part are saved more than place films; 130 and 152 swap days"
+    }
+  ],
   "reserve": {
     "at": "21:30",
     "why": "Client 31 Dec 2026: \"Nothing should go empty. I'm okay with late upload as well.\" At this time a channel without an upload that day puts up the first film of its list that has his OK. Films here have no day of their own (postOn null) and aren't hidden. A replaced film never goes in.",
