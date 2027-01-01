@@ -19105,6 +19105,53 @@
   "queueFrom": "2027-01-05 07:00",
   "onlyOn": "2027-01-05"
  },
+ "showreel-toggle-57-in-a-minute": {
+  "channel": "toggle",
+  "title": "In a minute",
+  "note": "31 Dec 2026: made by thread 'Run re.toggle (ongoing)'. Film made by toggle-film.yml.",
+  "postOn": "2027-01-06",
+  "postAt": "13:00",
+  "aiLabel": false,
+  "igAiLabel": true,
+  "caption": "In a minute. In a minute. In a minute.\n\nOne ice lolly, one hot afternoon, and something that only needed a minute, in a satisfying 3D animation.\n\nWho in your life always says \"in a minute\"?\n\nSound on, every sound is a real recording. Follow for one ordinary thing a day, made beautiful.",
+  "concept": "re.toggle No 57: It is two in the afternoon and the lolly is still whole. In a minute, the clock says. A drop falls, then a corner, then it starts to lean. Three quarters of an hour later the ice slides off, and there are two words on the stick.",
+  "about": "It is two in the afternoon and the lolly is still whole. In a minute, the clock says. A drop falls, then a corner, then it starts to lean. Three quarters of an hour later the ice slides off, and there are two words on the stick.",
+  "hashtags": [
+   "#popsicle",
+   "#satisfying",
+   "#3danimation",
+   "#uidesign",
+   "#motiondesign"
+  ],
+  "keywords": [
+   "ice lolly",
+   "popsicle",
+   "melting",
+   "procrastination",
+   "summer",
+   "satisfying 3d animation"
+  ],
+  "style": {
+   "lengthS": 11.0,
+   "hero": "an orange ice lolly with a wooden stick, one bite taken",
+   "look": "one plain sky blue, one orange"
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-toggle-57-in-a-minute.jpg"
+  },
+  "askNote": "Play it with sound. The studio can only measure sound, not hear it.",
+  "slotNote": "From 2 Jan 2027: one film a day on re.toggle, 1 PM and 7 AM in turn (upload-time test). The studio uploads it, so no push reminder.",
+  "noReminder": true,
+  "queueNo": 57,
+  "queueFrom": "2027-01-06 13:00",
+  "onlyOn": "2027-01-06",
+  "looked": {
+   "ok": true,
+   "line": "Passed 1 Jan 2027: film 5b3d62b75718 with cover 7f8e34849e94, in stills, not heard.",
+   "by": "the coordinator, 1 Jan (picture, not sound)",
+   "at": "2027-01-01T06:35:00Z"
+  }
+ },
  "showreel-toggle-55-calm": {
   "channel": "toggle",
   "title": "Never mind",
@@ -19428,6 +19475,53 @@
    "line": "Passed 1 Jan 2027: the old letters tumbling out are a lovely moment; looked at in stills, not heard.",
    "by": "the coordinator, 1 Jan (picture, not sound)",
    "at": "2027-01-01T06:13"
+  },
+  "askNote": "Play it with sound; the studio can only measure sound, not hear it."
+ },
+ "showreel-aquarii-17-read-this-out": {
+  "channel": "aquarii",
+  "title": "Would you read this out?",
+  "postOn": "2027-01-12",
+  "postAt": "13:00",
+  "aiLabel": false,
+  "igAiLabel": true,
+  "caption": "Would you read this out?\n\nA call comes, it sounds like your bank, and they need the code you just received. That code is often the last thing a thief still needs to get into your account.\n\nIndia's central bank says bank staff never ask for it. So:\n1. Don't read the code out, whoever is calling.\n2. Hang up. You aren't being rude.\n3. Call the number on your card or on your bank's own website, never the one the caller gives you.\n\nAlready read one out? Call your bank at once. In India you can also call 1930 or report it at cybercrime.gov.in.\n\nSend this to your parents before somebody calls them.\n\nHave a website and want to know if it's safe? Message us your link.\n\nFollow for what goes on behind the websites and apps you use, in plain words.",
+  "concept": "Aquarii Technologies: Someone who says they are your bank wants the six digits you just received. A pen drawing shows what happens as you read them out: every digit cuts a notch, until the key to your account is finished.",
+  "about": "Someone who says they are your bank wants the six digits you just received. A pen drawing shows what happens as you read them out: every digit cuts a notch, until the key to your account is finished.",
+  "hashtags": [
+   "#otp",
+   "#bankscam",
+   "#scamawareness",
+   "#onlinesafety",
+   "#phonetips"
+  ],
+  "keywords": [
+   "OTP scam",
+   "bank call scam",
+   "six digit code",
+   "never share your OTP",
+   "phone scam",
+   "verification code"
+  ],
+  "sources": [
+   "https://rbikehtahai.rbi.org.in/dpaw.html",
+   "https://consumer.ftc.gov/node/84809",
+   "https://financialservices.gov.in/beta/page/csft"
+  ],
+  "noReminder": true,
+  "style": {
+   "lengthS": 14.9,
+   "hero": "Someone who says they are your bank wants the six digits you just received",
+   "look": "pen drawing on cream paper, navy ink, orange for orders and problems, light blue for other visitors"
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-aquarii-17-read-this-out.jpg"
+  },
+  "looked": {
+   "ok": true,
+   "line": "Passed 1 Jan 2027: the key cut from your own digits is the best idea on this channel; looked at in stills, not heard.",
+   "by": "the coordinator, 1 Jan (picture, not sound)",
+   "at": "2027-01-01T06:31"
   },
   "askNote": "Play it with sound; the studio can only measure sound, not hear it."
  }
