@@ -8,7 +8,7 @@ def put(s,t,g,p0,p1,fa=.03,fb=.15):
     n=len(s); s=s.copy(); a,b=int(fa*SR),int(fb*SR); s[:a]*=np.linspace(0,1,a); s[-b:]*=np.linspace(1,0,b)**1.5; p=np.linspace(p0,p1,n); k=(np.arange(n)+int(round(t*SR)))%NS; X[k,0]+=s*g*np.cos((p+1)*np.pi/4)*1.414; X[k,1]+=s*g*np.sin((p+1)*np.pi/4)*1.414
 c=int(.6*SR); h=rd(433874,15.9,28.2,160,5000); w=np.sqrt(np.linspace(0,1,c)); q=h[SR:SR*3].copy(); q=q[:2*SR]; h2=h.copy(); h2[-c:]=h2[-c:]*w[::-1]+q[:c]*w; h=np.concatenate([h2,q[c:]])[:NS+c]; b=h[:NS].copy(); b[:c]=b[:c]*w+h[NS:NS+c]*w[::-1]
 def s3(x,a,b): u=np.clip((x-a)/(b-a),0,1); return u*u*(3-2*u)
-T=np.arange(NS)/SR; v=np.where(T<9.42,1-s3(T,6.75,8.15),s3(T,9.42,10.15)); lo=sosfiltfilt(butter(2,500,'lp',fs=SR,output='sos'),b); b=(b*v+lo*(1-v)*.9)*(.03+.97*v**1.6)      # loudness and brightness follow the blades
+T=np.arange(NS)/SR; v=np.where(T<9.42,1-s3(T,6.75,8.15),s3(T,9.42,10.15)); lo=sosfiltfilt(butter(2,500,'lp',fs=SR,output='sos'),b); b=(b*v+lo*(1-v)*.9)*(.09+.91*v**1.6)      # loudness and brightness follow the blades
 X[:,0]+=b*.24; X[:,1]+=np.roll(b,900)*.24
 def soft(x,p):
     "cracks pressed down, so it is one sheet in the wind and not a row of knocks"

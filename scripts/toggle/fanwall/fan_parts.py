@@ -15,9 +15,9 @@ def blade(k,m,n=5):
     vs=[];fs=[]; NR,NT=44,20; a0=2*math.pi*k/n
     for sgn in(0,1):
         for i in range(NR):
-            u=(i/(NR-1)); u=1-(1-u)**1.8; r=1.6+7.6*u; w=(.50+.34*math.sin(math.pi*min(1,u*.95+.08)))*(1 if u<.9 else math.sqrt(max(.004,1-((u-.9)/.1002)**2)))
+            u=(i/(NR-1)); u=1-(1-u)**1.8; r=1.6+7.6*u; tf=1 if u<.9 else math.sqrt(max(.0004,1-((u-.9)/.1)**2)); w=(.50+.34*math.sin(math.pi*min(1,u*.95+.08)))*tf
             for j in range(NT):
-                q=j/(NT-1)*2-1; a=a0+.42*u+q*w*.62; h=1.15*q*(1-.35*u)-.35*(q*q)*u; vs.append((r*math.cos(a),r*math.sin(a),h+(.13 if sgn else 0)))
+                q=j/(NT-1)*2-1; a=a0+.42*u+q*w*.62; h=1.15*q*tf*(1-.35*u)-.35*(q*tf)**2*u; vs.append((r*math.cos(a),r*math.sin(a),h+(.13 if sgn else 0)))
     L=NR*NT
     for i in range(NR-1):
         for j in range(NT-1): b=i*NT+j; fs+=[(b,b+1,b+NT+1,b+NT),(L+b,L+b+NT,L+b+NT+1,L+b+1)]

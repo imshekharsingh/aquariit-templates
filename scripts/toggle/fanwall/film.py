@@ -25,14 +25,14 @@ for o in bpy.data.objects:
 def on2(P,x,z,off):
     u=np.clip((np.asarray(x)-BP.X0)/(BP.X1-BP.X0)*(BX-1),0,BX-1.001); v=np.clip((np.asarray(z)-BP.Z0)/(BP.Z1-BP.Z0)*(BY-1),0,BY-1.001); i,j=u.astype(int),v.astype(int); a,b=(u-i)[:,None],(v-j)[:,None]
     p=(P[j,i]*(1-a)+P[j,i+1]*a)*(1-b)+(P[j+1,i]*(1-a)+P[j+1,i+1]*a)*b; n=np.cross(P[j,i+1]-P[j,i],P[j+1,i]-P[j,i]); n/=np.linalg.norm(n,axis=1)[:,None]+1e-9; return p+n*off
-DS=1.0; DX,DZ=5.2,18.
+DS=.90; DX,DZ=5.2,17.2
 INK=[(s['ink'],s['p']) for s in STK]+[(g,p) for g,p in GO]
 for o,_ in INK: grow(o,0,1)
 WORDS=['Too cold','Too loud','Too serious','Too sweet','Too dark',"Oh, that's me"]; TX=[]
 from PIL import Image,ImageDraw,ImageFont
 def printed(k,w):
     "the word is printed into the paper itself, so it bends with it"
-    U=48; W_,H_=int((BP.X1-BP.X0)*U),int((BP.Z1-BP.Z0)*U); im=Image.new('L',(W_,H_),0); f=ImageFont.truetype(HERE+'/fonts/InterDisplay-Medium.otf',int(8.2*U*.70)); d=ImageDraw.Draw(im); z=WZ if k<NK-1 else WZ+3
+    U=48; W_,H_=int((BP.X1-BP.X0)*U),int((BP.Z1-BP.Z0)*U); im=Image.new('L',(W_,H_),0); f=ImageFont.truetype(HERE+'/fonts/InterDisplay-Medium.otf',int(8.2*U*.70)); d=ImageDraw.Draw(im); z=WZ
     ws=[d.textlength(c,font=f) for c in w]; sp=-.006*8.2*U; x=(WX-(2. if k==NK-1 else 0)-BP.X0)*U-(d.textlength(w,font=f)+sp*(len(w)-1))/2
     for i,c in enumerate(w): d.text((x+d.textlength(w[:i+1],font=f)-d.textlength(c,font=f)+sp*i,(BP.Z1-z)*U),c,font=f,fill=255,anchor='ls')
     a_=np.asarray(im,'f4')[::-1]/255; g=bpy.data.images.new('w%d'%k,W_,H_,float_buffer=True,is_data=True); q=np.repeat(a_[...,None],4,2); q[...,3]=1; g.pixels.foreach_set(q.ravel()); g.update()
