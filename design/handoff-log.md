@@ -10,6 +10,8 @@ Format (at most 6 lines):
 
 ## 1 Jan 2027 ~11 AM IST · thread "Studio app (ongoing)" · stories to approve before a film is made (for Sun 3 Jan)
 - Client: "let's find a way to finalize the storyline first before we make the video out of it". A story is a question of kind `story` in the one "Needs you" list: rough film first, takeaway, scenes, sources closed; "Yes, make it" / "Change this". src/stories.js, scripts/stories.mjs (load, remove, list), loaded locked through linkedin.yml. A changed story needs a new yes; the channel's inbox PR hears the id and yes/change only. Rough films live under c/li/, never v/.
+## 1 Jan 2027 ~11:00 AM IST · claude/project-thread-oy02ej · Web 174: first flip later, the closing line shows the fix once more
+- Coordinator's two points before the drawing: the first flip comes at 1.3 s instead of 0.7 s; during "Works on ..." cat is typed again and the cat rows hold. Same words, same length. From now on every web film's closing line shows the fix working once more.
 
 ## 1 Jan 2027 ~10:30 AM IST · thread "Studio app (ongoing)" · three films a week on three channels; Aquarii 9b
 - Client, 1 Jan: Tech Mon/Wed/Fri, Turns Out Tue/Thu/Sat, One Last Thing Wed/Fri/Sun (`cadence` in templates/studio/studio.json). A day off shows nothing on Today and no empty slot in the Calendar; the evening reserve holds no film of these channels. Web main + trial, re.toggle and Aquarii stay daily.

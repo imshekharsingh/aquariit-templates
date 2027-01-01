@@ -43,23 +43,23 @@ SCRIPT: Why does your search flip to the wrong results? The right answer shows u
 18. Element sound (web): PASS: every animated element has a cue (buildCues)
 
 STILLS CHECK: APPROVED (builder, 1 Jan): 18 stills across the reel opened
-PREFLIGHT-ALL: PASS f7b91643 (showreel-174-searchflip, 22 s)
+PREFLIGHT-ALL: PASS a739f44e (showreel-174-searchflip, 22 s)
 
 ## LAB lines (2027-01-01, report only: never NOT READY by themselves)
-- LAB keyword jump: largest word 100 px at 1080 wide, 1.7x the median word (64 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
-- LAB still gap: longest stretch with no new action in the picture 1.8 s - OVER the rule (1.5 s); references about 2.3 s; still share 0.46
-- LAB ticks: 0.31 high-band ticks a second against 3.92 picture actions a second; 29 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
+- LAB keyword jump: largest word 100 px at 1080 wide, 1.6x the median word (65 px) - under the rule (180+ px, 4-10x); references median 165 px and 4.8x (OCR word boxes at the key moments, read the strips to confirm)
+- LAB still gap: longest stretch with no new action in the picture 1.4 s - inside the rule (1.5 s); references about 2.3 s; still share 0.47
+- LAB ticks: 0.31 high-band ticks a second against 3.87 picture actions a second; 35 % of actions have a hit within 80 ms (the lab does not tell a tick on a small change from any other hit: read it as "a high tick for most actions"; the critic confirms on the HITLIST in lab-full.txt)
 - LAB sound timing: median hit offset -9 ms against its frame (on target; rule: on the frame or up to about 20 ms before; references median -41 ms)
-- LAB hits over bed: median hit -16.6 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +9.5 dB, mostly the voice)
+- LAB hits over bed: median hit -17.5 dB over the median level - inside the rule (at most about 6 dB) (the mixer's stems; the full mix at the cues reads +8.4 dB, mostly the voice)
 - LAB effects against voice: not measured (speech covers the track so the lab cannot separate effects; read SOUND DETAIL in the Output QA log)
 - LAB bed under voice: -33 dB (estimate) - more than 14 dB under the rule (8-14 dB under); references about -12 dB
-- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 208 deg, saturation 55 %))
+- LAB ground hue: not measured (no previous reel of the channel to compare (this ground is hue 211 deg, saturation 49 %))
 - OWNERCHECK N7 PASS: median move 0.37 s (9 Dec: detail reveals 0.6-0.9 s with a hold, pushes and cuts may be fast; report only)
 - OWNERCHECK N14 PASS: median hit offset -9 ms, level inside the rule (owner 2 Dec, lab line 10 d; effect cues only when the reel has its cue file, owner chat 4 Dec)
-- OWNERCHECK N5 PASS: 29 % of actions have a hit, 0.31 high ticks a second (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
+- OWNERCHECK N5 PASS: 35 % of actions have a hit, 0.31 high ticks a second (owner 2 Dec, lab line 10 c; thresholds from 2 reels, tune after 3)
 
-LOCAL DRAFT: PASS f7b91643 voice 94fcb8397637 (showreel-174-searchflip; preflight-all + draft checks at 540x960 30 fps, real voice; 2027-01-01T04:16Z, 81 s)
+LOCAL DRAFT: PASS a739f44e voice 94fcb8397637 (showreel-174-searchflip; preflight-all + draft checks at 540x960 30 fps, real voice; 2027-01-01T05:06Z, 81 s)
 UI CLEAN: FAIL HEAVY 4 of 4 hero UI texts at 700+; RIM #dev edge 4 px at 1080; MONO b "signal; SIZES 6 text sizes in the hero UI (37/40/72/74/80/88 px)
 SCRIPT CLEAR: FAIL LABEL
-HERO IDLE: PASS (showreel-174-searchflip; 2027-01-01T04:15Z)
-HERO ACTS: PASS (showreel-174-searchflip; 2027-01-01T04:15Z)
+HERO IDLE: PASS (showreel-174-searchflip; 2027-01-01T05:05Z)
+HERO ACTS: PASS (showreel-174-searchflip; 2027-01-01T05:05Z)
