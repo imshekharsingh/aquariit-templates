@@ -1,0 +1,21 @@
+{
+  "workflow": "blender.yml",
+  "posts": "2027-01-04T13:00",
+  "since": "2026-12-31T19:00",
+  "minutes": 240,
+  "inputs": {
+    "scene": "storm",
+    "name": "c3-storm",
+    "frames": "349",
+    "samples": "32",
+    "parts": "16",
+    "at_once": "8",
+    "preview": "false"
+  },
+  "finish": {
+    "name": "c3-storm",
+    "captions": "storm.captions.json",
+    "sound": "snd_story_storm.py",
+    "voice_run": ""
+  }
+}

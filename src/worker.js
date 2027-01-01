@@ -4,6 +4,9 @@
 // HTTP Basic headers are still accepted so scripts/CI can authenticate with curl --user.
 import { sendPush, PUSH_HOST } from './push.js';
 import { linkedin } from './linkedin.js';
+import { says } from './says.js';
+import { stories, STORY_ID } from './stories.js';
+import { follows } from './follows.js';
 import { messages } from './messages.js';
 import { gifts } from './gifts.js';
 import GIFTS from '../design/comment-gifts.json' with { type: 'json' };
@@ -12,7 +15,7 @@ import { uploadWatch, watchList, checkInstagram, checkYouTube } from './upload-w
 import { numbersTick, recentTick, backlogTick, READS_SQL } from './numbers.js';
 import { journeyApi, versionsOf, verLabel } from './journey.js';
 import { lateTurn, lateRows, lateNotes, sendNotes } from './upload-late.js';
-import { plan, NOTIFY_TYPES, istParts, fill, planToday } from './notify.js';
+import { plan, NOTIFY_TYPES, istParts, fill, planToday, checkWords } from './notify.js';
 import SLOT_CONFIG from '../design/slots.json' with { type: 'json' };
 import NOTIFY_POLICY from '../design/notify-policy.json' with { type: 'json' };
 import APP_STATUS from '../design/app-status.json' with { type: 'json' };   // the 'Studio app' card on Today (client 18 Dec 2026): bugs, limits, go-aheads, the 30-day plan
@@ -21,8 +24,10 @@ import AUTO_CONFIG from '../design/auto-post.json' with { type: 'json' };   // s
 import SHORTS_WORDS from '../templates/studio/shorts.json' with { type: 'json' };   // only its backlog: the older web reels, one a day
 import TRIAL_PLAN from '../design/trial-plan.json' with { type: 'json' };   // the daily trial reel (client 19 Dec 2026): Today > Trial reel, /api/trial   // "Tools we tried" (client 17 Dec 2026): one entry per outside tool or skill trial, kept by the kit thread   // the one notification plan (task 6)
 import { passRows } from './no-ok.js';
+import { reserveMs, RESERVE_MS } from './slot-times.js';
+import SLOT_TIMES from '../design/slot-times.json' with { type: 'json' };
 import { isPics, mediaKey, picsSig, PIC_FILE, CH_NAME, chOfReel, POST_REPO, POST_STALE_MS, POST_REEL, wakeToken, REVIEW_KEY, reviewStale, trialOnly, reviewTarget, capSig, reviewSig, reviewRows, reviewState, reviewValid, sigDiff, AUTO_PRE_MS, AUTO_EARLY_MS, AUTO_STOP, autoDue,
-  autoEntries, autoWindow, autoPostPlan, marksOf, approvalsOf, uploadState, SPACED, queueGap, queueOrder, queueOf, OVER, pairOf, trialPair, startUpload, dropLost, STARTED, UPLOAD_DDL, beatsOf, beat, mustStandIn, logStart } from './upload-core.js';   // shared with the small upload timer (src/uploads.js)
+  autoEntries, autoWindow, autoPostPlan, marksOf, approvalsOf, uploadState, SPACED, queueGap, queueOrder, queueOf, OVER, pairOf, trialPair, startUpload, dropLost, STARTED, UPLOAD_DDL, beatsOf, beat, mustStandIn, logStart, reservePlan } from './upload-core.js';   // shared with the small upload timer (src/uploads.js)
 export { wakeToken, REVIEW_KEY, reviewStale, trialOnly, reviewTarget, capSig, reviewSig, reviewState, reviewValid, autoEntries, autoWindow, autoPostPlan, queueGap, queueOrder };
 import { comments } from './comments.js';
 import { peopleGate } from './people.js';   // other people in the app (29 Dec 2026): off until PEOPLE in wrangler.jsonc is "on"; design/people.md
@@ -431,12 +436,15 @@ async function asksApi(request, env, p, url, ctx) {
   if (request.method === 'GET' && p === '/api/asks') {   // open items for the app; ?answered=1 gives the replies waiting for Claude
     const answered = url.searchParams.get('answered') === '1';
     const { results } = await db.prepare(`SELECT id, body, created, answer, answered_at FROM owner_asks WHERE answer IS ${answered ? 'NOT ' : ''}NULL ORDER BY created LIMIT 50`).all();
-    return jres({ asks: (results || []).map(row) });
+    return jres({ asks: answered ? (results || []).map(row) : await storiesOf(env).dated((results || []).map(row)) });
   }
   const m = ASK_ID.exec(p);
   if (!m || request.headers.get('X-Requested-With') !== 'reel') return jres({ error: 'forbidden' }, 403);
   if (request.method === 'DELETE' && !m[2]) { await db.prepare('DELETE FROM owner_asks WHERE id = ?1').bind(m[1]).run(); return jres({ ok: true }); }
   let b = null; try { b = await request.json(); } catch { /* handled below */ }
+  if (request.method === 'POST' && m[2] && STORY_ID.test(m[1])) {   // a story: yes or change, for the version he saw. The studio hears the id and which of the two; his words stay in the app (src/stories.js)
+    const r = await storiesOf(env).answer(m[1], b), j = await r.clone().json(); if (j.stored && ctx) ctx.waitUntil(tellLater(env, 'ask:' + m[1], j.channel, `STORY ${m[1]} ${b.answer === 'yes' ? (j.draft ? 'yes' : 'draft') : 'change'}`, null)); return r;
+  }
   if (request.method === 'POST' && m[2]) {   // the owner's reply
     const answer = b && nStr(b.answer, 1000);
     if (!answer || !answer.trim()) return jres({ error: 'bad-request' }, 400);
@@ -444,7 +452,7 @@ async function asksApi(request, env, p, url, ctx) {
     const stored = !!(r.meta && r.meta.changes); if (stored && ctx) ctx.waitUntil(tellLater(env, 'ask:' + m[1], 'app', `ASK ${m[1]}`, null));   // the studio hears it at once (the id only: the repo is public)
     return jres({ ok: true, stored });
   }
-  if (request.method === 'PUT' && !m[2]) {   // a new item (or a rewrite of an open one); kind picks the buttons
+  if (request.method === 'PUT' && !m[2] && !STORY_ID.test(m[1])) {   // a new item (or a rewrite of an open one); kind picks the buttons
     const q = b && nStr(b.question, 300), kind = b && ['yesno', 'done', 'read', 'text', 'choice'].includes(b.kind) ? b.kind : 'text';
     if (!q || !q.trim()) return jres({ error: 'bad-request' }, 400);
     const NAME = /^showreel-[a-z0-9-]{1,70}$/;   // task 12 (owner, 27 Nov 2026): an ask may name the reel or preview it is about, so the app shows its cover and player beside the question
@@ -1198,7 +1206,7 @@ export async function reviewOf(env, key, caps = null, now = Date.now()) {
 export async function listApprovals(env, caps = null, now = Date.now(), recent = false) {
   const db = await reviewDb(env); if (!db) return [];
   const cp = caps || await captionsOf(env), rows = Object.values(await reviewRows(db, null)).filter((r) => r.state === 'approved');
-  const done = await settledOf(env, db, rows, now); if (recent) for (const k of matchedOf(rows)) done.add(k);
+  const done = await settledOf(env, db, rows, now); if (recent) { for (const k of matchedOf(rows)) done.add(k); for (const k of await listedOf(env, rows, cp, done)) done.add(k); }
   const l = await approvalsOf(env, rows, cp, now, queueDb(env), null, done); if (recent) matchedNow(rows, l.filter((x) => x.valid).map((x) => x.key), done); return l;
 }
 // an open app asks for /api/review every minute and /api/auto every 3, and each asked the store about both files of every approval (30 Dec 2026: most of our store reads). Remembered for 5 minutes, in
@@ -1207,6 +1215,19 @@ const MATCH_MS = 5 * 60e3, matched = new Map(), matchKey = (r) => r.reel + ' ' +
 const freshAsk = (request) => new URL(request.url).searchParams.has('now');   // a check by hand looks at the files: /api/review?now, /api/auto?now (push-check.yml)
 export function matchedOf(rows, t = Date.now()) { for (const [k, at] of matched) if (!(t - at < MATCH_MS)) matched.delete(k); return new Set(rows.filter((r) => r.state === 'approved' && !r.pass && matched.has(matchKey(r))).map((r) => r.reel)); }
 export function matchedNow(rows, ok, known, t = Date.now()) { const y = new Set(ok); for (const r of rows) if (y.has(r.reel) && !known.has(r.reel)) matched.set(matchKey(r), t); }
+// THE FIRST LOOK AFTER HOURS (31 Dec 2026: opening the app waited 2 to 7 s for about two hundred questions to the store, one per file): when more than a dozen films have to be looked at, the store's own list of
+// files (two or three questions, always current) says which ones still match his decision. Only a match counts; every other film is asked about by itself as before. Pages only, never an upload
+const LIST_FROM = 12;
+export async function listedOf(env, rows, caps, done) {
+  const open = rows.map((r) => ({ r, tg: !done.has(r.reel) && r.sig && (r.state === 'approved' || r.state === 'rework') ? reviewTarget(r.reel, caps) : null })).filter((x) => x.tg && !isPics(x.tg.reel)), hit = new Set();
+  if (!env.REELS || open.length <= LIST_FROM) return hit;
+  try {
+    const at = new Map((await Promise.all(['v/', 'c/'].map((p) => listAll(env.REELS, p)))).flat().map((o) => [o.key, o])), head = { REELS: { head: async (k) => at.get(k) || null } };
+    for (const { r, tg } of open) if (await reviewSig(head, tg.reel, tg.m, tg.first) === r.sig) hit.add(r.reel);
+    matchedNow(rows.filter((r) => r.state === 'approved'), hit, done);
+  } catch { return new Set(); }   // the list didn't answer: every film is asked about
+  return hit;
+}
 // approvals that are posted and more than 2 days past their time. Every page that lists the approvals asked the store about their film and cover again, for ever: about 100 questions
 // a page and growing with every reel, most of our store reads (29 Dec 2026, free limit 10 million a month). They stay "approved" as he approved them
 export async function settledOf(env, db, rows, now = Date.now()) {
@@ -1271,7 +1292,7 @@ async function reviewApi(request, env, p, ctx) {
     try { return jres(await reviewOf(env, key, caps)); } catch (e) { return jres({ error: 'db-unavailable', why: String((e && e.message) || e).slice(0, 200) }, 503); } }
   if (request.method === 'GET') {
     let rows; try { rows = await reviewRows(db, null); } catch (e) { return jres({ error: 'db-unavailable', why: String((e && e.message) || e).slice(0, 200) }, 503); }
-    const reviews = {}, done = await settledOf(env, db, Object.values(rows)).catch(() => new Set()); if (!freshAsk(request)) for (const k of matchedOf(Object.values(rows))) done.add(k);   // could not be read: every file is looked at, as before
+    const reviews = {}, done = await settledOf(env, db, Object.values(rows)).catch(() => new Set()); if (!freshAsk(request)) { for (const k of matchedOf(Object.values(rows))) done.add(k); for (const k of await listedOf(env, Object.values(rows), caps, done)) done.add(k); }   // could not be read: every file is looked at, as before
     await Promise.all(Object.values(rows).map(async (r) => { const tg = reviewTarget(r.reel, caps), sig = done.has(r.reel) && tg ? r.sig : (r.state === 'approved' || r.state === 'rework') && tg ? await reviewSig(env, tg.reel, tg.m, tg.first) : null, v = reviewValid(r, sig, tg && tg.m);
       reviews[r.reel] = { ...(r.pass ? { pass: true } : {}), ...(r.was ? { was: r.was } : {}), state: reviewState(r, sig, tg && tg.m), day: r.day, time: r.time, note: r.note, at: r.at, valid: v.ok, why: v.ok ? '' : v.why, ...(r.state === 'approved' && !r.pass && !v.ok ? { what: sigDiff(r.sig, sig) } : {}) }; }));
     matchedNow(Object.values(rows), Object.keys(reviews).filter((k) => reviews[k].valid), done);
@@ -1475,9 +1496,9 @@ async function postDb(env) {
   return db;
 }
 // ---- Notifications (owner, 25 Nov 2026): at a reel's slot "<Channel> reel is ready to post"; 45 min later one gentle nudge; 20:30 IST one last call; "Posted ✓" with
-// the link and the plain reason on a failure (both sent when Post now reports them); 08:00 IST one morning summary. One switch per type (D1 push_prefs; all on
+// the link and the plain reason on a failure (both sent when Post now reports them); 09:00 IST one morning check (films waiting for his OK). One switch per type (D1 push_prefs; all on
 // until switched off). Every send has a key in D1 notif_log, written first, so a type is never sent twice for the same reel (1 nudge and 1 last call at most).
-// The cron "*/2 * * * *" runs the plan in src/notify.js (design/notify-policy.json); a reel the second look has not cleared gets no "ready" push (it shows in the morning summary instead).
+// The cron "*/2 * * * *" runs the plan in src/notify.js (design/notify-policy.json); a reel the second look has not cleared gets no "ready" push.
 async function notifyDb(env) {
   const db = await postDb(env);
   if (!db) return null;
@@ -1516,15 +1537,20 @@ async function readyMap(env) {   // reel name -> true when the second look clear
     for (const r of (j && j.reels) || []) { const st = r.stages || {}; out[r.name] = st.ready && st.ready.s === 'done' ? true : Object.values(st).some((x) => x && x.s === 'fail') ? 'blocked' : false; } } catch { /* fail open below */ }
   return out;
 }
-async function digestPayload(env, db, caps, day, ready) {
-  const rows = Object.entries(caps).filter(([, m]) => m && !m.hidden && !m.sample && m.postOn === day)
-    .map(([n, m]) => ({ n, m, ch: chOfReel(n, m), at: postSlot(n, m) })).sort((a, b) => a.at.localeCompare(b.at));
-  const lines = rows.map((r) => `${r.at} ${CH_SHORT[r.ch]}`);
-  const missing = ['tech', 'c3', 'web'].filter((k) => !rows.some((r) => r.ch === k)).map((k) => `${CH_SHORT[k]}: nothing planned yet`);
-  const blocked = rows.filter((r) => ready[r.n] === 'blocked').map((r) => `${CH_SHORT[r.ch]} needs a fix first`);
-  const fails = ((await db.prepare("SELECT ch FROM ig_publish WHERE state = 'failed' AND at > ?1").bind(new Date(Date.now() - 864e5).toISOString()).all().catch(() => ({}))).results || []).map((r) => `${CH_SHORT[r.ch] || r.ch}: the last post did not go through`);
-  const stuck = [...blocked, ...fails];
-  return { title: 'Today’s reels', body: (lines.length ? lines.join(' · ') : 'No reel is planned yet') + '. ' + (stuck.length ? 'Blocked: ' + stuck.join('; ') + '.' : 'Nothing is blocked.') + (missing.length && lines.length ? ' ' + missing.join('. ') + '.' : ''), url: '/', tag: 'digest-' + day };
+// the films of today and tomorrow that wait for his OK, by the app's own rules: one film per time (a stand-in counts only once the newer film is sent back), a re.toggle
+// film that needs no OK never counts, nor does one that is hidden, up, held or whose time has passed. Read once in the morning, never on every tick
+export async function filmsToCheck(env, db, caps, now, plan = TRIAL_PLAN) {
+  await reviewDb(env); await autoDb(env); const today = istParts(now).day, days = [today, istParts(now + DAY_MS).day], rows = await reviewRows(db, null), out = [];
+  const shown = (m) => !!m && !m.hidden && !m.sample, main = Object.keys(caps).filter((n) => shown(caps[n]) && days.includes(caps[n].postOn) && !trialOnly(n, plan, now)), up = new Set((await marksOf(db, main)).map((r) => r.id));
+  const held = new Set(((await db.prepare('SELECT reel FROM auto_hold').all()).results || []).map((r) => r.reel));
+  const stateOf = async (key) => { const tg = reviewTarget(key, caps, plan), row = rows[key] || null; return reviewState(row, row && tg ? await reviewSig(env, tg.reel, tg.m, tg.first) : null, tg && tg.m); };
+  const add = async (key, ch, day, time, pair) => { if (held.has(key) || Date.parse(`${day}T${time}:00+05:30`) <= now) return; const st = await stateOf(key); if (st === 'approved' || st === 'rework') return;
+    if (pair && pair.second) { const o = reviewTarget(pair.other, caps, plan); if (o && shown(o.m) && o.postOn === day && (await stateOf(pair.other)) !== 'rework') return; }
+    out.push({ key, ch, day, time }); };
+  for (const n of main) if (!up.has(n)) await add(n, CH_SHORT[chOfReel(n, caps[n])], caps[n].postOn, postSlot(n, caps[n]), pairOf(caps, n));
+  const done = new Set(((await trialDb(env), await db.prepare("SELECT day FROM ig_trial WHERE state = 'posted'").all()).results || []).map((r) => r.day));
+  for (const [l, x] of [[plan.queue, ''], [plan.reposts, '-r']]) for (const q of l || []) if (q && q.reel && days.includes(q.day) && shown(caps[q.reel]) && !done.has(q.day + x)) await add('trial:' + q.day + x, 'Web trial', q.day, '12:00', trialPair('trial:' + q.day + x, plan));
+  return out.sort((a, b) => (a.day + a.time).localeCompare(b.day + b.time));
 }
 async function notifyTick(env, now = Date.now()) {
   const db = await notifyDb(env);
@@ -1533,7 +1559,9 @@ async function notifyTick(env, now = Date.now()) {
   const day = istParts(now).day, tests = SLOT_CONFIG.tests || {}, upAt = {};
   for (const r of await upRows(db, caps, now)) upAt[r.id] = Date.parse(r.at);
   const owned = await autoOwned(env, db, caps, now);   // the studio posts these itself (design/auto-post.json): no "post now" reminders for them
-  const base = Object.entries(caps).filter(([n, m]) => m && !m.hidden && !m.sample && m.postOn === day && !owned.has(n))
+  // a film the studio uploads but he hasn't approved is not "ready to post": the morning check asks for it, so it gets no reminder of its own (31 Dec 2026)
+  const yes = new Set((await autoApprovals(env, caps, now)).map((a) => a.key)), asks = (n, m) => ((AUTO_CONFIG.channels || {})[chOfReel(n, m)] || {}).on && !yes.has(n);
+  const base = Object.entries(caps).filter(([n, m]) => m && !m.hidden && !m.sample && m.postOn === day && !owned.has(n) && !asks(n, m))
     .map(([n, m]) => ({ name: n, m, ch: chOfReel(n, m), day: m.postOn, due: Date.parse(`${m.postOn}T${postSlot(n, m)}:00+05:30`), posted: up.has(n), postedAt: upAt[n] || null }));
   // the timer runs every 2 minutes: the journey (who the second look cleared) is read only when a reel push is actually due
   const pre = plan(now, base.map((r) => ({ ...r, ready: true })), tests), ready = pre.some((x) => x.reel && x.type !== 'logged') ? await readyMap(env) : {};
@@ -1541,7 +1569,7 @@ async function notifyTick(env, now = Date.now()) {
   const out = [];
   for (const x of plan(now, reels, tests)) {
     let payload;
-    if (x.type === 'digest') payload = await digestPayload(env, db, caps, day, ready);
+    if (x.type === 'check') { const w = checkWords(await filmsToCheck(env, db, caps, now), day); if (!w) continue; payload = { ...w, url: '/studio/#inbox', tag: 'check-' + day }; }
     else { const r = reels.find((q) => q.name === x.reel), title = await reelTitle(env, r.name, r.m), ch = CH_SHORT[chOfReel(r.name, r.m)], url = '/#reel=' + r.name;
       // words from design/notify-policy.json (the regular plan, or the slot-test plan on a test day)
       const P = x.test ? NOTIFY_POLICY.test : NOTIFY_POLICY.regular, line = P[x.type] || NOTIFY_POLICY.regular[x.type] || {};
@@ -1643,7 +1671,8 @@ function messagesOf(env) {
 // Comment a word, get the page (src/gifts.js); nothing is sent without his yes to the film's message
 function giftsOf(env) { return gifts(env, { list: GIFTS.gifts, key: (ch) => igKey(env, ch), mark: async (x) => b64u(await crypto.subtle.sign('HMAC', await signKey(env), enc.encode(x))), posts: async (reel) => ((await env.DB.prepare('SELECT ig_id FROM ig_media WHERE template_id = ?1').bind(reel).all()).results || []).map((r) => String(r.ig_id)) }); }
 // His LinkedIn posts, to publish by hand (src/linkedin.js); the app never talks to LinkedIn
-const linkedinOf = (env) => linkedin(env, { box: { pub: () => commentsOf(env).pub(), open: (b) => commentsOf(env).open(b) } });
+const linkedinOf = (env) => linkedin(env, { box: { pub: () => commentsOf(env).pub(), open: (b) => commentsOf(env).open(b) }, says: (m) => says(env).load(m), follows: (m) => follows(env).load(m), story: (m, pic) => storiesOf(env).load(m, pic) });
+const storiesOf = (env) => stories(env, { db: () => asksDb(env) });
 async function igKey(env, ch) { await perfDb(env); const slot = WATCH_SLOT[ch], t = slot === 1 ? await env.DB.prepare('SELECT token FROM ig_token WHERE id = 1').first() : await env.DB.prepare('SELECT token FROM ig_tokens WHERE slot = ?1').bind(slot).first();
   return t && t.token ? { token: t.token, account: ((AUTO_CONFIG.channels || {})[ch] || {}).account } : null; }
 async function runCron(env0, cron, scheduled) { tickNo++; const env = { ...env0, REELS: storeOnce(env0.REELS), once: {} };   // `once`: what this run has read already
@@ -1845,10 +1874,12 @@ export async function autoPost(env, now = Date.now(), clock = () => now) {
   if (tdays.length) for (const r of ((await db.prepare("SELECT * FROM ig_trial WHERE state NOT IN ('posted', 'failed')").all().catch(() => ({}))).results || []))
     if (tdays.includes(r.day) && now - Date.parse(r.at) > POST_STALE_MS) { await db.prepare("UPDATE ig_trial SET state = 'failed', line = 'Failed', error = ?2, at = ?3 WHERE day = ?1").bind(r.day, 'The trial post job went silent for 30 minutes. The studio checks Instagram before any retry.', new Date(now).toISOString()).run();
       if (r.line === STARTED) await autoUncount(env, db, 'trial:' + r.day, 'Web \u00b7 Trial reel'); }
-  if (!es.some((e) => { const w = autoWindow(e, AUTO_CONFIG); return now >= w.from && now <= w.to; })) return null;
   // the small upload timer (src/uploads.js) starts uploads; this one does it only while that one is silent, and always warns
   const standIn = mustStandIn(beats.uploads, env.RELEASE, now);
-  const plan = autoPostPlan(now, AUTO_CONFIG, caps, await autoState(env, db, names, approvals)), done = [];
+  const near = es.some((e) => { const w = autoWindow(e, AUTO_CONFIG); return now >= w.from && now <= w.to; }), eve = standIn && now >= reserveMs(istParts(now).day) && now <= reserveMs(istParts(now).day) + RESERVE_MS;
+  if (!near && !eve) return null;
+  const plan = near ? autoPostPlan(now, AUTO_CONFIG, caps, await autoState(env, db, names, approvals)) : [], done = [];
+  if (eve) { const by = Object.fromEntries(Object.values(caps).filter((m) => m && m.standsInFor).map((m) => [m.standsInFor, true])); plan.push(...await reservePlan(env, db, await reviewRows(db, null), [...plan, ...es.filter((e) => autoWindow(e, AUTO_CONFIG).due > now).map((e) => ({ ch: e.ch, reel: e.reel, trial: e.trial, act: 'wait' }))], async (n) => (caps[n] ? { ...caps[n], ...(by[n] ? { stoodInBy: true } : {}) } : null), now)); }
   for (const x of plan) {
     if (x.act === 'warn') { await notifyDb(env); await sendType(env, db, 'failed', `auto-warn:${x.reel}:${x.why}`, { title: `${pushWho(x.reel, caps[x.reel])}: won't post by itself`, body: x.why[0].toUpperCase() + x.why.slice(1) + '. Post it by hand if it should go out.', url: '/#reel=' + x.reel, tag: 'auto-' + x.reel }).catch(() => {}); }
     if (x.act !== 'post') { done.push(`${x.key} ${x.act}: ${x.why}`); continue; }
@@ -1950,7 +1981,7 @@ async function autoApi(request, env) {
   });
   const channels = Object.fromEntries(Object.entries(AUTO_CONFIG.channels).map(([k, c]) => [k, { studio: !!c.on, soon: !c.on && !!c.soon, app: !st.off.has(k), account: c.account || null, since: st.off.get(k) || null }]));
   const beats = await beatsOf(db), log = ((await db.prepare('SELECT key, due, who, at, act FROM upload_log ORDER BY due DESC LIMIT 40').all()).results || []);   // which timer starts uploads, and the last starts of both
-  return jres({ release: 'approval', trials: !!AUTO_CONFIG.trials, channels, reels, held: [...st.holds], timer: { small: beats.uploads || null, app: beats.app || null, log } });
+  return jres({ release: 'approval', reserve: SLOT_TIMES.reserve || null, trials: !!AUTO_CONFIG.trials, channels, reels, held: [...st.holds], timer: { small: beats.uploads || null, app: beats.app || null, log } });
   } catch { return jres({ error: 'db-unavailable' }, 503); }
 }
 // ---- YouTube Shorts for every channel (client, 23 Dec 2026 20:36 IST: "each reel starting today uploads on their Instagram as well as Shorts channel";
@@ -2098,6 +2129,7 @@ async function pushStatus(env, db) {
   return { now: new Date(now).toISOString(), vapid: !!(env.VAPID_PUBLIC_KEY && env.VAPID_PRIVATE_KEY), captions,
     devices: subs.length, subs: subs.map((r) => ({ host: r.endpoint ? new URL(r.endpoint).host : null, at: r.at })),
     slots, remindable: due,
+    typeLog: await q('SELECT key, at, sent, failed FROM notif_log ORDER BY at DESC LIMIT 15'),
     postLog: await q('SELECT reel, due, at, devices, sent, failed, note FROM post_push_log ORDER BY at DESC LIMIT 20'),
     spareLog: await q('SELECT at, devices, sent, failed, note FROM spare_push_log ORDER BY at DESC LIMIT 5'),
     acks: await q('SELECT at, tag, shown FROM push_ack ORDER BY at DESC LIMIT 20'),
@@ -2262,7 +2294,8 @@ async function appPage(request, env) {
   const h = new Headers(r.headers); h.set('Cache-Control', 'no-cache'); h.delete('Content-Length'); h.delete('ETag');
   return new Response(text.replace('__APP_BUILD__', v), { status: r.status, headers: h });
 }
-async function showreelList(env) {
+// ?short = without the render versions, which cost one question to the store per film (31 Dec 2026: 3 s of the studio app's opening, and it never shows them)
+async function showreelList(env, short = false) {
   if (!env.REELS) return jres({ error: 'no-store' }, 503);
   const [v, c] = await Promise.all([listAll(env.REELS, 'v/'), listAll(env.REELS, 'c/')]);
   const byName = new Map([...v, ...c].map((o) => [o.key.slice(2), o]));
@@ -2279,10 +2312,10 @@ async function showreelList(env) {
     .sort((x, y) => String(y.at).localeCompare(String(x.at)));
   // render versions (owner, 4 Dec 2026): every render's number and exact time; the newest plays, older ones are listed as replaced and play
   // from v/ver/<name>-v<N>.mp4 while R2 keeps them (15 days). Only reels whose video is still there are read (a few small files).
-  const ver = new Map((await listAll(env.REELS, 'v/ver/').catch(() => [])).map((o) => [o.key.slice(6), o]));
+  if (!short) { const ver = new Map((await listAll(env.REELS, 'v/ver/').catch(() => [])).map((o) => [o.key.slice(6), o]));
   await Promise.all(list.filter((x) => x.video).map(async (x) => { const vl = await versionsOf(env, x.name); if (!vl) return;
     x.ver = verLabel(vl[0].v, vl[0].at);
-    x.versions = vl.map((y, i) => ({ v: y.v, label: verLabel(y.v, y.at), checks: y.checks || 'pending', latest: i === 0, video: i === 0 ? x.video : url(ver.get(`${x.name}-v${y.v}.mp4`)) })); }));
+    x.versions = vl.map((y, i) => ({ v: y.v, label: verLabel(y.v, y.at), checks: y.checks || 'pending', latest: i === 0, video: i === 0 ? x.video : url(ver.get(`${x.name}-v${y.v}.mp4`)) })); })); }
   // picture posts (client 29 Dec 2026): pics/<post>.json names the pictures in order; the first one stands for the cover
   const sets = (await listAll(env.REELS, 'pics/').catch(() => [])).filter((o) => o.key.endsWith('.json') && isPics(o.key.slice(5, -5)));
   await Promise.all(sets.map(async (o) => { try { const l = await (await env.REELS.get(o.key)).json(), pics = l.pictures.filter((x) => PIC_FILE.test(x.f)).map((x) => ({ src: `/reels/pics/${x.f}`, alt: x.alt || '' })), at = o.uploaded.toISOString();
@@ -2542,7 +2575,7 @@ async function reelFile(request, env, name) {
   catch { return new Response('Range not satisfiable', { status: 416, headers: { 'Content-Range': 'bytes */*' } }); }
   if (!obj) return null;
   const h = new Headers({ 'Content-Type': TYPES[name.split('.').pop()] || 'application/octet-stream', 'Accept-Ranges': 'bytes', ETag: obj.httpEtag,
-    'Last-Modified': obj.uploaded.toUTCString(), 'Cache-Control': name.endsWith('.json') ? 'private, no-cache' : 'private, max-age=3600, immutable' });   // media names are versioned (?v=upload time)
+    'Last-Modified': obj.uploaded.toUTCString(), 'Cache-Control': name.endsWith('.json') ? 'private, no-cache' : /\.jpg$/.test(name) && /[?&]v=\d/.test(request.url) ? 'private, max-age=604800, immutable' : 'private, max-age=3600, immutable' });   // media names are versioned (?v=upload time); the covers stay on the phone for a week, so an opening after hours has them at once (31 Dec 2026)
   const r = obj.range, start = /^bytes=(\d+)-/.exec(range || '');
   if (!head && start && +start[1] >= obj.size) return new Response('Range not satisfiable', { status: 416, headers: { 'Content-Range': `bytes */${obj.size}` } });
   if (!head && range && r) {
@@ -2857,7 +2890,7 @@ export default {
     if (p === '/api/slots' && request.method === 'GET') return signedIn ? jres({ slots: SLOT_CONFIG.slots, reviewOn: SLOT_CONFIG.reviewOn }) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });
     if (p === '/api/version' && request.method === 'GET') return signedIn ? appVersion(env).then((v) => new Response(JSON.stringify({ v }), { headers: { 'Content-Type': 'application/json', ...noStore } })) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });
     if (p === '/yt/connect' || p === '/yt/callback') return signedIn ? ytConnect(request, env, p, url) : go('/login?next=' + encodeURIComponent(p === '/yt/connect' ? p + url.search : '/yt/connect'));   // YouTube connect: the signed-in app only (23 Dec 2026)
-    if (p.startsWith('/api/')) return signedIn ? (p === '/api/linkedin' || p.startsWith('/api/linkedin/')) ? ((await isPrimary(request, env)) ? linkedinOf(env).api(request, p) : jres({ error: 'forbidden' }, 403)) : (p === '/api/gifts' || p.startsWith('/api/gifts/')) ? ((await isPrimary(request, env)) ? giftsOf(env).api(request, p) : jres({ error: 'forbidden' }, 403)) : (p === '/api/messages' || p.startsWith('/api/messages/')) ? ((await isPrimary(request, env)) ? messagesOf(env).api(request, p) : jres({ error: 'forbidden' }, 403)) : (p === '/api/comments' || p.startsWith('/api/comments/')) ? ((await isPrimary(request, env)) ? commentsOf(env).api(request, p) : jres({ error: 'forbidden' }, 403)) : p === '/api/suggest' ? suggestApi(request, env) : p === '/api/yt/videos' ? ytVideos(request, env) : (p === '/api/yt' || p === '/api/yt/access') ? ytApi(request, env, p, url) : (p === '/api/projects' ? projectsApi(request, env) : p.startsWith('/api/stage') ? stageApi(request, env, p, ctx) : (p === '/api/post' || p.startsWith('/api/post/')) ? postApi(request, env, p) : p === '/api/auto' ? autoApi(request, env) : p === '/api/upload-watch' ? accessApi(request, env) : (p === '/api/trial' || p.startsWith('/api/trial/')) ? trialApi(request, env, p) : p.startsWith('/api/uploaded') ? uploadedApi(request, env, p) : p.startsWith('/api/perf') ? perfApi(request, env, p, url) : p.startsWith('/api/cards') ? cardsApi(request, env, p) : p.startsWith('/api/asks') ? asksApi(request, env, p, url, ctx) : p.startsWith('/api/feedback') ? feedbackApi(request, env, p, url, ctx) : p === '/api/lab' ? labApi(request, env, p, ctx) : (p === '/api/review' || p.startsWith('/api/review/')) ? reviewApi(request, env, p, ctx) : p === '/api/shorts/claim' ? shortsClaim(request, env) : p === '/api/shorts' ? shortsApi(request, env) : p === '/api/out' ? outApi(request, env) : p.startsWith('/api/refs') ? refsApi(request, env, p, url) : (p === '/api/spare' || p.startsWith('/api/push/')) ? spareApi(request, env, p, url) : p.startsWith('/api/stills') ? stillsApi(request, env, p) : p === '/api/drafts' ? draftsApi(request, env, p, url) : p === '/api/showreels' ? showreelList(env) : p === '/api/tests' ? testsList(env) : p === '/api/journey' && request.method === 'GET' ? journeyFast(env, ctx) : jres({ error: 'not-found' }, 404)) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });
+    if (p.startsWith('/api/')) return signedIn ? (p === '/api/stories' || p.startsWith('/api/stories/')) ? ((await isPrimary(request, env)) ? storiesOf(env).api(request, p) : jres({ error: 'forbidden' }, 403)) : (p === '/api/follows' || p.startsWith('/api/follows/')) ? ((await isPrimary(request, env)) ? follows(env).api(request, p) : jres({ error: 'forbidden' }, 403)) : (p === '/api/says' || p.startsWith('/api/says/')) ? ((await isPrimary(request, env)) ? says(env, { follows: () => follows(env).day() }).api(request, p) : jres({ error: 'forbidden' }, 403)) : (p === '/api/linkedin' || p.startsWith('/api/linkedin/')) ? ((await isPrimary(request, env)) ? linkedinOf(env).api(request, p) : jres({ error: 'forbidden' }, 403)) : (p === '/api/gifts' || p.startsWith('/api/gifts/')) ? ((await isPrimary(request, env)) ? giftsOf(env).api(request, p) : jres({ error: 'forbidden' }, 403)) : (p === '/api/messages' || p.startsWith('/api/messages/')) ? ((await isPrimary(request, env)) ? messagesOf(env).api(request, p) : jres({ error: 'forbidden' }, 403)) : (p === '/api/comments' || p.startsWith('/api/comments/')) ? ((await isPrimary(request, env)) ? commentsOf(env).api(request, p) : jres({ error: 'forbidden' }, 403)) : p === '/api/suggest' ? suggestApi(request, env) : p === '/api/yt/videos' ? ytVideos(request, env) : (p === '/api/yt' || p === '/api/yt/access') ? ytApi(request, env, p, url) : (p === '/api/projects' ? projectsApi(request, env) : p.startsWith('/api/stage') ? stageApi(request, env, p, ctx) : (p === '/api/post' || p.startsWith('/api/post/')) ? postApi(request, env, p) : p === '/api/auto' ? autoApi(request, env) : p === '/api/upload-watch' ? accessApi(request, env) : (p === '/api/trial' || p.startsWith('/api/trial/')) ? trialApi(request, env, p) : p.startsWith('/api/uploaded') ? uploadedApi(request, env, p) : p.startsWith('/api/perf') ? perfApi(request, env, p, url) : p.startsWith('/api/cards') ? cardsApi(request, env, p) : p.startsWith('/api/asks') ? asksApi(request, env, p, url, ctx) : p.startsWith('/api/feedback') ? feedbackApi(request, env, p, url, ctx) : p === '/api/lab' ? labApi(request, env, p, ctx) : (p === '/api/review' || p.startsWith('/api/review/')) ? reviewApi(request, env, p, ctx) : p === '/api/shorts/claim' ? shortsClaim(request, env) : p === '/api/shorts' ? shortsApi(request, env) : p === '/api/out' ? outApi(request, env) : p.startsWith('/api/refs') ? refsApi(request, env, p, url) : (p === '/api/spare' || p.startsWith('/api/push/')) ? spareApi(request, env, p, url) : p.startsWith('/api/stills') ? stillsApi(request, env, p) : p === '/api/drafts' ? draftsApi(request, env, p, url) : p === '/api/showreels' ? showreelList(env, url.searchParams.has('short')) : p === '/api/tests' ? testsList(env) : p === '/api/journey' && request.method === 'GET' ? journeyFast(env, ctx) : jres({ error: 'not-found' }, 404)) : new Response('{"error":"unauthorized"}', { status: 401, headers: jsonHeaders });
     // Read-only reel key (owner, 23 Nov 2026): critic and review sessions fetch the final reel files with Authorization: Bearer <REELS_READ_KEY>.
     // It opens ONLY GET/HEAD of /reels/<file> from R2: no API, no app pages, no writes, no site-copy fallback. Unset or empty secret = off.
     if (!signedIn && (await readKeyOk(request, env))) {

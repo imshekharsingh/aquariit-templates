@@ -140,6 +140,14 @@ His OK is for the film; design/slot-times.json says when it goes up. Moving the 
 - Upload-time test, Sat 2 to Fri 15 Jan 2027 (re.toggle to Sat 16): web 2 PM and Tech 8:30 PM one day, the other way round the next; re.toggle 1 PM and 7 AM. Afterwards take "days" out or set the winner. An 8:30 PM upload that fails is tried again 10 minutes later, so the same evening; releases wait for it like for every upload.
 - Code: src/slot-times.js, read in one place (reviewRows). Test: scripts/qa/slot-times-test.mjs.
 
+## The evening reserve (client, 31 Dec 2026: "Nothing should go empty. I'm okay with late upload as well")
+At 9:30 PM IST a channel where nothing went up that day, and nothing approved is still on its way, puts up the first film of its list in design/slot-times.json `reserve.channels` that has his OK. One film, tried until 11 PM.
+- **It never replaces an OK.** Passed over: no OK, Not fit, a changed film / cover / caption, held, hidden, ever posted (by the studio or by hand), one of a stand-in pair, or planned for a day of its own.
+- **To put a film in reserve:** he has approved it; in captions.json set `postOn` and `postAt` to null and take `standsInFor` off (his OK stays); add it to the list. **To use it for a day instead:** take it off the list first; a listed film never goes at its old approved time.
+- A trial doesn't count as the day's film. A film approved after the reserve went up is not uploaded that day (a warning says: give it a new day). An upload that failed today counts as tried: the reserve stays out, because it may have reached Instagram.
+- re.toggle isn't in it (its queue takes the next film). The app names the approved ones under Calendar, channel, "In reserve".
+- Code: reservePlan in src/upload-core.js, asked by both timers. Test: scripts/qa/reserve-test.mjs.
+
 ## The queue: re.toggle (client, 27 Dec 2026 20:44 IST)
 **Since 30 Dec 2026: up to five a day (client, 29 Dec 23:45 IST "Upto 5 a day", 23:48 at the times where posts on this channel have worked).** design/auto-post.json `queue_slots` (7, 9 and 11 AM, 1 and 5 PM IST) and `queue_day_max` (5). Each time takes the next approved piece, `queueNo` first, then the order of his approvals; nothing approved by then = that time stays empty and nothing is caught up later. A dated piece (`onlyOn` + `queueFrom`) keeps its day and clock time and counts towards the five: the sketch films at 4 PM leave 5 PM empty, New year goes at 11 PM. A failed upload is tried again within 20 minutes, after that the piece takes the next time. Code: slotOrder in src/upload-core.js. Take `queue_slots` out for the older rule below.
 A channel with `queue_gap_min` in design/auto-post.json has no clock times. The next approved piece goes up that many minutes (120) after the channel's last upload, day or night. Nothing approved = nothing goes up, and it carries on with his next yes.

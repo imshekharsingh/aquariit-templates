@@ -16,8 +16,8 @@
       "title": "{who}: last call to post today",
       "body": ""
     },
-    "digest": {
-      "clock": "08:00"
+    "check": {
+      "clock": "09:00"
     }
   },
   "test": {

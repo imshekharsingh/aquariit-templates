@@ -1,5 +1,5 @@
 # Direction card: showreel-167-cardbuttons
-GO: builder, thread "Run web (ongoing)", 2026-12-31 (idea passed by the coordinator 31 Dec 9:58 AM IST; passed 11:03 AM)
+GO: builder, thread "Run web (ongoing)", 2026-12-31 (idea passed by the coordinator 31 Dec 9:58 AM IST; not passed yet)
 
 1. Hook: two Buy buttons go up and down like a seesaw. | Why: the fault is seen without sound
 2. Pacing curve: 0.3, 1.15 and 2 s the text swaps; 4.8 s it grows line by line; 7 s the code; 10 s both buttons go down; then four more changes of the text. | Why: something new every three seconds

@@ -1,0 +1,24 @@
+// The first look after hours asks the store for its list of files, not for every file (listedOf, 31 Dec 2026), and says exactly what the slow way says. Run: node scripts/qa/store-list-test.mjs
+let DatabaseSync; try { ({ DatabaseSync } = await import('node:sqlite')); } catch { console.log('STORE LIST TEST: skipped (no node:sqlite)'); process.exit(0); }
+import assert from 'node:assert/strict';
+import NO_OK from '../../design/no-ok.json' with { type: 'json' }; NO_OK.on = false;
+const W = await import('../../src/worker.js'), U = await import('../../src/upload-core.js'), sql = new DatabaseSync(':memory:');
+const stmt = (q, a = []) => ({ bind: (...b) => stmt(q, b), run: async () => ({ meta: { changes: Number(sql.prepare(q).run(...a).changes) } }), first: async () => sql.prepare(q).get(...a) || null, all: async () => ({ results: sql.prepare(q).all(...a) }) });
+const DB = { prepare: (q) => stmt(q), exec: async (q) => sql.exec(q), batch: async (l) => { const o = []; for (const s of l) o.push(await s.run()); return o; } };
+const files = new Map(), heads = []; let lists = 0, down = false, fileReads = 0;
+const REELS = { head: async (k) => { heads.push(k); return files.has(k) ? { key: k, uploaded: new Date(files.get(k)) } : null; }, get: async (k) => { if (/versions/.test(k)) fileReads++; return null; }, put: async () => ({}), delete: async () => {},
+  list: async ({ prefix, cursor }) => { lists++; if (down) throw new Error('store'); const l = [...files].filter(([k]) => k.startsWith(prefix) && !k.slice(prefix.length).includes('/')).map(([key, t]) => ({ key, size: 1, uploaded: new Date(t) })), at = +(cursor || 0), part = l.slice(at, at + 8); return { objects: part, truncated: at + 8 < l.length, cursor: String(at + 8) }; } };
+const now = Date.now(), day = new Date(now + 5.5 * 36e5 + 864e5).toISOString().slice(0, 10), caps = {}, name = (i) => 'showreel-web-list' + i;
+for (let i = 0; i < 20; i++) { caps[name(i)] = { channel: 'web', postOn: day, postAt: '14:00', caption: 'film ' + i }; files.set('v/' + name(i) + '.mp4', 1e12 + i * 1001 + 7); files.set('c/' + name(i) + '-cover.jpg', 1e12 + i); }
+const env = { DB, REELS, ASSETS: { fetch: async () => new Response(JSON.stringify(caps)) }, BASIC_AUTH_USER: 'u', BASIC_AUTH_PASS: 'p' }; await W.listApprovals(env, caps); await W.autoPost(env, now).catch(() => {}); sql.exec('CREATE TABLE IF NOT EXISTS reel_uploaded (id TEXT PRIMARY KEY, at TEXT)');
+for (let i = 0; i < 20; i++) sql.prepare('INSERT INTO reel_review (reel, state, day, time, sig, note, at) VALUES (?, ?, ?, ?, ?, NULL, ?)').run(name(i), i > 17 ? 'rework' : 'approved', day, '14:00', await U.reviewSig(env, name(i), caps[name(i)]), new Date(now - 36e5).toISOString());
+files.set('v/' + name(3) + '.mp4', 2e12); files.set('c/' + name(4) + '-cover.jpg', 2e12); files.delete('v/' + name(5) + '.mp4'); caps[name(6)].caption += ' new'; files.set('v/' + name(19) + '.mp4', 2e12);   // new film, new cover, film gone, new words, a reworked film
+const ask = async (p) => (await W.default.fetch(new Request('https://x.test' + p, { headers: { Authorization: 'Basic ' + btoa('u:p') } }), env, { waitUntil() {} })).json(), forget = () => W.matchedOf([], Date.now() + 301e3), count = async (p) => { heads.length = lists = 0; const j = await ask(p); return [j, new Set(heads.map((k) => k.replace(/^..|-cover\.jpg$|\.mp4$/g, ''))).size, lists]; };
+const [slow, h0, l0] = await count('/api/review?now'); assert.equal(h0, 20); assert.equal(l0, 0, '?now looks at every file itself');
+forget(); const [fast, h1, l1] = await count('/api/review'); assert.deepEqual(fast.reviews, slow.reviews, 'the quick way says the same'); assert.equal(h1, 5, 'only the five that do not match are asked about'); assert.ok(l1 > 2, 'a list in parts is read to its end');
+assert.deepEqual([3, 4, 5, 6].map((i) => fast.reviews[name(i)].valid), [false, false, false, false]); assert.equal(fast.reviews[name(0)].valid, true); assert.equal(fast.reviews[name(18)].state, 'rework'); assert.equal(fast.reviews[name(19)].state, 'back');
+const [, h2, l2] = await count('/api/review'); assert.deepEqual([h2, l2], [6, 0], 'the next look remembers what matched: no list again');
+forget(); down = true; const [odd, h3] = await count('/api/review'); assert.deepEqual(odd.reviews, slow.reviews); assert.equal(h3, 20, 'no list = every file, as before'); down = false;
+heads.length = lists = 0; const l = await W.listApprovals(env, caps); assert.equal(lists, 0, 'the uploader never uses the list'); assert.equal(l.filter((x) => x.valid).length, 14); assert.equal(new Set(heads).size, 36);
+const full = (await ask('/api/showreels')).showreels, n = fileReads; const short = (await ask('/api/showreels?short')).showreels; assert.ok(n >= 19 && fileReads === n, '?short asks for no version files'); assert.deepEqual(short, full.map(({ ver, versions, ...x }) => x));
+console.log('STORE LIST TEST: PASS');

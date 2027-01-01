@@ -1,4 +1,4 @@
-# showreel-111-ringstart (web trial, post Thu 7 Jan 12:00 IST)
+# showreel-111-ringstart (web trial, post Wed 13 Jan 12:00 IST)
 
 ## REEL CARD (studio-handover)
 IDEA: a progress ring fills from the side, because an SVG circle starts at three o'clock. Fix: rotate: -90deg on the ring.
@@ -34,7 +34,7 @@ SCRIPT: Why does your timer start from the side? You expect it to fill from the 
 8. Sound: PASS: real recorded sounds, no music
 9. Payoff: PASS: the ring fills from twelve
 10. Facts: PASS: SVG 2 circle, MDN rotate
-11. Post data: PASS: captions.json showreel-111-ringstart, channel web, postOn 2027-01-07 12:00, new render stored, shown for approval; no series number
+11. Post data: PASS: captions.json showreel-111-ringstart, channel web, postOn 2027-01-08 12:00, new render stored, shown for approval; no series number
 12. Review file: PASS: this file
 13. After the render: PASS: rendered 29 Dec as a preview (run 52494297770), sound gate -14 LUFS, 54 of 54 words heard; promoted to v/showreel-111-ringstart.mp4, stored film and cover looked at in frames
 14. Cuts: PASS: AUTO FLOW: cuts 0

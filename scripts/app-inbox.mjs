@@ -73,10 +73,11 @@ async function verdict(r, t) {
   console.log(pr ? `VERDICT -> inbox PR #${target}: ${t}` : `VERDICT -> no inbox for ${r}; App verdicts issue #${target}: ${t}`);
 }
 export function batchComment(box, t, when = istNow()) {
-  const l = t.split(/\n(?=(?:REVIEW|REF|ASK) )/), has = (w) => l.some((x) => x.startsWith(w));
+  const l = t.split(/\n(?=(?:REVIEW|REF|ASK|STORY) )/), has = (w) => l.some((x) => x.startsWith(w));
   return `**${l.length === 1 ? 'One answer' : l.length + ' answers'} from the client, in the app (sent together, ${when})**\n\n` + l.map((x) => '- `' + x.replace(/`/g, "'").replace(/\s*\n\s*/g, ' ') + '`').join('\n') + '\n\n'
     + [has('REVIEW') && 'SEND BACK: start from his words, then look for anything else a viewer would feel; the new version goes up under the same name and waits for his review again. Tell the coordinator in one line. APPROVED or undone after that: stop, and leave the film as it is.',
       has('REF') && 'References: read them with asks.yml (action refs), mark them at once with refs-done, state new, note "Being studied", study them into design/references.md, then refs-done with state studied and one or two plain lines he can read.',
+      has('STORY') && 'Stories: "yes" = this story, in this version, may become a film: draw it in full for the day that `node scripts/stories.mjs list` shows; the finished film still needs its own OK. "draft" = this story may get a draft film (a simple layout); load it again with the draft for the next yes. "change" = read what to change with `node scripts/stories.mjs list` (it prints nothing in public), change the story and load it again with a new version; it needs a new yes. Tell the coordinator in one line which one it was. Never write a word of a story or of the answer here: this is public.',
       has('ASK') && 'Asks: read them with asks.yml (action read), pass each on to the thread that asked, then clear it (action clear).'].filter(Boolean).join('\n\n');
 }
 // the morning usage answer (client 21 Dec 2026): one comment a day on the open "Weekly usage" issue (label usage-log); the 06:00 audit and each 11:00 build read the newest
@@ -105,6 +106,7 @@ async function ref(t) {
   const ask = /^ASK ([a-z0-9-]{1,60})$/.exec(t || '');   // an ask answered in the "Needs you" row (24 Dec 2026): the id only, the answer stays in the app
   if (ask) { const p = await findPr('app') || await open('app'), k = await gh('POST', `/repos/${REPO}/issues/${p.number}/comments`, { body: `**Ask answered: ${ask[1]}** (the client, in the app, ${istNow()})\n\nRead it with the "Owner answers" workflow (asks.yml, action read: ANSWER ${ask[1]}), pass it on to the thread that asked, then clear it (action clear, ["${ask[1]}"]).` });
     if (k.s !== 201) throw new Error('comment: HTTP ' + k.s); console.log(`ASK ${ask[1]} -> inbox PR #${p.number}`); return; }
+  const st = /^STORY (story-[a-z0-9-]{2,41}) (yes|draft|change)$/.exec(t || ''); if (st) { await say('app', batchComment('app', t)); return; }   // only when it could not wait for its channel's message (src/calm.js)
   // several answers in one message, after he has been quiet for 10 minutes (src/calm.js, from 30 Dec 2026): one comment on one inbox
   const bt = /^BATCH ([a-z0-9]+)\n([\s\S]+)$/.exec(t || '');
   if (bt) { if (!STANDING.includes(bt[1])) throw new Error('no such inbox: ' + bt[1]); await say(bt[1], batchComment(bt[1], bt[2])); return; }

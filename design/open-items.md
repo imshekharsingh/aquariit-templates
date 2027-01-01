@@ -8,6 +8,7 @@ Every owner chat reads this FIRST, before anything else, and keeps it true.
 - Every client message ends with "Need from you" listing the open decisions here, oldest first.
 
 - **Upload-time test** (client, 31 Dec: "You decide the time"; agreed by the coordinator): web and Tech swap 2 PM and 8:30 PM daily, Sat 2 to Fri 15 Jan, re.toggle 1 PM and 7 AM to Sat 16 Jan. Set in design/slot-times.json "days". REVIEW Mon 11 Jan (early stop) and Mon 18 Jan: keep the better time or go back, and take "days" out.
+- **Evening reserve** (client, 31 Dec: "Nothing should go empty"): 9:30 PM, only films with his OK, design/slot-times.json `reserve`. Each release fills the lists; an empty list = that channel has no reserve. Look again Mon 11 Jan.
 - **re.toggle, eight films SET ASIDE since 31 Dec** (hidden, no day; films and approvals kept; the client: "replace anything that doesn't work"): Lock (9), Typing (23), Mark all as read (28), How many (36), kettle (38), fan (39), headphones (42), bike (43). Since then also without a date: the older lamp (37), Gravity (44) and Sparrows (46), because re.toggle shows one film a day from Sat 2 Jan. Hidden films never go up. Fan and headphones come back as new films under new names. REVIEW Fri 8 Jan: rework or drop the rest.
 
 ## >>> TODAY Fri 11 Dec: READ FIRST (written by the baseline session, 11 Dec night; the owner chat keeps it true through the day)

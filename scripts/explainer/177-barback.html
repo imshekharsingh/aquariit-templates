@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=540, initial-scale=1">
+<title>Why does your progress bar run backwards?</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Inter:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* @webin20sec main web reel 177: "Why does your progress bar run backwards?" Three photos go up one after another. The bar's width has a transition, so the step
+   from 100 % to 0 % is animated too and the bar runs back. Without a transition on that one step it starts empty. Tried in Chromium 159 and in Safari's engine.
+   Every frame a pure function of t. */
+:root{--ink:#0a0d14;--paper:#f6f2ea;--dim:#a7a9b4;--acc:#ffb547;--red:#ff6656;--f:'Bricolage Grotesque',system-ui,sans-serif;--m:'JetBrains Mono',ui-monospace,monospace;--u:'Inter',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:var(--paper);font-family:var(--f);-webkit-font-smoothing:antialiased}
+.a{position:absolute}
+#world{inset:0;transform-origin:270px 238px}
+body::before{content:"";position:absolute;inset:0;background:radial-gradient(110% 52% at 50% 46%,#1c2c38,#0a0d14)}
+#hook{left:28px;top:131px;font-weight:800;font-size:43px;line-height:1.04;letter-spacing:-.028em;font-variation-settings:'wdth' 95,'opsz' 96}
+#hook .ln{display:block;white-space:nowrap}#hook .ln > span{display:inline-block}#hook .acc{color:var(--acc)}
+#cap{left:28px;right:28px;top:131px;text-wrap:balance;font:700 41px/1.06 var(--f);font-variation-settings:'opsz' 48,'wdth' 95;letter-spacing:-.02em}
+#cap span{display:inline-block;margin-right:.24em}
+#dev{left:22px;top:240px;width:496px;height:546px;border-radius:38px;background:#18222e;box-shadow:0 0 0 2px #3b4a5e,0 30px 80px rgba(0,0,0,.7)}
+#dev{overflow:hidden}.pc{position:absolute;left:16px;top:16px;width:464px;height:236px;border-radius:24px;overflow:hidden}.pc svg{position:absolute;left:50%;top:50%;width:272px;height:246px;margin:-123px 0 0 -136px}
+#lb{position:absolute;left:22px;top:272px;font:700 36px/80px var(--u);letter-spacing:-.02em;color:#a9b8cc}#pc{position:absolute;right:22px;top:264px;font:700 66px/92px var(--u);letter-spacing:-.03em;color:#f6f2ea;font-variant-numeric:tabular-nums}
+#tr{position:absolute;left:16px;top:372px;width:464px;height:112px;border-radius:30px;background:#0d141d;box-shadow:inset 0 0 0 3px #3b4a5e;overflow:hidden}#fl{position:absolute;left:0;top:0;height:112px;border-radius:30px;background:#ffb547}
+#wr{position:absolute;left:0;top:0;height:112px;border-radius:30px;border:6px dashed var(--red);background:repeating-linear-gradient(135deg,rgba(255,102,86,.0) 0 14px,rgba(120,20,10,.35) 14px 28px)}
+#nt{position:absolute;left:22px;top:494px;display:none}
+#note{left:30px;top:812px;font:600 27px/40px var(--u);color:#c3c9d6;letter-spacing:-.01em;transform-origin:0 0}
+#sl{right:30px;top:800px;font:700 27px/46px var(--u);color:#f6f2ea}
+#deck i{position:absolute;left:14px;top:19px;width:52px;height:27px;border-radius:8px;background:#3a4560;font:700 18.5px/27px var(--u);font-style:normal;text-align:center;color:#f6f2ea}
+#deck{left:22px;top:672px;width:496px;height:128px;border-radius:22px;background:linear-gradient(180deg,#20242f,#161922);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 0 0 1px rgba(255,255,255,.05),0 22px 44px rgba(0,0,0,.6)}
+#cd{position:absolute;inset:0;padding:15px 0 0 76px;font:700 20px/33px var(--m);letter-spacing:-.02em;white-space:pre;color:var(--dim)}#cd b{font-weight:700;color:var(--acc)}
+</style>
+</head>
+<body>
+<div id="world" class="a"><div id="dev" class="a" data-subject data-ui><div class="pc" id="f0" style="background:#35507a"><svg viewBox="0 0 228 206"><path d="M114 40L26 172h176z" fill="#ff9d45"/><path d="M114 70l-34 102h68z" fill="#3a2314"/></svg></div><div class="pc" id="f1" style="background:#3f7a5c"><svg viewBox="0 0 228 206"><path d="M84 60h60l12 26v72a14 14 0 0 1-14 14H86a14 14 0 0 1-14-14V86z" fill="#94a1b5"/><rect x="84" y="92" width="60" height="58" rx="8" fill="#e0ae55"/><circle cx="114" cy="121" r="17" fill="#f0cf8c"/><path d="M88 60a26 26 0 0 1 52 0" fill="none" stroke="#7787a0" stroke-width="9"/></svg></div><div class="pc" id="f2" style="background:#2c4257"><svg viewBox="0 0 228 206"><path d="M60 156l108-26M60 130l108 26" stroke="#8a5a3a" stroke-width="18" stroke-linecap="round"/><path d="M114 38c34 36 42 58 26 84-12 18-40 18-52 0-16-26-4-44 26-84z" fill="#ff9d45"/><path d="M114 78c16 20 20 32 12 46-6 9-18 9-24 0-8-14-4-26 12-46z" fill="#e0ae55"/></svg></div><div class="pc" id="f3" style="background:#6b4a7a"><svg viewBox="0 0 228 206"><circle cx="168" cy="52" r="24" fill="#ffb547"/><path d="M6 176L88 58l44 64 24-32 66 86z" fill="#3d2f57"/><path d="M88 58l-24 34 14 8 10-9 12 11 12-7z" fill="#b9b3cc"/></svg></div><div class="pc" id="f4" style="background:#7a4a46"><svg viewBox="0 0 228 206"><rect x="62" y="52" width="84" height="108" rx="16" fill="#c9b58a"/><path d="M146 76h16a20 20 0 0 1 0 54h-16" fill="none" stroke="#c9b58a" stroke-width="13"/><rect x="62" y="72" width="84" height="16" fill="#ff9d45"/></svg></div><div class="pc" id="f5" style="background:#8a5a3a"><svg viewBox="0 0 228 206"><path d="M114 20l44 62h-22l36 50H56l36-50H70z" fill="#2f6b4c"/><rect x="104" y="132" width="20" height="44" rx="4" fill="#4a2c1a"/></svg></div><div id="lb"></div><div id="pc"></div><div id="tr"><div id="fl"></div><div id="wr"></div></div></div><div id="sl" class="a">slowed down</div></div>
+<div id="hook" class="a" data-hook><span class="ln"><span>Why</span> <span>does</span> <span>your</span> <span>progress</span></span><span class="ln"><span>bar</span> <span>run</span> <span class="acc">backwards?</span></span></div>
+<div id="note" class="a">4 lines of JS, in the caption.</div>
+<div id="deck" class="a"><i id="t1">CSS</i><div id="cd"></div></div>
+<div id="cap" class="a" data-subs data-band></div>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var cl = function(v){ return v < 0 ? 0 : v > 1 ? 1 : v; }, P = function(t, a, b){ return cl((t - a) / (b - a)); }, mix = function(a, b, k){ return a + (b - a) * k; };
+  var win = function(t, a, b){ return Math.min(P(t, a - .15, a), 1 - P(t, b, b + .15)); }, out = function(k){ return 1 - Math.pow(1 - k, 3); }, io = function(k){ return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; };
+  var TEXT = "Why does your progress bar run backwards? One photo is done, the next one starts, and the bar slides back. The browser animates every change, even the jump to zero. The fix: no transition at the start. Now it starts empty. Works on playlists too.";
+  var WORDS = [], DUR = 20, LEAD = .15, HOOK_N = 7;
+  (function(){ var t = .2; TEXT.split(/\s+/).forEach(function(w){ var d = .14 + w.length * .03; WORDS.push({ w: w, s: t, e: t + d }); t += d + (/[.?:,;]$/.test(w) ? .5 : .06); }); })();
+  var norm = function(w){ return w.toLowerCase().replace(/[^a-z0-9]/g, ''); };
+  function at(word, nth){ var n = nth || 1; for (var i = 0; i < WORDS.length; i++) if (norm(WORDS[i].w) === word && --n === 0) return WORDS[i].s - LEAD; return 99; }
+  function align(){ var T = TEXT.split(/\s+/), j = 0;
+    WORDS.forEach(function(w){ w.d = w.w; for (var k = j; k < Math.min(T.length, j + 4); k++) if (norm(T[k]) === norm(w.w)) { w.d = T[k]; j = k + 1; break; } }); }
+  var A = {}, PH = [], ST = [];
+  function anchors(){
+    align();
+    A = { leave: WORDS[HOOK_N].s - LEAD - .45, next: at('next'), slides: at('starts') + .05, browser: at('browser') - .1, even: at('even'), zero: at('zero'), fix: at('fix') - .25, now: at('now') - .1, each: at('it'), empty: at('empty'), works: at('works'), u1: at('on'), u2: at('playlists'), end: WORDS[WORDS.length - 1].e };
+    A.code = A.fix + .3;
+    // the steps: [when, per cent, seconds the bar takes, photo]
+    ST = [[-9, 64, 0, 0], [.15, 82, .4, 0], [.7, 100, .4, 0], [1.35, 0, .5, 1], [2.1, 30, .4, 1], [A.leave + .1, 62, .4, 1], [A.next - .55, 100, .4, 1], [A.slides, 0, 1.7, 2], [A.slides + 1.9, 36, .35, 2], [A.browser + .1, 70, .4, 2], [A.even - .65, 100, .35, 2], [A.even, 0, 1.3, 3], [A.fix, 34, .4, 3],
+      [A.now - .22, 100, .4, 3], [A.each + .1, 0, 0, 4], [A.empty + .08, 34, .4, 4], [A.empty + .5, 72, .35, 4], [A.works - .05, 100, .35, 4], [A.u1 + .05, 0, 0, 5], [A.u1 + .4, 50, .35, 5], [A.u2 + .4, 100, .3, 5], [A.u2 + .8, 0, 0, 0], [A.end + .05, 30, .3, 0], [A.end + .4, 64, .3, 0]];
+    DUR = Math.min(25.9, Math.max(15, A.end + .85)); window.DURATION = DUR;
+    window.COVER = 1.5;
+    window.HOLDS = [[DUR - .3, DUR, 'keep frame: the bar stands where the film began']];
+    PH = []; var cur = [];
+    WORDS.forEach(function(w, i){ cur.push(i); if (/[.?!]$/.test(w.d) || i === WORDS.length - 1) {
+      if (cur.length > 7) { var part = []; cur.forEach(function(j, kk){ part.push(j); if (/[,;:]$/.test(WORDS[j].d) && part.length > 3 && kk < cur.length - 2) { PH.push(part); part = []; } }); PH.push(part); }
+      else PH.push(cur);
+      cur = []; } });
+    window.CALM = { dur: DUR, beats: [[0, A.fix - .1, 'a new photo starts and the bar runs back'], [A.fix - .1, A.now - .28, 'the fix: no transition at the start'], [A.now - .28, DUR, 'each photo starts from empty']],
+      steps: [[0, A.fix - .1, 'loop'], [A.fix - .1, A.now - .28], [A.now - .28, DUR, 'loop']],
+      moves: [[0, 2.5, 'the bar fills and runs back'], [A.next - .6, A.even + 1.3, 'slowed down: the bar runs back'], [A.code, A.code + .98, 'the code is typed'], [A.now - .22, A.empty + 1, 'the bar starts empty'], [A.works, DUR, 'two more photos, the bar starts empty']] };
+    buildCues();
+  }
+  function code(t){ var L = ['.bar { transition: width .4s; }\n', '.bar.start { transition: none; }', '\n/* class start only at 0% */'], n = 94 * P(t, A.code, A.code + 1), o = '';
+    L.forEach(function(p, i){ var c = p.slice(0, Math.max(0, Math.floor(n))); n -= p.length; o += i === 1 ? '<b>' + c + '</b>' : c; }); return o; }
+  var last = '';
+  function seek(t){
+    t = Math.max(0, t);
+    var gone = io(P(t, A.leave, A.leave + .3));
+    $('hook').style.opacity = 1 - gone; $('hook').style.transform = 'translateY(' + (-gone * 24) + 'px)';
+    var bar = 64, num = 64, ph = 0, n = 0, back = 0; ST.forEach(function(q, i){ if (t < q[0]) return; var k = q[2] ? (q[2] > .6 ? io : out)(P(t, q[0], q[0] + q[2])) : 1; bar = mix(bar, q[1], k); num = q[1] ? bar : 0; ph = q[3]; n = i; back = q[1] === 0 && q[2] > 0; });
+    for (var i = 0; i < 6; i++) $('f' + i).style.visibility = i === ph ? 'visible' : 'hidden';
+    var no = 0; for (i = 1; i <= n; i++) if (ST[i][1] === 0) no++;
+    $('lb').textContent = 'Photo ' + (no + 1) + ' of 8'; $('pc').textContent = Math.round(num) + '%'; $('pc').style.color = back && bar > 3 ? '#ff8b7e' : '#f6f2ea';
+    $('fl').style.width = (bar / 100 * 464).toFixed(2) + 'px';
+    // what the bar still shows although the number already says 0 %
+    $('wr').style.width = (bar / 100 * 464).toFixed(2) + 'px'; $('wr').style.opacity = back ? Math.min(1, bar / 6).toFixed(2) : 0;
+    $('note').style.opacity = win(t, A.code + 1.1, A.works - .1).toFixed(2);
+    $('sl').style.opacity = Math.max(win(t, A.slides, A.slides + 1.7), win(t, A.even, A.even + 1.3)).toFixed(2);
+    var z = 1 - .215 * io(P(t, A.code - .4, A.code + .1));
+    $('world').style.transform = 'translate(' + (.9 * Math.sin(t * .9)).toFixed(3) + 'px,' + (1.1 * Math.sin(t * .7 + 1)).toFixed(3) + 'px) scale(' + z.toFixed(4) + ')';
+    var dIn = out(P(t, A.code - .1, A.code + .2)), dk = $('deck'); dk.style.opacity = dIn; dk.style.transform = 'translateY(' + ((1 - dIn) * 20).toFixed(1) + 'px)';
+    $('cd').innerHTML = code(t);
+    var ph0 = null;
+    for (var i = 0; i < PH.length; i++) { if (t >= WORDS[PH[i][0]].s - LEAD - .05 && (i === PH.length - 1 || t < WORDS[PH[i + 1][0]].s - LEAD - .05)) ph0 = PH[i]; }
+    var html = '';
+    if (ph0 && ph0[0] >= HOOK_N && t >= A.leave + .3)
+      ph0.forEach(function(j){ var w = WORDS[j], on = t >= w.s - LEAD, kk = out(P(t, w.s - LEAD, w.s - LEAD + .2));
+        html += '<span style="opacity:' + (on ? 1 : 0) + ';transform:translateY(' + (1 - kk) * 12 + 'px);color:' + (/^(slides|back\.|every|zero\.|no|transition|empty\.)$/i.test(w.d) ? 'var(--acc)' : 'var(--paper)') + '">' + w.d.replace(/</g, '') + '</span>'; });
+    $('cap').innerHTML = html;
+  }
+  window.setVoice = function(v){ if (v && v.words && v.words.length) { WORDS = v.words; anchors(); } };
+  // sound: a paper swish when the page slides, soft ticks as sizes pass, a thud at the list's end, keys for the code
+  function buildCues(){
+    var Q = [], c;
+    ST.forEach(function(q){ if (q[0] < 0) return; if (q[1] === 0) Q.push(q[2] ? { t: Math.max(0, q[0] - .07), k: 'swish', take: 'paper_slide1', d: q[2], g: .3 } : { t: q[0], k: 'tap', g: .26 }); else if (q[1] === 100 && q[0] < A.fix) Q.push({ t: q[0] - .08, k: 'tap', g: .2 }); }); Q.push({ t: A.fix - .03, k: 'tap', g: .18 });
+    for (c = 0; c < 8; c++) Q.push({ t: A.code + c * .12, k: 'tick', take: c % 2 ? 'key2' : 'key1', g: .1, p: (c * 5) % 7 });
+    Q.forEach(function(q){ q.t = Math.max(0, q.t - .04); });
+    Q.sort(function(a, b){ return a.t - b.t; });
+    window.CUES = { dur: DUR, cues: Q, mix: { fx_db: -10 }, bed: { bpm: 240 / (DUR / 8), origin: 0, gain: .3, chords: [[45, 57, 64, 67, 71], [41, 57, 60, 64, 69], [43, 55, 62, 67, 71], [40, 55, 59, 64, 67]] } };
+  }
+  window.seek = seek; window.render = seek; window.DURATION = DUR;
+  document.fonts.load("800 72px 'Bricolage Grotesque'").then(function(){ return document.fonts.load("700 22px 'JetBrains Mono'"); }).then(function(){ return document.fonts.load("700 94px Inter"); }).then(function(){ return Promise.all([document.fonts.ready].concat([].map.call(document.images, function(m){ return m.decode(); }))); })
+    .then(function(){ window.ELEMENT_SOUND = true; [].forEach.call(document.body.children, function(c){ if (!/^(SCRIPT|STYLE)$/.test(c.tagName)) c.setAttribute('data-sfx', 'tree'); });
+      anchors(); seek(+(new URLSearchParams(location.search).get('t') || 0)); document.documentElement.dataset.ready = 1; });
+})();
+</script>
+</body>
+</html>
