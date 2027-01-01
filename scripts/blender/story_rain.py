@@ -259,10 +259,10 @@ def pose(t):
     GP.L.to(loc(GP,hd),(0,.5,-1.0),'fist'); tR=V((2.15,.7+sw,6.5)); GP.R.to(tR,(.5,-.2,0),'rest')
     tk=ss(t,7.35,7.95)*(1-ss(t,10.7,11.2)); ar=ss(t,11.85,12.45)*(1-ss(t,14.3,14.9)); restR=V((1.8,.7-sw,6.6)); restL=V((-1.8,.7+sw,6.6))
     hw=loc(HE,hd+V((-.15,.25,1.35))); wv=.35*math.sin(t*6.2); fwd=1.7*math.sin(math.pi*min(1,max(0,ar)))          # they come up in front of her, palms open to the rain
-    gk2=ss(t,14.5,15.2); rr=restR.lerp(hw,tk).lerp(loc(HE,V((gx+.1,y+1.75,9.7))),gk2); hs='fist' if .55<tk else 'rest' if gk2>.45 else 'open' if ar>.02 or tk>.1 or gk2>.05 else 'rest'
-    up=V((3.15,1.3,14.0+wv)); ul=V((-3.15,1.3,13.7-wv)); HE.R.to(rr.lerp(up,ar)+V((0,fwd,0)),(.3,0,-.3),hs,V((0,1,0)).lerp(V((0,.1,1)),gk2).lerp(V((-1,.25,0)),ar),V((3.0,.5,10.6)),ar); HE.L.to(restL.lerp(ul,ar)+V((0,fwd,0)),(-.3,0,0),'open' if ar>.02 else 'rest',V((0,1,0)).lerp(V((1,.25,0)),ar),V((-3.0,.5,10.4)),ar)
+    gk2=ss(t,14.5,15.2); rr=restR.lerp(hw,tk).lerp(loc(HE,V((gx-.3,y-1.5,8.9))),gk2); hs='fist' if .55<tk else 'rest' if gk2>.45 else 'open' if ar>.02 or tk>.1 or gk2>.05 else 'rest'
+    up=V((3.15,1.3,14.0+wv)); ul=V((-3.15,1.3,13.7-wv)); HE.R.to(rr.lerp(up,ar)+V((0,fwd,0)),(.3,0,-.3),hs,V((0,1,0)).lerp(V((-1,.25,0)),ar),V((3.0,.5,10.6)),ar); HE.L.to(restL.lerp(ul,ar)+V((0,fwd,0)),(-.3,0,0),'open' if ar>.02 else 'rest',V((0,1,0)).lerp(V((1,.25,0)),ar),V((-3.0,.5,10.4)),ar)
     if sh=='hug':
-        k=ss(t,14.5,15.1); GP.R.to(loc(GP,hd),(.9,.9,-1.3),'fist'); GP.L.to(V((-2.0,-.4,8.2)).lerp(loc(GP,V((hx-1.45,y+.35,11.55))),k),(0,-2.3*k,.9*k),'rest',(0,1,.3))
+        k=ss(t,14.5,15.1); GP.R.to(loc(GP,hd),(.9,.9,-1.3),'fist'); GP.L.to(V((-2.0,-.4,8.2)).lerp(loc(GP,V((hx-1.45,y+.35,11.55))),k)+V((0,-2.2*math.sin(math.pi*k),0)),(0,-2.3*k,.9*k),'rest',(0,1,.3))
     if sh=='away': GP.R.to(loc(GP,V((.15,y+2.2,12.9))),(.9,.9,-1.),'fist'); GP.L.to(loc(GP,V((-2.9,y-1.9,10.6))),(0,-1.3,.3),'rest',(0,0,1)); HE.R.to(loc(HE,V((3.0,y-2.1,7.6))),(0,-1.2,-.2),'rest',(0,0,1)); hd=V((.15,y+2.2,12.9))
     grow(GP); grow(HE)
     UE.location=U; U.y=y+1.5; U.z+=.5; UE.location=U; ax=(U-hd).normalized(); UE.rotation_quaternion=V((0,0,1)).rotation_difference(ax); top=U+ax*2.95; line(SHF,hd-ax*.6,top); line(GRP,hd-ax*1.9,hd+ax*.9)
