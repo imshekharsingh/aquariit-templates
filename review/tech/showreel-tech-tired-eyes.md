@@ -1,4 +1,4 @@
-# Review: showreel-tech-tired-eyes (tech, postOn 2027-01-08 postAt 20:30 IST)
+# Review: showreel-tech-tired-eyes (tech, waits without a date since 1 Jan 2027)
 
 IDEA: Blue light glasses may not help tired eyes; looking far away every 20 minutes and blinking is the free habit.
 STEP: Made in Blender by thread "Run Tech". The coordinator passed the small moving test on 29 Dec and the finished film (pictures) on 30 Dec. Full pictures rendered 29-30 Dec; words and sound finished 30 Dec (run 52669448858).
@@ -17,5 +17,5 @@ Lean checks (CLAUDE.md 23 Dec, design/BRIEF.md): what a viewer would call broken
 7. Voice: PASS: VOICE: every line fits its scene (caption times against the stored frames); the client's pick (voice C, 24 Dec); no person has listened to the finished film yet
 8. Sound: PASS: real recordings, all CC0, no music; -14.0 LUFS, loudest point about -2.4 dB; judged by meters only
 10. Facts: PASS: read again 30 Dec: Cochrane review 2023 ("We included 17 RCTs"; the lenses "may not attenuate symptoms of eye strain with computer use" over a short time, low certainty, so the film says "may" and "didn't seem to"); American Academy of Ophthalmology (screens cut the blink rate "by a third to a half, which tends to dry out the eyes"; the 20-20-20 rule)
-11. Post data: PASS: captions.json entry (channel, postOn 2027-01-08, postAt 20:30, caption, keywords, sources)
+11. Post data: PASS: captions.json entry (channel, no date, caption, keywords, sources)
 17. Strobes: PASS: FLOW: strobes 0 seen; the scan's hits are quick movement and cuts, looked at in the moments with most hits

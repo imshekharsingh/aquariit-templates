@@ -1,4 +1,4 @@
-# Review: showreel-tech-4k-couch (tech, postOn 2027-01-04 postAt 20:30 IST)
+# Review: showreel-tech-4k-couch (tech, postOn 2027-01-06 postAt 20:30 IST)
 
 IDEA: A 4K TV is worth it only if you sit close enough. On a 55 inch, past about 11 feet (3.4 m) the average eye can't tell it from plain HD. Measure to your couch first; sitting far away, a bigger screen does more.
 STEP: Made in Blender (24 Dec) by thread "Rethink the Tech channel". The coordinator passed the small cut and the earlier opening (25 Dec). Final render and finish done 25 Dec.
@@ -17,5 +17,5 @@ Lean checks (CLAUDE.md 23 Dec, design/BRIEF.md): what a viewer would call broken
 7. Voice: PASS: VOICE: every line fits its scene (voiced/tv.json starts against the stored frames, one a second); the client's pick (voice C, 24 Dec); the finished film has not been listened to by a person yet
 8. Sound: PASS: real recordings, all CC0, no music; -14.1 LUFS, loudest point -1.7 dB (ebur128 peak)
 10. Facts: PASS: the pages listed as sources in captions.json, read 24 Dec by the maker
-11. Post data: PASS: captions.json entry (channel, postOn 2027-01-04, postAt 20:30, caption, keywords, sources)
+11. Post data: PASS: captions.json entry (channel, postOn 2027-01-06, postAt 20:30, caption, keywords, sources)
 17. Strobes: PASS: FLOW: strobes 0, no one-frame flash found by the scan; the hits were the grid shrinking as the camera pulls back, and one caption change

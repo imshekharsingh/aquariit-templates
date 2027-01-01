@@ -13,7 +13,7 @@ Format (at most 6 lines):
 - As soon as it is queued: run blender-sound.yml (reel pf, name tech-charger-stuck), or the finish stops.
 - Laptop film (voiced/mix_lb.py): the fan is about 4 dB quieter while the voice speaks; its sound was made from this branch on 31 Dec.
 - Laptop film finished: post entry, cover and review note added for Sun 3 Jan 2 PM. Router spot moves to Mon 4 Jan 8:30 PM, new drive to Sat 9 Jan 2 PM, the soundbar film waits without a date.
-- 1 Jan: films that stay with one object in one place go first (the coordinator's drift check). 4K TV to Mon 4 Jan, two watches to Tue 5, tired eyes to Fri 8; router spot, robot vacuum and new drive wait without a date. The megapixels film keeps Thu 7 only until the charger film is finished.
+- 1 Jan (client): Tech posts Mon, Wed and Fri only. Mon 4 Jan loud laptop, Wed 6 4K TV, Fri 8 air fryer, all 8:30 PM. Every other waiting Tech film has no date. The charger film is held ("ready": false): nothing new is drawn until the client has read the new stories.
 
 ## 31 Dec 2026 ~12:50 IST · claude/project-thread-bauu45 · One Last Thing: clearer sounds, and a way to change only a film's sound
 - The listening check read the typing in "k." as horse hooves: the recording has a low thump under every touch. "k.", Four hundred days and One word was missing now use only the light touch, softer steps and a brighter train; no pictures changed.
