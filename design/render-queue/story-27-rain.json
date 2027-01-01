@@ -1,0 +1,19 @@
+{
+  "workflow": "blender.yml",
+  "posts": "2027-01-13T13:00",
+  "since": "2027-01-01T00:00",
+  "inputs": {
+    "scene": "story_rain",
+    "name": "story-27-rain",
+    "frames": "448",
+    "samples": "24",
+    "parts": "16",
+    "at_once": "8",
+    "preview": "false"
+  },
+  "finish": {
+    "name": "story-27-rain",
+    "captions": "story_rain.captions.json",
+    "sound": "snd_story_rain.py"
+  }
+}

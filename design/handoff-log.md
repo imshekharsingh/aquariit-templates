@@ -8,6 +8,10 @@ Format (at most 6 lines):
 
 - The client asked for quality over quantity. Days, 1 PM: Sun 3 Jan heating (the red glove stands in), Wed 6 Is this your cat?, Fri 8 Grandad, Sun 10 "k.". Every other finished film is hidden and has no day; this replaces the days in the entry below.
 
+## 2 Jan 2027 · claude/project-thread-bauu45 · One Last Thing Nº 27 "Grandpa likes the rain" goes into the render queue
+- For Wed 13 Jan, 1 PM: 448 frames, 16 parts, 8 at once, after the daily films. Hidden until it is rendered and looked at; then it needs the client's OK like any film.
+- New look: two simple soft 3D people, one umbrella, one plain colour. scripts/blender/story_clean_body.py (hands, one-piece knitwear) is shared with the next story.
+
 ## 1 Jan 2027 ~7:10 PM IST · claude/saturday-2jan · Accounts to follow on Today: two a day, like the comments
 - Client: "if I follow the account good else it goes off ... Keep it in today's section". src/follows.js day(): column `day` in follow_acc; two from one channel, the next channel the next day, not followed = off Today, still under Growth.
 ## 2 Jan 2027 ~0:00 AM IST · claude/space-bar-film · Tech's first film in the clean lavender look
