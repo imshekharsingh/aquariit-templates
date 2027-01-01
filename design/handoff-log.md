@@ -6,6 +6,9 @@ Every session on either account that changes the repo adds ONE entry at the top,
 Format (at most 6 lines):
 ```
 
+## 1 Jan 2027 ~9:30 AM IST · claude/project-thread-oy02ej · Web: 97 sorted list on Sat 2 Jan, 2 PM, instead of 166
+- Client, 1 Jan: no experiments on web; back to the shape of our best films (one question, one plain screen, one fault, one short fix), one small new thing per film. 166 (popup with the gnome) and 168 (last row, not drawn) are spares without a day; 131 stands in on Saturday. 97's film, cover and caption are unchanged (53ac1b99); it needs the client's OK. Its follow line starts four days early, so the follow line test ends with Friday's film. Wed 6 Jan is open. 158 has Thu 7 by itself for now.
+
 ## 1 Jan 2027 ~6:15 AM IST · claude/project-thread-bauu45 · One Last Thing: "Four hundred days" and "One word was missing" are in the app for approval
 - Both full films stored with the softer sound and passed from pictures (nobody has listened by ear); planned Tue 5 and Wed 6 Jan, 1 PM. Look up and Is this your cat? stand in until they are approved, and then move to Sat 9 and Thu 14 Jan.
 
