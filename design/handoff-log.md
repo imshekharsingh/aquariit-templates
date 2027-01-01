@@ -91,6 +91,7 @@ Format (at most 6 lines):
 - As soon as it is queued: run blender-sound.yml (reel pf, name tech-charger-stuck), or the finish stops.
 - Laptop film (voiced/mix_lb.py): the fan is about 4 dB quieter while the voice speaks; its sound was made from this branch on 31 Dec.
 - Laptop film finished: post entry, cover and review note added for Sun 3 Jan 2 PM. Router spot moves to Mon 4 Jan 8:30 PM, new drive to Sat 9 Jan 2 PM, the soundbar film waits without a date.
+- 1 Jan (client): Tech posts Mon, Wed and Fri only. Mon 4 Jan loud laptop, Wed 6 4K TV, Fri 8 air fryer, all 8:30 PM. Every other waiting Tech film has no date. The charger film is held ("ready": false): nothing new is drawn until the client has read the new stories.
 
 ## 31 Dec 2026 ~15:20 IST · app thread, for the access thread · fewer looks at the store
 - 30 Dec (access thread): the two pages that list the approvals share one look at the files per 5 minutes (a file that matched his approval; one that didn't, or a film without his OK, is asked again every time), and one run of the app's timer reads the approvals once instead of three times. The uploader's own checks still look every time, and so do both pages with ?now (push-check.yml). Test: scripts/qa/settled-test.mjs.
