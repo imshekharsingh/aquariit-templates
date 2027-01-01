@@ -74,11 +74,11 @@
     "at": "21:30",
     "why": "Client 31 Dec 2026: \"Nothing should go empty. I'm okay with late upload as well.\" At this time a channel without an upload that day puts up the first film of its list that has his OK. Films here have no day of their own (postOn null) and aren't hidden. A replaced film never goes in.",
     "channels": {
-      "web": [],
+      "web": ["showreel-133-easyslide"],
       "tech": [],
       "c3": [],
       "story": [],
-      "aquarii": []
+      "aquarii": ["showreel-aquarii-6-padlock"]
     }
   }
 }

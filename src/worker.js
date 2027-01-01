@@ -443,7 +443,7 @@ async function asksApi(request, env, p, url, ctx) {
   if (request.method === 'DELETE' && !m[2]) { await db.prepare('DELETE FROM owner_asks WHERE id = ?1').bind(m[1]).run(); return jres({ ok: true }); }
   let b = null; try { b = await request.json(); } catch { /* handled below */ }
   if (request.method === 'POST' && m[2] && STORY_ID.test(m[1])) {   // a story: yes or change, for the version he saw. The studio hears the id and which of the two; his words stay in the app (src/stories.js)
-    const r = await storiesOf(env).answer(m[1], b), j = await r.clone().json(); if (j.stored && ctx) ctx.waitUntil(tellLater(env, 'ask:' + m[1], j.channel, `STORY ${m[1]} ${b.answer === 'yes' ? (j.draft ? 'yes' : 'draft') : 'change'}`, null)); return r;
+    const r = await storiesOf(env).answer(m[1], b), j = await r.clone().json(); if (j.stored && ctx) { const line = `STORY ${m[1]} ${b.answer === 'yes' ? (j.draft ? 'yes' : 'draft') : 'change'}`; for (const box of new Set([j.channel, 'app'])) ctx.waitUntil(tellLater(env, (box === 'app' ? 'ask-app:' : 'ask:') + m[1], box, line, null)); } return r;   // the channel's thread and the app's, which tells the coordinator
   }
   if (request.method === 'POST' && m[2]) {   // the owner's reply
     const answer = b && nStr(b.answer, 1000);
@@ -1902,7 +1902,7 @@ export async function lateTick(env, now = Date.now(), fetchFn = fetch) {
   const caps = await captionsOf(env), approvals = lateRows((await timerApprovals(env, caps, now)).map((a) => ({ ...a, state: 'approved' })), now); if (!approvals.length) return null;
   const names = [...new Set(approvals.map((a) => a.reel).filter(Boolean))];
   const st = await autoState(env, await autoDb(env), names, approvals), up = (k) => { const t = /^trial:(.+)$/.exec(k); return t ? (st.trials[t[1]] || {}).state === 'posted' : st.uploaded.has(k) || (st.rows[k] || {}).state === 'posted'; };
-  const notes = lateNotes(now, approvals, autoPostPlan(now, AUTO_CONFIG, caps, st), up, (a) => { const m = caps[a.key]; return !!m && !!m.hidden && m.postOn > a.day; }); if (!notes.length) return null;
+  const notes = lateNotes(now, approvals, autoPostPlan(now, AUTO_CONFIG, caps, st), up, (a) => { const m = caps[a.key]; return !!m && !!m.hidden && (!m.postOn || m.postOn > a.day); }); if (!notes.length) return null;
   return { notes, sent: await sendNotes(wakeToken(env), POST_REPO, notes, fetchFn) };
 }
 // ---- Upload watch (24 Dec 2026): read-only key checks from an hour before each approved reel; the rules and words are in src/upload-watch.js
