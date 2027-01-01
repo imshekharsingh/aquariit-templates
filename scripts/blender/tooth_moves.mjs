@@ -14,7 +14,7 @@ const buildP=t=>t<5?cl(.25+.75*t/1.9):0, build2=t=>cl((t-5.75)/1.45);
 const washP=t=>cl((t-3.25)/1.15);
 // glass: lip position, tilt
 function glass(t){let x,y,a=0,lev=1;
- if(t>P.g1[0]&&t<P.g1[1]+.5){const k=seg(t,2.35,2.95),o=seg(t,4.55,5.1);a=mix(0,-1.5,seg(t,2.85,3.3))+1.35*seg(t,4.3,4.75);x=mix(560,150,k)+o*420;y=mix(-440,-352,k)-o*40;lev=1-.93*seg(t,3.1,4.35);return{x,y,a,lev,pour:t>3.1&&t<4.4}}
+ if(t>P.g1[0]&&t<P.g1[1]+.5){const k=seg(t,2.35,2.95),o=seg(t,4.55,5.1);a=mix(0,-1.5,seg(t,2.85,3.3))+1.35*seg(t,4.3,4.75);const gap=1-seg(t,2.85,3.25);x=mix(560,150,k)+o*420+36*gap;y=mix(-440,-352,k)-o*40-26*gap;lev=1-.93*seg(t,3.1,4.35);return{x,y,a,lev,pour:t>3.1&&t<4.4}}
  if(t>P.g2[0]&&t<P.g2[1]+.8){const k=seg(t,7.7,8.4),hes=Math.sin((t-8.7)*7)*.03*seg(t,8.6,8.8)*(1-seg(t,9.3,9.5));const tl=seg(t,8.35,8.95)*(1-seg(t,9.35,9.75));a=-.62*tl+hes;const o=seg(t,9.5,10.75);a+=.14*o;x=mix(560,186,k)+o*420;y=mix(-440,-378,k)-o*55;return{x,y,a,lev:.97,pour:false,near:tl}}
  return null}
 // ---- small simulation: foam, drops, tooth spring, water slosh
