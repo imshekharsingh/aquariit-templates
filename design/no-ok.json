@@ -79,6 +79,13 @@
       "at": "2026-12-31T12:10:27.906Z",
       "how": "pictures checked by the studio, sound not listened to",
       "passed": "Headphones \"Never mind\" (55), re.toggle, Wed 6 Jan, 1 PM: PASSED for posting, straight from me. Film: folder copy 2e15b94f07f7, checked by me. Cover: calm-app/cover.jpg, 910d23fdafc5, checked by me. Your stored film 5f330f472864 is covered if its picture and sound streams are the same as the folder copy (they are)."
+    },
+    {
+      "reel": "showreel-toggle-54-fanwall",
+      "sig": "v1798772888157.c1798773715320.tsbho92",
+      "at": "2027-01-01T03:44:16.993Z",
+      "how": "pictures checked by the studio, sound not listened to",
+      "passed": "I passed the re.toggle fan film (54) for Thu 7 Jan, 7 AM, film a3101af39b17 and cover 7c73597ed44a, both checksums read by me from the folder. My pass covers the stored copy 9aa6656ecbd5 on your check that its picture and sound are identical (they are). This is my pass under re.toggle's own route of 29 Dec, not an OK from the client."
     }
   ]
 }
