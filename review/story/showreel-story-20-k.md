@@ -1,8 +1,8 @@
-# Review: showreel-story-20-k (story, postOn 2027-01-04 postAt 13:00 IST)
+# Review: showreel-story-20-k (story, postOn 2027-01-10 postAt 13:00 IST)
 
 IDEA: "My brother only ever types k." He types for ten minutes, then one letter arrives, whatever she tells him. She stops telling him things. In his notes, looking for a soup recipe, she finds "Things I didn't send Mia". She keeps his secret: she writes "I know about the shoes", deletes it, and sends "k". He answers "kk". From him, that's a speech.
 STEP: the coordinator passed the rough moving cut on 29 Dec, on frames, with five changes, all in: 46 s instead of 54, the first "k" at second 3, larger "I know about the shoes" and "Sent: k", the name of the note readable before the finger comes. Full film rendered and stored 29 Dec; looked at one frame a second and passed by the coordinator the same day. In the app for approval.
-BEFORE: first story in the direction of 29 Dec (two people, one misunderstanding, a kind turn). The half pencil keeps this day until this film is approved.
+BEFORE: first story in the direction of 29 Dec (two people, one misunderstanding, a kind turn). Moved up to Sat 2 Jan on 30 Dec, because The green pen is being made again; the half pencil stays on Mon 4 Jan.
 
 NOBODY HAS LISTENED TO THIS REEL. Its sound was placed and checked on meters only: please play it with sound on before approving.
 
@@ -12,7 +12,7 @@ NOBODY HAS LISTENED TO THIS REEL. Its sound was placed and checked on meters onl
 7. Voice: PASS: no narrator, so nothing to pace; every on-screen line fits its time
 8. Sound: PASS: placed recordings only: thumbs on glass, messages arriving, a kitchen, a soft live piano at the shoes note and at the end. Read on meters; nobody has listened yet
 10. Facts: PASS: original fiction; no real people, places or facts
-11. Post data: PASS: captions.json has channel story, Mon 4 Jan 2027 13:00 IST, the concept, 6 keywords, 5 hashtags and the designed cover
+11. Post data: PASS: captions.json has channel story, Sun 10 Jan 2027 13:00 IST, the concept, 6 keywords, 5 hashtags and the designed cover
 17. Strobes: PASS: FLOW: strobes 0 (cuts are 3 s or more apart)
 PREFLIGHT-ALL: PASS 4772b4d7 (showreel-story-20-k, 58 s)
 

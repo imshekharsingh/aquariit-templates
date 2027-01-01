@@ -1,0 +1,36 @@
+name: LinkedIn posts
+run-name: "LinkedIn posts ${{ inputs.cmd }} ${{ inputs.tag }}"
+# Carries one of his LinkedIn posts into the app (client, 31 Dec 2026), started by scripts/linkedin-load.mjs. IT POSTS NOTHING: he publishes by hand. The repository is public, so the
+# words and the picture arrive as a box only the app can open; this run can't read it and prints one line about whether it was taken.
+on:
+  workflow_dispatch:
+    inputs:
+      cmd: { description: "key (the app's public key, to lock a box with) or load (hand a box to the app)", required: true, type: choice, options: [key, load, stories] }
+      tag: { description: "finds this run again", required: true, type: string }
+      box: { description: "load only: the locked box, a git blob's id", required: false, type: string }
+permissions:
+  contents: read
+jobs:
+  linkedin:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      BASIC_AUTH_USER: ${{ secrets.BASIC_AUTH_USER }}
+      BASIC_AUTH_PASS: ${{ secrets.BASIC_AUTH_PASS }}
+      GH_TOKEN: ${{ github.token }}
+      BOX: ${{ inputs.box }}
+      CMD: ${{ inputs.cmd }}
+      TAG: ${{ inputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - if: inputs.cmd == 'key'
+        run: node scripts/linkedin-load.mjs run-key
+      - if: inputs.cmd == 'stories'   # his answers to the stories (scripts/stories.mjs list), locked for the session that asked
+        run: node scripts/stories.mjs run-list
+      - if: inputs.cmd == 'load'
+        run: |
+          [[ "$BOX" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::no box"; exit 1; }
+          gh api -H "Accept: application/vnd.github.raw+json" "repos/$GITHUB_REPOSITORY/git/blobs/$BOX" > "$RUNNER_TEMP/box"
+          node scripts/linkedin-load.mjs run-load "$RUNNER_TEMP/box"

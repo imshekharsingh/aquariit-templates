@@ -24,6 +24,7 @@ jobs:
           B=https://templates.aquariit.com; J=$(mktemp)
           curl -s -o /dev/null -c "$J" -X POST --data-urlencode "username=$BASIC_AUTH_USER" --data-urlencode "password=$BASIC_AUTH_PASS" "$B/login"
           curl -sf -b "$J" "$B/api/push/status" > status.json || { echo "::error::could not read /api/push/status"; exit 1; }
+          curl -sf -b "$J" "$B/api/push/prefs" > prefs.json && node -e 'const p=JSON.parse(require("fs").readFileSync("prefs.json","utf8")).prefs; console.log("PUSH_SWITCHES off="+(Object.keys(p).filter((k)=>!p[k]).join(",")||"none")+" on="+Object.keys(p).filter((k)=>p[k]).join(","))' || echo "PUSH_SWITCHES not read"
           node -e 'const j=JSON.parse(require("fs").readFileSync("status.json","utf8")); console.log(`PUSH_STATUS now=${j.now} vapid=${j.vapid} captions=${j.captions} devices=${j.devices} remindable=${(j.remindable||[]).join(",")||"none"}`); console.log(JSON.stringify(j,null,1))' | tee -a "$GITHUB_STEP_SUMMARY"
       # every approved reel as the uploader sees it: time, trial or normal, Instagram and Shorts (read-only)
       - name: Uploader list
@@ -31,4 +32,5 @@ jobs:
         env:
           BASIC_AUTH_USER: ${{ secrets.BASIC_AUTH_USER }}
           BASIC_AUTH_PASS: ${{ secrets.BASIC_AUTH_PASS }}
+          FRESH: '1'   # look at every film and cover now, not a match remembered for up to 5 minutes
         run: node scripts/uploader-list.mjs | tee -a "$GITHUB_STEP_SUMMARY"

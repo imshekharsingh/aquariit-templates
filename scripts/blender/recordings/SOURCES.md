@@ -9,6 +9,7 @@ All CC0 1.0 (public domain), from Freesound through FSD50K; licence read from it
 - tap1: "Click" by michorvath, https://freesound.org/s/414763/
 - tap2: "Mouse Click" by Sillyslimeball, https://freesound.org/s/333575/
 - quiet_room (only the quiet stretches between its clicks): "pentax k1000 - lens cap.wav" by Anthousai, https://freesound.org/s/337171/
+- room_clean: the same recording without its short clicks (each band held at its own steady level) and with only 250 to 3500 Hz left; quiet_room read as a heartbeat, a horse and chewing in the listening check (31 Dec 2026). The room under every new film; quiet_room stays as it was for the films made with it
 - swish1: "Clean Whoosh Sound" by qubodup, https://freesound.org/s/60013/
 - swish2: "Air Cutting 14" by qubodup, https://freesound.org/s/60001/
 - metal_tap: "#5 Metal Tap.wav" by LittleLuigi, https://freesound.org/s/364785/
@@ -66,3 +67,34 @@ All CC0 1.0 (public domain), from Freesound through FSD50K; licence read from it
 - box_drop: "CardboardBoxes_05.wav" by JoeNovice, https://freesound.org/s/215476/
 - train_pass: "Train Passing with Birdsong.wav" by totalcult, https://freesound.org/s/388569/
 - foil_snap: "tinfoil 02.wav" by Anthousai, https://freesound.org/s/337522/
+- truck_idle: "Dump Truck" by jberkuta14, https://freesound.org/s/134897/
+- moped_pass: "Moped driving by" by Bradovic, https://freesound.org/s/166717/
+- water_pour: "Pouring Water.m4a" by eeriedescence, https://freesound.org/s/419738/
+- foam_splat: "SpitintoSinkSplat.wav" by anvil278, https://freesound.org/s/411034/
+- glass_down: "Putting glasses separately 2" by 13GPanska_Kovanda_Milan, https://freesound.org/s/377046/
+- clock_tick: "Clock Tick-Tock.wav" by Lynx_5969, https://freesound.org/s/418896/
+- clock_tock: "Clock Tick-Tock.wav" by Lynx_5969, https://freesound.org/s/418896/
+
+## storm.py ("Storm. Where do you go?"), 31 Dec 2026
+All CC0 1.0, fetched by number from FSD50K when the sound is made (realsound.py); licence read from its metadata on 31 Dec 2026.
+- heavy rain: "Heavy rain.wav" by BonnyOrbit, https://freesound.org/s/380153/
+- rain on the shelter roof: "HeavyRainOnRoof.wav" by edsward, https://freesound.org/s/397409/
+- rain on the car roof: "Rain on car roof.wav" by jakobhandersen, https://freesound.org/s/73260/
+- thunder: "single_thunder_clap.wav" by SpeedY, https://freesound.org/s/17057/
+- thunder, the two close strikes: "Thunder" by blimp66, https://freesound.org/s/332543/
+- thunder, the first bolt: "Thunder big (wav)" by s-light, https://freesound.org/s/427417/
+- thunder heard from inside the car: "BIG THUNDER recorded in stereo with rain fall and lightning" by rcroller, https://freesound.org/s/424136/
+- the dog whines: "Dog Whine 2.wav" by esperri, https://freesound.org/s/118967/
+- the dog whimpers: "Chihuahua Whines" by Mewsel, https://freesound.org/s/208031/
+- the bicycle wheel: "wheel bicycle.wav" by mou_lou, https://freesound.org/s/403893/
+- the car door: "car door close.wav" by ninebilly, https://freesound.org/s/173009/
+- the car door, from inside: "Car Door Porter Closing Muffled.wav" by RutgerMuller, https://freesound.org/s/50698/
+- sparks at the shelter: "Welding_Electric Sparks.wav" by weaveofkev, https://freesound.org/s/396240/
+- the shelter lamp: "Buzzing old fridge" by draftcraft, https://freesound.org/s/434344/
+- ears and coat, the shake: "antwerpen duiven vleugels.wav" by NickPeeters, https://freesound.org/s/415019/
+- the dog runs in the grass: "grass footsteps fast.mp3" by DSOADigital, https://freesound.org/s/362249/
+- the dog sniffs: "sniffing_dog.wav" by ivolipa, https://freesound.org/s/260248/
+- the edge of a strike: "fireworks impact17.wav" by schafferdavid, https://freesound.org/s/198335/
+- the edge of a strike: "fireworks impact15.wav" by schafferdavid, https://freesound.org/s/198331/
+- the edge of a strike: "fireworks impact2.wav" by schafferdavid, https://freesound.org/s/198347/
+- drops from the shake: "Watery.mp3" by mouse85224, https://freesound.org/s/434570/

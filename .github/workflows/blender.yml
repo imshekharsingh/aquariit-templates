@@ -58,7 +58,7 @@ jobs:
           [[ "$KEEP" =~ ^[0-9]*$ ]] || { echo "::error::bad run id"; exit 1; }
           have=''; [ -z "$KEEP" ] || have=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$KEEP/artifacts?per_page=100" --jq '.artifacts[] | select(.expired | not) | .name | select(startswith("blender-frames-")) | ltrimstr("blender-frames-")')
           list=$(for p in $(seq 0 $((PARTS - 1))); do grep -qx "$p" <<<"$have" || echo "$p"; done | paste -sd,)
-          [ -n "$list" ] || { echo "::error::nothing left to render"; exit 1; }
+          [ -n "$list" ] || [ -n "$KEEP" ] || { echo "::error::nothing left to render"; exit 1; }      # a kept run whose parts are all there only needs joining
           echo "parts to render: $list"; echo "list=[$list]" >> "$GITHUB_OUTPUT"
         env:
           GH_TOKEN: ${{ github.token }}
@@ -104,6 +104,7 @@ jobs:
 
   frames:
     needs: [plan, prep]
+    if: needs.plan.outputs.list != '[]'
     runs-on: ubuntu-24.04
     timeout-minutes: 240
     strategy:
@@ -146,7 +147,8 @@ jobs:
           compression-level: 0
 
   join:
-    needs: frames
+    needs: [plan, frames]
+    if: ${{ !cancelled() && needs.plan.result == 'success' && (needs.frames.result == 'success' || (needs.frames.result == 'skipped' && needs.plan.outputs.list == '[]')) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -186,8 +188,12 @@ jobs:
           new="out/showreel-$NAME-blender.mp4"
           bash scripts/r2.sh get "v/ver/showreel-$NAME-blender.mp4" old.mp4 && [ -s old.mp4 ] || { echo "::error::no stored silent film for $NAME"; exit 1; }
           bash scripts/r2.sh put old.mp4 "v/ver/showreel-$NAME-blender-before.mp4"
-          total=$(count old.mp4); [ "$FRAMES" -lt "$total" ] || { echo "::error::the stretch ends at $FRAMES, the stored film has $total frames"; exit 1; }
-          ffmpeg -hide_banner -loglevel error -i old.mp4 -framerate 24 -start_number "$FIRST" -i frames/f%04d.png -filter_complex "[0:v]split[a][b];[a]trim=end_frame=$FIRST,setpts=PTS-STARTPTS[a1];[1:v]scale=out_color_matrix=bt709:out_range=tv,format=yuv420p,setsar=1,setpts=PTS-STARTPTS[n];[b]trim=start_frame=$FRAMES,setpts=PTS-STARTPTS[b1];[a1]setsar=1[a2];[b1]setsar=1[b2];[a2][n][b2]concat=n=3:v=1[v]" -map '[v]' -r 24 -c:v libx264 -preset slow -crf 13 -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -movflags +faststart joined.mp4
+          total=$(count old.mp4); [ "$FRAMES" -le "$total" ] || { echo "::error::the stretch ends at $FRAMES, the stored film has $total frames"; exit 1; }
+          if [ "$FRAMES" = "$total" ]; then      # the stretch runs to the last picture: nothing of the old film comes after it
+            ffmpeg -hide_banner -loglevel error -i old.mp4 -framerate 24 -start_number "$FIRST" -i frames/f%04d.png -filter_complex "[0:v]null[a];[a]trim=end_frame=$FIRST,setpts=PTS-STARTPTS[a1];[1:v]scale=out_color_matrix=bt709:out_range=tv,format=yuv420p,setsar=1,setpts=PTS-STARTPTS[n];[a1]setsar=1[a2];[a2][n]concat=n=2:v=1[v]" -map '[v]' -r 24 -c:v libx264 -preset slow -crf 13 -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -movflags +faststart joined.mp4
+          else
+            ffmpeg -hide_banner -loglevel error -i old.mp4 -framerate 24 -start_number "$FIRST" -i frames/f%04d.png -filter_complex "[0:v]split[a][b];[a]trim=end_frame=$FIRST,setpts=PTS-STARTPTS[a1];[1:v]scale=out_color_matrix=bt709:out_range=tv,format=yuv420p,setsar=1,setpts=PTS-STARTPTS[n];[b]trim=start_frame=$FRAMES,setpts=PTS-STARTPTS[b1];[a1]setsar=1[a2];[b1]setsar=1[b2];[a2][n][b2]concat=n=3:v=1[v]" -map '[v]' -r 24 -c:v libx264 -preset slow -crf 13 -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -movflags +faststart joined.mp4
+          fi
           got=$(count joined.mp4); [ "$got" = "$total" ] || { echo "::error::joined film has $got frames, not $total"; exit 1; }
           mv joined.mp4 "$new"; echo "JOINED: frames $FIRST to $((FRAMES - 1)) replaced, $got frames in all"
       - name: Small preview into the log

@@ -1,0 +1,159 @@
+{
+ "name": "showreel-177-barback",
+ "seek": "scripts/explainer/177-barback.html",
+ "style": "Main web reel for Fri 8 Jan: photos go up one after another under one large bar. At every new photo the bar runs back from full to empty; without a transition on that step it starts empty.",
+ "dur": 20.1,
+ "fps": 60,
+ "grain": 4,
+ "vignette": true,
+ "cover": 1.5,
+ "voice": {
+  "text": "Why does your progress bar run backwards? One photo is done, the next one starts, and the bar slides back. The browser animates every change, even the jump to zero. The fix: no transition at the start. Now it starts empty. Works on playlists too.",
+  "voice": "af_heart",
+  "speed": 0.86,
+  "gap": [
+   0.55,
+   0.6,
+   0.6,
+   0.52,
+   0.45
+  ]
+ },
+ "caption": "Why does your progress bar run backwards? One photo is done, the next one starts, and for a moment the bar says you're losing ground 📸\n\nThe bar's width has a transition, so the browser animates every change. Also the one from 100 to 0.\n\nSwitch the transition off for that one step. CSS:\n\n.bar { transition: width .4s; }\n.bar.start { transition: none; }\n\nJS, when a new file begins:\n\nbar.classList.add('start');\nbar.style.width = '0%';\nbar.offsetWidth; // the browser draws it empty\nbar.classList.remove('start');\n\nThe third line looks useless, but it isn't: reading the width makes the browser take the empty bar in before the transition comes back. Without it the bar still runs backwards.\n\nTried in Chrome's and in Safari's engine.\n\nSource: MDN, CSS transitions.\n\nFollow for small details that make apps feel good.\nWhere have you seen a bar run backwards? 👇",
+ "keywords": [
+  "css progress bar",
+  "progress bar animation",
+  "css transition none",
+  "upload progress bar",
+  "restart css transition",
+  "web design",
+  "css"
+ ],
+ "hashtags": [
+  "#css",
+  "#javascript",
+  "#webdev",
+  "#uidesign",
+  "#frontend"
+ ],
+ "sources": [
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_transitions/Using_CSS_transitions",
+   "note": "a transition runs on every change of the property"
+  }
+ ],
+ "series": {
+  "label": "AN UPLOAD",
+  "hot": "#ffb547",
+  "follow": "small details that make apps feel good",
+  "end": 2.7
+ },
+ "qa": {
+  "subject": [
+   22,
+   240,
+   518,
+   800
+  ],
+  "palette": {
+   "look": "none",
+   "ground": [
+    "#0a0d14",
+    "#1c2c38"
+   ],
+   "lead": "#ffb547",
+   "support": [
+    "#18222e",
+    "#2b3a50",
+    "#f2dfb6"
+   ],
+   "text": "#f6f2ea",
+   "hot": "#ff6656"
+  },
+  "focus": {
+   "demo": [
+    22,
+    240,
+    518,
+    800
+   ],
+   "subject": [
+    22,
+    240,
+    518,
+    800
+   ],
+   "from": 3,
+   "to": 11
+  },
+  "edges_ok": []
+ },
+ "max_len": 25,
+ "sound": "real",
+ "capture": {
+  "noGpu": true
+ },
+ "calm": {
+  "dur": 19.925,
+  "beats": [
+   [
+    0,
+    11.96,
+    "a new photo starts and the bar runs back"
+   ],
+   [
+    11.96,
+    14.897,
+    "the fix: no transition at the start"
+   ],
+   [
+    14.897,
+    19.925,
+    "each photo starts from empty"
+   ]
+  ],
+  "steps": [
+   [
+    0,
+    11.96,
+    "loop"
+   ],
+   [
+    11.96,
+    14.897
+   ],
+   [
+    14.897,
+    19.925,
+    "loop"
+   ]
+  ],
+  "moves": [
+   [
+    0,
+    2.5,
+    "the bar fills and runs back"
+   ],
+   [
+    3.764,
+    11.261000000000001,
+    "slowed down: the bar runs back"
+   ],
+   [
+    12.360000000000001,
+    13.340000000000002,
+    "the code is typed"
+   ],
+   [
+    14.956999999999999,
+    17.002000000000002,
+    "the bar starts empty"
+   ],
+   [
+    17.375,
+    19.925,
+    "two more photos, the bar starts empty"
+   ]
+  ]
+ }
+}

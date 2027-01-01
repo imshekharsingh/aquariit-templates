@@ -1,4 +1,4 @@
-# Review: showreel-c3-why-foil-box (c3, postOn 2027-01-10 postAt 13:00 IST)
+# Review: showreel-c3-why-foil-box (c3, postOn 2027-01-09 postAt 13:00 IST)
 
 IDEA: "Does your foil roll jump out of the box?" The roll is in the air in the first frame, foil streaming out. Then the trick many boxes have: a little tab in each end. Pushed in, it holds the roll. A cut-open view shows the roll jump twice and get held. Last: one smooth pull, the lid comes down, a clean cut. "Go and check your box."
 STEP: Made in Blender (29 Dec). New in this film: a long sheet of foil that really runs off its roll and crumples (foil_sheet.py).
@@ -19,5 +19,5 @@ CLIENT NOTES: 0 of 0 hold
 4. Overlap: PASS: OVERLAP: none
 6. Subtitles: PASS: every spoken line is on screen, matched to the voice
 7. Voice: PASS: one voice, every line fits its scene, pauses as planned; measured, not listened to by a person yet
-11. Post data: PASS: title, caption, cover and time (10 Jan, 13:00 IST) are in captions.json; AI label on
+11. Post data: PASS: title, caption, cover and time (9 Jan, 13:00 IST) are in captions.json; AI label on
 17. Strobes: PASS: FLOW: strobes 0 by eye; three cuts, no flashes

@@ -59,6 +59,20 @@ for i in range(14):
 SUG = mat('sugar', (.95, .94, .91), .6, sss=.25); k = N(SUG); k.b.inputs['Subsurface Radius'].default_value = (.3, .3, .28); k.bump(k.n('ShaderNodeTexVoronoi', {'Vector': k.n('ShaderNodeTexCoord').outputs['Object'], 'Scale': 7.}).outputs['Distance'], .55, .06)
 CUBE = [rbox('cube', 3.1, 3.1, 3.0, .28, SUG, .22, seg=4) for _ in range(6)]
 for i, o in enumerate(CUBE): o.parent = TB
+# ---------- an orange: it bounces, rolls across and stays. Only a level table lets it
+PEEL = mat('peel', (.95, .27, .015), .38, coat=.35, coat_r=.3); k = N(PEEL); tc = k.n('ShaderNodeTexCoord').outputs['Object']; k.bump(k.n('ShaderNodeTexVoronoi', {'Vector': tc, 'Scale': 3.4}).outputs['Distance'], .28, .05)
+OR_ = 4.0; ORG = lathe('orange', [(math.sin(a) * OR_ * (1 - .07 * max(0, math.cos(a * 1.0)) ** 40), -math.cos(a) * OR_ * (.955 - .05 * math.exp(-(a / .16) ** 2) - .05 * math.exp(-((math.pi - a) / .16) ** 2))) for a in np.linspace(0, math.pi, 60)], m=PEEL, seg=96, sharp=180); ORG.parent = TB; ORG.rotation_mode = 'QUATERNION'
+NUB = lathe('nub', [(0, -OR_ * .925), (.42, -OR_ * .92), (.34, -OR_ * .86), (0, -OR_ * .85)], m=FOREST, seg=24, sharp=60); NUB.parent = ORG
+T_ORG = 20.05; ORP, ORV = Vector((-26.5, -7.5)), Vector((9.5, -9.5))
+def orange(t):
+    "two small bounces on the way in, then a roll that runs out and comes back a finger's width; the napkin's puff of air rocks it once"
+    q = t - T_ORG; ORG.hide_render = NUB.hide_render = q < -.25; b = 0.
+    if q < 0: b = 26 * (-q / .25) - 6 * (-q / .25) * (1 + q / .25)
+    elif q < .30: b = 4 * 2.6 * (q / .30) * (1 - q / .30)
+    elif q < .46: b = 4 * .6 * ((q - .30) / .16) * (1 - (q - .30) / .16)
+    s_ = 1.06 * (1 - (1 - max(0., min(1., (q + .25) / 1.9))) ** 1.8) - .06 * e(q, 1.45, 2.1); w = max(0., t - T_NAP - .55); s_ += .10 * math.exp(-2.6 * w) * math.sin(5.2 * w)
+    p = ORP + ORV * s_; ax = Vector((-ORV.y, ORV.x, 0)).normalized(); ORG.location = (p.x, p.y, LEGH + 2.7 + OR_ * .97 + b)
+    ORG.rotation_quaternion = Quaternion(ax, ORV.length * (s_ - 1) / OR_ - .5) @ Euler((.75, .25, 0)).to_quaternion()
 # ---------- the napkin nobody needs: folded in four, it lands beside the cup at the end
 LIN = mat('linen', (.93, .89, .80), .85, sheen=.3); k = N(LIN); s_ = k.n('ShaderNodeSeparateXYZ', {'Vector': k.n('ShaderNodeTexCoord').outputs['Object']}); d_ = k.math('MAXIMUM', k.math('ABSOLUTE', s_.outputs[0]), k.math('ABSOLUTE', s_.outputs[1])); k.l(k.ramp(k.math('MULTIPLY', d_, .1), [(.505, (.93, .89, .80)), (.515, (.03, .14, .09)), (.555, (.03, .14, .09)), (.565, (.93, .89, .80))]), k.b.inputs['Base Color'])
 k.bump(k.math('ADD', k.math('SINE', k.math('MULTIPLY', s_.outputs[0], 42.)), k.math('SINE', k.math('MULTIPLY', s_.outputs[1], 42.))), .25, .03); NAP = empty('NAP', TB)
@@ -97,14 +111,15 @@ def state(t):
     for i, o in enumerate(CUBE): q = t - T_TOWER - .55 * i; o.hide_render = q < -.22; x = 6.5 * max(0, min(1, -q / .22)) ** 1.6; o.location = (10.5 + .22 * math.sin(i * 2.1), -11.5 + .2 * math.cos(i * 1.7), LEGH + 2.7 + 3.02 * i + x); o.rotation_euler = (0, 0, .35 + .16 * math.sin(i * 3.1))
     q = min(1, max(0, (t - T_NAP) / .62)); w = 1 - q ** 1.7; NAP.location = (-1.9 - 6.8 * w, -23.2 - 13.6 * w, LEGH + 2.75 + 8 * w); NAP.rotation_euler = (.35 * w * math.sin(5 * q + .6), -.55 * w * math.cos(4 * q), .28 + .7 * w)
     for o in NAP.children: o.hide_render = t < T_NAP - .02
+    orange(t)
 T_NAP = 22.0
 KEYS = [  # t, camera, target, lens, focus, opening, roll
     (0, (58, -160, 92), (2, -4, 38), 50, (0, -20, 50), 1.6, -5), (2.95, (50, -164, 86), (1, -3, 35), 50, (0, -20, 48), 1.6, -4), (3.9, (24, -112, 17), (31, -22, 8.5), 60, (24, -24, 3), 1.3, -2), (6.0, (20, -108, 13), (30.5, -21, 8), 60, (24, -24, 3), 1.3, -1),
     (7.0, (74, -160, 52), (1, -2, 40), 47, (4, -24, 16), 1.6, -4), (10.2, (60, -166, 58), (0, -2, 40), 47, (0, -24, 16), 1.6, -3), (12.5, (36, -160, 98), (0, 0, 40), 47, (0, -18, 24), 1.6, -1), (14.2, (32, -152, 112), (0, -2, 41), 47, (0, -18, 40), 1.6, -1), (15.3, (31, -150, 112), (0, -2, 41.5), 47, (0, -14, 50), 1.6, -1),
     (17.2, (38, -118, 88), (2, -6, 55), 56, (1, -10, 58), 1.4, -2), (19., (40, -112, 82), (6, -8, 60), 56, (8, -10, 60), 1.4, -3), (24.5, (36, -106, 78), (6.5, -8, 62), 56, (8, -10, 62), 1.4, -1)]
 KS = [spline([q[0] for q in KEYS], [np.ravel(q[i]) for q in KEYS]) for i in range(1, 7)]
-def camera_(t): p, g, l, f, a, r_ = [k_(t) for k_ in KS]; view(p, g, float(l[0]), f, float(a[0]), float(r_[0]))
-MOV = [CAM, TB, cof, NAP] + [q[0] for q in DROPS] + CUBE
+def camera_(t): p, g, l, f, a, r_ = [k_(t) for k_ in KS]; w = e(t, 22.75, 24.35); mix = lambda a, b: np.asarray(a, float) * (1 - w) + np.asarray(b, float) * w; view(mix(p, (33, -158, 108)), mix(g, (0, -4, 43)), float(mix(l[0], 47)), mix(f, (0, -14, 50)), float(mix(a[0], 1.6)), float(r_[0]))      # last: back out to the whole table, all four feet down
+MOV = [CAM, TB, cof, NAP, ORG] + [q[0] for q in DROPS] + CUBE
 def frame(f, pct, spp, path):
     for o in MOV + [cd]: o.animation_data_clear()
     S.frame_set(f); t0 = f / FPS_

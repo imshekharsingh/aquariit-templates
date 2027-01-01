@@ -1,4 +1,4 @@
-# Review: showreel-story-16-fridge (story, postOn 2027-01-08 postAt 13:00 IST)
+# Review: showreel-story-16-fridge (story, no date yet)
 
 IDEA: Sam's lunch in the office fridge says "Do not touch". Somebody eats it and leaves a note about the taste, and Sam cannot help improving it. On Friday there is a pie with the same words, in the thief's handwriting. Sam's answer: "Needs salt."
 STEP: one shelf, one door, one week; the day is on the door in letter magnets. Built 25 Dec. Second cut passed by the coordinator (pictures only) 25 Dec 11:02 AM IST.
@@ -12,6 +12,6 @@ NOBODY HAS LISTENED TO THIS REEL. Its sound was placed and checked on meters onl
 7. Voice: PASS: no narrator, so nothing to pace; every note fits its time on screen (1.7 s or more)
 8. Sound: PASS: read on meters, not listened to: a fridge door, bottles, a spoon behind the closed door, a quiet room; no music
 10. Facts: PASS: original fiction; no real people, places or brands
-11. Post data: PASS: captions.json has channel story, Fri 8 Jan 2027 13:00 IST, the concept, 6 keywords, 5 hashtags and the designed cover
+11. Post data: PASS: captions.json has channel story, no date yet, the concept, 6 keywords, 5 hashtags and the designed cover
 17. Strobes: PASS: FLOW: strobes 0 (the door takes 0.3 s or more to open or close; no flashes)
 PREFLIGHT-ALL: PASS 19a0910b (showreel-story-16-fridge, 45 s)

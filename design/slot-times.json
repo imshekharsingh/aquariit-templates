@@ -1,0 +1,84 @@
+{
+  "about": "When the studio uploads (client 31 Dec 2026: \"You decide the time\"). Code and rules: src/slot-times.js; how to change it: scripts/slot-times.mjs, design/auto-post.md \"The studio sets the time\". It never releases a film: only his OK does.",
+  "days": {
+    "since": "2026-12-31T10:30:00Z",
+    "why": "Upload-time test, 2 to 15 January (re.toggle to the 16th): web and Tech swap 2 PM and 8:30 PM every day, re.toggle 1 PM and 7 AM. Only the clock changes. Read Mon 11 Jan and at the end (the growth thread's note upload-time-test).",
+    "channels": {
+      "web": {
+        "2027-01-02": "14:00",
+        "2027-01-03": "20:30",
+        "2027-01-04": "14:00",
+        "2027-01-05": "20:30",
+        "2027-01-06": "14:00",
+        "2027-01-07": "20:30",
+        "2027-01-08": "14:00",
+        "2027-01-09": "20:30",
+        "2027-01-10": "14:00",
+        "2027-01-11": "20:30",
+        "2027-01-12": "14:00",
+        "2027-01-13": "20:30",
+        "2027-01-14": "14:00",
+        "2027-01-15": "20:30"
+      },
+      "tech": {
+        "2027-01-02": "20:30",
+        "2027-01-03": "14:00",
+        "2027-01-04": "20:30",
+        "2027-01-05": "14:00",
+        "2027-01-06": "20:30",
+        "2027-01-07": "14:00",
+        "2027-01-08": "20:30",
+        "2027-01-09": "14:00",
+        "2027-01-10": "20:30",
+        "2027-01-11": "14:00",
+        "2027-01-12": "20:30",
+        "2027-01-13": "14:00",
+        "2027-01-14": "20:30",
+        "2027-01-15": "14:00"
+      },
+      "toggle": {
+        "2027-01-02": "13:00",
+        "2027-01-04": "13:00",
+        "2027-01-05": "07:00",
+        "2027-01-06": "13:00",
+        "2027-01-07": "07:00",
+        "2027-01-08": "13:00",
+        "2027-01-09": "07:00",
+        "2027-01-10": "13:00",
+        "2027-01-11": "07:00",
+        "2027-01-12": "13:00",
+        "2027-01-13": "07:00",
+        "2027-01-14": "13:00",
+        "2027-01-15": "07:00",
+        "2027-01-16": "07:00"
+      }
+    }
+  },
+  "films": [
+    {
+      "reel": "showreel-130-biketen",
+      "day": "2027-01-03",
+      "time": "20:30",
+      "at": "2027-01-01T10:00:00.000Z",
+      "by": "coordinator's morning audit 1 Jan: films about a named part are saved more than place films; 130 and 152 swap days"
+    },
+    {
+      "reel": "showreel-97-listsort",
+      "day": "2027-01-02",
+      "time": "14:00",
+      "at": "2027-01-01T10:00:00.000Z",
+      "by": "Prashant 1 Jan, 9:07 AM: back to the cleaner, leaner films that worked; 97 takes Saturday from 166"
+    }
+  ],
+  "reserve": {
+    "at": "21:30",
+    "why": "Client 31 Dec 2026: \"Nothing should go empty. I'm okay with late upload as well.\" At this time a channel without an upload that day puts up the first film of its list that has his OK. Films here have no day of their own (postOn null) and aren't hidden. A replaced film never goes in.",
+    "channels": {
+      "web": ["showreel-133-easyslide"],
+      "tech": [],
+      "c3": [],
+      "story": [],
+      "aquarii": ["showreel-aquarii-6-padlock"]
+    }
+  }
+}

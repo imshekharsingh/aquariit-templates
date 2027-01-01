@@ -1,0 +1,147 @@
+{
+ "name": "showreel-167-cardbuttons",
+ "seek": "scripts/explainer/167-cardbuttons.html",
+ "style": "Main web reel for Mon 4 Jan: two product cards with tents. The text gets longer and shorter and pushes each Buy button up and down; with margin-top: auto both stand on one line.",
+ "dur": 18.5,
+ "fps": 60,
+ "grain": 4,
+ "vignette": true,
+ "cover": 1.8,
+ "voice": {
+  "text": "Why won't your card buttons line up? A button sits under its text, so longer text pushes it down. Here's the fix: margin top, auto. The button takes the free space, and both land on one line. Works on prices, products and teams.",
+  "voice": "af_heart",
+  "speed": 0.9,
+  "gap": [
+   0.45,
+   0.6,
+   0.6,
+   0.55
+  ]
+ },
+ "caption": "Two product cards, two texts, and the Buy buttons stand at different heights 🏕️ Each button sits right under its own text, so every extra line pushes it down.\n\nGive the button margin-top: auto. In a flex column it takes all the free space above it, so the button goes to the bottom of the card, however long the text is:\n\n.card {\n  display: flex;\n  flex-direction: column;\n}\n.card button {\n  margin-top: auto;\n}\n\nWhat it needs: the card has to be a flex column, the button has to be directly inside it, and the cards have to be equally tall. In a grid or a flex row they already are, unless you changed align-items.\n\nWorks on prices, products and team cards, in every current browser.\n\nSource: MDN, margin-top and flexbox auto margins.\n\nFollow for a one-line fix every day.\nWhat in your cards never lines up? 👇",
+ "keywords": [
+  "css card layout",
+  "align buttons css",
+  "margin top auto",
+  "flexbox",
+  "product card design",
+  "web design",
+  "css"
+ ],
+ "hashtags": [
+  "#css",
+  "#webdev",
+  "#uidesign",
+  "#flexbox",
+  "#frontend"
+ ],
+ "sources": [
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_flexible_box_layout/Aligning_items_in_a_flex_container",
+   "note": "auto margins take up the free space"
+  }
+ ],
+ "series": {
+  "label": "PRODUCT CARDS",
+  "hot": "#ffb547",
+  "follow": "a one-line fix every day"
+ },
+ "qa": {
+  "subject": [
+   22,
+   240,
+   518,
+   800
+  ],
+  "palette": {
+   "look": "none",
+   "ground": [
+    "#0a0d14",
+    "#1c2c38"
+   ],
+   "lead": "#ffb547",
+   "support": [
+    "#26344a",
+    "#ffb547",
+    "#c8553d"
+   ],
+   "text": "#f6f2ea",
+   "hot": "#ff6656"
+  },
+  "focus": {
+   "demo": [
+    22,
+    240,
+    518,
+    800
+   ],
+   "subject": [
+    22,
+    240,
+    518,
+    800
+   ],
+   "from": 3,
+   "to": 11
+  },
+  "edges_ok": []
+ },
+ "max_len": 25,
+ "sound": "real",
+ "capture": {
+  "noGpu": true
+ },
+ "calm": {
+  "dur": 18.493000000000002,
+  "beats": [
+   [
+    0,
+    6.802,
+    "the text pushes each button up and down"
+   ],
+   [
+    6.802,
+    10.129,
+    "the fix: margin-top auto"
+   ],
+   [
+    10.129,
+    18.493000000000002,
+    "both buttons stand on one line"
+   ]
+  ],
+  "steps": [
+   [
+    0,
+    6.802,
+    "loop"
+   ],
+   [
+    6.802,
+    10.129
+   ],
+   [
+    10.129,
+    18.493000000000002,
+    "loop"
+   ]
+  ],
+  "moves": [
+   [
+    0,
+    5.52,
+    "the buttons go up and down with the text"
+   ],
+   [
+    7.914000000000001,
+    8.614,
+    "the line is typed"
+   ],
+   [
+    10.179,
+    17.993000000000002,
+    "the free space takes up every change of the text"
+   ]
+  ]
+ }
+}

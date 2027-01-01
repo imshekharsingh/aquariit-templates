@@ -1,4 +1,4 @@
-# Review: showreel-tech-soundbar-walls (tech, postOn 2027-01-09 postAt 14:00 IST)
+# Review: showreel-tech-soundbar-walls (tech, waits without a date since 31 Dec 2026)
 
 IDEA: One soundbar can sound like speakers behind you by bouncing sound off walls and ceiling. Before buying, look up for a flat, hard ceiling, then left and right for bare walls. No wall there, and the sound just leaves.
 STEP: Made in Blender (24 Dec) by thread "Rethink the Tech channel". The coordinator passed the small cut. Final render and finish done 26 Dec.
@@ -17,5 +17,5 @@ Lean checks (CLAUDE.md 23 Dec, design/BRIEF.md): what a viewer would call broken
 7. Voice: PASS: VOICE: every line fits its scene (voiced/bar.json starts against the stored frames, one a second); the client's pick (voice C, 24 Dec); the finished film has not been listened to by a person yet
 8. Sound: PASS: real recordings, all CC0, no music; -14.1 LUFS, loudest point -2.4 dB (ebur128 peak)
 10. Facts: PASS: the pages listed as sources in captions.json, read 24 Dec by the maker
-11. Post data: PASS: captions.json entry (channel, postOn 2027-01-02, postAt 14:00, caption, keywords, sources)
+11. Post data: PASS: captions.json entry (channel, no date, caption, keywords, sources)
 17. Strobes: PASS: FLOW: strobes 0, no one-frame flash found by the scan; the hits were caption changes

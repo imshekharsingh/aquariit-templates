@@ -1,20 +1,18 @@
 # Direction card: showreel-97-listsort
-GO: builder, thread "Web · Tue 29 reel", 2026-12-23 12:20 IST (coordinator relay: build Tue 29 ahead of the 25 Dec usage reset, topic = the web growth study's Wed 30 entry); house look web-nov-classic (design/nov-look.md); posting-plan 1: studio decides
-Fill before the build (design/direction.md: the card, and this channel's defaults to avoid). One line each:
-"N. <Name>: <the choice, concrete, with times> | Why: <what it does for the viewer>". Not allowed as answers: default, steady, simple.
+GO: builder, thread "Run web (ongoing)", 2026-12-31 (idea passed by the coordinator 31 Dec 9:58 AM IST; passed 10:45 AM)
 
-1. Hook: frame 0 the small shop list under the question, its rows already jumping slot to slot in one frame; "Why does your / list teleport / when you / sort?" (Bricolage 800, 72 px, left at x34, "teleport" amber) rises word by word with the voice; the question leaves on "You tap" and the card rises to full width. | Why: the winners' opening: one question in the viewer's words, the fault already moving
-2. Pacing curve: 2.6-6 s rows jump on every sort (thud, red ghosts, red link for Trail shoes, lean-in 1.16); 6-9.5 s the ring (your eye) is left on the empty slot and hunts for the row (lean-in 1.2); 10-14 s the fix types, an amber frame wraps the list, it splits into OLD and NEW, a line joins each row to itself; 14-18 s every row slides, the ring rides along; 18 s+ uses pills, the list keeps sorting smoothly, send line. | Why: busy in the fault, a calm explained beat on the fix, a satisfying settle
-3. Camera: the card holds its place; three lean-ins inside it on the rows (1.16 / 1.2 / 1.16, .45 s in and out), rows narrow as the layer grows so nothing is sliced at the card edge. | Why: one card owns the frame, the eye goes where the fault is
-4. Light and mood: web-nov-classic: flat #121110 ground, surface #1c1a1f, paper #f2efe8, dim #8d877c; amber #ffb547 the one accent (question word, the wrap frame, name lines, 5 rows, code, pills); red #ff5a4a only on the fault (ghosts, link, lost ring, 0 ms). | Why: the November winners' colour: clean contrast, one accent
-5. Type motion: hook words rise; mono labels top-left/top-right (#lbl, live FRAMES BETWEEN readout); left captions 34 px at y 698 with amber/red keywords; deck label under the deck. | Why: the winners' type system (Bricolage + JetBrains Mono)
-6. Transitions: the card rises at the hook's exit; the deck swaps 0 ms -> code -> 5 rows -> uses pills; the list splits and rejoins; lean-ins in and out. | Why: every change grows from the one card and its deck
-7. Sound moments: thud per jump, taps on Price and the eye, ticks while the code types, a tick per row named, a swish + tick per slide, taps on the three pills; chord bed under the voice | Why: every hit lands on what the eye sees move, the voice stays on top
-8. Rewatch moment: "Now every row slides": the first smooth sort, the ring riding Trail shoes from slot 4 to slot 2 with an amber trail (~14.3 s). | Why: the whole fix in one beat
-9. Payoff: "Works on tables, leaderboards and to-do lists." with the pills, the list still sorting smoothly, "SEND TO WHOEVER BUILT YOUR SHOP". | Why: the rule spreads, sendable
+1. Hook: one tap, and every row stands somewhere else. | Why: the fault is seen without sound
+2. Pacing curve: 0.35 s, 1.25 s, 2.15 s the list jumps; 3.3 s and 5.1 s again; 7.4 s the code; 9.8 s a name per row; 11.4 s the slowed slide; 13.8 s onwards three slides at half a second. | Why: something new every three seconds
+3. Camera: near for the fault, one step back so the code has its own place. | Why: code never covers the list
+4. Light and mood: a dark list, one cream row. | Why: the eye follows one row
+5. Type motion: the whole title stands from frame 0; captions 41 px take its place. | Why: calm
+6. Transitions: one list from start to end. | Why: only the rows move
+7. Sound moments: a tap and a thud for each jump, keys for the code, a tick per name, a soft slide for each slide; no music. | Why: client 24 Dec, real objects
+8. Rewatch moment: the slowed slide. | Why: people follow the shoes again
+9. Payoff: the same tap, and every row slides. | Why: the fault is gone in one glance
 
 Kit PL: none (scene captions, the winners' own); Kit SC: none: one card; Kit PB: none: every move hand-timed on the voice
-Kit cast: style the winners' scale moves; holds: the first slide, the keep frame; text fit: every line fits 412 css
-Ref patterns: design/nov-look.md (Nº 09 numbers, Nº 04 stagger, Nº 08 overscroll); 95-spinwobble choreography; design-study 20 Dec keep frame; 21 Dec name who to send it to
+Kit cast: none; holds: the wrong result, the keep frame; text fit: every line fits its card
+Ref patterns: design/nov-look.md (N 09 numbers, N 04 stagger, N 08 overscroll)
 Pack: none: report-only
-STILLS CHECK: APPROVED (builder, 23 Dec): stills 0.4-23.5 s opened at 540x960: question over the jumping list, red ghosts and the lost eye ring, the wrap frame, OLD / NEW split with name lines, code typing, every row sliding with the ring riding Trail shoes, pills + send line
+STILLS CHECK: APPROVED (builder, 30 Dec): 18 stills across the reel opened

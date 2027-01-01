@@ -299,6 +299,54 @@
    "house": "web-nov-classic"
   },
   {
+   "scene": "154-duckbus.html",
+   "set": "#121110 ground, an evening street in dark blue and brick with a red bus, a purple popup with a yellow rubber duck; red only on the X and the bus",
+   "hero": "#6a3778",
+   "ground": "#121110",
+   "date": "2027-01-08",
+   "house": "web-nov-classic"
+  },
+  {
+   "scene": "155-pricetorn.html",
+   "set": "#121110 ground, a dark blue shop card with a cherry cake and a lemon tart, kraft paper tags; red only on the full line",
+   "hero": "#7a1f2a",
+   "ground": "#121110",
+   "date": "2027-01-10",
+   "house": "web-nov-classic"
+  },
+  {
+   "scene": "163-tabbars.html",
+   "set": "#121110 ground, a dark blue card with five blue tab bars, honey yellow markers, burger, pizza, cherry cake, striped cup, one tomato",
+   "hero": "#e3a24c",
+   "ground": "#121110",
+   "date": "2027-01-01",
+   "house": "web-nov-classic"
+  },
+  {
+   "scene": "162-tabstay.html",
+   "set": "#121110 ground, a dark blue browser window with eight picture tabs, honey yellow count, red X only in the what-if",
+   "hero": "#ffb547",
+   "ground": "#121110",
+   "date": "2027-01-03",
+   "house": "web-nov-classic"
+  },
+  {
+   "scene": "164-waits.html",
+   "set": "#121110 ground, a dark blue card with five tiles: teapot and glass, cherry cake, moped, burger, cat; honey yellow 2.0 s tags at the end",
+   "hero": "#e3a24c",
+   "ground": "#121110",
+   "date": "2027-01-05",
+   "house": "web-nov-classic"
+  },
+  {
+   "scene": "170-liststretch.html",
+   "set": "#121110 ground, two dark blue phones with picture lists, honey yellow finger dots, red edge only at the dead stop",
+   "hero": "#ffb547",
+   "ground": "#121110",
+   "date": "2027-01-07",
+   "house": "web-nov-classic"
+  },
+  {
    "scene": "136-badgespill.html",
    "set": "web-nov-classic (the November look: #121110 ground, amber #ffb547, fault red #ff5a4a)",
    "hero": "#ffb547",

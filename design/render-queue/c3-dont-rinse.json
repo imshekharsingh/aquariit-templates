@@ -1,0 +1,22 @@
+{
+  "workflow": "blender.yml",
+  "ready": false,
+  "posts": "2027-01-06T13:00",
+  "since": "2027-01-01T14:00",
+  "minutes": 200,
+  "inputs": {
+    "scene": "dont_rinse",
+    "name": "c3-dont-rinse",
+    "frames": "418",
+    "samples": "16",
+    "parts": "16",
+    "at_once": "8",
+    "preview": "false"
+  },
+  "finish": {
+    "name": "c3-dont-rinse",
+    "captions": "dont_rinse.captions.json",
+    "sound": "snd_dont_rinse.py",
+    "voice_run": "52910205361"
+  }
+}

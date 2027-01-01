@@ -4,7 +4,7 @@
 // MODE "dry" (wrangler.uploads.jsonc) only writes down what it would start. Runbook: design/auto-post.md. Test: scripts/qa/uploads-test.mjs
 import AUTO_CONFIG from '../design/auto-post.json' with { type: 'json' };
 import TRIAL_PLAN from '../design/trial-plan.json' with { type: 'json' };
-import { reviewRows, approvalsOf, AUTO_EARLY_MS, listOf, chOfReel, autoWindow, autoEntries, autoPostPlan, uploadState, marksOf, queueGap, queueAt, queueExtraAt, queueSlots, SLOT_LATE_MS, DAY_LATE_MS, startUpload, dropLost, beatsOf, beat, logStart, trialPair } from './upload-core.js';
+import { reviewRows, approvalsOf, AUTO_EARLY_MS, listOf, chOfReel, autoWindow, autoEntries, autoPostPlan, uploadState, marksOf, queueGap, queueAt, queueExtraAt, queueSlots, SLOT_LATE_MS, DAY_LATE_MS, startUpload, dropLost, beatsOf, beat, logStart, trialPair, reservePlan } from './upload-core.js';
 
 // one small file per reel, written from templates/showreels/captions.json at every release (scripts/upload-list.mjs) -> its entry, or null when there is none
 async function capOf(env, reel) {
@@ -52,7 +52,7 @@ export async function uploadTick(env, now = Date.now(), { fetchFn = fetch, clock
   if (!env.RELEASE || !app || app.release !== env.RELEASE) return ['another release than the app: nothing started'];
   // a channel in a queue (re.toggle): its times come from the channel's last upload, so all its approved pieces that are not up yet count, not only those near a stored time
   const resting = await queueRests(env, db, now), queued = resting ? {} : await queueCaps(env), marks = Object.keys(queued).length ? await marksOf(db, Object.keys(queued)) : [], marked = new Set(marks.map((r) => r.id));
-  let rows = Object.values(await reviewRows(db, null)).filter((r) => { if (r.state !== 'approved') return false;
+  const all = await reviewRows(db, null), seen = []; let rows = Object.values(all).filter((r) => { if (r.state !== 'approved') return false;
     if (resting && resting(r.reel)) return false;
     if (queued[r.reel]) return !marked.has(r.reel);
     const w = autoWindow({ postOn: r.day, postAt: r.time, at: r.at }, AUTO_CONFIG); return now >= w.from && now <= w.to; });
@@ -61,14 +61,14 @@ export async function uploadTick(env, now = Date.now(), { fetchFn = fetch, clock
     const caps = { ...queued };
     for (const reel of new Set(rows.map((r) => reelOf(r.reel)).filter((n) => n && !caps[n]))) { const m = await capOf(env, reel); if (m) caps[reel] = m; else unknown.push(reel); }
     for (const o of [...Object.values(caps).map((m) => m.standsInFor || m.stoodInBy), ...rows.map((r) => trialPair(r.reel)).filter(Boolean).map((t) => reelOf(t.other))].filter((n) => n && !caps[n])) { const m = await capOf(env, o); if (m) caps[o] = m; else unknown.push(o); }   // the other one of a pair
-    const approvals = await approvalsOf(env, rows, caps, now, async () => db, marks), es = autoEntries(approvals, caps);
+    const approvals = await approvalsOf(env, rows, caps, now, async () => db, marks), es = autoEntries(approvals, caps); seen.push(...es.filter((e) => autoWindow(e, AUTO_CONFIG).due - AUTO_EARLY_MS > now).map((e) => ({ ch: e.ch, reel: e.reel, trial: e.trial, act: 'wait' })));
     // the full look (every post, try and hold) only when something is due: that is a few runs an hour, not all 720 a day
     if (es.some((e) => { const w = autoWindow(e, AUTO_CONFIG); return now >= w.due - AUTO_EARLY_MS && now <= w.to; })) {
     if (live) await dropLost(db, now);
     const st = await uploadState(env, db, es.map((e) => e.reel), approvals);
     // a trial run compares itself with the app's timer, which may have claimed the reel a moment earlier: a post on its way counts as not started yet
     if (!live) for (const l of [st.rows, st.trials]) for (const [k, r] of Object.entries(l)) if (r.state !== 'posted' && r.state !== 'failed') delete l[k];
-    for (const x of autoPostPlan(now, AUTO_CONFIG, caps, st)) {
+    for (const x of autoPostPlan(now, AUTO_CONFIG, caps, st)) { seen.push(x);
       if (x.act !== 'post') continue;
       if (!live) { await logStart(db, 'uploads', x, 'would start', now); done.push(x.key + ' would start'); continue; }
       const s = await startUpload(env, db, x, caps, now, { fetchFn, clock, handOver: true }); if (s.code === 'failed') refused = true; done.push(`${x.key} ${s.code}`);
@@ -76,6 +76,9 @@ export async function uploadTick(env, now = Date.now(), { fetchFn = fetch, clock
     }
     }
   }
+  if (live && !unknown.length) for (const x of await reservePlan(env, db, all, seen, (n) => capOf(env, n), now)) {   // a channel with an empty day, 9:30 PM
+    const s = await startUpload(env, db, x, { [x.reel]: await capOf(env, x.reel) }, now, { fetchFn, clock, handOver: true }); if (s.code === 'failed') refused = true; done.push(`${x.key} reserve ${s.code}`);
+    if (s.code === 'started') try { await logStart(db, 'uploads', x, 'reserve', now); } catch { /* the log never stops an upload */ } }
   if (unknown.length) throw new Error('no reel file for ' + unknown.join(', '));   // the app's timer has the full list: it takes over
   await beat(db, 'uploads', env.RELEASE, !live ? 'dry' : refused ? 'failed' : 'live', clock());   // 'failed': GitHub did not take a start, so the app's timer does it at its next run
   return done;

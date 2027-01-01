@@ -1,4 +1,4 @@
-# Review: showreel-tech-router-spot (tech, postOn 2027-01-06 postAt 14:00 IST)
+# Review: showreel-tech-router-spot (tech, waits without a date since 1 Jan 2027)
 
 IDEA: New router or a better spot: Wi-Fi weakens with every wall, so a router in the middle, up high and in the open reaches more rooms. Run a speed test beside it and in the bad room before you buy anything.
 STEP: Made in Blender by thread "Build the power bank Tech reel" (24 Dec); every shot checked in larger stills 25 Dec.
@@ -17,5 +17,5 @@ Lean checks (CLAUDE.md 23 Dec, design/BRIEF.md): what a viewer would call broken
 7. Voice: PASS: VOICE: every line fits its scene (voiced/wifispot.json starts against the stored frames); the client's pick (voice C, 24 Dec); every word checked by transcript against the script; no person has listened to the finished film yet
 8. Sound: PASS: real recordings, all CC0, no music; -14.1 LUFS, loudest point -2.5 dB (ebur128 peak); the sound runs the whole film
 10. Facts: PASS: nbn, Sky and Netgear on where to put a router, Yahoo Tech on router or plan; read 24 Dec by the maker
-11. Post data: PASS: captions.json entry (channel, postOn 2027-01-06, postAt 14:00, caption, keywords, sources, cover)
+11. Post data: PASS: captions.json entry (channel, no date, caption, keywords, sources, cover)
 17. Strobes: PASS: FLOW: strobes 0; brightness measured on every frame of a small copy, no one-frame flash; the router's orange light spreads in slow waves

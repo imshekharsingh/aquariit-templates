@@ -72,6 +72,7 @@ One line per channel per day: `- DD Mon, channel: experiment (the one change) â†
   warm / cool colours. Two identical-looking cards read as "nothing happens" (fontswap first cut, 15 Nov). rules-web.md rule 15; Output QA SPLIT.
 
 ## What didn't
+- 31 Dec DROP: web-calm-ref37 (0 WINs, 2 LOSEs: clamp 440 at 72 h, -70 %; tel 254, -42 %) and tech-lab-test (1 WIN, 4 LOSEs: four of its five at 114-130, only mini-ports 1,069). Both looks ended weeks ago; the lines keep printing until the films are 30 days old, nothing more to do.
 - 30 Nov audit DROP: web-comment-ask (1 WIN, 2 LOSEs: fontswap 1,440 at 24 h -3%, form 1,311 -10%, one +38%; saves 0.9-2%) and web-touch-bug (0 WINs, 2 LOSEs: -30%, -5%) did not lift reach over the web median; c3-guess (0 WINs, 2 LOSEs: eiffel-red 1,141 -1%, taj-mud 136 -88%) stays retired.
 - web: a one-word caption question with a comment ask (E20, DROPPED 18 Nov: fontswap 1,440 at 24 h, -3%; form 1,311, -10%; saves 0.9-1% vs 1.6%): comments did not lift reach.
 - c3: the GUESS format (E19, DROPPED 18 Nov: eiffel-red 1,141, -1%; taj-mud 136, -88%): the guess did not beat the plain story.

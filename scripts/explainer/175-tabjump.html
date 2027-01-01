@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=540, initial-scale=1">
+<title>Why do your tabs jump when you tap one?</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Inter:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* @webin20sec main web reel 175: "Why do your tabs jump when you tap one?" One product page, scrolled until its tabs are at the top.
+   A short tab makes the page shorter, the scroll position can't stay, and the tabs drop away from the thumb. min-height: 100svh on the panels keeps them there.
+   Tried in Chromium 159 and in Safari's engine. Every frame a pure function of t. */
+:root{--ink:#0a0d14;--paper:#f6f2ea;--dim:#a7a9b4;--acc:#ffb547;--red:#ff6656;--f:'Bricolage Grotesque',system-ui,sans-serif;--m:'JetBrains Mono',ui-monospace,monospace;--u:'Inter',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:var(--paper);font-family:var(--f);-webkit-font-smoothing:antialiased}
+.a{position:absolute}
+#world{inset:0;transform-origin:270px 238px}
+body::before{content:"";position:absolute;inset:0;background:radial-gradient(110% 52% at 50% 46%,#1c2c38,#0a0d14)}
+#hook{left:28px;top:131px;font-weight:800;font-size:43px;line-height:1.04;letter-spacing:-.028em;font-variation-settings:'wdth' 95,'opsz' 96}
+#hook .ln{display:block;white-space:nowrap}#hook .ln > span{display:inline-block}#hook .acc{color:var(--acc)}
+#cap{left:28px;right:28px;top:131px;text-wrap:balance;font:700 41px/1.06 var(--f);font-variation-settings:'opsz' 48,'wdth' 95;letter-spacing:-.02em}
+#cap span{display:inline-block;margin-right:.24em}
+#dev{left:22px;top:240px;width:496px;height:546px;border-radius:38px;background:#18222e;box-shadow:0 0 0 2px #3b4a5e,0 30px 80px rgba(0,0,0,.7)}
+#dev{overflow:hidden}#pg{position:absolute;left:0;top:0;width:496px;will-change:transform}
+.hero{height:304px;background:#1f3d42}.hero svg{display:block;width:496px;height:304px}
+.tb{height:84px;background:#0d141d;display:flex}.tb i{flex:1;text-align:center;font:700 32px/84px var(--u);font-style:normal;color:#a9b8cc;letter-spacing:-.02em}.tb i.on{color:#f6f2ea;box-shadow:inset 0 -7px 0 var(--acc)}
+.pn{position:absolute;left:0;top:388px;width:496px;background:#18222e}
+.ph{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px}.ph div{height:206px;border-radius:22px;overflow:hidden}.ph svg{display:block;width:100%;height:100%}
+.rv{margin:16px;height:126px;border-radius:24px;background:#dcc89c;color:#17130a;font:700 32px/1 var(--u);padding:22px 24px}.rv b{display:block;color:#7d3f04;font-size:36px;margin-bottom:12px;letter-spacing:.06em}
+.sz{padding:8px 24px}.sz p{display:flex;justify-content:space-between;font:700 34px/82px var(--u);border-bottom:3px solid #2b3a50}.sz p span{color:#a9b8cc}
+#end{position:absolute;left:0;width:496px;height:900px;background:repeating-linear-gradient(135deg,#0d1219 0 16px,#223044 16px 32px)}
+#gh{position:absolute;left:3px;top:3px;width:490px;height:78px;border:5px dashed var(--red);border-radius:32px 32px 12px 12px}
+#mn{position:absolute;left:16px;width:464px;border:4px dashed var(--acc);border-radius:24px;text-align:center;background:repeating-linear-gradient(135deg,rgba(255,181,71,.05) 0 16px,rgba(255,181,71,.13) 16px 32px);font:700 36px/1 var(--u);color:var(--acc);display:flex;align-items:center;justify-content:center}
+#ring{position:absolute;top:4px;width:76px;height:76px;margin-left:-38px;border-radius:50%;background:rgba(246,242,234,.16);box-shadow:0 0 0 4px #f6f2ea}
+#sl{right:30px;top:800px;font:700 27px/46px var(--u);color:#f6f2ea}
+#deck i{position:absolute;left:14px;top:19px;width:52px;height:27px;border-radius:8px;background:#3a4560;font:700 18.5px/27px var(--u);font-style:normal;text-align:center;color:#f6f2ea}
+#deck{left:22px;top:672px;width:496px;height:128px;border-radius:22px;background:linear-gradient(180deg,#20242f,#161922);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 0 0 1px rgba(255,255,255,.05),0 22px 44px rgba(0,0,0,.6)}
+#cd{position:absolute;inset:0;padding:15px 0 0 76px;font:700 20px/33px var(--m);letter-spacing:-.02em;white-space:pre;color:var(--dim)}#cd b{font-weight:700;color:var(--acc)}
+</style>
+</head>
+<body>
+<div id="world" class="a"><div id="dev" class="a" data-subject data-ui><div id="pg"><div class="hero"><svg viewBox="0 0 496 304" preserveAspectRatio="xMidYMid slice"><rect width="496" height="304" fill="#1f3d42"/><circle cx="96" cy="72" r="30" fill="#8f9a94"/><path d="M0 214L90 120l70 74 90-110 110 124 60-52 76 66v68H0z" fill="#1a3338"/><rect y="236" width="496" height="68" fill="#15292d"/><path d="M248 84L96 262h304z" fill="#9a6a45"/><path d="M248 84l152 178h-62z" fill="#7d5337"/><path d="M248 120l-56 142h100z" fill="#241a17"/><path d="M248 120l-56 142h28z" fill="#b58a62"/></svg></div><div class="tb" id="tb"><i>Photos</i><i>Size</i><i>Reviews</i></div><div class="pn ph" id="p0"><div style="background:#35507a"><svg viewBox="0 0 228 206"><path d="M114 40L26 172h176z" fill="#ff9d45"/><path d="M114 70l-34 102h68z" fill="#3a2314"/></svg></div><div style="background:#6b4a7a"><svg viewBox="0 0 228 206"><rect x="40" y="76" width="148" height="62" rx="31" fill="#ff9d45"/><circle cx="157" cy="107" r="31" fill="#d97a28"/><circle cx="157" cy="107" r="15" fill="#3a2314"/></svg></div><div style="background:#8a5a3a"><svg viewBox="0 0 228 206"><path d="M64 30l20 130 10 22 10-22-14-132z" fill="#94a1b5"/><path d="M134 30l20 130 10 22 10-22-14-132z" fill="#7787a0"/></svg></div><div style="background:#3f7a5c"><svg viewBox="0 0 228 206"><path d="M84 60h60l12 26v72a14 14 0 0 1-14 14H86a14 14 0 0 1-14-14V86z" fill="#94a1b5"/><rect x="84" y="92" width="60" height="58" rx="8" fill="#e0ae55"/><circle cx="114" cy="121" r="17" fill="#f0cf8c"/><path d="M88 60a26 26 0 0 1 52 0" fill="none" stroke="#7787a0" stroke-width="9"/></svg></div><div style="background:#2c4257"><svg viewBox="0 0 228 206"><path d="M60 156l108-26M60 130l108 26" stroke="#8a5a3a" stroke-width="18" stroke-linecap="round"/><path d="M114 38c34 36 42 58 26 84-12 18-40 18-52 0-16-26-4-44 26-84z" fill="#ff9d45"/><path d="M114 78c16 20 20 32 12 46-6 9-18 9-24 0-8-14-4-26 12-46z" fill="#e0ae55"/></svg></div><div style="background:#7a4a46"><svg viewBox="0 0 228 206"><rect x="62" y="52" width="84" height="108" rx="16" fill="#c9b58a"/><path d="M146 76h16a20 20 0 0 1 0 54h-16" fill="none" stroke="#c9b58a" stroke-width="13"/><rect x="62" y="72" width="84" height="16" fill="#ff9d45"/></svg></div></div><div class="pn sz" id="p1"><p><span>Sleeps</span>2</p><p><span>Floor</span>2.1 × 1.4 m</p><p><span>Weight</span>2.4 kg</p></div><div class="pn" id="p2"><div class="rv"><b>★★★★★</b>Dry after a storm.</div></div><div id="end"></div><div id="mn">one screen</div></div><div id="gh"></div><div id="ring"></div></div><div id="sl" class="a">slowed down</div></div>
+<div id="hook" class="a" data-hook><span class="ln"><span>Why</span> <span>do</span> <span>your</span> <span>tabs</span> <span class="acc">jump</span></span><span class="ln"><span>when</span> <span>you</span> <span>tap</span> <span>one?</span></span></div>
+<div id="deck" class="a"><i id="t1">CSS</i><div id="cd"></div></div>
+<div id="cap" class="a" data-subs data-band></div>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var cl = function(v){ return v < 0 ? 0 : v > 1 ? 1 : v; }, P = function(t, a, b){ return cl((t - a) / (b - a)); }, mix = function(a, b, k){ return a + (b - a) * k; };
+  var win = function(t, a, b){ return Math.min(P(t, a - .15, a), 1 - P(t, b, b + .15)); }, out = function(k){ return 1 - Math.pow(1 - k, 3); }, io = function(k){ return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; };
+  var TEXT = "Why do your tabs jump when you tap one? You tap Reviews, and they drop away. That tab is short, so the page shrinks and slides down. The fix: make it at least one screen tall. Now the tabs stay under your thumb. Works on profiles, shops and settings.";
+  var WORDS = [], DUR = 20, LEAD = .15, HOOK_N = 9;
+  (function(){ var t = .2; TEXT.split(/\s+/).forEach(function(w){ var d = .14 + w.length * .03; WORDS.push({ w: w, s: t, e: t + d }); t += d + (/[.?:,;]$/.test(w) ? .5 : .06); }); })();
+  var norm = function(w){ return w.toLowerCase().replace(/[^a-z0-9]/g, ''); };
+  function at(word, nth){ var n = nth || 1; for (var i = 0; i < WORDS.length; i++) if (norm(WORDS[i].w) === word && --n === 0) return WORDS[i].s - LEAD; return 99; }
+  function align(){ var T = TEXT.split(/\s+/), j = 0;
+    WORDS.forEach(function(w){ w.d = w.w; for (var k = j; k < Math.min(T.length, j + 4); k++) if (norm(T[k]) === norm(w.w)) { w.d = T[k]; j = k + 1; break; } }); }
+  var S = 304, WIN = 546, A = {}, PH = [], Y = [], TAB = [], TAP = [], X = [83, 248, 413];
+  function anchors(){
+    align();
+    A = { leave: WORDS[HOOK_N].s - LEAD - .45, rev: at('reviews'), drop: at('drop'), that: at('that') - .1, shrinks: at('shrinks'), slides: at('slides'), fix: at('fix') - .25, now: at('now') - .1, stay: at('stay'), works: at('works'), u1: at('profiles') + .05, u2: at('shops') + .05, u3: at('settings') + .05, end: WORDS[WORDS.length - 1].e };
+    A.code = A.fix + .3; A.cut = Math.min(A.slides, A.shrinks + .75); A.again = A.now + .35;
+    // which tab is open, and the taps that open them
+    TAB = [[0, 0], [1.65, 2], [A.leave, 0], [A.drop + .1, 2], [A.that - .5, 0], [A.that + .2, 2], [A.fix + .1, 0], [A.again, 2], [A.u1, 1], [A.u2, 2], [A.u3, 0]];
+    TAP = TAB.slice(1).filter(function(q, i){ return [1, 3, 5].indexOf(i) < 0; }).map(function(q){ return [q[0], q[1]]; });
+    // the scroll position: [from, to, start, seconds, a finger scrolls (1) or the page jumps (0)]
+    Y = [[0, S, .3, .85, 1], [S, 0, 1.65, .1, 0], [0, S, A.leave + .05, .5, 1], [S, 0, A.drop + .1, .1, 0], [0, S, A.that - .45, .4, 1], [S, 0, A.cut, 1, 0], [0, S, A.fix + .15, .5, 1]];
+    DUR = Math.min(25.9, Math.max(15, A.end + 1)); window.DURATION = DUR;
+    window.COVER = 2.05;
+    window.HOLDS = [[DUR - 1, DUR, 'keep frame: the tabs are at the top again, the code stays']];
+    PH = []; var cur = [];
+    WORDS.forEach(function(w, i){ cur.push(i); if (/[.?!]$/.test(w.d) || i === WORDS.length - 1) {
+      if (cur.length > 7) { var part = []; cur.forEach(function(j, kk){ part.push(j); if (/[,;:]$/.test(WORDS[j].d) && part.length > 3 && kk < cur.length - 2) { PH.push(part); part = []; } }); PH.push(part); }
+      else PH.push(cur);
+      cur = []; } });
+    window.CALM = { dur: DUR, beats: [[0, A.fix - .1, 'a tap on a short tab, and the tabs drop away'], [A.fix - .1, A.now - .1, 'the fix: one screen of height'], [A.now - .1, DUR, 'the same taps, the tabs stay']],
+      steps: [[0, A.fix - .1, 'loop'], [A.fix - .1, A.now - .1], [A.now - .1, DUR, 'loop']],
+      moves: [[0, 2, 'the page is scrolled and the tabs drop'], [A.that, A.cut + 1, 'slowed down: the short page slides down'], [A.code, A.code + .98, 'the code is typed'], [A.again, A.again + .5, 'the same tap, the tabs stay'], [A.u1, A.u3 + .3, 'three more taps, the tabs stay']] };
+    buildCues();
+  }
+  function code(t){ var L = ['.panel {\n  ', 'min-height: 100svh;', '\n}'], n = 32 * P(t, A.code, A.code + 1), o = '';
+    L.forEach(function(p, i){ var c = p.slice(0, Math.max(0, Math.floor(n))); n -= p.length; o += i === 1 ? '<b>' + c + '</b>' : c; }); return o; }
+  var last = '';
+  function seek(t){
+    t = Math.max(0, t);
+    var gone = io(P(t, A.leave, A.leave + .3));
+    $('hook').style.opacity = 1 - gone; $('hook').style.transform = 'translateY(' + (-gone * 24) + 'px)';
+    var y = Y[0][0], tab = 0, tt = 0, fixed = t >= A.fix;
+    Y.forEach(function(q){ if (t >= q[2]) y = mix(q[0], q[1], (q[4] || q[3] > .5 ? io : out)(P(t, q[2], q[2] + q[3]))); });
+    TAB.forEach(function(q){ if (t >= q[0]) { tab = q[1]; tt = q[0]; } });
+    $('pg').style.transform = 'translateY(' + (-y).toFixed(2) + 'px)';
+    for (var i = 0; i < 3; i++) { $('p' + i).style.visibility = tab === i ? 'visible' : 'hidden'; $('tb').children[i].className = tab === i ? 'on' : ''; }
+    // where the page ends: right under a short tab, one screen lower once the fix is in
+    var len = tab === 0 ? 700 : tab === 1 ? 276 : 158; if (fixed) len = Math.max(len, WIN - 84);
+    $('end').style.top = (388 + len) + 'px';
+    var mn = fixed && tab ? out(P(t, tt + .04, tt + .3)) : 0, top = tab === 1 ? 276 : 158; $('mn').style.top = (388 + top + 6) + 'px'; $('mn').style.height = (WIN - 84 - top - 22) + 'px'; $('mn').style.opacity = mn.toFixed(2);
+    // the place of the tap: marked while the tabs are somewhere else
+    var away = !fixed && tab === 2 && tt < A.that ? 1 : t >= A.cut && t < A.fix + .1 ? 1 : 0, lit = away * P(S - y, 84, 130); $('gh').style.opacity = lit.toFixed(2);
+    var ring = 0, rx = X[2], rs = 1; TAP.forEach(function(q){ var nx = 99; TAB.forEach(function(b){ if (b[0] > q[0] && b[0] < nx) nx = b[0]; }); var hold = Math.min(fixed ? .5 : 1.1, nx - q[0] - .2), lead = Math.abs(q[0] - A.drop - .1) < .01 ? q[0] - A.rev + .1 : .3, v = Math.min(P(t, q[0] - lead, q[0] - lead + .15), 1 - P(t, q[0] + hold, q[0] + hold + .2)); if (v > ring) { ring = v; rx = X[q[1]]; rs = 1 - .2 * Math.sin(Math.PI * P(t, q[0] - .1, q[0] + .14)); } });
+    $('ring').style.left = rx + 'px'; $('ring').style.opacity = ring.toFixed(2); $('ring').style.transform = 'scale(' + rs.toFixed(3) + ')';
+    $('sl').style.opacity = win(t, A.that + .35, A.cut + 1).toFixed(2);
+    var z = 1 - .215 * io(P(t, A.code - .4, A.code + .1));
+    $('world').style.transform = 'translate(' + (.9 * Math.sin(t * .9)).toFixed(3) + 'px,' + (1.1 * Math.sin(t * .7 + 1)).toFixed(3) + 'px) scale(' + z.toFixed(4) + ')';
+    var dIn = out(P(t, A.code - .1, A.code + .2)), dk = $('deck'); dk.style.opacity = dIn; dk.style.transform = 'translateY(' + ((1 - dIn) * 20).toFixed(1) + 'px)';
+    $('cd').innerHTML = code(t);
+    var ph0 = null;
+    for (var i = 0; i < PH.length; i++) { if (t >= WORDS[PH[i][0]].s - LEAD - .05 && (i === PH.length - 1 || t < WORDS[PH[i + 1][0]].s - LEAD - .05)) ph0 = PH[i]; }
+    var html = '';
+    if (ph0 && ph0[0] >= HOOK_N && t >= A.leave + .3)
+      ph0.forEach(function(j){ var w = WORDS[j], on = t >= w.s - LEAD, kk = out(P(t, w.s - LEAD, w.s - LEAD + .2));
+        html += '<span style="opacity:' + (on ? 1 : 0) + ';transform:translateY(' + (1 - kk) * 12 + 'px);color:' + (/^(drop|away\.|short,|shrinks|one|screen|stay)$/i.test(w.d) ? 'var(--acc)' : 'var(--paper)') + '">' + w.d.replace(/</g, '') + '</span>'; });
+    $('cap').innerHTML = html;
+  }
+  window.setVoice = function(v){ if (v && v.words && v.words.length) { WORDS = v.words; anchors(); } };
+  // sound: a paper swish when the page slides, soft ticks as sizes pass, a thud at the list's end, keys for the code
+  function buildCues(){
+    var Q = [], c;
+    TAP.forEach(function(q){ Q.push({ t: q[0], k: 'tap', g: .24 }); });
+    Y.forEach(function(q){ if (q[4]) Q.push({ t: q[2], k: 'swish', take: 'paper_slide1', d: q[3], g: .2 }); else Q.push({ t: q[2] + q[3] * (q[3] > .5 ? .8 : .6), k: 'thud', g: .3 }); });
+    for (c = 0; c < 8; c++) Q.push({ t: A.code + .05 + c * .12, k: 'tick', take: c % 2 ? 'key2' : 'key1', g: .1, p: (c * 5) % 7 });
+    Q.forEach(function(q){ q.t = Math.max(0, q.t - .04); });
+    Q.sort(function(a, b){ return a.t - b.t; });
+    window.CUES = { dur: DUR, cues: Q, mix: { fx_db: -10 }, bed: { bpm: 240 / (DUR / 8), origin: 0, gain: .3, chords: [[45, 57, 64, 67, 71], [41, 57, 60, 64, 69], [43, 55, 62, 67, 71], [40, 55, 59, 64, 67]] } };
+  }
+  window.seek = seek; window.render = seek; window.DURATION = DUR;
+  document.fonts.load("800 72px 'Bricolage Grotesque'").then(function(){ return document.fonts.load("700 22px 'JetBrains Mono'"); }).then(function(){ return document.fonts.load("700 94px Inter"); }).then(function(){ return Promise.all([document.fonts.ready].concat([].map.call(document.images, function(m){ return m.decode(); }))); })
+    .then(function(){ window.ELEMENT_SOUND = true; [].forEach.call(document.body.children, function(c){ if (!/^(SCRIPT|STYLE)$/.test(c.tagName)) c.setAttribute('data-sfx', 'tree'); });
+      anchors(); seek(+(new URLSearchParams(location.search).get('t') || 0)); document.documentElement.dataset.ready = 1; });
+})();
+</script>
+</body>
+</html>

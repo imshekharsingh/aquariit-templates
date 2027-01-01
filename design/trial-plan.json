@@ -2,7 +2,7 @@
   "note": "Daily trial reel (client, 19 Dec 2026). One past web reel a day is lined up as an Instagram TRIAL reel (shown to non-followers first, off the grid). THE CLIENT POSTS IT HIMSELF (client 19 Dec 13:12 IST: no permission for the studio to post by itself): the app shows it in the Web block under its day with the video, cover, post text (fresh first line), Save buttons and 'I posted the trial'. .github/workflows/trial-daily.yml only PREPARES (09:30 IST: videos + covers of today's and the next 2 days' trials back in the store) and lists candidates; its post mode runs only on the client's explicit go. The morning audit keeps 'queue' 3+ days ahead with a FRESH first line per entry. 'history' lists trials posted before the app slot. 'unavailable' lists reels whose video can no longer be fetched; the picker never picks them.",
   "channel": "web",
   "clock": "17:30",
-  "slots": "FROM THU 31 DEC (client 30 Dec 13:29, wins over the rest of this note): ONE web trial a day at 12:00 IST, one day a film from the outside list of ideas, the next day one made with the research method of a creator the client shared. Thu 31 144-splitstars, Fri 1 163 (five tab bars; until it is finished 148-noheads holds the day), Sat 2 146-cartbar, Sun 3 162 (Chrome's tabs; until then 129-clockhand), Mon 4 145-cutdot, Tue 5 164 (five waits; until then 108-flipback), Wed 6 147-cookiebar, then on in the same rhythm; 148, 153, 154, 155 are reserves. FIRST: 30 Dec to 4 Jan (client 29 Dec: 'Let's start with this trial starting tomorrow') six new trials from an outside list of ideas take the days, each once its film is ready: pondpin, split stars, cut dot, delivery bar, cookie bar, share menu. The trial planned before stays that day's stand-in (standsIn) until the new one is approved, and only then moves to a later day. FROM WED 30 DEC (client 29 Dec 2026, wins over the rest of this note): ONE web trial a day at 12:00 IST, previous style and new look on alternate days. New look ('queue'): Wed 30 143-pondpin went up; 105-menugap, its stand-in, moved to Mon 11 Jan, Thu 31 106, Sat 2 Jan 114, Mon 4 115, Wed 6 107, Fri 8 116, Sun 10 118. Previous style ('reposts'): Fri 1 Jan 136-badgespill, Sun 3 129-clockhand, Tue 5 108-flipback, Thu 7 111-ringstart, Sat 9 112-photogap. 'Why do people tap Send twice?' (client yes 27 Dec) waits until the TV menu film 138 is out. A day has a row in ONE of the two lists only. Reserve, off the calendar with the films kept: 117-textswell, 128-crookedx (client could not follow it). No new trials are built until this list runs short. OLDER: Client 24 Dec 2026: each day has one main reel, one PREVIOUS-STYLE trial and one NEW-LOOK trial. 'queue' = the new-look trial at 'clock' (17:30 IST up to Sun 27 Dec); a queue entry's own 'at' wins over 'clock', and every queue entry from Mon 28 Dec takes \"at\": \"13:00\" (client 24 Dec: uploads between 12 and 2 PM on every channel; 17:30 is only for the first days), app key trial:<day>. 'reposts' = the previous-style trial at its own 'at' (12:00 IST from Fri 25 Dec; Thu 24 Dec 13:00 by his approval), app key trial:<day>-r: a winner repost (kind winner) or a new reel in the previous style (kind experiment). At most one entry per day in each list. Both go out as Instagram trials, each only on his approval in the app. New-look entries come from the thread 'Make daily new-look web trials' when their final is done: Fri 25 timetable, Sat 26 dropdown, Sun 27 and Mon 28 still to be picked; no good enough reel = that day's new-look slot stays empty. 'since' (ISO time) on an entry = the moment this reel took over a slot that held another one: the app ignores any approval on that slot from before it. Set it for the queue entries of 25, 26, 27 and 28 Dec too (those slots held other trials).",
+  "slots": "FRI 1 JAN 2027 (client: web goes back to its clean shape, wins over the rest of this note): Tue 5 Jan 155-pricetorn (until approved 108-flipback), Fri 8 Jan 111-ringstart until a new clean trial is finished, Sun 10 Jan 118-pricetear until a new clean trial is finished (same story as 155, so it should not run). 164-waits, 154-duckbus and 116-popupx have no day. New trials: one question, one plain screen, one visible fault, one short fix. FROM THU 31 DEC (client 30 Dec 13:29, wins over the rest of this note): ONE web trial a day at 12:00 IST, one day a film from the outside list of ideas, the next day one made with the research method of a creator the client shared. Thu 31 144-splitstars, Fri 1 163 (five tab bars; until it is finished 148-noheads holds the day), Sat 2 146-cartbar, Sun 3 162 (Chrome's tabs; until then 129-clockhand), Mon 4 145-cutdot, Tue 5 164 (five waits; until then 108-flipback), Wed 6 147-cookiebar, then on in the same rhythm; 148, 153, 154, 155 are reserves. FIRST: 30 Dec to 4 Jan (client 29 Dec: 'Let's start with this trial starting tomorrow') six new trials from an outside list of ideas take the days, each once its film is ready: pondpin, split stars, cut dot, delivery bar, cookie bar, share menu. The trial planned before stays that day's stand-in (standsIn) until the new one is approved, and only then moves to a later day. FROM WED 30 DEC (client 29 Dec 2026, wins over the rest of this note): ONE web trial a day at 12:00 IST, previous style and new look on alternate days. New look ('queue'): Wed 30 143-pondpin went up; 105-menugap, its stand-in, moved to Mon 11 Jan, Thu 31 106, Sat 2 Jan 114, Mon 4 115, Wed 6 107, Fri 8 116, Sun 10 118. Previous style ('reposts'): Fri 1 Jan 136-badgespill, Sun 3 129-clockhand, Tue 5 108-flipback, Thu 7 111-ringstart, Sat 9 112-photogap. 'Why do people tap Send twice?' (client yes 27 Dec) waits until the TV menu film 138 is out. A day has a row in ONE of the two lists only. Reserve, off the calendar with the films kept: 117-textswell, 128-crookedx (client could not follow it). No new trials are built until this list runs short. OLDER: Client 24 Dec 2026: each day has one main reel, one PREVIOUS-STYLE trial and one NEW-LOOK trial. 'queue' = the new-look trial at 'clock' (17:30 IST up to Sun 27 Dec); a queue entry's own 'at' wins over 'clock', and every queue entry from Mon 28 Dec takes \"at\": \"13:00\" (client 24 Dec: uploads between 12 and 2 PM on every channel; 17:30 is only for the first days), app key trial:<day>. 'reposts' = the previous-style trial at its own 'at' (12:00 IST from Fri 25 Dec; Thu 24 Dec 13:00 by his approval), app key trial:<day>-r: a winner repost (kind winner) or a new reel in the previous style (kind experiment). At most one entry per day in each list. Both go out as Instagram trials, each only on his approval in the app. New-look entries come from the thread 'Make daily new-look web trials' when their final is done: Fri 25 timetable, Sat 26 dropdown, Sun 27 and Mon 28 still to be picked; no good enough reel = that day's new-look slot stays empty. 'since' (ISO time) on an entry = the moment this reel took over a slot that held another one: the app ignores any approval on that slot from before it. Set it for the queue entries of 25, 26, 27 and 28 Dec too (those slots held other trials).",
   "graduation": "MANUAL",
   "minAgeDays": 14,
   "repeatAfterDays": 45,
@@ -108,6 +108,14 @@
       "standsIn": true
     },
     {
+      "day": "2027-01-01",
+      "at": "12:00",
+      "reel": "showreel-163-tabbars",
+      "kind": "experiment",
+      "first_line": "Five tab bars, which one is yours? 🍅 Same four dishes, five ways to get to the next one.",
+      "why": "Five tab bars, which one is yours? Research method of a creator the client shared (30 Dec 13:29: the outside list one day, this method the next): pleasant, no fault, made for one person to send to another. Read with 162, 163 and 164 at 48 h"
+    },
+    {
       "day": "2027-01-02",
       "reel": "showreel-114-nightlogo",
       "kind": "experiment",
@@ -118,6 +126,14 @@
       "standsIn": true
     },
     {
+      "day": "2027-01-03",
+      "at": "12:00",
+      "reel": "showreel-162-tabstay",
+      "kind": "experiment",
+      "first_line": "Can you close five tabs without moving the mouse? 🖱️ In Chrome, you can.",
+      "why": "Can you close five tabs without moving the mouse? Research method of a creator the client shared (30 Dec 13:29: the outside list one day, this method the next): pleasant, no fault, made for one person to send to another. Read with 162, 163 and 164 at 48 h"
+    },
+    {
       "day": "2027-01-04",
       "reel": "showreel-115-chatup",
       "kind": "experiment",
@@ -126,6 +142,15 @@
       "at": "12:00",
       "since": "2026-12-29T06:40:00Z",
       "standsIn": true
+    },
+    {
+      "day": "2027-01-05",
+      "at": "12:00",
+      "reel": "showreel-155-pricetorn",
+      "kind": "experiment",
+      "first_line": "Why does this price keep tearing in half? 🍰 24 is on one line, and the euro sign is on the next. 💶",
+      "why": "Rework after the audit of 30 Dec: the price tag is torn from the first picture and a second one tears in the middle, where 118 opened before the tear. No A or B question at the end; read at 48 h",
+      "since": "2027-01-01T03:55:00Z"
     },
     {
       "day": "2027-01-06",
@@ -144,16 +169,8 @@
       "kind": "experiment",
       "first_line": "Why do these buttons look like stairs? 🍔 Even the tomato takes them one step at a time. 🍅",
       "why": "Rework after the audit of 30 Dec: the Add buttons under three burgers hang like stairs from the first picture, where 107 opened almost level. No A or B question at the end; read at 48 h",
-      "since": "2026-12-30T08:03:00Z"
-    },
-    {
-      "day": "2027-01-08",
-      "reel": "showreel-116-popupx",
-      "kind": "experiment",
-      "first_line": "Popup too tall for the phone screen? 🍞 You tap where the X should be, and there is nothing there.",
-      "why": "Experiment 21: the paper look (client 24 Dec: one new-look trial a day). A popup is taller than the phone and its X is stuck under the top bar; with a max-height it rolls up at the bottom until the X is back. Judge at 48 h against the previous-style trials of the days beside it (design/new-look-test.md)",
-      "at": "12:00",
-      "since": "2026-12-29T06:40:00Z"
+      "since": "2026-12-30T08:03:00Z",
+      "standsIn": true
     },
     {
       "day": "2027-01-10",
@@ -346,7 +363,8 @@
       "kind": "experiment",
       "first_line": "Where did everyone's heads go? 📸 The dog looks great, though. 🐶",
       "why": "Our own idea, in place of the share menu, whose first picture showed no fault: a photo app keeps only the middle of a tall family photo and cuts off everyone's heads. Judged apart from the five Muse films. No A or B question at the end; read at 48 h",
-      "since": "2026-12-30T08:03:00Z"
+      "since": "2026-12-30T08:03:00Z",
+      "standsIn": true
     },
     {
       "day": "2027-01-02",
@@ -363,7 +381,8 @@
       "kind": "experiment",
       "first_line": "Clock widget hand swings all the way back at 12? 🕛 For a moment the clock runs backwards, once a lap, every lap.",
       "why": "Experiment one-part (morning audit 28 Dec, kit K19): one big part repeats its fault until the fix; read Tue 5 Jan at 48 h: 55 %+ watched and 35 % or fewer leaving in 3 s = a normal shape (open-items 95)",
-      "since": "2026-12-29T06:40:00Z"
+      "since": "2026-12-29T06:40:00Z",
+      "standsIn": true
     },
     {
       "day": "2027-01-04",
@@ -381,7 +400,8 @@
       "kind": "experiment",
       "first_line": "Coffee card shows its text backwards? ☕ The front should be on top, but you get the back, mirrored.",
       "why": "Finished former main web reel used as the previous-style trial of the day (one trial a day, client 29 Dec); opening words name an everyday thing, no series number. Judge at 48 h against the new-look trials of the days beside it",
-      "since": "2026-12-29T09:15:00Z"
+      "since": "2026-12-29T09:15:00Z",
+      "standsIn": true
     },
     {
       "day": "2027-01-06",
@@ -395,12 +415,19 @@
     {
       "day": "2027-01-07",
       "at": "12:00",
+      "reel": "showreel-170-liststretch",
+      "kind": "experiment",
+      "first_line": "Which of these two phones is frozen? 📱 Neither. Both lists are just at the top.",
+      "why": "Which of these two phones is frozen? Why the iPhone's list stretches at the top. Research method of a creator the client shared (30 Dec 13:29: the outside list one day, this method the next): pleasant, no fault, made for one person to send to another. Read with 162, 163 and 164 at 48 h"
+    },
+    {
+      "day": "2027-01-08",
+      "at": "12:00",
       "reel": "showreel-111-ringstart",
       "kind": "experiment",
       "first_line": "Timer ring filling from the side? ⏲️ You expect it to start at the top, like a clock.",
       "why": "Finished former main web reel used as the previous-style trial of the day (one trial a day, client 29 Dec); opening words name an everyday thing, no series number. Judge at 48 h against the new-look trials of the days beside it",
-      "since": "2026-12-29T09:15:00Z",
-      "standsIn": true
+      "since": "2027-01-01T03:55:00Z"
     },
     {
       "day": "2027-01-09",

@@ -12,7 +12,7 @@ channel. Viewers get no reason to follow. Instagram gives no follows per reel, s
 2. **Follow line**: in the last ~1.6 s the tag turns into "**Follow** for a one-line fix every day". The voice keeps the send line.
    Both come from `scripts/kit/series.js`, added by `scripts/showreel/seek.mjs` to every preview, draft and render of a config with
    `"series": { "n": 92 }` (trials `"series": {}`). Nothing is hand-placed in the scene. `npm run check` requires it on visible web reels from 24 Dec.
-   From Wed 6 Jan 2027 a main film may use "Follow for small details that make apps feel good." instead, in the film and in the caption (coordinator, 29 Dec 2026). Until Tue 5 Jan the test line stays.
+   From Sat 2 Jan 2027 (was Wed 6 Jan; coordinator, 1 Jan: 97 was finished with this line and goes up that day) a main film may use "Follow for small details that make apps feel good." instead, in the film and in the caption (coordinator, 29 Dec 2026). The test ends with the film of Fri 1 Jan; films to Tue 5 Jan that were finished with the test line keep it.
 3. **Caption**: first line stays the hook. The closing lines become
    `Follow for a one-line fix every day.` and `Tomorrow: <tomorrow's web topic in viewer words>` (the day-ahead build knows it; leave the
    Tomorrow line out if tomorrow's reel isn't finished). Keep the yes/no question last. `npm run check` requires "one-line fix" in the caption.
@@ -23,6 +23,9 @@ Main web reels count on from the ~81 posts on the grid: the first main reel post
 Next number = the highest `series.n` in scripts/explainer/*.json + 1 (`node scripts/starter.mjs web <slug>` fills it). Thu 24 main = 82, Fri 25 main = 83.
 A held reel keeps its number for when it posts. Trials carry `"series": {}` (no number). Winner reposts are old videos without the tag and keep their old
 captions.json postOn, so the check skips them.
+
+**Outside this test (30 Dec):** the web trials 163-tabbars (Fri 1 Jan), 162-tabstay (Sun 3) and 164-waits (no day since 1 Jan) end on "Follow for small motions that feel good."
+They show no fault and no fix, so the one-line-fix line would be untrue on them. Leave them out when the tag is judged on Tue 5 Jan.
 
 ## Profile (the client changes it himself)
 - Name field: `One-line web fixes` (searchable)

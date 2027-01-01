@@ -1,11 +1,11 @@
 {
   "workflow": "blender.yml",
-  "posts": "2027-01-02T13:00",
-  "since": "2026-12-27T11:45",
+  "posts": "2027-01-06T13:00",
+  "since": "2026-12-31T00:00",
   "inputs": {
-    "scene": "story_pen",
+    "scene": "story_word",
     "name": "story-17-green-pen",
-    "frames": "720",
+    "frames": "950",
     "samples": "16",
     "parts": "16",
     "at_once": "8",
@@ -13,7 +13,7 @@
   },
   "finish": {
     "name": "story-17-green-pen",
-    "captions": "story_pen.captions.json",
-    "sound": "snd_story_pen.py"
+    "captions": "story_word.captions.json",
+    "sound": "snd_story_word.py"
   }
 }
