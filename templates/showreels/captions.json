@@ -10634,10 +10634,16 @@
  "showreel-story-17-green-pen": {
   "channel": "story",
   "title": "One word was missing",
-  "note": "30 Dec 2026: a new story under the old name; the client sent the first version (The green pen) back on 30 Dec: no emotional anchor. Made by thread 'Run One Last Thing', which sends the video, cover and words. Uploads only on the client's approval in the app. Is this your cat? keeps this day until this film is approved.",
+  "note": "30 Dec 2026: a new story under the old name; the client sent the first version (The green pen) back on 30 Dec: no emotional anchor. Made by thread 'Run One Last Thing', which sends the video, cover and words. Uploads only on the client's approval in the app. Is this your cat? keeps this day until this film is approved. Nobody has listened to it yet: play it with sound.",
   "postOn": "2027-01-06",
   "postAt": "13:00",
-  "hidden": true,
+  "hidden": false,
+  "looked": {
+   "ok": true,
+   "line": "Passed from pictures at two a second: reads clearly without sound, and the ending pays off something set up early. Nobody has listened to it yet: please play it with sound.",
+   "by": "coordinator",
+   "at": "2027-01-01T00:37:00Z"
+  },
   "aiLabel": false,
   "caption": "I cried on the train once.\nThe man opposite gave me his crossword. One word was missing.\n\nA short animated story about two strangers on the same train.\n\nFollow for short stories about people who care and don’t know how to say it.\nWhat is the kindest thing a stranger ever did for you?",
   "concept": "One Last Thing Nº 17: a woman cries on a train and the man opposite turns his crossword to her, one word missing: It gets ... BETTER. It happens every morning, and she thinks he can't finish them, until she sees him rub out a word he had already written. When he sits there in tears himself, she gives him hers.",
@@ -14155,10 +14161,16 @@
  "showreel-story-25-days": {
   "channel": "story",
   "title": "Four hundred days",
-  "note": "31 Dec 2026: made by thread 'Run One Last Thing', which sends the video, cover and words. Uploads only on the client's approval in the app. No date yet.",
-  "postOn": null,
-  "postAt": null,
-  "hidden": true,
+  "note": "31 Dec 2026: made by thread 'Run One Last Thing', which sends the video, cover and words. Uploads only on the client's approval in the app. Look up keeps this day until this film is approved. Nobody has listened to it yet: play it with sound.",
+  "postOn": "2027-01-05",
+  "postAt": "13:00",
+  "hidden": false,
+  "looked": {
+   "ok": true,
+   "line": "Passed from pictures at two a second: reads clearly without sound, and the ending pays off something set up early. Nobody has listened to it yet: please play it with sound.",
+   "by": "coordinator",
+   "at": "2027-01-01T00:37:00Z"
+  },
   "aiLabel": false,
   "caption": "We stopped talking in March.\nBut every night, one picture each. Miss one, and it's back to zero.\n\nA short animated story about two friends who don't talk.\n\nFollow for short stories about people who care and don't know how to say it.\nWho did you stop talking to, and still think about?",
   "concept": "One Last Thing Nº 25: two best friends quarrel (\"You only care about the number\") and stop talking, but each still sends one silent picture a night, because the app counts the days. On day 400 she gives up. At midnight the number falls to zero, and in the middle of the night he knocks at her door with his half of the toast. Day 1.",
