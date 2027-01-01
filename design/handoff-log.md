@@ -8,6 +8,9 @@ Format (at most 6 lines):
 
 
 
+## 2 Jan 2027 ~00:50 IST · Run Turns Out (ongoing) · The tooth film's final drawing
+Scene scripts/blender/tooth.py (movements from tooth_moves.mjs, sound snd_story_tooth.py, words drawn into the pictures). Render: blender.yml, scene tooth, name c3-tooth, 322 frames, 10 samples, 16 parts, 8 at once. sdf.sculpt has a new optional `lim` (no stray spikes); other scenes are unchanged. Not in the app yet.
+
 ## 31 Dec 2026 ~12:50 IST · claude/project-thread-bauu45 · One Last Thing: clearer sounds, and a way to change only a film's sound
 - The listening check read the typing in "k." as horse hooves: the recording has a low thump under every touch. "k.", Four hundred days and One word was missing now use only the light touch, softer steps and a brighter train; no pictures changed.
 - New: Actions -> Scene sound (scripts/showreel/new-sound.sh) puts a new sound on a stored web-scene film without a voice, stops unless the pictures are byte for byte the same, and keeps the result as study/<reel>-newsound. r2.yml promote then puts it in place.
