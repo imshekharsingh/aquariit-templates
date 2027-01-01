@@ -7,7 +7,7 @@ RB=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, RB)
 from lib import *
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 OUT=os.environ.get('BL_OUT','/tmp/w'); os.makedirs(OUT,exist_ok=True); TEX=OUT; HERE=RB+'/story_papa/'
-S=reset(); S.cycles.max_bounces=3; S.render.use_persistent_data=os.environ.get('BL_FAST','1')=='1'; S.view_settings.exposure=.25
+S=reset(); S.cycles.max_bounces=3; S.render.use_persistent_data=False; S.view_settings.exposure=.25
 def ss(t,a,b): u=min(1,max(0,(t-a)/(b-a))); return u*u*(3-2*u)
 def lin(t,a,b): return min(1,max(0,(t-a)/(b-a)))
 mix=lambda a,b,u:a+(b-a)*u
