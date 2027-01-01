@@ -1339,7 +1339,8 @@ function drawToday(box){
     var empty = [], none = [], soon = [];   // soon: a channel that has not started says so once, on today, and is no gap
       // none: the lanes with nothing chosen share one line
     var line = [];   // the day's rows, in his order
-    lanes().forEach(function(L){ if (row && L.id !== row && !(L.kind === 'short' && row === L.ch && k < 2)) return; var its = laneItems(L, d); if (!its.length) { if (row || L.kind === 'short') return;   // the older Shorts ask for nothing: no filter of their own, they stand with their channel's main reels
+    lanes().forEach(function(L){ if (row && L.id !== row && !(L.kind === 'short' && row === L.ch && k < 2)) return; var its = laneItems(L, d); if (!its.length) { if (row || L.kind === 'short') return; if (L.kind === 'main' && CH[L.ch] && CH[L.ch].cadence && CH[L.ch].cadence.length && !cadence(CH[L.ch], d) && igCell(L, null, d).st === 'none') return;   // three films a week (client 1 Jan 2027): a day off is no gap and says nothing
+          // the older Shorts ask for nothing: no filter of their own, they stand with their channel's main reels
         if (L.soon && igCell(L, null, d).st === 'none') { if (k === k0) soon.push(L); return; } if (igCell(L, null, d).st === 'none' && !(L.instagram && !setupOf('setup-ig-' + L.ch)) && igCell(L, null, d).line !== 'Paused') none.push(L); else empty.push(laneRow(L, d, null)); return; }
             its.forEach(function(x){ var o = L.kind !== 'short' && DONE[rkey(x)]; if (!o || o.day === d) line.push([L, x]); }); });
     Object.keys(DONE).forEach(function(q){ var o = DONE[q]; if (under(o.x)) return; var L = lanes().filter(function(l){ return l.id === rowId(o.x); })[0], x = nowDone(q); if (L && o.day === d && x && !line.some(function(z){ return z[0].kind !== 'short' && rkey(z[1]) === q; }) && (!row || row === L.id)) line.push([L, x]); });
