@@ -1,0 +1,158 @@
+{
+ "name": "showreel-174-searchflip",
+ "seek": "scripts/explainer/174-searchflip.html",
+ "style": "Main web reel for Sun 3 Jan: one search screen. The right rows stand, then an older, slower answer replaces them. Aborting the older request keeps the right ones.",
+ "dur": 19.5,
+ "fps": 60,
+ "grain": 4,
+ "vignette": true,
+ "cover": 1.2,
+ "voice": {
+  "text": "Why does your search flip to the wrong results? The right answer shows up, then it's gone. Your app asked twice, and the older answer came last. The fix: abort the old request. Now only the newest answer counts. Works on search, filters and maps.",
+  "voice": "af_heart",
+  "speed": 0.86,
+  "gap": [
+   0.5,
+   0.55,
+   0.6,
+   0.6,
+   0.5
+  ]
+ },
+ "caption": "You type \"cat\" and the right results show up. A moment later they flip to something else, and nobody touched anything 🐈\n\nYour app asks after every letter. The answer for \"ca\" was slow, so it landed after the one for \"cat\" and replaced it. (\"ca\" finds its most popular hits first. Here, those are all for cars.)\n\nCancel the older request before you start a new one. JS:\n\nlet ctrl;\n\nasync function search(text) {\n  ctrl?.abort();\n  ctrl = new AbortController();\n  try {\n    const res = await fetch('/search?q=' + encodeURIComponent(text), { signal: ctrl.signal });\n    show(await res.json());\n  } catch (err) {\n    if (err.name !== 'AbortError') throw err;\n  }\n}\n\nshow is your own function that draws the list. The catch is there because a cancelled request throws an error, and that one you can ignore.\n\nWaiting a moment while people type makes this rarer, but doesn't stop it. Your server may still finish the old request; the page just ignores it.\n\nWorks in every major browser.\n\nSource: MDN, AbortController.\n\nFollow for small details that make apps feel good.\nWhere have you seen results flip like this? 👇",
+ "keywords": [
+  "abortcontroller",
+  "javascript fetch",
+  "search as you type",
+  "autocomplete bug",
+  "cancel fetch request",
+  "web development",
+  "javascript"
+ ],
+ "hashtags": [
+  "#javascript",
+  "#webdev",
+  "#frontend",
+  "#uidesign",
+  "#coding"
+ ],
+ "sources": [
+  {
+   "url": "https://developer.mozilla.org/en/docs/Web/API/AbortController",
+   "note": "abort() stops the fetch and the reading of its answer; in all browsers since March 2019"
+  },
+  {
+   "url": "https://forum.kirupa.com/t/why-does-my-debounced-async-search-sometimes-show-older-results/680503",
+   "note": "builders ask exactly this; a pause while typing does not stop an older answer from landing last"
+  }
+ ],
+ "series": {
+  "label": "A SEARCH BOX",
+  "hot": "#ffb547",
+  "follow": "small details that make apps feel good",
+  "end": 3.6
+ },
+ "qa": {
+  "subject": [
+   22,
+   240,
+   518,
+   800
+  ],
+  "palette": {
+   "look": "none",
+   "ground": [
+    "#0a0d14",
+    "#1c2c38"
+   ],
+   "lead": "#ffb547",
+   "support": [
+    "#18222e",
+    "#2b3a50",
+    "#f2dfb6"
+   ],
+   "text": "#f6f2ea",
+   "hot": "#ff6656"
+  },
+  "focus": {
+   "demo": [
+    22,
+    240,
+    518,
+    800
+   ],
+   "subject": [
+    22,
+    240,
+    518,
+    800
+   ],
+   "from": 3,
+   "to": 11
+  },
+  "edges_ok": []
+ },
+ "max_len": 25,
+ "sound": "real",
+ "capture": {
+  "noGpu": true
+ },
+ "calm": {
+  "dur": 19.462,
+  "beats": [
+   [
+    0,
+    9.945,
+    "the right rows stand, then flip to the wrong ones"
+   ],
+   [
+    9.945,
+    12.854000000000001,
+    "the fix: abort the old request"
+   ],
+   [
+    12.854000000000001,
+    19.462,
+    "the right rows stay"
+   ]
+  ],
+  "steps": [
+   [
+    0,
+    9.945,
+    "loop"
+   ],
+   [
+    9.945,
+    12.854000000000001
+   ],
+   [
+    12.854000000000001,
+    19.462,
+    "loop"
+   ]
+  ],
+  "moves": [
+   [
+    0,
+    1,
+    "the rows flip"
+   ],
+   [
+    5.9079999999999995,
+    9.258,
+    "two bars: ca and cat"
+   ],
+   [
+    10.345,
+    11.325000000000001,
+    "the code is typed"
+   ],
+   [
+    12.954,
+    14.341,
+    "the old bar stops, the cat rows stay"
+   ]
+  ]
+ }
+}

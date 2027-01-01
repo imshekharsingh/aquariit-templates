@@ -15510,18 +15510,17 @@
    "by": "coordinator 28 Dec 19:20 IST (frames)",
    "at": "2026-12-28T13:50:29Z"
   },
-  "askNote": "New reel. It corrects our November tip, and the caption says so. The 40 px comes from the test on your iPhone. Please play it with sound: nobody has listened to it yet.",
-  "standsInFor": "showreel-152-thumbmiss"
+  "askNote": "New reel. It corrects our November tip, and the caption says so. The 40 px comes from the test on your iPhone. Please play it with sound: nobody has listened to it yet."
  },
  "showreel-152-thumbmiss": {
   "channel": "web",
-  "postOn": "2027-01-05",
-  "postAt": "20:30",
-  "hidden": false,
+  "postOn": "2027-01-20",
+  "postAt": "14:00",
+  "hidden": true,
   "caption": "You tap Book, and you call the hotel instead 📱 It isn't your thumb. While you scroll, the browser's bar shrinks, and on many pages the photo at the top grows into the free space. Everything at its foot jumps down, just as you tap.\n\nOn the iPhone we tested, the button moved 40 px in one jump.\n\nIf you built it, one value fixes it. The usual height for a full-screen photo is 100dvh, and it follows the bar. This one ignores it:\n\n.photo {\n  height: 100svh;\n}\n\nIn the same test the button moved 0 px. The trade: once the bar is small, a strip of the next section shows below your photo.\n\nIn November we told you to use 100dvh. For a photo with buttons on it, we'd pick svh now.\n\nWorks in every major browser.\n\nSource: MDN, viewport units.\n\nFollow for a one-line fix every day.\nWhat did you last tap by accident? 👇",
   "aiLabel": false,
-  "about": "On a hotel page the browser's bar shrinks while you scroll, the Book button jumps down 40 px and the thumb taps Call. Fix: height 100svh instead of 100dvh. Main web reel for Tue 5 Jan.",
-  "concept": "Main web reel Tue 5 Jan, one real 3D object: a phone on a train table at night, lamps passing outside. The Book button jumps from under the thumb, the thumb hits Call and the hotel rings; one value later the button stays and the room is booked.",
+  "about": "On a hotel page the browser's bar shrinks while you scroll, the Book button jumps down 40 px and the thumb taps Call. Fix: height 100svh instead of 100dvh. A spare main web reel, no day for now.",
+  "concept": "Spare main web reel, one real 3D object: a phone on a train table at night, lamps passing outside. The Book button jumps from under the thumb, the thumb hits Call and the hotel rings; one value later the button stays and the room is booked.",
   "hashtags": [
    "#css",
    "#webdev",
@@ -15553,7 +15552,7 @@
   "cover": {
    "image": "scripts/cover/art/showreel-152-thumbmiss.jpg"
   },
-  "askNote": "This is the one to approve for Tuesday 5 Jan: the thumb misses Book and calls the hotel. The older film for this day (100dvh) only goes up if you approve that one and not this. Please play it with sound: nobody has listened to it yet.",
+  "askNote": "A spare, no day for now.",
   "looked": {
    "ok": true,
    "line": "Coordinator, 30 Dec 2026, 9:11 AM IST: looked at the finished film, one picture a second plus the opening frames. Pictures and words pass. Sound judged by the thread's meters only, nobody has listened.",
@@ -19296,5 +19295,47 @@
    "by": "coordinator",
    "at": "2026-12-31T16:19:39Z"
   }
+ },
+ "showreel-174-searchflip": {
+  "channel": "web",
+  "postOn": "2027-01-03",
+  "postAt": "20:30",
+  "hidden": true,
+  "caption": "You type \"cat\" and the right results show up. A moment later they flip to something else, and nobody touched anything 🐈\n\nYour app asks after every letter. The answer for \"ca\" was slow, so it landed after the one for \"cat\" and replaced it. (\"ca\" finds its most popular hits first. Here, those are all for cars.)\n\nCancel the older request before you start a new one. JS:\n\nlet ctrl;\n\nasync function search(text) {\n  ctrl?.abort();\n  ctrl = new AbortController();\n  try {\n    const res = await fetch('/search?q=' + encodeURIComponent(text), { signal: ctrl.signal });\n    show(await res.json());\n  } catch (err) {\n    if (err.name !== 'AbortError') throw err;\n  }\n}\n\nshow is your own function that draws the list. The catch is there because a cancelled request throws an error, and that one you can ignore.\n\nWaiting a moment while people type makes this rarer, but doesn't stop it. Your server may still finish the old request; the page just ignores it.\n\nWorks in every major browser.\n\nSource: MDN, AbortController.\n\nFollow for small details that make apps feel good.\nWhere have you seen results flip like this? 👇",
+  "aiLabel": false,
+  "about": "You type cat, the right results show up, then an older, slower answer replaces them. Aborting the older request keeps the right ones. Main web reel for Sun 3 Jan.",
+  "concept": "Main web reel Sun 3 Jan, one search screen from the first frame to the last. Three cat rows flip to car rows; two bars show that the older request came back last; with abort() the cat rows stay.",
+  "cover": {
+   "image": "scripts/cover/art/showreel-174-searchflip.jpg"
+  },
+  "hashtags": [
+   "#javascript",
+   "#webdev",
+   "#frontend",
+   "#uidesign",
+   "#coding"
+  ],
+  "keywords": [
+   "abortcontroller",
+   "javascript fetch",
+   "search as you type",
+   "autocomplete bug",
+   "cancel fetch request",
+   "web development",
+   "javascript"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a search box and its three results",
+   "hookType": "question",
+   "lengthS": 20,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.4
+  },
+  "askNote": "New film for Sunday 3 Jan: one search screen, one fault, one fix, like our best ones. The bike computer only goes up if you do not approve this one. Please play it with sound."
  }
 }

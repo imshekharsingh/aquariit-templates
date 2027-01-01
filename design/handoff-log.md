@@ -14,6 +14,8 @@ Format (at most 6 lines):
 
 ## 1 Jan 2027 ~9:50 AM IST · claude/project-thread-bauu45 · One Last Thing: three films a week, Wed, Fri and Sun
 - The client asked for quality over quantity. Days, 1 PM: Sun 3 Jan heating (The gate for two stands in), Wed 6 Is this your cat?, Fri 8 Grandad, Sun 10 the red glove. Every other finished film is hidden and has no day; this replaces the days in the entry below.
+## 1 Jan 2027 ~10:00 AM IST · claude/project-thread-oy02ej · Web: new film 174 (search box) queued for Sun 3 Jan; 152 has no day
+- 174: one search screen, the right rows flip to the wrong ones because an older request answers last; fix AbortController, run in Chromium 159 and WebKitGTK 2.52. Rough film passed by the coordinator. Hidden until its finished film is passed; 130 (approved) keeps Sunday until then. 152 (3D phone) steps back, 122 is Tuesday's film for now; 124 and 110 are planned for Tue 5 and Wed 6 Jan. 110: the small knock after each menu slide is gone (it read as footsteps); its stored film needs the Scene sound run.
 
 ## 1 Jan 2027 ~10 AM IST · thread "Studio app (ongoing)" · "To do by hand" on Today
 - One card on Today: comments to post and up to five accounts to follow (one channel a day, src/follows.js `day()`), each item with Done and Undo; the card goes when both are done. The whole account list stays under Growth. /api/says now also answers `follows` (at most 120 rows read more per call). A new thing to do by hand = one more line in that card.

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=540, initial-scale=1">
+<title>Why does your search flip to the wrong results?</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Inter:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* @webin20sec main web reel 174: "Why does your search flip to the wrong results?" One phone screen: the right rows stand, then an older, slower answer replaces them.
+   Cancelling the older request (AbortController) keeps the right ones. Ran in Chromium 159 and in Safari's engine. Every frame a pure function of t. */
+:root{--ink:#0a0d14;--paper:#f6f2ea;--dim:#a7a9b4;--acc:#ffb547;--red:#ff6656;--f:'Bricolage Grotesque',system-ui,sans-serif;--m:'JetBrains Mono',ui-monospace,monospace;--u:'Inter',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:var(--paper);font-family:var(--f);-webkit-font-smoothing:antialiased}
+.a{position:absolute}
+#world{inset:0;transform-origin:270px 238px}
+body::before{content:"";position:absolute;inset:0;background:radial-gradient(110% 52% at 50% 46%,#1c2c38,#0a0d14)}
+#hook{left:28px;top:131px;font-weight:800;font-size:43px;line-height:1.04;letter-spacing:-.028em;font-variation-settings:'wdth' 95,'opsz' 96}
+#hook .ln{display:block;white-space:nowrap}#hook .ln > span{display:inline-block}#hook .acc{color:var(--acc)}
+#cap{left:28px;right:28px;top:131px;text-wrap:balance;font:700 41px/1.06 var(--f);font-variation-settings:'opsz' 48,'wdth' 95;letter-spacing:-.02em}
+#cap span{display:inline-block;margin-right:.24em}
+#dev{left:22px;top:240px;width:496px;height:546px;border-radius:38px;background:#18222e;box-shadow:0 0 0 2px #3b4a5e,0 30px 80px rgba(0,0,0,.7)}
+#box{position:absolute;left:16px;top:16px;width:464px;height:84px;border-radius:26px;background:#0d141d;box-shadow:inset 0 0 0 3px #50627c;font:700 44px/82px var(--u);letter-spacing:-.01em;padding-left:84px}
+#box svg{position:absolute;left:24px;top:22px;width:40px;height:40px}#car{display:inline-block;width:4px;height:44px;border-radius:2px;background:var(--acc);vertical-align:-8px;margin-left:5px}
+.r{position:absolute;left:16px;width:464px;border-radius:24px;background:#2b3a50;font:700 36px/1 var(--u);letter-spacing:-.015em;overflow:hidden}
+.r svg{position:absolute;left:22px;top:50%;width:74px;height:74px;margin-top:-37px}.r span{position:absolute;left:122px;top:50%;margin-top:-19px;white-space:nowrap}
+.r.c{background:#f2dfb6;color:#17130a}.r.e{background:#1f2b3b}
+#st{position:absolute;left:16px;bottom:12px;width:464px;height:128px}
+.b{position:absolute;left:0;width:464px;height:62px;font:700 40px/62px var(--u);letter-spacing:-.01em}.b u{text-decoration:none;position:absolute;left:8px}.b s{position:absolute;left:92px;top:18px;width:196px;height:26px;border-radius:13px;background:#0d141d;overflow:hidden}.b s i{position:absolute;left:0;top:0;height:26px;border-radius:13px}.b em{position:absolute;left:304px;font-style:normal;font-size:37px;white-space:nowrap}
+#ch{position:absolute;left:16px;bottom:30px;width:464px;height:84px;display:flex;gap:12px}#ch i{flex:1;border-radius:22px;text-align:center;font:700 33px/84px var(--u);font-style:normal;background:#2b3a50}
+#deck i{position:absolute;left:14px;top:19px;width:52px;height:27px;border-radius:8px;background:#3a4560;font:700 18.5px/27px var(--u);font-style:normal;text-align:center;color:#f6f2ea}#deck #t2{top:52px}
+#deck{left:22px;top:672px;width:496px;height:128px;border-radius:22px;background:linear-gradient(180deg,#20242f,#161922);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 0 0 1px rgba(255,255,255,.05),0 22px 44px rgba(0,0,0,.6)}
+#cd{position:absolute;inset:0;padding:15px 0 0 76px;font:700 20px/33px var(--m);letter-spacing:-.02em;white-space:pre;color:var(--dim)}#cd b{font-weight:700;color:var(--acc)}
+</style>
+</head>
+<body>
+<div id="world" class="a"><div id="dev" class="a" data-subject data-ui><div id="box"><svg viewBox="0 0 40 40" fill="none" stroke="#a9b8cc" stroke-width="4.5" stroke-linecap="round"><circle cx="17" cy="17" r="11"/><path d="M25.500 25.500L35 35"/></svg><span id="q"></span><b id="car"></b></div><div id="rows"></div>
+<div id="st"><div class="b" style="top:0"><u>ca</u><s><i id="b0"></i></s><em id="e0"></em></div><div class="b" style="top:64px"><u>cat</u><s><i id="b1"></i></s><em id="e1"></em></div></div><div id="ch"><i>Search</i><i>Filters</i><i>Maps</i></div></div></div>
+<div id="hook" class="a" data-hook><span class="ln"><span>Why</span> <span>does</span> <span>your</span> <span>search</span></span><span class="ln"><span class="acc">flip</span> <span>to</span> <span>the</span> <span>wrong</span> <span>results?</span></span></div>
+<div id="deck" class="a"><i id="t1">JS</i><div id="cd"></div></div>
+<div id="cap" class="a" data-subs data-band></div>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var cl = function(v){ return v < 0 ? 0 : v > 1 ? 1 : v; }, P = function(t, a, b){ return cl((t - a) / (b - a)); }, mix = function(a, b, k){ return a + (b - a) * k; };
+  var win = function(t, a, b){ return Math.min(P(t, a - .15, a), 1 - P(t, b, b + .15)); }, out = function(k){ return 1 - Math.pow(1 - k, 3); }, io = function(k){ return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; };
+  var TEXT = "Why does your search flip to the wrong results? The right answer shows up, then it's gone. Your app asked twice, and the older answer came last. The fix: abort the old request. Now only the newest answer counts. Works on search, filters and maps.";
+  var WORDS = [], DUR = 20, LEAD = .15, HOOK_N = 9;
+  (function(){ var t = .2; TEXT.split(/\s+/).forEach(function(w){ var d = .14 + w.length * .03; WORDS.push({ w: w, s: t, e: t + d }); t += d + (/[.?:,;]$/.test(w) ? .5 : .06); }); })();
+  var norm = function(w){ return w.toLowerCase().replace(/[^a-z0-9]/g, ''); };
+  function at(word, nth){ var n = nth || 1; for (var i = 0; i < WORDS.length; i++) if (norm(WORDS[i].w) === word && --n === 0) return WORDS[i].s - LEAD; return 99; }
+  function align(){ var T = TEXT.split(/\s+/), j = 0;
+    WORDS.forEach(function(w){ w.d = w.w; for (var k = j; k < Math.min(T.length, j + 4); k++) if (norm(T[k]) === norm(w.w)) { w.d = T[k]; j = k + 1; break; } }); }
+  var PIC = ['<ellipse cx="24" cy="30" rx="21" ry="12" fill="#a8643a"/><ellipse cx="24" cy="25" rx="21" ry="12" fill="#d98a52"/><ellipse cx="24" cy="25" rx="13.500" ry="6.500" fill="#fff3dd"/>',
+    '<path d="M6 21h36l4 17a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="#3f7fd6"/><ellipse cx="24" cy="21" rx="18" ry="7" fill="#2a5ca6"/><ellipse cx="24" cy="20" rx="14" ry="5" fill="#8a5230"/><circle cx="17" cy="19" r="2.600" fill="#b9773f"/><circle cx="25" cy="18" r="2.600" fill="#b9773f"/><circle cx="31" cy="20" r="2.600" fill="#b9773f"/>',
+    '<path d="M4 24c8-13 21-13 29 0-8 13-21 13-29 0z" fill="#e0574b"/><path d="M31 24l13-10v20z" fill="#b8413a"/><circle cx="13" cy="21.500" r="2.600" fill="#fff"/><path d="M20 16c3 5 3 11 0 16" stroke="#b8413a" stroke-width="2.600" fill="none"/>',
+    '<circle cx="24" cy="24" r="21" fill="#10151f"/><circle cx="24" cy="24" r="13" fill="#b9c5d8"/><circle cx="24" cy="24" r="4" fill="#4f5d75"/><path d="M24 13v7M24 28v7M13 24h7M28 24h7" stroke="#4f5d75" stroke-width="3.500"/>',
+    '<path d="M15 4h15a5 5 0 0 1 5 5l2 19H13L11 9a5 5 0 0 1 4-5z" fill="#8796ad"/><rect x="8" y="28" width="33" height="12" rx="6" fill="#62718a"/><path d="M18 11h10l1 11H19z" fill="#62718a"/>',
+    '<path d="M9 5h30l4 38H5z" fill="#62718a"/><path d="M14 12h20M13 20h22M12 28h24M11 36h26" stroke="#9fb0c8" stroke-width="3" stroke-linecap="round"/>'];
+  var NM = ['Cat bed', 'Cat bowl', 'Cat toy', 'Car wheel', 'Car seat', 'Car mat'];
+  $('rows').innerHTML = [0, 1, 2].map(function(i){ return '<div class="r" id="r' + i + '"></div>'; }).join('');
+  var A = {}, PH = [], EV = [], TY = [], RUN = [];
+  function anchors(){
+    align();
+    A = { leave: WORDS[HOOK_N].s - LEAD - .5, shows: at('shows'), gone: at('gone'), app: at('app') - .3, twice: at('twice'), last: at('last'), fix: at('the', 4) - .05, now: at('now') - .1, newest: at('newest'), works: at('works'), end: WORDS[WORDS.length - 1].e };
+    A.fix = at('fix') - .25; A.code = A.fix + .3;
+    // typing runs: [clear, c, a, t] and what the list shows: [time, 0 none | 1 cats | 2 cars]
+    var r2 = A.leave - .3, r3 = A.app + .15, r4 = A.now - .35;
+    TY = [[r2, r2 + .16, r2 + .3, r2 + .46], [r3, r3 + .3, r3 + .5, r3 + .95], [r4, r4 + .16, r4 + .32, r4 + .66]];
+    EV = [[0, 1], [.7, 2], [r2, 0], [Math.min(r2 + .85, A.shows), 1], [A.gone + .12, 2], [r3, 0], [A.twice + .25, 1], [A.last + .1, 2], [r4, 0], [r4 + 1.18, 1]];
+    RUN = [[TY[1][2], A.last + .1, TY[1][3], A.twice + .25, 0], [TY[2][2], TY[2][2] + 1.9, TY[2][3], r4 + 1.18, 1]];
+    DUR = Math.min(25.9, Math.max(15, A.end + 1)); window.DURATION = DUR;
+    window.COVER = 1.2;
+    window.HOLDS = [[DUR - 1, DUR, 'keep frame: the cat rows stand, the code stays']];
+    PH = []; var cur = [];
+    WORDS.forEach(function(w, i){ cur.push(i); if (/[.?!]$/.test(w.d) || i === WORDS.length - 1) {
+      if (cur.length > 7) { var part = []; cur.forEach(function(j, kk){ part.push(j); if (/[,;:]$/.test(WORDS[j].d) && part.length > 3 && kk < cur.length - 2) { PH.push(part); part = []; } }); PH.push(part); }
+      else PH.push(cur);
+      cur = []; } });
+    window.CALM = { dur: DUR, beats: [[0, A.fix - .1, 'the right rows stand, then flip to the wrong ones'], [A.fix - .1, A.now - .1, 'the fix: abort the old request'], [A.now - .1, DUR, 'the right rows stay']],
+      steps: [[0, A.fix - .1, 'loop'], [A.fix - .1, A.now - .1], [A.now - .1, DUR, 'loop']],
+      moves: [[0, 1, 'the rows flip'], [A.app, A.last + .5, 'two bars: ca and cat'], [A.code, A.code + .98, 'the code is typed'], [A.now, A.newest + .6, 'the old bar stops, the cat rows stay']] };
+    buildCues();
+  }
+  function typed(t){ var s = 'cat'; TY.forEach(function(q){ if (t >= q[0]) s = t >= q[3] ? 'cat' : t >= q[2] ? 'ca' : t >= q[1] ? 'c' : ''; }); return s; }
+  function code(t){ var L = ['ctrl?.', 'abort();', '\nctrl = new ', 'AbortController', '();\nfetch(url, { ', 'signal: ctrl.signal', ' })'], n = 90 * P(t, A.code, A.code + 1), o = '';
+    L.forEach(function(p, i){ var c = p.slice(0, Math.max(0, Math.floor(n))); n -= p.length; o += i === 1 || i === 3 || i === 5 ? '<b>' + c + '</b>' : c; }); return o; }
+  function bar(i, w, col, txt, tc){ var e = $('b' + i); e.style.width = (w * 100).toFixed(1) + '%'; e.style.background = col; $('e' + i).textContent = txt; $('e' + i).style.color = tc; }
+  var last = '';
+  function seek(t){
+    t = Math.max(0, t);
+    var gone = io(P(t, A.leave, A.leave + .3));
+    $('hook').style.opacity = 1 - gone; $('hook').style.transform = 'translateY(' + (-gone * 24) + 'px)';
+    var e = EV[0], pv = 1; EV.forEach(function(q){ if (t >= q[0]) { pv = e[1]; e = q; } });
+    var u = t - e[0], k = io(P(t, A.app - .1, A.app + .3)), H = mix(130, 86, k), G = mix(11, 9, k), show = e[1], red = show === 2 ? 1 - P(u, .9, 1.2) : 0, pop = e[0] > 0 && show ? 1 - out(P(u, 0, .24)) : 0;
+    for (var i = 0; i < 3; i++) { var r = $('r' + i), key = show ? (show - 1) * 3 + i : -1;
+      if (r.dataset.k !== String(key)) { r.dataset.k = key; r.className = 'r ' + (show === 1 ? 'c' : show ? '' : 'e'); r.innerHTML = show ? '<svg viewBox="0 0 48 48">' + PIC[key] + '</svg><span>' + NM[key] + '</span>' : ''; }
+      r.style.top = (116 + (H + G) * i).toFixed(2) + 'px'; r.style.height = H.toFixed(2) + 'px';
+      r.style.transform = 'scale(' + (1 + .022 * pop).toFixed(4) + ')'; r.style.outline = red > .01 ? '4px dashed rgba(255,102,86,' + red.toFixed(2) + ')' : 'none'; r.style.outlineOffset = '-4px'; }
+    $('q').textContent = typed(t); $('car').style.opacity = (t * 1.6) % 1 < .6 ? 1 : 0;
+    // the two requests
+    var R = t >= TY[2][0] ? RUN[1] : RUN[0], stop = R[4], w0 = P(t, R[0], R[1]), cut = P(R[2] + .1, R[0], R[1]), dead = stop && t >= R[2] + .1;
+    if (dead) w0 = cut;
+    var w1 = P(t, R[2], R[3]);
+    bar(0, w0, dead ? '#66758c' : w0 >= 1 ? '#ff6656' : '#6f93d8', dead ? 'aborted' : w0 >= 1 ? 'last' : '', dead ? '#a9b8cc' : '#ff8b7e');
+    bar(1, w1, '#ffb547', w1 >= 1 ? (stop ? 'stays' : 'first') : '', '#ffb547');
+    var chp = P(t, A.works - .1, A.works + .2); $('st').style.opacity = (k * (1 - P(chp, 0, .5))).toFixed(2); $('ch').style.opacity = P(chp, .5, 1).toFixed(2);
+    [at('search', 2), at('filters'), at('maps')].forEach(function(q, i){ var c = $('ch').children[i], on = P(t, q, q + .18); c.style.background = on > .5 ? '#ffb547' : '#2b3a50'; c.style.color = on > .5 ? '#1b1406' : '#f6f2ea'; c.style.transform = 'scale(' + (1 + .05 * Math.sin(Math.PI * P(t, q, q + .3))).toFixed(3) + ')'; });
+    var z = 1 - .215 * io(P(t, A.code - .4, A.code + .1));
+    $('world').style.transform = 'translate(' + (.9 * Math.sin(t * .9)).toFixed(3) + 'px,' + (1.1 * Math.sin(t * .7 + 1)).toFixed(3) + 'px) scale(' + z.toFixed(4) + ')';
+    var dIn = out(P(t, A.code - .1, A.code + .2)), dk = $('deck'); dk.style.opacity = dIn; dk.style.transform = 'translateY(' + ((1 - dIn) * 20).toFixed(1) + 'px)';
+    $('cd').innerHTML = code(t);
+    var ph0 = null;
+    for (var i = 0; i < PH.length; i++) { if (t >= WORDS[PH[i][0]].s - LEAD - .05 && (i === PH.length - 1 || t < WORDS[PH[i + 1][0]].s - LEAD - .05)) ph0 = PH[i]; }
+    var html = '';
+    if (ph0 && ph0[0] >= HOOK_N && t >= A.leave + .3)
+      ph0.forEach(function(j){ var w = WORDS[j], on = t >= w.s - LEAD, kk = out(P(t, w.s - LEAD, w.s - LEAD + .2));
+        html += '<span style="opacity:' + (on ? 1 : 0) + ';transform:translateY(' + (1 - kk) * 12 + 'px);color:' + (/^(gone\.|older|last\.|abort|newest|counts\.)$/i.test(w.d) ? 'var(--acc)' : 'var(--paper)') + '">' + w.d.replace(/</g, '') + '</span>'; });
+    $('cap').innerHTML = html;
+  }
+  window.setVoice = function(v){ if (v && v.words && v.words.length) { WORDS = v.words; anchors(); } };
+  // sound: a paper swish when the page slides, soft ticks as sizes pass, a thud at the list's end, keys for the code
+  function buildCues(){
+    var Q = [], c;
+    EV.forEach(function(q, i){ if (i && q[1] === 2) Q.push({ t: q[0], k: 'thud', g: .28 }); if (i && q[1] === 1) Q.push({ t: q[0], k: 'tap', g: .24 }); });
+    TY.forEach(function(q, n){ [1, 2, 3].forEach(function(j){ Q.push({ t: q[j], k: 'tick', take: j % 2 ? 'key1' : 'key2', g: .15, p: n + j }); }); });
+    Q.push({ t: TY[2][3] + .12, k: 'snap', g: .2 });
+    for (c = 0; c < 8; c++) Q.push({ t: A.code + .05 + c * .12, k: 'tick', take: c % 2 ? 'key2' : 'key1', g: .1, p: (c * 5) % 7 });
+    [at('search', 2), at('filters'), at('maps')].forEach(function(q, i){ Q.push({ t: q, k: 'tap', g: .15, p: i * 2 }); });
+    Q.forEach(function(q){ q.t = Math.max(0, q.t - .04); });
+    Q.sort(function(a, b){ return a.t - b.t; });
+    window.CUES = { dur: DUR, cues: Q, mix: { fx_db: -10 }, bed: { bpm: 240 / (DUR / 8), origin: 0, gain: .3, chords: [[45, 57, 64, 67, 71], [41, 57, 60, 64, 69], [43, 55, 62, 67, 71], [40, 55, 59, 64, 67]] } };
+  }
+  window.seek = seek; window.render = seek; window.DURATION = DUR;
+  document.fonts.load("800 72px 'Bricolage Grotesque'").then(function(){ return document.fonts.load("700 22px 'JetBrains Mono'"); }).then(function(){ return document.fonts.load("700 94px Inter"); }).then(function(){ return Promise.all([document.fonts.ready].concat([].map.call(document.images, function(m){ return m.decode(); }))); })
+    .then(function(){ window.ELEMENT_SOUND = true; [].forEach.call(document.body.children, function(c){ if (!/^(SCRIPT|STYLE)$/.test(c.tagName)) c.setAttribute('data-sfx', 'tree'); });
+      anchors(); seek(+(new URLSearchParams(location.search).get('t') || 0)); document.documentElement.dataset.ready = 1; });
+})();
+</script>
+</body>
+</html>
