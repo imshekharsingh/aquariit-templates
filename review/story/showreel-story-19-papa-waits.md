@@ -1,4 +1,4 @@
-# Review: showreel-story-19-papa-waits (story, postOn 2027-01-10 postAt 13:00 IST)
+# Review: showreel-story-19-papa-waits (story, no date yet)
 
 IDEA: Papa never waits up. At 1:20 he is asleep beside three cups; his daughter's key turns and he hides behind a newspaper, upside down. "Just reading." She turns it round and kisses his head. Then one night he goes out, and the upside-down paper in his chair is hers.
 STEP: finished film stored and looked at from start to end (28 Dec, 19:20 IST); 756 frames, -15.1 LUFS, peak -1.8 dB. It waits for the client's approval for Sun 10 Jan 13:00; "Eaten?" is now a spare without a date.
@@ -13,5 +13,5 @@ NOBODY HAS LISTENED TO THIS REEL. Its sound was placed and checked on meters onl
 7. Voice: PASS: no narrator, so nothing to pace; every on-screen line fits its time (1.7 s or more for two or three words)
 8. Sound: PASS: placed recordings only: a clock, keys, the door, newspaper, steps, a cup, cloth, a snore, and a soft live piano at the kiss and at the end. Read on meters; nobody has listened yet
 10. Facts: PASS: original fiction; the people and the newspaper are invented here
-11. Post data: PASS: captions.json has channel story, Sun 10 Jan 2027 13:00 IST, the concept, 6 keywords, 5 hashtags and the designed cover
+11. Post data: PASS: captions.json has channel story, no date yet, the concept, 6 keywords, 5 hashtags and the designed cover
 17. Strobes: PASS: FLOW: strobes 0 (hard cuts are 1.9 s or more apart)

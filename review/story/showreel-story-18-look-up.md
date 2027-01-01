@@ -1,4 +1,4 @@
-# Review: showreel-story-18-look-up (story, postOn 2027-01-06 postAt 13:00 IST)
+# Review: showreel-story-18-look-up (story, no date yet)
 
 IDEA: every evening the lift stops at floor four and nobody gets in. A small boy presses 4 for his neighbour, who never looks up from his phone and misses the woman waving at the end of the corridor. The evening the boy isn't there, the lift goes past, the man looks up and presses 4 himself. She and the boy are there. He waves; "Good evening."
 STEP: finished film stored; one more line, "The boy wasn’t there to press four.", says why the lift didn’t stop (finishing step only, 28 Dec). -15.0 LUFS.
@@ -13,5 +13,5 @@ NOBODY HAS LISTENED TO THIS REEL. Its sound was placed and checked on meters onl
 7. Voice: PASS: no narrator, so nothing to pace; every on-screen line fits its time (about 2 s or more)
 8. Sound: PASS: placed recordings only: lift doors, bell, button and motor, steps, cloth, a giggle, and a soft live piano at the end. Read on meters; nobody has listened yet
 10. Facts: PASS: original fiction; the people and the newspaper are invented here
-11. Post data: PASS: captions.json has channel story, Wed 6 Jan 2027 13:00 IST, the concept, 6 keywords, 5 hashtags and the designed cover
+11. Post data: PASS: captions.json has channel story, no date yet, the concept, 6 keywords, 5 hashtags and the designed cover
 17. Strobes: PASS: FLOW: strobes 0 (hard cuts between evenings are 1 s or more apart)
