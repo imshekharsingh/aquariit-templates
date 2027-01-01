@@ -17459,7 +17459,54 @@
    "at": "2026-12-29T09:18:20Z"
   },
   "askNote": "Play it with sound; the studio can only measure sound, not hear it.",
-  "hidden": false
+  "hidden": false,
+  "standsInFor": "showreel-aquarii-9b-photo-stuck"
+ },
+ "showreel-aquarii-9b-photo-stuck": {
+  "channel": "aquarii",
+  "title": "Why is this page so slow?",
+  "postOn": "2027-01-07",
+  "postAt": "13:00",
+  "aiLabel": false,
+  "igAiLabel": true,
+  "caption": "Why is this page so slow?\n\nIt may not be your internet. Often, it's the photos. They are the heaviest part of a typical home page on a phone: about 900 of 2,560 kilobytes in 2025, says the Web Almanac. And many are far bigger than a phone screen can show.\n\nThe fix: send phones a smaller copy, and send the rest only when people scroll to it.\n\nWe think a fast website matters more than a pretty one. Is yours slow? Message us your link and we'll tell you what to fix first.\n\nFollow for what goes on behind the websites and apps you use, in plain words.",
+  "about": "Somebody waits in front of a phone that is still loading, because a photo far too big for it is stuck in front. A pen drawing shows more huge photos arriving, one shrinking to fit, and the page opening.",
+  "concept": "Aquarii Technologies: somebody waits in front of a phone that is still loading, because a photo far too big for it is stuck in front. A pen drawing shows more huge photos arriving, one shrinking to fit, and the page opening.",
+  "hashtags": [
+   "#websitespeed",
+   "#webperformance",
+   "#slowwebsite",
+   "#smallbusiness",
+   "#webdesign"
+  ],
+  "keywords": [
+   "why is this page so slow",
+   "slow website",
+   "website loading slow on phone",
+   "large images website",
+   "website speed",
+   "web performance"
+  ],
+  "sources": [
+   "https://almanac.httparchive.org/en/2025/page-weight",
+   "https://web.dev/serve-responsive-images/"
+  ],
+  "noReminder": true,
+  "style": {
+   "lengthS": 18.8,
+   "hero": "Somebody waits in front of a phone that is still loading, because a photo far too big for it is stuck in front",
+   "look": "pen drawing on cream paper, navy ink, orange for orders and problems, light blue for other visitors"
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-aquarii-9b-photo-stuck.jpg"
+  },
+  "looked": {
+   "ok": true,
+   "line": "passed by the coordinator, 1 Jan, 9:37 AM IST, film 8a49841b (18.8 s) with film-cover.jpg, on pictures, not heard; listening check clean",
+   "by": "the coordinator, 1 Jan (picture, not sound)",
+   "at": "2027-01-01T04:07:00Z"
+  },
+  "askNote": "Play it with sound; the studio can only measure sound, not hear it."
  },
  "showreel-aquarii-10-jump": {
   "channel": "aquarii",
