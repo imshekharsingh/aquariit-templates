@@ -1,7 +1,7 @@
 "Sound for the space bar reel (sb.py): soft taps, real keys, small wooden ticks as the cursor passes each letter, a bowl put down. All recordings, no music. Writes mix.flac."
 import numpy as np
 from mixlib import reel
-m=reel('sb'); I=lambda t:float(np.interp(t,[0,.35,3.5,7.6,9.6,12.45],[0,.6,3.1,7.2,9.7,12.55]))      # the picture's own clock (sb.py)
+m=reel('sb'); I=lambda t:float(np.interp(t,[0,.85,2.55,3.5,7.6,9.6,12.45],[0,.55,1.85,2.9,7.0,9.5,12.35]))      # the picture's own clock (sb.py)
 hit=lambda t,k,g,**kw: m.hit(I(t),k,g,**kw)
 for t,g,r in((.85,.16,1.0),(1.75,.19,1.06),(2.55,.24,.94)): hit(t,'406272',g,rate=r,d=.25,pan=.2); m.put(I(t)+.10,m.smp('389690',.05,.30,1.5,lo=300),.035,.2)   # a tap, and the cursor hops away
 hit(4.15,'256438',.30,d=.35,rate=.85,lo=50); m.put(I(4.5),m.smp('211246',.1,.55,.9,lo=200),.05)                       # the space bar goes down, the letters fade
