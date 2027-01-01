@@ -10,6 +10,10 @@ Format (at most 6 lines):
 
 ## 1 Jan 2027 ~7:10 PM IST · claude/saturday-2jan · Accounts to follow on Today: two a day, like the comments
 - Client: "if I follow the account good else it goes off ... Keep it in today's section". src/follows.js day(): column `day` in follow_acc; two from one channel, the next channel the next day, not followed = off Today, still under Growth.
+## 2 Jan 2027 ~0:00 AM IST · claude/space-bar-film · Tech's first film in the clean lavender look
+- The client said yes to the story in the app. Scene scripts/blender/sb.py (every letter and key its own piece, no textures), words sb.captions.json, sound voiced/sb.json + mix_sb.py, queue design/render-queue/tech-space-bar.json for Mon 11 Jan, 8:30 PM.
+- finish.py: "ink": "violet" writes dark and violet words for light lavender pictures.
+- Next: Blender sound (reel sb, name tech-space-bar), then the finish; film to the coordinator, app entry with caption after that.
 
 ## 1 Jan 2027 ~6:25 PM IST · claude/saturday-2jan · re.toggle waits for the client's OK again
 - design/no-ok.json is off and the marks of films still to come are gone (48, 53, 54, 57 and the undated 47, 52, 55). His own approvals stay.
