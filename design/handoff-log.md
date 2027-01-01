@@ -8,6 +8,9 @@ Format (at most 6 lines):
 
 - The client asked for quality over quantity. Days, 1 PM: Sun 3 Jan heating (the red glove stands in), Wed 6 Is this your cat?, Fri 8 Grandad, Sun 10 "k.". Every other finished film is hidden and has no day; this replaces the days in the entry below.
 
+## 1 Jan 2027 ~12:00 PM IST · claude/today-list · App: one list on Today (for Sat 2 Jan's early release)
+- The client wants the app a little easier every day. Today's top card now holds all that needs them: up to three films or questions due by tomorrow (one tap opens the film itself), then the comments and accounts by hand, and a small "later". The line on top still opens the whole list; the number is the bell's. No new reads.
+
 ## 1 Jan 2027 ~11:00 AM IST · claude/project-thread-oy02ej · Web 174: first flip later, the closing line shows the fix once more
 - Coordinator's two points before the drawing: the first flip comes at 1.3 s instead of 0.7 s; during "Works on ..." cat is typed again and the cat rows hold. Same words, same length. From now on every web film's closing line shows the fix working once more.
 
