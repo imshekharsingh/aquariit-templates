@@ -33,7 +33,7 @@ SCRIPT: Why does this price keep tearing in half? The line is full, so the euro 
 8. Sound: PASS: real recorded sounds, no music
 9. Payoff: PASS: two whole price tags with the one line under them
 10. Facts: PASS: MDN white-space; measured in Chromium 30 Dec
-11. Post data: PASS: captions.json showreel-155-pricetorn, channel web, postOn 2027-01-10 12:00; trial, no series number
+11. Post data: PASS: captions.json showreel-155-pricetorn, channel web, postOn 2027-01-05 12:00; trial, no series number
 12. Review file: PASS: this file
 13. After the render: PASS: builder opened twelve frames and the cover of the stored film (second render), 30 Dec; 44 of 44 words heard, tart and tears with low confidence, -14.0 LUFS, true peak -2.8 dBTP; coordinator passed the frames; sound not heard by anyone
 16. Continuity: PASS: the same card and two cakes from 0 to the end

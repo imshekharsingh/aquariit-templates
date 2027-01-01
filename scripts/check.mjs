@@ -51,9 +51,10 @@ if (m) {
 }
 
 // 4. post text: whatever the owner copies has a caption, 6+ keywords and exactly 5 hashtags (Instagram's limit)
+const RESERVE = new Set(Object.values(JSON.parse(readFileSync(new URL('../design/slot-times.json', import.meta.url), 'utf8')).reserve?.channels || {}).flat());   // evening reserve: an approved film without a day of its own
 const postText = (j, label) => {
   if (!j || j.hidden) return;
-  if (j.postOn !== undefined && !/^\d{4}-\d{2}-\d{2}$/.test(j.postOn)) err(`${label}: postOn must be YYYY-MM-DD (IST)`);
+  if (j.postOn !== undefined && !(j.postOn === null && RESERVE.has(label.split(' ').pop())) && !/^\d{4}-\d{2}-\d{2}$/.test(j.postOn)) err(`${label}: postOn must be YYYY-MM-DD (IST)`);
   if (j.stage !== undefined && !['idea', 'script', 'look', 'build', 'draft', 'render', 'review', 'posted'].includes(j.stage)) err(`${label}: stage must be idea, script, look, build, draft, render, review or posted`);
   if (j.caption === undefined && !j.keywords && !j.hashtags) return;   // schedule-only entry; the caption comes from the render's json
   if (!j.caption || !String(j.caption).trim()) err(`${label}: caption is empty`);
@@ -90,7 +91,7 @@ if (caps) {
     for (const [n, e] of Object.entries(caps)) if (e && e.sample && !e.hidden) {
       if (!/^\d{4}-\d{2}-\d{2}$/.test(e.until || '')) err(`captions.json ${n}: a sample needs "until" (YYYY-MM-DD IST, at most 3 days ahead), then "hidden": true`);
       else if (e.until < today) err(`captions.json ${n}: sample expired on ${e.until}: hide it ("hidden": true) or post it`); } }
-  for (const [n, from] of need) { const e = caps[n]; if (!e || (!e.hidden && (!e.channel || (!e.postOn && !e.sample && !e.onGo)))) err(`${from}: add "${n}" to templates/showreels/captions.json with "channel" and "postOn" (YYYY-MM-DD IST), or "hidden": true`); }
+  for (const [n, from] of need) { const e = caps[n]; if (!e || (!e.hidden && (!e.channel || (!e.postOn && !e.sample && !e.onGo && !RESERVE.has(n))))) err(`${from}: add "${n}" to templates/showreels/captions.json with "channel" and "postOn" (YYYY-MM-DD IST), or "hidden": true`); }
 }
 
 // 4b2. reference tags (task 9, owner 26 Nov 2026): "refs" is a list of strings: "app:<id>" for the app reference a reel came from (Inbox > Ideas and
@@ -161,9 +162,9 @@ if (caps) {
     if (!j || j.hidden || j.sample || j.channel !== 'web' || !j.postOn || j.postOn < '2026-12-24') continue;
     const [f, c] = cfgs[name] || [];
     if (c && (!c.series || typeof c.series !== 'object')) err(`scripts/explainer/${f}: add "series": { "n": <next Nº> } (trials: "series": {}) — the follow fix, design/follow-fix.md`);
-    // third line: main films posting from Wed 6 Jan 2027, when the follow test is over (coordinator, 29 Dec 2026 18:53 IST)
-    const details = j.postOn >= '2027-01-06' && (j.caption || '').includes('Follow for small details that make apps feel good.');
-    if (!details && !/one-line fix|follow for small motions/i.test(j.caption || '')) err(`captions.json ${name}: the caption needs the follow line ("Follow for a one-line fix every day.", or "Follow for small motions that feel good." on a film with three motions, or "Follow for small details that make apps feel good." from 6 Jan 2027), design/follow-fix.md`);
+    // third line: main films posting from Sat 2 Jan 2027: the follow test ends with the film of Fri 1 Jan (coordinator, 1 Jan 2027 9:09 AM IST; was 6 Jan)
+    const details = j.postOn >= '2027-01-02' && (j.caption || '').includes('Follow for small details that make apps feel good.');
+    if (!details && !/one-line fix|follow for small motions/i.test(j.caption || '')) err(`captions.json ${name}: the caption needs the follow line ("Follow for a one-line fix every day.", or "Follow for small motions that feel good." on a film with three motions, or "Follow for small details that make apps feel good." from 2 Jan 2027), design/follow-fix.md`);
   }
 }
 

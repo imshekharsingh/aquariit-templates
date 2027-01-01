@@ -33,7 +33,7 @@ def bed(t, db, k=0, pan=.2): return [at(t, 'cloth_push1' if k % 2 else 'cloth_pu
 
 
 CUES = [
-    dict(clip='room', bed=True, at=0, len=DUR, db=-50, lp=1800, fin=.05, fout=.8),
+    dict(clip='room_clean', bed=True, at=0, len=DUR, db=-56, lp=2600, fin=.05, fout=.8),
     dict(clip='clock_tick', bed=True, at=0, len=DUR, db=-38, lp=5000, fin=.02, fout=.8, env=[[film(a), b] for a, b in ((0, -3), (9.6, -3), (12.9, 0), (18.2, 1), (20.9, 0), (22.4, -7), (26.2, -5), (30, -2), (31.5, -7), (38.3, -12))]),
     # up, and down again; and the blanket, right up to her chin
     *dial(.08, .92, 7, .05), at(1.0, 'cloth1', .35, -31, lp=3000, pan=.2), *dial(1.8, 2.42, 6, -.05, 1), at(2.55, 'cloth2', .35, -31, .05, lp=3000, pan=-.2), *bed(3.6, -21, 1), at(4.75, 'breath_out', .8, -28, lp=4600, fin=.08, pan=.3),

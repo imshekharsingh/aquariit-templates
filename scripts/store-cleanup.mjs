@@ -99,6 +99,8 @@ export async function open() {
     del: (key) => cf(`${R2}/${key.split('/').map(encodeURIComponent).join('/')}`, { method: 'DELETE' }),
     q: async (sql) => (await cf(`/accounts/${acct}/d1/database/${db.uuid}/query`, { method: 'POST', body: JSON.stringify({ sql }) })).result[0].results };   // a read that fails stops the run: nothing is cleared on half the facts
 }
+// each post's newest number only (views never fall): about 2 rows a post. Going through every reading we have cost up to a fifth of the free day, and grew (1 Jan 2027)
+export const VIEWS_SQL = 'SELECT m.template_id AS reel, (SELECT r.views FROM ig_media_runs r WHERE r.ig_id = m.ig_id AND r.views IS NOT NULL ORDER BY r.at DESC LIMIT 1) AS v FROM ig_media m WHERE m.template_id IS NOT NULL';
 const jsonIn = (dir) => readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => dir + '/' + f);
 async function facts(c, files) {
   const caps = JSON.parse(readFileSync('templates/showreels/captions.json', 'utf8')), reels = new Set(Object.keys(caps).filter((k) => k.startsWith('showreel-')));
@@ -114,7 +116,7 @@ async function facts(c, files) {
   for (const r of await c.q("SELECT reel, at FROM ig_trial WHERE state = 'posted'")) mark(r.reel, r.at);
   const json = (f) => JSON.parse(readFileSync(f, 'utf8')), today = new Date(Date.now() + 5.5 * 36e5).toISOString().slice(0, 10);
   const ahead = aheadOf({ caps, plan: json('design/trial-plan.json'), backlog: (json('templates/studio/shorts.json').backlog || {}).reels || [], approvals: await c.q("SELECT reel, day FROM reel_review WHERE state = 'approved'") }, today);
-  const views = Object.fromEntries((await c.q('SELECT m.template_id AS reel, MAX(r.views) AS v FROM ig_media m JOIN ig_media_runs r ON r.ig_id = m.ig_id WHERE m.template_id IS NOT NULL GROUP BY m.template_id')).filter((r) => typeof r.v === 'number').map((r) => [r.reel, r.v]));
+  const views = {}; for (const r of await c.q(VIEWS_SQL)) if (typeof r.v === 'number') views[r.reel] = Math.max(views[r.reel] || 0, r.v);
   const onYt = new Set((await c.q("SELECT reel FROM yt_once WHERE state = 'up' UNION SELECT reel FROM yt_video WHERE reel IS NOT NULL")).map((r) => r.reel));
   return { reels, posted, approvals, good, text, ahead, states, views, onYt };
 }

@@ -168,10 +168,10 @@ html,body{width:540px;height:960px;overflow:hidden;background:var(--ink);color:v
     $('cap').innerHTML = html; $('cap').style.opacity = 1 - P(t, A.drops + .85, A.drops + 1.0);
   }
   window.setVoice = function(v){ if (v && v.words && v.words.length) { WORDS = v.words; anchors(); } };
-  // sound: sheets of card on a table: the menu slides open, the page comes apart, the card lands; keys while the rule types
+  // sound: sheets of card on a table: the menu slides open, the page comes apart, the card lands; keys while the rule types. No small knock after each slide: slide and knock read as footsteps (1 Jan)
   function buildCues(){
     var Q = [{ t: A.leave, k: 'swish', d: .4, g: .35 }];
-    SW.forEach(function(g, i){ if (g[0] < DUR - .5) Q.push({ t: g[0], k: 'swish', take: i % 2 ? 'paper_slide2' : 'paper_slide1', d: .4, g: .34, p: i % 3 - 1 }, { t: g[0] + .22, k: 'tick', take: i % 2 ? 'paper_touch2' : 'paper_touch1', g: .26, p: i % 4 }); });
+    SW.forEach(function(g, i){ if (g[0] < DUR - .5) Q.push({ t: g[0], k: 'swish', take: i % 2 ? 'paper_slide2' : 'paper_slide1', d: .4, g: .34, p: i % 3 - 1 }); });
     Q.push({ t: A.huge, k: 'tap', g: .3, p: 2 }, { t: A.inside, k: 'tick', take: 'paper_touch1', g: .3, p: 2 }, { t: A.no, k: 'tap', g: .32, p: -1 }, { t: A.fix - .2, k: 'swish', d: .4, g: .3 });
     for (var c = 0, t1 = A.fix + .15; t1 + c * .09 < A.codeEnd; c++) Q.push({ t: t1 + c * .09, k: 'tick', take: c % 2 ? 'key2' : 'key1', g: .1, p: (c * 5) % 7 });
     Q.push({ t: A.turn - .16, k: 'tap', g: .34, p: 4 }, { t: A.turn + .28, k: 'tap', take: 'paper_snap', g: .4 });

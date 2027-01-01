@@ -1,4 +1,4 @@
-# Review: showreel-c3-why-truck-blind (c3, postOn 2027-01-03 postAt 13:00 IST)
+# Review: showreel-c3-why-truck-blind (c3, postOn 2027-01-07 postAt 13:00 IST)
 
 IDEA: "Why can't the truck driver see you?" From above, a truck waits at a red light. Dark areas spread around it and four people inside them fade away. The driver sits up high, so the door hides whoever is close. "Look for a face in the mirror. No face? Drop back." At the end a scooter rolls back out of the dark and is in colour again.
 STEP: Made in Blender (31 Dec). New in this film: a place from above with small people instead of one big object.
@@ -20,5 +20,5 @@ CLIENT NOTES: 0 of 0 hold
 4. Overlap: PASS: OVERLAP: none
 6. Subtitles: PASS: every spoken line is on screen, matched to the voice
 7. Voice: PASS: one voice, every line fits its scene, pauses as planned; measured, not listened to by a person yet
-11. Post data: PASS: title, caption, cover and time (3 Jan, 13:00 IST) are in captions.json; AI label on
+11. Post data: PASS: title, caption, cover and time (7 Jan, 13:00 IST) are in captions.json; AI label on
 17. Strobes: PASS: FLOW: strobes 0 by eye; three cuts, no flashes

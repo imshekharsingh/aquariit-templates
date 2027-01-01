@@ -15,7 +15,7 @@
       "key": "c3",
       "name": "Turns Out",
       "colour": "#f2be4a",
-      "cadence": "daily",
+      "cadence": ["Tue", "Thu", "Sat"],
       "perDay": 1,
       "shorts": true,
       "home": "lab"
@@ -24,7 +24,7 @@
       "key": "tech",
       "name": "Tech",
       "colour": "#6b93ff",
-      "cadence": "daily",
+      "cadence": ["Mon", "Wed", "Fri"],
       "perDay": 1,
       "home": "lab"
     },
@@ -34,7 +34,7 @@
       "colour": "#b79bff",
       "perDay": 1,
       "shorts": true,
-      "cadence": "daily",
+      "cadence": ["Wed", "Fri", "Sun"],
       "username": "@onelastthing.stories",
       "logo": "/channels/onelastthing-logo.png"
     },

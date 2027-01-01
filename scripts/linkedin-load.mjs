@@ -10,8 +10,8 @@ import { join, basename } from 'node:path';
 import { tmpdir } from 'node:os';
 import { pathToFileURL } from 'node:url';
 import { lock } from './private-view.mjs';
-const SITE = process.env.SITE_URL || 'https://templates.aquariit.com', REPO = process.env.GITHUB_REPOSITORY || 'imshekharsingh/aquariit-templates', WF = 'linkedin.yml', REF = process.env.VIEW_REF || 'main';
-const H = (type) => ({ Authorization: 'Basic ' + Buffer.from(`${process.env.BASIC_AUTH_USER}:${process.env.BASIC_AUTH_PASS}`).toString('base64'), 'X-Requested-With': 'reel', 'Content-Type': type });
+export const SITE = process.env.SITE_URL || 'https://templates.aquariit.com', REPO = process.env.GITHUB_REPOSITORY || 'imshekharsingh/aquariit-templates', WF = 'linkedin.yml', REF = process.env.VIEW_REF || 'main';
+export const H = (type) => ({ Authorization: 'Basic ' + Buffer.from(`${process.env.BASIC_AUTH_USER}:${process.env.BASIC_AUTH_PASS}`).toString('base64'), 'X-Requested-With': 'reel', 'Content-Type': type });
 // words + picture -> the bytes src/linkedin.js reads
 export function pack(words, pic = Buffer.alloc(0)) { const w = Buffer.from(JSON.stringify(words), 'utf8'), n = Buffer.alloc(4); n.writeUInt32BE(w.length); return Buffer.concat([n, w, pic]); }
 export function readFolder(dir) {
@@ -19,8 +19,8 @@ export function readFolder(dir) {
   if (image && createHash('sha256').update(pic).digest('hex') !== p.imageSha256) throw new Error('the picture is not the one package.json names (imageSha256)'); return pack(words, pic);
 }
 const gh = (...a) => execFileSync('gh', ['api', ...a], { encoding: 'utf8', maxBuffer: 64 * 1048576 }), wait = (s) => new Promise((r) => setTimeout(r, s * 1000));
-async function run(inputs) {   // starts the workflow and waits for it -> its log
-  const tag = createHash('sha256').update(String(Math.random()) + process.hrtime.bigint()).digest('hex').slice(0, 12);
+export async function run(inputs, key) {   // starts the workflow and waits for it -> its log
+  const tag = key || createHash('sha256').update(String(Math.random()) + process.hrtime.bigint()).digest('hex').slice(0, 12);
   gh('-X', 'POST', `repos/${REPO}/actions/workflows/${WF}/dispatches`, '-f', 'ref=' + REF, ...Object.entries({ ...inputs, tag }).flatMap(([k, v]) => ['-f', `inputs[${k}]=${v}`]));
   for (let i = 0; i < 60; i++) { await wait(6); const r = JSON.parse(gh(`repos/${REPO}/actions/workflows/${WF}/runs?per_page=10`)).workflow_runs.find((x) => x.display_title.includes(tag)); if (!r || r.status !== 'completed') continue;
     const job = JSON.parse(gh(`repos/${REPO}/actions/runs/${r.id}/jobs`)).jobs[0], log = gh(`repos/${REPO}/actions/jobs/${job.id}/logs`); return { ok: r.conclusion === 'success', id: r.id, log }; }
