@@ -33,7 +33,7 @@ SCRIPT: Which of these waits feels the shortest? This elephant pours your tea. T
 8. Sound: PASS: real recorded sounds, no music
 9. Payoff: PASS: 2.0 s on all five tiles, with the question
 10. Facts: PASS: NN/g progress indicators; own film measured in Chromium 30 Dec
-11. Post data: PASS: captions.json showreel-164-waits, channel web, postOn 2027-01-05 12:00; trial, no series number
+11. Post data: PASS: captions.json showreel-164-waits, channel web, hidden since 1 Jan, no day (placeholder 2027-01-20); trial, no series number
 12. Review file: PASS: this file
 13. After the render: PASS: builder opened twelve frames and the cover of the stored film, 30 Dec; 39 of 39 words heard, -14.0 LUFS, true peak -2.9 dBTP; coordinator passed the frames; sound not heard by anyone
 16. Continuity: PASS: the same five tiles from 0 to the end

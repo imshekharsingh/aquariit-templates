@@ -1,7 +1,7 @@
 // Notification test (25 Nov 2026; one policy, task 6, 27 Nov 2026): the plan in src/notify.js (what is sent when, from design/notify-policy.json),
 // the slot-test plan (design/slots.json "tests"), today's plan in words, and the per-type switches in the Worker (GET/PUT /api/push/prefs).
 // Run: node scripts/qa/notify-test.mjs
-import { plan, planToday, testOf, fill, NOTIFY_TYPES } from '../../src/notify.js';
+import { plan, planToday, testOf, fill, checkWords, NOTIFY_TYPES } from '../../src/notify.js';
 let bad = 0; const ok = (name, c) => { if (!c) bad++; console.log(`${c ? 'PASS' : 'FAIL'} ${name}`); };
 const at = (hhmm, day = '2026-11-25') => Date.parse(`${day}T${hhmm}:00+05:30`);
 const reel = (o = {}) => ({ name: 'showreel-x', ch: 'web', day: '2026-11-25', due: at('15:00'), ready: true, posted: false, ...o });
@@ -18,7 +18,11 @@ ok('21:40: nothing more', types(at('21:40'), [reel({ due: at('19:00') })]) === '
 ok('posted reel (no test): nothing', types(at('15:00'), [reel({ posted: true, postedAt: at('15:01') })]) === '' && types(at('20:30'), [reel({ posted: true })]) === '');
 ok('a reel not cleared by the second look: no push', types(at('15:00'), [reel({ ready: false })]) === '');
 ok("yesterday's reel: nothing", types(at('15:00'), [reel({ day: '2026-11-24' })]) === '');
-ok('08:00: one morning summary', types(at('08:00'), []) === 'digest' && types(at('07:50'), []) === '' && types(at('09:10'), []) === '');
+ok('09:00: the morning check, looked at again every 15 minutes until 10:00', types(at('09:00'), []) === 'check' && types(at('09:46'), []) === 'check' && ['08:58', '09:06', '10:00'].every((t) => types(at(t), []) === ''));
+ok('one key a day, so it is sent once', plan(at('09:00'), [])[0].key === plan(at('09:15'), [])[0].key);
+ok('nothing waits: no words, no notification', checkWords([], '2027-01-02') === null && checkWords([{ ch: 'Web', day: '2027-01-04' }], '2027-01-02') === null);
+ok('the words: how many and for which day', JSON.stringify(checkWords([{ ch: 'Web', day: '2027-01-03' }, { ch: 'Tech', day: '2027-01-03' }], '2027-01-02')) === JSON.stringify({ title: '2 films to check for tomorrow', body: 'Tomorrow: Web, Tech.' })
+  && checkWords([{ ch: 'Web', day: '2027-01-02' }], '2027-01-02').title === '1 film to check for today' && checkWords([{ ch: 'Web', day: '2027-01-02' }, { ch: 'Tech', day: '2027-01-03' }], '2027-01-02').body === 'Today: Web. Tomorrow: Tech.');
 const keys = new Set(); for (const m of ['14:58', '15:00', '15:10', '15:16', '15:45', '16:00', '20:30', '20:40']) for (const x of plan(at(m), [reel({ due: at('15:00') })])) keys.add(x.key);
 ok('a reel has one key per type, however often the timer runs', ['ready', 'nudge', 'last'].every((t) => [...keys].filter((k) => k.startsWith(t + ':')).length === 1));
 // slot test plan
@@ -37,7 +41,7 @@ ok('fill puts the values in', fill('Slot test day {n} of {days}: post {ch} at {s
 const lines = planToday('2026-11-27', { c3: '14:00', web: '19:00', tech: '20:30' }, { c3: { from: '2026-11-26', until: '2026-12-02' }, web: { from: '2026-11-26', until: '2026-12-02' } });
 ok('today in words: test channels', lines[0].startsWith('Turns Out: ready 13:58, nudge 14:10, late 14:30') && lines[0].includes('day 2 of 7') && lines[1].startsWith('Web: ready 18:58, nudge 19:10'));
 ok('today in words: a nudge after the last call is not promised', lines[2].startsWith('Tech: ready 20:28, no nudge'));
-ok('every type has a switch', ['ready', 'nudge', 'late', 'logged', 'last', 'posted', 'failed', 'digest'].every((t) => NOTIFY_TYPES.includes(t)));
+ok('every type has a switch', ['ready', 'nudge', 'late', 'logged', 'last', 'posted', 'failed', 'check'].every((t) => NOTIFY_TYPES.includes(t)));
 
 let DatabaseSync;
 try { ({ DatabaseSync } = await import('node:sqlite')); } catch { console.log('NOTIFY TEST: switches skipped (no node:sqlite)'); process.exit(bad ? 1 : 0); }
@@ -68,4 +72,19 @@ ok("today's plan in words is served", r.s === 200 && Array.isArray(r.j.lines) &&
   ok('every policy title starts with {who}; bodies are empty (logged keeps on time / late)', ['regular', 'test'].every((k) => Object.entries(P[k]).every(([t, l]) => typeof l !== 'object' || !('title' in l) || (/^\{who\}: /.test(l.title) && (l.body === '' || t === 'logged')))));
   const src = (await import('node:fs')).readFileSync(new URL('../../src/worker.js', import.meta.url), 'utf8');
   ok('draft, look, clip and posted pushes lead with pushWho and carry no body', /pushWho\(r, caps\[r\]\)\}: draft #\$\{n\} waiting`, body: ''/.test(src) && /: looks to pick`, body: ''/.test(src) && /: 5 s clip waiting`, body: ''/.test(src) && /: posted ✓`, body: ''/.test(src)); }
+// the morning check's list, by the app's own rules (31 Dec 2026)
+{ const { filmsToCheck } = await import('../../src/worker.js'), now = Date.parse('2027-01-02T09:00:00+05:30'), c = (channel, postOn, o = {}) => ({ channel, postOn, postAt: '13:00', caption: 'x', ...o });
+  const caps = { 'showreel-1-a': c('web', '2027-01-03'), 'showreel-tech-b': c('tech', '2027-01-03', { hidden: true }), 'showreel-c3-new': c('c3', '2027-01-03'), 'showreel-c3-old': c('c3', '2027-01-03', { standsInFor: 'showreel-c3-new' }),
+    'showreel-story-new': c('story', '2027-01-03', { hidden: true }), 'showreel-story-old': c('story', '2027-01-03', { standsInFor: 'showreel-story-new' }), 'showreel-aquarii-late': c('aquarii', '2027-01-02', { postAt: '08:00' }), 'showreel-tech-today': c('tech', '2027-01-02'),
+    'showreel-2-far': c('web', '2027-01-05'), 'showreel-3-t': c('web', '2027-01-03'), 'showreel-4-r': c('web', '2027-01-03') };
+  const plan = { queue: [{ day: '2027-01-03', reel: 'showreel-3-t', kind: 'experiment' }], reposts: [{ day: '2027-01-03', reel: 'showreel-4-r', kind: 'experiment', standsIn: true }] };
+  const e = { ...env, REELS: { head: async () => ({ uploaded: new Date(1000) }) } }, keys = async () => (await filmsToCheck(e, DB, caps, now, plan)).map((x) => x.key).join();
+  const all = 'showreel-tech-today,trial:2027-01-03,showreel-1-a,showreel-c3-new,showreel-story-old'; let k = await keys();
+  ok('waiting for tomorrow and later today; not hidden, past, further ahead, or a stand-in for a film in the app', k === all); if (k !== all) console.log(k);
+  const put = (reel, state) => sql.prepare('INSERT OR REPLACE INTO reel_review (reel, state, day, time, sig, note, at) VALUES (?, ?, ?, ?, ?, NULL, ?)').run(reel, state, '2027-01-03', '13:00', 'gone', '2027-01-01T00:00:00Z');
+  put('showreel-c3-new', 'rework'); sql.prepare('INSERT INTO auto_hold (reel, at) VALUES (?, ?)').run('showreel-1-a', 'x'); sql.prepare("INSERT INTO ig_trial (day, reel, ch, state, at, started) VALUES ('2027-01-03', 'x', 'web', 'posted', 'x', 'x')").run();
+  k = await keys(); ok('an OK the film no longer matches, or a new version of a sent-back one, asks again', k.includes('showreel-c3-new')); ok('a held film and a posted trial do not ask', !k.includes('showreel-1-a') && !k.includes('trial:2027-01-03,'));
+  const { reviewSig } = await import('../../src/worker.js'); const real = await reviewSig(e, 'showreel-c3-new', caps['showreel-c3-new'], '');
+  sql.prepare('UPDATE reel_review SET sig = ? WHERE reel = ?').run(real, 'showreel-c3-new'); k = await keys(); ok('sent back: its stand-in asks instead', !k.includes('c3-new') && k.includes('showreel-c3-old'));
+  put('showreel-c3-old', 'approved'); sql.prepare('UPDATE reel_review SET sig = ? WHERE reel = ?').run(await reviewSig(e, 'showreel-c3-old', caps['showreel-c3-old'], ''), 'showreel-c3-old'); ok('approved: silent', !(await keys()).includes('c3')); }
 console.log(bad ? `NOTIFY TEST: ${bad} FAILED` : 'NOTIFY TEST: all passed'); process.exit(bad ? 1 : 0);

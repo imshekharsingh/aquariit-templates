@@ -10,8 +10,8 @@ import { join, basename } from 'node:path';
 import { tmpdir } from 'node:os';
 import { pathToFileURL } from 'node:url';
 import { lock } from './private-view.mjs';
-const SITE = process.env.SITE_URL || 'https://templates.aquariit.com', REPO = process.env.GITHUB_REPOSITORY || 'imshekharsingh/aquariit-templates', WF = 'linkedin.yml', REF = process.env.VIEW_REF || 'main';
-const H = (type) => ({ Authorization: 'Basic ' + Buffer.from(`${process.env.BASIC_AUTH_USER}:${process.env.BASIC_AUTH_PASS}`).toString('base64'), 'X-Requested-With': 'reel', 'Content-Type': type });
+export const SITE = process.env.SITE_URL || 'https://templates.aquariit.com', REPO = process.env.GITHUB_REPOSITORY || 'imshekharsingh/aquariit-templates', WF = 'linkedin.yml', REF = process.env.VIEW_REF || 'main';
+export const H = (type) => ({ Authorization: 'Basic ' + Buffer.from(`${process.env.BASIC_AUTH_USER}:${process.env.BASIC_AUTH_PASS}`).toString('base64'), 'X-Requested-With': 'reel', 'Content-Type': type });
 // words + picture -> the bytes src/linkedin.js reads
 export function pack(words, pic = Buffer.alloc(0)) { const w = Buffer.from(JSON.stringify(words), 'utf8'), n = Buffer.alloc(4); n.writeUInt32BE(w.length); return Buffer.concat([n, w, pic]); }
 export function readFolder(dir) {
@@ -19,24 +19,27 @@ export function readFolder(dir) {
   if (image && createHash('sha256').update(pic).digest('hex') !== p.imageSha256) throw new Error('the picture is not the one package.json names (imageSha256)'); return pack(words, pic);
 }
 const gh = (...a) => execFileSync('gh', ['api', ...a], { encoding: 'utf8', maxBuffer: 64 * 1048576 }), wait = (s) => new Promise((r) => setTimeout(r, s * 1000));
-async function run(inputs) {   // starts the workflow and waits for it -> its log
-  const tag = createHash('sha256').update(String(Math.random()) + process.hrtime.bigint()).digest('hex').slice(0, 12);
+export async function run(inputs, key) {   // starts the workflow and waits for it -> its log
+  const tag = key || createHash('sha256').update(String(Math.random()) + process.hrtime.bigint()).digest('hex').slice(0, 12);
   gh('-X', 'POST', `repos/${REPO}/actions/workflows/${WF}/dispatches`, '-f', 'ref=' + REF, ...Object.entries({ ...inputs, tag }).flatMap(([k, v]) => ['-f', `inputs[${k}]=${v}`]));
   for (let i = 0; i < 60; i++) { await wait(6); const r = JSON.parse(gh(`repos/${REPO}/actions/workflows/${WF}/runs?per_page=10`)).workflow_runs.find((x) => x.display_title.includes(tag)); if (!r || r.status !== 'completed') continue;
     const job = JSON.parse(gh(`repos/${REPO}/actions/runs/${r.id}/jobs`)).jobs[0], log = gh(`repos/${REPO}/actions/jobs/${job.id}/logs`); return { ok: r.conclusion === 'success', id: r.id, log }; }
   throw new Error('the run is not finished yet: look at it on GitHub');
 }
-async function send(bytes) {
+export async function send(bytes) {
   const k = await run({ cmd: 'key' }), key = (/APPKEY ([\w-]{43})/.exec(k.log) || [])[1]; if (!key) throw new Error('the app gave no key, run ' + k.id);
-  const d = mkdtempSync(join(tmpdir(), 'li-')); try { writeFileSync(join(d, 'box'), lock(bytes, key).toString('base64'));
-    const sha = JSON.parse(gh('-X', 'POST', `repos/${REPO}/git/blobs`, '-f', 'encoding=base64', '-F', 'content=@' + join(d, 'box'))).sha, r = await run({ cmd: 'load', box: sha }); console.log((/LINKEDIN: .*/.exec(r.log) || ['no answer, run ' + r.id])[0]); if (!r.ok) process.exitCode = 1;
+  // the box travels as a git blob on the branch claude/linkedin-box: one locked file, a commit more for each load, nothing else (sessions can neither write blobs through the API nor delete branches)
+  const d = mkdtempSync(join(tmpdir(), 'li-')), B = 'refs/heads/claude/linkedin-box', git = (a, input) => execFileSync('git', a, { encoding: 'utf8', input, stdio: ['pipe', 'pipe', 'pipe'] }).trim();
+  try { writeFileSync(join(d, 'box'), lock(bytes, key)); const sha = git(['hash-object', '-w', join(d, 'box')]), tree = git(['mktree'], `100644 blob ${sha}\tbox\n`), last = git(['ls-remote', 'origin', B]).split(/\s/)[0]; if (last) git(['fetch', '-q', 'origin', B]);
+    git(['push', '-q', 'origin', `${git(['commit-tree', tree, ...(last ? ['-p', last] : []), '-m', 'locked box [skip ci]'])}:${B}`]);
+    const r = await run({ cmd: 'load', box: sha }); console.log((/LINKEDIN: .*/.exec(r.log) || ['no answer, run ' + r.id])[0]); if (!r.ok) process.exitCode = 1;
   } finally { rmSync(d, { recursive: true, force: true }); }
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const [cmd, a] = process.argv.slice(2);
   if (cmd === 'run-key') { const r = await fetch(SITE + '/api/linkedin/key', { headers: H('application/json') }), j = await r.json().catch(() => ({})); console.log(r.ok ? 'APPKEY ' + j.key : 'LINKEDIN: the app answered ' + r.status); if (!r.ok) process.exit(1); }
   else if (cmd === 'run-load') { const r = await fetch(SITE + '/api/linkedin/load', { method: 'POST', headers: H('application/octet-stream'), body: readFileSync(a) }), j = await r.json().catch(() => ({}));
-    console.log('LINKEDIN: ' + (r.ok ? (j.version ? `loaded, version ${j.version}${j.picture ? ', with its picture' : ', without a picture'}` : j.removed ? 'taken out' : 'it was not there') : `not loaded: ${r.status} ${j.why || ''}`)); if (!r.ok) process.exit(1); }
+    console.log('LINKEDIN: ' + (r.ok ? (j.version ? `loaded, version ${j.version}${j.picture ? ', with its picture' : j.posted ? ', ' + j.posted : ', without a picture'}` : j.removed ? 'taken out' : 'it was not there') : `not loaded: ${r.status} ${j.why || ''}`)); if (!r.ok) process.exit(1); }
   else if (cmd === 'load' && a) await send(readFolder(a)); else if (cmd === 'remove' && a) await send(pack({ id: a, remove: true }));
   else { console.log('load <folder> | remove <id>'); process.exit(1); }
 }

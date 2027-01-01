@@ -1,0 +1,182 @@
+[
+ {
+  "from": 0,
+  "to": 1.4,
+  "lines": [
+   "Charger won't"
+  ],
+  "y": 92,
+  "size": 90
+ },
+ {
+  "from": 0,
+  "to": 1.4,
+  "lines": [
+   "{o:click in?}"
+  ],
+  "y": 198,
+  "size": 90
+ },
+ {
+  "from": 1.4,
+  "to": 3.1,
+  "lines": [
+   "{o:Stop} pushing."
+  ],
+  "y": 130,
+  "size": 90
+ },
+ {
+  "from": 3.4,
+  "to": 4.4,
+  "lines": [
+   "Look at the plug."
+  ],
+  "y": 130,
+  "size": 90
+ },
+ {
+  "from": 4.4,
+  "to": 5.4,
+  "lines": [
+   "Still see {o:metal?}"
+  ],
+  "y": 130,
+  "size": 90
+ },
+ {
+  "from": 5.4,
+  "to": 7.15,
+  "lines": [
+   "It isn't"
+  ],
+  "y": 92,
+  "size": 90
+ },
+ {
+  "from": 5.4,
+  "to": 7.15,
+  "lines": [
+   "{o:all the way in.}"
+  ],
+  "y": 198,
+  "size": 90
+ },
+ {
+  "from": 7.45,
+  "to": 8.65,
+  "lines": [
+   "{o:Pocket fluff} gets in,"
+  ],
+  "y": 130,
+  "size": 90
+ },
+ {
+  "from": 8.65,
+  "to": 11.2,
+  "lines": [
+   "and every push"
+  ],
+  "y": 92,
+  "size": 90
+ },
+ {
+  "from": 8.65,
+  "to": 11.2,
+  "lines": [
+   "{o:packs it tighter.}"
+  ],
+  "y": 198,
+  "size": 90
+ },
+ {
+  "from": 13.3,
+  "to": 14.15,
+  "lines": [
+   "Phone {o:off.}"
+  ],
+  "y": 130,
+  "size": 90
+ },
+ {
+  "from": 14.15,
+  "to": 15.05,
+  "lines": [
+   "Charging port {o:down.}"
+  ],
+  "y": 130,
+  "size": 90
+ },
+ {
+  "from": 15.05,
+  "to": 16.9,
+  "lines": [
+   "{o:Tap it} gently."
+  ],
+  "y": 130,
+  "size": 90
+ },
+ {
+  "from": 16.9,
+  "to": 18.5,
+  "lines": [
+   "{o:Loose fluff} drops out."
+  ],
+  "y": 130,
+  "size": 90
+ },
+ {
+  "from": 18.75,
+  "to": 19.62,
+  "lines": [
+   "Still stuck?"
+  ],
+  "y": 130,
+  "size": 90
+ },
+ {
+  "from": 19.62,
+  "to": 20.38,
+  "lines": [
+   "{o:Never metal.}"
+  ],
+  "y": 130,
+  "size": 90
+ },
+ {
+  "from": 20.38,
+  "to": 22.6,
+  "lines": [
+   "Let {o:a repair shop}"
+  ],
+  "y": 92,
+  "size": 90
+ },
+ {
+  "from": 20.38,
+  "to": 22.6,
+  "lines": [
+   "do it."
+  ],
+  "y": 198,
+  "size": 90
+ },
+ {
+  "from": 24.05,
+  "to": 27,
+  "lines": [
+   "And that lived"
+  ],
+  "y": 92,
+  "size": 90
+ },
+ {
+  "from": 24.05,
+  "to": 27,
+  "lines": [
+   "{o:in your phone.}"
+  ],
+  "y": 198,
+  "size": 90
+ }
+]

@@ -1,6 +1,6 @@
 {
-  "about": "Client 29 Dec 2026 23:31 IST: after a thorough audit of re.toggle, new reels there may go up without his approval, made with study and not rushed. re.toggle only. One line per finished film, written by scripts/no-ok.mjs only after the coordinator has passed that exact film. The line holds the signature of the film, its cover and its post text: change one of them and the line counts for nothing. His own answer in the app always wins (Not fit, hold, channel pause). Rules and code: src/no-ok.js; notes: design/auto-post.md \"Without an OK\".",
-  "on": true,
+  "about": "OFF since 1 Jan 2027 18:20 IST, client: \"Yes, it needs to get my approval.\" Every re.toggle film waits for his approval like every other channel; mark nothing. History: Client 29 Dec 2026 23:31 IST: after a thorough audit of re.toggle, new reels there may go up without his approval, made with study and not rushed. re.toggle only. One line per finished film, written by scripts/no-ok.mjs only after the coordinator has passed that exact film. The line holds the signature of the film, its cover and its post text: change one of them and the line counts for nothing. His own answer in the app always wins (Not fit, hold, channel pause). Rules and code: src/no-ok.js; notes: design/auto-post.md \"Without an OK\".",
+  "on": false,
   "films_from": "2026-12-29T18:15:00Z",
   "films": [
     {
@@ -23,13 +23,6 @@
       "at": "2026-12-30T08:58:33.387Z",
       "how": "pictures checked by the studio, sound not listened to",
       "passed": "Coordinator 30 Dec: film and cover pass as stored, judged by pictures only; nobody has listened to the sound."
-    },
-    {
-      "reel": "showreel-toggle-47-hightide",
-      "sig": "v1798653401517.c1798602795737.tbjf726",
-      "at": "2026-12-30T18:29:02.177Z",
-      "how": "pictures checked by the studio, sound not listened to",
-      "passed": "Coordinator, 30 Dec 2026, 11:20 PM IST: pictures pass. Sound measured at -19.3 LUFS, peak -1.9, nobody has listened."
     },
     {
       "reel": "showreel-toggle-51-lastswitch",

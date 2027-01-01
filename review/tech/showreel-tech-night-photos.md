@@ -1,4 +1,4 @@
-# Review: showreel-tech-night-photos (tech, postOn 2027-01-02 postAt 14:00 IST)
+# Review: showreel-tech-night-photos (tech, waits without a date since 1 Jan 2027)
 
 IDEA: Dark night photos don't have to mean a new phone: most iPhones since the 11 and Pixels have night mode. Lean the phone on something, tap once; on an iPhone, slide the timer to Max. No night mode at all? Then a newer phone helps.
 STEP: Made in Blender by thread "Rethink the Tech channel". The coordinator passed the small moving test and the stills of four fixes (frames only). Final render and finish done 27 to 28 Dec.
@@ -17,5 +17,5 @@ Lean checks (CLAUDE.md 23 Dec, design/BRIEF.md): what a viewer would call broken
 7. Voice: PASS: VOICE: every line fits its scene (caption times against the stored frames, one a second); the client's pick (voice C, 24 Dec); the finished film has not been listened to by a person yet
 8. Sound: PASS: real recordings, all CC0, no music; -14.0 LUFS, loudest point -2.2 dB (ebur128 peak)
 10. Facts: PASS: the Apple and Google help pages listed as sources in captions.json, read again 27 Dec by the maker; the caption says people who move still blur, flames can turn white, and the photos in the film are drawn
-11. Post data: PASS: captions.json entry (channel, postOn 2027-01-02, postAt 14:00, caption, keywords, sources)
+11. Post data: PASS: captions.json entry (channel, no date, caption, keywords, sources)
 17. Strobes: PASS: FLOW: strobes 0 (one-frame-flash scan of every frame of the stored film); the two hits, at 9.33 and 25.33 s, are changes of the caption

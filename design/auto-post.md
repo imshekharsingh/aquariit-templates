@@ -126,6 +126,7 @@ Channel key `story`, @onelastthing.stories, slot 4, secret `INSTAGRAM_TOKEN_4`. 
 reel's approval row in the app. Every token must open its own channel's account (ig-publish compares the username), or nothing is posted.
 
 ## Without an OK: new re.toggle films (client, 29 Dec 2026 23:31 IST)
+**OFF since 1 Jan 2027, 18:20 IST (client: "Yes, it needs to get my approval."). re.toggle films wait for his approval like every other channel. Mark nothing; the rest of this section is history.**
 After the re.toggle audit, new films there may go up without his approval ("skip approval and post it but make sure you have put right efforts in it"). re.toggle only; every other channel, and every film already made, still needs his OK.
 - design/no-ok.json: `on` (false until the audit is done), `films_from` (when the audit was done, ISO time) and one line per film. A line is written only after the coordinator has passed that exact film: `node scripts/no-ok.mjs mark <reel> <film time> <cover time> "<words>"` (the two times are the "STORED:" lines of the run that showed the film: `private-view.mjs frames`).
 - The line counts only for a new re.toggle film (not numbers 1 to 39, 42 or 43, which were in the app before, and not 46 Sparrows, which always waits for his OK), stored after `films_from`, whose film, cover, caption and hashtags are still the ones in its signature. Change one = it waits for his OK, or a new look and a new line.
@@ -139,6 +140,14 @@ His OK is for the film; design/slot-times.json says when it goes up. Moving the 
 - A time he saves himself after that was live wins. The film's page says "The studio moved the time. You had approved it for ...". His stored answer isn't touched.
 - Upload-time test, Sat 2 to Fri 15 Jan 2027 (re.toggle to Sat 16): web 2 PM and Tech 8:30 PM one day, the other way round the next; re.toggle 1 PM and 7 AM. Afterwards take "days" out or set the winner. An 8:30 PM upload that fails is tried again 10 minutes later, so the same evening; releases wait for it like for every upload.
 - Code: src/slot-times.js, read in one place (reviewRows). Test: scripts/qa/slot-times-test.mjs.
+
+## The evening reserve (client, 31 Dec 2026: "Nothing should go empty. I'm okay with late upload as well")
+At 9:30 PM IST a channel where nothing went up that day, and nothing approved is still on its way, puts up the first film of its list in design/slot-times.json `reserve.channels` that has his OK. One film, tried until 11 PM.
+- **It never replaces an OK.** Passed over: no OK, Not fit, a changed film / cover / caption, held, hidden, ever posted (by the studio or by hand), one of a stand-in pair, or planned for a day of its own.
+- **To put a film in reserve:** he has approved it; in captions.json set `postOn` and `postAt` to null and take `standsInFor` off (his OK stays); add it to the list. **To use it for a day instead:** take it off the list first; a listed film never goes at its old approved time.
+- A trial doesn't count as the day's film. A film approved after the reserve went up is not uploaded that day (a warning says: give it a new day). An upload that failed today counts as tried: the reserve stays out, because it may have reached Instagram.
+- re.toggle isn't in it (its queue takes the next film). The app names the approved ones under Calendar, channel, "In reserve".
+- Code: reservePlan in src/upload-core.js, asked by both timers. Test: scripts/qa/reserve-test.mjs.
 
 ## The queue: re.toggle (client, 27 Dec 2026 20:44 IST)
 **Since 30 Dec 2026: up to five a day (client, 29 Dec 23:45 IST "Upto 5 a day", 23:48 at the times where posts on this channel have worked).** design/auto-post.json `queue_slots` (7, 9 and 11 AM, 1 and 5 PM IST) and `queue_day_max` (5). Each time takes the next approved piece, `queueNo` first, then the order of his approvals; nothing approved by then = that time stays empty and nothing is caught up later. A dated piece (`onlyOn` + `queueFrom`) keeps its day and clock time and counts towards the five: the sketch films at 4 PM leave 5 PM empty, New year goes at 11 PM. A failed upload is tried again within 20 minutes, after that the piece takes the next time. Code: slotOrder in src/upload-core.js. Take `queue_slots` out for the older rule below.

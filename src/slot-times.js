@@ -25,3 +25,7 @@ export function setTimes(rows, cfg = CFG) {
     if (day !== r.day || time !== r.time) out[k] = { ...r, day, time, was: `${r.day} ${r.time}` }; }
   return out;
 }
+// the evening reserve (reservePlan in src/upload-core.js): { at: "21:30", channels: { tech: [reels, first first] } }; no "at" = off
+export const RESERVE_MS = 90 * 60e3;
+export const reserveMs = (day, cfg = CFG) => { const t = (cfg.reserve || {}).at; return TIME.test(t || '') ? Date.parse(`${day}T${t}:00+05:30`) : NaN; };
+export const reserveOf = (cfg = CFG) => (cfg.reserve || {}).channels || {};

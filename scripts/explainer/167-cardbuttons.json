@@ -92,44 +92,44 @@
   "noGpu": true
  },
  "calm": {
-  "dur": 18.496000000000002,
+  "dur": 18.493000000000002,
   "beats": [
    [
     0,
-    6.801,
+    6.802,
     "the text pushes each button up and down"
    ],
    [
-    6.801,
-    10.132,
+    6.802,
+    10.129,
     "the fix: margin-top auto"
    ],
    [
-    10.132,
-    18.496000000000002,
+    10.129,
+    18.493000000000002,
     "both buttons stand on one line"
    ]
   ],
   "steps": [
    [
     0,
-    6.801,
+    6.802,
     "loop"
    ],
    [
-    6.801,
-    10.132
+    6.802,
+    10.129
    ],
    [
-    10.132,
-    18.496000000000002,
+    10.129,
+    18.493000000000002,
     "loop"
    ]
   ],
   "moves": [
    [
     0,
-    5.519,
+    5.52,
     "the buttons go up and down with the text"
    ],
    [
@@ -138,8 +138,8 @@
     "the line is typed"
    ],
    [
-    10.182,
-    17.996000000000002,
+    10.179,
+    17.993000000000002,
     "the free space takes up every change of the text"
    ]
   ]

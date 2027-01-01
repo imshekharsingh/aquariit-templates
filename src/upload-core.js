@@ -5,7 +5,7 @@ import TRIAL_PLAN from '../design/trial-plan.json' with { type: 'json' };
 import { plannedTrial, isRepost, againFor } from './post-once.js';
 import { isPics } from './pics.js';
 import { passRows, NO_OK_CHANNEL } from './no-ok.js';
-import { setTimes } from './slot-times.js';
+import { setTimes, reserveMs, RESERVE_MS, reserveOf } from './slot-times.js';
 export const POST_REPO = 'imshekharsingh/aquariit-templates', POST_STALE_MS = 30 * 60e3, POST_REEL = /^showreel-[a-z0-9-]{1,60}$/;
 export const wakeToken = (env) => [env.GH_WAKE_TOKEN, env.GH_DISPATCH_TOKEN].map((t) => (typeof t === 'string' ? t.trim() : '')).find(Boolean) || '';
 // a claim says "Starting (studio)" until GitHub has taken the job, then "Started (studio)". One that still says Starting after 4 minutes belongs to a run
@@ -15,6 +15,7 @@ export async function listOf(st, what) { const r = await st.all(); if (!r || !Ar
 export const STARTING = 'Starting (studio)', STARTED = 'Started (studio)';
 export const CH_NAME = { web: '@webin20sec', tech: '@techin20sec', c3: '@itturns.out', story: '@onelastthing.stories', toggle: '@re.toggle', aquarii: '@aquariitechnologies' };
 export const chOfReel = (name, m) => (m && CH_NAME[m.channel] ? m.channel : /^showreel-toggle-/.test(name) ? 'toggle' : /^showreel-aquarii-/.test(name) ? 'aquarii' : /^showreel-(tech-|t\d)/.test(name) ? 'tech' : /^showreel-c3-/.test(name) ? 'c3' : 'web');
+export const nameCh = (n) => (/^showreel-story-/.test(n) ? 'story' : chOfReel(n));   // the channel by the name alone
 // what is reviewed: a reel by its name, or a trial post by its day (one reel can go out as a main post and later as a trial repost; agreed with the
 // auto-post thread 23 Dec): "trial:<YYYY-MM-DD>" (the daily trial) and "trial:<YYYY-MM-DD>-r" (a winner repost). -> { key, reel, m, first, postOn } or null
 export const REVIEW_KEY = /^(showreel-[a-z0-9-]{1,60}|trial:\d{4}-\d{2}-\d{2}(?:-r)?)$/;
@@ -88,7 +89,7 @@ export function autoEntries(approvals, caps) {
     const trial = /^trial:/.test(String(a.key || '')), reel = a.reel || (trial ? null : a.key);
     if (!reel || !POST_REEL.test(reel)) continue;
     const m = caps[reel] || null;
-    out.push({ key: a.key || reel, reel, ch: trial ? 'web' : (m && m.channel) || chOfReel(reel, m || {}), postOn: a.day, postAt: a.time, at: a.at || null, trial, tday: trial ? String(a.key).slice(6) : null, stand: a.stand || null });
+    out.push({ key: a.key || reel, reel, ch: trial ? 'web' : (m && m.channel) || chOfReel(reel, m || {}), postOn: a.day, postAt: a.time, at: a.at || null, trial, tday: trial ? String(a.key).slice(6) : null, stand: a.stand || null, ...(a.reserve ? { reserve: true } : {}) });
   }
   return out;
 }
@@ -223,6 +224,7 @@ export function autoPostPlan(now, cfg, caps, state) {
     const say = (act, why) => out.push({ reel: e.reel, key: e.key, ch: e.ch, due: w.due, act, why, trial: e.trial, tday: e.tday });
     if ((!e.trial && state.uploaded.has(e.reel)) || (row && row.state === 'posted')) { say('skip', 'already posted'); continue; }
     if (e.stand) { say(e.stand.act, e.stand.why); continue; }   // the other one of the pair has the slot (standIns)
+    if (!e.trial && !e.reserve && (reserveOf()[e.ch] || []).includes(e.reel)) { say('skip', 'kept as the reserve film'); continue; }   // it gave its day away: its old day and time never start it
     if (!c) { say('skip', 'this channel has no studio upload'); continue; }
     if (!c.on) { say('skip', 'studio upload is off for this channel (he posts it by hand)'); continue; }
     if (e.trial && !cfg.trials) { say('skip', 'the studio does not upload trials yet (he posts them by hand)'); continue; }
@@ -232,6 +234,8 @@ export function autoPostPlan(now, cfg, caps, state) {
     if (!e.trial && (m.hidden || m.sample)) { say('warn', 'not released (hidden)'); continue; }
     if (!state.video[e.reel]) { say('warn', 'the video is not in the store'); continue; }
     const twice = autoTwice(e, now, state, taken); if (twice) { say(...twice); continue; }
+    // the day's reserve film is up or on its way (reservePlan below): this one's yes came too late for the day. Never both
+    const res = e.trial || queueGap(e.ch, cfg) || e.reserve ? NaN : reserveMs(e.postOn); if (w.due < res && now >= res && Object.values(state.rows).some((r) => r && r.reel !== e.reel && r.ch === e.ch && r.state !== 'failed' && Date.parse(r.at) >= res)) { say('warn', 'the reserve film took this day: give it a new day'); continue; }
     if (e.trial) taken.add(e.reel);
     if (pre) { say('wait', 'all set'); continue; }
     if (row && row.state !== 'failed' && now - Date.parse(row.at) < POST_STALE_MS) { say('wait', 'posting now (' + row.state + ')'); continue; }
@@ -312,6 +316,25 @@ export async function uploadState(env, db, names, approvals = []) {
   // only these reels' own marks (25 Dec 2026): the whole list was read three times every 2 minutes
   return { uploaded: new Set((await marksOf(db, names)).map((r) => r.id)), holds: new Set((await all('SELECT reel FROM auto_hold')).map((r) => r.reel)),
     off: new Map((await all('SELECT ch, at FROM auto_switch WHERE off = 1')).map((r) => [r.ch, r.at])), rows, tries, video, approvals, trials };
+}
+// THE EVENING RESERVE (client 31 Dec 2026: "Nothing should go empty. I'm okay with late upload as well"): design/slot-times.json "reserve": at 9:30 PM a channel with no upload that day, and
+// nothing approved still on its way, puts up the first film of its list that has his OK for exactly these files. Never a film that is or was up, hidden, one of a pair, or planned for a day of its own.
+// One he sent back or whose files changed is passed over. Asked by whichever timer starts uploads, after its own plan. re.toggle has its queue and isn't in it.
+// rows: reviewRows, all; seen: the timer's plan of this run (also what is due later); capOf(reel): its captions entry. -> plan lines to start
+export async function reservePlan(env, db, rows, seen, capOf, now, lists = reserveOf()) {
+  const day = istAt(now).day, due = reserveMs(day); if (!(now >= due && now <= due + RESERVE_MS)) return [];
+  const chs = Object.keys(lists).filter((ch) => lists[ch].length && !queueGap(ch) && (AUTO_CONFIG.channels[ch] || {}).on && !seen.some((x) => x.ch === ch && !x.trial && x.act !== 'warn' && !lists[ch].includes(x.reel))); if (!chs.length) return [];
+  const from = new Date(istMs(day, '00:00')).toISOString(), out = [];
+  const posts = await listOf(db.prepare('SELECT reel, ch FROM ig_publish WHERE at >= ?1').bind(from), 'ig_publish'), marks = await listOf(db.prepare('SELECT id FROM reel_uploaded WHERE at >= ?1').bind(from), 'reel_uploaded');
+  for (const ch of chs) {
+    if (posts.some((r) => r.ch === ch) || marks.some((r) => nameCh(r.id) === ch)) continue;   // something went up today, was tried, or he marked one posted by hand
+    for (const reel of lists[ch]) { const r = rows[reel]; if (!r || r.state !== 'approved' || r.pass) continue;
+      const m = await capOf(reel); if (!m || m.channel !== ch || m.hidden || m.sample || m.postOn || m.standsInFor || m.stoodInBy) continue;
+      if ((await marksOf(db, [reel])).length || await db.prepare('SELECT reel FROM ig_publish WHERE reel = ?1').bind(reel).first()) continue;
+      const caps = { [reel]: m }, l = (await approvalsOf(env, [{ ...r, day, time: istAt(due).time }], caps, now, async () => db)).map((a) => ({ ...a, reserve: true })), x = autoPostPlan(now, AUTO_CONFIG, caps, await uploadState(env, db, [reel], l))[0];
+      if (x && x.act === 'post') { out.push({ ...x, why: 'nothing else went up today: the reserve film' }); break; } }
+  }
+  return out;
 }
 // lets go of claims whose run was cut off before GitHub had the job. Tied to the very claim it read (its time), so of two timers doing this in the same
 // second neither can remove the claim the other has just made. If the job did start after all, both jobs end at the same guard (post-once): one post

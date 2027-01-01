@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30",
+ "updated": "2027-01-01",
  "states": [
   "running",
   "worked",
@@ -79,6 +79,11 @@
      "day": "2026-12-27"
     },
     {
+     "reel": "showreel-story-5-key",
+     "name": "The spare key",
+     "day": "2026-12-28"
+    },
+    {
      "reel": "showreel-story-6-button",
      "name": "The wrong button",
      "day": "2026-12-29"
@@ -89,20 +94,15 @@
      "reel": "showreel-story-2-bus-stop",
      "name": "The dog at the bus stop",
      "day": "2026-12-25"
-    },
-    {
-     "reel": "showreel-story-5-key",
-     "name": "The spare key",
-     "day": "2026-12-28"
     }
    ],
    "start": "2026-12-25",
    "answer": "2027-01-01",
    "measure": "Who leaves in the first 3 seconds, 3 days after each post. It worked if that is at least 8 points lower and watch time is no worse",
-   "note": "Only a hint: three stories against two.",
-   "state": "running",
-   "result": "",
-   "change": ""
+   "note": "The spare key got a first line before it was posted, so only one story ran without. The wrong button was read after 65 hours, not 72.",
+   "state": "too early to say",
+   "result": "With a line, 21 to 35% left in the first 3 seconds (middle: 23%). The one story without a line lost 26%. That gap is too small to count.",
+   "change": "Nothing. A story may open with a short line, but it is not a rule."
   },
   {
    "id": "web-new-opening",
@@ -135,10 +135,10 @@
    "start": "2026-12-25",
    "answer": "2027-01-01",
    "measure": "Who leaves in the first 3 seconds, 3 days after each post. It worked if the middle reel is at 44% or lower; it was 48%",
-   "note": "Only a hint: four reels, because web moves on to its stronger films from 29 December. Compared with older reels, so topic and season can play a part too.",
-   "state": "running",
-   "result": "",
-   "change": ""
+   "note": "Only a hint: four reels compared with older ones, so topic and season can play a part too.",
+   "state": "worked",
+   "result": "In the middle, about 37% left in the first 3 seconds; it was 48% before. Three reels lost 27 to 37%, but Page jumps sideways lost 56%.",
+   "change": "The calmer opening stays the standard for main web reels."
   },
   {
    "id": "turns-out-you-line",

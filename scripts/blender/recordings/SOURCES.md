@@ -9,6 +9,7 @@ All CC0 1.0 (public domain), from Freesound through FSD50K; licence read from it
 - tap1: "Click" by michorvath, https://freesound.org/s/414763/
 - tap2: "Mouse Click" by Sillyslimeball, https://freesound.org/s/333575/
 - quiet_room (only the quiet stretches between its clicks): "pentax k1000 - lens cap.wav" by Anthousai, https://freesound.org/s/337171/
+- room_clean: the same recording without its short clicks (each band held at its own steady level) and with only 250 to 3500 Hz left; quiet_room read as a heartbeat, a horse and chewing in the listening check (31 Dec 2026). The room under every new film; quiet_room stays as it was for the films made with it
 - swish1: "Clean Whoosh Sound" by qubodup, https://freesound.org/s/60013/
 - swish2: "Air Cutting 14" by qubodup, https://freesound.org/s/60001/
 - metal_tap: "#5 Metal Tap.wav" by LittleLuigi, https://freesound.org/s/364785/
