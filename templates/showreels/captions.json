@@ -16739,8 +16739,8 @@
  "showreel-aquarii-post-2-stay-open": {
   "channel": "aquarii",
   "title": "Would your website survive sale day?",
-  "postOn": "2027-01-04",
-  "postAt": "13:00",
+  "postOn": null,
+  "postAt": null,
   "pictures": 5,
   "aiLabel": true,
   "caption": "Would your website stay up on sale day?\n\nA sale brings everyone at once. Three things keep a website open:\n1. Copies of your pages answer the people who only look. Often free.\n2. A waiting line at the checkout keeps orders safe. This one usually costs more.\n3. A second machine takes over if the first one stops. Low cost for a small shop.\n\nBig sale coming? Message us your website link and we'll tell you what to fix first.\n\nFollow for websites, explained for the people who own them.",
@@ -16768,14 +16768,14 @@
    "by": "the studio app thread, 29 Dec (it did not make them)",
    "at": "2026-12-29T07:11:00Z"
   },
-  "hidden": false,
-  "standsInFor": "showreel-aquarii-post-8-sale-day"
+  "hidden": true,
+  "note": " 1 Jan 2027: off its day, kept: picture posts wait until the channel has followers (coordinator)."
  },
  "showreel-aquarii-post-8-sale-day": {
   "channel": "aquarii",
   "title": "Everyone came. Nobody could buy.",
-  "postOn": "2027-01-04",
-  "postAt": "13:00",
+  "postOn": null,
+  "postAt": null,
   "pictures": 5,
   "aiLabel": true,
   "caption": "Everyone came. Nobody could buy.\n\nYou know the page that stops loading the moment a sale opens. A sale brings everyone at once, and three things help keep a website open:\n1. Copies of the pages answer the people who only look. Often free.\n2. A waiting line at the checkout keeps orders safe. This one usually costs more.\n3. A second machine takes over if the first one stops. Low cost for a small shop.\n\nBig sale coming? Message us your website link and we'll tell you what to fix first.\n\nFollow for what goes on behind the websites and apps you use, in plain words.",
@@ -16803,13 +16803,14 @@
    "by": "the coordinator, 31 Dec 10:53 IST",
    "at": "2026-12-31T05:23:00Z"
   },
-  "hidden": false
+  "hidden": true,
+  "note": " 1 Jan 2027: off its day, kept: picture posts wait until the channel has followers (coordinator)."
  },
  "showreel-aquarii-post-3-load-fast": {
   "channel": "aquarii",
   "title": "Is your website slow, or just far away?",
-  "postOn": "2027-01-10",
-  "postAt": "13:00",
+  "postOn": null,
+  "postAt": null,
   "pictures": 5,
   "aiLabel": true,
   "caption": "Is your website slow, or are your customers just far away?\n\nEvery click has to travel to the machine that holds your website and back. The further it goes, the longer the page takes. Copies of your pages kept in many places fix that part, and that is often free.\n\nTry it: turn Wi-Fi off, open your own site and count the seconds.\n\nFeels slow? Message us your website link and we'll tell you what to fix first.\n\nFollow for websites, explained for the people who own them.",
@@ -16837,13 +16838,14 @@
    "by": "the studio app thread, 29 Dec (it did not make them)",
    "at": "2026-12-29T07:11:00Z"
   },
-  "hidden": false
+  "hidden": true,
+  "note": " 1 Jan 2027: off its day, kept: picture posts wait until the channel has followers (coordinator)."
  },
  "showreel-aquarii-post-4-stop-the-fakes": {
   "channel": "aquarii",
   "title": "Are your visitors even real?",
-  "postOn": "2027-01-08",
-  "postAt": "13:00",
+  "postOn": null,
+  "postAt": null,
   "pictures": 5,
   "aiLabel": true,
   "caption": "Fake website visitors: how many of yours are real people?\n\nIn 2025, 40% of the web traffic measured by the security firm Thales was bad bots: programs that copy prices, try stolen passwords or fill up a checkout (Thales Bad Bot Report 2026). Your own share can be higher or lower.\n\nA check at the front lets people in and turns most fakes away. The basic version is often free.\n\nOdd visits lately? Message us your website link and we'll tell you what to fix first.\n\nFollow for websites, explained for the people who own them.",
@@ -16876,13 +16878,14 @@
    "by": "the studio app thread, 29 Dec (it did not make them)",
    "at": "2026-12-29T07:11:00Z"
   },
-  "hidden": false
+  "hidden": true,
+  "note": " 1 Jan 2027: off its day, kept: picture posts wait until the channel has followers (coordinator)."
  },
  "showreel-aquarii-post-6-get-a-check-up": {
   "channel": "aquarii",
   "title": "When did you last check your website?",
-  "postOn": "2027-01-14",
-  "postAt": "13:00",
+  "postOn": null,
+  "postAt": null,
   "pictures": 5,
   "aiLabel": true,
   "caption": "Website check: three things to look at today.\n\n1. Does your browser say \"Not secure\"? Fix that first.\n2. When does your web address run out? If it lapses, your website and email can stop.\n3. Where is the backup, and when did somebody last try to restore it?\n\nNot sure about one of them? Message us your website link and we'll tell you what to fix first.\n\nFollow for websites, explained for the people who own them.",
@@ -16910,7 +16913,8 @@
    "by": "the studio app thread, 29 Dec (it did not make them)",
    "at": "2026-12-29T07:11:00Z"
   },
-  "hidden": false
+  "hidden": true,
+  "note": " 1 Jan 2027: off its day, kept: picture posts wait until the channel has followers (coordinator)."
  },
  "showreel-aquarii-6-padlock": {
   "channel": "aquarii",
@@ -17243,7 +17247,7 @@
  "showreel-aquarii-8-allow": {
   "channel": "aquarii",
   "title": "Should you tap Allow?",
-  "postOn": "2027-01-05",
+  "postOn": "2027-01-04",
   "postAt": "13:00",
   "aiLabel": false,
   "igAiLabel": true,
@@ -17290,8 +17294,7 @@
    "at": "2026-12-29T08:51:52Z"
   },
   "askNote": "Play it with sound; the studio can only measure sound, not hear it.",
-  "hidden": false,
-  "standsInFor": "showreel-aquarii-14-copied-shop"
+  "hidden": false
  },
  "showreel-aquarii-14-copied-shop": {
   "channel": "aquarii",
@@ -17564,8 +17567,8 @@
  "showreel-aquarii-post-7-four-habits": {
   "channel": "aquarii",
   "title": "4 habits thieves don't like",
-  "postOn": "2027-01-12",
-  "postAt": "13:00",
+  "postOn": null,
+  "postAt": null,
   "pictures": 6,
   "aiLabel": true,
   "caption": "4 habits thieves don't like. Do one today.\n\n1. Read the address letter by letter before you type. A padlock isn't proof: scam websites have one too.\n2. Give each account its own password. An app called a password manager remembers them for you.\n3. Allow only what the app needs. A map app needs your location to guide you. A torch doesn't.\n4. Turn on automatic updates. Many updates close a gap somebody found, and once the news is out, thieves know where to look.\n\nWhich one are you missing?\n\nHave a website? It needs good habits too. Message us your link and we'll tell you what to fix first.\n\nFollow for what goes on behind the websites and apps you use, in plain words.",
@@ -17593,12 +17596,13 @@
    "by": "the coordinator, 29 Dec 15:30 IST",
    "at": "2026-12-29T10:00:00Z"
   },
-  "hidden": false
+  "hidden": true,
+  "note": " 1 Jan 2027: off its day, kept: picture posts wait until the channel has followers (coordinator)."
  },
  "showreel-aquarii-11-robot": {
   "channel": "aquarii",
   "title": "Are you a robot?",
-  "postOn": "2027-01-11",
+  "postOn": "2027-01-08",
   "postAt": "13:00",
   "aiLabel": false,
   "igAiLabel": true,
@@ -17654,7 +17658,7 @@
  "showreel-aquarii-12-later": {
   "channel": "aquarii",
   "title": "Always tap Later?",
-  "postOn": "2027-01-13",
+  "postOn": "2027-01-10",
   "postAt": "13:00",
   "aiLabel": false,
   "igAiLabel": true,
@@ -18134,10 +18138,10 @@
  "showreel-toggle-47-hightide": {
   "channel": "toggle",
   "title": "High tide",
-  "note": "30 Dec 2026: made by thread 'Run re.toggle (ongoing)' after the re.toggle audit. Film made by toggle-film.yml.",
-  "postOn": "2027-01-02",
-  "postAt": "13:00",
-  "hidden": false,
+  "note": "30 Dec 2026: made by thread 'Run re.toggle (ongoing)' after the re.toggle audit. Film made by toggle-film.yml. 1 Jan 2027: off its day, kept with its OK or pass (client: re.toggle needs a cleaner finish; coordinator 9:19 AM IST, told to the client).",
+  "postOn": null,
+  "postAt": null,
+  "hidden": true,
   "aiLabel": false,
   "igAiLabel": true,
   "caption": "The moon went one step too far.\n\nPull the moon up its arc and the sea comes in, boats float and a little crab climbs a ladder, in a satisfying 3D animation.\n\nWould you have climbed too?\n\nSound on, every sound is a real recording. Follow for one ordinary thing a day, made beautiful.",
@@ -18177,8 +18181,8 @@
   "slotNote": "30 Dec 2026: re.toggle goes up at 7, 9 and 11 AM, 1 and 5 PM (queue_slots in design/auto-post.json). The studio uploads it, so no push reminder.",
   "noReminder": true,
   "queueNo": 8,
-  "queueFrom": "2027-01-02 13:00",
-  "onlyOn": "2027-01-02"
+  "queueFrom": null,
+  "onlyOn": null
  },
  "showreel-toggle-44-gravity": {
   "channel": "toggle",
@@ -18513,8 +18517,8 @@
   "channel": "toggle",
   "title": "Sunflower",
   "note": "31 Dec 2026: made by thread 'Run re.toggle (ongoing)' after the re.toggle audit. Film made by toggle-film.yml.",
-  "postOn": "2027-01-03",
-  "postAt": "16:00",
+  "postOn": "2027-01-02",
+  "postAt": "13:00",
   "hidden": false,
   "aiLabel": false,
   "igAiLabel": true,
@@ -18557,12 +18561,11 @@
    "at": "2026-12-30T19:43:24Z"
   },
   "askNote": "A sunflower follows the light through one whole day. Play it with sound. Made after the audit, so it may go up without your OK. Not fit stops it.",
-  "slotNote": "30 Dec 2026: re.toggle goes up at 7, 9 and 11 AM, 1 and 5 PM (queue_slots in design/auto-post.json). The studio uploads it, so no push reminder.",
+  "slotNote": "From 2 Jan 2027: one film a day on re.toggle, 1 PM and 7 AM in turn (upload-time test). The studio uploads it, so no push reminder.",
   "noReminder": true,
-  "queueNo": 50,
-  "queueFrom": "2027-01-03 16:00",
-  "onlyOn": "2027-01-03",
-  "standsInFor": "showreel-toggle-37b-sketch-lamp"
+  "queueNo": 48,
+  "queueFrom": "2027-01-02 13:00",
+  "onlyOn": "2027-01-02"
  },
  "showreel-165-firstkeys": {
   "channel": "web",
@@ -18954,10 +18957,10 @@
  "showreel-toggle-52-walkyear": {
   "channel": "toggle",
   "title": "Walk more this year",
-  "note": "31 Dec 2026: made by thread 'Run re.toggle (ongoing)'. Film made by toggle-film.yml.",
-  "postOn": "2027-01-04",
-  "postAt": "13:00",
-  "hidden": false,
+  "note": "31 Dec 2026: made by thread 'Run re.toggle (ongoing)'. Film made by toggle-film.yml. 1 Jan 2027: off its day, kept with its OK or pass (client: re.toggle needs a cleaner finish; coordinator 9:19 AM IST, told to the client).",
+  "postOn": null,
+  "postAt": null,
+  "hidden": true,
   "aiLabel": false,
   "igAiLabel": true,
   "caption": "Walk more this year. One step at a time.\n\nA pair of sneakers walks through a whole year without stopping, in a satisfying 3D animation.\n\nWhich month would you like to walk in right now?\n\nSound on, every sound is a real recording. Follow for one ordinary thing a day, made beautiful.",
@@ -18990,15 +18993,15 @@
   "slotNote": "From 2 Jan 2027: one film a day on re.toggle, 1 PM and 7 AM in turn (upload-time test). The studio uploads it, so no push reminder.",
   "noReminder": true,
   "queueNo": 52,
-  "queueFrom": "2027-01-04 13:00",
-  "onlyOn": "2027-01-04"
+  "queueFrom": null,
+  "onlyOn": null
  },
  "showreel-toggle-53-redwool": {
   "channel": "toggle",
   "title": "Red wool",
   "note": "31 Dec 2026: made by thread 'Run re.toggle (ongoing)'. Film made by toggle-film.yml.",
-  "postOn": "2027-01-05",
-  "postAt": "07:00",
+  "postOn": "2027-01-04",
+  "postAt": "13:00",
   "hidden": false,
   "aiLabel": false,
   "igAiLabel": true,
@@ -19032,14 +19035,14 @@
   "slotNote": "From 2 Jan 2027: one film a day on re.toggle, 1 PM and 7 AM in turn (upload-time test). The studio uploads it, so no push reminder.",
   "noReminder": true,
   "queueNo": 53,
-  "queueFrom": "2027-01-05 07:00",
-  "onlyOn": "2027-01-05"
+  "queueFrom": "2027-01-04 13:00",
+  "onlyOn": "2027-01-04"
  },
  "showreel-toggle-54-fanwall": {
   "channel": "toggle",
   "title": "Oh, that's me",
   "note": "31 Dec 2026: made by thread 'Run re.toggle (ongoing)'. Film made by toggle-film.yml.",
-  "postOn": "2027-01-07",
+  "postOn": "2027-01-05",
   "postAt": "07:00",
   "hidden": false,
   "aiLabel": false,
@@ -19074,16 +19077,16 @@
   "slotNote": "From 2 Jan 2027: one film a day on re.toggle, 1 PM and 7 AM in turn (upload-time test). The studio uploads it, so no push reminder.",
   "noReminder": true,
   "queueNo": 54,
-  "queueFrom": "2027-01-07 07:00",
-  "onlyOn": "2027-01-07"
+  "queueFrom": "2027-01-05 07:00",
+  "onlyOn": "2027-01-05"
  },
  "showreel-toggle-55-calm": {
   "channel": "toggle",
   "title": "Never mind",
-  "note": "31 Dec 2026: made by thread 'Run re.toggle (ongoing)'. Film made by toggle-film.yml.",
-  "postOn": "2027-01-06",
-  "postAt": "13:00",
-  "hidden": false,
+  "note": "31 Dec 2026: made by thread 'Run re.toggle (ongoing)'. Film made by toggle-film.yml. 1 Jan 2027: off its day, kept with its OK or pass (client: re.toggle needs a cleaner finish; coordinator 9:19 AM IST, told to the client).",
+  "postOn": null,
+  "postAt": null,
+  "hidden": true,
   "aiLabel": false,
   "igAiLabel": true,
   "caption": "Everybody needs these twelve seconds.\n\nHeadphones on, and all the noise in the room lies down, in a satisfying 3D animation.\n\nWho always talks to you when you have them on?\n\nSound on, every sound is a real recording. Follow for one ordinary thing a day, made beautiful.",
@@ -19116,8 +19119,8 @@
   "slotNote": "From 2 Jan 2027: one film a day on re.toggle, 1 PM and 7 AM in turn (upload-time test). The studio uploads it, so no push reminder.",
   "noReminder": true,
   "queueNo": 55,
-  "queueFrom": "2027-01-06 13:00",
-  "onlyOn": "2027-01-06"
+  "queueFrom": null,
+  "onlyOn": null
  },
  "showreel-c3-dont-rinse": {
   "channel": "c3",

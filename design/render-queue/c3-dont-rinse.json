@@ -17,5 +17,6 @@
     "captions": "dont_rinse.captions.json",
     "sound": "snd_dont_rinse.py",
     "voice_run": "52910205361"
-  }
+  },
+  "ready": false
 }

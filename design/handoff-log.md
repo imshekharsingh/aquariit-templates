@@ -6,6 +6,10 @@ Every session on either account that changes the repo adds ONE entry at the top,
 Format (at most 6 lines):
 ```
 
+## 1 Jan 2027 ~9:30 AM IST · thread "Studio app (ongoing)" · new days for re.toggle and Aquarii
+- re.toggle: sunflower Sat 2 Jan 1 PM, lamp Sun 3, red wool Mon 4, fan Tue 5 (7 AM). High tide, sneakers and headphones hidden without a day, films and passes kept (client: the finish has to be cleaner).
+- Aquarii: films only until the channel has followers. Allow Mon 4, robot Fri 8, later Sun 10; six picture posts hidden without a day. Turns Out "Don't rinse" waits (queue: ready false).
+
 ## 1 Jan 2027 ~9:30 AM IST · claude/project-thread-oy02ej · Web: 97 sorted list on Sat 2 Jan, 2 PM, instead of 166
 - Client, 1 Jan: no experiments on web; back to the shape of our best films (one question, one plain screen, one fault, one short fix), one small new thing per film. 166 (popup with the gnome) and 168 (last row, not drawn) are spares without a day; 131 stands in on Saturday. 97's film, cover and caption are unchanged (53ac1b99); it needs the client's OK. Its follow line starts four days early, so the follow line test ends with Friday's film. Wed 6 Jan is open. 158 has Thu 7 by itself for now.
 
