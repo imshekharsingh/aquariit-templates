@@ -8,6 +8,9 @@ Format (at most 6 lines):
 
 - The client asked for quality over quantity. Days, 1 PM: Sun 3 Jan heating (the red glove stands in), Wed 6 Is this your cat?, Fri 8 Grandad, Sun 10 "k.". Every other finished film is hidden and has no day; this replaces the days in the entry below.
 
+## 1 Jan 2027 ~6:25 PM IST · claude/saturday-2jan · re.toggle waits for the client's OK again
+- design/no-ok.json is off and the marks of films still to come are gone (48, 53, 54, 57 and the undated 47, 52, 55). His own approvals stay.
+
 ## 1 Jan 2027 ~4:00 PM IST · claude/project-thread-oy02ej · Web: 174 visible for Sun 3 Jan, 110 stands in on Wed 6 Jan
 - 174 (search box, film dd5d0a69540d7c71) and 110 (menu under a card, new sound, film 2045740ef6f1864d) passed by the coordinator. 130 now stands in for 174, 110 for 175. Both need the client's OK in the app.
 

@@ -18597,7 +18597,7 @@
    "by": "coordinator",
    "at": "2026-12-30T19:43:24Z"
   },
-  "askNote": "A sunflower follows the light through one whole day. Play it with sound. Made after the audit, so it may go up without your OK. Not fit stops it.",
+  "askNote": "A sunflower follows the light through one whole day. Play it with sound.",
   "slotNote": "From 2 Jan 2027: one film a day on re.toggle, 1 PM and 7 AM in turn (upload-time test). The studio uploads it, so no push reminder.",
   "noReminder": true,
   "queueNo": 48,
@@ -18687,7 +18687,7 @@
    "by": "coordinator",
    "at": "2026-12-30T21:30:00Z"
   },
-  "askNote": "An egg takes the long way to its cup. Play it with sound. Made after the audit, so it may go up without your OK. Not fit stops it.",
+  "askNote": "An egg takes the long way to its cup. Play it with sound.",
   "slotNote": "30 Dec 2026: re.toggle goes up at 7, 9 and 11 AM, 1 and 5 PM (queue_slots in design/auto-post.json). The studio uploads it, so no push reminder.",
   "noReminder": true,
   "queueNo": 5,
@@ -18734,7 +18734,7 @@
    "by": "coordinator",
    "at": "2026-12-30T23:20:00Z"
   },
-  "askNote": "A small red car drives home through the night. Play it with sound. Made after the audit, so it may go up without your OK. Not fit stops it.",
+  "askNote": "A small red car drives home through the night. Play it with sound.",
   "slotNote": "30 Dec 2026: re.toggle goes up at 7, 9 and 11 AM, 1 and 5 PM (queue_slots in design/auto-post.json). The studio uploads it, so no push reminder.",
   "noReminder": true,
   "queueNo": 5,
@@ -18781,7 +18781,7 @@
    "by": "coordinator",
    "at": "2026-12-30T23:20:00Z"
   },
-  "askNote": "A floor of switches with one gap left, on and on. Play it with sound. Made after the audit, so it may go up without your OK. Not fit stops it.",
+  "askNote": "A floor of switches with one gap left, on and on. Play it with sound.",
   "slotNote": "30 Dec 2026: re.toggle goes up at 7, 9 and 11 AM, 1 and 5 PM (queue_slots in design/auto-post.json). The studio uploads it, so no push reminder.",
   "noReminder": true,
   "queueNo": 5,
