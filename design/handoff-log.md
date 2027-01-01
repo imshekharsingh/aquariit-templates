@@ -8,8 +8,8 @@ Format (at most 6 lines):
 
 - The client asked for quality over quantity. Days, 1 PM: Sun 3 Jan heating (the red glove stands in), Wed 6 Is this your cat?, Fri 8 Grandad, Sun 10 "k.". Every other finished film is hidden and has no day; this replaces the days in the entry below.
 
-## 1 Jan 2027 ~7:10 PM IST · claude/saturday-2jan · Accounts to follow behind the bell, not on Today: two more a day, undone ones stay
-- Client: "if I don't follow those and mark done, keep the list growing, that's fine by me". src/follows.js day(): column `day` in follow_acc, both from one channel, the next channel the next day.
+## 1 Jan 2027 ~7:10 PM IST · claude/saturday-2jan · Accounts to follow on Today: two a day, like the comments
+- Client: "if I follow the account good else it goes off ... Keep it in today's section". src/follows.js day(): column `day` in follow_acc; two from one channel, the next channel the next day, not followed = off Today, still under Growth.
 
 ## 1 Jan 2027 ~6:25 PM IST · claude/saturday-2jan · re.toggle waits for the client's OK again
 - design/no-ok.json is off and the marks of films still to come are gone (48, 53, 54, 57 and the undated 47, 52, 55). His own approvals stay.
