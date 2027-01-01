@@ -436,7 +436,7 @@ async function asksApi(request, env, p, url, ctx) {
   if (request.method === 'GET' && p === '/api/asks') {   // open items for the app; ?answered=1 gives the replies waiting for Claude
     const answered = url.searchParams.get('answered') === '1';
     const { results } = await db.prepare(`SELECT id, body, created, answer, answered_at FROM owner_asks WHERE answer IS ${answered ? 'NOT ' : ''}NULL ORDER BY created LIMIT 50`).all();
-    return jres({ asks: (results || []).map(row) });
+    return jres({ asks: answered ? (results || []).map(row) : await storiesOf(env).dated((results || []).map(row)) });
   }
   const m = ASK_ID.exec(p);
   if (!m || request.headers.get('X-Requested-With') !== 'reel') return jres({ error: 'forbidden' }, 403);
