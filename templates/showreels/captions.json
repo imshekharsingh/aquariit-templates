@@ -10044,13 +10044,13 @@
  },
  "showreel-110-menuunder": {
   "channel": "web",
-  "postOn": "2027-01-20",
+  "postOn": "2027-01-06",
   "postAt": "14:00",
-  "hidden": true,
+  "hidden": false,
   "caption": "z-index not working? 😤 The menu opens under the card, even at z-index: 9999. You add another 9 and nothing moves.\n\nA sticky header is its own little stack. The menu's 9999 only competes with things inside that header. Outside, the page compares the header with the card, and the header has no number. The card comes later, so it wins.\n\nNumber the header, not the menu:\n\nheader {\n  position: sticky;\n  z-index: 1;\n}\n\nThe header goes one step up and the menu goes with it. If your card has its own z-index, give the header a higher one.\n\nWorks on popups, tooltips and dropdowns.\n\nSource: MDN, stacking context.\n\nFollow for a one-line fix every day.\nWhat's the highest z-index you've ever typed? 👇",
   "aiLabel": false,
-  "about": "A menu with z-index 9999 still opens under the card, because the number only counts inside its sticky header and the header has none. Fix: z-index: 1 on the header. Main web reel for Sun 3 Jan.",
-  "concept": "Main web reel Thu 31 Dec, the November look (design/nov-look.md, house web-nov-classic). One flat shop page: the menu opens under a card again and again although its z-index climbs to 9999, a red dashed line marks the hidden part; z-index: 1 on the header and the same menu opens on top.",
+  "about": "A menu with z-index 9999 still opens under the card, because the number only counts inside its sticky header and the header has none. Fix: z-index: 1 on the header. Stands in on Wed 6 Jan.",
+  "concept": "Stands in on Wed 6 Jan, the November look (design/nov-look.md, house web-nov-classic). One flat shop page: the menu opens under a card again and again although its z-index climbs to 9999, a red dashed line marks the hidden part; z-index: 1 on the header and the same menu opens on top.",
   "hashtags": [
    "#css",
    "#webdesign",
@@ -10081,7 +10081,14 @@
   "cover": {
    "image": "scripts/cover/art/showreel-110-menuunder.jpg"
   },
-  "askNote": "Kept as a spare: it needs a new day and a render without its number."
+  "askNote": "For Wednesday 6 Jan, 2 PM, as the backup for the tabs film. Please play it with sound.",
+  "standsInFor": "showreel-175-tabjump",
+  "looked": {
+   "ok": true,
+   "line": "Backup for Wednesday, in case the new tabs film isn't ready in time. Same pictures as before, with the footstep-like sound taken out. Play it with sound; the studio has only measured it.",
+   "by": "coordinator 1 Jan 15:52 IST (frames)",
+   "at": "2027-01-01T10:22:51Z"
+  }
  },
  "showreel-111-ringstart": {
   "channel": "web",
@@ -13362,7 +13369,8 @@
    "line": "Looked at in frames: this is web's first film in the richer look. The bike computer turns red when the number jumps and stays calm once it's fixed. Nobody has listened to it yet, so please play it with sound.",
    "by": "coordinator 28 Dec 20:44 IST (frames)",
    "at": "2026-12-28T15:14:20Z"
-  }
+  },
+  "standsInFor": "showreel-174-searchflip"
  },
  "showreel-124-popvanish": {
   "channel": "web",
@@ -19434,7 +19442,7 @@
   "channel": "web",
   "postOn": "2027-01-03",
   "postAt": "20:30",
-  "hidden": true,
+  "hidden": false,
   "caption": "You type \"cat\" and the right results show up. A moment later they flip to something else, and nobody touched anything 🐈\n\nYour app asks after every letter. The answer for \"ca\" was slow, so it landed after the one for \"cat\" and replaced it. (\"ca\" finds its most popular hits first. Here, those are all for cars.)\n\nCancel the older request before you start a new one. JS:\n\nlet ctrl;\n\nasync function search(text) {\n  ctrl?.abort();\n  ctrl = new AbortController();\n  try {\n    const res = await fetch('/search?q=' + encodeURIComponent(text), { signal: ctrl.signal });\n    show(await res.json());\n  } catch (err) {\n    if (err.name !== 'AbortError') throw err;\n  }\n}\n\nshow is your own function that draws the list. The catch is there because a cancelled request throws an error, and that one you can ignore.\n\nWaiting a moment while people type makes this rarer, but doesn't stop it. Your server may still finish the old request; the page just ignores it.\n\nWorks in every major browser.\n\nSource: MDN, AbortController.\n\nFollow for small details that make apps feel good.\nWhere have you seen results flip like this? 👇",
   "aiLabel": false,
   "about": "You type cat, the right results show up, then an older, slower answer replaces them. Aborting the older request keeps the right ones. Main web reel for Sun 3 Jan.",
@@ -19470,7 +19478,13 @@
    "source": "plan",
    "wordsPerS": 2.4
   },
-  "askNote": "New film for Sunday 3 Jan: one search screen, one fault, one fix, like our best ones. The bike computer only goes up if you do not approve this one. Please play it with sound."
+  "askNote": "For Sunday 3 Jan, 8:30 PM: one search screen, one fault, one fix. The bike computer only goes up if you don't approve this one. Please play it with sound.",
+  "looked": {
+   "ok": true,
+   "line": "New: the clean web look. The right results show first, then the wrong ones replace them, and one short fix stops it. Play it with sound; the studio has only measured it.",
+   "by": "coordinator 1 Jan 15:52 IST (frames)",
+   "at": "2027-01-01T10:22:51Z"
+  }
  },
  "showreel-aquarii-15-two-codes": {
   "channel": "aquarii",
