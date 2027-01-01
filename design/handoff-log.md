@@ -8,6 +8,10 @@ Format (at most 6 lines):
 
 - The client asked for quality over quantity. Days, 1 PM: Sun 3 Jan heating (the red glove stands in), Wed 6 Is this your cat?, Fri 8 Grandad, Sun 10 "k.". Every other finished film is hidden and has no day; this replaces the days in the entry below.
 
+## 1 Jan 2027 ~12:45 PM IST · claude/project-thread-oy02ej · Web: new film 177 (progress bar that runs backwards) queued for Fri 8 Jan
+- showreel-177-barback, hidden: at every new photo the number says 0 % while the bar runs back from full; `transition: none` on that step. CSS and the caption's JS tried in Chromium 159 and WebKitGTK 2.52. Rough passed; shortened to 20 s as asked.
+- Queue file draws it after Saturday's early release. Until the finished film is passed, 149 keeps the slot.
+
 ## 1 Jan 2027 ~09:45 IST · claude/release-trial-clean · web trials back to the clean shape
 - Client, 1 Jan: no experiments on web, cleaner and leaner. 155-pricetorn moves from Sun 10 to Tue 5 Jan (108-flipback stands in); 111-ringstart to Fri 8 Jan until a new clean trial is finished; 164-waits, 154-duckbus and 116-popupx have no day (hidden). 118-pricetear keeps Sun 10 only until a new one is there: it tells the same story as 155. Wed 13 is open.
 

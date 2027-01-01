@@ -19614,5 +19614,47 @@
    "wordsPerS": 2.3
   },
   "askNote": "New film for Thursday 7 Jan: one table, columns that jump on every page, one fix that keeps them. Please play it with sound."
+ },
+ "showreel-177-barback": {
+  "channel": "web",
+  "postOn": "2027-01-08",
+  "postAt": "14:00",
+  "hidden": true,
+  "caption": "Why does your progress bar run backwards? One photo is done, the next one starts, and for a moment the bar says you're losing ground 📸\n\nThe bar's width has a transition, so the browser animates every change. Also the one from 100 to 0.\n\nSwitch the transition off for that one step. CSS:\n\n.bar { transition: width .4s; }\n.bar.start { transition: none; }\n\nJS, when a new file begins:\n\nbar.classList.add('start');\nbar.style.width = '0%';\nbar.offsetWidth; // the browser draws it empty\nbar.classList.remove('start');\n\nThe third line looks useless, but it isn't: reading the width makes the browser take the empty bar in before the transition comes back. Without it the bar still runs backwards.\n\nTried in Chrome's and in Safari's engine.\n\nSource: MDN, CSS transitions.\n\nFollow for small details that make apps feel good.\nWhere have you seen a bar run backwards? 👇",
+  "aiLabel": false,
+  "about": "Photos go up one after another. At each new one the number says 0 % but the bar runs back from full, because its width has a transition. No transition on that step, and it starts empty. Main web reel for Fri 8 Jan.",
+  "concept": "Main web reel Fri 8 Jan, one upload with a large bar. The number jumps to 0 %, the bar runs back, striped and red while it is wrong; with .start the next photo begins with an empty bar.",
+  "cover": {
+   "image": "scripts/cover/art/showreel-177-barback.jpg"
+  },
+  "hashtags": [
+   "#css",
+   "#javascript",
+   "#webdev",
+   "#uidesign",
+   "#frontend"
+  ],
+  "keywords": [
+   "css progress bar",
+   "progress bar animation",
+   "css transition none",
+   "upload progress bar",
+   "restart css transition",
+   "web design",
+   "css"
+  ],
+  "palette": "black",
+  "style": {
+   "firstSecondTension": "yes",
+   "hero": "a photo with a large progress bar",
+   "hookType": "question",
+   "lengthS": 20,
+   "look": "dark",
+   "payoff": "tip",
+   "shotChanges": 0,
+   "source": "plan",
+   "wordsPerS": 2.3
+  },
+  "askNote": "New film for Friday 8 Jan: one upload, a bar that runs backwards at every new photo, one fix. Please play it with sound."
  }
 }
