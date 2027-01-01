@@ -1,0 +1,75 @@
+{
+ "pictures": "scenes19.py",
+ "lines": [
+  {
+   "scene": "codes",
+   "say": "Which one pays the thief?",
+   "cap": [
+    [
+     "Which one",
+     "{o:pays the thief?}"
+    ]
+   ]
+  },
+  {
+   "scene": "same",
+   "say": "They look almost the same.",
+   "cap": [
+    [
+     "They look",
+     "{o:almost} the same."
+    ]
+   ]
+  },
+  {
+   "scene": "peel",
+   "say": "One is only a sticker, stuck on by a thief.",
+   "cap": [
+    [
+     "{o:One is only a sticker,}",
+     "stuck on by a thief."
+    ]
+   ]
+  },
+  {
+   "scene": "town",
+   "say": "In one Indian town, it hit over a dozen shops.",
+   "cap": [
+    [
+     "In one Indian town,"
+    ],
+    [
+     "it hit {o:over}",
+     "{o:a dozen shops.}"
+    ]
+   ]
+  },
+  {
+   "scene": "slip",
+   "say": "Before you pay, read the name. This isn't the tea stall.",
+   "cap": [
+    [
+     "Before you pay,",
+     "{b:read the name.}"
+    ],
+    [
+     "{o:This isn't}",
+     "{o:the tea stall.}"
+    ]
+   ]
+  },
+  {
+   "scene": "right",
+   "say": "Different name? Ask the shop first.",
+   "cap": [
+    [
+     "{o:Different name?}",
+     "Ask the shop first."
+    ]
+   ]
+  }
+ ],
+ "last": [
+  "{b:Aquarii Technologies}"
+ ]
+}
