@@ -8,8 +8,20 @@ Format (at most 6 lines):
 
 - The client asked for quality over quantity. Days, 1 PM: Sun 3 Jan heating (the red glove stands in), Wed 6 Is this your cat?, Fri 8 Grandad, Sun 10 "k.". Every other finished film is hidden and has no day; this replaces the days in the entry below.
 
+## 1 Jan 2027 ~6:25 PM IST · claude/saturday-2jan · re.toggle waits for the client's OK again
+- design/no-ok.json is off and the marks of films still to come are gone (48, 53, 54, 57 and the undated 47, 52, 55). His own approvals stay.
+
+## 1 Jan 2027 ~4:00 PM IST · claude/project-thread-oy02ej · Web: 174 visible for Sun 3 Jan, 110 stands in on Wed 6 Jan
+- 174 (search box, film dd5d0a69540d7c71) and 110 (menu under a card, new sound, film 2045740ef6f1864d) passed by the coordinator. 130 now stands in for 174, 110 for 175. Both need the client's OK in the app.
+
+## 1 Jan 2027 ~3 PM IST · claude/project-thread-dmicen · The app's film list asks the store everything at once
+- /api/showreels still took 3 s on the live app: its three questions to the store ran one after the other, now together (showreelList in src/worker.js). Same answer, same number of reads.
+
+## 1 Jan 2027 ~2:25 PM IST · claude/saturday-2jan · re.toggle 58 Reconnecting, Thu 7 Jan 7 AM; 59 Screenshot, Fri 8 Jan 1 PM
+- Rows, Shorts words, covers and review files. Both wait for the OK in the app like any film; no no-OK mark is set (coordinator, 1 Jan).
+
 ## 1 Jan 2027 ~2:10 PM IST · claude/saturday-2jan · Small update: reserve films, story answers also reach the app's thread
-- Evening reserve: web 133, Aquarii 6 (both approved, their day's other film went up). Answers to story cards go to the channel's inbox and the app's.
+- Evening reserve: web 133. Aquarii 6 was in it for an afternoon and is out again: 6b, its newer version, went up today, never both. Answers to story cards go to the channel's inbox and the app's.
 
 ## 1 Jan 2027 ~1:20 PM IST · claude/saturday-2jan · No late alert for a film set aside without a day
 - From the uploads thread, after a false alert for re.toggle 9. A hidden film without a day stays quiet; a film hidden by mistake on its own day still alerts. Uploads unchanged.
