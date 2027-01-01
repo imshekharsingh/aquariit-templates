@@ -27,6 +27,10 @@ await page.waitForTimeout(9000);
     back.push(await page.evaluate(async () => { const S = window.__studio.S, old = S.review, t = performance.now(); document.dispatchEvent(new Event('visibilitychange')); while (S.review === old && performance.now() - t < 20000) await new Promise((r) => setTimeout(r, 10)); await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))); return Math.round(performance.now() - t); })); await page.waitForTimeout(3000); }
   if (TIMES) console.log(`FRESH opened ${med(open)} ms, come back to ${med(back)} ms`); if (TIMES) console.log('FRESH reads: ' + Object.entries(calls).map(([p, c]) => `${p} ${med(c.d)} ms ${c.kb} KB`).join(' | ')); }
 const txt = async (sel) => page.$$eval(sel, (l) => l.map((x) => x.textContent.replace(/\s+/g, ' ').trim().slice(0, 140)));
+// OPEN_REEL=follows: only the page "Accounts to follow" (src/follows.js), every channel once. Opened only to look; the log gets counts, never a name
+if (process.env.OPEN_REEL === 'follows') { await page.click('.tab[data-s=growth]'); await page.waitForTimeout(2000); await page.click('#fo-row'); await page.waitForSelector('.fo', { timeout: 20000 });
+  for (const k of await page.$$eval('[data-fc]', (l) => l.map((x) => x.getAttribute('data-fc')))) { await page.click(`[data-fc=${k}]`); await page.waitForTimeout(900); console.log(`FOLLOWS ${k}: ${await page.$$eval('.fo', (l) => l.length)} accounts, ${await page.$$eval('.fo.did', (l) => l.length)} followed`); console.log(`SHOT follows-${k} ` + (await page.screenshot({ type: 'jpeg', quality: 70 })).toString('base64')); }
+  console.log('PAGE ERRORS: ' + (errs.join(' | ') || 'none')); await b.close(); process.exit(0); }
 for (const s of ['today', 'lab', 'calendar', 'library', 'growth']) {
   await page.click(`.tab[data-s=${s}]`); await page.waitForTimeout(2500);
   await page.screenshot({ path: `probe-studio/${s}.png` }); await page.screenshot({ path: `probe-studio/${s}-full.png`, fullPage: true });
