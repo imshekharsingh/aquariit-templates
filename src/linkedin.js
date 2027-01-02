@@ -16,6 +16,11 @@ export function linkedin(env, deps) {   // deps = { box: { pub(), open(bytes) ->
     const l = (await (await dbOf()).prepare('SELECT id, ver, at, account, text, comment, alt, pic, sched FROM li_post WHERE posted IS NULL AND (sched IS NULL OR at > ?1) ORDER BY at').bind(new Date(Date.parse(iso()) - 864e5).toISOString()).all()).results || [];
     return json({ posts: l.map((r) => ({ id: r.id, version: r.ver, at: r.at, account: r.account === 'company' ? 'aquarii' : r.account, scheduled: !!r.sched, text: r.text, comment: r.comment, alt: r.alt, picture: r.pic ? `/api/linkedin/picture?id=${r.id}&v=${r.ver}` : null })) });
   }
+  // what he publishes today or has not published yet, for the one list on Today: when and where, never a word of it
+  async function due() {
+    const end = new Date(Math.floor((Date.parse(iso()) + 198e5) / 864e5) * 864e5 + 864e5 - 198e5).toISOString();
+    return ((await (await dbOf()).prepare('SELECT id, at, account FROM li_post WHERE posted IS NULL AND sched IS NULL AND at < ?1 ORDER BY at LIMIT 5').bind(end).all()).results || []).map((r) => ({ id: r.id, at: r.at, account: r.account === 'company' ? 'aquarii' : r.account }));
+  }
   async function picture(u) {
     const id = u.searchParams.get('id') || '', v = u.searchParams.get('v') || '', o = ID.test(id) && VER.test(v) && env.REELS ? await env.REELS.get(picKey(id, v)) : null; if (!o) return no('not-found', 'That picture is no longer there.', 404);
     return new Response(o.body, { headers: { 'Content-Type': 'image/png', 'Content-Length': String(o.size), 'Cache-Control': 'private, max-age=86400', 'X-Content-Type-Options': 'nosniff' } });
@@ -69,5 +74,5 @@ export function linkedin(env, deps) {   // deps = { box: { pub(), open(bytes) ->
       return no('not-found', 'Not found.', 404);
     } catch { return no('unavailable', 'The LinkedIn posts could not load right now.', 503); }
   }
-  return { api };
+  return { api, due };
 }
