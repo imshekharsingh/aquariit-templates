@@ -80,3 +80,5 @@ All CC0 1.0 (public domain) from Freesound through FSD50K (huggingface.co/datase
 - 209657: "20131203_Rubbing toothbrush wall", CC0, https://freesound.org/s/209657/
 - 273401: "wood_13c_sportshoes_run.wav" by sturmankin, CC0, https://freesound.org/s/273401/
 - 154795: "Zoom Camera" by sheepfilms, CC0, https://freesound.org/s/154795/
+- 383828: "Opening Old Garage Door" by deleted_user_7146007, CC0, https://freesound.org/s/383828/
+- 200318: "Hand Bell.wav" by WebbFilmsUK, CC0, https://freesound.org/s/200318/

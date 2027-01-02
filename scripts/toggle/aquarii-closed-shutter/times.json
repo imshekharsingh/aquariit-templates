@@ -1,0 +1,293 @@
+{
+ "scenes": [
+  {
+   "scene": "front1",
+   "line": 0,
+   "at": 0.12,
+   "d": 1.78,
+   "w": [
+    [
+     "closed",
+     0.12
+    ],
+    [
+     "and",
+     0.82
+    ],
+    [
+     "nobody",
+     0.88
+    ],
+    [
+     "told",
+     1.1
+    ],
+    [
+     "the",
+     1.32
+    ],
+    [
+     "owner",
+     1.5
+    ]
+   ],
+   "from": 0,
+   "to": 2.0833
+  },
+  {
+   "scene": "front2",
+   "line": 1,
+   "at": 2.45,
+   "d": 3.71,
+   "w": [
+    [
+     "its",
+     2.45
+    ],
+    [
+     "a",
+     2.67
+    ],
+    [
+     "website",
+     2.73
+    ],
+    [
+     "and",
+     3.09
+    ],
+    [
+     "its",
+     3.49
+    ],
+    [
+     "down",
+     3.69
+    ],
+    [
+     "people",
+     4.33
+    ],
+    [
+     "try",
+     4.45
+    ],
+    [
+     "once",
+     4.67
+    ],
+    [
+     "then",
+     5.13
+    ],
+    [
+     "buy",
+     5.27
+    ],
+    [
+     "next",
+     5.45
+    ],
+    [
+     "door",
+     5.67
+    ]
+   ],
+   "from": 2.0833,
+   "to": 6.6667
+  },
+  {
+   "scene": "back1",
+   "line": 2,
+   "at": 7.01,
+   "d": 2.01,
+   "w": [
+    [
+     "inside",
+     7.01
+    ],
+    [
+     "it",
+     7.65
+    ],
+    [
+     "just",
+     7.77
+    ],
+    [
+     "looks",
+     7.91
+    ],
+    [
+     "like",
+     8.11
+    ],
+    [
+     "a",
+     8.27
+    ],
+    [
+     "quiet",
+     8.37
+    ],
+    [
+     "day",
+     8.55
+    ]
+   ],
+   "from": 6.6667,
+   "to": 9.5833
+  },
+  {
+   "scene": "back2",
+   "line": 3,
+   "at": 9.92,
+   "d": 2.6,
+   "w": [
+    [
+     "so",
+     9.92
+    ],
+    [
+     "who",
+     10.5
+    ],
+    [
+     "gets",
+     10.7
+    ],
+    [
+     "a",
+     10.88
+    ],
+    [
+     "message",
+     11.04
+    ],
+    [
+     "when",
+     11.28
+    ],
+    [
+     "yours",
+     11.54
+    ],
+    [
+     "goes",
+     11.7
+    ],
+    [
+     "down",
+     11.94
+    ]
+   ],
+   "from": 9.5833,
+   "to": 12.6667
+  },
+  {
+   "scene": "raise1",
+   "line": 4,
+   "at": 12.97,
+   "d": 1.98,
+   "w": [
+    [
+     "if",
+     12.97
+    ],
+    [
+     "nobody",
+     13.13
+    ],
+    [
+     "does",
+     13.39
+    ],
+    [
+     "have",
+     13.99
+    ],
+    [
+     "one",
+     14.21
+    ],
+    [
+     "set",
+     14.43
+    ],
+    [
+     "up",
+     14.65
+    ]
+   ],
+   "from": 12.6667,
+   "to": 17.9
+  }
+ ],
+ "caps": [
+  {
+   "from": 0,
+   "to": 2.0833,
+   "lines": [
+    "Closed. And nobody",
+    "{o:told the owner.}"
+   ]
+  },
+  {
+   "from": 2.0833,
+   "to": 4.27,
+   "lines": [
+    "It's {b:a website,}",
+    "and it's down."
+   ]
+  },
+  {
+   "from": 4.27,
+   "to": 5.07,
+   "lines": [
+    "People try once,"
+   ]
+  },
+  {
+   "from": 5.07,
+   "to": 6.46,
+   "lines": [
+    "then buy",
+    "{o:next door.}"
+   ]
+  },
+  {
+   "from": 6.6667,
+   "to": 9.32,
+   "lines": [
+    "Inside, it just looks",
+    "like {b:a quiet day.}"
+   ]
+  },
+  {
+   "from": 9.5833,
+   "to": 12.6667,
+   "lines": [
+    "So {b:who gets a message}",
+    "when yours goes down?"
+   ]
+  },
+  {
+   "from": 12.6667,
+   "to": 15.6,
+   "lines": [
+    "If {o:nobody does,}",
+    "{b:have one set up.}"
+   ]
+  },
+  {
+   "from": 15.6,
+   "to": 18.9,
+   "lines": [
+    "{b:Aquarii Technologies}",
+    "Help with your website."
+   ]
+  }
+ ],
+ "end": 17.9,
+ "frames": 215
+}

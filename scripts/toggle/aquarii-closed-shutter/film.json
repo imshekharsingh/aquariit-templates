@@ -1,0 +1,71 @@
+{
+ "pictures": "scenes23.py",
+ "lines": [
+  {
+   "scene": "front1",
+   "say": "Closed. And nobody told the owner.",
+   "cap": [
+    [
+     "Closed. And nobody",
+     "{o:told the owner.}"
+    ]
+   ]
+  },
+  {
+   "scene": "front2",
+   "say": "It's a website, and it's down. People try once, then buy next door.",
+   "cap": [
+    [
+     "It's {b:a website,}",
+     "and it's down."
+    ],
+    [
+     "People try once,"
+    ],
+    [
+     "then buy",
+     "{o:next door.}"
+    ]
+   ],
+   "gap": 0.85
+  },
+  {
+   "scene": "back1",
+   "say": "Inside, it just looks like a quiet day.",
+   "cap": [
+    [
+     "Inside, it just looks",
+     "like {b:a quiet day.}"
+    ]
+   ],
+   "gap": 0.9
+  },
+  {
+   "scene": "back2",
+   "say": "So who gets a message when yours goes down?",
+   "cap": [
+    [
+     "So {b:who gets a message}",
+     "when yours goes down?"
+    ]
+   ],
+   "gap": 0.45
+  },
+  {
+   "scene": "raise1",
+   "say": "If nobody does, have one set up.",
+   "cap": [
+    [
+     "If {o:nobody does,}",
+     "{b:have one set up.}"
+    ]
+   ]
+  }
+ ],
+ "last": [
+  "{b:Aquarii Technologies}",
+  "Help with your website."
+ ],
+ "tail": 2.95,
+ "hold": 0.5
+}
