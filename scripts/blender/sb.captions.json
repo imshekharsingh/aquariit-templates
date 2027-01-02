@@ -1,0 +1,72 @@
+[
+ {
+  "from": 0,
+  "to": 2.62,
+  "lines": [
+   "Can't hit {v:the typo?}"
+  ],
+  "y": 158,
+  "size": 96,
+  "ink": "violet"
+ },
+ {
+  "from": 2.95,
+  "to": 4.85,
+  "lines": [
+   "Hold the {v:space bar.}"
+  ],
+  "y": 232,
+  "size": 96,
+  "ink": "violet"
+ },
+ {
+  "from": 4.85,
+  "to": 7.44,
+  "lines": [
+   "Then {v:slide.}"
+  ],
+  "y": 232,
+  "size": 96,
+  "ink": "violet"
+ },
+ {
+  "from": 7.44,
+  "to": 8.69,
+  "lines": [
+   "Not soap. {v:Soup.}"
+  ],
+  "y": 232,
+  "size": 96,
+  "ink": "violet"
+ },
+ {
+  "from": 8.69,
+  "to": 10.8,
+  "lines": [
+   "{v:Fixed!}"
+  ],
+  "y": 232,
+  "size": 96,
+  "ink": "violet"
+ },
+ {
+  "from": 10.8,
+  "to": 12.75,
+  "lines": [
+   "Hold the space bar."
+  ],
+  "y": 158,
+  "size": 90,
+  "ink": "violet"
+ },
+ {
+  "from": 10.8,
+  "to": 12.75,
+  "lines": [
+   "{v:Then slide.}"
+  ],
+  "y": 254,
+  "size": 90,
+  "ink": "violet"
+ }
+]

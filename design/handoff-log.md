@@ -8,6 +8,28 @@ Format (at most 6 lines):
 
 - The client asked for quality over quantity. Days, 1 PM: Sun 3 Jan heating (the red glove stands in), Wed 6 Is this your cat?, Fri 8 Grandad, Sun 10 "k.". Every other finished film is hidden and has no day; this replaces the days in the entry below.
 
+## 2 Jan 2027 ~00:50 IST · Run Turns Out (ongoing) · The tooth film's final drawing
+Scene scripts/blender/tooth.py (movements from tooth_moves.mjs, sound snd_story_tooth.py, words drawn into the pictures). Render: blender.yml, scene tooth, name c3-tooth, 322 frames, 10 samples, 16 parts, 8 at once (6.1 machine hours with one stretch drawn again). showreel-c3-tooth is passed and visible for Tue 12 Jan; the unfinished showreel-c3-dont-rinse left the app, its sources stay. sdf.sculpt has a new optional `lim` (no stray spikes); other scenes are unchanged.
+
+- 31 Dec (thread "Run Turns Out (ongoing)"): new film No 21, why the truck driver can't see you (showreel-c3-why-truck-blind, hidden, for Sun 3 Jan; once approved, oil fire moves to Thu 7 Jan and popcorn drops out): a place from above with small people, first film of this kind on the channel.
+- 31 Dec (thread "Run Turns Out (ongoing)"): new film No 22, don't rinse after brushing (showreel-c3-dont-rinse, hidden, for Wed 6 Jan; once approved it takes the clear tape film's place). Zip film (Sat 2 Jan): only its sound changed, clearer zip recordings.
+
+## 2 Jan 2027 · claude/project-thread-bauu45 · One Last Thing Nº 28 "My sister steals my first bite" goes into the render queue
+- For Fri 15 Jan, 1 PM: 436 frames, 16 parts, 8 at once, from Sunday 3 Jan, 8 PM, after Nº 27. Hidden until it is rendered and looked at; then it needs the client's OK.
+- Blender lesson: use_persistent_data stays False in scenes that hide and show parts (hands came out with broken fingers).
+
+## 2 Jan 2027 · claude/project-thread-bauu45 · One Last Thing Nº 27 "Grandpa likes the rain" goes into the render queue
+- For Wed 13 Jan, 1 PM: 448 frames, 16 parts, 8 at once, after the daily films. Hidden until it is rendered and looked at; then it needs the client's OK like any film.
+- New look: two simple soft 3D people, one umbrella, one plain colour. scripts/blender/story_clean_body.py (hands, one-piece knitwear) is shared with the next story.
+
+## 1 Jan 2027 ~7:10 PM IST · claude/saturday-2jan · Accounts to follow on Today: two a day, like the comments
+- Client: "if I follow the account good else it goes off ... Keep it in today's section". src/follows.js day(): column `day` in follow_acc; two from one channel, the next channel the next day, not followed = off Today, still under Growth.
+## 2 Jan 2027 ~0:00 AM IST · claude/space-bar-film · Tech's first film in the clean lavender look
+- The client said yes to the story in the app. Scene scripts/blender/sb.py (every letter and key its own piece, no textures), words sb.captions.json, sound voiced/sb.json + mix_sb.py, queue design/render-queue/tech-space-bar.json for Mon 11 Jan, 8:30 PM.
+- 1 Jan 11:50 PM IST: new opening (closer, "I made you soap" first, three misses by 1.9 s, then back to the whole phone), 12.75 s, 306 frames. A reader told nothing picked it over the old one, narrowly; two readers said the pale look resembles an app ad: read at 48 h how many leave in the first 3 s, against Tech's last films.
+- finish.py: "ink": "violet" writes dark and violet words for light lavender pictures.
+- Next: Blender sound (reel sb, name tech-space-bar), then the finish; film to the coordinator, app entry with caption after that.
+
 ## 1 Jan 2027 ~6:25 PM IST · claude/saturday-2jan · re.toggle waits for the client's OK again
 - design/no-ok.json is off and the marks of films still to come are gone (48, 53, 54, 57 and the undated 47, 52, 55). His own approvals stay.
 
@@ -6407,3 +6429,4 @@ showreel-c3-why-escalator-brushes (Blender finish run 51511564870, 26.0 s, 38,63
 - 30 Dec (app thread): re.toggle No 44, Gravity, for Tue 5 Jan 1 PM; looked at by the coordinator (showreel-toggle-44-gravity).
 - 31 Dec (thread "Get web noticed by similar channels", client 31 Dec: "put it in our app for me to follow as a daily ritual"): one line on Today, "3 comments to post", with a card: copy the words, open the reel, Done. He posts by hand as @webin20sec; the app never comments, likes or follows (src/says.js). Names and words arrive locked, never in this repository: scripts/says-load.mjs. One database read each time Today is opened (at most every 5 minutes), no timer. Test: scripts/qa/says-test.mjs, studio-app-test.mjs --says.
 - 1 Jan (thread "Put accounts to follow in app", client 1 Jan 1 AM: "Consolidate accounts to follow from each of my channels and put them in one place in app"): Growth has a row "Accounts to follow": one channel at a time, a tap opens the profile, he follows by hand and taps Done (src/follows.js, table follow_acc). The app never follows or likes; nothing on the timer, read only when the page is opened. Names arrive locked, never in this repository: scripts/follows-load.mjs. Tests: scripts/qa/follows-test.mjs, studio-app-test.mjs --follows.
+- 1 Jan (thread "Tidy comments and messages for six channels", client yes 1 Jan 8:04 PM): the Library has one Inbox in place of Comments and Messages: one short line for each thing that waits, customers first, then questions, then quick thank-yous he reads together and posts with one tap (each still goes through /api/comments/reply, 5 s Undo). Folded below: suspected spam, older messages (over 7 days), no reply needed, answered, hidden, automatic messages; a film's automatic message also shows in its own sheet after posting. Drafts in advance: src/comments.js draftWake tells the comments thread at 7:30 AM and 5:30 PM IST, only when something new has no draft ("COMMENTS new" on inbox/comments); a draft may carry "quick": true. No new table or column. Tests: comments-test, comments-view-test, messages-view-test, gifts-view-test.

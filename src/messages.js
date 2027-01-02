@@ -101,8 +101,8 @@ export function messages(env, deps) {
     const read = async () => { const m = ((await ask(key.token, '/' + encodeURIComponent(b.chat), { fields: `messages.limit(${BACK}){id,created_time,from,message}` })).messages || {}).data; return Array.isArray(m) && m.length ? m.filter((x) => x.created_time).sort((x, y) => (when(x.created_time) < when(y.created_time) ? -1 : 1)) : null; };
     const l = await read(), last = l && l[l.length - 1], from = (last && last.from) || {}; if (!last) return no('unread', 'The chat could not be read, so nothing was sent. Try again in a minute.', 502);
     const db = await marksDb(env), drop = () => db.prepare('DELETE FROM message_draft WHERE id = ?1').bind(b.id).run();
-    if (own(from.username)) { await drop(); return String(last.message || '').trim() === text ? json({ ok: true, already: true, at: when(last.created_time) }) : no('answered', 'This chat already has an answer. Open Messages again to see it.', 409); }
-    if (last.id !== b.id) return no('changed', 'They wrote again. Open Messages again and read it before you answer.', 409);
+    if (own(from.username)) { await drop(); return String(last.message || '').trim() === text ? json({ ok: true, already: true, at: when(last.created_time) }) : no('answered', 'This chat already has an answer. Open the Inbox again to see it.', 409); }
+    if (last.id !== b.id) return no('changed', 'They wrote again. Open the Inbox again and read it before you answer.', 409);
     if (guess(l.filter((x) => !own((x.from || {}).username)).map((x) => x.message || '').join('\n')) === 'scam') return no('scam', 'This looks like a scam, so nothing goes out from here.', 409);
     if (!inTime(when(last.created_time)) || !from.id) return no('late', 'Instagram\u2019s 24 hours are over. Answer in Instagram.', 409);
     const claim = await db.prepare("INSERT INTO message_draft (id, ch, at, draft, state, upd) VALUES (?1, ?2, ?3, ?4, 'sending', ?5) ON CONFLICT(id) DO UPDATE SET state = 'sending', draft = ?4, upd = ?5 WHERE state != 'sending' OR upd < ?6").bind(b.id, b.ch, when(last.created_time), text, iso(), when(now() - STUCK)).run();
