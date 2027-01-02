@@ -18994,10 +18994,9 @@
  "showreel-toggle-52-walkyear": {
   "channel": "toggle",
   "title": "Walk more this year",
-  "note": "31 Dec 2026: made by thread 'Run re.toggle (ongoing)'. Film made by toggle-film.yml. 1 Jan 2027: off its day, kept with its OK or pass (client: re.toggle needs a cleaner finish; coordinator 9:19 AM IST, told to the client).",
-  "postOn": null,
-  "postAt": null,
-  "hidden": true,
+  "note": "31 Dec 2026: made by thread 'Run re.toggle (ongoing)'. Film made by toggle-film.yml. 1 Jan 2027: off its day, kept with its OK or pass (client: re.toggle needs a cleaner finish; coordinator 9:19 AM IST, told to the client). 2 Jan 2027: back on a day, 2027-01-09 07:00 (coordinator).",
+  "postOn": "2027-01-09",
+  "postAt": "07:00",
   "aiLabel": false,
   "igAiLabel": true,
   "caption": "Walk more this year. One step at a time.\n\nA pair of sneakers walks through a whole year without stopping, in a satisfying 3D animation.\n\nWhich month would you like to walk in right now?\n\nSound on, every sound is a real recording. Follow for one ordinary thing a day, made beautiful.",
@@ -19030,8 +19029,14 @@
   "slotNote": "From 2 Jan 2027: one film a day on re.toggle, 1 PM and 7 AM in turn (upload-time test). The studio uploads it, so no push reminder.",
   "noReminder": true,
   "queueNo": 52,
-  "queueFrom": null,
-  "onlyOn": null
+  "queueFrom": "2027-01-09 07:00",
+  "onlyOn": "2027-01-09",
+  "looked": {
+   "ok": true,
+   "line": "Finished film (9eaf0b06d7e2) and cover passed on 31 Dec for another day. On pictures, not heard.",
+   "by": "the coordinator (picture, not sound)",
+   "at": "2026-12-31T12:00:00Z"
+  }
  },
  "showreel-toggle-53-redwool": {
   "channel": "toggle",
@@ -19273,10 +19278,9 @@
  "showreel-toggle-55-calm": {
   "channel": "toggle",
   "title": "Never mind",
-  "note": "31 Dec 2026: made by thread 'Run re.toggle (ongoing)'. Film made by toggle-film.yml. 1 Jan 2027: off its day, kept with its OK or pass (client: re.toggle needs a cleaner finish; coordinator 9:19 AM IST, told to the client).",
-  "postOn": null,
-  "postAt": null,
-  "hidden": true,
+  "note": "31 Dec 2026: made by thread 'Run re.toggle (ongoing)'. Film made by toggle-film.yml. 1 Jan 2027: off its day, kept with its OK or pass (client: re.toggle needs a cleaner finish; coordinator 9:19 AM IST, told to the client). 2 Jan 2027: back on a day, 2027-01-10 13:00 (coordinator).",
+  "postOn": "2027-01-10",
+  "postAt": "13:00",
   "aiLabel": false,
   "igAiLabel": true,
   "caption": "Everybody needs these twelve seconds.\n\nHeadphones on, and all the noise in the room lies down, in a satisfying 3D animation.\n\nWho always talks to you when you have them on?\n\nSound on, every sound is a real recording. Follow for one ordinary thing a day, made beautiful.",
@@ -19309,8 +19313,14 @@
   "slotNote": "From 2 Jan 2027: one film a day on re.toggle, 1 PM and 7 AM in turn (upload-time test). The studio uploads it, so no push reminder.",
   "noReminder": true,
   "queueNo": 55,
-  "queueFrom": null,
-  "onlyOn": null
+  "queueFrom": "2027-01-10 13:00",
+  "onlyOn": "2027-01-10",
+  "looked": {
+   "ok": true,
+   "line": "Finished film (2e15b94f07f7) and cover passed on 31 Dec for another day. On pictures, not heard.",
+   "by": "the coordinator (picture, not sound)",
+   "at": "2026-12-31T12:00:00Z"
+  }
  },
  "showreel-168-lastrow": {
   "channel": "web",
@@ -19896,5 +19906,51 @@
    "by": "coordinator",
    "at": "2027-01-02T05:08:35Z"
   }
+ },
+ "showreel-aquarii-18-closed-shutter": {
+  "channel": "aquarii",
+  "title": "Closed. And nobody told the owner.",
+  "postOn": "2027-01-13",
+  "postAt": "13:00",
+  "aiLabel": false,
+  "igAiLabel": true,
+  "caption": "Closed. And nobody told the owner.\n\nYou know it as a customer: the page doesn't open, so you buy somewhere else. The owner often sees only a quiet day.\n\nDo you have a website? Ask whoever looks after it one question today: \"Who gets a message when it goes down?\"\n\nIf the answer is nobody, have one set up. There are services that open your website every few minutes and write to you when it doesn't answer. The message doesn't repair anything, but you know before your customers tell you.\n\nNot sure about yours? Message us your website's address.\n\nOne of these every day at 1 PM. Follow to see the next one before you need it.",
+  "concept": "Aquarii Technologies: A website drawn as a shop front with its shutter down. Shopping carts bump into it and go next door, while inside the till shows no orders and nobody knows why. Then a message arrives.",
+  "about": "A website drawn as a shop front with its shutter down. Shopping carts bump into it and go next door, while inside the till shows no orders and nobody knows why. Then a message arrives.",
+  "hashtags": [
+   "#websitedown",
+   "#smallbusiness",
+   "#onlinestore",
+   "#websitetips",
+   "#ecommerce"
+  ],
+  "keywords": [
+   "website down",
+   "website monitoring",
+   "uptime alert",
+   "small business website",
+   "online shop",
+   "website help"
+  ],
+  "sources": [
+   "https://www.ncsc.gov.uk/collection/denial-service-dos-guidance-collection/preparing-denial-service-dos-attacks1/testing-and-monitoring",
+   "https://www.cyber.gov.au/publication/preparing-for-and-responding-to-denial-of-service-attacks"
+  ],
+  "noReminder": true,
+  "style": {
+   "lengthS": 17.9,
+   "hero": "A website drawn as a shop front with its shutter down",
+   "look": "pen drawing on cream paper, navy ink, orange for orders and problems, light blue for other visitors"
+  },
+  "cover": {
+   "image": "scripts/cover/art/showreel-aquarii-18-closed-shutter.jpg"
+  },
+  "looked": {
+   "ok": true,
+   "line": "Coordinator, 2 Jan 2027: film e670e495adc337c1, 17.9 s, looked at in two stills a second, not heard. Wheels and shop tops whole, every line readable, the ending stands long enough.",
+   "by": "the coordinator, 2 Jan (picture, not sound)",
+   "at": "2027-01-02T06:08:00Z"
+  },
+  "askNote": "Play it with sound; the studio can only measure sound, not hear it."
  }
 }
