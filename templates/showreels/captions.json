@@ -19073,7 +19073,13 @@
   "noReminder": true,
   "queueNo": 53,
   "queueFrom": "2027-01-04 13:00",
-  "onlyOn": "2027-01-04"
+  "onlyOn": "2027-01-04",
+  "looked": {
+   "ok": true,
+   "line": "Passed for posting on stills, film and cover. Nobody has listened.",
+   "by": "the coordinator (picture, not sound)",
+   "at": "2026-12-31T11:12:13Z"
+  }
  },
  "showreel-toggle-54-fanwall": {
   "channel": "toggle",
@@ -19115,7 +19121,13 @@
   "noReminder": true,
   "queueNo": 54,
   "queueFrom": "2027-01-05 07:00",
-  "onlyOn": "2027-01-05"
+  "onlyOn": "2027-01-05",
+  "looked": {
+   "ok": true,
+   "line": "Passed on stills: film a3101af39b17, cover 7c73597ed44a. Nobody has listened.",
+   "by": "the coordinator (picture, not sound)",
+   "at": "2027-01-01T03:44:16Z"
+  }
  },
  "showreel-toggle-58-reconnecting": {
   "channel": "toggle",
@@ -19156,7 +19168,13 @@
   "noReminder": true,
   "queueNo": 58,
   "queueFrom": "2027-01-07 07:00",
-  "onlyOn": "2027-01-07"
+  "onlyOn": "2027-01-07",
+  "looked": {
+   "ok": true,
+   "line": "Finished film passed on stills. Nobody has listened.",
+   "by": "the coordinator (picture, not sound)",
+   "at": "2027-01-01T08:13:00Z"
+  }
  },
  "showreel-toggle-59-screenshot": {
   "channel": "toggle",
@@ -19197,7 +19215,13 @@
   "noReminder": true,
   "queueNo": 59,
   "queueFrom": "2027-01-08 13:00",
-  "onlyOn": "2027-01-08"
+  "onlyOn": "2027-01-08",
+  "looked": {
+   "ok": true,
+   "line": "Finished film passed on stills. Nobody has listened.",
+   "by": "the coordinator (picture, not sound)",
+   "at": "2027-01-01T08:51:00Z"
+  }
  },
  "showreel-toggle-57-in-a-minute": {
   "channel": "toggle",
