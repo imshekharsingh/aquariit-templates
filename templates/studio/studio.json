@@ -54,7 +54,7 @@
       "colour": "#4fc3d9",
       "perDay": 1,
       "shorts": true,
-      "cadence": [],
+      "cadence": ["Mon", "Wed", "Fri"],
       "username": "@aquariitechnologies",
       "logo": "/channels/aquarii-logo.png"
     }
