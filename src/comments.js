@@ -58,7 +58,7 @@ const root = (c) => c.parent || c.id;
 export function ourReply(c, rows, links = {}) { return rows.filter((r) => r.ours && r.parent && r.parent === root(c) && r.at >= c.at && (!links[r.id] || links[r.id] === c.id)).sort((a, b) => (a.at < b.at ? -1 : 1))[0] || null; }
 
 // what the inbox shows as "to answer": an answer to us, a reply that is ready or asked for, or a first comment nobody of us answered. The same test as cmWaits in the app
-export const waits = (c) => !c.spam && !!(c.back || (['ready', 'failed', 'unclear', 'sending', 'asked'].includes(c.state) && (c.draft || c.state !== 'ready')) || (c.id === c.root && ['open', 'ready'].includes(c.state)));
+export const waits = (c) => !c.spam && !c.gift && !!(c.back || (['ready', 'failed', 'unclear', 'sending', 'asked'].includes(c.state) && (c.draft || c.state !== 'ready')) || (c.id === c.root && ['open', 'ready'].includes(c.state)));
 
 // deps = { channels: [ch], wake(own) -> true when the studio session was told (own = at the studio's own time, not his tap), key(site, ch) -> { token, account } | null, posts(site, ch, token) -> [{ id, count }] | null, read(args), fetch, now, info({ ig: [post], yt: [post] }) -> { 'ig:<post>': { reel, title, url } } }
 export function comments(env, deps) {
@@ -136,6 +136,8 @@ export function comments(env, deps) {
     const rows = [...got.values()].sort((x, y) => (x.at < y.at ? 1 : -1)), rep = {}, links = { ig: {}, yt: {} };
     for (const r of rows) { if (r.r_state) rep[r.site + ':' + r.id] = { state: r.r_state, draft: r.draft, note: r.note, why: r.why, reply_id: r.reply_id, at: r.r_at }; if (r.ours && r.to) links[r.site][r.id] = r.to; }
     const info = deps.info && !o.bare ? await deps.info(Object.fromEntries(SITES.map((s) => [s, [...new Set([...rows, ...hidden].filter((r) => r.site === s).map((r) => r.post))]]))) : {}, by = {}; for (const r of rows) (by[r.site + ':' + r.post] ||= []).push(r);
+    // a comment that asked for a film's page and got it (src/gifts.js) has its answer: one look by key, only for short comments nobody of us answered
+    const gift = new Set(), word = rows.filter((c) => c.site === 'ig' && !c.ours && !c.parent && !c.r_state && String(c.text).length <= 24).map((c) => c.id); for (let i = 0; i < word.length; i += 50) { const q = word.slice(i, i + 50); try { for (const g of await all(db.prepare(`SELECT id FROM comment_gift WHERE id IN (${q.map((_, k) => '?' + (k + 1)).join(', ')}) AND state IN ('sent', 'again')`).bind(...q))) gift.add(g.id); } catch { break; } }   // no such table yet
     const items = rows.filter((r) => !r.ours).map((c) => {
       const p = info[c.site + ':' + c.post] || {}, r = rep[c.site + ':' + c.id], mine = ourReply(c, by[c.site + ':' + c.post], links[c.site]);
       let state = mine ? 'replied' : r ? r.state : onlyEmoji(c.text) ? 'emoji' : 'open';
@@ -145,7 +147,7 @@ export function comments(env, deps) {
       return { site: c.site, ch: c.ch, id: c.id, post: c.post, parent: c.parent, root: root(c), who: c.who ?? null, of: c.of || null,
         back: !mine && !onlyEmoji(c.text) && state !== 'skipped' && by[c.site + ':' + c.post].some((x) => x.ours && root(x) === root(c) && x.at < c.at),   // someone answered us
         at: c.at, likes: c.likes, text: c.text, reel: p.reel || null, title: p.title || null, url: p.url || null, state,
-        spam: !mine && !(r && r.draft) && guess(c.text) === 'scam', quick: state === 'ready' && !!r && r.why === QUICK,   // a guess from the words; a thank-you the studio says can be answered together with others
+        gift: gift.has(c.id), spam: !mine && !(r && r.draft) && guess(c.text) === 'scam', quick: state === 'ready' && !!r && r.why === QUICK,   // a guess from the words; a thank-you the studio says can be answered together with others
         draft: r && r.draft || '', note: r && r.note || null, why: r && ['failed', 'unclear'].includes(state) ? r.why : null, asked: state === 'asked' && r ? r.at : null, reply: mine ? { id: mine.id, text: mine.text, at: mine.at } : null };
     });
     const roots = new Set(items.map((c) => c.site + ':' + c.root)), ours = rows.filter((r) => r.ours && roots.has(r.site + ':' + root(r))).map((r) => ({ site: r.site, ch: r.ch, post: r.post, id: r.id, root: root(r), at: r.at, text: r.text }));
@@ -322,7 +324,7 @@ export function comments(env, deps) {
   const unlock = async (b64) => new TextDecoder().decode(await open(Uint8Array.from(atob(b64), (c) => c.charCodeAt(0))));
   async function todo() {   // what still needs a draft, for a studio session
     const pages = [await list({ site: 'ig' }), await list({ site: 'yt' })], items = pages.flatMap((l) => l.items);
-    return { key: await pub(), items: items.filter((c) => !c.spam && (c.state === 'asked' || c.state === 'open' || (c.state === 'ready' && !c.draft))).sort((a, b) => (b.state === 'asked') - (a.state === 'asked') || waits(b) - waits(a)).map((c) => ({ asked: c.state === 'asked', waits: waits(c), back: c.back, site: c.site, ch: c.ch, id: c.id, at: c.at, likes: c.likes, text: c.text, reel: c.reel, title: c.title, inReplyTo: c.of,
+    return { key: await pub(), items: items.filter((c) => !c.spam && !c.gift && (c.state === 'asked' || c.state === 'open' || (c.state === 'ready' && !c.draft))).sort((a, b) => (b.state === 'asked') - (a.state === 'asked') || waits(b) - waits(a)).map((c) => ({ asked: c.state === 'asked', waits: waits(c), back: c.back, site: c.site, ch: c.ch, id: c.id, at: c.at, likes: c.likes, text: c.text, reel: c.reel, title: c.title, inReplyTo: c.of,
         talk: c.parent ? [...items, ...pages.flatMap((l) => l.ours).map((r) => ({ ...r, us: 1 }))].filter((x) => x.site === c.site && x.root === c.root).sort((a, b) => (a.at < b.at ? -1 : 1)).map((x) => (x.us ? 'us: ' : `viewer ${x.who || ''}: `) + x.text) : null })),   // the client asked = first; talk = the whole conversation, oldest first
       // our replies as the app holds them; one that Instagram / YouTube has been read after (reads.ok later than at) is really there, in these words
       sent: items.filter((c) => c.state === 'replied').slice(0, 20).map((c) => ({ site: c.site, ch: c.ch, id: c.id, text: c.text, reply: c.reply })), reads: pages[0].reads };
