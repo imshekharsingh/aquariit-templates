@@ -1635,7 +1635,7 @@ async function ytToken(env, ch) {
   return t && t.access_token && String(t.scope || '').includes('youtube.force-ssl') ? { token: t.access_token, account: row.channel_id } : null;   // a channel connected before 24 Dec has no comments permission yet
 }
 function commentsOf(env) {
-  return comments(env, { channels: YT_CHANNELS, read: readComments, messages: () => messagesOf(env).news(), wake: () => refWake(env, 0, null, null, fetch, 8000, 'COMMENTS draft'),   // no comment, no name, no number of the post: the repo is public
+  return comments(env, { channels: YT_CHANNELS, read: readComments, messages: () => messagesOf(env).news(), wake: (own) => refWake(env, 0, null, null, fetch, 8000, own ? 'COMMENTS new' : 'COMMENTS draft'),   // no comment, no name, no number of the post: the repo is public
     key: async (site, ch) => {
       if (site === 'yt') return ytToken(env, ch);
       return igKey(env, ch); },
@@ -1663,10 +1663,10 @@ export const MESSAGE_DRAFTS = true;
 function messagesOf(env) {
   return messages(env, { channels: YT_CHANNELS, often: ['aquarii'], reply: ['aquarii'], box: { pub: () => commentsOf(env).pub(), unlock: (b) => commentsOf(env).unlock(b) },
     ...(MESSAGE_DRAFTS ? { wake: () => refWake(env, 0, null, null, fetch, 8000, 'MESSAGES draft') } : {}),   // no word, no name: the repo is public
-    drafted: async (ch, key) => sendType(env, await notifyDb(env), 'message', key, { title: 'A reply waits for your OK', body: 'On ' + (CH_WORD[ch] || ch) + '. Open Messages in the Library to read it and send it.', url: '/studio/#library' }),
+    drafted: async (ch, key) => sendType(env, await notifyDb(env), 'message', key, { title: 'A reply waits for your OK', body: 'On ' + (CH_WORD[ch] || ch) + '. Open the Inbox in the Library to read it and send it.', url: '/studio/#library' }),
     ours: Object.values(AUTO_CONFIG.channels || {}).map((c) => c.account).filter(Boolean), key: (ch) => igKey(env, ch),
     notify: async (chs, key) => { const db = await notifyDb(env), l = chs.map((c) => CH_WORD[c] || c), on = l.length > 1 ? l.slice(0, -1).join(', ') + ' and ' + l[l.length - 1] : l[0];
-      return sendType(env, db, 'message', key, { title: 'New Instagram message', body: 'On ' + on + '. Open Messages in the Library to read it.', url: '/studio/#library' }); } });
+      return sendType(env, db, 'message', key, { title: 'New Instagram message', body: 'On ' + on + '. Open the Inbox in the Library to read it.', url: '/studio/#library' }); } });
 }
 // Comment a word, get the page (src/gifts.js); nothing is sent without his yes to the film's message
 function giftsOf(env) { return gifts(env, { list: GIFTS.gifts, key: (ch) => igKey(env, ch), mark: async (x) => b64u(await crypto.subtle.sign('HMAC', await signKey(env), enc.encode(x))), posts: async (reel) => ((await env.DB.prepare('SELECT ig_id FROM ig_media WHERE template_id = ?1').bind(reel).all()).results || []).map((r) => String(r.ig_id)) }); }

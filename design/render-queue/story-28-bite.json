@@ -1,0 +1,19 @@
+{
+  "workflow": "blender.yml",
+  "posts": "2027-01-15T13:00",
+  "since": "2027-01-03T20:00",
+  "inputs": {
+    "scene": "story_bite",
+    "name": "story-28-bite",
+    "frames": "436",
+    "samples": "24",
+    "parts": "16",
+    "at_once": "8",
+    "preview": "false"
+  },
+  "finish": {
+    "name": "story-28-bite",
+    "captions": "story_bite.captions.json",
+    "sound": "snd_story_bite.py"
+  }
+}
