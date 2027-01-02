@@ -16,6 +16,6 @@ Lean checks (CLAUDE.md 23 Dec, design/BRIEF.md): what a viewer would call broken
 6. Subtitles: PASS: dark bold text with one violet word group, at most 2 lines
 7. Voice: PASS: VOICE: every line fits its scene; all 11 words heard on the stored film by the listening check; the client's pick (voice C, 24 Dec); no person has listened to the finished film yet
 8. Sound: PASS: real recordings, all CC0, no music; -14.0 LUFS, loudest point -1.3 dB; judged by meters only
-10. Facts: PASS: read 1 and 2 Jan: Apple iPhone User Guide ("Touch and hold the Space bar ... until the keyboard turns light gray", edition iOS 15; the newest edition could not be opened here), Gboard Help 2842292 (slide on the space bar). No Samsung steps: no maker's page found
+10. Facts: PASS: read 1 and 2 Jan: Apple iPhone User Guide (hold the Space bar until the keyboard turns light gray, then drag; edition iOS 15; the newest edition could not be opened here), Gboard Help 2842292 (slide on the space bar). No Samsung steps: no maker's page found
 11. Post data: PASS: captions.json entry (channel, postOn 2027-01-11, postAt 20:30, caption, keywords, sources, cover)
 17. Strobes: PASS: FLOW: strobes 0 seen; the scan's hits are the camera easing back at 2.6 to 3 s
