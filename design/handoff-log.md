@@ -9,8 +9,8 @@ Format (at most 6 lines):
 - The client asked for quality over quantity. Days, 1 PM: Sun 3 Jan heating (the red glove stands in), Wed 6 Is this your cat?, Fri 8 Grandad, Sun 10 "k.". Every other finished film is hidden and has no day; this replaces the days in the entry below.
 
 ## 2 Jan 2027 · claude/space-bar-entry · Tech's space bar film is offered for the client's OK
-- showreel-tech-space-bar, Mon 11 Jan, 8:30 PM: entry, cover, Shorts title, review file. Passed by the coordinator on stills; nobody has heard it.
-- The upload-time test had 2 PM for Tech that day; the coordinator set 8:30 PM, so the film is listed in design/slot-times.json as moved by hand (leave it out of the test).
+- showreel-tech-space-bar, Mon 11 Jan, 2 PM: entry, cover, Shorts title, review file. Passed by the coordinator on stills; nobody has heard it.
+- 2 PM keeps the upload-time test readable (coordinator, 2 Jan).
 
 ## 2 Jan 2027 ~00:50 IST · Run Turns Out (ongoing) · The tooth film's final drawing
 Scene scripts/blender/tooth.py (movements from tooth_moves.mjs, sound snd_story_tooth.py, words drawn into the pictures). Render: blender.yml, scene tooth, name c3-tooth, 322 frames, 10 samples, 16 parts, 8 at once (6.1 machine hours with one stretch drawn again). showreel-c3-tooth is passed and visible for Tue 12 Jan; the unfinished showreel-c3-dont-rinse left the app, its sources stay. sdf.sculpt has a new optional `lim` (no stray spikes); other scenes are unchanged.
