@@ -68,13 +68,22 @@
       "time": "14:00",
       "at": "2027-01-01T10:00:00.000Z",
       "by": "Prashant 1 Jan, 9:07 AM: back to the cleaner, leaner films that worked; 97 takes Saturday from 166"
+    },
+    {
+      "reel": "showreel-tech-space-bar",
+      "day": "2027-01-11",
+      "time": "20:30",
+      "at": "2027-01-02T06:09:33.583Z",
+      "by": "coordinator 2 Jan, 10:38 AM: Mon 11 Jan, 8:30 PM, the time the client saw on the story card"
     }
   ],
   "reserve": {
     "at": "21:30",
     "why": "Client 31 Dec 2026: \"Nothing should go empty. I'm okay with late upload as well.\" At this time a channel without an upload that day puts up the first film of its list that has his OK. Films here have no day of their own (postOn null) and aren't hidden. A replaced film never goes in.",
     "channels": {
-      "web": ["showreel-133-easyslide"],
+      "web": [
+        "showreel-133-easyslide"
+      ],
       "tech": [],
       "c3": [],
       "story": [],
