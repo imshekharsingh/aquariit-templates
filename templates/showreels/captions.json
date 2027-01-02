@@ -19250,7 +19250,7 @@
    "satisfying 3d animation"
   ],
   "style": {
-   "lengthS": 11.0,
+   "lengthS": 11,
    "hero": "an orange ice lolly with a wooden stick, one bite taken",
    "look": "one plain sky blue, one orange"
   },
@@ -19840,6 +19840,61 @@
    "line": "Looked at stills from the whole finished film, three a second. One idea, understood without sound. Not played or heard by a person yet.",
    "by": "coordinator 2 Jan 3:05 AM IST (frames, not sound)",
    "at": "2027-01-01T21:34:54Z"
+  }
+ },
+ "showreel-tech-space-bar": {
+  "channel": "tech",
+  "engine": "blender",
+  "title": "Can't hit the typo?",
+  "note": "2 Jan 2027, thread 'Run Tech': made in Blender, first film in the clean lavender look. Uploads only on the client's approval in the app.",
+  "postOn": "2027-01-11",
+  "postAt": "20:30",
+  "hidden": false,
+  "aiLabel": false,
+  "caption": "Can't get the cursor onto a typo on your phone? Your space bar can move it. ✏️\n\niPhone: hold the space bar until the keys go blank, then slide.\nGoogle's keyboard: don't hold, just slide left or right on the space bar.\nAnother keyboard? Try both.\n\nThe phone and the chat in the video are made up.\n\nNot sponsored. Sources: Apple's iPhone User Guide and Google's Gboard Help.\n\nFollow to get more out of the gadgets you already own.\nWhat's the worst typo you ever sent? 👇",
+  "about": "Somebody types \"I made you soap\" and can't tap the wrong letter. Holding the space bar and sliding moves the cursor exactly there.",
+  "keywords": [
+   "how to move cursor on iphone",
+   "space bar trick iphone",
+   "iphone keyboard trackpad",
+   "move cursor on android keyboard",
+   "how to fix typos on phone",
+   "gboard space bar cursor"
+  ],
+  "hashtags": [
+   "#iphonetips",
+   "#androidtips",
+   "#keyboard",
+   "#phonetips",
+   "#techtips"
+  ],
+  "sources": [
+   {
+    "title": "Apple iPhone User Guide: Turn the onscreen keyboard into a trackpad",
+    "url": "https://support.apple.com/en-ph/guide/iphone/iph3c50f96e/15.0/ios/15.0"
+   },
+   {
+    "title": "Google: Use your keyboard, Gboard Help",
+    "url": "https://support.google.com/gboard/answer/2842292"
+   }
+  ],
+  "cover": {
+   "image": "scripts/cover/art/showreel-tech-space-bar.jpg"
+  },
+  "style": {
+   "hookType": "question",
+   "look": "light",
+   "hero": "a phone with a typo in a message",
+   "payoff": "fix"
+  },
+  "format": "quickmyth",
+  "device": "phone",
+  "askNote": "Please play it with the sound on. The studio could only measure the sound, not hear it.",
+  "looked": {
+   "ok": true,
+   "line": "Coordinator, 2 Jan 2027, 10:38 AM IST: judged the finished film (026335d7f6b5c25e) on two sheets of stills, about every half second. Mistake, move and fix are easy to follow. Not watched in motion, not heard.",
+   "by": "coordinator",
+   "at": "2027-01-02T05:08:35Z"
   }
  }
 }
