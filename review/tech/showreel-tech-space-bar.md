@@ -1,4 +1,4 @@
-# Review: showreel-tech-space-bar (tech, postOn 2027-01-11 postAt 20:30 IST)
+# Review: showreel-tech-space-bar (tech, postOn 2027-01-11 postAt 14:00 IST)
 
 IDEA: You can't tap the one wrong letter in "I made you soap". Hold the space bar, slide, and the cursor goes exactly there: soup.
 STEP: The client approved story and draft in the app on 1 Jan, 10:54 PM. Coordinator passed the opening (1 Jan) and the finished film on stills (2 Jan). Drawn 2 Jan (run 53231999307), words and sound the same morning (run 53236246813). Stored film sha256 starts 026335d7f6b5c25e.
@@ -17,5 +17,5 @@ Lean checks (CLAUDE.md 23 Dec, design/BRIEF.md): what a viewer would call broken
 7. Voice: PASS: VOICE: every line fits its scene; all 11 words heard on the stored film by the listening check; the client's pick (voice C, 24 Dec); no person has listened to the finished film yet
 8. Sound: PASS: real recordings, all CC0, no music; -14.0 LUFS, loudest point -1.3 dB; judged by meters only
 10. Facts: PASS: read 1 and 2 Jan: Apple iPhone User Guide (hold the Space bar until the keyboard turns light gray, then drag; edition iOS 15; the newest edition could not be opened here), Gboard Help 2842292 (slide on the space bar). No Samsung steps: no maker's page found
-11. Post data: PASS: captions.json entry (channel, postOn 2027-01-11, postAt 20:30, caption, keywords, sources, cover)
+11. Post data: PASS: captions.json entry (channel, postOn 2027-01-11, postAt 14:00, caption, keywords, sources, cover)
 17. Strobes: PASS: FLOW: strobes 0 seen; the scan's hits are the camera easing back at 2.6 to 3 s
