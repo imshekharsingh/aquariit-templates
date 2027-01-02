@@ -231,7 +231,7 @@ export function autoPostPlan(now, cfg, caps, state) {
     if (!m || m.channel !== e.ch) { say('warn', 'its post entry is missing or on another channel'); continue; }
     if (state.off.has(e.ch)) { say('skip', 'studio upload is switched off for this channel in the app'); continue; }
     if (state.holds.has(id)) { say('skip', 'held in the app'); continue; }
-    if (!e.trial && (m.hidden || m.sample)) { say('warn', 'not released (hidden)'); continue; }
+    if (!e.trial && (m.hidden || m.sample)) { say(m.hidden && m.postOn !== e.postOn ? 'skip' : 'warn', 'not released (hidden)'); continue; }   // set aside (no day, or another one) = on purpose, no message to his phone; hidden on the very day he approved = a mistake, told
     if (!state.video[e.reel]) { say('warn', 'the video is not in the store'); continue; }
     const twice = autoTwice(e, now, state, taken); if (twice) { say(...twice); continue; }
     // the day's reserve film is up or on its way (reservePlan below): this one's yes came too late for the day. Never both
