@@ -1,8 +1,8 @@
 // Puts one of his LinkedIn posts into the app, or takes it out again (client, 31 Dec 2026). IT POSTS NOTHING: he copies the words and saves the picture in the app and publishes by hand.
-//   node scripts/linkedin-load.mjs load <folder>     the folder holds package.json { id, version, account, suggestedAt, text, firstComment, altText, image, imageSha256 } and the picture. About 2 minutes.
+//   node scripts/linkedin-load.mjs load <folder>     the folder holds package.json { id, version, account (personal | aquarii), suggestedAt, text, firstComment, altText, image, imageSha256 } and the picture. About 2 minutes.
 //   node scripts/linkedin-load.mjs remove <id>       takes a post out that he hasn't marked Posted
 // Run it from a checkout of this repository, outside any folder that is committed: the repository is public, so the words and the picture never go into it. They travel as one box only the app can
-// open (scripts/private-view.mjs `lock`), and the run prints "loaded, version ..." and nothing else. The same id again replaces the post; one he has marked Posted stays as it is.
+// open (scripts/private-view.mjs `lock`), and the run prints "loaded, version ..." and nothing else. The same id again replaces the post; one he has marked Posted or Scheduled stays as it is, and the run says so.
 import { readFileSync, writeFileSync, mkdtempSync, rmSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
