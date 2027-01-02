@@ -91,6 +91,8 @@ if (caps) {
     for (const [n, e] of Object.entries(caps)) if (e && e.sample && !e.hidden) {
       if (!/^\d{4}-\d{2}-\d{2}$/.test(e.until || '')) err(`captions.json ${n}: a sample needs "until" (YYYY-MM-DD IST, at most 3 days ahead), then "hidden": true`);
       else if (e.until < today) err(`captions.json ${n}: sample expired on ${e.until}: hide it ("hidden": true) or post it`); } }
+  // a visible film with a day ahead needs its "looked" line, or the app never offers it for the client's OK and its day stays empty (2 Jan 2027: four re.toggle films)
+  { const today = new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 10); for (const [n, e] of Object.entries(caps)) if (e && !e.hidden && !e.sample && e.postOn > today && (!e.looked || e.looked.ok == null)) err(`captions.json ${n}: visible for ${e.postOn} but no "looked" line { ok, line, by, at }: the app would never offer it for the OK`); }
   for (const [n, from] of need) { const e = caps[n]; if (!e || (!e.hidden && (!e.channel || (!e.postOn && !e.sample && !e.onGo && !RESERVE.has(n))))) err(`${from}: add "${n}" to templates/showreels/captions.json with "channel" and "postOn" (YYYY-MM-DD IST), or "hidden": true`); }
 }
 

@@ -2,6 +2,7 @@
 // request that is not a GET stops in this browser. Compares the number on Today, the bell and the list with the films that truly wait, worked out here from the raw data, not with the app's code.
 //   VIEW_REF=<branch> node scripts/private-view.mjs shots plan      (studio-live-shots.mjs hands over to this file; the report is a locked file, report.bin)
 import { readFileSync } from 'node:fs';
+import { nextDays } from '../next-days.mjs';
 export async function planCheck(b, B, U, P, devices) {
   const html = readFileSync(new URL('../../templates/studio/index.html', import.meta.url), 'utf8'), ctx = await b.newContext({ ...devices['iPhone 13'], deviceScaleFactor: 2, serviceWorkers: 'block' }), page = await ctx.newPage(), out = [], errs = [], say = (...a) => out.push(a.join(' '));
   await page.goto(B + '/login?next=/lab-none'); await page.fill('input[name=username]', U); await page.fill('input[name=password]', P); await Promise.all([page.waitForNavigation(), page.click('button[type=submit], input[type=submit]')]);
@@ -20,6 +21,8 @@ export async function planCheck(b, B, U, P, devices) {
   // main reels that truly wait: a date up to the last day, shown, finished, looked at, no valid OK, not sent back, not posted
   const posted = new Set(app.filter((x) => x.posted).map((x) => x.n)); for (const [n, m] of Object.entries(caps)) { if (!m || m.hidden || m.sample || !m.postOn || m.postOn < T || m.postOn > end || trialFilms.has(n) || posted.has(n) || okd(n) || back(n)) continue; const f = m.standsInFor, fm = f && caps[f]; if (fm && !fm.hidden && fm.postOn === m.postOn && !back(f)) continue;   // the backup of a newer film: that one asks
     if (!m.looked || m.looked.ok === false || (rv[n] && rv[n].state === 'back' && !(Date.parse(m.looked.at) > Date.parse(rv[n].at)))) continue; truth.push(n); }
+  const soon = await page.evaluate((T) => { const w = window.__studio, l = []; for (let k = 0; k <= 4; k++) { const d = new Date(Date.parse(T + 'T00:00:00Z') + k * 864e5).toISOString().slice(0, 10); w.dayItems(d).forEach((x) => l.push({ d, at: x.at, n: x.name, ch: x.ch, kind: x.kind, st: x.st })); } return l; }, T), stuck = nextDays(soon, caps, T);
+  say('CAN NOT BE APPROVED YET, next four days:', stuck.length || 'none'); stuck.forEach((x) => say('  !', x));
   const asks = app.filter((x) => x.st === 'review').map((x) => x.k), only = (a, c) => a.filter((x) => !c.includes(x));
   say('TRULY WAIT', truth.length, truth.join(', ')); say('THE APP ASKS', asks.length, asks.join(', ')); say('MISSING IN THE APP', only(truth, asks).join(', ') || 'none'); say('ASKED BUT NOT IN THE RAW LIST (moved in by its queue?)', only(asks, truth).map((k) => k + ' postOn ' + ((caps[k] || {}).postOn || '-')).join(', ') || 'none');
   // everything after that ("N later"): each film with its date in the plan and why it asks
