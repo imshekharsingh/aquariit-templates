@@ -9,7 +9,7 @@ const no = (code, why, s = 400) => json({ error: code, why }, s), ID = /^[a-z0-9
 export const MAX_TEXT = 3000, MAX_COMMENT = 1250;   // LinkedIn's own limits for a post and a comment
 const PNG = [137, 80, 78, 71, 13, 10, 26, 10], READY = new WeakSet();
 export const picKey = (id, ver) => `c/li/${id}-${ver}.png`;
-export function linkedin(env, deps) {   // deps = { box: { pub(), open(bytes) -> bytes }, says(m), follows(m), story(m, pic), pages(m, pic), now }
+export function linkedin(env, deps) {   // deps = { box: { pub(), open(bytes) -> bytes }, says(m), follows(m), story(m, pic), pages(m, pic), daily(m), now }
   const iso = () => new Date(deps.now ? deps.now() : Date.now()).toISOString();
   async function dbOf() { if (!READY.has(env.DB)) { await env.DB.prepare('CREATE TABLE IF NOT EXISTS li_post (id TEXT PRIMARY KEY, ver TEXT NOT NULL, at TEXT NOT NULL, account TEXT, text TEXT NOT NULL, comment TEXT, alt TEXT, pic INTEGER NOT NULL DEFAULT 0, posted TEXT, upd TEXT NOT NULL)').run(); READY.add(env.DB); } return env.DB; }
   async function list() {
@@ -32,6 +32,7 @@ export function linkedin(env, deps) {   // deps = { box: { pub(), open(bytes) ->
     if (m.says === true) return deps.says ? await deps.says(m) : no('says', 'Not known here.');   // the day's comments for other channels share this box (src/says.js)
     if (m.story === true) return deps.story ? await deps.story(m, pic) : no('story', 'Not known here.');   // a story to approve before its film is made (src/stories.js)
     if (m.pages === true) return deps.pages ? await deps.pages(m, pic) : no('pages', 'Not known here.');   // our Facebook and LinkedIn pages for Channel details (src/pages.js)
+    if (m.daily === true) return deps.daily ? await deps.daily(m) : no('daily', 'Not known here.');   // the morning and evening summary (src/daily.js)
     if (m.follows === true) return deps.follows ? await deps.follows(m) : no('follows', 'Not known here.');   // the accounts worth following too (src/follows.js)
     const db = await dbOf(), id = String(m.id || ''); if (!ID.test(id)) return no('id', 'The post has no usable id.');
     const had = await db.prepare('SELECT ver, pic, posted FROM li_post WHERE id = ?1').bind(id).first(), drop = async (v) => { try { await env.REELS.delete(picKey(id, v)); } catch { /* one small file stays */ } };

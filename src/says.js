@@ -5,13 +5,14 @@
 const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
 const no = (code, why, s = 400) => json({ error: code, why }, s), ID = /^[a-z0-9][a-z0-9-]{1,40}$/, DAY = /^\d{4}-\d\d-\d\d$/, URL_OK = /^https:\/\/www\.instagram\.com\/(?:reel|p)\/[\w-]{5,20}\/$/, KEEP = 40 * 864e5, READY = new WeakSet();
 export const MAX_ITEMS = 5, MAX_SAY = 600;
-export function says(env, deps = {}) {   // deps = { now, follows: () => today's accounts to follow (src/follows.js day) }
+export function says(env, deps = {}) {   // deps = { now, follows: () => today's accounts to follow (src/follows.js day), daily: () => the newest summary's day and part (src/daily.js last) }
   const now = () => (deps.now ? deps.now() : Date.now()), today = () => new Date(now() + 198e5).toISOString().slice(0, 10);   // his day, IST
   async function dbOf() { if (!READY.has(env.DB)) { await env.DB.prepare('CREATE TABLE IF NOT EXISTS say (id TEXT PRIMARY KEY, day TEXT NOT NULL, n INTEGER NOT NULL, who TEXT NOT NULL, title TEXT, url TEXT NOT NULL, text TEXT NOT NULL, done TEXT)').run(); await env.DB.prepare('CREATE INDEX IF NOT EXISTS say_day ON say (day)').run(); READY.add(env.DB); } return env.DB; }
   async function list() {
     const l = (await (await dbOf()).prepare('SELECT id, who, title, url, text, done FROM say WHERE day = ?1 ORDER BY n').bind(today()).all()).results || [];
     let f = []; try { f = deps.follows ? await deps.follows() : []; } catch { /* the comments still show */ }
-    return json({ day: today(), items: l.map((r) => ({ ...r, done: !!r.done })), follows: f });
+    let d = null; try { d = deps.daily ? await deps.daily() : null; } catch { /* only the line to the summary is missing */ }
+    return json({ day: today(), items: l.map((r) => ({ ...r, done: !!r.done })), follows: f, daily: d });
   }
   async function done(b) {
     const id = String(b.id || ''); if (!ID.test(id)) return no('bad-request', 'Which comment?');
